@@ -47,7 +47,7 @@ The question remains open. A learned network can predict its neighbors while spl
 |---|---|---|
 | METRIC | 3/4 | Fair bits give a pseudometric. Spanning trees force false edges. |
 | SPACE | 2/4 | Fixed two-terminal substitutions exclude arbitrarily large grid minors. |
-| LOCALITY | 2/4 | At 90% weight, the baseline fragments at 100 and densifies at 144. |
+| LOCALITY | 2/4 | The top 3N links connect, but randomized links also connect. |
 | TIME | 1/4 | One altered bit changes the echo. Entropy grows in both directions. |
 | OBJECTS | 1/4 | One false glider in 30 noise runs, even with 28 steps of tracking. |
 | SCALE | 1/4 | The registered majority slope missed its target. |

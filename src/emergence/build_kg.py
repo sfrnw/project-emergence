@@ -467,4 +467,14 @@ if __name__ == "__main__":
         s1_edges.append({"source": "exp:" + experiment, "target": "hyp:" + hypothesis,
                          "type": "Contradicts", "evidence": finding, "confidence": 1.0,
                          "source_ref": source, "date": TODAY, "epistemic_status": "OBSERVED"})
+    s1_nodes.append({"id": "exp:EXP-008i", "type": "Experiment",
+                     "label": "EXP-008i fresh 3N-edge validation", "epistemic_status": "OBSERVED"})
+    for target, relation, evidence in [
+        ("H034a", "Supports", "Coverage and row criteria pass in 5, 6 and 6 runs. All rewires connect too."),
+        ("H034b", "Contradicts", "All six N=100 runs miss retained mass and edge overlap criteria."),
+    ]:
+        s1_edges.append({"source": "exp:EXP-008i", "target": "hyp:" + target,
+                         "type": relation, "evidence": evidence, "confidence": 1.0,
+                         "source_ref": "results/EXP-008i/decisions.csv", "date": TODAY,
+                         "epistemic_status": "OBSERVED"})
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

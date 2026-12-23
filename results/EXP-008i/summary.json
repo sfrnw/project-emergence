@@ -1,0 +1,190 @@
+{
+  "controls": [
+    {
+      "control": "torus",
+      "N": 36,
+      "mass": 1.0,
+      "lcc": 1.0,
+      "clustering": 0.0
+    },
+    {
+      "control": "regular",
+      "N": 36,
+      "mass": 1.0,
+      "lcc": 1.0,
+      "clustering": 0.06944444444444445
+    },
+    {
+      "control": "cliques",
+      "N": 36,
+      "mass": 1.0,
+      "lcc": 0.1111111111111111,
+      "clustering": 1.0
+    },
+    {
+      "control": "complete",
+      "N": 36,
+      "mass": 0.0,
+      "lcc": 0.027777777777777776,
+      "clustering": 0.0
+    },
+    {
+      "control": "torus",
+      "N": 64,
+      "mass": 1.0,
+      "lcc": 1.0,
+      "clustering": 0.0
+    },
+    {
+      "control": "regular",
+      "N": 64,
+      "mass": 1.0,
+      "lcc": 1.0,
+      "clustering": 0.0703125
+    },
+    {
+      "control": "cliques",
+      "N": 64,
+      "mass": 1.0,
+      "lcc": 0.0625,
+      "clustering": 1.0
+    },
+    {
+      "control": "complete",
+      "N": 64,
+      "mass": 0.0,
+      "lcc": 0.015625,
+      "clustering": 0.0
+    },
+    {
+      "control": "torus",
+      "N": 100,
+      "mass": 1.0,
+      "lcc": 1.0,
+      "clustering": 0.0
+    },
+    {
+      "control": "regular",
+      "N": 100,
+      "mass": 1.0,
+      "lcc": 1.0,
+      "clustering": 0.01
+    },
+    {
+      "control": "cliques",
+      "N": 100,
+      "mass": 1.0,
+      "lcc": 0.04,
+      "clustering": 1.0
+    },
+    {
+      "control": "complete",
+      "N": 100,
+      "mass": 0.0,
+      "lcc": 0.01,
+      "clustering": 0.0
+    }
+  ],
+  "passes": {
+    "H034a": true,
+    "H034b": false
+  },
+  "summary": [
+    {
+      "mode": "birkhoff_box_cap_mi_ep120",
+      "N": 36,
+      "coverage": 1,
+      "strong": 1,
+      "full": 2,
+      "full_model_gain_min": 0.024977984227704475,
+      "full_model_gain_mean": 0.03219903788856334,
+      "full_model_gain_max": 0.037384524500092775,
+      "jaccard_min": 0.648854961832061,
+      "jaccard_mean": 0.6882689846556954,
+      "jaccard_max": 0.7560975609756098,
+      "min_mass_min": 0.9995892113564692,
+      "min_mass_mean": 0.999893993531287,
+      "min_mass_max": 0.9999582839242267
+    },
+    {
+      "mode": "birkhoff_box_cap_mi_ep120",
+      "N": 64,
+      "coverage": 2,
+      "strong": 2,
+      "full": 4,
+      "full_model_gain_min": 0.034189630867286214,
+      "full_model_gain_mean": 0.03687843893373036,
+      "full_model_gain_max": 0.03938078417661961,
+      "jaccard_min": 0.6134453781512605,
+      "jaccard_mean": 0.650222452930138,
+      "jaccard_max": 0.786046511627907,
+      "min_mass_min": 0.9967806477960317,
+      "min_mass_mean": 0.9984958300331179,
+      "min_mass_max": 0.9997675153344848
+    },
+    {
+      "mode": "birkhoff_box_cap_mi_ep120",
+      "N": 100,
+      "coverage": 1,
+      "strong": 1,
+      "full": 1,
+      "full_model_gain_min": 0.03231730926924481,
+      "full_model_gain_mean": 0.034107153036665505,
+      "full_model_gain_max": 0.03641974128941905,
+      "jaccard_min": 0.5544041450777202,
+      "jaccard_mean": 0.5971382602551826,
+      "jaccard_max": 0.639344262295082,
+      "min_mass_min": 0.9352074025931054,
+      "min_mass_mean": 0.9541072808348643,
+      "min_mass_max": 0.9756121715249544
+    },
+    {
+      "mode": "const_fiedler_mi",
+      "N": 36,
+      "coverage": 5,
+      "strong": 5,
+      "full": 6,
+      "full_model_gain_min": 0.019025733869605266,
+      "full_model_gain_mean": 0.022604861784085422,
+      "full_model_gain_max": 0.02773039073160022,
+      "jaccard_min": 0.5766423357664233,
+      "jaccard_mean": 0.620659166974066,
+      "jaccard_max": 0.6615384615384615,
+      "min_mass_min": 0.9813259398462288,
+      "min_mass_mean": 0.9890339250519825,
+      "min_mass_max": 0.993713355027746
+    },
+    {
+      "mode": "const_fiedler_mi",
+      "N": 64,
+      "coverage": 6,
+      "strong": 6,
+      "full": 6,
+      "full_model_gain_min": 0.025031406485191865,
+      "full_model_gain_mean": 0.029684838588338352,
+      "full_model_gain_max": 0.035702143997635494,
+      "jaccard_min": 0.5673469387755102,
+      "jaccard_mean": 0.5781058384706104,
+      "jaccard_max": 0.5867768595041323,
+      "min_mass_min": 0.9569199016871073,
+      "min_mass_mean": 0.9655219081609673,
+      "min_mass_max": 0.9799658829266306
+    },
+    {
+      "mode": "const_fiedler_mi",
+      "N": 100,
+      "coverage": 6,
+      "strong": 0,
+      "full": 6,
+      "full_model_gain_min": 0.010089369372668133,
+      "full_model_gain_mean": 0.013216236488762986,
+      "full_model_gain_max": 0.015806688802397995,
+      "jaccard_min": 0.22950819672131148,
+      "jaccard_mean": 0.27026551806826266,
+      "jaccard_max": 0.2987012987012987,
+      "min_mass_min": 0.5584097583703524,
+      "min_mass_mean": 0.5983813681098673,
+      "min_mass_max": 0.6356738330872538
+    }
+  ]
+}

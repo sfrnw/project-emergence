@@ -6,14 +6,14 @@
   "x_thread": "https://x.com/aloexandro/status/2135771658723926447",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 9,
-    "experiments": 32,
-    "tests_passed": 73,
+    "sessions": 10,
+    "experiments": 33,
+    "tests_passed": 78,
     "verified_papers": 45,
-    "refuted_hypotheses": 15,
+    "refuted_hypotheses": 16,
     "proved_theorems": 2,
-    "role6_audits": 9,
-    "kg_nodes": 184
+    "role6_audits": 10,
+    "kg_nodes": 187
   },
   "checks": [
     {
@@ -34,7 +34,7 @@
     }
   ],
   "frontier": "LOCALITY",
-  "frontier_note": "How much weight can we keep while staying sparse and connected?",
+  "frontier_note": "Can the strongest links stay connected and keep their identities?",
   "stages": [
     {
       "name": "METRIC",
@@ -57,8 +57,8 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 2,
       "verdict": "FRONTIER",
-      "note": "At 90% weight, the baseline fragments at 100 and densifies at 144.",
-      "status": "At epoch 120 the baseline retains about four neighbors per vertex at size 100. Its largest group covers 33% of vertices. At size 144 all vertices connect at a cost of 45 neighbors per vertex. No learned rule passes the joint test at both late checkpoints across all primary sizes."
+      "note": "The top 3N links connect, but randomized links also connect.",
+      "status": "In fresh runs with a global Fiedler term, coverage and budget checks passed in 17 of 18 trajectories. All 360 degree-preserving rewires were connected too. At N = 100 every run missed the weight and stability requirements. The choice of six neighbors on average is imposed."
     },
     {
       "name": "TIME",

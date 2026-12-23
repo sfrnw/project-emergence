@@ -1,8 +1,10 @@
-# Research state after Session 9
+# Research state after Session 10
 
-23 December 2026 · 32 suites · 73 tests passed · [Dashboard](https://sfrnw.github.io/project-emergence/)
+23 December 2026 · 33 suites · 78 tests passed · [Dashboard](https://sfrnw.github.io/project-emergence/)
 
 The [Week 1 referee report](reports/negative_results/cross_model_audit_astra_week1.md) supersedes previous scientific completion claims. Credited checks by stage are Metric 3, Space 2, Locality 2, Time 1, Objects 1, Scale 1, Reality 0. The fair-bit pseudometric and the synchronous bounded-treewidth result survive with explicit scope. Formal familywise error control, a directional law, universality and asymptotic scaling claims are withdrawn. H025 and H029 retain finite observations only.
+
+**Session 10.** [EXP-008i](reports/daily/2026-12-23_session10_technical.md) replicated coverage under a fixed edge budget on fresh seeds with constant feedback. All rewires were connected. At 100 vertices all six runs missed retained mass and edge stability. No stage promotion. [Independent review](reports/negative_results/adversarial_review_session10.md)
 
 **Session 9.** The retrospective [EXP-008h](reports/daily/2026-12-23_session9_technical.md) test retained 90% weight. None of four learned modes met the full sparse coverage criterion. A post hoc edge budget worked for constant feedback on the primary archives. This needs new runs. [Independent review](reports/negative_results/adversarial_review_session9.md)
 

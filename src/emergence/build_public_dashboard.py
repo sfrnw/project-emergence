@@ -50,6 +50,12 @@ def build_dashboard() -> Path:
 
     if progress["stats"]["kg_nodes"] != kg["node_count"]:
         raise ValueError("Update the evidence ledger after regenerating the graph")
+    validation = _load("results/EXP-008i/summary.json")["summary"]
+    rows = "".join(
+        f"<tr><td>{r['N']}</td><td>{r['coverage']}/6</td><td>{r['strong']}/6</td>"
+        f"<td>{r['min_mass_mean']:.1%}</td><td>{r['jaccard_mean']:.3f}</td></tr>"
+        for r in validation if r["mode"] == "const_fiedler_mi"
+    )
     payload = {
         "progress": progress,
         "massCurve": mass_curve(),
@@ -257,6 +263,15 @@ def build_dashboard() -> Path:
     <div class="stats-row" id="statsRow"></div>
   </section>
 
+  <section class="panel explorer">
+    <h3>EXP-008i · The links change even when the network stays connected</h3>
+    <p>For N vertices we kept at most 3N links, giving at most six neighbors on average. With constant Fiedler feedback, all 18 fresh runs connected at epochs 80 and 120. One missed the row budget. All 360 degree-preserving rewires also connected.</p>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>Vertices</th><th>Coverage + budget</th><th>All criteria</th><th>Weight kept¹</th><th>Edge overlap</th></tr></thead>
+      <tbody>{rows}</tbody></table>
+    </div>
+    <p style="margin-top:12px">¹ Mean of each run’s lower retained weight at the two checkpoints. Edge overlap is the mean Jaccard index. The stronger test requires 90% weight, 0.50 overlap and 0.015 bits predictive gain. <a href="https://github.com/sfrnw/project-emergence/tree/main/results/EXP-008i">See paired results</a></p>
+  </section>
   <section class="panel explorer">
     <h3>EXP-008h · How many links keep the network together?</h3>
     <p>Keep the strongest links until they carry the selected share of total weight. Equal weights stay together. The target is a connected group covering at least 98% of vertices with at most six neighbors per vertex on average.</p>

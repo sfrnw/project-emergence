@@ -91,3 +91,7 @@ Applied the [weekly referee rulings](reports/negative_results/cross_model_audit_
 ## Session 9 — 2026-12-23
 
 [EXP-008h](reports/daily/2026-12-23_session9_technical.md) rejected H033 at 90% retained mass. All 432 checkpoints and 2,880 shuffles independently checked. The public explorer covers five targets and four sizes. All 73 Python tests passed.
+
+## Session 10 — 2026-12-23
+
+[EXP-008i](reports/daily/2026-12-23_session10_technical.md) replicated H034a coverage on new seeds. H034b failed at 100 vertices. All 360 degree-preserving rewires connected. The ledger remains unchanged. 78 tests passed.

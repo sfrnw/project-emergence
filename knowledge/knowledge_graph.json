@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-23T19:28:00.281923+00:00",
-  "node_count": 184,
-  "edge_count": 64,
+  "generated_utc": "2026-12-23T19:33:42.007611+00:00",
+  "node_count": 187,
+  "edge_count": 66,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1271,6 +1271,18 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H034a",
+      "type": "Hypothesis",
+      "label": "H034a: Fixed 3N-edge coverage with constant Fiedler feedback repeats on fresh runs. Degree-preserving rewires also connect.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H034b",
+      "type": "Hypothesis",
+      "label": "H034b: The same coverage also retains weight, stable edges and predictive gain across sizes (missed at N=100).",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1286,6 +1298,12 @@
       "id": "exp:EXP-008g",
       "type": "Experiment",
       "label": "EXP-008g: No tested spectral prior clears the joint criteria at epoch 120.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-008i",
+      "type": "Experiment",
+      "label": "EXP-008i fresh 3N-edge validation",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -1927,6 +1945,26 @@
       "evidence": "No tested spectral prior clears the joint criteria at epoch 120.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008g/exp008g_trials.csv",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008i",
+      "target": "hyp:H034a",
+      "type": "Supports",
+      "evidence": "Coverage and row criteria pass in 5, 6 and 6 runs. All rewires connect too.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008i/decisions.csv",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008i",
+      "target": "hyp:H034b",
+      "type": "Contradicts",
+      "evidence": "All six N=100 runs miss retained mass and edge overlap criteria.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008i/decisions.csv",
       "date": "2026-12-23",
       "epistemic_status": "OBSERVED"
     }
