@@ -1,0 +1,150 @@
+{
+  "experiment": "EXP-007b",
+  "elapsed_seconds": 419.75059510000574,
+  "summary": [
+    {
+      "rule": "conway_life",
+      "init_density": 0.12,
+      "seed": 9.5,
+      "perturbation_survival_20steps": 0.9333333333333333,
+      "n_coherent_persistent": 20.25,
+      "n_coherent_static": 19.45,
+      "n_coherent_mobile_gliders": 0.55,
+      "max_coherent_lifetime": 173.1,
+      "max_glider_disp": 8.429384846628343,
+      "mean_glider_straightness": 0.46217121072756945
+    },
+    {
+      "rule": "conway_life",
+      "init_density": 0.25,
+      "seed": 9.5,
+      "perturbation_survival_20steps": 0.9333333333333333,
+      "n_coherent_persistent": 21.8,
+      "n_coherent_static": 20.5,
+      "n_coherent_mobile_gliders": 0.6,
+      "max_coherent_lifetime": 160.3,
+      "max_glider_disp": 6.6810098205298285,
+      "mean_glider_straightness": 0.3225680636670337
+    },
+    {
+      "rule": "highlife",
+      "init_density": 0.12,
+      "seed": 9.5,
+      "perturbation_survival_20steps": 0.8166666666666667,
+      "n_coherent_persistent": 12.1,
+      "n_coherent_static": 11.5,
+      "n_coherent_mobile_gliders": 0.4,
+      "max_coherent_lifetime": 171.2,
+      "max_glider_disp": 8.642844300083478,
+      "mean_glider_straightness": 0.2594299880098747
+    },
+    {
+      "rule": "highlife",
+      "init_density": 0.25,
+      "seed": 9.5,
+      "perturbation_survival_20steps": 0.8333333333333334,
+      "n_coherent_persistent": 15.1,
+      "n_coherent_static": 13.8,
+      "n_coherent_mobile_gliders": 0.55,
+      "max_coherent_lifetime": 141.1,
+      "max_glider_disp": 5.639247899658524,
+      "mean_glider_straightness": 0.45779064885237125
+    },
+    {
+      "rule": "iid_white_noise_null",
+      "init_density": 0.12,
+      "seed": 9.5,
+      "perturbation_survival_20steps": NaN,
+      "n_coherent_persistent": 0.0,
+      "n_coherent_static": 0.0,
+      "n_coherent_mobile_gliders": 0.0,
+      "max_coherent_lifetime": 0.0,
+      "max_glider_disp": 0.0,
+      "mean_glider_straightness": 0.0
+    },
+    {
+      "rule": "iid_white_noise_null",
+      "init_density": 0.25,
+      "seed": 9.5,
+      "perturbation_survival_20steps": NaN,
+      "n_coherent_persistent": 0.0,
+      "n_coherent_static": 0.0,
+      "n_coherent_mobile_gliders": 0.0,
+      "max_coherent_lifetime": 0.0,
+      "max_glider_disp": 0.0,
+      "mean_glider_straightness": 0.0
+    },
+    {
+      "rule": "margolus_critters",
+      "init_density": 0.12,
+      "seed": 9.5,
+      "perturbation_survival_20steps": 1.0,
+      "n_coherent_persistent": 8.4,
+      "n_coherent_static": 8.3,
+      "n_coherent_mobile_gliders": 0.0,
+      "max_coherent_lifetime": 182.0,
+      "max_glider_disp": 0.0,
+      "mean_glider_straightness": 0.0
+    },
+    {
+      "rule": "margolus_critters",
+      "init_density": 0.25,
+      "seed": 9.5,
+      "perturbation_survival_20steps": 1.0,
+      "n_coherent_persistent": 9.95,
+      "n_coherent_static": 9.85,
+      "n_coherent_mobile_gliders": 0.0,
+      "max_coherent_lifetime": 182.0,
+      "max_glider_disp": 0.0,
+      "mean_glider_straightness": 0.0
+    },
+    {
+      "rule": "margolus_gas",
+      "init_density": 0.12,
+      "seed": 9.5,
+      "perturbation_survival_20steps": NaN,
+      "n_coherent_persistent": 0.0,
+      "n_coherent_static": 0.0,
+      "n_coherent_mobile_gliders": 0.0,
+      "max_coherent_lifetime": 0.0,
+      "max_glider_disp": 0.0,
+      "mean_glider_straightness": 0.0
+    },
+    {
+      "rule": "margolus_gas",
+      "init_density": 0.25,
+      "seed": 9.5,
+      "perturbation_survival_20steps": NaN,
+      "n_coherent_persistent": 0.0,
+      "n_coherent_static": 0.0,
+      "n_coherent_mobile_gliders": 0.0,
+      "max_coherent_lifetime": 0.0,
+      "max_glider_disp": 0.0,
+      "mean_glider_straightness": 0.0
+    },
+    {
+      "rule": "random_bs_null",
+      "init_density": 0.12,
+      "seed": 9.5,
+      "perturbation_survival_20steps": 0.41666666666666663,
+      "n_coherent_persistent": 3.35,
+      "n_coherent_static": 3.35,
+      "n_coherent_mobile_gliders": 0.0,
+      "max_coherent_lifetime": 36.3,
+      "max_glider_disp": 0.0,
+      "mean_glider_straightness": 0.0
+    },
+    {
+      "rule": "random_bs_null",
+      "init_density": 0.25,
+      "seed": 9.5,
+      "perturbation_survival_20steps": 0.7222222222222222,
+      "n_coherent_persistent": 8.55,
+      "n_coherent_static": 8.45,
+      "n_coherent_mobile_gliders": 0.0,
+      "max_coherent_lifetime": 54.6,
+      "max_glider_disp": 0.0,
+      "mean_glider_straightness": 0.0
+    }
+  ]
+}

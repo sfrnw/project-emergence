@@ -1,0 +1,128 @@
+{
+  "experiment": "EXP-006b",
+  "elapsed_seconds": 223.66184250000515,
+  "fss_exponents": {
+    "ising_2d_wolff_critical": {
+      "gamma_over_nu_est": 1.7764911142272042,
+      "se": 0.050368522385534124,
+      "r2": 0.9983948166168072,
+      "exact_2d_ising_theory": 1.75
+    },
+    "noisy_majority_2d_peak": {
+      "gamma_over_nu_est": 0.8755448950790485,
+      "se": 0.0826075593807418,
+      "r2": 0.9825076294274535,
+      "exact_2d_ising_theory": 1.75
+    }
+  },
+  "disordered_control": {
+    "substrate": "ising_2d_disordered_ctrl",
+    "L": 32,
+    "control_param": 0.25,
+    "chi_mean": 1.4162496032714844,
+    "chi_sd": 0.10238484602753264,
+    "binder_U4": 0.0033258177343742923,
+    "fk_cluster_alpha": 2.926741056899208,
+    "fk_cluster_ks": 0.2268285984647557,
+    "llr_pow_minus_exp": -0.026903946064951785,
+    "n_clusters": 19850.0
+  },
+  "table": [
+    {
+      "substrate": "ising_2d_wolff_critical",
+      "L": 16,
+      "control_param": 0.4406868,
+      "chi_mean": 9.8139621625,
+      "chi_sd": 0.7760597490416897,
+      "binder_U4": 0.6084553395361998,
+      "fk_cluster_alpha": 2.18592818589103,
+      "fk_cluster_ks": 0.14862564572599893,
+      "llr_pow_minus_exp": 0.18360543896307913,
+      "n_clusters": 967.0
+    },
+    {
+      "substrate": "noisy_majority_2d_peak",
+      "L": 16,
+      "control_param": 0.09,
+      "chi_mean": 12.15859623125,
+      "chi_sd": 1.8849043148237894,
+      "binder_U4": 0.3829475907726628,
+      "fk_cluster_alpha": NaN,
+      "fk_cluster_ks": NaN,
+      "llr_pow_minus_exp": NaN,
+      "n_clusters": 0.0
+    },
+    {
+      "substrate": "ising_2d_wolff_critical",
+      "L": 24,
+      "control_param": 0.4406868,
+      "chi_mean": 18.786699630555553,
+      "chi_sd": 1.4653742591418728,
+      "binder_U4": 0.6108413817915644,
+      "fk_cluster_alpha": 2.116709478452779,
+      "fk_cluster_ks": 0.13960566765062252,
+      "llr_pow_minus_exp": 0.2775141106616319,
+      "n_clusters": 2269.0
+    },
+    {
+      "substrate": "noisy_majority_2d_peak",
+      "L": 24,
+      "control_param": 0.082,
+      "chi_mean": 18.613199669444448,
+      "chi_sd": 5.111409971453418,
+      "binder_U4": 0.4930378383349895,
+      "fk_cluster_alpha": NaN,
+      "fk_cluster_ks": NaN,
+      "llr_pow_minus_exp": NaN,
+      "n_clusters": 0.0
+    },
+    {
+      "substrate": "ising_2d_wolff_critical",
+      "L": 32,
+      "control_param": 0.4406868,
+      "chi_mean": 32.1971620453125,
+      "chi_sd": 1.57522761455446,
+      "binder_U4": 0.6098992494473663,
+      "fk_cluster_alpha": 2.1599135017466984,
+      "fk_cluster_ks": 0.14391521627943318,
+      "llr_pow_minus_exp": 0.43400870397532626,
+      "n_clusters": 4127.0
+    },
+    {
+      "substrate": "noisy_majority_2d_peak",
+      "L": 32,
+      "control_param": 0.082,
+      "chi_mean": 24.718234740625,
+      "chi_sd": 12.646909949462744,
+      "binder_U4": 0.43389661193483586,
+      "fk_cluster_alpha": NaN,
+      "fk_cluster_ks": NaN,
+      "llr_pow_minus_exp": NaN,
+      "n_clusters": 0.0
+    },
+    {
+      "substrate": "ising_2d_wolff_critical",
+      "L": 48,
+      "control_param": 0.4406868,
+      "chi_mean": 68.59617908680555,
+      "chi_sd": 6.862779450696543,
+      "binder_U4": 0.6078243581614161,
+      "fk_cluster_alpha": 2.159180076280364,
+      "fk_cluster_ks": 0.1434864681253386,
+      "llr_pow_minus_exp": 0.5005420803796219,
+      "n_clusters": 5614.0
+    },
+    {
+      "substrate": "noisy_majority_2d_peak",
+      "L": 48,
+      "control_param": 0.062,
+      "chi_mean": 31.550702678240743,
+      "chi_sd": 25.720116122886214,
+      "binder_U4": 0.5922825927937221,
+      "fk_cluster_alpha": NaN,
+      "fk_cluster_ks": NaN,
+      "llr_pow_minus_exp": NaN,
+      "n_clusters": 0.0
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+rule,g_iso,n_nodes_iso,isomorphic_rand_vs_oldest,isomorphic_rand_vs_newest,all_schedules_isomorphic
+C01_pure_edge_bisect,4,64,True,True,True
+C04_pure_diamond,2,44,True,True,True
+C05_pure_edge_triangle,3,56,True,True,True

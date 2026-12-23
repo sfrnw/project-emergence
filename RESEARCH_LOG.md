@@ -24,3 +24,23 @@
 
 - **15:26–15:38 UTC** — Activated NVIDIA RTX A500 GPU via CuPy (`CUPY_ACCELERATORS=""` bypasses Windows MAX_PATH on CUB CCCL headers), ran EXP-002c on GPU up to $N=6146$ in 12.8s; executed EXP-008b (out-of-sample locality), EXP-001c (precision-matrix stitching + odd Wolff parity), EXP-006 (cross-substrate universality), EXP-007 (persistent objects), and proved the Symmetric-Binary Metric Theorem (`mathematics/proofs/symmetric_binary_correlation_metric_theorem.md`). 42/42 `pytest` tests passing.
 - **15:46 UTC** — Independent Session 3 Role 6 + Role 7 audit (`reports/negative_results/adversarial_review_session3.md`) delivered decisive forensic catches: vetoed H015 refutation (fixed Wolff `cps=3` MCMC bug; `cps=60` restores `F1=1.000, rho_S=1.000` at $N=144$!), vetoed EXP-007 tracker (white noise hallucinated 188 mobile tracks), vetoed circular 2D face lists in EXP-002c (`C02`/`C03`), downgraded H17a to `[UNKNOWN]`, locked H016 `[REFUTED]`, and discovered `Bern(2/3)` asymmetric AND-collider counterexample breaking `d_TV_ind` by 18.52%. Patched proof, generated Session 3 RU reports, committed locally, and immediately initiated Session 4 remediation.
+
+
+---
+
+## Session 3 & Session 4 Log (2026-12-23)
+
+### Session 3 (Commit `0315aca`, pushed to `origin/main`)
+- Installed `cupy-cuda12x` + CUDA 12 runtime DLLs in `.venv`; verified NVIDIA RTX A500 GPU sparse matmul with `CUPY_ACCELERATORS=""`.
+- Executed `EXP-001c`, `EXP-002c`, `EXP-006`, `EXP-007`, `EXP-008b`; proved Symmetric-Binary Metric Theorem (`mathematics\proofs\symmetric_binary_correlation_metric_theorem.md`).
+- Independent Role 6 audit (`reports\negative_results\adversarial_review_session3.md`) caught: (i) $O(1/N)$ Wolff thinning bug causing false-negative refutation of `H015`, (ii) exact `Bern(2/3)` asymmetric AND-collider counterexample breaking `d_TV_ind` by `5/27 = 18.52%`, (iii) 100% geometric circularity in `EXP-002c` `C02`/`C03` 2D face lists, (iv) white-noise hallucination (`188` fake gliders) in `EXP-007`, (v) geometric cluster contamination in `EXP-006`, and (vi) three evaluation bugs in `EXP-008b` while confirming `H016` `[REFUTED]`.
+
+### Session 4 (Remediation, Formal No-Go Proof, GPU Scaling & Independent Audit)
+- Patched `symmetric_binary_correlation_metric_theorem.md` Claim 2 proof and derived `mathematics\proofs\pure_edge_confluent_nogo_theorem.md` (patched with Role 6's Robertson–Seymour 2-sum treewidth & resistance bounds).
+- Executed `EXP-001d` (`H015` vindicated: `F1=0.998–1.000, rho_S=0.994–1.000` at $N=256$; `H009b` `Bern(2/3)` `d_TV_ind` violation `18.45%` vs theory `18.52%`).
+- Executed `EXP-002d` on RTX A500 GPU (`n_probes=512`): verified exact `nx.is_isomorphic = True` & `2*2^g` hub blowup on pure confluent `C01`/`C04`/`C05`, and `1.80–6.40` schedule dimension swings on non-circular multi-edge `R05`/`R07`/`W01`.
+- Executed `EXP-006b`: 2D Wolff Ising ($L=16..48$) reproduced exact $\gamma/\nu = 1.776 \pm 0.050$, $U_4 = 0.608\text{–}0.611$, disordered LLR `-0.0269`; 2D Noisy Majority under-scaled (`0.876`) due to Model-A critical slowing down.
+- Executed `EXP-007b`: white-noise-immune periodic ballistic tracker achieved `0.000` gliders across 120 null trials (`iid_white_noise_null`, `margolus_gas`, `random_bs_null`) vs `conway_life` (`0.55–0.60`) and `highlife` (`0.40–0.55`).
+- Executed `EXP-008c`: subcritical (`capacity=0.85`) OOS cross-entropy & partial-correlation plasticity refuted `H020` (`0/60` pass; universal Birkhoff–Sinkhorn dimerization collapse `k_eff=1.05..2.09`, beaten by `random_rewiring_ctrl`).
+- Independent Role 6 audit (`reports\negative_results\adversarial_review_session4.md`) accepted in full: vetoed `EXP-006b` Noisy Majority (`T_eff=4.9`), vetoed `EXP-007b` radius-8 perturbation survival (80–100% empty-point null), discovered cross-session `k==2` Critters bug in `reversible_ca.py`, and tightened `pure_edge_confluent_nogo_theorem.md` treewidth bound.
+- Upgraded Dashboard to v3 (`dashboard\app.py`), rebuilt KG, updated hypotheses/state/Russian reports, committed & pushed to GitHub (`origin/main`).
