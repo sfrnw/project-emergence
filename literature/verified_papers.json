@@ -1,0 +1,883 @@
+[
+  {
+    "key": "wolfram2020physics",
+    "domain": "A. Wolfram & Rewriting",
+    "title": "A Class of Models with the Potential to Represent Fundamental Physics",
+    "authors": [
+      "Wolfram Research, Inc.",
+      "Stephen Wolfram"
+    ],
+    "year": 2020,
+    "doi": "10.25088/ComplexSystems.29.2.107",
+    "arxiv": "2004.08210",
+    "venue": "Complex Systems",
+    "url": "https://doi.org/10.25088/complexsystems.29.2.107",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "Crossref",
+      "arXiv"
+    ],
+    "abstract": "A class of models intended to be as minimal and structureless as possible is introduced. Even in cases with simple rules, rich and complex behavior is found to emerge, and striking correspondences to some important core known features of fundamental physics are seen, suggesting the possibility that the models may provide a new approach to finding a fundamental theory of physics.",
+    "contribution": "Proposes hypergraph rewriting models with multiway systems and causal invariance as a discrete substrate for fundamental physics.",
+    "assumptions": "Discrete hypergraph substrate, local transformation rules, continuum limit via coarse-graining and observer slicing.",
+    "equations": "Hypergraph rewrite H -> H'; causal invariance (Church-Rosser / confluence on causal graphs).",
+    "methodology": "Rule enumeration, computational experiments on hypergraph growth, geodesic ball volume estimates.",
+    "limitations": "Lack of rigorous continuum limit proofs for general rules; difficulty reproducing quantum Bell violations without hidden assumptions.",
+    "reproduction_opp": "EXP-002: Test coordinate-free local graph rewriting rules for emergent dimensionality distributions."
+  },
+  {
+    "key": "gorard2020relativistic",
+    "domain": "A. Wolfram & Rewriting",
+    "title": "Some Relativistic and Gravitational Properties of the Wolfram Model",
+    "authors": [
+      "University of Cambridge",
+      "Jonathan Gorard"
+    ],
+    "year": 2020,
+    "doi": "10.25088/ComplexSystems.29.2.599",
+    "arxiv": "2004.14810",
+    "venue": "Complex Systems",
+    "url": "https://doi.org/10.25088/complexsystems.29.2.599",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "Crossref",
+      "arXiv"
+    ],
+    "abstract": "The Wolfram Model, which is a slight generalization of the model first introduced by Stephen Wolfram in A New Kind of Science (NKS), is a discrete spacetime formalism in which space is represented by a hypergraph whose dynamics are determined by abstract replacement operations on set systems, and in which the conformal structure of spacetime is represented by a causal graph. The purpose of this article is to present rigorous mathematical derivations of many key properties of such models in the continuum limit, as first discussed in NKS, including the fact that large classes of them obey discrete forms of both special and general relativity. First, we prove that causal invariance (namely, the requirement that all causal graphs be isomorphic, irrespective of the choice of hypergraph updating order) is equivalent to a discrete version of general covariance, with changes to the updating order corresponding to discrete gauge transformations. This fact then allows one to deduce a discrete analog of Lorentz covariance, and the resultant physical consequences of discrete Lorentz transformations. We also introduce discrete notions of Riemann and Ricci curvature for hypergraphs, and prove that the correction factor for the volume of a discrete spacetime cone in a causal graph corresponding to curved spacetime of fixed dimensionality is proportional to a timelike projection of the discrete spacetime Ricci tensor, subsequently using this fact (along with the assumption that the updating rules preserve the dimensionality of the causal graph in limiting cases) to prove that the most general set of constraints on the discrete spacetime Ricci tensor corresponds to a discrete form of the Einstein field equations.",
+    "contribution": "Argues that causal invariance corresponds to discrete general covariance and derives discrete Ricci curvature / Einstein-like conditions in hypergraph rewriting limits.",
+    "assumptions": "Existence of smooth Lorentzian manifold limit, finite asymptotic dimension, Ollivier-Ricci convergence, causal invariance.",
+    "equations": "V(r) ~ r^d (1 - (R/6(d+2)) r^2); discrete Ollivier-Ricci curvature projection along causal geodesics.",
+    "methodology": "Analytical continuum-limit arguments and discrete curvature analogs on Wolfram causal graphs.",
+    "limitations": "Continuum limit existence and manifold-likeness are assumed rather than proven for generic rewriting rules; subject to ongoing peer scrutiny.",
+    "reproduction_opp": "EXP-002 & EXP-005: Measure volume-growth dimension and Ollivier-Ricci curvature on generated graphs."
+  },
+  {
+    "key": "aaronson2002nks",
+    "domain": "A. Wolfram & Rewriting (Critical)",
+    "title": "Book Review: 'A New Kind of Science'",
+    "authors": [
+      "Scott Aaronson"
+    ],
+    "year": 2002,
+    "doi": null,
+    "arxiv": "quant-ph/0206089",
+    "venue": "arXiv preprint",
+    "url": "http://arxiv.org/abs/quant-ph/0206089v2",
+    "publication_status": "Preprint (arXiv)",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "arXiv"
+    ],
+    "abstract": "This is a critical review of the book 'A New Kind of Science' by Stephen Wolfram. We do not attempt a chapter-by-chapter evaluation, but instead focus on two areas: computational complexity and fundamental physics. In complexity, we address some of the questions Wolfram raises using standard techniques in theoretical computer science. In physics, we examine Wolfram's proposal for a deterministic model underlying quantum mechanics, with 'long-range threads' to connect entangled particles. We show that this proposal cannot be made compatible with both special relativity and Bell inequality violation.",
+    "contribution": "Critical review of Wolfram's A New Kind of Science showing incompatibilities between deterministic local-rule 'long-range threads' and Bell inequality + special relativity constraints.",
+    "assumptions": "Standard computational complexity theory, Bell's theorem, no-signaling.",
+    "equations": "CHSH Bell inequality bounds vs. local hidden-variable / deterministic CA constraints.",
+    "methodology": "Theoretical computer science and quantum foundations critique.",
+    "limitations": "Predates the 2020 multiway/branchial-space formulation, though core Bell/complexity objections remain relevant.",
+    "reproduction_opp": "Role 6 Skeptical Reviewer benchmark for testing hidden assumptions in discrete physics claims."
+  },
+  {
+    "key": "shannon1948mathematical",
+    "domain": "B. Information Theory",
+    "title": "A Mathematical Theory of Communication",
+    "authors": [
+      "C. E. Shannon"
+    ],
+    "year": 1948,
+    "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+    "arxiv": null,
+    "venue": "Bell System Technical Journal",
+    "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Bibliographic metadata verified via Crossref API",
+    "verified_sources": [
+      "Crossref"
+    ],
+    "abstract": "",
+    "contribution": "Foundational axiomatization of information entropy, mutual information, and channel capacity.",
+    "assumptions": "Discrete/continuous probabilistic sources with well-defined probability measures.",
+    "equations": "H(X) = -sum_x p(x) log p(x); I(X;Y) = H(X) - H(X|Y).",
+    "methodology": "Axiomatic mathematical derivation and coding theorems.",
+    "limitations": "Requires ensemble probability distributions; finite-sample plug-in estimators exhibit bias.",
+    "reproduction_opp": "EXP-001 & EXP-003: Exact and bias-corrected entropy and mutual information estimation."
+  },
+  {
+    "key": "meila2007comparing",
+    "domain": "B. Information Theory",
+    "title": "Comparing clusterings—an information based distance",
+    "authors": [
+      "Marina Meilă"
+    ],
+    "year": 2007,
+    "doi": "10.1016/j.jmva.2006.11.013",
+    "arxiv": null,
+    "venue": "Journal of Multivariate Analysis",
+    "url": "https://doi.org/10.1016/j.jmva.2006.11.013",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Bibliographic metadata verified via Crossref API",
+    "verified_sources": [
+      "Crossref"
+    ],
+    "abstract": "",
+    "contribution": "Proves that Variation of Information VI(X,Y) = H(X|Y) + H(Y|X) is a true metric on partitions / discrete random variables up to bijection.",
+    "assumptions": "Finite discrete probability spaces.",
+    "equations": "d_VI(X,Y) = H(X,Y) - I(X;Y) = H(X|Y) + H(Y|X); satisfies triangle inequality.",
+    "methodology": "Information-theoretic proof via chain rule and conditioning reduces entropy.",
+    "limitations": "Depends on marginal entropies H(X), H(Y) unless normalized (Rajski/NVI).",
+    "reproduction_opp": "EXP-001: Verify exact metricity of VI and NVI across empirical agent histories."
+  },
+  {
+    "key": "kraskov2005hierarchical",
+    "domain": "B. Information Theory",
+    "title": "Hierarchical clustering using mutual information",
+    "authors": [
+      "A Kraskov",
+      "H Stögbauer",
+      "R G Andrzejak",
+      "P Grassberger"
+    ],
+    "year": 2005,
+    "doi": "10.1209/epl/i2004-10483-y",
+    "arxiv": "q-bio/0311039",
+    "venue": "Europhysics Letters",
+    "url": "https://doi.org/10.1209/epl/i2004-10483-y",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "Crossref",
+      "arXiv"
+    ],
+    "abstract": "Motivation: Clustering is a frequently used concept in variety of bioinformatical applications. We present a new method for hierarchical clustering of data called mutual information clustering (MIC) algorithm. It uses mutual information (MI) as a similarity measure and exploits its grouping property: The MI between three objects X, Y, and Z is equal to the sum of the MI between X and Y, plus the MI between Z and the combined object (XY). Results: We use this both in the Shannon (probabilistic) version of information theory, where the \"objects\" are probability distributions represented by random samples, and in the Kolmogorov (algorithmic) version, where the \"objects\" are symbol sequences. We apply our method to the construction of mammal phylogenetic trees from mitochondrial DNA sequences and we reconstruct the fetal ECG from the output of independent components analysis (ICA) applied to the ECG of a pregnant woman. Availability: The programs for estimation of MI and for clustering (probabilistic version) are available at http://www.fz-juelich.de/nic/cs/software",
+    "contribution": "Establishes normalized mutual-information / Rajski metric D(X,Y) = 1 - I(X;Y)/H(X,Y) for hierarchical clustering from information-theoretic distances.",
+    "assumptions": "Well-estimated joint and marginal entropies.",
+    "equations": "d_NVI(X,Y) = 1 - I(X;Y)/H(X,Y) in [0, 1].",
+    "methodology": "Proof of metric axioms and clustering experiments on gene/financial/synthetic data.",
+    "limitations": "High sensitivity to estimator bias in small-sample regimes; concentrates near 1 for weakly coupled pairs.",
+    "reproduction_opp": "EXP-001: Benchmark NVI vs VI and correlation metrics on 7 graph families."
+  },
+  {
+    "key": "chow1968approximating",
+    "domain": "B. Information Theory",
+    "title": "Approximating discrete probability distributions with dependence trees",
+    "authors": [
+      "C. Chow",
+      "C. Liu"
+    ],
+    "year": 1968,
+    "doi": "10.1109/TIT.1968.1054142",
+    "arxiv": null,
+    "venue": "IEEE Transactions on Information Theory",
+    "url": "https://doi.org/10.1109/tit.1968.1054142",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Bibliographic metadata verified via Crossref API",
+    "verified_sources": [
+      "Crossref"
+    ],
+    "abstract": "",
+    "contribution": "Proves that the maximum-weight spanning tree using pairwise mutual information is the exact maximum-likelihood tree approximation to a joint distribution.",
+    "assumptions": "Joint distribution over discrete variables; tree-structured Markov field for exactness.",
+    "equations": "D_KL(P || P_tree) minimized by maximizing sum_{(i,j) in T} I(X_i; X_j).",
+    "methodology": "Information-theoretic derivation and Kruskal/Prim MST algorithm.",
+    "limitations": "Exact only on trees; misses cycles in lattices, small-world, and random graphs.",
+    "reproduction_opp": "EXP-001: Use Chow-Liu tree reconstruction as exact baseline on trees and compare on cyclic graphs."
+  },
+  {
+    "key": "santhanam2012information",
+    "domain": "B. Information Theory",
+    "title": "Information-Theoretic Limits of Selecting Binary Graphical Models in High Dimensions",
+    "authors": [
+      "Narayana P. Santhanam",
+      "Martin J. Wainwright"
+    ],
+    "year": 2012,
+    "doi": "10.1109/TIT.2012.2191659",
+    "arxiv": "0905.2639",
+    "venue": "IEEE Transactions on Information Theory",
+    "url": "https://doi.org/10.1109/tit.2012.2191659",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "Crossref",
+      "arXiv"
+    ],
+    "abstract": "The problem of graphical model selection is to correctly estimate the graph structure of a Markov random field given samples from the underlying distribution. We analyze the information-theoretic limitations of the problem of graph selection for binary Markov random fields under high-dimensional scaling, in which the graph size $p$ and the number of edges $k$, and/or the maximal node degree $d$ are allowed to increase to infinity as a function of the sample size $n$. For pairwise binary Markov random fields, we derive both necessary and sufficient conditions for correct graph selection over the class $\\mathcal{G}_{p,k}$ of graphs on $p$ vertices with at most $k$ edges, and over the class $\\mathcal{G}_{p,d}$ of graphs on $p$ vertices with maximum degree at most $d$. For the class $\\mathcal{G}_{p, k}$, we establish the existence of constants $c$ and $c'$ such that if $\\numobs < c k \\log p$, any method has error probability at least 1/2 uniformly over the family, and we demonstrate a graph decoder that succeeds with high probability uniformly over the family for sample sizes $\\numobs > c' k^2 \\log p$. Similarly, for the class $\\mathcal{G}_{p,d}$, we exhibit constants $c$ and $c'$ such that for $n < c d^2 \\log p$, any method fails with probability at least 1/2, and we demonstrate a graph decoder that succeeds with high probability for $n > c' d^3 \\log p$.",
+    "contribution": "Establishes information-theoretic lower and upper bounds on sample complexity for recovering Ising model graph structure from binary observations.",
+    "assumptions": "Pairwise binary Ising Markov random field with bounded degree d and coupling bounds.",
+    "equations": "Sample complexity scales exponentially in maximum neighborhood coupling width and logarithmically in N.",
+    "methodology": "Fano's inequality and minimax information-theoretic analysis.",
+    "limitations": "Assumes i.i.d. samples from equilibrium Gibbs distribution; time-correlated MCMC samples increase required T.",
+    "reproduction_opp": "EXP-001: Tests sample-size T and coupling beta phase boundaries for geometry/graph recovery (Role 7 prior art!)."
+  },
+  {
+    "key": "bresler2015efficiently",
+    "domain": "B. Information Theory",
+    "title": "Efficiently Learning Ising Models on Arbitrary Graphs",
+    "authors": [
+      "Guy Bresler"
+    ],
+    "year": 2015,
+    "doi": "10.1145/2746539.2746631",
+    "arxiv": "1411.6156",
+    "venue": "Proceedings of the forty-seventh annual ACM symposium on Theory of Computing",
+    "url": "https://doi.org/10.1145/2746539.2746631",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "Crossref",
+      "arXiv"
+    ],
+    "abstract": "We consider the problem of reconstructing the graph underlying an Ising model from i.i.d. samples. Over the last fifteen years this problem has been of significant interest in the statistics, machine learning, and statistical physics communities, and much of the effort has been directed towards finding algorithms with low computational cost for various restricted classes of models. Nevertheless, for learning Ising models on general graphs with $p$ nodes of degree at most $d$, it is not known whether or not it is possible to improve upon the $p^{d}$ computation needed to exhaustively search over all possible neighborhoods for each node. In this paper we show that a simple greedy procedure allows to learn the structure of an Ising model on an arbitrary bounded-degree graph in time on the order of $p^2$. We make no assumptions on the parameters except what is necessary for identifiability of the model, and in particular the results hold at low-temperatures as well as for highly non-uniform models. The proof rests on a new structural property of Ising models: we show that for any node there exists at least one neighbor with which it has a high mutual information. This structural property may be of independent interest.",
+    "contribution": "Provides a greedy conditional-mutual-information algorithm recovering arbitrary bounded-degree Ising graphs in polynomial time across all temperatures.",
+    "assumptions": "Bounded-degree Ising graphical model with bounded coupling strengths.",
+    "equations": "Greedy neighborhood selection via empirical conditional mutual information.",
+    "methodology": "Theoretical computer science proof of polynomial sample/time complexity.",
+    "limitations": "Requires conditioning on candidate neighborhoods; pairwise MI alone fails in strong-coupling / high-degree regimes.",
+    "reproduction_opp": "EXP-001: Directly explains why pairwise distances struggle on hubs/dense graphs vs sparse trees."
+  },
+  {
+    "key": "tishby2000information",
+    "domain": "B. Information Theory",
+    "title": "The information bottleneck method",
+    "authors": [
+      "Naftali Tishby",
+      "Fernando C. Pereira",
+      "William Bialek"
+    ],
+    "year": 2000,
+    "doi": null,
+    "arxiv": "physics/0004057",
+    "venue": "arXiv preprint",
+    "url": "http://arxiv.org/abs/physics/0004057v1",
+    "publication_status": "Preprint (arXiv)",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "arXiv"
+    ],
+    "abstract": "We define the relevant information in a signal $x\\in X$ as being the information that this signal provides about another signal $y\\in \\Y$. Examples include the information that face images provide about the names of the people portrayed, or the information that speech sounds provide about the words spoken. Understanding the signal $x$ requires more than just predicting $y$, it also requires specifying which features of $\\X$ play a role in the prediction. We formalize this problem as that of finding a short code for $\\X$ that preserves the maximum information about $\\Y$. That is, we squeeze the information that $\\X$ provides about $\\Y$ through a `bottleneck' formed by a limited set of codewords $\\tX$. This constrained optimization problem can be seen as a generalization of rate distortion theory in which the distortion measure $d(x,\\x)$ emerges from the joint statistics of $\\X$ and $\\Y$. This approach yields an exact set of self consistent equations for the coding rules $X \\to \\tX$ and $\\tX \\to \\Y$. Solutions to these equations can be found by a convergent re-estimation method that generalizes the Blahut-Arimoto algorithm. Our variational principle provides a surprisingly rich framework for discussing a variety of problems in signal processing and learning, as will be described in detail elsewhere.",
+    "contribution": "Introduces the Information Bottleneck variational principle balancing compression I(X;T) against predictive relevance I(T;Y).",
+    "assumptions": "Joint distribution P(X,Y) and Markov compression T - X - Y.",
+    "equations": "min_{p(t|x)} I(X;T) - beta I(T;Y).",
+    "methodology": "Variational calculus and Blahut-Arimoto iterative algorithm.",
+    "limitations": "Non-convex optimization; continuous-variable IB faces pathologies without noise regularization.",
+    "reproduction_opp": "EXP-004: Theoretical framework for bounded-memory observers constructing effective macroscopic laws."
+  },
+  {
+    "key": "amari1998natural",
+    "domain": "B. Information Theory",
+    "title": "Natural Gradient Works Efficiently in Learning",
+    "authors": [
+      "Shun-ichi Amari"
+    ],
+    "year": 1998,
+    "doi": "10.1162/089976698300017746",
+    "arxiv": null,
+    "venue": "Neural Computation",
+    "url": "https://doi.org/10.1162/089976698300017746",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Bibliographic metadata verified via Crossref API",
+    "verified_sources": [
+      "Crossref"
+    ],
+    "abstract": "",
+    "contribution": "Formulates information geometry on statistical manifolds via the Fisher information Riemannian metric and natural gradient.",
+    "assumptions": "Smooth parametric family of probability distributions p(x; theta).",
+    "equations": "g_{ij}(theta) = E[d_i log p * d_j log p].",
+    "methodology": "Differential geometry of statistical manifolds.",
+    "limitations": "Requires smooth parametric model; discrete non-parametric graphs need discrete analogs.",
+    "reproduction_opp": "EXP-001 & EXP-005: Conceptual baseline separating Fisher-Rao geometry from pairwise empirical distances."
+  },
+  {
+    "key": "jacobson1995thermodynamics",
+    "domain": "C. Emergent Spacetime",
+    "title": "Thermodynamics of Spacetime: The Einstein Equation of State",
+    "authors": [
+      "Ted Jacobson"
+    ],
+    "year": 1995,
+    "doi": "10.1103/PhysRevLett.75.1260",
+    "arxiv": "gr-qc/9504004",
+    "venue": "Physical Review Letters",
+    "url": "https://doi.org/10.1103/physrevlett.75.1260",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "Crossref",
+      "arXiv"
+    ],
+    "abstract": "The Einstein equation is derived from the proportionality of entropy and horizon area together with the fundamental relation $δQ=TdS$ connecting heat, entropy, and temperature. The key idea is to demand that this relation hold for all the local Rindler causal horizons through each spacetime point, with $δQ$ and $T$ interpreted as the energy flux and Unruh temperature seen by an accelerated observer just inside the horizon. This requires that gravitational lensing by matter energy distorts the causal structure of spacetime in just such a way that the Einstein equation holds. Viewed in this way, the Einstein equation is an equation of state. This perspective suggests that it may be no more appropriate to canonically quantize the Einstein equation than it would be to quantize the wave equation for sound in air.",
+    "contribution": "Derives Einstein's field equations as a thermodynamic equation of state from delta Q = T dS applied to local Rindler causal horizons.",
+    "assumptions": "Local Lorentz invariance, Unruh temperature, area proportionality of horizon entropy S = eta A.",
+    "equations": "delta Q = T dS => R_{ab} - (1/2) R g_{ab} + Lambda g_{ab} = (2 pi / (hbar eta)) T_{ab}.",
+    "methodology": "Raychaudhuri equation combined with Clausius relation on null surfaces.",
+    "limitations": "Assumes pre-existing smooth Lorentzian manifold and horizon area-entropy proportionality; does not derive microscopic degrees of freedom.",
+    "reproduction_opp": "Theoretical reference for testing whether macroscopic thermodynamic relations emerge in EXP-003/005."
+  },
+  {
+    "key": "ryu2006holographic",
+    "domain": "C. Emergent Spacetime",
+    "title": "Holographic Derivation of Entanglement Entropy from the anti–de Sitter Space/Conformal Field Theory Correspondence",
+    "authors": [
+      "Shinsei Ryu",
+      "Tadashi Takayanagi"
+    ],
+    "year": 2006,
+    "doi": "10.1103/PhysRevLett.96.181602",
+    "arxiv": "hep-th/0603001",
+    "venue": "Physical Review Letters",
+    "url": "https://doi.org/10.1103/physrevlett.96.181602",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "Crossref",
+      "arXiv"
+    ],
+    "abstract": "A holographic derivation of the entanglement entropy in quantum (conformal) field theories is proposed from AdS/CFT correspondence. We argue that the entanglement entropy in d+1 dimensional conformal field theories can be obtained from the area of d dimensional minimal surfaces in AdS_{d+2}, analogous to the Bekenstein-Hawking formula for black hole entropy. We show that our proposal perfectly reproduces the correct entanglement entropy in 2D CFT when applied to AdS_3. We also compare the entropy computed in AdS_5 \\times S^5 with that of the free N=4 super Yang-Mills.",
+    "contribution": "Proposes the holographic entanglement entropy formula linking CFT entanglement entropy to minimal surface area in dual AdS spacetime.",
+    "assumptions": "Static holographic CFT with classical Einstein gravity AdS dual (large-N, strong coupling).",
+    "equations": "S_A = Area(gamma_A) / (4 G_N).",
+    "methodology": "AdS/CFT correspondence and replica trick checks in AdS_3/CFT_2.",
+    "limitations": "Valid only for holographic quantum states, not generic classical Markov networks (strictly [ANALOGY] in EXP-001).",
+    "reproduction_opp": "Boundary check preventing unwarranted conflation of classical MI with holographic area laws."
+  },
+  {
+    "key": "vanraamsdonk2010building",
+    "domain": "C. Emergent Spacetime",
+    "title": "Building up spacetime with quantum entanglement",
+    "authors": [
+      "Mark Van Raamsdonk"
+    ],
+    "year": 2010,
+    "doi": "10.1007/s10714-010-1034-0",
+    "arxiv": "1005.3035",
+    "venue": "General Relativity and Gravitation",
+    "url": "https://doi.org/10.1007/s10714-010-1034-0",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "Crossref",
+      "arXiv"
+    ],
+    "abstract": "In this essay based on 0907.2939, we argue that the emergence of classically connected spacetimes is intimately related to the quantum entanglement of degrees of freedom in a non-perturbative description of quantum gravity. Disentangling the degrees of freedom associated with two regions of spacetime results in these regions pulling apart and pinching off from each other in a way that can be quantified by standard measures of entanglement.",
+    "contribution": "Argues via AdS/CFT and mutual information bounds that reducing quantum entanglement between boundary regions disconnects and stretches the dual bulk spacetime.",
+    "assumptions": "AdS/CFT duality, Ryu-Takayanagi formula, correlation-geodesic length relation.",
+    "equations": "I(A:B) >= ( <O_A O_B> - <O_A><O_B> )^2 / (2 ||O_A||^2 ||O_B||^2 ); C ~ exp(-m L).",
+    "methodology": "Conceptual/thought-experiment synthesis of holographic entanglement results.",
+    "limitations": "Relies on holographic quantum duality; classical mutual information scaling is an analogy, not proof of quantum gravity.",
+    "reproduction_opp": "EXP-001: Tests the classical analog of whether mutual information decay recovers metric geodesic length."
+  },
+  {
+    "key": "swingle2012entanglement",
+    "domain": "C. Emergent Spacetime",
+    "title": "Entanglement renormalization and holography",
+    "authors": [
+      "Brian Swingle"
+    ],
+    "year": 2012,
+    "doi": "10.1103/PhysRevD.86.065007",
+    "arxiv": "0905.1317",
+    "venue": "Physical Review D",
+    "url": "https://doi.org/10.1103/physrevd.86.065007",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "Crossref",
+      "arXiv"
+    ],
+    "abstract": "I show how recent progress in real space renormalization group methods can be used to define a generalized notion of holography inspired by holographic dualities in quantum gravity. The generalization is based upon organizing information in a quantum state in terms of scale and defining a higher dimensional geometry from this structure. While states with a finite correlation length typically give simple geometries, the state at a quantum critical point gives a discrete version of anti de Sitter space. Some finite temperature quantum states include black hole-like objects. The gross features of equal time correlation functions are also reproduced in this geometric framework. The relationship between this framework and better understood versions of holography is discussed.",
+    "contribution": "Connects the Multi-scale Entanglement Renormalization Ansatz (MERA) tensor network to discrete hyperbolic (AdS-like) geometry.",
+    "assumptions": "Scale-invariant quantum critical ground states representable by MERA.",
+    "equations": "Entanglement entropy bounded by minimal cut through MERA graph.",
+    "methodology": "Tensor-network renormalization and geometric graph-cut analysis.",
+    "limitations": "Discrete MERA only captures coarse hyperbolic features; lacks sub-AdS locality and Lorentzian dynamics.",
+    "reproduction_opp": "RQ07: Reference model for hierarchical trees and discrete hyperbolic geometry."
+  },
+  {
+    "key": "bombelli1987spacetime",
+    "domain": "C. Emergent Spacetime",
+    "title": "Space-time as a causal set",
+    "authors": [
+      "Luca Bombelli",
+      "Joohan Lee",
+      "David Meyer",
+      "Rafael D. Sorkin"
+    ],
+    "year": 1987,
+    "doi": "10.1103/PhysRevLett.59.521",
+    "arxiv": null,
+    "venue": "Physical Review Letters",
+    "url": "https://doi.org/10.1103/physrevlett.59.521",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Bibliographic metadata verified via Crossref API",
+    "verified_sources": [
+      "Crossref"
+    ],
+    "abstract": "",
+    "contribution": "Introduces Causal Set Theory, proposing that spacetime is fundamentally a locally finite partially ordered set whose order encodes causal structure and cardinality encodes volume.",
+    "assumptions": "Lorentzian manifold approximability via Poisson sprinkling; local finiteness.",
+    "equations": "Order + Number = Geometry (Malament theorem + Poisson volume scaling).",
+    "methodology": "Lorentzian geometry and random partial-order analysis.",
+    "limitations": "Dynamics of causal set growth and emergence of 4D manifold-like sets (avoiding Kleitman-Rothschild 3-layer posets) remain open.",
+    "reproduction_opp": "EXP-002: Analogous problem of whether local rewriting avoids generic pathological (exponential/Kleitman-Rothschild-like) graphs."
+  },
+  {
+    "key": "ambjorn2005spectral",
+    "domain": "C. Emergent Spacetime",
+    "title": "The Spectral Dimension of the Universe is Scale Dependent",
+    "authors": [
+      "J. Ambjørn",
+      "J. Jurkiewicz",
+      "R. Loll"
+    ],
+    "year": 2005,
+    "doi": "10.1103/PhysRevLett.95.171301",
+    "arxiv": "hep-th/0505113",
+    "venue": "Physical Review Letters",
+    "url": "https://doi.org/10.1103/physrevlett.95.171301",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "Crossref",
+      "arXiv"
+    ],
+    "abstract": "We measure the spectral dimension of universes emerging from nonperturbative quantum gravity, defined through state sums of causal triangulated geometries. While four-dimensional on large scales, the quantum universe appears two-dimensional at short distances. We conclude that quantum gravity may be \"self-renormalizing\" at the Planck scale, by virtue of a mechanism of dynamical dimensional reduction.",
+    "contribution": "Discovers scale-dependent spectral dimension flow in Causal Dynamical Triangulations (CDT), flowing from d_S ~ 4 at large diffusion times to d_S ~ 2 at short scales.",
+    "assumptions": "Lorentzian triangulated path integral with causal foliation.",
+    "equations": "d_S(sigma) = -2 d log P(sigma) / d log sigma.",
+    "methodology": "Monte Carlo simulations of 4D CDT ensembles and diffusion return probability measurements.",
+    "limitations": "Depends on foliation choice and coupling phase (de Sitter phase vs branched polymer/crumpled phases).",
+    "reproduction_opp": "EXP-002: Direct methodological template for measuring scale-dependent spectral dimension d_S(t) on discrete graphs."
+  },
+  {
+    "key": "konopka2008quantum",
+    "domain": "C. Emergent Spacetime",
+    "title": "Quantum graphity: A model of emergent locality",
+    "authors": [
+      "Tomasz Konopka",
+      "Fotini Markopoulou",
+      "Simone Severini"
+    ],
+    "year": 2008,
+    "doi": "10.1103/PhysRevD.77.104029",
+    "arxiv": "0801.0861",
+    "venue": "Physical Review D",
+    "url": "https://doi.org/10.1103/physrevd.77.104029",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "Crossref",
+      "arXiv"
+    ],
+    "abstract": "Quantum graphity is a background independent model for emergent locality, spatial geometry and matter. The states of the system correspond to dynamical graphs on N vertices. At high energy, the graph describing the system is highly connected and the physics is invariant under the full symmetric group acting on the vertices. We present evidence that the model also has a low-energy phase in which the graph describing the system breaks permutation symmetry and appears to be ordered, low-dimensional and local. Consideration of the free energy associated with the dominant terms in the dynamics shows that this low-energy state is thermodynamically stable under local perturbations. The model can also give rise to an emergent U(1) gauge theory in the ground state by the string-net condensation mechanism of Levin and Wen. We also reformulate the model in graph-theoretic terms and compare its dynamics to some common graph processes.",
+    "contribution": "Introduces Quantum Graphity, a spin-like Hamiltonian model on dynamical graphs where low-temperature phases seek to condense into local low-dimensional lattices.",
+    "assumptions": "Graph-edge Hilbert space with engineered Hamiltonian penalizing high valence and non-local loops.",
+    "equations": "H = H_V + H_L + H_hop (valence and loop terms favoring 2D/3D graphs).",
+    "methodology": "Analytical energy-landscape arguments and statistical mechanics of dynamical graphs.",
+    "limitations": "Locality and low valence are explicitly favored by hand-tuned Hamiltonian terms (classic circularity risk!).",
+    "reproduction_opp": "EXP-008 & Role 6 check: Demonstrates how easily locality can be accidentally hard-coded into update rules."
+  },
+  {
+    "key": "cao2017space",
+    "domain": "C. Emergent Spacetime",
+    "title": "Space from Hilbert space: Recovering geometry from bulk entanglement",
+    "authors": [
+      "ChunJun Cao",
+      "Sean M. Carroll",
+      "Spyridon Michalakis"
+    ],
+    "year": 2017,
+    "doi": "10.1103/PhysRevD.95.024031",
+    "arxiv": "1606.08444",
+    "venue": "Physical Review D",
+    "url": "https://doi.org/10.1103/physrevd.95.024031",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "Crossref",
+      "arXiv"
+    ],
+    "abstract": "We examine how to construct a spatial manifold and its geometry from the entanglement structure of an abstract quantum state in Hilbert space. Given a decomposition of Hilbert space $\\mathcal{H}$ into a tensor product of factors, we consider a class of \"redundancy-constrained states\" in $\\mathcal{H}$ that generalize the area-law behavior for entanglement entropy usually found in condensed-matter systems with gapped local Hamiltonians. Using mutual information to define a distance measure on the graph, we employ classical multidimensional scaling to extract the best-fit spatial dimensionality of the emergent geometry. We then show that entanglement perturbations on such emergent geometries naturally give rise to local modifications of spatial curvature which obey a (spatial) analog of Einstein's equation. The Hilbert space corresponding to a region of flat space is finite-dimensional and scales as the volume, though the entropy (and the maximum change thereof) scales like the area of the boundary. A version of the ER=EPR conjecture is recovered, in that perturbations that entangle distant parts of the emergent geometry generate a configuration that may be considered as a highly quantum wormhole.",
+    "contribution": "Proposes reconstructing spatial geometry directly from quantum mutual information I(A:B) in Hilbert space via multidimensional scaling without assuming a background metric.",
+    "assumptions": "Redundancy-constrained quantum states obeying generalized area laws.",
+    "equations": "Phi(A,B) = -xi log(I(A:B) / I_0) followed by classical MDS.",
+    "methodology": "Mutual-information-to-distance mapping and MDS reconstruction tests on 1D/2D lattice states.",
+    "limitations": "Requires prior choice of decay map (-log I) and works best on states whose entanglement already follows a low-dimensional lattice!",
+    "reproduction_opp": "EXP-001: Directly reproduces and stress-tests the classical version of Cao-Carroll-Michalakis MDS reconstruction across non-lattice topologies!"
+  },
+  {
+    "key": "coifman2006diffusion",
+    "domain": "D. Mathematical Structures",
+    "title": "Diffusion maps",
+    "authors": [
+      "Ronald R. Coifman",
+      "Stéphane Lafon"
+    ],
+    "year": 2006,
+    "doi": "10.1016/j.acha.2006.04.006",
+    "arxiv": null,
+    "venue": "Applied and Computational Harmonic Analysis",
+    "url": "https://doi.org/10.1016/j.acha.2006.04.006",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Bibliographic metadata verified via Crossref API",
+    "verified_sources": [
+      "Crossref"
+    ],
+    "abstract": "",
+    "contribution": "Develops Diffusion Maps and diffusion distance, proving that Markov chain powers recover intrinsic Riemannian manifold geometry from graph affinities.",
+    "assumptions": "Points sampled from a smooth manifold with local affinity kernel.",
+    "equations": "D_t^2(x,y) = sum_l lambda_l^{2t} (psi_l(x) - psi_l(y))^2.",
+    "methodology": "Spectral graph theory and Fokker-Planck / Laplace-Beltrami convergence proofs.",
+    "limitations": "Requires localized kernel affinities; degrades on expander/small-world graphs without manifold structure.",
+    "reproduction_opp": "EXP-001: Exact reference implementation of graph diffusion distance."
+  },
+  {
+    "key": "ollivier2009ricci",
+    "domain": "D. Mathematical Structures",
+    "title": "Ricci curvature of Markov chains on metric spaces",
+    "authors": [
+      "Yann Ollivier"
+    ],
+    "year": 2009,
+    "doi": "10.1016/j.jfa.2008.11.001",
+    "arxiv": "math/0701886",
+    "venue": "Journal of Functional Analysis",
+    "url": "https://doi.org/10.1016/j.jfa.2008.11.001",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "Crossref",
+      "arXiv"
+    ],
+    "abstract": "We define the Ricci curvature of Markov chains on metric spaces as a local contraction coefficient of the random walk acting on the space of probability measures equipped with a Wasserstein transportation distance. For Brownian motion on a Riemannian manifold this gives back the value of Ricci curvature of a tangent vector. Examples of positively curved spaces for this definition include the discrete cube and discrete versions of the Ornstein--Uhlenbeck process. Moreover this generalization is consistent with the Bakry--Émery Ricci curvature for Brownian motion with a drift on a Riemannian manifold. Positive Ricci curvature is easily shown to imply a spectral gap, a Lévy--Gromov-like Gaussian concentration theorem and a kind of modified logarithmic Sobolev inequality. These bounds are sharp in several interesting examples.",
+    "contribution": "Defines coarse Ricci curvature for Markov chains on metric spaces and graphs using 1-Wasserstein optimal transport distance.",
+    "assumptions": "Metric space (X, d) equipped with Markov transition kernel m_x.",
+    "equations": "kappa(x, y) = 1 - W_1(m_x, m_y) / d(x, y).",
+    "methodology": "Optimal transport theory and concentration-of-measure inequalities.",
+    "limitations": "Sensitive to idleness parameter alpha and local graph clustering; not automatically a gravitational curvature.",
+    "reproduction_opp": "EXP-005: Primary discrete curvature estimator."
+  },
+  {
+    "key": "vanderhoorn2021ollivier",
+    "domain": "D. Mathematical Structures",
+    "title": "Ollivier-Ricci curvature convergence in random geometric graphs",
+    "authors": [
+      "Pim van der Hoorn",
+      "William J. Cunningham",
+      "Gabor Lippner",
+      "Carlo Trugenberger",
+      "Dmitri Krioukov"
+    ],
+    "year": 2021,
+    "doi": "10.1103/PhysRevResearch.3.013211",
+    "arxiv": "2008.01209",
+    "venue": "Physical Review Research",
+    "url": "https://doi.org/10.1103/physrevresearch.3.013211",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "Crossref",
+      "arXiv"
+    ],
+    "abstract": "Connections between continuous and discrete worlds tend to be elusive. One example is curvature. Even though there exist numerous nonequivalent definitions of graph curvature, none is known to converge in any limit to any traditional definition of curvature of a Riemannian manifold. Here we show that Ollivier curvature of random geometric graphs in any Riemannian manifold converges in the continuum limit to Ricci curvature of the underlying manifold, but only if the definition of Ollivier graph curvature is properly generalized to apply to mesoscopic graph neighborhoods. This result establishes the first rigorous link between a definition of curvature applicable to networks and a traditional definition of curvature of smooth spaces.",
+    "contribution": "Proves rigorous convergence of Ollivier-Ricci curvature on random geometric graphs to the classical Ricci curvature of the underlying Riemannian manifold.",
+    "assumptions": "Poisson point process on smooth Riemannian manifold with specific mesoscopic connection/ball scaling radii.",
+    "equations": "kappa_G(x,y) / delta^2 -> c * Ric(v, v) as N -> infinity under matched scaling.",
+    "methodology": "Probabilistic geometry and numerical verification on constant-curvature manifolds.",
+    "limitations": "Convergence fails outside strict mesoscopic scaling windows and does not hold for arbitrary non-geometric combinatorial graphs.",
+    "reproduction_opp": "EXP-005 & Role 6 check: Establishes strict conditions required before interpreting graph curvature geometrically."
+  },
+  {
+    "key": "gubser2017padic",
+    "domain": "D. Mathematical Structures",
+    "title": "p-Adic AdS/CFT",
+    "authors": [
+      "Steven S. Gubser",
+      "Johannes Knaute",
+      "Sarthak Parikh",
+      "Andreas Samberg",
+      "Przemek Witaszczyk"
+    ],
+    "year": 2017,
+    "doi": "10.1007/s00220-016-2813-6",
+    "arxiv": "1605.01061",
+    "venue": "Communications in Mathematical Physics",
+    "url": "https://doi.org/10.1007/s00220-016-2813-6",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "Crossref",
+      "arXiv"
+    ],
+    "abstract": "We construct a $p$-adic analog to AdS/CFT, where an unramified extension of the $p$-adic numbers replaces Euclidean space as the boundary and a version of the Bruhat-Tits tree replaces the bulk. Correlation functions are computed in the simple case of a single massive scalar in the bulk, with results that are strikingly similar to ordinary holographic correlation functions when expressed in terms of local zeta functions. We give some brief discussion of the geometry of $p$-adic chordal distance and of Wilson loops. Our presentation includes an introduction to $p$-adic numbers.",
+    "contribution": "Formulates p-adic AdS/CFT on the Bruhat-Tits tree, connecting ultrametric hierarchical boundary correlations to discrete tree bulk dynamics.",
+    "assumptions": "p-adic field Q_p boundary and (p+1)-regular Bruhat-Tits tree bulk.",
+    "equations": "Bulk scalar Green's function on Bruhat-Tits tree reproduces ultrametric power-law boundary correlators.",
+    "methodology": "Exact discrete harmonic analysis on regular trees.",
+    "limitations": "Ultrametric bulk lacks standard Archimedian rotational symmetry and continuum graviton dynamics.",
+    "reproduction_opp": "EXP-001 (Tree family) & RQ07: Benchmarks hierarchical/tree correlation geometry."
+  },
+  {
+    "key": "connes1996gravity",
+    "domain": "D. Mathematical Structures",
+    "title": "Gravity coupled with matter and the foundation of non-commutative geometry",
+    "authors": [
+      "Alain Connes"
+    ],
+    "year": 1996,
+    "doi": "10.1007/BF02506388",
+    "arxiv": "hep-th/9603053",
+    "venue": "Communications in Mathematical Physics",
+    "url": "https://doi.org/10.1007/bf02506388",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "Crossref",
+      "arXiv"
+    ],
+    "abstract": "We first exhibit in the commutative case the simple algebraic relations between the algebra of functions on a manifold and its infinitesimal length element $ds$. Its unitary representations correspond to Riemannian metrics and Spin structure while $ds$ is the Dirac propagator $ds = \\ts \\!\\!$---$\\!\\! \\ts = D^{-1}$ where $D$ is the Dirac operator. We extend these simple relations to the non commutative case using Tomita's involution $J$. We then write a spectral action, the trace of a function of the length element in Planck units, which when applied to the non commutative geometry of the Standard Model will be shown (in a joint work with Ali Chamseddine) to give the SM Lagrangian coupled to gravity. The internal fluctuations of the non commutative geometry are trivial in the commutative case but yield the full bosonic sector of SM with all correct quantum numbers in the slightly non commutative case. The group of local gauge transformations appears spontaneously as a normal subgroup of the diffeomorphism group.",
+    "contribution": "Shows how Riemannian metric distance can be recovered purely algebraically from a spectral triple (A, H, D) via the Connes distance formula.",
+    "assumptions": "Spectral triple satisfying noncommutative geometry axioms.",
+    "equations": "d(p, q) = sup { |f(p) - f(q)| : ||[D, f]|| <= 1 }.",
+    "methodology": "Operator algebras and spectral action principle.",
+    "limitations": "Requires constructing a Dirac operator D with appropriate commutator structure; finite discrete triples need careful design.",
+    "reproduction_opp": "Conceptual link between spectral operators (graph Laplacian in EXP-001/002) and emergent metric distance."
+  },
+  {
+    "key": "endres2003new",
+    "domain": "D. Mathematical Structures",
+    "title": "A new metric for probability distributions",
+    "authors": [
+      "D.M. Endres",
+      "J.E. Schindelin"
+    ],
+    "year": 2003,
+    "doi": "10.1109/TIT.2003.813506",
+    "arxiv": null,
+    "venue": "IEEE Transactions on Information Theory",
+    "url": "https://doi.org/10.1109/tit.2003.813506",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Bibliographic metadata verified via Crossref API",
+    "verified_sources": [
+      "Crossref"
+    ],
+    "abstract": "",
+    "contribution": "Proves that the square root of the Jensen-Shannon divergence is a true Hilbert-embeddable metric on probability distributions.",
+    "assumptions": "Discrete or continuous probability distributions.",
+    "equations": "d_JSD(P, Q) = sqrt( (1/2) D_KL(P || M) + (1/2) D_KL(Q || M) ), M = (P+Q)/2.",
+    "methodology": "Analytical proof of negative-type / isometric Hilbert space embedding.",
+    "limitations": "Symmetric and bounded; saturates quickly when supports have small overlap.",
+    "reproduction_opp": "EXP-001: Theoretical justification for d_JSD-prof metricity."
+  },
+  {
+    "key": "watts1998collective",
+    "domain": "E. Complex Systems",
+    "title": "Collective dynamics of ‘small-world’ networks",
+    "authors": [
+      "Duncan J. Watts",
+      "Steven H. Strogatz"
+    ],
+    "year": 1998,
+    "doi": "10.1038/30918",
+    "arxiv": null,
+    "venue": "Nature",
+    "url": "https://doi.org/10.1038/30918",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Bibliographic metadata verified via Crossref API",
+    "verified_sources": [
+      "Crossref"
+    ],
+    "abstract": "",
+    "contribution": "Introduces small-world networks interpolating between regular lattices and random graphs, showing dramatic diameter collapse at tiny rewiring probability p.",
+    "assumptions": "Ring lattice with random edge rewiring.",
+    "equations": "High clustering C(p) ~ C(0) alongside logarithmic path length L(p) ~ log N.",
+    "methodology": "Computational graph generation and empirical network comparisons.",
+    "limitations": "Shortcut edges destroy low-dimensional Euclidean metric structure despite preserving local clustering.",
+    "reproduction_opp": "EXP-001: Small-world graph family tests whether shortcuts corrupt or remain detectable in information geometry."
+  },
+  {
+    "key": "barabasi1999emergence",
+    "domain": "E. Complex Systems",
+    "title": "Emergence of Scaling in Random Networks",
+    "authors": [
+      "Albert-László Barabási",
+      "Réka Albert"
+    ],
+    "year": 1999,
+    "doi": "10.1126/science.286.5439.509",
+    "arxiv": "cond-mat/9910332",
+    "venue": "Science",
+    "url": "https://doi.org/10.1126/science.286.5439.509",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "Crossref",
+      "arXiv"
+    ],
+    "abstract": "Systems as diverse as genetic networks or the world wide web are best described as networks with complex topology. A common property of many large networks is that the vertex connectivities follow a scale-free power-law distribution. This feature is found to be a consequence of the two generic mechanisms that networks expand continuously by the addition of new vertices, and new vertices attach preferentially to already well connected sites. A model based on these two ingredients reproduces the observed stationary scale-free distributions, indicating that the development of large networks is governed by robust self-organizing phenomena that go beyond the particulars of the individual systems.",
+    "contribution": "Demonstrates preferential attachment generating scale-free degree distributions P(k) ~ k^{-3} with ultra-small diameters and hub nodes.",
+    "assumptions": "Growing network with linear preferential attachment.",
+    "equations": "P(k) ~ k^{-gamma}, gamma = 3.",
+    "methodology": "Mean-field continuum theory and growth simulations.",
+    "limitations": "Hub nodes act as global confounders for pairwise correlation metrics and local dimensionality.",
+    "reproduction_opp": "EXP-001: Scale-free family tests hub confounding in geometry reconstruction."
+  },
+  {
+    "key": "toffoli1990invertible",
+    "domain": "E. Complex Systems",
+    "title": "Invertible cellular automata: A review",
+    "authors": [
+      "Tommaso Toffoli",
+      "Norman H. Margolus"
+    ],
+    "year": 1990,
+    "doi": "10.1016/0167-2789(90)90185-R",
+    "arxiv": null,
+    "venue": "Physica D: Nonlinear Phenomena",
+    "url": "https://doi.org/10.1016/0167-2789(90)90185-r",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Bibliographic metadata verified via Crossref API",
+    "verified_sources": [
+      "Crossref"
+    ],
+    "abstract": "",
+    "contribution": "Systematically characterizes invertible (reversible) cellular automata including Margolus block partitioning and second-order reversible rules.",
+    "assumptions": "Discrete lattice state space with bijective global update map.",
+    "equations": "Bijective local block permutations guarantee exact microscopic reversibility and Liouville-like phase volume preservation.",
+    "methodology": "Automata theory and constructive block-CA design.",
+    "limitations": "Fixed background lattice coordinates.",
+    "reproduction_opp": "EXP-003: Direct blueprint for reversible microscopic dynamics testing emergent arrow of time."
+  },
+  {
+    "key": "newman2010networks",
+    "domain": "E. Complex Systems",
+    "title": "Networks",
+    "authors": [
+      "Mark Newman"
+    ],
+    "year": 2010,
+    "doi": "10.1093/acprof:oso/9780199206650.001.0001",
+    "arxiv": null,
+    "venue": "",
+    "url": "https://doi.org/10.1093/acprof:oso/9780199206650.001.0001",
+    "publication_status": "Preprint (arXiv)",
+    "review_depth": "Bibliographic metadata verified via Crossref API",
+    "verified_sources": [
+      "Crossref"
+    ],
+    "abstract": "",
+    "contribution": "Comprehensive mathematical treatise on network structure, random graphs, spectral properties, configuration models, and percolation.",
+    "assumptions": "Finite and asymptotic graph ensembles.",
+    "equations": "Configuration model, Laplacian spectra, random walk return times.",
+    "methodology": "Mathematical graph theory and statistical mechanics of networks.",
+    "limitations": "Classical static/mean-field focus.",
+    "reproduction_opp": "Standard reference for null models (degree-preserving randomization, ER, regular graphs) in EXP-001..008."
+  },
+  {
+    "key": "tegmark2008mathematical",
+    "domain": "F. Philosophy & Critical",
+    "title": "The Mathematical Universe",
+    "authors": [
+      "Max Tegmark"
+    ],
+    "year": 2008,
+    "doi": "10.1007/s10701-007-9186-9",
+    "arxiv": "0704.0646",
+    "venue": "Foundations of Physics",
+    "url": "https://doi.org/10.1007/s10701-007-9186-9",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Abstract + metadata verified via API",
+    "verified_sources": [
+      "Crossref",
+      "arXiv"
+    ],
+    "abstract": "I explore physics implications of the External Reality Hypothesis (ERH) that there exists an external physical reality completely independent of us humans. I argue that with a sufficiently broad definition of mathematics, it implies the Mathematical Universe Hypothesis (MUH) that our physical world is an abstract mathematical structure. I discuss various implications of the ERH and MUH, ranging from standard physics topics like symmetries, irreducible representations, units, free parameters, randomness and initial conditions to broader issues like consciousness, parallel universes and Godel incompleteness. I hypothesize that only computable and decidable (in Godel's sense) structures exist, which alleviates the cosmological measure problem and help explain why our physical laws appear so simple. I also comment on the intimate relation between mathematical structures, computations, simulations and physical systems.",
+    "contribution": "Articulates the Mathematical Universe Hypothesis (MUH) and Computable Universe Hypothesis, distinguishing external reality from observer-internal descriptions.",
+    "assumptions": "External Reality Hypothesis and radical mathematical Platonism.",
+    "equations": "Conceptual classification of formal systems and observer-selected structures.",
+    "methodology": "Philosophical and theoretical physics analysis.",
+    "limitations": "Largely unfalsifiable as a metaphysical thesis; useful only for framing observer-dependence questions.",
+    "reproduction_opp": "Conceptual framing for RQ06/RQ14 while keeping metaphysical claims strictly tagged [SPECULATION]."
+  },
+  {
+    "key": "oizumi2014phenomenology",
+    "domain": "F. Philosophy & Critical",
+    "title": "From the Phenomenology to the Mechanisms of Consciousness: Integrated Information Theory 3.0",
+    "authors": [
+      "Masafumi Oizumi",
+      "Larissa Albantakis",
+      "Giulio Tononi"
+    ],
+    "year": 2014,
+    "doi": "10.1371/journal.pcbi.1003588",
+    "arxiv": null,
+    "venue": "PLoS Computational Biology",
+    "url": "https://doi.org/10.1371/journal.pcbi.1003588",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Bibliographic metadata verified via Crossref API",
+    "verified_sources": [
+      "Crossref"
+    ],
+    "abstract": "",
+    "contribution": "Presents Integrated Information Theory (IIT 3.0) defining integrated information Phi via minimum information partitions of cause-effect repertoires.",
+    "assumptions": "Discrete Markovian elements with perturbation-defined interventional distributions.",
+    "equations": "Phi = min_{MIP} D_EMD(cause-effect structure || partitioned structure).",
+    "methodology": "Information-theoretic axioms and toy logic-gate models.",
+    "limitations": "Super-exponential computational intractability; vulnerable to Aaronson's expander-graph counterexample and empirical falsifiability critiques.",
+    "reproduction_opp": "Critical benchmark on pitfalls of equating scalar information metrics with physical/phenomenal properties."
+  },
+  {
+    "key": "mediano2022integrated",
+    "domain": "F. Philosophy & Critical",
+    "title": "The strength of weak integrated information theory",
+    "authors": [
+      "Pedro A.M. Mediano",
+      "Fernando E. Rosas",
+      "Daniel Bor",
+      "Anil K. Seth",
+      "Adam B. Barrett"
+    ],
+    "year": 2022,
+    "doi": "10.1016/j.tics.2022.04.008",
+    "arxiv": "2109.13186",
+    "venue": "Trends in Cognitive Sciences",
+    "url": "https://doi.org/10.1016/j.tics.2022.04.008",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Bibliographic metadata verified via Crossref API",
+    "verified_sources": [
+      "Crossref"
+    ],
+    "abstract": "",
+    "contribution": "Provides a balanced critical assessment of IIT, distinguishing empirical/weak information-integration measures from unfalsifiable metaphysical claims.",
+    "assumptions": "Statistical mechanics and information decomposition frameworks.",
+    "equations": "Comparison of Phi variants and partial information decomposition (PID).",
+    "methodology": "Critical theoretical and methodological review.",
+    "limitations": "Highlights ambiguity across competing integration measures.",
+    "reproduction_opp": "Reinforces Project Emergence epistemic rule: never equate an information measure with an unverified ontology."
+  },
+  {
+    "key": "crowther2021spacetime",
+    "domain": "F. Philosophy & Critical",
+    "title": "As below, so before: ‘synchronic’ and ‘diachronic’ conceptions of spacetime emergence",
+    "authors": [
+      "Karen Crowther"
+    ],
+    "year": 2021,
+    "doi": "10.1007/s11229-019-02521-1",
+    "arxiv": "1912.12065",
+    "venue": "Synthese",
+    "url": "https://doi.org/10.1007/s11229-019-02521-1",
+    "publication_status": "Peer-reviewed / Published",
+    "review_depth": "Bibliographic metadata verified via Crossref API",
+    "verified_sources": [
+      "Crossref"
+    ],
+    "abstract": "",
+    "contribution": "Analyzes what 'emergent spacetime' requires philosophically and physically, distinguishing mere formal correspondence from genuine physical derivation and highlighting empirical coherence challenges.",
+    "assumptions": "Philosophy of quantum gravity (CDT, causal sets, AdS/CFT, LQG).",
+    "equations": "Conceptual criteria for functional vs. reductive emergence of spacetime.",
+    "methodology": "Philosophy of physics analysis.",
+    "limitations": "Philosophical framework rather than concrete mathematical model.",
+    "reproduction_opp": "Directly informs Role 6 Skeptical Reviewer criteria for distinguishing genuine emergence from implicit encoding."
+  }
+]

@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "updated_utc": "2026-12-23T13:10:00Z",
+  "hypotheses": [
+    {
+      "id": "H001",
+      "title": "Empirical metricity separates proven information/correlation metrics from non-metric proxies",
+      "statement": "d_VI, d_NVI, d_JSD_prof, d_corr_euclid, and d_corr_sine exhibit zero triangle-inequality violations empirically, while d_corr_naive, d_TV_ind, and d_neglog_MI violate the triangle inequality on finite-sample agent histories.",
+      "linked_rqs": ["RQ01", "RQ10"],
+      "experiment": "EXP-001",
+      "status": "active",
+      "epistemic_tag": "HYPOTHESIS",
+      "scores": {
+        "novelty": 2,
+        "importance": 8,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 8,
+        "risk_of_triviality": 4
+      }
+    },
+    {
+      "id": "H002",
+      "title": "Pairwise statistical dependencies recover hidden interaction geometry above null controls",
+      "statement": "In the paramagnetic intermediate-coupling regime, observer distances recover hidden graph geodesic distance and edges significantly above shuffled-history and randomized-graph negative controls.",
+      "linked_rqs": ["RQ01", "RQ14"],
+      "experiment": "EXP-001",
+      "status": "active",
+      "epistemic_tag": "HYPOTHESIS",
+      "scores": {
+        "novelty": 3,
+        "importance": 9,
+        "falsifiability": 10,
+        "mathematical_clarity": 9,
+        "feasibility": 10,
+        "expected_info_gain": 8,
+        "risk_of_triviality": 6
+      }
+    },
+    {
+      "id": "H003",
+      "title": "Topology degradation and metricity-vs-geodesic-linearity tradeoff",
+      "statement": "Global geodesic recovery degrades sharply on small-diameter non-Euclidean graphs (ER, 4-regular, scale-free, small-world) and dynamic rewiring compared to 2D lattices and trees, and log-decay proxies trade triangle-inequality validity for higher geodesic linearity.",
+      "linked_rqs": ["RQ01", "RQ10", "RQ15"],
+      "experiment": "EXP-001",
+      "status": "active",
+      "epistemic_tag": "HYPOTHESIS",
+      "scores": {
+        "novelty": 6,
+        "importance": 9,
+        "falsifiability": 9,
+        "mathematical_clarity": 9,
+        "feasibility": 10,
+        "expected_info_gain": 9,
+        "risk_of_triviality": 3
+      }
+    },
+    {
+      "id": "H004",
+      "title": "Two-sided phase collapse of emergent information geometry",
+      "statement": "Information-theoretic geometry reconstruction collapses at both weak coupling (finite-sample noise floor) and strong coupling (ferromagnetic domain locking), restricting emergent geometry to a finite intermediate coupling window.",
+      "linked_rqs": ["RQ01", "RQ15"],
+      "experiment": "EXP-001",
+      "status": "active",
+      "epistemic_tag": "HYPOTHESIS",
+      "scores": {
+        "novelty": 5,
+        "importance": 9,
+        "falsifiability": 10,
+        "mathematical_clarity": 9,
+        "feasibility": 10,
+        "expected_info_gain": 9,
+        "risk_of_triviality": 3
+      }
+    },
+    {
+      "id": "H005",
+      "title": "Scarcity of stable low-dimensional manifolds in coordinate-free graph rewriting",
+      "statement": "Across diverse coordinate-free local graph rewriting rules, only a minority of rules produce consistent finite plateaus in both volume-growth dimension d_V(r) and spectral dimension d_S(t); generic rules collapse to 1D chains, exponential/tree-like growth, or scale-drifting fractals without preferential selection for d=3.",
+      "linked_rqs": ["RQ02", "RQ09", "RQ15"],
+      "experiment": "EXP-002",
+      "status": "active",
+      "epistemic_tag": "HYPOTHESIS",
+      "scores": {
+        "novelty": 7,
+        "importance": 9,
+        "falsifiability": 9,
+        "mathematical_clarity": 8,
+        "feasibility": 9,
+        "expected_info_gain": 9,
+        "risk_of_triviality": 3
+      }
+    }
+  ]
+}

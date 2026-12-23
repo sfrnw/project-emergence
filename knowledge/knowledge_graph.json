@@ -1,0 +1,768 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-23T13:11:14.828149+00:00",
+  "node_count": 76,
+  "edge_count": 17,
+  "nodes": [
+    {
+      "id": "concept:metric_space",
+      "type": "Concept",
+      "label": "Metric Space & Triangle Inequality",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "concept:variation_of_information",
+      "type": "Concept",
+      "label": "Variation of Information (VI / NVI)",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "concept:mutual_information",
+      "type": "Concept",
+      "label": "Mutual Information I(X;Y)",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "concept:diffusion_distance",
+      "type": "Concept",
+      "label": "Graph Diffusion Distance",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "concept:spectral_dimension",
+      "type": "Concept",
+      "label": "Spectral Dimension d_S(t)",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "concept:volume_growth_dimension",
+      "type": "Concept",
+      "label": "Volume-Growth (Hausdorff) Dimension d_V(r)",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "concept:ollivier_ricci",
+      "type": "Concept",
+      "label": "Ollivier-Ricci Graph Curvature",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "concept:causal_invariance",
+      "type": "Concept",
+      "label": "Causal Invariance",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "concept:emergent_geometry",
+      "type": "Concept",
+      "label": "Emergent Geometry from Information",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "concept:ising_structure_learning",
+      "type": "Concept",
+      "label": "Ising / Graphical Model Structure Learning",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "concept:phase_collapse",
+      "type": "Concept",
+      "label": "High-Noise & Frozen-Phase Geometric Collapse",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "theory:wolfram_physics",
+      "type": "Theory",
+      "label": "Wolfram Hypergraph Rewriting Model",
+      "epistemic_status": "SPECULATION"
+    },
+    {
+      "id": "theory:ads_cft_entanglement",
+      "type": "Theory",
+      "label": "Holographic Entanglement-Geometry (AdS/CFT)",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "theory:causal_sets",
+      "type": "Theory",
+      "label": "Causal Set Theory",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "theory:cdt",
+      "type": "Theory",
+      "label": "Causal Dynamical Triangulations (CDT)",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "theory:thermodynamic_gravity",
+      "type": "Theory",
+      "label": "Jacobson Thermodynamic Gravity",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "theory:padic_holography",
+      "type": "Theory",
+      "label": "p-Adic AdS/CFT (Bruhat-Tits Trees)",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "theory:iit",
+      "type": "Theory",
+      "label": "Integrated Information Theory (IIT)",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "researcher:shannon",
+      "type": "Researcher",
+      "label": "Claude E. Shannon",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "researcher:wolfram",
+      "type": "Researcher",
+      "label": "Stephen Wolfram",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "researcher:van_raamsdonk",
+      "type": "Researcher",
+      "label": "Mark Van Raamsdonk",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "researcher:jacobson",
+      "type": "Researcher",
+      "label": "Ted Jacobson",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "researcher:ollivier",
+      "type": "Researcher",
+      "label": "Yann Ollivier",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "researcher:aaronson",
+      "type": "Researcher",
+      "label": "Scott Aaronson",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "researcher:connes",
+      "type": "Researcher",
+      "label": "Alain Connes",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "eq:vi_metric",
+      "type": "Equation",
+      "label": "d_VI(X,Y) = H(X,Y) - I(X;Y)",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "eq:tree_ising_corr",
+      "type": "Equation",
+      "label": "rho(i,j) = tanh(beta)^d_T(i,j) on trees",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "eq:spectral_dim",
+      "type": "Equation",
+      "label": "d_S(t) = -2 d ln P(t) / d ln t",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "eq:ryu_takayanagi",
+      "type": "Equation",
+      "label": "S_A = Area(gamma_A) / (4 G_N)",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "eq:ollivier_ricci",
+      "type": "Equation",
+      "label": "kappa(x,y) = 1 - W_1(m_x, m_y) / d(x,y)",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "hyp:H001",
+      "type": "Hypothesis",
+      "label": "H001: Proven information/correlation metrics satisfy triangle inequality empirically while naive proxies fail",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "hyp:H002",
+      "type": "Hypothesis",
+      "label": "H002: Pairwise information distances recover hidden graph geometry above null controls in intermediate coupling",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "hyp:H003",
+      "type": "Hypothesis",
+      "label": "H003: Non-Euclidean topologies & dynamic rewiring degrade global geodesic recovery; log-decay proxies trade metricity for linearity",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "hyp:H004",
+      "type": "Hypothesis",
+      "label": "H004: Emergent geometry collapses in both weak-coupling noise and strong-coupling frozen regimes",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "hyp:H005",
+      "type": "Hypothesis",
+      "label": "H005: Generic local graph rewriting rarely yields stable low-dimensional plateaus across both d_V and d_S",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "exp:EXP-001",
+      "type": "Experiment",
+      "label": "EXP-001: Emergent Geometry from Information",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "exp:EXP-002",
+      "type": "Experiment",
+      "label": "EXP-002: Emergent Dimensionality in Graph Rewriting",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "cex:naive_corr_triangle",
+      "type": "Counterexample",
+      "label": "d(i,j) = 1 - |rho_ij| violates triangle inequality",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "cex:iit_expander",
+      "type": "Counterexample",
+      "label": "Aaronson expander-graph grid yields unbounded IIT Phi",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "rq:RQ01",
+      "type": "Open question",
+      "label": "RQ01: Distance function from statistical dependencies",
+      "epistemic_status": "UNKNOWN"
+    },
+    {
+      "id": "rq:RQ02",
+      "type": "Open question",
+      "label": "RQ02: Spatial dimensionality from graph rewriting",
+      "epistemic_status": "UNKNOWN"
+    },
+    {
+      "id": "rq:RQ14",
+      "type": "Open question",
+      "label": "RQ14: Internal observer geometry reconstruction",
+      "epistemic_status": "UNKNOWN"
+    },
+    {
+      "id": "rq:RQ15",
+      "type": "Open question",
+      "label": "RQ15: Conditions where the central hypothesis fails",
+      "epistemic_status": "UNKNOWN"
+    },
+    {
+      "id": "paper:wolfram2020physics",
+      "type": "Paper",
+      "label": "A Class of Models with the Potential to Represent Fundamental Physics (2020)",
+      "doi": "10.25088/ComplexSystems.29.2.107",
+      "arxiv": "2004.08210",
+      "domain": "A. Wolfram & Rewriting",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:gorard2020relativistic",
+      "type": "Paper",
+      "label": "Some Relativistic and Gravitational Properties of the Wolfram Model (2020)",
+      "doi": "10.25088/ComplexSystems.29.2.599",
+      "arxiv": "2004.14810",
+      "domain": "A. Wolfram & Rewriting",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:aaronson2002nks",
+      "type": "Paper",
+      "label": "Book Review: 'A New Kind of Science' (2002)",
+      "doi": null,
+      "arxiv": "quant-ph/0206089",
+      "domain": "A. Wolfram & Rewriting (Critical)",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:shannon1948mathematical",
+      "type": "Paper",
+      "label": "A Mathematical Theory of Communication (1948)",
+      "doi": "10.1002/j.1538-7305.1948.tb01338.x",
+      "arxiv": null,
+      "domain": "B. Information Theory",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:meila2007comparing",
+      "type": "Paper",
+      "label": "Comparing clusterings—an information based distance (2007)",
+      "doi": "10.1016/j.jmva.2006.11.013",
+      "arxiv": null,
+      "domain": "B. Information Theory",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:kraskov2005hierarchical",
+      "type": "Paper",
+      "label": "Hierarchical clustering using mutual information (2005)",
+      "doi": "10.1209/epl/i2004-10483-y",
+      "arxiv": "q-bio/0311039",
+      "domain": "B. Information Theory",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:chow1968approximating",
+      "type": "Paper",
+      "label": "Approximating discrete probability distributions with dependence trees (1968)",
+      "doi": "10.1109/TIT.1968.1054142",
+      "arxiv": null,
+      "domain": "B. Information Theory",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:santhanam2012information",
+      "type": "Paper",
+      "label": "Information-Theoretic Limits of Selecting Binary Graphical Models in High Dimensions (2012)",
+      "doi": "10.1109/TIT.2012.2191659",
+      "arxiv": "0905.2639",
+      "domain": "B. Information Theory",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:bresler2015efficiently",
+      "type": "Paper",
+      "label": "Efficiently Learning Ising Models on Arbitrary Graphs (2015)",
+      "doi": "10.1145/2746539.2746631",
+      "arxiv": "1411.6156",
+      "domain": "B. Information Theory",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:tishby2000information",
+      "type": "Paper",
+      "label": "The information bottleneck method (2000)",
+      "doi": null,
+      "arxiv": "physics/0004057",
+      "domain": "B. Information Theory",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:amari1998natural",
+      "type": "Paper",
+      "label": "Natural Gradient Works Efficiently in Learning (1998)",
+      "doi": "10.1162/089976698300017746",
+      "arxiv": null,
+      "domain": "B. Information Theory",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:jacobson1995thermodynamics",
+      "type": "Paper",
+      "label": "Thermodynamics of Spacetime: The Einstein Equation of State (1995)",
+      "doi": "10.1103/PhysRevLett.75.1260",
+      "arxiv": "gr-qc/9504004",
+      "domain": "C. Emergent Spacetime",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:ryu2006holographic",
+      "type": "Paper",
+      "label": "Holographic Derivation of Entanglement Entropy from the anti–de Sitter Space/Conformal Field Theory Correspondence (2006)",
+      "doi": "10.1103/PhysRevLett.96.181602",
+      "arxiv": "hep-th/0603001",
+      "domain": "C. Emergent Spacetime",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:vanraamsdonk2010building",
+      "type": "Paper",
+      "label": "Building up spacetime with quantum entanglement (2010)",
+      "doi": "10.1007/s10714-010-1034-0",
+      "arxiv": "1005.3035",
+      "domain": "C. Emergent Spacetime",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:swingle2012entanglement",
+      "type": "Paper",
+      "label": "Entanglement renormalization and holography (2012)",
+      "doi": "10.1103/PhysRevD.86.065007",
+      "arxiv": "0905.1317",
+      "domain": "C. Emergent Spacetime",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:bombelli1987spacetime",
+      "type": "Paper",
+      "label": "Space-time as a causal set (1987)",
+      "doi": "10.1103/PhysRevLett.59.521",
+      "arxiv": null,
+      "domain": "C. Emergent Spacetime",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:ambjorn2005spectral",
+      "type": "Paper",
+      "label": "The Spectral Dimension of the Universe is Scale Dependent (2005)",
+      "doi": "10.1103/PhysRevLett.95.171301",
+      "arxiv": "hep-th/0505113",
+      "domain": "C. Emergent Spacetime",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:konopka2008quantum",
+      "type": "Paper",
+      "label": "Quantum graphity: A model of emergent locality (2008)",
+      "doi": "10.1103/PhysRevD.77.104029",
+      "arxiv": "0801.0861",
+      "domain": "C. Emergent Spacetime",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:cao2017space",
+      "type": "Paper",
+      "label": "Space from Hilbert space: Recovering geometry from bulk entanglement (2017)",
+      "doi": "10.1103/PhysRevD.95.024031",
+      "arxiv": "1606.08444",
+      "domain": "C. Emergent Spacetime",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:coifman2006diffusion",
+      "type": "Paper",
+      "label": "Diffusion maps (2006)",
+      "doi": "10.1016/j.acha.2006.04.006",
+      "arxiv": null,
+      "domain": "D. Mathematical Structures",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:ollivier2009ricci",
+      "type": "Paper",
+      "label": "Ricci curvature of Markov chains on metric spaces (2009)",
+      "doi": "10.1016/j.jfa.2008.11.001",
+      "arxiv": "math/0701886",
+      "domain": "D. Mathematical Structures",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:vanderhoorn2021ollivier",
+      "type": "Paper",
+      "label": "Ollivier-Ricci curvature convergence in random geometric graphs (2021)",
+      "doi": "10.1103/PhysRevResearch.3.013211",
+      "arxiv": "2008.01209",
+      "domain": "D. Mathematical Structures",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:gubser2017padic",
+      "type": "Paper",
+      "label": "p-Adic AdS/CFT (2017)",
+      "doi": "10.1007/s00220-016-2813-6",
+      "arxiv": "1605.01061",
+      "domain": "D. Mathematical Structures",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:connes1996gravity",
+      "type": "Paper",
+      "label": "Gravity coupled with matter and the foundation of non-commutative geometry (1996)",
+      "doi": "10.1007/BF02506388",
+      "arxiv": "hep-th/9603053",
+      "domain": "D. Mathematical Structures",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:endres2003new",
+      "type": "Paper",
+      "label": "A new metric for probability distributions (2003)",
+      "doi": "10.1109/TIT.2003.813506",
+      "arxiv": null,
+      "domain": "D. Mathematical Structures",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:watts1998collective",
+      "type": "Paper",
+      "label": "Collective dynamics of ‘small-world’ networks (1998)",
+      "doi": "10.1038/30918",
+      "arxiv": null,
+      "domain": "E. Complex Systems",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:barabasi1999emergence",
+      "type": "Paper",
+      "label": "Emergence of Scaling in Random Networks (1999)",
+      "doi": "10.1126/science.286.5439.509",
+      "arxiv": "cond-mat/9910332",
+      "domain": "E. Complex Systems",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:toffoli1990invertible",
+      "type": "Paper",
+      "label": "Invertible cellular automata: A review (1990)",
+      "doi": "10.1016/0167-2789(90)90185-R",
+      "arxiv": null,
+      "domain": "E. Complex Systems",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:newman2010networks",
+      "type": "Paper",
+      "label": "Networks (2010)",
+      "doi": "10.1093/acprof:oso/9780199206650.001.0001",
+      "arxiv": null,
+      "domain": "E. Complex Systems",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:tegmark2008mathematical",
+      "type": "Paper",
+      "label": "The Mathematical Universe (2008)",
+      "doi": "10.1007/s10701-007-9186-9",
+      "arxiv": "0704.0646",
+      "domain": "F. Philosophy & Critical",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:oizumi2014phenomenology",
+      "type": "Paper",
+      "label": "From the Phenomenology to the Mechanisms of Consciousness: Integrated Information Theory 3.0 (2014)",
+      "doi": "10.1371/journal.pcbi.1003588",
+      "arxiv": null,
+      "domain": "F. Philosophy & Critical",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:mediano2022integrated",
+      "type": "Paper",
+      "label": "The strength of weak integrated information theory (2022)",
+      "doi": "10.1016/j.tics.2022.04.008",
+      "arxiv": "2109.13186",
+      "domain": "F. Philosophy & Critical",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:crowther2021spacetime",
+      "type": "Paper",
+      "label": "As below, so before: ‘synchronic’ and ‘diachronic’ conceptions of spacetime emergence (2021)",
+      "doi": "10.1007/s11229-019-02521-1",
+      "arxiv": "1912.12065",
+      "domain": "F. Philosophy & Critical",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    }
+  ],
+  "edges": [
+    {
+      "source": "paper:meila2007comparing",
+      "target": "eq:vi_metric",
+      "type": "Supports",
+      "evidence": "Proves VI satisfies non-negativity, symmetry, identity up to bijection, and triangle inequality.",
+      "confidence": 0.99,
+      "source_ref": "DOI:10.1016/j.jmva.2006.11.013",
+      "date": "2026-12-23",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "source": "eq:vi_metric",
+      "target": "concept:metric_space",
+      "type": "Is derived from",
+      "evidence": "Chain rule of Shannon entropy implies H(X|Z) <= H(X|Y) + H(Y|Z).",
+      "confidence": 0.99,
+      "source_ref": "paper:shannon1948mathematical; paper:meila2007comparing",
+      "date": "2026-12-23",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "source": "paper:cao2017space",
+      "target": "concept:emergent_geometry",
+      "type": "Supports",
+      "evidence": "Demonstrates MDS reconstruction of lattice geometry from -log(I/I_0) in entanglement-area-law states.",
+      "confidence": 0.75,
+      "source_ref": "arXiv:1606.08444",
+      "date": "2026-12-23",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "concept:emergent_geometry",
+      "target": "concept:ising_structure_learning",
+      "type": "Is analogous to",
+      "evidence": "Classical graph distance recovery from binary state trajectories parallels graphical model structure learning (Chow-Liu, Santhanam-Wainwright, Bresler).",
+      "confidence": 0.95,
+      "source_ref": "paper:chow1968approximating; paper:santhanam2012information; paper:bresler2015efficiently",
+      "date": "2026-12-23",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "source": "theory:ads_cft_entanglement",
+      "target": "concept:emergent_geometry",
+      "type": "Is analogous to",
+      "evidence": "Classical mutual-information geometry on graphs is only a conceptual analogy to holographic Ryu-Takayanagi duality, not an equivalence.",
+      "confidence": 0.9,
+      "source_ref": "paper:ryu2006holographic; paper:vanraamsdonk2010building",
+      "date": "2026-12-23",
+      "epistemic_status": "ANALOGY"
+    },
+    {
+      "source": "paper:aaronson2002nks",
+      "target": "theory:wolfram_physics",
+      "type": "Contradicts",
+      "evidence": "Demonstrates conflict between local deterministic cellular-automaton threads and Bell inequality + special relativity constraints.",
+      "confidence": 0.85,
+      "source_ref": "arXiv:quant-ph/0206089",
+      "date": "2026-12-23",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "cex:iit_expander",
+      "target": "theory:iit",
+      "type": "Contradicts",
+      "evidence": "Inactive expander-graph logic gate grids achieve unbounded Phi, challenging ontological claims of IIT.",
+      "confidence": 0.85,
+      "source_ref": "paper:mediano2022integrated",
+      "date": "2026-12-23",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "source": "paper:vanderhoorn2021ollivier",
+      "target": "concept:ollivier_ricci",
+      "type": "Depends on",
+      "evidence": "Proves continuum Ricci curvature convergence only under strict mesoscopic random geometric graph scaling on smooth manifolds.",
+      "confidence": 0.95,
+      "source_ref": "arXiv:2008.01209",
+      "date": "2026-12-23",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "source": "paper:ambjorn2005spectral",
+      "target": "eq:spectral_dim",
+      "type": "Supports",
+      "evidence": "Uses scale-dependent spectral dimension d_S(t) = -2 d ln P(t)/d ln t to diagnose emergent dimensionality in CDT.",
+      "confidence": 0.95,
+      "source_ref": "arXiv:hep-th/0505113",
+      "date": "2026-12-23",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "source": "cex:naive_corr_triangle",
+      "target": "concept:metric_space",
+      "type": "Contradicts",
+      "evidence": "1 - |rho| fails triangle inequality whenever rho_12=rho_23=0.6 and rho_13=0.",
+      "confidence": 0.99,
+      "source_ref": "mathematics/definitions/metric_and_information_distances.md",
+      "date": "2026-12-23",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "source": "hyp:H001",
+      "target": "exp:EXP-001",
+      "type": "Is experimentally tested by",
+      "evidence": "Pre-registered metric axiom audit across 9 distance candidates and 7 graph families.",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-001/SPECIFICATION.md",
+      "date": "2026-12-23",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "source": "hyp:H002",
+      "target": "exp:EXP-001",
+      "type": "Is experimentally tested by",
+      "evidence": "Pre-registered comparison against shuffled histories and randomized graphs across 30 seeds.",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-001/SPECIFICATION.md",
+      "date": "2026-12-23",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "source": "hyp:H003",
+      "target": "exp:EXP-001",
+      "type": "Is experimentally tested by",
+      "evidence": "Cross-topology evaluation comparing lattice/tree controls against ER, regular, small-world, scale-free, and dynamic graphs.",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-001/SPECIFICATION.md",
+      "date": "2026-12-23",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "source": "hyp:H004",
+      "target": "exp:EXP-001",
+      "type": "Is experimentally tested by",
+      "evidence": "Coupling-strength sweep beta in [0.05, 1.0] testing noise floor and ferromagnetic freezing collapse.",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-001/SPECIFICATION.md",
+      "date": "2026-12-23",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "source": "hyp:H005",
+      "target": "exp:EXP-002",
+      "type": "Is experimentally tested by",
+      "evidence": "Multi-rule graph rewriting dimensionality survey measuring d_V(r) and d_S(t) without cherry-picking.",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-002/SPECIFICATION.md",
+      "date": "2026-12-23",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "source": "rq:RQ01",
+      "target": "exp:EXP-001",
+      "type": "Is experimentally tested by",
+      "evidence": "Primary experiment for RQ01.",
+      "confidence": 1.0,
+      "source_ref": "OPEN_QUESTIONS.md",
+      "date": "2026-12-23",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "source": "rq:RQ02",
+      "target": "exp:EXP-002",
+      "type": "Is experimentally tested by",
+      "evidence": "Primary experiment for RQ02.",
+      "confidence": 1.0,
+      "source_ref": "OPEN_QUESTIONS.md",
+      "date": "2026-12-23",
+      "epistemic_status": "HYPOTHESIS"
+    }
+  ]
+}
