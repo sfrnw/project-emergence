@@ -517,4 +517,13 @@ if __name__ == "__main__":
         s1_edges.append({"source": "exp:EXP-008k", "target": "hyp:" + target, "type": "Contradicts",
                          "evidence": evidence, "confidence": 1.0, "source_ref": "results/EXP-008k/summary.json",
                          "date": TODAY, "epistemic_status": "OBSERVED"})
+    s1_nodes.append({"id": "exp:EXP-008l", "type": "Experiment",
+                     "label": "EXP-008l quadratic flat-curvature Ollivier-Ricci potentials vs monotonic Ricci flow", "epistemic_status": "OBSERVED"})
+    for target, evidence in [
+        ("H040a", "Quadratic flat potentials scored 0/18 across all sizes (fragmenting into K5 cliques at N=36,64 and delocalizing at N=100; Role 6 counterfactual proved fragmentation persists even without non-edge bias)."),
+        ("H040b", "No arm achieved flat manifold scaling; mono_mid stayed a weakly modular negative-curvature quasi-expander (kappa=-0.290, flat=18.6%, alpha=0.292)."),
+    ]:
+        s1_edges.append({"source": "exp:EXP-008l", "target": "hyp:" + target, "type": "Contradicts",
+                         "evidence": evidence, "confidence": 1.0, "source_ref": "results/EXP-008l/summary.json",
+                         "date": TODAY, "epistemic_status": "OBSERVED"})
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

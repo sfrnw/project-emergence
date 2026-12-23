@@ -1,20 +1,16 @@
-# NEXT_SESSION — Session 16 Plan (Quadratic Flat-Curvature Ricci Flow & 2025–2026 Frontier Follow-Up)
+# NEXT_SESSION — Session 17 Plan (Stage 5 `OBJECTS` — 2024–2025 ASAL / Flow-Lenia Frontier Pivot)
 
-**Prepared**: 2026-12-23 (Post-Session 15 Role 6 Audit; Credited Evidence Ledger `10/28`)  
+**Prepared**: 2026-12-23 (Post-Session 16 Role 6 Audit; Credited Evidence Ledger `10/28`)  
 **Policy**: No additional weekly `GPT-6.3-Astra High` cross-model audit before `2026-12-30 17:32 UTC` (`logs/astra_weekly_audit_ledger.json`). Keep all public repository files 100% English. Publish each completed session to `origin/main` after routine independent Role 6 review and full verification.
 
-## Session 16 Primary Objective — `EXP-008l` (`H040a` & `H040b`)
+## Session 17 Primary Objective — `EXP-007h` (`H041a` & `H041b`)
 
-- **Direct Theoretical Consequence of Session 15 (`EXP-008k` Role 6 Audit)**:
-  Monotonic $\exp(-\gamma\,\kappa_{\mathrm{OR}})$ solved 5-epoch persistence (`lcc_cap = 1.000`, `90.9%` mass on `18/18` runs!) without global eigenvectors, **yet** strictly rewarded negative curvature ($\kappa \to -0.49$ hyperbolic quasi-expander) rather than flat $\kappa = 0$ manifolds, while mild monotonic flow left bimodal cancellation (`kap_std = 0.607`, only `15.9%` flat `|kappa| <= 0.15`, `27.7` embedded $K_5$ cliques).
-- **Test the Symmetric Einstein–Hilbert / Coherence–Curvature Flatness Potential**:
-  Replace monotonic $\exp(-\gamma\,\kappa_{\mathrm{OR}})$ with a **symmetric quadratic flatness potential** $\exp(-\gamma_{\mathrm{flat}}\,\kappa_{\mathrm{OR}}^2)$ (and an asymmetric Huber-style variant $\exp(-\gamma_+ \max(\kappa,0)^2 - \gamma_- \max(-\kappa,0)^2)$) which assigns its **unique global maximum (`1.0`) to flat zero-curvature plaquettes ($\kappa_{\mathrm{OR}} = 0$)** while simultaneously penalizing *both* positively curved $K_5$ cliques ($\kappa = +0.75$) AND negatively curved hyperbolic shortcuts ($\kappa < -0.30$)!
-- **Pre-Registered Metrics (closing EVERY Session 15 Role 6 diagnostic directly!)**:
-  Across `N in {36, 64, 100}` (`6` fresh disjoint seeds `SeedSequence([816, ...])`, `ep = 80..120`, log-domain exact-distance Sinkhorn verified `< 0.002` mean abs error vs HiGHS LP):
-  - `flat_edge_frac_120`: fraction of `ep=120` edges with `|kappa_OR| <= 0.15` (vs `15.9%` in `EXP-008k` mild and `100%` on 2D torus!),
-  - `kap_std_120`: standard deviation of edge curvature (directly testing elimination of bimodal cancellation!),
-  - `n_embedded_k5_120`: total maximal $K_5+$ cliques (NOT just isolated $K_5$!),
-  - `louvain_Q_120`, `lcc_cap`, `retained_edge_frac`, `mass_cap_120`, `max_row_error <= 0.0085`, `ce_gain_full`, `eta_area_debiased`, and `alpha_diam`!
-- **Decision Outcome (Win-Win Science)**:
-  - If quadratic flat-curvature flow raises `flat_edge_frac_120 >= 0.50`, collapses `kap_std_120 <= 0.30`, eliminates embedded $K_5$ cliques, and holds `lcc_cap >= 0.90` + `eta_area_debiased <= 0.38`: first genuinely flat, connected, coordinate-free emergent manifold candidate!
-  - If penalizing negative shortcuts causes the graph to re-fragment into disconnected clusters (proving that negative-curvature bridges are *necessary* to hold local Hebbian MI connected at `N = 100`!): sharpens the **Curvature–Connectivity Obstruction** for local relational plasticity!
+- **Frontier Motivation (2024–2025)**:
+  - Kumar et al. / Sakana AI (2024–2025), *ASAL: Automating the Search for Artificial Life with Foundation Models* ([arXiv:2412.17799](https://arxiv.org/abs/2412.17799)) — automated search over discrete/continuous local rule spaces rather than manual rule hand-picking.
+  - Plantec et al. / *Flow-Lenia* (2025) ([arXiv:2505.15998](https://arxiv.org/abs/2505.15998), [arXiv:2506.08569](https://arxiv.org/abs/2506.08569)) — mass-conservative spatially localized patterns (solitons) that survive genuine two-body collisions.
+  - Directly resolves all three assay limitations identified by Role 6 in Session 11 (`adversarial_review_session11.md`) on `EXP-007g`:
+    1. **Bystander-safe & shift-tolerant recovery metric**: separate true physical contact (excess XOR against bare superposition $\max(\text{ref}, \text{obstacle})$!) from inert bystanders entering a bounding box, AND allow surviving deflected/phase-shifted solitons to be recognized as **surviving coherent solitons** rather than falsely lumped with mutual annihilation!
+    2. **Zero false positives on white-noise / shuffled nulls (`0/60`)**: replace greedy `max_jump=3.2` linking (`EXP-007f` had 1 false white-noise glider!) with an **exact periodic-template / morphology-locked ballistic soliton detector** (requiring exact shape/mass recurrence modulo periodic translation at period $p \in \{1, 2, 4\}$ over $\ge 24$ steps!).
+    3. **ASAL-style Automated Search over Reversible 2×2 Margolus Block-CA Rule Space** (there are $16!$ bijections, and specifically all **particle-number-conserving / complement-symmetric** local reversible block rules like Critters, BBM/Billiard-Ball Model, Tron, Single-Rotation, plus systematic search over **mass-conservative 2×2 permutation rules**!):
+       - Screen a clean, pre-registered library of **mass-conservative / reversible 2×2 Margolus rules** (including exact **Margolus Billiard-Ball Model (BBM)**, **Critters**, **Single Rotation**, **Margolus Gas**, plus **50 randomly sampled mass-conserving block permutations** — automated ASAL-style rule discovery!) on `vacuum_droplet` vs matched-mass permuted vs `iid_white_noise_null`!
+       - Run the **bystander-safe, shift-tolerant two-body soliton scattering assay** across multiple impact parameters (`offset d in {-2, -1, 0, +1, +2}`) on discovered mobile solitons — testing directly whether **reversible mass-conserving rules** produce **genuine non-annihilating elastic / inelastic soliton survival after verified two-body contact** (contrast with Conway Life's 0/16 annihilation in `EXP-007g`!)!

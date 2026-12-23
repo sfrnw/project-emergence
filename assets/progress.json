@@ -6,14 +6,14 @@
   "x_thread": "https://x.com/aloexandro/status/2135771658723926447",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 15,
-    "experiments": 38,
-    "tests_passed": 93,
+    "sessions": 16,
+    "experiments": 39,
+    "tests_passed": 96,
     "verified_papers": 45,
-    "refuted_hypotheses": 21,
+    "refuted_hypotheses": 23,
     "proved_theorems": 2,
-    "role6_audits": 15,
-    "kg_nodes": 201
+    "role6_audits": 16,
+    "kg_nodes": 204
   },
   "checks": [
     {
@@ -57,8 +57,8 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 2,
       "verdict": "FRONTIER",
-      "note": "Local Ricci flow hits 100% 5-epoch connectivity (91% mass) as a hyperbolic expander.",
-      "status": "EXP-008k replaced global Fiedler with strictly local entropic-OT Ollivier-Ricci flow exp(-gamma*kappa): strong flow achieved 18/18 persistent connectivity (lcc_cap=1.000, 90.9% mass, 0 K5, row_err<=0.0085) but locked into a negatively curved quasi-expander (kappa=-0.49, CE=0.0138<0.015), while mild flow stayed bimodal bridged cliques; H039a/H039b refuted, Locality stays 2/4."
+      "note": "Local Ricci flow faces a curvature-connectivity dilemma: boost bridges -> expander; penalize -> fragment.",
+      "status": "EXP-008k/l mapped a sharp local curvature-connectivity obstruction: monotonic Ricci flow (-1.15 to -1.6*kappa) achieves 99-100% 5-epoch connectivity (82-91% mass) as a negative-curvature quasi-expander (flat<=19%, alpha<=0.29), while quadratic flat potentials (-gamma*kappa^2) sever bridges and fragment/delocalize (0/18); Locality stays 2/4."
     },
     {
       "name": "TIME",

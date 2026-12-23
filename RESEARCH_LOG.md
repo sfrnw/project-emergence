@@ -115,3 +115,11 @@ Applied the [weekly referee rulings](reports/negative_results/cross_model_audit_
 ## Session 15 (2026-12-23)
 
 [EXP-008k](reports/daily/2026-12-23_session15_technical.md) (`H039a [REFUTED]`, `H039b [REFUTED]`) tested strictly local entropic-OT Ollivier–Ricci curvature modulation $\exp(-\gamma\kappa_{\mathrm{OR}})$ across 72 fresh runs. `ricci_flow_mi_strong` cleared `5/6` gates on `18/18` runs (`lcc_cap = 1.000`, `68%` retention, `90.9%` persistent mass, `0` isolated $K_5$, `row_err <= 0.0085`) but missed `CE >= 0.015` at `N = 64, 100` (`0.0138`, matching the `0.0137` expander ceiling) as monotonic $\exp(-\gamma\kappa)$ drove hyperbolic curvature (`-0.49`), while Role 6 proved `mild`'s near-zero mean curvature is bimodal cancellation (`kap_std = 0.607`, `27.7` embedded $K_5$ cliques). No stage promotion (`10/28`). 93 tests passed.
+
+## Session 16 (2026-12-23)
+
+[EXP-008l](reports/daily/2026-12-23_session16_technical.md) (`H040a [REFUTED]`, `H040b [REFUTED]`) tested symmetric and asymmetric quadratic flat-curvature Ollivier–Ricci potentials across 72 fresh runs (`0/18` passes). Penalizing negative bridges collapsed connectivity into $K_5$ cliques at `N = 36, 64` and delocalized at `N = 100` (with Role 6's counterfactual confirming clique fragmentation persists even when non-edge bias is removed), while `ricci_mono_mid` stayed a weakly modular negative-curvature quasi-expander (`flat = 18.6%`, $\alpha_{\mathrm{diam}} = 0.292$). No stage promotion (`10/28`). 96 tests passed.
+
+## Session 16 (2026-12-23)
+
+[EXP-008l](reports/daily/2026-12-23_session16_technical.md) (`H040a [REFUTED]`, `H040b [REFUTED]`, `0/18` across all 4 arms) tested quadratic flat-curvature potentials ($\exp(-\gamma\kappa^2)$) and intermediate monotonic flow (`-1.15*kappa`) across 72 fresh runs. Penalizing negative curvature severed bridges into worse $K_5$ fragmentation at `N = 36, 64` (`lcc_cap = 0.15–0.24`, `flat = 1.4%–4.0%`) and blocked condensation at `N = 100` (`mass_120 = 0.343`) via non-edge $f(0) = 1.0$ bias, while `-1.15*kappa` closed the monotonic window as a weakly modular negative-curvature quasi-expander (`lcc_cap = 0.992`, `flat = 18.6%`, `embK5 = 5.0`, $\alpha_{\mathrm{diam}} = 0.292$). No stage promotion (`10/28`). 96 tests passed.

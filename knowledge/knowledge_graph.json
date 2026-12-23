@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-23T21:47:58.478020+00:00",
-  "node_count": 201,
-  "edge_count": 75,
+  "generated_utc": "2026-12-23T22:06:21.006588+00:00",
+  "node_count": 204,
+  "edge_count": 77,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1337,6 +1337,18 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H040a",
+      "type": "Hypothesis",
+      "label": "H040a: Quadratic flat-curvature Ollivier-Ricci potentials exp(-gamma*kappa^2) achieve true flatness (flat>=0.45, kap_std<=0.35), clique suppression, and 5-epoch persistence (refuted 0/18: fragments at N=36,64 and delocalizes at N=100 via non-edge f(0)=1 bias).",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H040b",
+      "type": "Hypothesis",
+      "label": "H040b: Quadratic flat-curvature Ricci potentials yield manifold area-law scaling (eta<=0.40, alpha_diam>=0.35) alongside H040a (refuted: prerequisite H040a fails 0/18; mono_mid closes 0.8-1.6 gap as a modular quasi-expander with flat=0.19, alpha=0.292).",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1388,6 +1400,12 @@
       "id": "exp:EXP-008k",
       "type": "Experiment",
       "label": "EXP-008k strictly local entropic-OT Ollivier-Ricci curvature flow plasticity",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-008l",
+      "type": "Experiment",
+      "label": "EXP-008l quadratic flat-curvature Ollivier-Ricci potentials vs monotonic Ricci flow",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -2139,6 +2157,26 @@
       "evidence": "Monotonic exp(-gamma*kappa) rewards negative curvature, driving strong flow into a hyperbolic quasi-expander (kappa=-0.49, eta=0.447, alpha=0.208), while mild kappa=-0.01 is bimodal cancellation (kap_std=0.607, 27.7 embedded K5s).",
       "confidence": 1.0,
       "source_ref": "results/EXP-008k/summary.json",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008l",
+      "target": "hyp:H040a",
+      "type": "Contradicts",
+      "evidence": "Quadratic flat potentials scored 0/18 across all sizes (fragmenting into K5 cliques at N=36,64 and delocalizing at N=100; Role 6 counterfactual proved fragmentation persists even without non-edge bias).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008l/summary.json",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008l",
+      "target": "hyp:H040b",
+      "type": "Contradicts",
+      "evidence": "No arm achieved flat manifold scaling; mono_mid stayed a weakly modular negative-curvature quasi-expander (kappa=-0.290, flat=18.6%, alpha=0.292).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008l/summary.json",
       "date": "2026-12-23",
       "epistemic_status": "OBSERVED"
     }

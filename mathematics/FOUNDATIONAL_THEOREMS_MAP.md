@@ -65,3 +65,20 @@ The long-term target of Stage 7 connects to the grand open program in theoretica
 - **Cao, Carroll & Michalakis (2017)** ([DOI: 10.1103/PhysRevD.95.024031](https://doi.org/10.1103/PhysRevD.95.024031)): reconstructing spatial geometry directly from mutual information without background coordinates.
 
 **Why Stage 7 is `0/4` (genuinely open)**: Every established theorem above either (a) *assumes* a smooth manifold or lattice background to begin with, or (b) *reconstructs* geometry from correlations produced by an already-local Hamiltonian. Producing **emergent $d \ge 2$ locality + Lorentzian causal structure + persistent interacting objects + continuum curvature** simultaneously from a *single* coordinate-free discrete rule — without circularly smuggling any of them in — remains an unsolved problem in mathematical physics.
+
+---
+
+## Part 3: 2024–2026 Frontier Research Connections (Live-Verified)
+
+Beginning in Session 14, Project Emergence directly integrates and stress-tests recent **2024–2026** developments across discrete differential geometry, higher-order information theory, and automated artificial-life search:
+
+- **Discrete Ollivier–Ricci Curvature Flow & Emergent Spectral Geometry (Stage 3 `LOCALITY` & Stage 5 `CURVATURE`)**:
+  - Lamas (2025–2026), *Emergent spectral geometry in the Coherence–Curvature Model* ([arXiv:2511.13423](https://arxiv.org/abs/2511.13423)) — entropic-regularized optimal-transport Ollivier–Ricci curvature on combinatorial ensembles (`EXP-008k/l`).
+  - Hehl, von Renesse & Weber (2025 / ICML 2026 Spotlight), *Neural Feature Geometry Evolves as Discrete Ricci Flow* ([arXiv:2509.22362](https://arxiv.org/abs/2509.22362)) — discrete graph Ricci flow governing emergent feature manifolds.
+  - Srinivasan et al. (2025), *Intrinsic Geometry of the Stock Market from Graph Ricci Flow* ([arXiv:2510.15942](https://arxiv.org/abs/2510.15942)) — empirical correlation-graph Ricci flow and Thurston neckpinch surgery.
+- **Higher-Order Information & Integral Geometry (Stage 1 `METRIC` & Stage 3 `LOCALITY`)**:
+  - OpenAI `openai/math` preprints (Nov–Dec 2026), *Arithmetic Tensor Geometry* — Cauchy–Crofton half-perimeter cost of 3-party information sharing across spatial cuts (motivating the inverse coordinate-free test `EXP-010`; treated strictly as unrefereed preprints).
+  - Rosas, Mediano, Gastpar & Jensen (2019), *Quantifying High-order Interdependencies via Multivariate Extensions of the Mutual Information* ([DOI: 10.1103/PhysRevE.100.032305](https://doi.org/10.1103/PhysRevE.100.032305), [arXiv:1902.11239](https://arxiv.org/abs/1902.11239)) — O-information $\Omega_3$ separating synergy from redundancy (`EXP-010`).
+- **Automated Search for Persistent Mass-Conservative Solitons (Stage 5 `OBJECTS`)**:
+  - Kumar et al. / Sakana AI (2024–2025), *ASAL: Automating the Search for Artificial Life with Foundation Models* ([arXiv:2412.17799](https://arxiv.org/abs/2412.17799)).
+  - Plantec et al. / *Flow-Lenia* (2025), mass-conservative spatially localized patterns and multi-species soliton ecosystems ([arXiv:2505.15998](https://arxiv.org/abs/2505.15998), [arXiv:2506.08569](https://arxiv.org/abs/2506.08569)).
