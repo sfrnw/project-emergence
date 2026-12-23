@@ -59,3 +59,14 @@
   - Refuted `H024` (`EXP-008d`, `0/45` pass) and uncovered the **Bimodal Entropy Loophole** (`70%` dimer + `25%` background faking `k_eff=4` and $K_{36}$ spectral gap).
   - First RQ07 study (`EXP-009`): UPGMA from boundary spins recovered `87.3%` binary & `100%` (`12/12`) ternary hidden bulk clades, while exposing bounded-metric spurious ultrametricity and the exact **Kesten–Stigum threshold** ($\beta_c^{\mathrm{KS}}=0.8814$, rescued cleanly at $\beta=1.10$).
 - Rebuilt KG (`162` nodes, `54` edges), refreshed `assets\emergence-progress.png` (`61% · 17/28 checks settled incl. no-gos`) and live GitHub Pages `docs\index.html`, wrote Russian Session 5 reports, committed & pushed to `origin/main`.
+
+
+---
+
+## Session 6 Log (2026-12-23)
+- Executed 3 Session 6 high-IG experiments (`EXP-007d`, `EXP-008e`, `EXP-009b`), generated 3 PNG + 3 Plotly HTML figures (`src\emergence\visualize_session6.py`), and passed `55/55` bare `pytest.exe` tests.
+- Independent Role 6 + Role 7 audit (`reports\negative_results\adversarial_review_session6.md`) accepted in full:
+  - **Stage 3 `LOCALITY` promoted `1/4 -> 2/4`**: `EXP-008e` `birkhoff_box_cap_mi` ($W_{ij} \le \mathrm{cap}/4$) broke the 4-session dimer wall coordinate-freely (`12/15` at $N=36$, `8/8` at $N=64$, `lcc=0.97–1.00`, `CE=+0.0222` bits). Role 6 $N$-scaling ($N=36 \to 100$) refuted 2D manifold `H026b` (`diam 6.0->6.5 ~ ln N`, clustered small-world cliques) and proved every finite-order Rényi $H_\alpha$ admits a bimodal dimer loophole (`renyi2_homeo_pcorr` `0/15`).
+  - **Stage 5 `OBJECTS` promoted `2/4 -> 3/4`**: `EXP-007d` dual-phase `stride=4` tracker achieved `0.000` gliders (`90/90` nulls) and `0.000` empty-point IoU (`180/180`), proving the Liouville Past-Hypothesis Law (`margolus_critters`: `3.73` gliders/droplet `str=0.990` vs `0.00` uniform soup); caught `random_bs_null` droplet RNG misalignment for Session 7 `EXP-007e`.
+  - **`EXP-009b` (`H025`)**: High-SNR unbounded `-log|rho|` cleanly separated $p$-adic trees (`ultra=90–98%`, `delta=0.03–0.04`, `recall=100%`) from Euclidean rings (`23%`, `0.15`), while Role 6 matched-depth $h=4$ diagnostics proved pairwise `-log|rho|` tracks a finite-depth SNR cutoff rather than asymptotic Kesten–Stigum (scheduled for global BP test in `EXP-009c`).
+- Rebuilt KG (`172` nodes, `58` edges), refreshed `assets\emergence-progress.png` (`68% · 19/28` checks settled incl. no-gos) and live GitHub Pages `docs\index.html`, wrote Russian Session 6 reports, committed & pushed to `origin/main`.

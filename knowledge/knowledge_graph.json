@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-23T16:51:52.160017+00:00",
-  "node_count": 162,
-  "edge_count": 54,
+  "generated_utc": "2026-12-23T17:13:50.490382+00:00",
+  "node_count": 172,
+  "edge_count": 58,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1141,19 +1141,79 @@
     {
       "id": "hyp:H025",
       "type": "Hypothesis",
-      "label": "H025: Crossing Kesten-Stigum threshold beta_c^KS=0.8814 in EXP-009b cleanly separates p-adic Bruhat-Tits ultrametricity (-log|rho|) from Euclidean 1D/2D boundaries",
-      "epistemic_status": "HYPOTHESIS"
+      "label": "H025: Pairwise -log|rho| p-adic separation tracks finite-depth SNR cutoff (not asymptotic Kesten-Stigum); high-SNR separation beta=1.20 observed",
+      "epistemic_status": "OBSERVED"
     },
     {
       "id": "hyp:H026",
       "type": "Hypothesis",
-      "label": "H026: Box-constrained doubly-stochastic (W_ij <= cap/4) or Renyi-2 collision homeostasis breaks the bimodal dimer loophole in EXP-008e",
-      "epistemic_status": "HYPOTHESIS"
+      "label": "H026: Box-constrained Birkhoff (W_ij<=cap/4) breaks dimerization -> connected sparse small-world locality (H026a observed, 8/8 at N=64); 2D manifold H026b refuted (diam~ln N)",
+      "epistemic_status": "OBSERVED"
     },
     {
       "id": "hyp:H027",
       "type": "Hypothesis",
-      "label": "H027: Stride=4 phase-aware tracker in EXP-007d separates non-equilibrium Critters droplet radiation from uniform equilibrium soups & passes strict IoU survival",
+      "label": "H027: Stride=4 dual-phase tracker confirms Liouville Past-Hypothesis glider law (3.73/droplet vs 0.00 soup) & 0.000 nulls; random_bs RNG fix in EXP-007e",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-007d",
+      "type": "Experiment",
+      "label": "EXP-007d: Dual-Phase stride=4 Tracker — Liouville Past-Hypothesis Critters Droplets & Exact 0.000 IoU Null",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-008e",
+      "type": "Experiment",
+      "label": "EXP-008e: Box-Constrained Birkhoff (W_ij<=cap/4) & Renyi-2 Homeostasis (Locality Breakthrough vs Small-World Scaling)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-009b",
+      "type": "Experiment",
+      "label": "EXP-009b: p-Adic Boundary Geometry beta-Sweep — High-SNR Separation vs Finite-Depth SNR Cutoff",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "obs:exp008e_birkhoff_locality",
+      "type": "Observation",
+      "label": "birkhoff_box_cap_mi passes H026a coordinate-freely (12/15 at N=36, 8/8 at N=64, lcc=0.969-1.000, CE=+0.0222) as clustered small-world network (diam 6.0->6.5 ~ ln N, not 2D manifold)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "cex:renyi_finite_alpha_loophole",
+      "type": "Counterexample",
+      "label": "Every finite-order Renyi H_alpha homeostasis (H_1, H_2) admits a bimodal dimer+background loophole (p1=0.489, q_bg=0.511 => k_2=4.05); only H_inf box cap closes it",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "obs:exp009b_high_snr_padic",
+      "type": "Observation",
+      "label": "At beta=1.20, unbounded -log|rho| cleanly separates p-adic trees (ultra=0.901-0.981, delta=0.029-0.043, recall=1.000) from Euclidean rings (0.228, 0.155) via finite-depth SNR cutoff",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "obs:exp007d_liouville_confirmed",
+      "type": "Observation",
+      "label": "Dual-phase stride=4 confirms 0.000 false gliders (90/90 nulls), 0.000 empty-point IoU null (180/180), and Critters radiating 3.73 gliders/droplet (str=0.990) vs 0.00 uniform soup",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H028",
+      "type": "Hypothesis",
+      "label": "H028: Trugenberger-style 4-cycle plaquette reinforcement minus 3-cycle inhibition + scale-invariant box-Birkhoff yields diam(N) scaling > ln N toward N^(1/2) (EXP-008f)",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "hyp:H029",
+      "type": "Hypothesis",
+      "label": "H029: True asymptotic Kesten-Stigum transition appears in global boundary-to-root spin reconstruction I(sigma_root; sigma_boundary) across depth h=2..6 (EXP-009c)",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "hyp:H030",
+      "type": "Hypothesis",
+      "label": "H030: Fixing random_bs RNG alignment + fg<=0.25 + near-field r=3 soliton stability settles Stage 5 OBJECTS to 4/4 (EXP-007e)",
       "epistemic_status": "HYPOTHESIS"
     }
   ],
@@ -1695,6 +1755,46 @@
       "evidence": "UPGMA from boundary spins recovers 87.3% p=2 h=5 clades and 100% (12/12) exact recall of ternary p=3 h=3 hidden bulk clades.",
       "confidence": 0.97,
       "source_ref": "results/EXP-009/summary.json",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "obs:exp008e_birkhoff_locality",
+      "target": "hyp:H026",
+      "type": "Supports",
+      "evidence": "Box-capped Birkhoff MI passes H026a coordinate-freely (12/15 at N=36, 8/8 at N=64) while N-scaling (diam 6.0->6.5) refutes 2D manifold H026b.",
+      "confidence": 0.99,
+      "source_ref": "reports/negative_results/adversarial_review_session6.md",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "cex:renyi_finite_alpha_loophole",
+      "target": "hyp:H026",
+      "type": "Contradicts",
+      "evidence": "Renyi-2 homeostasis fails 0/15 via bimodal dimer+background loophole (p1=0.489 => k_2=4.05); only l_inf box cap closes it.",
+      "confidence": 0.99,
+      "source_ref": "reports/negative_results/adversarial_review_session6.md",
+      "date": "2026-12-23",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "obs:exp009b_high_snr_padic",
+      "target": "hyp:H025",
+      "type": "Supports",
+      "evidence": "High-SNR unbounded -log|rho| cleanly separates p-adic trees from Euclidean boundaries via finite-depth SNR cutoff (not asymptotic KS).",
+      "confidence": 0.98,
+      "source_ref": "results/EXP-009b/summary.json",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "obs:exp007d_liouville_confirmed",
+      "target": "hyp:H027",
+      "type": "Supports",
+      "evidence": "Dual-phase stride=4 proves 0.000 nulls and 3.73 gliders/droplet vs 0.00 uniform soup in true reversible Critters.",
+      "confidence": 0.99,
+      "source_ref": "results/EXP-007d/summary.json",
       "date": "2026-12-23",
       "epistemic_status": "OBSERVED"
     }

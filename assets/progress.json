@@ -6,14 +6,14 @@
   "x_thread": "https://x.com/aloexandro/status/2135771658723926447",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 5,
-    "experiments": 23,
-    "tests_passed": 51,
+    "sessions": 6,
+    "experiments": 26,
+    "tests_passed": 55,
     "verified_papers": 45,
-    "refuted_hypotheses": 11,
+    "refuted_hypotheses": 12,
     "proved_theorems": 2,
-    "role6_audits": 5,
-    "kg_nodes": 162
+    "role6_audits": 6,
+    "kg_nodes": 172
   },
   "checks": [
     {"name": "found", "meaning": "An effect, counterexample, or theorem is demonstrated on record"},
@@ -22,7 +22,7 @@
     {"name": "settled", "meaning": "Survived independent AI Skeptical Reviewer (Role 6) audit with rivals ruled out"}
   ],
   "frontier": "LOCALITY",
-  "frontier_note": "ACTIVE FRONTIER: 4 PLASTICITY FAMILIES REFUTED (0/105) — TESTING BOX-CONSTRAINED BIRKHOFF NEXT",
+  "frontier_note": "BREAKTHROUGH & NEW FRONTIER: BOX-BIRKHOFF BROKE DIMERS -> SMALL-WORLD (CAN 4-CYCLES GROW 2D?)",
   "stages": [
     {
       "name": "METRIC",
@@ -31,8 +31,8 @@
       "goal_ru": "Построить честную метрику расстояний только из корреляций битов, без координат.",
       "level": 4,
       "verdict": "SETTLED",
-      "note": "5 PROVEN METRICS + SYMMETRIC THEOREM + FWER STITCHING (F1=1.00 AT N=256)",
-      "status": "Proved Symmetric-Binary Metric Theorem & Bern(2/3) d_TV_ind counterexample (18.45% vs 5/27=18.52%). N-scaled Wolff + FWER precision stitching recovers exact geodesics up to N=256 (F1=0.998–1.000, rho_S=0.994–1.000) across 4 graph families; EXP-009 adds p-adic bulk tree recovery (100% ternary clade recall) & Kesten-Stigum horizon."
+      "note": "5 METRICS + FWER STITCH (F1=1.00) + HIGH-SNR p-ADIC SEPARATION (98% ULTRA)",
+      "status": "Settled. Proved Symmetric-Binary Metric Theorem & Bern(2/3) d_TV_ind counterexample (18.45% vs 5/27=18.52%). FWER precision stitching hits F1=0.998–1.000 at N=256. EXP-009b shows high-SNR unbounded -log|rho| cleanly separates p-adic trees (ultra=90–98%, delta=0.03–0.04, recall=100%) from Euclidean rings (23%, 0.15) via a finite-depth SNR cutoff."
     },
     {
       "name": "SPACE",
@@ -49,10 +49,10 @@
       "title_ru": "3 · Спонтанная локальность",
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "goal_ru": "Получить разрежённое связное пространство из симметричного «все-со-всеми» графа.",
-      "level": 1,
-      "verdict": "FRONTIER · 4 REFUTED",
-      "note": "0/105 PASS: EVEN CONCAVE ENTROPY HOMEOSTASIS SHATTERS VIA DIMER LOOPHOLE",
-      "status": "Active frontier. H014b (Hebbian), H016 (L1 + 2-hop inhib), H020 (partial correlation), AND H024 (concave Shannon-entropy homeostasis) are ALL refuted! Role 6 uncovered the bimodal entropy loophole (70% dimer + 25% uniform background faking k_eff=4 & spectral gap). Next: box-constrained Birkhoff projection W_ij<=cap/4 (EXP-008e)."
+      "level": 2,
+      "verdict": "FRONTIER · SMALL-WORLD",
+      "note": "BOX-BIRKHOFF BROKE DIMERS (8/8 N=64, CE=+0.022) BUT FORMS SMALL-WORLD ~lnN",
+      "status": "Promoted 1/4 -> 2/4! EXP-008e box-constrained Birkhoff projection (W_ij <= cap/4) finally broke the 4-session dimer wall coordinate-freely (12/15 at N=36, 8/8 at N=64, lcc=0.969–1.000, CE=+0.0222 bits). However, Role 6 N-scaling (N=36->100) proves diam stays logarithmic (6.0->6.5, clustered small-world cliques), NOT a 2D manifold; Renyi-2 still collapsed via bimodal loophole. Next: 4-cycle plaquette reinforcement (EXP-008f)."
     },
     {
       "name": "TIME",
@@ -69,10 +69,10 @@
       "title_ru": "5 · Устойчивые объекты и кривизна",
       "goal": "Detect cohesive mobile gliders (0% noise) & test discrete curvature vs information flow.",
       "goal_ru": "Выделить мобильные глайдеры (0% на шуме) и связать кривизну с потоком информации.",
-      "level": 2,
-      "verdict": "HELD · STRIDE=4 NEXT",
-      "note": "0.000 FALSE GLIDERS ON NULLS; CRITTERS NEEDS VACUUM DROPLET (LIOUVILLE)",
-      "status": "Periodic ballistic tracker gives exact 0.000 gliders on all nulls while isolating Conway/HighLife gliders (straightness 0.87–0.92). EXP-007c + Role 6 uncovered the Liouville Past-Hypothesis law: reversible Critters emits 0/80 gliders in uniform equilibrium soups yet radiates 4.3–6.7 gliders/droplet from low-entropy vacuum droplets (stride=4 formal test in EXP-007d)."
+      "level": 3,
+      "verdict": "NON-CIRCULAR",
+      "note": "STRIDE=4 PROVES LIOUVILLE LAW: 3.73 GLIDERS/DROPLET VS 0.00 SOUP (0 NULLS)",
+      "status": "Promoted 2/4 -> 3/4! EXP-007d dual-phase stride=4 tracker achieved 0.000 gliders across 90/90 null runs and 0.000 empty-point IoU null across 180/180 runs, proving the Liouville Past-Hypothesis law: reversible Critters radiates 3.73 gliders/droplet (str=0.990) into vacuum vs 0.00 in uniform equilibrium soups. One polish run (EXP-007e) needed for 4/4."
     },
     {
       "name": "SCALE",
@@ -92,7 +92,7 @@
       "level": 0,
       "verdict": "OPEN",
       "note": "NOT YET ACHIEVED — REACHING THIS WITHOUT HIDDEN COORDINATES IS 100%",
-      "status": "Open grand challenge. Five sessions of adversarial testing have mapped deep structural laws: Pure 1-Edge Confluent No-Go, Sinkhorn/Entropy-Loophole Modular Fragmentation, Kesten-Stigum p-adic Reconstruction Horizon, and the Liouville Past-Hypothesis Requirement for Reversible Particles."
+      "status": "Open grand challenge. Six sessions of adversarial testing have mapped five structural laws: Pure 1-Edge Confluent No-Go, Finite-Order Renyi Bimodal Loophole, Box-Birkhoff Small-World vs Expander Split, Finite-Depth SNR p-Adic Horizon, and the Liouville Past-Hypothesis Law for Reversible Particles."
     }
   ]
 }
