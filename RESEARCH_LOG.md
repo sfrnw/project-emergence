@@ -111,3 +111,7 @@ Applied the [weekly referee rulings](reports/negative_results/cross_model_audit_
 ## Session 14 (2026-12-23)
 
 [EXP-010](reports/daily/2026-12-23_session14_technical.md) (`H038a partial [OBSERVED]`, `H038b [REFUTED]`) tested late-2026 ATG half-perimeter scaling, 3-body O-information, and coordinate-free cut-MI area-law scaling across 6 matched `N = 64` substrates. Role 6 proved $-\ln\mathrm{TC}_3$ vs half-perimeter is a pairwise algebraic tautology (blind XOR hit `1/210`), `expander_4reg` missed both gates (`0.460 < 0.70`, `0.459 < 0.55`), and Wishart bias $\frac{k(N-k)}{2T\ln 2}$ drove raw nulls above the expander gates; Wishart-debiased half-system compression cleanly ordered the four matched-coupling topologies at `N = 64` and `144`. No stage promotion (`10/28`). 90 tests passed.
+
+## Session 15 (2026-12-23)
+
+[EXP-008k](reports/daily/2026-12-23_session15_technical.md) (`H039a [REFUTED]`, `H039b [REFUTED]`) tested strictly local entropic-OT Ollivier–Ricci curvature modulation $\exp(-\gamma\kappa_{\mathrm{OR}})$ across 72 fresh runs. `ricci_flow_mi_strong` cleared `5/6` gates on `18/18` runs (`lcc_cap = 1.000`, `68%` retention, `90.9%` persistent mass, `0` isolated $K_5$, `row_err <= 0.0085`) but missed `CE >= 0.015` at `N = 64, 100` (`0.0138`, matching the `0.0137` expander ceiling) as monotonic $\exp(-\gamma\kappa)$ drove hyperbolic curvature (`-0.49`), while Role 6 proved `mild`'s near-zero mean curvature is bimodal cancellation (`kap_std = 0.607`, `27.7` embedded $K_5$ cliques). No stage promotion (`10/28`). 93 tests passed.

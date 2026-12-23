@@ -6,14 +6,14 @@
   "x_thread": "https://x.com/aloexandro/status/2135771658723926447",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 14,
-    "experiments": 37,
-    "tests_passed": 90,
+    "sessions": 15,
+    "experiments": 38,
+    "tests_passed": 93,
     "verified_papers": 45,
-    "refuted_hypotheses": 19,
+    "refuted_hypotheses": 21,
     "proved_theorems": 2,
-    "role6_audits": 14,
-    "kg_nodes": 198
+    "role6_audits": 15,
+    "kg_nodes": 201
   },
   "checks": [
     {
@@ -57,8 +57,8 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 2,
       "verdict": "FRONTIER",
-      "note": "5-checkpoint intersection fractures to LCC 0.55 at N=100 under Fiedler feedback.",
-      "status": "EXP-008j refuted H036a and H036b across 5 late checkpoints (ep 80..120): constant Fiedler feedback diluted persistent edges to 34.3% (LCC 0.547, 0/6) and cut predictive CE gain at N=100 (2/6), while Role 6 showed persistent MI/CE excess tracks static W120 weight magnitude."
+      "note": "Local Ricci flow hits 100% 5-epoch connectivity (91% mass) as a hyperbolic expander.",
+      "status": "EXP-008k replaced global Fiedler with strictly local entropic-OT Ollivier-Ricci flow exp(-gamma*kappa): strong flow achieved 18/18 persistent connectivity (lcc_cap=1.000, 90.9% mass, 0 K5, row_err<=0.0085) but locked into a negatively curved quasi-expander (kappa=-0.49, CE=0.0138<0.015), while mild flow stayed bimodal bridged cliques; H039a/H039b refuted, Locality stays 2/4."
     },
     {
       "name": "TIME",

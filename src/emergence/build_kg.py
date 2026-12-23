@@ -508,4 +508,13 @@ if __name__ == "__main__":
     s1_edges.append({"source": "exp:EXP-010", "target": "hyp:H038b", "type": "Contradicts",
                      "evidence": "expander_4reg missed both hard thresholds (gamma=0.460 < 0.70, eta=0.459 < 0.55) on 10/10 runs; Wishart bias k(N-k)/(2T ln2) drove raw nulls to pass expander gates.",
                      "confidence": 1.0, "source_ref": "results/EXP-010/summary.json", "date": TODAY, "epistemic_status": "OBSERVED"})
+    s1_nodes.append({"id": "exp:EXP-008k", "type": "Experiment",
+                     "label": "EXP-008k strictly local entropic-OT Ollivier-Ricci curvature flow plasticity", "epistemic_status": "OBSERVED"})
+    for target, evidence in [
+        ("H039a", "ricci_flow_mi_strong cleared 5/6 gates on 18/18 runs (lcc_cap=1.000, mass_cap=90.9%, 0 isolated K5, max_row_err<=0.0085) but missed CE>=0.015 at N=64,100 (0.0145, 0.0138); mild failed clustering (0.56)."),
+        ("H039b", "Monotonic exp(-gamma*kappa) rewards negative curvature, driving strong flow into a hyperbolic quasi-expander (kappa=-0.49, eta=0.447, alpha=0.208), while mild kappa=-0.01 is bimodal cancellation (kap_std=0.607, 27.7 embedded K5s)."),
+    ]:
+        s1_edges.append({"source": "exp:EXP-008k", "target": "hyp:" + target, "type": "Contradicts",
+                         "evidence": evidence, "confidence": 1.0, "source_ref": "results/EXP-008k/summary.json",
+                         "date": TODAY, "epistemic_status": "OBSERVED"})
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)
