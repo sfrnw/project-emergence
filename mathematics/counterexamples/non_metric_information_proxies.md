@@ -1,6 +1,8 @@
 # Counterexamples: Non-Metric Statistical & Information Dissimilarities
 
-Status: `[ESTABLISHED]` (analytical counterexamples verified computationally in `tests/test_exp001.py`).
+**Classification**: `[ESTABLISHED]` elementary counterexamples + `[DERIVED]` diagnostic remarks (verified computationally in `tests/test_exp001.py`).  
+**Prior Art**: Non-metricity of $1 - |\rho|$ on general (continuous/asymmetric) random variables is standard (contrast with $L^1$ Hamming cut-cone metrics in Deza & Laurent 1997, [DOI: 10.1007/978-3-642-04295-9](https://doi.org/10.1007/978-3-642-04295-9)); $-\log I$ proxies are tested directly against Cao, Carroll & Michalakis (2017) ([DOI: 10.1103/PhysRevD.95.024031](https://doi.org/10.1103/PhysRevD.95.024031)).  
+**Agent Provenance**: Assembled in **Session 1** to pre-register exact analytical controls for `EXP-001`. Note that Section 2's initial comment on $d_{\mathrm{TV\text{-}ind}}$ inheriting $1 - |\rho|$ failures was *corrected* in **Session 3** by the [Symmetric-Binary Metric Lemma](../proofs/symmetric_binary_correlation_metric_theorem.md): on symmetric binary spins, both $1 - |\rho|$ and $d_{\mathrm{TV\text{-}ind}}$ are exact pseudometrics, and violations require asymmetric marginals (as shown by Role 6's `Bern(2/3)` counterexample in `EXP-001d`) or non-binary variables (Section 1).
 
 ## 1. Naive Correlation Dissimilarity $d_{\mathrm{naive}}(X, Y) = 1 - |\rho(X, Y)|$
 

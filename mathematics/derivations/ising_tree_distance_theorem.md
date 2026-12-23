@@ -1,8 +1,15 @@
-# Derivation: Exact Geodesic Distance Recovery on Tree Ising Models & Breakdown Mechanisms
+# Established Result & Analytical Corollary: Geodesic Recovery on Tree Ising Models & MI Saturation
 
-Status: `[ESTABLISHED]` (tree correlation identity) + `[DERIVED]` (mutual information scaling & breakdown mechanisms).
+**Classification**: `[ESTABLISHED]` textbook identity (Section 1) + `[DERIVED]` elementary asymptotic corollary & finite-sample diagnostic (Sections 2–3).
 
-## 1. Exact Tree Ising Identity
+## Relation to Prior Established Theorems
+- **Exact Tree Ising Correlation Identity**: Classical Bethe-lattice / tree Ising identity; see e.g. Evans, Kenyon, Peres & Schulman (2000), *Broadcasting on trees and the Ising model*, Ann. Appl. Probab. 10(2), 410–433 ([DOI: 10.1214/aoap/1019487349](https://doi.org/10.1214/aoap/1019487349)) and Gubser et al. (2017), *p-Adic AdS/CFT*, Commun. Math. Phys. 352, 1019–1059 ([DOI: 10.1007/s00220-016-2813-6](https://doi.org/10.1007/s00220-016-2813-6)) for ultrametric boundary correlations on Bruhat–Tits trees.
+- **Information-Theoretic Metrics (VI / NVI)**: Rajski (1961), *A metric space of discrete probability distributions*, Inf. Control 4(4), 371–377 ([DOI: 10.1016/S0019-9958(61)80055-7](https://doi.org/10.1016/S0019-9958(61)80055-7)); Kraskov et al. (2005), *Hierarchical clustering using mutual information*, Europhys. Lett. 70, 278 ([DOI: 10.1209/epl/i2004-10483-y](https://doi.org/10.1209/epl/i2004-10483-y)); Meilă (2007), *Comparing clusterings—an information based distance*, J. Multivar. Anal. 98, 873 ([DOI: 10.1016/j.jmva.2006.11.013](https://doi.org/10.1016/j.jmva.2006.11.013)).
+
+## Agent Provenance
+Written in **Session 1** as the analytical baseline for `EXP-001` (and later reused in `EXP-009`/`EXP-009b` to diagnose why bounded `d_NVI` saturates into spurious 100% ultrametricity on Euclidean rings). Section 1 restates the standard tree identity verbatim; Sections 2–3 apply an elementary Taylor expansion of binary entropy to quantify the finite-sample saturation horizon observed in the simulations.
+
+## 1. Exact Tree Ising Identity (`[ESTABLISHED]`)
 
 Let $T = (V, E)$ be any finite tree with zero-field ferromagnetic Ising Hamiltonian:
 $$\mathcal{H}(s) = -\sum_{(u,v) \in E} s_u s_v, \qquad s_u \in \{-1, +1\}, \qquad P(s) = \frac{1}{Z} \exp\left(\beta \sum_{(u,v) \in E} s_u s_v\right).$$

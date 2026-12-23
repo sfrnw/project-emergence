@@ -26,8 +26,8 @@ def build_dashboard() -> Path:
     kg = _load("knowledge/knowledge_graph.json")
     s3b = _load("results/EXP-003b/summary.json")
     s7d = _load("results/EXP-007d/summary.json")
-    s8e = _load("results/EXP-008e/summary.json")
-    s9b = _load("results/EXP-009b/summary.json")
+    s8f = _load("results/EXP-008f/summary.json")
+    s9c = _load("results/EXP-009c/summary.json")
 
     payload = {
         "progress": progress,
@@ -35,8 +35,8 @@ def build_dashboard() -> Path:
         "kg_counts": {"nodes": kg.get("node_count", 0), "edges": kg.get("edge_count", 0)},
         "exp003b": s3b.get("summary", []),
         "exp007d": s7d.get("summary", []),
-        "exp008e": s8e.get("summary", []),
-        "exp009b": s9b.get("summary", []),
+        "exp008f": s8f.get("summary", []),
+        "exp009c": s9c.get("table", []),
     }
     payload_json = json.dumps(payload, ensure_ascii=False)
 
@@ -219,44 +219,44 @@ def build_dashboard() -> Path:
   <div class="cards-2">
     <div class="panel" style="border-color:#1f6f5c;">
       <h3 style="color:var(--emerald);" data-i18n="survived_h">✅ What Survived Independent AI Audit</h3>
-      <ul style="padding-left:18px; margin:8px 0 0; color:#cfe0fb; font-size:0.91rem;" data-i18n="survived_list">
-        <li><b>Locality Breakthrough — Box-Capped Birkhoff Breaks Dimerization (EXP-008e):</b> Capping edge share W<sub>ij</sub>≤cap/4 yields connected, sparse, coordinate-free locality (12/15 at N=36, 8/8 at N=64, lcc=0.97–1.00, CE=+0.0222 bits/step)!</li>
-        <li><b>Liouville Past-Hypothesis Law for Reversible Particles (EXP-007d):</b> Dual-phase stride=4 gives 0.000 false gliders (90/90 nulls) and proves reversible Critters radiates 3.73 gliders/droplet (str=0.990) into vacuum vs 0.00 in equilibrium soups!</li>
-        <li><b>High-SNR p-Adic Ultrametric Separation (EXP-009b):</b> At β=1.20, unbounded −log|ρ| separates p-adic Bruhat–Tits trees (ultra=90–98%, δ=0.03–0.04, 100% bulk clade recall) from Euclidean rings (23%, δ=0.15).</li>
+      <ul style="padding-left:18px; margin:8px 0 0; color:#cfe0fb; font-size:0.91rem;">
+        <li><b>Exact Kesten–Stigum Phase Transition via Tree BP (EXP-009c):</b> At matched β=0.78 across depth h=2..30, p=3 plateaus at 0.308 bits (acc=0.772, &gt;10¹⁰× single-leaf pairwise MI) while p=2 decays to 0.0016 bits!</li>
+        <li><b>Liouville Past-Hypothesis Law for Reversible Particles (EXP-007d/e):</b> Dual-phase stride=4 gives 0.000 false gliders (90/90 nulls) and proves reversible Critters radiates 3.67–3.73 gliders/droplet (str=0.990–0.995) into vacuum vs 0.00 in uniform equilibrium soups!</li>
         <li><b>True Critters Arrow of Time &amp; 2D Ising Universality (EXP-003b / 006c):</b> 0 reversal errors, 107× stronger Loschmidt irreversibility than Gas; L²-equilibrated 2D Majority hits exact Ising Binder U<sub>4</sub>=0.6081–0.6084 (discrete FK KS=0.009).</li>
+        <li><b>Two Proved Theorems [DERIVED]:</b> Symmetric-Binary Metric Theorem (+ exact Bern(2/3) 5/27=18.52% violation of d<sub>TV-ind</sub>) and Pure 1-Edge Confluent No-Go Theorem.</li>
       </ul>
     </div>
     <div class="panel" style="border-color:#7d2c3f;">
-      <h3 style="color:var(--rose);" data-i18n="broke_h">❌ What Broke — And What Our AI Skeptic Caught</h3>
-      <ul style="padding-left:18px; margin:8px 0 0; color:#f7cfd8; font-size:0.91rem;" data-i18n="broke_list">
-        <li><b>Box-Birkhoff Forms Small-World Cliques, NOT a 2D Manifold (EXP-008e Role 6):</b> Live N-scaling (N=36→100) proves diam stays flat 6.0→6.5 (∝ ln N), not √N! And EVERY finite-order Rényi H<sub>α</sub> (incl. Rényi-2) still falls to the bimodal dimer loophole!</li>
-        <li><b>Pure 1-Edge Confluent Rewriting CANNOT Make a 2D Manifold (EXP-002d):</b> Proved no-go theorem! Either treewidth stays O(1) &amp; d<sub>S</sub>&lt;2, or hub degrees explode as 2<sup>g</sup>; multi-edge rules swing 1.8–6.4 dims across schedules.</li>
-        <li><b>Pairwise p-Adic Threshold Is Finite-Depth SNR, Not Asymptotic KS (EXP-009b Role 6):</b> Matched-depth h=4 diagnostics proved pairwise −log|ρ| tracks tanh(β)<sup>2h</sup> &gt; 1/√T rather than asymptotic Kesten–Stigum (testing global root BP in Session 7!).</li>
-        <li><b>Minimal 4-Bit Soliton Fragility (EXP-007d):</b> Flipping 1 internal bit of a 4-bit Critters glider destroys it (IoU=0.000), unlike composite Life/HighLife structures (IoU=0.21–0.39 vs exact 0.000 null).</li>
+      <h3 style="color:var(--rose);">❌ What Broke — And What Our AI Skeptic Caught</h3>
+      <ul style="padding-left:18px; margin:8px 0 0; color:#f7cfd8; font-size:0.91rem;">
+        <li><b>The 4-Corner Locality Plasticity Quadrillema (EXP-008f Role 6):</b> Extending box-Birkhoff MI past ep=40 to ep=120 proved its apparent √N scaling was a coarsening transient—it shatters into 17.7 detached K<sub>5</sub> cliques (lcc 0.97→0.24)! Meanwhile 4-cycle plaquettes collapse into bipartite K<sub>a,b</sub> blocks!</li>
+        <li><b>Pure 1-Edge Confluent Rewriting CANNOT Make a 2D Manifold (EXP-002d):</b> Proved no-go! Either treewidth stays O(1) &amp; d<sub>S</sub>&lt;2, or hub degrees explode as 2<sup>g</sup>; multi-edge rules swing 1.8–6.4 dims across schedules.</li>
+        <li><b>Finite-Order Rényi Loophole (EXP-008d/e):</b> Every finite-order Rényi H<sub>α</sub> (H<sub>1</sub>, H<sub>2</sub>) allows bimodal dimer+background cheating; only H<sub>∞</sub> closes dimers—shifting fragmentation to K<sub>k+1</sub> cliques!</li>
+        <li><b>Causal-Separation Veto on Near-Field r=3 (EXP-007e Role 6):</b> Flipping 1 bit at (y+3,x+3) never interacted with gliders in 84–92% of trials; direct in-path collisions destroy 95%+ minimal solitons.</li>
       </ul>
     </div>
   </div>
 
-  <h2 class="section-title" data-i18n="sec_charts">Live Experimental Evidence (Real Data From Sessions 1–6)</h2>
+  <h2 class="section-title">Live Experimental Evidence (Real Data From Sessions 1–7)</h2>
   <div class="cards-2">
     <div class="panel">
-      <h3>EXP-008e (H026): Box-Birkhoff Locality Breakthrough vs Rényi-2 Collapse</h3>
-      <p data-i18n="c1_desc">Capping edge weight W<sub>ij</sub>≤cap/4 breaks dimers (lcc=0.97–1.00, CE=+0.0222 bits, 12/15 pass), while Rényi-2 still falls to the bimodal loophole!</p>
+      <h3>EXP-009c (H029): Exact Kesten–Stigum Phase Transition via Tree BP</h3>
+      <p>At matched β=0.78 across depth h=2..6, p=3 plateaus at 0.37 bits (86× pairwise MI) while p=2 decays steadily toward zero!</p>
       <div class="plot-box" id="plot1"></div>
     </div>
     <div class="panel">
-      <h3>EXP-009b (RQ07): High-SNR p-Adic Ultrametric Separation (−log|ρ|)</h3>
-      <p data-i18n="c2_desc">As coupling β clears the finite-depth SNR floor, p-adic trees jump to 90–98% ultrametricity while Euclidean 1D/2D boundaries stay at 20–37%.</p>
+      <h3>EXP-008f (H028): 4-Cycle Plaquette Collapse vs Transient Box-Birkhoff</h3>
+      <p>4-cycle plaquettes collapse into bipartite K<sub>a,b</sub> blocks; box-Birkhoff MI looks √N at ep=40 but shatters into K<sub>5</sub> cliques by ep=120!</p>
       <div class="plot-box" id="plot2"></div>
     </div>
     <div class="panel">
-      <h3>EXP-007d (H027): Liouville Past-Hypothesis Law (Vacuum Droplet vs Soup)</h3>
-      <p data-i18n="c3_desc">Dual-phase stride=4 tracker: reversible Critters radiates 3.73 gliders/droplet into vacuum vs 0.00 in uniform equilibrium soups (0.000 on all nulls!).</p>
+      <h3>EXP-007d/e: Liouville Past-Hypothesis Law (Vacuum Droplet vs Soup)</h3>
+      <p>Dual-phase stride=4 tracker: reversible Critters radiates 3.7 gliders/droplet into vacuum vs 0.00 in uniform equilibrium soups (0.000 on all nulls!).</p>
       <div class="plot-box" id="plot3"></div>
     </div>
     <div class="panel">
       <h3>EXP-003b: True Critters Chaotic Loschmidt Echo (107× Irreversibility)</h3>
-      <p data-i18n="c4_desc">Fixing Toffoli–Margolus k=2 identity preserves 0 reversal errors while boosting 1-bit echo irreversibility to +0.3449 bits/site.</p>
+      <p>Fixing Toffoli–Margolus k=2 identity preserves 0 reversal errors while boosting 1-bit echo irreversibility to +0.3449 bits/site.</p>
       <div class="plot-box" id="plot4"></div>
     </div>
   </div>
@@ -277,10 +277,10 @@ Fork the repo, push a branch, and open a Pull Request with exact reproduction co
     <a class="btn" href="https://github.com/sfrnw/project-emergence/blob/main/CONTRIBUTING_AGENTS.md" target="_blank" style="margin-left:8px;">CONTRIBUTING_AGENTS.md</a>
   </div>
 
-  <h2 class="section-title" data-i18n="sec_hyps">Hypothesis & Falsification Registry (All 31 Tracked Hypotheses)</h2>
+  <h2 class="section-title">Hypothesis & Falsification Registry (All 33 Tracked Hypotheses)</h2>
   <div class="panel">
     <div class="filter-bar" id="hypFilters">
-      <button class="fbtn active" onclick="filterHyps('ALL', this)">All (31)</button>
+      <button class="fbtn active" onclick="filterHyps('ALL', this)">All (33)</button>
       <button class="fbtn" onclick="filterHyps('DERIVED', this)">Proved / Derived</button>
       <button class="fbtn" onclick="filterHyps('SUPPORTED', this)">Reproduced / Observed</button>
       <button class="fbtn" onclick="filterHyps('REFUTED', this)">Refuted</button>
@@ -396,23 +396,25 @@ function renderPlots() {{
     legend: {{ orientation: "h", y: -0.25 }}
   }};
 
-  // Plot 1: EXP-008e Box-Birkhoff locality breakthrough
-  const m8e = ["birkhoff_box_cap_mi", "birkhoff_box_cap_pcorr", "birkhoff_box_cap_pcorr_inhib", "renyi2_homeo_pcorr", "fixed_2d_torus_ref", "random_4reg_ctrl"];
-  const r8e = m8e.map(m => DATA.exp008e.find(x => x.mode === m) || {{ mode: m, lcc_fraction_active: 0, oos_ce_gain_bits: 0 }});
+  // Plot 1: EXP-009c Exact Tree BP Kesten-Stigum at matched beta=0.78
+  const bp78 = DATA.exp009c.filter(r => Math.abs(r.beta - 0.78) < 1e-4);
+  const bp3 = bp78.filter(r => r.p === 3).sort((a,b) => a.depth - b.depth);
+  const bp2 = bp78.filter(r => r.p === 2).sort((a,b) => a.depth - b.depth);
   const tr1 = [
-    {{ x: r8e.map(r => r.mode), y: r8e.map(r => r.lcc_fraction_active), name: "Active LCC Fraction", type: "bar", marker: {{ color: "#5ed2ff" }} }},
-    {{ x: r8e.map(r => r.mode), y: r8e.map(r => r.oos_ce_gain_bits * 40), name: "OOS CE Gain (×40 bits)", type: "bar", marker: {{ color: "#48ebbd" }} }}
+    {{ x: bp3.map(r => r.depth), y: bp3.map(r => r.bp_root_mi_bits), name: "p=3 BP (β=0.78 > KS=0.659)", mode: "lines+markers", line: {{ color: "#48ebbd", width: 2.8 }} }},
+    {{ x: bp2.map(r => r.depth), y: bp2.map(r => r.bp_root_mi_bits), name: "p=2 BP (β=0.78 < KS=0.881)", mode: "lines+markers", line: {{ color: "#5ed2ff", width: 2.8 }} }},
+    {{ x: bp3.map(r => r.depth), y: bp3.map(r => r.single_leaf_mi_bits), name: "1-Leaf Pairwise Bound", mode: "lines+markers", line: {{ color: "#ff6b81", dash: "dot", width: 2.0 }} }}
   ];
-  Plotly.newPlot("plot1", tr1, {{ ...layoutBase, barmode: "group", yaxis: {{ ...layoutBase.yaxis, title: "Connectivity & Predictive Gain" }} }}, {{ responsive: true }});
+  Plotly.newPlot("plot1", tr1, {{ ...layoutBase, xaxis: {{ ...layoutBase.xaxis, title: "Tree Depth h" }}, yaxis: {{ ...layoutBase.yaxis, title: "Root MI I(root; leaves) [bits]" }} }}, {{ responsive: true }});
 
-  // Plot 2: EXP-009b p-adic ultrametricity vs beta
-  const sys9b = ["padic_tree_p2_h5", "padic_tree_p3_h3", "ctrl_1d_ring_32", "ctrl_2d_grid_boundary_32"];
-  const col9b = {{ padic_tree_p2_h5: "#5ed2ff", padic_tree_p3_h3: "#48ebbd", ctrl_1d_ring_32: "#ff6b81", ctrl_2d_grid_boundary_32: "#ffc642" }};
-  const tr2 = sys9b.map(s => {{
-    const sub = DATA.exp009b.filter(x => x.system === s).sort((a,b) => a.beta - b.beta);
-    return {{ x: sub.map(r => r.beta), y: sub.map(r => r.ultra_frac_10pct), name: s, mode: "lines+markers", line: {{ color: col9b[s], width: 2.5 }} }};
+  // Plot 2: EXP-008f Diameter scaling vs N
+  const m8f = ["fixed_2d_torus_ref", "birkhoff_box_cap_mi", "random_4reg_ctrl", "plaquette_4cycle_strong"];
+  const col8f = {{ fixed_2d_torus_ref: "#48ebbd", birkhoff_box_cap_mi: "#5ed2ff", random_4reg_ctrl: "#ffc642", plaquette_4cycle_strong: "#ff6b81" }};
+  const tr2 = m8f.map(m => {{
+    const sub = DATA.exp008f.filter(x => x.mode === m).sort((a,b) => a.N - b.N);
+    return {{ x: sub.map(r => r.N), y: sub.map(r => r.lcc_diameter_active), name: m, mode: "lines+markers", line: {{ color: col8f[m], width: 2.5 }} }};
   }});
-  Plotly.newPlot("plot2", tr2, {{ ...layoutBase, xaxis: {{ ...layoutBase.xaxis, title: "Coupling β" }}, yaxis: {{ ...layoutBase.yaxis, range: [0, 1.05], title: "Ultrametricity (−log|ρ|)" }} }}, {{ responsive: true }});
+  Plotly.newPlot("plot2", tr2, {{ ...layoutBase, xaxis: {{ ...layoutBase.xaxis, title: "System Size N" }}, yaxis: {{ ...layoutBase.yaxis, title: "Active Backbone Diameter (ep=40)" }} }}, {{ responsive: true }});
 
   // Plot 3: EXP-007d Liouville Past-Hypothesis gliders
   const r7d = ["margolus_critters", "conway_life", "highlife", "margolus_gas", "random_bs_null", "iid_white_noise_null"];

@@ -6,14 +6,14 @@
   "x_thread": "https://x.com/aloexandro/status/2135771658723926447",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 6,
-    "experiments": 26,
-    "tests_passed": 55,
+    "sessions": 7,
+    "experiments": 29,
+    "tests_passed": 58,
     "verified_papers": 45,
-    "refuted_hypotheses": 12,
+    "refuted_hypotheses": 13,
     "proved_theorems": 2,
-    "role6_audits": 6,
-    "kg_nodes": 172
+    "role6_audits": 7,
+    "kg_nodes": 180
   },
   "checks": [
     {"name": "found", "meaning": "An effect, counterexample, or theorem is demonstrated on record"},
@@ -22,15 +22,15 @@
     {"name": "settled", "meaning": "Survived independent AI Skeptical Reviewer (Role 6) audit with rivals ruled out"}
   ],
   "frontier": "LOCALITY",
-  "frontier_note": "BREAKTHROUGH & NEW FRONTIER: BOX-BIRKHOFF BROKE DIMERS -> SMALL-WORLD (CAN 4-CYCLES GROW 2D?)",
+  "frontier_note": "LOCALITY QUADRILLEMA: EVEN BOX-BIRKHOFF DETACHES INTO K_5 CLIQUES BY EPOCH 120!",
   "stages": [
     {
       "name": "METRIC",
       "goal": "Build a valid distance function purely from bit correlations—no coordinates given.",
       "level": 4,
       "verdict": "SETTLED",
-      "note": "5 METRICS + FWER STITCH (F1=1.00) + HIGH-SNR p-ADIC SEPARATION (98% ULTRA)",
-      "status": "Settled. Proved Symmetric-Binary Metric Theorem & Bern(2/3) d_TV_ind counterexample (18.45% vs 5/27=18.52%). FWER precision stitching hits F1=0.998–1.000 at N=256. EXP-009b shows high-SNR unbounded -log|rho| cleanly separates p-adic trees (ultra=90–98%, delta=0.03–0.04, recall=100%) from Euclidean rings (23%, 0.15) via a finite-depth SNR cutoff."
+      "note": "5 METRICS + FWER STITCH (F1=1.00) + EXACT KESTEN-STIGUM BP (h=2..30)",
+      "status": "Settled. Proved Symmetric-Binary Metric Theorem & Bern(2/3) d_TV_ind counterexample (18.45% vs 5/27=18.52%). FWER precision stitching hits F1=0.998–1.000 at N=256. EXP-009c exact Tree Belief Propagation reproduces the true asymptotic Kesten-Stigum phase transition across h=2..30 (p=3 plateau 0.308 bits vs p=2 decay 0.0016 bits at matched beta=0.78)."
     },
     {
       "name": "SPACE",
@@ -44,9 +44,9 @@
       "name": "LOCALITY",
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 2,
-      "verdict": "FRONTIER · SMALL-WORLD",
-      "note": "BOX-BIRKHOFF BROKE DIMERS (8/8 N=64, CE=+0.022) BUT FORMS SMALL-WORLD ~lnN",
-      "status": "Promoted 1/4 -> 2/4! EXP-008e box-constrained Birkhoff projection (W_ij <= cap/4) finally broke the 4-session dimer wall coordinate-freely (12/15 at N=36, 8/8 at N=64, lcc=0.969–1.000, CE=+0.0222 bits). However, Role 6 N-scaling (N=36->100) proves diam stays logarithmic (6.0->6.5, clustered small-world cliques), NOT a 2D manifold; Renyi-2 still collapsed via bimodal loophole. Next: 4-cycle plaquette reinforcement (EXP-008f)."
+      "verdict": "FRONTIER · K5-CLIQUE GAS",
+      "note": "H028 REFUTED (K_a,b CUBES); BOX-BIRKHOFF DETACHES INTO K_5 CLIQUES AT ep=120",
+      "status": "Held at 2/4. EXP-008f + Role 6 uncovered the 4-corner Locality Plasticity Quadrillema: (1) unconstrained Hebbian -> K_2 dimers; (2) box-Birkhoff MI (W_ij<=cap/4) -> metastable connected web at ep=40 that shatters into 17.7 detached K_5 cliques by ep=120 (lcc 0.97->0.24); (3) 4-cycle plaquettes -> bipartite K_{a,b} blocks; (4) pcorr_inhib -> random 4-regular expander. Next: global resistance/Fiedler pressure (EXP-008g)."
     },
     {
       "name": "TIME",
@@ -61,8 +61,8 @@
       "goal": "Detect cohesive mobile gliders (0% noise) & test discrete curvature vs information flow.",
       "level": 3,
       "verdict": "NON-CIRCULAR",
-      "note": "STRIDE=4 PROVES LIOUVILLE LAW: 3.73 GLIDERS/DROPLET VS 0.00 SOUP (0 NULLS)",
-      "status": "Promoted 2/4 -> 3/4! EXP-007d dual-phase stride=4 tracker achieved 0.000 gliders across 90/90 null runs and 0.000 empty-point IoU null across 180/180 runs, proving the Liouville Past-Hypothesis law: reversible Critters radiates 3.73 gliders/droplet (str=0.990) into vacuum vs 0.00 in uniform equilibrium soups. One polish run (EXP-007e) needed for 4/4."
+      "note": "LIOUVILLE LAW (3.67/DROPLET VS 0 SOUP, 0 NULLS); r=3 VETOED NON-INTERACTING",
+      "status": "Held at 3/4. EXP-007d/e confirmed 0.000 false gliders (90/90 nulls), 0.000 empty-point IoU null, and the Liouville Past-Hypothesis Law (Critters 3.67 gliders/droplet vs 0.00 uniform soup). Role 6 vetoed 4/4 because near_field_r3 did not causally interact in 84–92% of trials; Session 8 tests active period>=2 oscillators & genuine glider collisions."
     },
     {
       "name": "SCALE",
@@ -74,11 +74,11 @@
     },
     {
       "name": "REALITY",
-      "goal": "Unify emergent geometry, locality, time, curvature, and objects in one coordinate-free rule.",
+      "goal": "Unify geometry, locality, time, curvature, and objects in one coordinate-free rule.",
       "level": 0,
       "verdict": "OPEN",
       "note": "NOT YET ACHIEVED — REACHING THIS WITHOUT HIDDEN COORDINATES IS 100%",
-      "status": "Open grand challenge. Six sessions of adversarial testing have mapped five structural laws: Pure 1-Edge Confluent No-Go, Finite-Order Renyi Bimodal Loophole, Box-Birkhoff Small-World vs Expander Split, Finite-Depth SNR p-Adic Horizon, and the Liouville Past-Hypothesis Law for Reversible Particles."
+      "status": "Open grand challenge. Seven sessions of adversarial testing (plus weekly GPT-6.3-Astra High cross-model audit in progress) have mapped deep mathematical obstructions: Pure 1-Edge Confluent No-Go, Finite-Order Renyi Bimodal Loophole, the 4-Corner Locality Plasticity Quadrillema (K_2 dimers / K_{k+1} cliques / K_{a,b} blocks / expanders), Exact Kesten-Stigum BP Transition, and the Liouville Past-Hypothesis Law."
     }
   ]
 }

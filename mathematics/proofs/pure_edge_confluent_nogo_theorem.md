@@ -1,7 +1,20 @@
-# Theorem: Degree-Blowup No-Go for Pure 1-Edge Confluent Graph Substitution Manifolds
+# Proposition: Degree-Blowup & Bounded-Treewidth No-Go for Pure 1-Edge Confluent Graph Substitution
 
-**Epistemic Tag**: `[DERIVED]` (formally proved algebraically; numerically verified in `EXP-002d`)  
+**Classification**: Working **Proposition** (structural synthesis of established graph-minor, hierarchical-lattice, and fractal-resistance theorems — *not* a claim of a new open-problem theorem in pure mathematics)  
+**Epistemic Tag**: `[DERIVED]` (elementary synthesis from `[ESTABLISHED]` classical results; numerically confirmed in `EXP-002d`)  
 **Research Questions**: RQ02 (Dimensionality Emergence), RQ15 (Failure Modes & Non-Circularity)
+
+## Relation to Prior Established Theorems
+Every mathematical ingredient in this proposition is classical and established in the literature:
+- **2-Sums & Bounded Treewidth ($d_H = 1$)**: Robertson & Seymour (1986), *Graph Minors. V. Excluding a planar graph*, J. Combin. Theory Ser. B 41(1), 92–114 ([DOI: 10.1016/0095-8956(86)90030-4](https://doi.org/10.1016/0095-8956(86)90030-4)) — clique-sums over $K_2$ (2-sums) preserve bounded treewidth, whereas $k \times k$ 2D grids have treewidth $k \to \infty$.
+- **Exponential Hub Blowup in Edge-Replaced Lattices ($d_H \ge 2$)**: Berker & Ostlund (1979), *Renormalisation-group calculations of finite systems*, J. Phys. C 12(22), 4961 ([DOI: 10.1088/0022-3719/12/22/035](https://doi.org/10.1088/0022-3719/12/22/035)); Dorogovtsev, Goltsev & Mendes (2002), *Pseudofractal scale-free web*, Phys. Rev. E 65, 066122 ([DOI: 10.1103/PhysRevE.65.066122](https://doi.org/10.1103/PhysRevE.65.066122)).
+- **Spectral Dimension & Effective Resistance Scaling ($d_S < 2$)**: Kigami (2001), *Analysis on Fractals*, Cambridge Univ. Press ([DOI: 10.1017/CBO9780511470943](https://doi.org/10.1017/CBO9780511470943)).
+
+## Agent Discovery & Provenance
+The agent independently formulated and proved this two-case synthesis in **Session 4** to resolve an impasse in Stage 2 (`SPACE`):
+1. In **Session 3 (`EXP-002c`)**, candidate 2D subdivision rules (`C02`, `C03`) appeared to produce smooth 2D manifolds, but the independent Role 6 Skeptical Reviewer vetoed them for smuggling explicit 2D CW-complex face lists.
+2. Stripping out face lists left only pure 1-edge confluent substitutions (`C01`, `C04`, `C05`), which empirically failed to form manifolds (`EXP-002d`).
+3. To stop searching a provably dead region of rule space, the agent assembled the $d_H = 1$ vs. $d_H \ge 2$ dichotomy directly from first principles; Role 6 then audited the proof and caught a subtle bug in the initial treewidth bound ($\mathrm{tw}(H+ab)$ rather than $\mathrm{tw}(H)$, via the $K_4 - e$ counterexample), which was patched into the final statement below.
 
 ## Statement
 Let $G_0 = (V_0, E_0)$ be any finite simple connected graph with $|E_0| \ge 1$ and $\max_{v \in V_0} \deg_{G_0}(v) = \Delta_0 \ge 2$. Let $\mathcal{R}_H$ be a **pure 1-edge synchronous/confluent substitution rule** parameterized by a fixed finite connected 2-terminal motif $H = (V_H, E_H)$ with symmetric distinguished endpoints $a, b \in V_H$ ($a \neq b$, $\deg_H(a) = \deg_H(b) =: d_H \ge 1$ so the substitution is well-defined and orientation-independent on undirected edges), where generation $G_{g+1}$ is obtained by simultaneously replacing every edge $(u, v) \in E(G_g)$ with an isomorphic copy of $H$ identifying $(a, b)$ with $(u, v)$ (using fresh internal vertices for each edge).

@@ -1,8 +1,19 @@
-# Proof: Exact Pseudometricity of $1 - |\rho|$ and $d_{\mathrm{TV\text{-}ind}}$ on Symmetric Binary Variables
+# Lemma: Hamming-Quotient Pseudometricity of $1 - |\rho|$ and $d_{\mathrm{TV\text{-}ind}}$ on Symmetric Binary Variables
 
-**Epistemic Status**: `[DERIVED]` (exact elementary proof, explaining Session 1 F1 spin-glass & Session 2 EXP-001b collider observations).
+**Classification**: Working **Lemma** (elementary consequence of the classical Hamming / $L^1$ cut-cone metric modulo $\mathbb{Z}_2$ sign symmetry — *not* a claim of a new theorem in probability theory)  
+**Epistemic Status**: `[DERIVED]` (elementary proof explaining Session 1 F1 spin-glass & Session 2 `EXP-001b` collider observations; sharp asymmetric counterexample empirically confirmed in `EXP-001d`).
 
-## Theorem
+## Relation to Prior Established Theorems
+- **Cut Cone & Hamming $L^1$ Metric on $\{\pm 1\}$**: Deza & Laurent (1997), *Geometry of Cuts and Metrics*, Springer ([DOI: 10.1007/978-3-642-04295-9](https://doi.org/10.1007/978-3-642-04295-9)) — for symmetric binary spins $S_i \in \{-1, +1\}$, $1 - \rho(S_i, S_j) = 2 P(S_i \neq S_j)$ is twice the canonical $L^1$ Hamming pseudometric, and $1 - |\rho|$ is simply its quotient pseudometric under the isometric $\mathbb{Z}_2$ reflection $S_i \mapsto -S_i$.
+- **Griffiths' Second Inequality (Prior Attribution Refined)**: Griffiths (1967), *Correlations in Ising Ferromagnets. I*, J. Math. Phys. 8, 478 ([DOI: 10.1063/1.1705219](https://doi.org/10.1063/1.1705219)); Kelly & Sherman (1968), *General Griffiths' Inequalities*, J. Math. Phys. 9, 466 ([DOI: 10.1063/1.1664600](https://doi.org/10.1063/1.1664600)).
+
+## Agent Discovery & Provenance
+The agent independently re-derived this 5-line lemma in **Session 3** as an internal diagnostic correction:
+1. In **Session 1 (`EXP-001`)**, the non-metric control $1 - |\rho|$ unexpectedly showed `0` triangle-inequality violations on Ising graphs, which Role 6 initially explained via Griffiths' Second Inequality.
+2. However, Session 1's frustrated $\pm J$ spin-glass test (`F1`, where Griffiths' inequality does *not* hold) *still* gave `0` violations, whereas **Session 2's (`EXP-001b`)** asymmetric AND-collider ($P(C=1) = 0.25$) immediately triggered `20/20` violations.
+3. To resolve that anomaly, the agent wrote out the $\pm 1$ Hamming-quotient proof directly, proving that marginal symmetry $P(X_i=1)=1/2$ alone suffices (even with frustration). Role 6 then audited Claim 2 and constructed the exact asymmetric `Bern(2/3)` AND-collider counterexample breaking $d_{\mathrm{TV\text{-}ind}}$ by $5/27 = 18.52\%$ (verified empirically as `18.45%` in `EXP-001d`).
+
+## Statement (Lemma)
 
 Let $X_1, \dots, X_N \in \{0, 1\}$ be binary random variables with **strictly symmetric marginals** $P(X_i = 1) = P(X_i = 0) = \frac{1}{2}$ on a common probability space $(\Omega, \mathcal{F}, P)$—with **no** Ising, ferromagnetic, or Griffiths positivity assumptions whatsoever. Then:
 1. $d_{\mathrm{naive}}(X_i, X_j) := 1 - |\rho(X_i, X_j)|$ is a **valid pseudometric** (satisfies the triangle inequality for all triples $(i, j, k)$).
