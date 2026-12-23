@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-23T20:44:50.903868+00:00",
-  "node_count": 192,
-  "edge_count": 69,
+  "generated_utc": "2026-12-23T21:17:19.793348+00:00",
+  "node_count": 195,
+  "edge_count": 71,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1301,6 +1301,18 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H037a",
+      "type": "Hypothesis",
+      "label": "H037a: Abstention-capable Bartlett precision and Ising logistic Wald Bonferroni estimators control FWER on edgeless iid and AR(1) nulls and recover exact disconnected Ising components (breaks on non-AR(1) HMM nulls).",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H037b",
+      "type": "Hypothesis",
+      "label": "H037b: Without forced MST edges, both calibrated estimators achieve F1>=0.99, geodesic rho_S>=0.97, and strong FWER 0.062-0.094 across connected beta=0.30 Ising families (conditioned inference; runtime exceeded 5 min budget).",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1334,6 +1346,12 @@
       "id": "exp:EXP-008j",
       "type": "Experiment",
       "label": "EXP-008j 5-checkpoint edge persistence and persistent-vs-transient prediction",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-001e",
+      "type": "Experiment",
+      "label": "EXP-001e abstention-capable FWER-calibrated precision and Ising logistic recovery",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -2025,6 +2043,26 @@
       "evidence": "5-epoch persistent intersection fractured to mean LCC 0.760 (1/6) at N=64 and 0.547 (0/6) at N=100 with 34.3% edge retention.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008j/decisions.csv",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-001e",
+      "target": "hyp:H037a",
+      "type": "Supports",
+      "evidence": "iid FWER 0.050 (3/60), AR(1) phi=0.70 FWER 0.033 (2/60), and 20/20 exact disconnected Ising grids with 0 cross-component bridges; breaks on non-AR(1) HMM nulls.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-001e/summary.json",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-001e",
+      "target": "hyp:H037b",
+      "type": "Supports",
+      "evidence": "Without MST, connected beta=0.30 Ising min-cell F1 0.992-0.999, geodesic rho_S 0.973-0.996, and strong FWER 0.062 (logistic) / 0.094 (precision).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-001e/summary.json",
       "date": "2026-12-23",
       "epistemic_status": "OBSERVED"
     }

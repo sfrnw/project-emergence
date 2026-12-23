@@ -103,3 +103,7 @@ Applied the [weekly referee rulings](reports/negative_results/cross_model_audit_
 ## Session 12 (2026-12-23)
 
 [EXP-008j](reports/daily/2026-12-23_session12_technical.md) refuted both `H036a` and `H036b` across five late checkpoints (`ep = 80..120`, 36 fresh runs). At `N = 100`, constant Fiedler feedback cut 5-epoch edge retention to `34.3%` (`LCC = 0.547`, `0/6`), halved persistent weight mass (`45.0%`), and dropped persistent predictive gain below `0.010` bits in `4/6` runs (`2/6`), while Role 6 proved persistent-vs-transient MI/CE excess tracks static `W120` weight magnitude rather than temporal history. No stage promotion (`10/28`). 84 tests passed.
+
+## Session 13 (2026-12-23)
+
+[EXP-001e](reports/daily/2026-12-23_session13_technical.md) passed both `H037a` and `H037b` (`[OBSERVED]`) with abstention-capable Bonferroni precision and Ising logistic Wald estimators (`iid FWER = 0.050`, `AR(1) FWER = 0.033`, `20/20` exact disconnected grids, connected min-cell `F1 >= 0.992`, strong FWER `0.062–0.094`), contrasting against legacy MST `1.000` null FWER. Role 6 audited all 612 rows, noted the `500.1 s` runtime overrun, and demonstrated multi-lag noisy-HMM null breakdown (`10/10` FWER). Stage 1 `METRIC` stays `3/4` (`10/28`). 87 tests passed.

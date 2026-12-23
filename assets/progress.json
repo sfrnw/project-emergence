@@ -6,14 +6,14 @@
   "x_thread": "https://x.com/aloexandro/status/2135771658723926447",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 12,
-    "experiments": 35,
-    "tests_passed": 84,
+    "sessions": 13,
+    "experiments": 36,
+    "tests_passed": 87,
     "verified_papers": 45,
     "refuted_hypotheses": 18,
     "proved_theorems": 2,
-    "role6_audits": 12,
-    "kg_nodes": 192
+    "role6_audits": 13,
+    "kg_nodes": 195
   },
   "checks": [
     {
@@ -41,8 +41,8 @@
       "goal": "Build a valid distance function purely from bit correlations—no coordinates given.",
       "level": 3,
       "verdict": "SCOPED LEMMA",
-      "note": "Fair bits give a pseudometric. Spanning trees force false edges.",
-      "status": "The fair-bit distance identifies identical or complementary histories. At N=36 the stitching method added 35 spurious edges on each of ten independent controls."
+      "note": "Abstention-capable FWER passes iid/AR(1) nulls & disjoint grids, fails on non-AR(1) HMM.",
+      "status": "The fair-bit pseudometric lemma holds on a common law. EXP-001e replaced forced MST edges with abstention-capable Bartlett precision and Ising logistic Wald tests (iid FWER 0.050, AR(1) 0.033, 20/20 disjoint grids, strong FWER 0.062-0.094 at beta=0.30), but Role 6 showed lag-1 Bartlett fails on multi-lag noisy HMM nulls (10/10 FWER); METRIC remains 3/4."
     },
     {
       "name": "SPACE",

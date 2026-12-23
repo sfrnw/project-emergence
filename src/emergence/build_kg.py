@@ -491,4 +491,13 @@ if __name__ == "__main__":
         s1_edges.append({"source": "exp:EXP-008j", "target": "hyp:" + target, "type": "Contradicts",
                          "evidence": evidence, "confidence": 1.0, "source_ref": "results/EXP-008j/decisions.csv",
                          "date": TODAY, "epistemic_status": "OBSERVED"})
+    s1_nodes.append({"id": "exp:EXP-001e", "type": "Experiment",
+                     "label": "EXP-001e abstention-capable FWER-calibrated precision and Ising logistic recovery", "epistemic_status": "OBSERVED"})
+    for target, evidence in [
+        ("H037a", "iid FWER 0.050 (3/60), AR(1) phi=0.70 FWER 0.033 (2/60), and 20/20 exact disconnected Ising grids with 0 cross-component bridges; breaks on non-AR(1) HMM nulls."),
+        ("H037b", "Without MST, connected beta=0.30 Ising min-cell F1 0.992-0.999, geodesic rho_S 0.973-0.996, and strong FWER 0.062 (logistic) / 0.094 (precision)."),
+    ]:
+        s1_edges.append({"source": "exp:EXP-001e", "target": "hyp:" + target, "type": "Supports",
+                         "evidence": evidence, "confidence": 1.0, "source_ref": "results/EXP-001e/summary.json",
+                         "date": TODAY, "epistemic_status": "OBSERVED"})
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

@@ -45,7 +45,7 @@ The question remains open. A learned network can predict its neighbors while spl
 
 | Stage | Checks | Finding |
 |---|---|---|
-| METRIC | 3/4 | Fair bits give a pseudometric. Spanning trees force false edges. |
+| METRIC | 3/4 | Abstention-capable FWER passes iid/AR(1) nulls & disjoint grids, fails on non-AR(1) HMM. |
 | SPACE | 2/4 | Fixed two-terminal substitutions exclude arbitrarily large grid minors. |
 | LOCALITY | 2/4 | 5-checkpoint intersection fractures to LCC 0.55 at N=100 under Fiedler feedback. |
 | TIME | 1/4 | One altered bit changes the echo. Entropy grows in both directions. |
