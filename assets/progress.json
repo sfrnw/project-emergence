@@ -26,9 +26,7 @@
   "stages": [
     {
       "name": "METRIC",
-      "title_ru": "1 · Метрика из информации",
       "goal": "Build a valid distance function purely from bit correlations—no coordinates given.",
-      "goal_ru": "Построить честную метрику расстояний только из корреляций битов, без координат.",
       "level": 4,
       "verdict": "SETTLED",
       "note": "5 METRICS + FWER STITCH (F1=1.00) + HIGH-SNR p-ADIC SEPARATION (98% ULTRA)",
@@ -36,9 +34,7 @@
     },
     {
       "name": "SPACE",
-      "title_ru": "2 · Пространство и размерность",
       "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure 1D graph rewriting rules.",
-      "goal_ru": "Вырастить гладкое 2D/3D многообразие из чистых правил переписывания графа.",
       "level": 3,
       "verdict": "NO-GO PROVED",
       "note": "PURE 1-EDGE NO-GO PROVED; 0/13 RULES FORM MANIFOLDS (SWING 1.8–6.4 DIMS)",
@@ -46,9 +42,7 @@
     },
     {
       "name": "LOCALITY",
-      "title_ru": "3 · Спонтанная локальность",
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
-      "goal_ru": "Получить разрежённое связное пространство из симметричного «все-со-всеми» графа.",
       "level": 2,
       "verdict": "FRONTIER · SMALL-WORLD",
       "note": "BOX-BIRKHOFF BROKE DIMERS (8/8 N=64, CE=+0.022) BUT FORMS SMALL-WORLD ~lnN",
@@ -56,9 +50,7 @@
     },
     {
       "name": "TIME",
-      "title_ru": "4 · Стрела времени и причинность",
       "goal": "Derive macroscopic entropy growth & light cones from exact bit-reversible micro-rules.",
-      "goal_ru": "Получить рост энтропии и световые конусы из строго обратимой микродинамики.",
       "level": 4,
       "verdict": "SETTLED",
       "note": "TRUE CRITTERS (k=2 FIXED): 0 ERRORS, LOSCHMIDT H=0.265, 107x IRREV VS GAS",
@@ -66,9 +58,7 @@
     },
     {
       "name": "OBJECTS",
-      "title_ru": "5 · Устойчивые объекты и кривизна",
       "goal": "Detect cohesive mobile gliders (0% noise) & test discrete curvature vs information flow.",
-      "goal_ru": "Выделить мобильные глайдеры (0% на шуме) и связать кривизну с потоком информации.",
       "level": 3,
       "verdict": "NON-CIRCULAR",
       "note": "STRIDE=4 PROVES LIOUVILLE LAW: 3.73 GLIDERS/DROPLET VS 0.00 SOUP (0 NULLS)",
@@ -76,9 +66,7 @@
     },
     {
       "name": "SCALE",
-      "title_ru": "6 · Универсальность и наблюдатели",
       "goal": "Confirm cross-substrate critical universality & bounded-observer effective laws.",
-      "goal_ru": "Проверить универсальность фазовых переходов и законы для ограниченных наблюдателей.",
       "level": 3,
       "verdict": "NON-CIRCULAR",
       "note": "2D ISING FSS 1.776 + MAJORITY BINDER 0.608 EXACT; DISCRETE FK KS=0.009",
@@ -86,9 +74,7 @@
     },
     {
       "name": "REALITY",
-      "title_ru": "7 · Единая модель реальности",
       "goal": "Unify emergent geometry, locality, time, curvature, and objects in one coordinate-free rule.",
-      "goal_ru": "Объединить геометрию, локальность, время и частицы в одном правиле без координат.",
       "level": 0,
       "verdict": "OPEN",
       "note": "NOT YET ACHIEVED — REACHING THIS WITHOUT HIDDEN COORDINATES IS 100%",

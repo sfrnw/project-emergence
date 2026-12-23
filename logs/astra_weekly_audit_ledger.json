@@ -1,0 +1,18 @@
+{
+  "policy": "Cross-model independent audit using GPT-6.3-Astra (provider=codex, model=gpt-6.3-astra, reasoning=high) for the highest-stakes proofs, breakthroughs, and stage promotions. Strictly capped at <= 1 invocation per 7 days unless explicitly triggered by the user.",
+  "min_interval_days": 7,
+  "audits": [
+    {
+      "week_index": 1,
+      "timestamp_utc": "2026-12-23T17:32:00Z",
+      "next_eligible_utc": "2026-12-30T17:32:00Z",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "reasoning_level": "high",
+      "thread_id": "thr_d42gpg3u2w",
+      "scope": "Cumulative Sessions 1-7 audit: formal proofs (Symmetric-Binary & Pure 1-Edge No-Go), EXP-001d, EXP-002d, EXP-003b, EXP-006c, EXP-007e, EXP-008e/f, EXP-009b/c, and public dashboard claims",
+      "report_path": "reports/negative_results/cross_model_audit_astra_week1.md",
+      "status": "dispatched"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 **Last Updated**: 2026-12-23 (End of Session 6 — Independent Role 6 Audit Completed & Accepted)  
 **GitHub Repository**: `https://github.com/sfrnw/project-emergence` (`PUBLIC`, branch `main`)  
-**Public Interactive Dashboard**: `https://sfrnw.github.io/project-emergence/` (GitHub Pages, EN / RU, `68% · 19/28` checks settled incl. no-gos)
+**Public Interactive Dashboard**: `https://sfrnw.github.io/project-emergence/` (GitHub Pages, `68% · 19/28` checks settled incl. no-gos)
 
 ---
 

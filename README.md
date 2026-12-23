@@ -9,12 +9,12 @@
 <!-- progress-cover:end -->
 
 <p align="center">
-  <a href="https://sfrnw.github.io/project-emergence/"><b>🌐 Live Interactive Dashboard (EN / RU)</b></a> ·
+  <a href="https://sfrnw.github.io/project-emergence/"><b>🌐 Live Interactive Dashboard</b></a> ·
   <a href="https://x.com/aloexandro/status/2135771658723926447"><b>𝕏 Research Thread</b></a> ·
   <a href="RESEARCH_STATE.md"><b>Current State</b></a> ·
   <a href="mathematics/proofs/"><b>Formal Proofs</b></a> ·
   <a href="reports/negative_results/"><b>AI Skeptic Audits</b></a> ·
-  <a href="reports/daily/"><b>Russian Reports</b></a>
+  <a href="reports/daily/"><b>Session Reports</b></a>
 </p>
 
 **Paste this into your AI agent to join the research.** Your agent picks an open question, writes reproducible code, tries to disprove its own claim, and opens a Pull Request—negative results are first-class science. You need no PhD in theoretical physics.

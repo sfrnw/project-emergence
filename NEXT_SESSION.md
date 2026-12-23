@@ -23,4 +23,4 @@
 
 4. **Session 7 Closing Gates**:
    - Add `tests\test_session7.py` (permutation-equivariance test for box-Birkhoff, exact BP root-recovery check on $T_{2,3}$, explicit `(b_mask, s_mask)` replay identity test for `random_bs_null`).
-   - Run full `.venv\Scripts\pytest.exe -q tests`, independent Role 6 audit (`reports\negative_results\adversarial_review_session7.md`), rebuild KG + banner + live `docs\index.html`, write Russian Session 7 reports, commit & `git push origin main`!
+   - Run full `.venv\Scripts\pytest.exe -q tests`, independent Role 6 audit (`reports\negative_results\adversarial_review_session7.md`), rebuild KG + banner + live `docs\index.html`, write Session 7 reports, commit & `git push origin main`!

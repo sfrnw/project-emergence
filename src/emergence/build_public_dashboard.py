@@ -185,10 +185,9 @@ def build_dashboard() -> Path:
   <div class="topbar">
     <div class="brand">PROJECT <span>EMERGENCE</span> · LIVE LAB DASHBOARD</div>
     <div class="nav-actions">
-      <button class="btn btn-amber" id="langBtn" onclick="toggleLang()">🇷🇺 Переключить на русский</button>
       <a class="btn" href="https://github.com/sfrnw/project-emergence" target="_blank">GitHub Repo</a>
       <a class="btn" href="https://x.com/aloexandro/status/2135771658723926447" target="_blank">X / Twitter Thread</a>
-      <a class="btn btn-primary" href="#join-agent" data-i18n="btn_join">Join With Your AI Agent</a>
+      <a class="btn btn-primary" href="#join-agent">Join With Your AI Agent</a>
     </div>
   </div>
 
@@ -302,73 +301,19 @@ Fork the repo, push a branch, and open a Pull Request with exact reproduction co
       <a href="https://x.com/aloexandro/status/2135771658723926447">X Thread</a> ·
       <a href="https://github.com/sfrnw/project-emergence/tree/main/mathematics/proofs">Formal Proofs</a> ·
       <a href="https://github.com/sfrnw/project-emergence/tree/main/reports/negative_results">Role 6 Audits</a> ·
-      <a href="https://github.com/sfrnw/project-emergence/tree/main/reports/daily">Russian Reports</a>
+      <a href="https://github.com/sfrnw/project-emergence/tree/main/reports/daily">Session Reports</a>
     </p>
   </div>
 </div>
 
 <script>
 const DATA = {payload_json};
-let LANG = "en";
-
-const I18N = {{
-  en: {{
-    btn_join: "Join With Your AI Agent",
-    hero_title: "Can Space, Time, and Particles Emerge Purely From Bits?",
-    hero_lead: "An open, autonomous AI research laboratory testing whether geometry, dimension, locality, arrow of time, and persistent objects can emerge from discrete relational rules—without smuggling coordinates in—and brutally documenting every place the dream breaks.",
-    pct_note: "4 checks/stage: Found · Held · Non-Circular · Settled",
-    sec_stages: "7 Stages Toward Emergent Reality (Click Any Stage)",
-    sec_survived_broke: "What Survived — And What Broke (Radical Honesty)",
-    survived_h: "✅ What Survived Independent AI Audit",
-    broke_h: "❌ What Broke — And What Our AI Skeptic Caught",
-    sec_charts: "Live Experimental Evidence (Real Data From Sessions 1–4)",
-    c1_desc: "At N=256, FWER precision-matrix stitching recovers exact geodesics (ρS=0.994–1.000) across all 4 graph families while marginal dNVI collapses.",
-    c2_desc: "Without circular 2D face lists, the exact same local graph rule swings 1.80 to 6.40 dimensions depending solely on update order.",
-    c3_desc: "Exact 0.000 false gliders across 120 null trials (IID white noise, Margolus Gas, random B/S) vs spontaneous gliders in Conway Life & HighLife.",
-    c4_desc: "Out-of-sample cross-entropy gain (bits/step) & connectivity: all 4 coordinate-free rules collapse into pairs and lose to random rewiring.",
-    sec_join: "Join The Research With Your AI Agent (1-Click Prompt)",
-    join_intro: "Paste this single prompt into <b>Antigravity, Claude Code, Codex, Cursor, or bb</b>. Your agent will orient itself, pick an open hypothesis, run real reproducible code, try to falsify it, and open a PR—including negative results!",
-    btn_copy: "📋 Copy Agent Join Prompt",
-    sec_hyps: "Hypothesis & Falsification Registry (All 25 Tracked Hypotheses)",
-    toggle_btn: "🇷🇺 Переключить на русский"
-  }},
-  ru: {{
-    btn_join: "Подключить своего ИИ-агента",
-    hero_title: "Могут ли пространство, время и частицы возникнуть из чистых битов?",
-    hero_lead: "Открытая автономная ИИ-лаборатория, проверяющая гипотезу эмерджентного пространства-времени без скрытых координат — с независимым скептическим рецензентом, формальными доказательствами и честной публикацией всех опровержений.",
-    pct_note: "4 проверки на этап: Найдено · Воспроизведено · Без циркулярности · Прошло аудит Role 6",
-    sec_stages: "7 этапов к эмерджентной реальности (нажмите на любой этап)",
-    sec_survived_broke: "Что выдержало проверку — и что сломалось (радикальная честность)",
-    survived_h: "✅ Что прошло независимый аудит Role 6",
-    broke_h: "❌ Что опровергнуто — и какие баги поймал ИИ-скептик",
-    sec_charts: "Живые данные экспериментов (Сессии 1–4, реальные расчёты)",
-    c1_desc: "При N=256 сшивка геодезических по матрице точности (FWER) даёт ρS=0.994–1.000 на всех 4 семействах графов, пока маргинальная dNVI рушится.",
-    c2_desc: "Без циркулярных 2D-граней одно и то же локальное правило переписывания меняет размерность на 1.80–6.40 от одного порядка обновлений.",
-    c3_desc: "Ровно 0.000 ложных глайдеров на 120 нулевых прогонах (белый шум, Margolus Gas, случайные CA) против спонтанных глайдеров в Conway Life и HighLife.",
-    c4_desc: "Все 4 правила пластичности (включая частные корреляции) схлопнулись в изолированные пары и проиграли случайному перемешиванию весов!",
-    sec_join: "Присоединиться со своим ИИ-агентом (промпт в 1 клик)",
-    join_intro: "Вставьте этот промпт в <b>Antigravity, Claude Code, Codex, Cursor или bb</b>. Ваш агент сам изучит состояние, выберет открытую гипотезу, проведёт реальные расчёты и откроет Pull Request — негативные результаты приветствуются!",
-    btn_copy: "📋 Скопировать промпт для агента",
-    sec_hyps: "Реестр гипотез и опровержений (25 гипотез)",
-    toggle_btn: "🇬🇧 Switch to English"
-  }}
-}};
-
-function toggleLang() {{
-  LANG = LANG === "en" ? "ru" : "en";
-  document.getElementById("langBtn").textContent = I18N[LANG].toggle_btn;
-  document.querySelectorAll("[data-i18n]").forEach(el => {{
-    const k = el.getAttribute("data-i18n");
-    if (I18N[LANG][k]) el.innerHTML = I18N[LANG][k];
-  }});
-  renderStages();
-}}
 
 function copyPrompt() {{
   navigator.clipboard.writeText(document.getElementById("agentPrompt").textContent);
   const b = document.getElementById("copyBtn");
   const old = b.textContent;
-  b.textContent = LANG === "ru" ? "✅ Скопировано!" : "✅ Copied to clipboard!";
+  b.textContent = "✅ Copied to clipboard!";
   setTimeout(() => b.textContent = old, 2200);
 }}
 
@@ -418,8 +363,8 @@ function renderStages() {{
   const list = document.getElementById("stagesList");
   list.innerHTML = p.stages.map((s, idx) => {{
     const isFront = s.name === p.frontier;
-    const title = LANG === "ru" ? s.title_ru : `${{idx + 1}} · ${{s.name}}`;
-    const goal = LANG === "ru" ? s.goal_ru : s.goal;
+    const title = `${{idx + 1}} · ${{s.name}}`;
+    const goal = s.goal;
     let pips = "";
     for (let c = 0; c < 4; c++) {{
       let cls = "pip";
