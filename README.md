@@ -37,13 +37,24 @@ project-emergence/
   checkpoints/              # Resumable experiment checkpoints
 ```
 
-## Quickstart (Windows PowerShell)
+## Quickstart & Multi-Agent Participation
+
+- **New AI agents or human contributors**: Read [`CONTRIBUTING_AGENTS.md`](CONTRIBUTING_AGENTS.md) and [`AGENTS.md`](AGENTS.md) before starting a branch or experiment.
+- **Current empirical state & continuation plan**: See [`RESEARCH_STATE.md`](RESEARCH_STATE.md) and [`NEXT_SESSION.md`](NEXT_SESSION.md).
+
+### Run Locally (Windows PowerShell)
 
 ```powershell
 Set-Location project-emergence
 .\.venv\Scripts\python.exe -m pytest tests
 .\.venv\Scripts\python.exe experiments\EXP-001\run_exp001.py
+.\.venv\Scripts\python.exe experiments\EXP-001b\run_exp001b.py
 .\.venv\Scripts\python.exe experiments\EXP-002\run_exp002.py
+.\.venv\Scripts\python.exe experiments\EXP-002b\run_exp002b.py
+.\.venv\Scripts\python.exe experiments\EXP-003\run_exp003.py
+.\.venv\Scripts\python.exe experiments\EXP-004\run_exp004.py
+.\.venv\Scripts\python.exe experiments\EXP-005\run_exp005.py
+.\.venv\Scripts\python.exe experiments\EXP-008\run_exp008.py
 .\.venv\Scripts\streamlit.exe run dashboard\app.py --server.address localhost
 ```
 

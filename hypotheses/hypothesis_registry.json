@@ -1,121 +1,25 @@
 {
-  "schema_version": "1.0",
-  "updated_utc": "2026-12-23T13:38:00Z",
+  "schema_version": "1.1",
+  "updated_utc": "2026-12-23T15:18:00Z",
   "hypotheses": [
-    {
-      "id": "H001",
-      "title": "Empirical metricity separates proven information/correlation metrics from non-metric proxies",
-      "statement": "d_VI, d_NVI, d_JSD_prof, d_corr_euclid, and d_corr_sine exhibit zero triangle-inequality violations empirically, while d_corr_naive, d_TV_ind, and d_neglog_MI violate the triangle inequality on finite-sample agent histories.",
-      "linked_rqs": ["RQ01", "RQ10"],
-      "experiment": "EXP-001",
-      "status": "rejected",
-      "epistemic_tag": "REFUTED",
-      "verdict_note": "PARTIALLY REFUTED by Role 6 audit: All 5 proven metrics passed 100% (0 violations, [REPRODUCED]), and log proxies d_neglog_MI (65.7% failure) and d_neglog_corr (99.7% failure) violated heavily; HOWEVER d_corr_naive and d_TV_ind exhibited 0 violations across 5,670 ferromagnetic main trials due to Griffiths' Second Inequality (rho_ik >= rho_ij*rho_jk).",
-      "scores": {"novelty": 2, "importance": 8, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 4}
-    },
-    {
-      "id": "H002",
-      "title": "Pairwise statistical dependencies recover hidden interaction geometry above null controls",
-      "statement": "In the paramagnetic intermediate-coupling regime, observer distances recover hidden graph geodesic distance and edges significantly above shuffled-history and randomized-graph negative controls.",
-      "linked_rqs": ["RQ01", "RQ14"],
-      "experiment": "EXP-001",
-      "status": "supported",
-      "epistemic_tag": "REPRODUCED",
-      "verdict_note": "REPRODUCED for edge AUROC (0.87-1.00) and rank correlation vs nulls (p_bonf < 1e-10), DOWNGRADED from 'emergent geometry' to classical MRF/Ising structure recovery. Critical caveats: 2D MDS Stress-1 is poor (0.58-0.75), and unnormalized d_VI leaks hub degree via marginal entropy even on shuffled scale_free histories (AUROC=0.627).",
-      "scores": {"novelty": 3, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 6}
-    },
-    {
-      "id": "H003",
-      "title": "Topology degradation and metricity-vs-geodesic-linearity tradeoff",
-      "statement": "Global geodesic recovery degrades sharply on small-diameter non-Euclidean graphs compared to 2D lattices and trees, and log-decay proxies trade triangle-inequality validity for higher geodesic linearity.",
-      "linked_rqs": ["RQ01", "RQ10", "RQ15"],
-      "experiment": "EXP-001",
-      "status": "rejected",
-      "epistemic_tag": "REFUTED",
-      "verdict_note": "REFUTED: Positive control tree ranked dead last at beta=0.30 (d_NVI rho_S=0.388 vs small_world 0.842, lattice_2d 0.821, regular 0.803) because 86.5% of tree pairs exceed the correlation-length noise floor; moreover proven metric d_JSD_prof beat both log proxies in Pearson r on lattice_2d (0.804) and tree (0.525).",
-      "scores": {"novelty": 6, "importance": 9, "falsifiability": 9, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 3}
-    },
-    {
-      "id": "H004",
-      "title": "Universal two-sided phase collapse of emergent information geometry",
-      "statement": "Information-theoretic geometry reconstruction collapses at both weak coupling (noise floor) and strong coupling (ferromagnetic locking) across all topologies.",
-      "linked_rqs": ["RQ01", "RQ15"],
-      "experiment": "EXP-001",
-      "status": "rejected",
-      "epistemic_tag": "REFUTED",
-      "verdict_note": "REFUTED as a universal claim, OBSERVED on cyclic graphs (lattice_2d, regular, scale_free collapse at beta > beta_c, partly confounded with single-spin Glauber MCMC non-ergodicity T_eff ~ 9-15). Acyclic trees have beta_c = infinity and monotonically improve to rho_S=0.919 at beta=1.00.",
-      "scores": {"novelty": 5, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 3}
-    },
-    {
-      "id": "H005",
-      "title": "Scarcity of stable low-dimensional manifolds in coordinate-free graph rewriting",
-      "statement": "Positive controls calibrate d_S within +-0.35 (H5a); across 10 rewriting rules generic rules rarely form stable manifolds (H5b) and show no preference for d=3 (H5c).",
-      "linked_rqs": ["RQ02", "RQ09", "RQ15"],
-      "experiment": "EXP-002",
-      "status": "rejected",
-      "epistemic_tag": "REFUTED",
-      "verdict_note": "H5a REFUTED by pre-registered criterion (6x6x6 3D torus d_S=3.576 > 3.35 due to UV overshoot); d_B_est rejected due to rad bug (now fixed); manifold_like and is_exponential_growth heuristics rejected. Narrowly [OBSERVED] after size-drift audit: 0/10 rules converge to a stable d>=1.5 Euclidean manifold, and no d=3 preference appears in this 10-rule sample (median d_S=1.85, d_V=1.91).",
-      "scores": {"novelty": 7, "importance": 9, "falsifiability": 9, "mathematical_clarity": 8, "feasibility": 9, "expected_info_gain": 9, "risk_of_triviality": 3}
-    },
-    {
-      "id": "H006",
-      "title": "Cluster-sampled Ising dynamics separate true thermodynamic locking from Glauber MCMC non-ergodicity",
-      "statement": "Under Wolff cluster updates (maintaining T_eff > 500 across beta), cyclic graphs still exhibit an upper coupling threshold for pairwise geometry recovery due to macroscopic magnetization saturation, whereas trees continue climbing monotonically.",
-      "linked_rqs": ["RQ01", "RQ15"],
-      "experiment": "EXP-001b",
-      "status": "active",
-      "epistemic_tag": "HYPOTHESIS",
-      "scores": {"novelty": 5, "importance": 8, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 2}
-    },
-    {
-      "id": "H007",
-      "title": "Matched correlation-length scaling collapses cross-topology recovery differences onto diam(G)/xi",
-      "statement": "When coupling beta is tuned per topology to match nearest-neighbor correlation rho_nn (controlling for degree and beta_c), global geodesic recovery rho_S(d_NVI, d_G) is governed primarily by the dimensionless ratio diam(G)/xi rather than Euclidean vs non-Euclidean graph class.",
-      "linked_rqs": ["RQ01", "RQ10", "RQ15"],
-      "experiment": "EXP-001b",
-      "status": "active",
-      "epistemic_tag": "HYPOTHESIS",
-      "scores": {"novelty": 7, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 2}
-    },
-    {
-      "id": "H008",
-      "title": "Local-edge geodesic stitching overcomes the finite-correlation-length epistemic horizon as N grows",
-      "statement": "Reconstructing shortest-path distances on a sparse graph inferred from local high-MI edges (or conditional MI) maintains rho_S > 0.90 on 2D lattices and trees as N grows from 16 to 256, overcoming the direct pairwise correlation horizon where d_NVI collapses.",
-      "linked_rqs": ["RQ01", "RQ14"],
-      "experiment": "EXP-001b",
-      "status": "active",
-      "epistemic_tag": "HYPOTHESIS",
-      "scores": {"novelty": 5, "importance": 8, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 3}
-    },
-    {
-      "id": "H009",
-      "title": "Non-Ising collider dynamics trigger triangle-inequality failure in 1-|rho| while VI/NVI/JSD remain metric",
-      "statement": "In binary agent networks with local XOR/collider update rules (violating Griffiths' second inequality), d_corr_naive and d_TV_ind exhibit >1% triangle-inequality violations while d_VI, d_NVI, and d_JSD_prof retain 0% violations.",
-      "linked_rqs": ["RQ01", "RQ10"],
-      "experiment": "EXP-001b",
-      "status": "active",
-      "epistemic_tag": "HYPOTHESIS",
-      "scores": {"novelty": 4, "importance": 7, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 7, "risk_of_triviality": 3}
-    },
-    {
-      "id": "H010",
-      "title": "Large-N (N >= 1024) spectral and vertex-link tests separate genuine manifolds from fractals and small-world rewriting rules",
-      "statement": "At N in [1024, 4096] using Hutchinson/Lanczos spectral estimation and diameter-scaling diam(N) ~ N^(1/d_H), 2D and 3D tori calibrate within +-0.15, ER random graphs diverge to d_V -> inf, and none of R01-R10 except 1D R01 pass joint manifold-homogeneity and finite-dimension criteria.",
-      "linked_rqs": ["RQ02", "RQ15"],
-      "experiment": "EXP-002b",
-      "status": "active",
-      "epistemic_tag": "HYPOTHESIS",
-      "scores": {"novelty": 7, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 9, "expected_info_gain": 9, "risk_of_triviality": 2}
-    },
-    {
-      "id": "H011",
-      "title": "Reversible block cellular automata exhibit macroscopic coarse-grained entropy growth without microscopic information loss",
-      "statement": "In an explicitly bijective Margolus block CA verified to reverse bit-for-bit after t steps, coarse-grained block entropy rises monotonically from low-entropy initial states while fine-grained Shannon entropy remains invariant and mutual information spreads ballistically at a rule-imposed causal speed limit.",
-      "linked_rqs": ["RQ04", "RQ05", "RQ12"],
-      "experiment": "EXP-003",
-      "status": "active",
-      "epistemic_tag": "HYPOTHESIS",
-      "scores": {"novelty": 3, "importance": 9, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 4}
-    }
+    {"id": "H001", "title": "Empirical metricity separates proven metrics from non-metric proxies", "experiment": "EXP-001", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ01", "RQ10"], "scores": {"novelty": 2, "importance": 8, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 4}},
+    {"id": "H002", "title": "Pairwise statistical dependencies recover hidden interaction edges above nulls", "experiment": "EXP-001", "status": "supported", "epistemic_tag": "REPRODUCED", "linked_rqs": ["RQ01", "RQ14"], "scores": {"novelty": 3, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 6}},
+    {"id": "H003", "title": "Topology degradation & metricity-vs-linearity tradeoff at fixed beta", "experiment": "EXP-001", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ01", "RQ10", "RQ15"], "scores": {"novelty": 6, "importance": 9, "falsifiability": 9, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 3}},
+    {"id": "H004", "title": "Universal two-sided phase collapse across all topologies", "experiment": "EXP-001", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ01", "RQ15"], "scores": {"novelty": 5, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 3}},
+    {"id": "H005", "title": "EXP-002 N=180 calibration & static manifold classifier", "experiment": "EXP-002", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ02", "RQ09", "RQ15"], "scores": {"novelty": 7, "importance": 9, "falsifiability": 9, "mathematical_clarity": 8, "feasibility": 9, "expected_info_gain": 9, "risk_of_triviality": 3}},
+    {"id": "H006", "title": "Wolff cluster sampling confirms high-beta equilibrium saturation collapse on cyclic graphs", "experiment": "EXP-001b", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ01", "RQ15"], "scores": {"novelty": 5, "importance": 8, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 2}},
+    {"id": "H007", "title": "Matched rho_nn collapses cross-topology recovery linearly onto diam(G)/xi", "experiment": "EXP-001b", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ01", "RQ10", "RQ15"], "scores": {"novelty": 7, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 2}},
+    {"id": "H008", "title": "Permutation-thresholded pairwise MI geodesic stitching overcomes N-scaling horizon", "experiment": "EXP-001b", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ01", "RQ14"], "scores": {"novelty": 5, "importance": 8, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 3}},
+    {"id": "H009", "title": "Non-Ising AND-collider breaks 1-|rho| while proven metrics & Miller-Madow NVI stay metric", "experiment": "EXP-001b", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ01", "RQ10"], "scores": {"novelty": 4, "importance": 7, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 7, "risk_of_triviality": 3}},
+    {"id": "H010", "title": "Large-N (1024-1728) recalibration & update-order invariance eliminate all 10 rewriting rules as d>=1.5 manifolds", "experiment": "EXP-002b", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ02", "RQ15"], "scores": {"novelty": 7, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 9, "expected_info_gain": 9, "risk_of_triviality": 2}},
+    {"id": "H011", "title": "Bijective Margolus CA exhibits Boltzmann coarse entropy growth with 0 bit reversal errors", "experiment": "EXP-003", "status": "supported", "epistemic_tag": "REPRODUCED", "linked_rqs": ["RQ04", "RQ05", "RQ12"], "scores": {"novelty": 3, "importance": 9, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 4}},
+    {"id": "H012", "title": "Bounded observers derive distinct effective laws, geometries, and apparent stochasticity on the same substrate", "experiment": "EXP-004", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ06", "RQ13", "RQ14"], "scores": {"novelty": 5, "importance": 9, "falsifiability": 9, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 3}},
+    {"id": "H013", "title": "Exact Ollivier-Ricci retains beyond-degree partial correlation with MI/TE/R_eff via short-cycle redundancy while Forman collapses to degree", "experiment": "EXP-005", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ08", "RQ15"], "scores": {"novelty": 6, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 3}},
+    {"id": "H014b", "title": "Pure Hebbian MI plasticity + Sinkhorn capacity spontaneously forms sparse extended spatial geometry", "experiment": "EXP-008", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ03", "RQ15"], "scores": {"novelty": 8, "importance": 10, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 1}},
+    {"id": "H015", "title": "Conditional-MI / Graphical Lasso edge sparsification restores geodesic stitching rho_S > 0.90 at N=144..256", "experiment": "EXP-001c", "status": "active", "epistemic_tag": "HYPOTHESIS", "linked_rqs": ["RQ01", "RQ14"], "scores": {"novelty": 6, "importance": 8, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 2}},
+    {"id": "H016", "title": "Coordinate-free lateral inhibition / L1 sparsity in EXP-008b yields connected low-k_eff locality without clique fragmentation", "experiment": "EXP-008b", "status": "active", "epistemic_tag": "HYPOTHESIS", "linked_rqs": ["RQ03", "RQ15"], "scores": {"novelty": 8, "importance": 10, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 2}},
+    {"id": "H017", "title": "Cross-substrate universality (EXP-006: CA, Ising, RBN, rewriting) matches scaling only within shared symmetry/dimension classes", "experiment": "EXP-006", "status": "active", "epistemic_tag": "HYPOTHESIS", "linked_rqs": ["RQ09", "RQ10"], "scores": {"novelty": 6, "importance": 9, "falsifiability": 9, "mathematical_clarity": 8, "feasibility": 9, "expected_info_gain": 9, "risk_of_triviality": 3}},
+    {"id": "H018", "title": "Spontaneous mobile persistent objects (EXP-007) require local conservation or excitability; Critters gliders vs random CA null", "experiment": "EXP-007", "status": "active", "epistemic_tag": "HYPOTHESIS", "linked_rqs": ["RQ11", "RQ12"], "scores": {"novelty": 6, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 3}},
+    {"id": "H019", "title": "GPU-accelerated N=4096..8192 causal-invariant (confluent) hypergraph rewriting tests whether confluence stabilizes dimension", "experiment": "EXP-002c", "status": "active", "epistemic_tag": "HYPOTHESIS", "linked_rqs": ["RQ02", "RQ10", "RQ15"], "scores": {"novelty": 8, "importance": 10, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 9, "expected_info_gain": 10, "risk_of_triviality": 2}}
   ]
 }

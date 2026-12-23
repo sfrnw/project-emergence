@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-23T13:38:45.203282+00:00",
-  "node_count": 91,
-  "edge_count": 26,
+  "generated_utc": "2026-12-23T15:16:36.234912+00:00",
+  "node_count": 122,
+  "edge_count": 35,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -579,7 +579,7 @@
       "doi": "10.1016/j.tics.2022.04.008",
       "arxiv": "2109.13186",
       "domain": "F. Philosophy & Critical",
-      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "review_depth": "Abstract + metadata verified via API",
       "epistemic_status": "ESTABLISHED"
     },
     {
@@ -589,6 +589,126 @@
       "doi": "10.1007/s11229-019-02521-1",
       "arxiv": "1912.12065",
       "domain": "F. Philosophy & Critical",
+      "review_depth": "Abstract + metadata verified via API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:griffiths1967correlations",
+      "type": "Paper",
+      "label": "Correlations in Ising Ferromagnets. I (1967)",
+      "doi": "10.1063/1.1705219",
+      "arxiv": null,
+      "domain": "E. Complex Systems",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:kelly1968general",
+      "type": "Paper",
+      "label": "General Griffiths' Inequalities on Correlations in Ising Ferromagnets (1968)",
+      "doi": "10.1063/1.1664600",
+      "arxiv": null,
+      "domain": "E. Complex Systems",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:wolff1989collective",
+      "type": "Paper",
+      "label": "Collective Monte Carlo Updating for Spin Systems (1989)",
+      "doi": "10.1103/PhysRevLett.62.361",
+      "arxiv": null,
+      "domain": "E. Complex Systems",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:dorogovtsev2002ising",
+      "type": "Paper",
+      "label": "Ising model on networks with an arbitrary distribution of connections (2002)",
+      "doi": "10.1103/PhysRevE.66.016104",
+      "arxiv": "cond-mat/0203227",
+      "domain": "E. Complex Systems",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:berker1979renormalisation",
+      "type": "Paper",
+      "label": "Renormalisation-group calculations of finite systems: order parameter and specific heat for epitaxial ordering (1979)",
+      "doi": "10.1088/0022-3719/12/22/035",
+      "arxiv": null,
+      "domain": "E. Complex Systems",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:andrade2005apollonian",
+      "type": "Paper",
+      "label": "Apollonian Networks: Simultaneously Scale-Free, Small World, Euclidean, Space Filling, and with Matching Graphs (2005)",
+      "doi": "10.1103/PhysRevLett.94.018702",
+      "arxiv": "cond-mat/0406295",
+      "domain": "E. Complex Systems",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:song2005self",
+      "type": "Paper",
+      "label": "Self-similarity of complex networks (2005)",
+      "doi": "10.1038/nature03248",
+      "arxiv": "cond-mat/0503078",
+      "domain": "D. Mathematical Structures",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:margolus1984physics",
+      "type": "Paper",
+      "label": "Physics-like models of computation (1984)",
+      "doi": "10.1016/0167-2789(84)90252-5",
+      "arxiv": null,
+      "domain": "E. Complex Systems",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:lieb1972finite",
+      "type": "Paper",
+      "label": "The finite group velocity of quantum spin systems (1972)",
+      "doi": "10.1007/BF01645779",
+      "arxiv": null,
+      "domain": "C. Emergent Spacetime",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:schreiber2000measuring",
+      "type": "Paper",
+      "label": "Measuring Information Transfer (2000)",
+      "doi": "10.1103/PhysRevLett.85.461",
+      "arxiv": "nlin/0001042",
+      "domain": "B. Information Theory",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:forman2003bochner",
+      "type": "Paper",
+      "label": "Bochner's Method for Cell Complexes and Combinatorial Ricci Curvature (2003)",
+      "doi": "10.1007/s00454-002-0743-x",
+      "arxiv": null,
+      "domain": "D. Mathematical Structures",
+      "review_depth": "Bibliographic metadata verified via Crossref API",
+      "epistemic_status": "ESTABLISHED"
+    },
+    {
+      "id": "paper:maslov2002specificity",
+      "type": "Paper",
+      "label": "Specificity and Stability in Topology of Protein Networks (2002)",
+      "doi": "10.1126/science.1065103",
+      "arxiv": "cond-mat/0205380",
+      "domain": "E. Complex Systems",
       "review_depth": "Bibliographic metadata verified via Crossref API",
       "epistemic_status": "ESTABLISHED"
     },
@@ -680,6 +800,120 @@
       "id": "hyp:H011",
       "type": "Hypothesis",
       "label": "H011: Bijective Margolus CA exhibits coarse-grained entropy growth without microscopic information loss",
+      "epistemic_status": "REPRODUCED"
+    },
+    {
+      "id": "exp:EXP-001b",
+      "type": "Experiment",
+      "label": "EXP-001b: Wolff Clusters, Matched rho_nn, Geodesic Stitching & Collider Metricity",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-002b",
+      "type": "Experiment",
+      "label": "EXP-002b: Large-N (1024-1728) Recalibration & Update-Order Invariance",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-003",
+      "type": "Experiment",
+      "label": "EXP-003: Emergent Arrow of Time & Causal Light Cone in Reversible Margolus CA",
+      "epistemic_status": "REPRODUCED"
+    },
+    {
+      "id": "exp:EXP-004",
+      "type": "Experiment",
+      "label": "EXP-004: Observer-Dependent Reality (Bounded Observers on Ising & Reversible CA)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-005",
+      "type": "Experiment",
+      "label": "EXP-005: Ollivier/Forman Curvature vs MI, TE & Effective Resistance (Controlled)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-008",
+      "type": "Experiment",
+      "label": "EXP-008: Spontaneous Emergence of Locality from Symmetric All-to-All Couplings",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "obs:exp001b_wolff_sat",
+      "type": "Observation",
+      "label": "Wolff cluster sampling confirms high-beta collapse on cyclic graphs is true equilibrium correlation saturation (rho -> 0.98)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "cex:exp001b_stitch_oversample",
+      "type": "Counterexample",
+      "label": "Permutation-thresholded pairwise MI admits 6x-28x too many indirect edges at N=144, refuting H008",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "obs:exp001b_collider_breaks_naive",
+      "type": "Observation",
+      "label": "AND-collider breaks 1-|rho| triangle inequality in 20/20 runs while all 5 proven metrics and Miller-Madow NVI pass 100%",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "obs:exp002b_large_n_calib",
+      "type": "Observation",
+      "label": "Large-N d_S_rw calibrates cleanly (1D=0.995, 2D=2.002, 3D 12^3=3.052) and 0/10 rewriting rules pass strict manifold criteria at N=1024",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "cex:exp002b_schedule_swing",
+      "type": "Counterexample",
+      "label": "Non-confluent local rewriting rules swing 1.5-5.7 dimensions purely across update schedules (newest vs random vs oldest)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "obs:exp003_exact_arrow",
+      "type": "Observation",
+      "label": "Margolus Gas & Critters achieve 0 bit reversal errors over 200 steps with strong Boltzmann entropy growth (p=1.5e-11), but weak 1-bit Loschmidt chaos at 20% density",
+      "epistemic_status": "REPRODUCED"
+    },
+    {
+      "id": "obs:exp004_observer_relativity",
+      "type": "Observation",
+      "label": "Exact micro-observer gets 100% (0.0002 bits) on Margolus Gas while coarse/subsampled observers see 1.29-2.15 bits apparent randomness; 3x3 block RG raises normalized Ising predictability (65% vs 52.5%)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "obs:exp005_ollivier_cycles",
+      "type": "Observation",
+      "label": "Plain Forman-Ricci is 100% a degree artifact (r_part_deg=0); exact Ollivier-Ricci retains strong partial r with MI (+0.702 SBM) & R_eff (-0.908 SW) via short-cycle redundancy, failing vs null on scale_free",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "cex:exp008_hebbian_no_manifold",
+      "type": "Counterexample",
+      "label": "Pure Hebbian MI reinforcement + Sinkhorn capacity breaks symmetry (Jaccard=0.661) yet fails to form sparse extended space (k_eff=30.4, diam=5.07, fragmenting)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H015",
+      "type": "Hypothesis",
+      "label": "H015: Conditional-MI / Graphical Lasso edge pruning restores geodesic stitching rho_S > 0.90 at N=144..256",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "hyp:H016",
+      "type": "Hypothesis",
+      "label": "H016: Lateral inhibition / L1 sparsity in coordinate-free plasticity avoids clique condensation and yields connected low-k_eff locality",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "hyp:H017",
+      "type": "Hypothesis",
+      "label": "H017: Cross-substrate universality (EXP-006: CA, Ising, RBN, rewriting) exhibits shared critical scaling only when symmetry/dimension match",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "hyp:H018",
+      "type": "Hypothesis",
+      "label": "H018: Spontaneous persistent mobile objects (EXP-007) emerge in Critters/Conway controls and require conservation or excitability in generic CA",
       "epistemic_status": "HYPOTHESIS"
     }
   ],
@@ -941,6 +1175,96 @@
       "evidence": "Size scaling N=80->320 exposes R07/R09 as small-world hubs rather than finite manifolds.",
       "confidence": 0.95,
       "source_ref": "results/EXP-002/size_scaling.csv",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "obs:exp001b_wolff_sat",
+      "target": "hyp:H006",
+      "type": "Supports",
+      "evidence": "Wolff cluster sampling (T_eff ~ 660-1468) confirms high-beta saturation collapse on cyclic graphs.",
+      "confidence": 0.95,
+      "source_ref": "results/EXP-001b/h006_wolff_vs_glauber.csv",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "cex:exp001b_stitch_oversample",
+      "target": "hyp:H008",
+      "type": "Contradicts",
+      "evidence": "Permutation MI threshold admits 1658 vs 264 edges on lattice_2d (N=144), collapsing stitched rho_S to 0.402.",
+      "confidence": 0.99,
+      "source_ref": "results/EXP-001b/h008_geodesic_stitching.csv",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "obs:exp001b_collider_breaks_naive",
+      "target": "cex:gks_enforces_1_minus_rho",
+      "type": "Supports",
+      "evidence": "Breaking GKS via AND-collider immediately triggers 20/20 failures in 1-|rho|.",
+      "confidence": 0.99,
+      "source_ref": "results/EXP-001b/h009_collider_metricity.csv",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "obs:exp002b_large_n_calib",
+      "target": "hyp:H010",
+      "type": "Supports",
+      "evidence": "d_S_rw calibrates to 0.995/2.002/3.052 on 1D/2D/3D large tori; 0/10 rewriting rules pass manifold criteria at N=1024.",
+      "confidence": 0.95,
+      "source_ref": "results/EXP-002b/manifold_discrimination.csv",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "cex:exp002b_schedule_swing",
+      "target": "concept:causal_invariance",
+      "type": "Depends on",
+      "evidence": "Non-confluent rules vary 1.5-5.7 dimensions across update schedules, proving dimensionality requires causal invariance.",
+      "confidence": 0.98,
+      "source_ref": "results/EXP-002b/update_order_invariance.csv",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "obs:exp003_exact_arrow",
+      "target": "hyp:H011",
+      "type": "Supports",
+      "evidence": "0 reversal bit errors across 200 steps and p=1.5e-11 Boltzmann entropy growth vs equilibrium control.",
+      "confidence": 0.99,
+      "source_ref": "results/EXP-003/summary.json",
+      "date": "2026-12-23",
+      "epistemic_status": "REPRODUCED"
+    },
+    {
+      "source": "obs:exp004_observer_relativity",
+      "target": "rq:RQ14",
+      "type": "Supports",
+      "evidence": "Demonstrates observer-dependent predictability, apparent randomness on reversible CA, and RG simplification.",
+      "confidence": 0.95,
+      "source_ref": "results/EXP-004/summary.json",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "obs:exp005_ollivier_cycles",
+      "target": "concept:ollivier_ricci",
+      "type": "Supports",
+      "evidence": "Strong degree-controlled partial correlation with edge MI (+0.702 SBM) and R_eff (-0.908 SW) driven by short-cycle redundancy.",
+      "confidence": 0.94,
+      "source_ref": "results/EXP-005/summary_table.csv",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "cex:exp008_hebbian_no_manifold",
+      "target": "rq:RQ15",
+      "type": "Supports",
+      "evidence": "Pure Hebbian plasticity + capacity conservation fails to produce sparse extended spatial geometry from all-to-all couplings.",
+      "confidence": 0.96,
+      "source_ref": "results/EXP-008/final_epoch_summary.csv",
       "date": "2026-12-23",
       "epistemic_status": "OBSERVED"
     }

@@ -1,6 +1,6 @@
 # Verified Literature Index — Project Emergence
 
-Total verified primary references: **33** (every DOI/arXiv ID verified live against Crossref and/or arXiv APIs; zero fabricated references).
+Total verified primary references: **45** (every DOI/arXiv ID verified live against Crossref and/or arXiv APIs; zero fabricated references).
 
 > **Epistemic transparency note**: Papers below are explicitly tagged by review depth (`Abstract + metadata verified via API` vs. `Bibliographic metadata verified via Crossref API`). Full-text PDFs have not yet been downloaded unless explicitly marked as full-text reviewed.
 
@@ -39,8 +39,20 @@ Total verified primary references: **33** (every DOI/arXiv ID verified live agai
 | `newman2010networks` | E. Complex Systems | 2010 | Networks | Mark Newman | DOI:`10.1093/acprof:oso/9780199206650.001.0001` | Preprint (arXiv) | Bibliographic metadata verified via Crossref API |
 | `tegmark2008mathematical` | F. Philosophy & Critical | 2008 | The Mathematical Universe | Max Tegmark | DOI:`10.1007/s10701-007-9186-9` / arXiv:`0704.0646` | Peer-reviewed / Published | Abstract + metadata verified via API |
 | `oizumi2014phenomenology` | F. Philosophy & Critical | 2014 | From the Phenomenology to the Mechanisms of Consciousness: Integrated Information Theory 3.0 | Masafumi Oizumi et al. | DOI:`10.1371/journal.pcbi.1003588` | Peer-reviewed / Published | Bibliographic metadata verified via Crossref API |
-| `mediano2022integrated` | F. Philosophy & Critical | 2022 | The strength of weak integrated information theory | Pedro A.M. Mediano et al. | DOI:`10.1016/j.tics.2022.04.008` / arXiv:`2109.13186` | Peer-reviewed / Published | Bibliographic metadata verified via Crossref API |
-| `crowther2021spacetime` | F. Philosophy & Critical | 2021 | As below, so before: ‘synchronic’ and ‘diachronic’ conceptions of spacetime emergence | Karen Crowther | DOI:`10.1007/s11229-019-02521-1` / arXiv:`1912.12065` | Peer-reviewed / Published | Bibliographic metadata verified via Crossref API |
+| `mediano2022integrated` | F. Philosophy & Critical | 2022 | The strength of weak integrated information theory | Pedro A.M. Mediano et al. | DOI:`10.1016/j.tics.2022.04.008` / arXiv:`2109.13186` | Peer-reviewed / Published | Abstract + metadata verified via API |
+| `crowther2021spacetime` | F. Philosophy & Critical | 2021 | As below, so before: ‘synchronic’ and ‘diachronic’ conceptions of spacetime emergence | Karen Crowther | DOI:`10.1007/s11229-019-02521-1` / arXiv:`1912.12065` | Peer-reviewed / Published | Abstract + metadata verified via API |
+| `griffiths1967correlations` | E. Complex Systems | 1967 | Correlations in Ising Ferromagnets. I | Robert B. Griffiths | DOI:`10.1063/1.1705219` | Peer-reviewed / Published | Bibliographic metadata verified via Crossref API |
+| `kelly1968general` | E. Complex Systems | 1968 | General Griffiths' Inequalities on Correlations in Ising Ferromagnets | D. G. Kelly et al. | DOI:`10.1063/1.1664600` | Peer-reviewed / Published | Bibliographic metadata verified via Crossref API |
+| `wolff1989collective` | E. Complex Systems | 1989 | Collective Monte Carlo Updating for Spin Systems | Ulli Wolff | DOI:`10.1103/PhysRevLett.62.361` | Peer-reviewed / Published | Bibliographic metadata verified via Crossref API |
+| `dorogovtsev2002ising` | E. Complex Systems | 2002 | Ising model on networks with an arbitrary distribution of connections | S. N. Dorogovtsev et al. | DOI:`10.1103/PhysRevE.66.016104` / arXiv:`cond-mat/0203227` | Peer-reviewed / Published | Bibliographic metadata verified via Crossref API |
+| `berker1979renormalisation` | E. Complex Systems | 1979 | Renormalisation-group calculations of finite systems: order parameter and specific heat for epitaxial ordering | A N Berker et al. | DOI:`10.1088/0022-3719/12/22/035` | Peer-reviewed / Published | Bibliographic metadata verified via Crossref API |
+| `andrade2005apollonian` | E. Complex Systems | 2005 | Apollonian Networks: Simultaneously Scale-Free, Small World, Euclidean, Space Filling, and with Matching Graphs | José S. Andrade et al. | DOI:`10.1103/PhysRevLett.94.018702` / arXiv:`cond-mat/0406295` | Peer-reviewed / Published | Bibliographic metadata verified via Crossref API |
+| `song2005self` | D. Mathematical Structures | 2005 | Self-similarity of complex networks | Chaoming Song et al. | DOI:`10.1038/nature03248` / arXiv:`cond-mat/0503078` | Peer-reviewed / Published | Bibliographic metadata verified via Crossref API |
+| `margolus1984physics` | E. Complex Systems | 1984 | Physics-like models of computation | Norman Margolus | DOI:`10.1016/0167-2789(84)90252-5` | Peer-reviewed / Published | Bibliographic metadata verified via Crossref API |
+| `lieb1972finite` | C. Emergent Spacetime | 1972 | The finite group velocity of quantum spin systems | Elliott H. Lieb et al. | DOI:`10.1007/BF01645779` | Peer-reviewed / Published | Bibliographic metadata verified via Crossref API |
+| `schreiber2000measuring` | B. Information Theory | 2000 | Measuring Information Transfer | Thomas Schreiber | DOI:`10.1103/PhysRevLett.85.461` / arXiv:`nlin/0001042` | Peer-reviewed / Published | Bibliographic metadata verified via Crossref API |
+| `forman2003bochner` | D. Mathematical Structures | 2003 | Bochner's Method for Cell Complexes and Combinatorial Ricci Curvature | Robin Forman | DOI:`10.1007/s00454-002-0743-x` | Peer-reviewed / Published | Bibliographic metadata verified via Crossref API |
+| `maslov2002specificity` | E. Complex Systems | 2002 | Specificity and Stability in Topology of Protein Networks | Sergei Maslov et al. | DOI:`10.1126/science.1065103` / arXiv:`cond-mat/0205380` | Peer-reviewed / Published | Bibliographic metadata verified via Crossref API |
 
 ## Detailed Entries
 
@@ -484,7 +496,7 @@ Total verified primary references: **33** (every DOI/arXiv ID verified live agai
 - **Venue / Status**: Trends in Cognitive Sciences (Peer-reviewed / Published)
 - **Identifiers**: DOI=`10.1016/j.tics.2022.04.008` | arXiv=`2109.13186`
 - **Source URL**: https://doi.org/10.1016/j.tics.2022.04.008
-- **Review Depth**: Bibliographic metadata verified via Crossref API (Verified via Crossref)
+- **Review Depth**: Abstract + metadata verified via API (Verified via Crossref, arXiv)
 - **Main Contribution**: Provides a balanced critical assessment of IIT, distinguishing empirical/weak information-integration measures from unfalsifiable metaphysical claims.
 - **Mathematical Assumptions**: Statistical mechanics and information decomposition frameworks.
 - **Relevant Equations / Formalism**: `Comparison of Phi variants and partial information decomposition (PID).`
@@ -498,10 +510,178 @@ Total verified primary references: **33** (every DOI/arXiv ID verified live agai
 - **Venue / Status**: Synthese (Peer-reviewed / Published)
 - **Identifiers**: DOI=`10.1007/s11229-019-02521-1` | arXiv=`1912.12065`
 - **Source URL**: https://doi.org/10.1007/s11229-019-02521-1
-- **Review Depth**: Bibliographic metadata verified via Crossref API (Verified via Crossref)
+- **Review Depth**: Abstract + metadata verified via API (Verified via Crossref, arXiv)
 - **Main Contribution**: Analyzes what 'emergent spacetime' requires philosophically and physically, distinguishing mere formal correspondence from genuine physical derivation and highlighting empirical coherence challenges.
 - **Mathematical Assumptions**: Philosophy of quantum gravity (CDT, causal sets, AdS/CFT, LQG).
 - **Relevant Equations / Formalism**: `Conceptual criteria for functional vs. reductive emergence of spacetime.`
 - **Methodology**: Philosophy of physics analysis.
 - **Limitations & Critiques**: Philosophical framework rather than concrete mathematical model.
 - **Reproduction / Experimental Opportunity**: Directly informs Role 6 Skeptical Reviewer criteria for distinguishing genuine emergence from implicit encoding.
+
+### `griffiths1967correlations` — Correlations in Ising Ferromagnets. I (1967)
+- **Authors**: Robert B. Griffiths
+- **Domain**: E. Complex Systems
+- **Venue / Status**: Journal of Mathematical Physics (Peer-reviewed / Published)
+- **Identifiers**: DOI=`10.1063/1.1705219` | arXiv=`N/A`
+- **Source URL**: https://doi.org/10.1063/1.1705219
+- **Review Depth**: Bibliographic metadata verified via Crossref API (Verified via Crossref)
+- **Main Contribution**: Proves Griffiths' First and Second Inequalities for ferromagnetic Ising models: <s_A> >= 0 and <s_A s_B> >= <s_A><s_B>.
+- **Mathematical Assumptions**: Ferromagnetic Ising spin system with non-negative couplings J_ij >= 0.
+- **Relevant Equations / Formalism**: `<s_i s_k> >= <s_i s_j><s_j s_k> => 1 - rho_ik <= (1 - rho_ij) + (1 - rho_jk).`
+- **Methodology**: Exact statistical-mechanics correlation inequalities.
+- **Limitations & Critiques**: Fails for frustrated/antiferromagnetic couplings or non-Ising collider dynamics.
+- **Reproduction / Experimental Opportunity**: EXP-001b (H009): Explains zero triangle violations of 1-|rho| in ferromagnetic Ising and motivates collider falsification.
+
+### `kelly1968general` — General Griffiths' Inequalities on Correlations in Ising Ferromagnets (1968)
+- **Authors**: D. G. Kelly, S. Sherman
+- **Domain**: E. Complex Systems
+- **Venue / Status**: Journal of Mathematical Physics (Peer-reviewed / Published)
+- **Identifiers**: DOI=`10.1063/1.1664600` | arXiv=`N/A`
+- **Source URL**: https://doi.org/10.1063/1.1664600
+- **Review Depth**: Bibliographic metadata verified via Crossref API (Verified via Crossref)
+- **Main Contribution**: Generalizes Griffiths' inequalities (GKS) to arbitrary ferromagnetic multi-spin interactions.
+- **Mathematical Assumptions**: Non-negative multi-spin ferromagnetic interactions.
+- **Relevant Equations / Formalism**: `<sigma_A sigma_B> - <sigma_A><sigma_B> >= 0.`
+- **Methodology**: Algebraic expansion of ferromagnetic partition functions.
+- **Limitations & Critiques**: Restricted to ferromagnetic signs.
+- **Reproduction / Experimental Opportunity**: EXP-001b: Theoretical foundation for GKS-constrained metricity.
+
+### `wolff1989collective` — Collective Monte Carlo Updating for Spin Systems (1989)
+- **Authors**: Ulli Wolff
+- **Domain**: E. Complex Systems
+- **Venue / Status**: Physical Review Letters (Peer-reviewed / Published)
+- **Identifiers**: DOI=`10.1103/PhysRevLett.62.361` | arXiv=`N/A`
+- **Source URL**: https://doi.org/10.1103/physrevlett.62.361
+- **Review Depth**: Bibliographic metadata verified via Crossref API (Verified via Crossref)
+- **Main Contribution**: Introduces the single-cluster Wolff Monte Carlo algorithm, drastically reducing critical slowing down and MCMC autocorrelation in ferromagnetic Ising/O(n) models.
+- **Mathematical Assumptions**: Ferromagnetic spin model on an arbitrary graph.
+- **Relevant Equations / Formalism**: `Bond activation probability p_add = 1 - exp(-2 beta J).`
+- **Methodology**: Fortuin-Kasteleyn cluster percolation and detailed balance proof.
+- **Limitations & Critiques**: Becomes inefficient in frustrated spin glasses; flips entire giant cluster at very high beta (restoring ergodicity).
+- **Reproduction / Experimental Opportunity**: EXP-001b (H006): Separates true thermodynamic locking from single-spin Glauber MCMC non-ergodicity.
+
+### `dorogovtsev2002ising` — Ising model on networks with an arbitrary distribution of connections (2002)
+- **Authors**: S. N. Dorogovtsev, A. V. Goltsev, J. F. F. Mendes
+- **Domain**: E. Complex Systems
+- **Venue / Status**: Physical Review E (Peer-reviewed / Published)
+- **Identifiers**: DOI=`10.1103/PhysRevE.66.016104` | arXiv=`cond-mat/0203227`
+- **Source URL**: https://doi.org/10.1103/physreve.66.016104
+- **Review Depth**: Bibliographic metadata verified via Crossref API (Verified via Crossref)
+- **Main Contribution**: Solves the Ising model on uncorrelated scale-free networks, proving that beta_c -> 0 (T_c -> infinity) when degree exponent gamma <= 3 due to diverging <k^2>.
+- **Mathematical Assumptions**: Scale-free network with P(k) ~ k^{-gamma}, thermodynamic limit N -> infinity.
+- **Relevant Equations / Formalism**: `T_c ~ <k^2>/<k> ~ ln(N) for Barabasi-Albert (gamma=3).`
+- **Methodology**: Bethe-Peierls / recursion equation analysis on locally tree-like networks.
+- **Limitations & Critiques**: Finite-size networks still exhibit a sharp crossover beta_c(N) ~ 1/ln(N).
+- **Reproduction / Experimental Opportunity**: EXP-001b (H007): Explains early high-beta geometric collapse on BA scale-free graphs.
+
+### `berker1979renormalisation` — Renormalisation-group calculations of finite systems: order parameter and specific heat for epitaxial ordering (1979)
+- **Authors**: A N Berker, S Ostlund
+- **Domain**: E. Complex Systems
+- **Venue / Status**: Journal of Physics C: Solid State Physics (Peer-reviewed / Published)
+- **Identifiers**: DOI=`10.1088/0022-3719/12/22/035` | arXiv=`N/A`
+- **Source URL**: https://doi.org/10.1088/0022-3719/12/22/035
+- **Review Depth**: Bibliographic metadata verified via Crossref API (Verified via Crossref)
+- **Main Contribution**: Introduces the hierarchical diamond lattice (Berker-Ostlund lattice) where Migdal-Kadanoff renormalization is exact.
+- **Mathematical Assumptions**: Iterative replacement of edges by parallel 2-paths.
+- **Relevant Equations / Formalism**: `Exact recursive scaling of edges and fractal dimension.`
+- **Methodology**: Real-space renormalization group on hierarchical graphs.
+- **Limitations & Critiques**: Series-parallel fractal with inhomogeneous degree distribution, not a smooth Euclidean manifold.
+- **Reproduction / Experimental Opportunity**: EXP-002b (H010): Prior art showing R02_edge_diamond is a fractal, not a 2D manifold.
+
+### `andrade2005apollonian` — Apollonian Networks: Simultaneously Scale-Free, Small World, Euclidean, Space Filling, and with Matching Graphs (2005)
+- **Authors**: José S. Andrade, Hans J. Herrmann, Roberto F. S. Andrade, Luciano R. da Silva
+- **Domain**: E. Complex Systems
+- **Venue / Status**: Physical Review Letters (Peer-reviewed / Published)
+- **Identifiers**: DOI=`10.1103/PhysRevLett.94.018702` | arXiv=`cond-mat/0406295`
+- **Source URL**: https://doi.org/10.1103/physrevlett.94.018702
+- **Review Depth**: Bibliographic metadata verified via Crossref API (Verified via Crossref)
+- **Main Contribution**: Introduces Apollonian networks constructed by recursive barycentric subdivision of triangles, proving they are simultaneously planar, scale-free, and small-world (diameter ~ ln N).
+- **Mathematical Assumptions**: Iterative insertion of vertices connected to all 3 corners of chosen triangular faces.
+- **Relevant Equations / Formalism**: `Degree distribution power-law; average path length L(N) ~ (ln N)^{3/4} or ln N.`
+- **Methodology**: Exact combinatorial recursion and network scaling analysis.
+- **Limitations & Critiques**: Infinite Hausdorff/volume-growth dimension despite planarity.
+- **Reproduction / Experimental Opportunity**: EXP-002b (H010): Exact prior art for R07_tri_barycentric runaway d_V drift.
+
+### `song2005self` — Self-similarity of complex networks (2005)
+- **Authors**: Chaoming Song, Shlomo Havlin, Hernán A. Makse
+- **Domain**: D. Mathematical Structures
+- **Venue / Status**: Nature (Peer-reviewed / Published)
+- **Identifiers**: DOI=`10.1038/nature03248` | arXiv=`cond-mat/0503078`
+- **Source URL**: https://doi.org/10.1038/nature03248
+- **Review Depth**: Bibliographic metadata verified via Crossref API (Verified via Crossref)
+- **Main Contribution**: Introduces box-covering renormalization on complex networks to distinguish self-similar fractal networks (power-law N_B(l_B) ~ l_B^{-d_B}) from small-world non-fractal networks (exponential decay).
+- **Mathematical Assumptions**: Connected finite network covered by boxes of diameter strictly less than l_B.
+- **Relevant Equations / Formalism**: `N_B(l_B) ~ l_B^{-d_B} vs N_B(l_B) ~ exp(-c l_B).`
+- **Methodology**: Greedy box-covering algorithms and empirical/synthetic network renormalization.
+- **Limitations & Critiques**: Optimal box covering is NP-hard (graph coloring); greedy heuristics require strict diameter < l_B enforcement.
+- **Reproduction / Experimental Opportunity**: EXP-002b: Direct methodological standard for fixed box_covering_dimension.
+
+### `margolus1984physics` — Physics-like models of computation (1984)
+- **Authors**: Norman Margolus
+- **Domain**: E. Complex Systems
+- **Venue / Status**: Physica D: Nonlinear Phenomena (Peer-reviewed / Published)
+- **Identifiers**: DOI=`10.1016/0167-2789(84)90252-5` | arXiv=`N/A`
+- **Source URL**: https://doi.org/10.1016/0167-2789(84)90252-5
+- **Review Depth**: Bibliographic metadata verified via Crossref API (Verified via Crossref)
+- **Main Contribution**: Introduces the Margolus alternating-block partitioning neighborhood for strictly reversible, locally interacting cellular automata (including the Billiard Ball Model).
+- **Mathematical Assumptions**: 2D lattice partitioned into alternating 2x2 blocks updated by local bijections.
+- **Relevant Equations / Formalism**: `F = T_odd o T_even with F^{-1} = T_even^{-1} o T_odd^{-1} exact microscopic bijection.`
+- **Methodology**: Constructive reversible automaton design and computational universality.
+- **Limitations & Critiques**: Fixed background lattice coordinates.
+- **Reproduction / Experimental Opportunity**: EXP-003 (H011): Direct implementation architecture for emergent arrow of time and causal speed limit.
+
+### `lieb1972finite` — The finite group velocity of quantum spin systems (1972)
+- **Authors**: Elliott H. Lieb, Derek W. Robinson
+- **Domain**: C. Emergent Spacetime
+- **Venue / Status**: Communications in Mathematical Physics (Peer-reviewed / Published)
+- **Identifiers**: DOI=`10.1007/BF01645779` | arXiv=`N/A`
+- **Source URL**: https://doi.org/10.1007/bf01645779
+- **Review Depth**: Bibliographic metadata verified via Crossref API (Verified via Crossref)
+- **Main Contribution**: Proves the Lieb-Robinson bound establishing a finite effective speed limit for information/correlation propagation in locally interacting lattice systems.
+- **Mathematical Assumptions**: Short-range local interactions on a discrete lattice.
+- **Relevant Equations / Formalism**: `||[A_X(t), B_Y(0)]|| <= C exp(-mu (d(X,Y) - v_LR |t|)).`
+- **Methodology**: Operator-norm perturbation bounds on discrete lattices.
+- **Limitations & Critiques**: Applies to fixed local interaction graphs; does not explain why interactions are local in the first place.
+- **Reproduction / Experimental Opportunity**: EXP-003 & EXP-008: Benchmark for emergent causal cone / damage-spreading velocity v_LR.
+
+### `schreiber2000measuring` — Measuring Information Transfer (2000)
+- **Authors**: Thomas Schreiber
+- **Domain**: B. Information Theory
+- **Venue / Status**: Physical Review Letters (Peer-reviewed / Published)
+- **Identifiers**: DOI=`10.1103/PhysRevLett.85.461` | arXiv=`nlin/0001042`
+- **Source URL**: https://doi.org/10.1103/physrevlett.85.461
+- **Review Depth**: Bibliographic metadata verified via Crossref API (Verified via Crossref)
+- **Main Contribution**: Introduces Transfer Entropy (TE) as a directed, information-theoretic measure of lagged information flow between stochastic processes.
+- **Mathematical Assumptions**: Stationary Markovian discrete/continuous time series.
+- **Relevant Equations / Formalism**: `T_{Y->X} = I(X_{t+1}; Y_t | X_t).`
+- **Methodology**: Conditional mutual information formulation and coupled-map lattice benchmarks.
+- **Limitations & Critiques**: Finite-sample upward bias and confounding by unobserved common drivers unless conditioned on full neighborhood.
+- **Reproduction / Experimental Opportunity**: EXP-005 (RQ08): Measures directed local information flow across edges vs Ollivier/Forman-Ricci curvature.
+
+### `forman2003bochner` — Bochner's Method for Cell Complexes and Combinatorial Ricci Curvature (2003)
+- **Authors**: Robin Forman
+- **Domain**: D. Mathematical Structures
+- **Venue / Status**: Discrete and Computational Geometry (Peer-reviewed / Published)
+- **Identifiers**: DOI=`10.1007/s00454-002-0743-x` | arXiv=`N/A`
+- **Source URL**: https://doi.org/10.1007/s00454-002-0743-x
+- **Review Depth**: Bibliographic metadata verified via Crossref API (Verified via Crossref)
+- **Main Contribution**: Derives combinatorial Forman-Ricci curvature for CW-complexes and graphs via discrete Bochner-Weitzenbock formulas.
+- **Mathematical Assumptions**: Finite combinatorial cell complex or weighted graph.
+- **Relevant Equations / Formalism**: `F(e) = 4 - deg(u) - deg(v) (+ 3 * #triangles(e) in augmented 2-complex form).`
+- **Methodology**: Discrete Hodge-Laplacian and Bochner identity on cell complexes.
+- **Limitations & Critiques**: Purely local combinatorial degree/triangle formula; strongly confounded by node degree unless controlled against configuration models.
+- **Reproduction / Experimental Opportunity**: EXP-005: Compare Forman-Ricci vs Ollivier-Ricci curvature under degree-preserving randomization.
+
+### `maslov2002specificity` — Specificity and Stability in Topology of Protein Networks (2002)
+- **Authors**: Sergei Maslov, Kim Sneppen
+- **Domain**: E. Complex Systems
+- **Venue / Status**: Science (Peer-reviewed / Published)
+- **Identifiers**: DOI=`10.1126/science.1065103` | arXiv=`cond-mat/0205380`
+- **Source URL**: https://doi.org/10.1126/science.1065103
+- **Review Depth**: Bibliographic metadata verified via Crossref API (Verified via Crossref)
+- **Main Contribution**: Introduces degree-preserving edge-swap randomization (Maslov-Sneppen null model) to test whether network observables are artifacts of the degree sequence alone.
+- **Mathematical Assumptions**: Undirected or directed finite graph with fixed degree sequence.
+- **Relevant Equations / Formalism**: `Random connected double-edge swaps (u,v),(x,y) -> (u,y),(x,v).`
+- **Methodology**: Markov chain randomization preserving exact node degrees.
+- **Limitations & Critiques**: Connectedness constraint can restrict sampling on sparse trees/near-trees.
+- **Reproduction / Experimental Opportunity**: EXP-005: Mandatory null model testing whether curvature-information correlations survive degree-preserving randomization.

@@ -1,31 +1,24 @@
-# Executable Continuation Plan — Session 2
+# Executable Continuation Plan — Session 3
 
-Follow `AGENTS.md` startup checklist (`AGENTS.md` -> `RESEARCH_STATE.md` -> `NEXT_SESSION.md` -> `reports/negative_results/adversarial_review_session1.md`).
+Follow `AGENTS.md` startup checklist (`AGENTS.md` -> `RESEARCH_STATE.md` -> `NEXT_SESSION.md` -> `reports/negative_results/adversarial_review_session2.md`).
 
-## Priority 1: EXP-001b — Resolving Role 6 Confounders (H006, H007, H008, H009)
-1. **Wolff Cluster Sampler**: Implement Swendsen-Wang / Wolff single-cluster Ising updates in `simulations/information_geometry/agent_network.py` and compute exact integrated autocorrelation time $\tau_{\mathrm{int}}$ and $T_{\mathrm{eff}}$ for every run to eliminate Glauber MCMC non-ergodicity confounding at $\beta \ge \beta_c$.
-2. **Matched Reduced-Temperature / $\rho_{\mathrm{nn}}$ Comparison**: Re-run cross-topology comparison at matched nearest-neighbor correlation $\bar{\rho}_{\mathrm{nn}} \in \{0.25, 0.50, 0.75\}$ and regress $\rho_S(D_{\mathrm{obs}}, d_G)$ against $\mathrm{diam}(G)/\xi$ (testing H007).
-3. **Local-Edge Geodesic Stitching vs. Direct Pairwise Distances**: Compare shortest-path distance on an observer-inferred local MI / conditional-MI graph against direct `d_NVI` across $N \in \{16, 36, 64, 144, 256\}$ (testing H008).
-4. **Degree-Conditioned Null & Non-Ising Collider Dynamics**: Add degree/entropy-stratified null for `d_VI`, audit Miller-Madow bias correction for triangle-inequality preservation, and test a local noisy-XOR/collider binary rule violating Griffiths' inequality (testing H009).
-5. **Fix `dynamic_rewiring` evaluation**: Report recovery separately against $G_{\mathrm{init}}$, $G_{\mathrm{final}}$, $D_{\mathrm{mean}}$, and windowed sliding histories.
+**GPU Acceleration Note (Authorized by User)**: Hardware includes **NVIDIA RTX A500 Laptop GPU (4 GB VRAM, CUDA 12.8)**. For Session 3 large-scale workloads ($N \ge 4096$ spectral/Hutchinson trace, parallel 2D/3D spin/CA ensembles in EXP-006 & EXP-007, batched GPU tensor contractions), install CUDA-enabled PyTorch (`uv pip install torch --index-url https://download.pytorch.org/whl/cu128`) inside `.venv` when GPU speedup clearly exceeds transfer overhead, while keeping deterministic CPU fallbacks in `tests/`.
 
-## Priority 2: EXP-002b — Large-N Recalibration & Manifold Discrimination (H010)
-1. Scale positive controls (1D ring, 2D torus $32^2$, 3D torus $10^3$–$12^3$, binary tree, ER random graph) and rewriting rules to $N \in \{512, 1024, 2048\}$ using sparse Lanczos / stochastic Hutchinson trace for $P(t)$ and BFS-sampled geodesic volumes.
-2. Replace the rejected `is_exponential_growth` and `manifold_like` heuristics with:
-   - Asymptotic diameter scaling $\mathrm{diam}(N)$ vs $\ln N$ (small-world/exponential) vs $N^{1/d_H}$ (polynomial),
-   - Re-run the now-fixed `box_covering_dimension`,
-   - Vertex-link homogeneity & local degree variance (distinguishing manifolds from Berker-Ostlund fractals `R02` and Random Apollonian Networks `R07`),
-   - Update-order invariance test (random asynchronous vs BFS-parallel vs oldest-first rewriting).
+## Priority 1: EXP-008b — What Mechanism Produces Genuine Sparse Extended Locality? (H016)
+1. Fix EXP-008 in-sample MI circularity: freeze final $W$ and measure held-out `mi_locality_ratio` on a fresh independent spin trajectory.
+2. Test coordinate-free sparsity/lateral-inhibition mechanisms (L1 weight decay, softmax temperature annealing, anti-Hebbian 2-hop repulsion, or information-bottleneck predictive plasticity) starting from all-to-all symmetric couplings—strictly auditing whether ANY coordinate-free rule yields connected, low-$k_{\mathrm{eff}}$, large-diameter extended geometry without collapsing into disconnected cliques!
 
-## Priority 3: Pre-Register & Implement EXP-003 (Emergent Arrow of Time, H011)
-1. Write `experiments/EXP-003/SPECIFICATION.md` before running code.
-2. Implement an explicitly bijective 2D Margolus block cellular automaton (Critters / BBM / Q2R) in `simulations/cellular_automata/`.
-3. Write automated bit-for-bit forward-then-backward reversibility unit tests (`pytest`).
-4. Measure fine-grained state invariance, coarse-grained spatial block entropy, subsystem mutual information, sensitivity to 1-bit perturbation (Lyapunov-like spreading / effective causal speed limit), and low-entropy vs equilibrium initial states across 30 seeds.
+## Priority 2: EXP-001c — Conditional-MI / Graphical-Lasso Geodesic Stitching (H015)
+1. Replace permutation-thresholded marginal MI with sparse inverse-covariance (Graphical Lasso / partial correlation) and greedy CMI pruning (Bresler 2015) to test whether conditional independence restores $\rho_S > 0.90$ across $N \in \{16, 36, 64, 144, 256\}$.
+2. Fix Wolff even-cluster flip parity at $\beta=1.0$ (`clusters_per_sample` odd/randomized) and test symmetric 3-spin XOR/collider for `d_TV_ind` triangle violations.
 
-## Commands to Verify Baseline Before Starting Session 2
-```powershell
-Set-Location project-emergence
-.\.venv\Scripts\python.exe -m pytest -v tests
-.\.venv\Scripts\streamlit.exe run dashboard\app.py --server.address localhost
-```
+## Priority 3: EXP-002c — Confluent (Causal-Invariant) Rewriting & GPU Large-$N$ Scaling (H019)
+1. Fix silent drop of `ctrl_erdos_renyi_1024` (use $\langle k \rangle = 8$ or giant component with explicit error assertion).
+2. Test **explicitly confluent / causal-invariant** local rewriting rules (including commutative edge/face subdivisions and Wolfram-style confluent string/hypergraph rules) up to $N = 4096$ (GPU-accelerated Hutchinson trace) to test whether causal invariance removes the `1.5–5.7` dimension schedule swing!
+
+## Priority 4: EXP-006 (Universality) & EXP-007 (Persistent Objects) (H017, H018)
+1. **EXP-006**: Cross-substrate scaling comparison (2D Ising, reversible Margolus CA, Random Boolean Networks, local graph rewriting) on GPU/Numba.
+2. **EXP-007**: Spontaneous mobile persistent structures (automated glider/object tracker measuring lifetime, mobility, collision retention, and perturbation stability) comparing `margolus_critters` (which already showed emergent droplet cohesion in EXP-003!) against Game of Life controls and random CA ensembles.
+
+## GitHub Multi-Agent Publication (Pending User Public/Private Confirmation)
+Once user confirms visibility (`public` vs `private`), create `sfrnw/project-emergence` via `gh repo create` and push `main` with `CONTRIBUTING_AGENTS.md` ready for other agents to join.

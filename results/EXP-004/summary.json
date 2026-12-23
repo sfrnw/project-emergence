@@ -1,0 +1,203 @@
+{
+  "experiment": "EXP-004",
+  "elapsed_seconds": 326.3137640000059,
+  "ising_summary": [
+    {
+      "beta": 0.15,
+      "observer": "Obs_Coarse_Block3",
+      "test_accuracy": 0.7038768796992481,
+      "test_cross_entropy_bits": 0.87569072503741,
+      "mean_node_entropy": 0.998246136373575,
+      "inferred_geo_spearman": 0.28510651471251663,
+      "inferred_xi": 2.15406703529469
+    },
+    {
+      "beta": 0.15,
+      "observer": "Obs_MeanField_Budget",
+      "test_accuracy": 0.5063561681982734,
+      "test_cross_entropy_bits": 0.9985773840944926,
+      "mean_node_entropy": 0.9984847719164545,
+      "inferred_geo_spearman": 0.0,
+      "inferred_xi": NaN
+    },
+    {
+      "beta": 0.15,
+      "observer": "Obs_Micro_Local",
+      "test_accuracy": 0.7086205096073517,
+      "test_cross_entropy_bits": 0.8591760763418925,
+      "mean_node_entropy": 0.9984847719164545,
+      "inferred_geo_spearman": 0.13082018884202667,
+      "inferred_xi": 0.7629306343205657
+    },
+    {
+      "beta": 0.15,
+      "observer": "Obs_Noisy_Patch",
+      "test_accuracy": 0.6025062656641604,
+      "test_cross_entropy_bits": 0.9649588769399126,
+      "mean_node_entropy": 0.9989079218775133,
+      "inferred_geo_spearman": 0.2554282002015984,
+      "inferred_xi": 1.0210997732521174
+    },
+    {
+      "beta": 0.15,
+      "observer": "Obs_Subsampled_dt5",
+      "test_accuracy": 0.5108913502109704,
+      "test_cross_entropy_bits": 0.999909821878045,
+      "mean_node_entropy": 0.9968886080828956,
+      "inferred_geo_spearman": 0.08512909254101263,
+      "inferred_xi": 1.0498510658127052
+    },
+    {
+      "beta": 0.35,
+      "observer": "Obs_Coarse_Block3",
+      "test_accuracy": 0.8610980576441103,
+      "test_cross_entropy_bits": 0.5525860860220517,
+      "mean_node_entropy": 0.9846671357868735,
+      "inferred_geo_spearman": 0.7304035879525957,
+      "inferred_xi": 1.558376731905281
+    },
+    {
+      "beta": 0.35,
+      "observer": "Obs_MeanField_Budget",
+      "test_accuracy": 0.6104497354497355,
+      "test_cross_entropy_bits": 0.9381371963147636,
+      "mean_node_entropy": 0.9909915926210132,
+      "inferred_geo_spearman": 0.0,
+      "inferred_xi": NaN
+    },
+    {
+      "beta": 0.35,
+      "observer": "Obs_Micro_Local",
+      "test_accuracy": 0.8179911584516848,
+      "test_cross_entropy_bits": 0.6163059131847601,
+      "mean_node_entropy": 0.9909915926210132,
+      "inferred_geo_spearman": 0.6136652042978887,
+      "inferred_xi": 1.9861776894788847
+    },
+    {
+      "beta": 0.35,
+      "observer": "Obs_Noisy_Patch",
+      "test_accuracy": 0.6759711779448622,
+      "test_cross_entropy_bits": 0.883680287007117,
+      "mean_node_entropy": 0.9948104451055538,
+      "inferred_geo_spearman": 0.7394628433223923,
+      "inferred_xi": 1.911621905251301
+    },
+    {
+      "beta": 0.35,
+      "observer": "Obs_Subsampled_dt5",
+      "test_accuracy": 0.6579157876230661,
+      "test_cross_entropy_bits": 0.902930470133254,
+      "mean_node_entropy": 0.9901161777329032,
+      "inferred_geo_spearman": 0.5171957076469857,
+      "inferred_xi": 2.000862924414369
+    },
+    {
+      "beta": 0.44,
+      "observer": "Obs_Coarse_Block3",
+      "test_accuracy": 0.9416275062656642,
+      "test_cross_entropy_bits": 0.20089658376124633,
+      "mean_node_entropy": 0.5754740697651588,
+      "inferred_geo_spearman": 0.3899977469429564,
+      "inferred_xi": 10.206501506784267
+    },
+    {
+      "beta": 0.44,
+      "observer": "Obs_MeanField_Budget",
+      "test_accuracy": 0.8062674046226677,
+      "test_cross_entropy_bits": 0.5680743843755849,
+      "mean_node_entropy": 0.7052171994306141,
+      "inferred_geo_spearman": 0.0,
+      "inferred_xi": NaN
+    },
+    {
+      "beta": 0.44,
+      "observer": "Obs_Micro_Local",
+      "test_accuracy": 0.9142387218045112,
+      "test_cross_entropy_bits": 0.33473263648396645,
+      "mean_node_entropy": 0.7052171994306141,
+      "inferred_geo_spearman": 0.4411159459085202,
+      "inferred_xi": 4.484273461926723
+    },
+    {
+      "beta": 0.44,
+      "observer": "Obs_Noisy_Patch",
+      "test_accuracy": 0.749874686716792,
+      "test_cross_entropy_bits": 0.7827885777968726,
+      "mean_node_entropy": 0.8680708938637937,
+      "inferred_geo_spearman": 0.5478862657482374,
+      "inferred_xi": 4.607998311003984
+    },
+    {
+      "beta": 0.44,
+      "observer": "Obs_Subsampled_dt5",
+      "test_accuracy": 0.8582410337552743,
+      "test_cross_entropy_bits": 0.5433525201519188,
+      "mean_node_entropy": 0.7043883527479025,
+      "inferred_geo_spearman": 0.37094555502734067,
+      "inferred_xi": 4.4628799011324976
+    },
+    {
+      "beta": 0.65,
+      "observer": "Obs_Coarse_Block3",
+      "test_accuracy": 0.999827694235589,
+      "test_cross_entropy_bits": 0.0015333276305253298,
+      "mean_node_entropy": 0.0012281110251943191,
+      "inferred_geo_spearman": 0.0025053571086561975,
+      "inferred_xi": 0.15585864002502917
+    },
+    {
+      "beta": 0.65,
+      "observer": "Obs_MeanField_Budget",
+      "test_accuracy": 0.9919416597048176,
+      "test_cross_entropy_bits": 0.06769559632508894,
+      "mean_node_entropy": 0.06504015974339623,
+      "inferred_geo_spearman": 0.0,
+      "inferred_xi": NaN
+    },
+    {
+      "beta": 0.65,
+      "observer": "Obs_Micro_Local",
+      "test_accuracy": 0.9920121484266222,
+      "test_cross_entropy_bits": 0.050418051783634454,
+      "mean_node_entropy": 0.06504015974339623,
+      "inferred_geo_spearman": 0.036825878272574095,
+      "inferred_xi": 0.7695268263735934
+    },
+    {
+      "beta": 0.65,
+      "observer": "Obs_Noisy_Patch",
+      "test_accuracy": 0.843358395989975,
+      "test_cross_entropy_bits": 0.6264285692582691,
+      "mean_node_entropy": 0.6235159167251952,
+      "inferred_geo_spearman": -0.013375370520022004,
+      "inferred_xi": 13.29779753976482
+    },
+    {
+      "beta": 0.65,
+      "observer": "Obs_Subsampled_dt5",
+      "test_accuracy": 0.9918336849507735,
+      "test_cross_entropy_bits": 0.06851004440643943,
+      "mean_node_entropy": 0.06334730998513982,
+      "inferred_geo_spearman": 0.009324039128558583,
+      "inferred_xi": 0.7860910334113063
+    }
+  ],
+  "ca_summary": [
+    {
+      "observer": "Obs_Coarse_Density_dt2",
+      "test_accuracy": 0.5852678571428571,
+      "test_cross_entropy_bits": 1.290759062306812
+    },
+    {
+      "observer": "Obs_Micro_Exact_2x2",
+      "test_accuracy": 0.9999513888888888,
+      "test_cross_entropy_bits": 0.00019444446849045872
+    },
+    {
+      "observer": "Obs_Subsampled_dt4",
+      "test_accuracy": 0.5852430555555556,
+      "test_cross_entropy_bits": 2.1529512239972615
+    }
+  ]
+}

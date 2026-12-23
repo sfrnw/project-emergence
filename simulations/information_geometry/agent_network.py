@@ -336,3 +336,140 @@ def graph_summary_stats(G: nx.Graph) -> dict[str, Any]:
         "avg_shortest_path": float(nx.average_shortest_path_length(G)) if nx.is_connected(G) else -1.0,
         "avg_clustering": float(nx.average_clustering(G)),
     }
+
+
+@njit
+def _wolff_ising_numba(
+    indptr: np.ndarray,
+    indices: np.ndarray,
+    beta: float,
+    n_burn: int,
+    n_samples: int,
+    clusters_per_sample: int,
+    seed: int,
+) -> np.ndarray:
+    np.random.seed(seed)
+    n = len(indptr) - 1
+    p_add = 1.0 - math.exp(-2.0 * beta)
+    spins = np.empty(n, dtype=np.int8)
+    for i in range(n):
+        spins[i] = 1 if np.random.random() < 0.5 else -1
+
+    stack = np.empty(n, dtype=np.int32)
+    in_cluster = np.zeros(n, dtype=np.uint8)
+
+    total_clusters = n_burn + n_samples * clusters_per_sample
+    history = np.empty((n_samples, n), dtype=np.uint8)
+    s_idx = 0
+
+    for step in range(total_clusters):
+        root = np.random.randint(0, n)
+        old_spin = spins[root]
+        spins[root] = -old_spin
+        in_cluster[root] = 1
+        top = 0
+        stack[top] = root
+        top += 1
+
+        while top > 0:
+            top -= 1
+            u = stack[top]
+            for idx in range(indptr[u], indptr[u + 1]):
+                v = indices[idx]
+                if in_cluster[v] == 0 and spins[v] == old_spin:
+                    if np.random.random() < p_add:
+                        spins[v] = -old_spin
+                        in_cluster[v] = 1
+                        stack[top] = v
+                        top += 1
+
+        for i in range(n):
+            in_cluster[i] = 0
+
+        if step >= n_burn and ((step - n_burn) % clusters_per_sample == 0):
+            if s_idx < n_samples:
+                for i in range(n):
+                    history[s_idx, i] = 1 if spins[i] > 0 else 0
+                s_idx += 1
+
+    return history
+
+
+def simulate_wolff_ising(
+    G: nx.Graph,
+    beta: float = 0.30,
+    n_burn: int = 300,
+    n_samples: int = 1500,
+    clusters_per_sample: int = 4,
+    seed: int = 0,
+) -> np.ndarray:
+    """Run exact Wolff single-cluster Ising Monte Carlo on G, returning binary history (T, N)."""
+    indptr, indices = graph_to_csr(G)
+    return _wolff_ising_numba(
+        indptr, indices, float(beta), int(n_burn), int(n_samples), int(clusters_per_sample), int(seed)
+    )
+
+
+def effective_sample_size(history: np.ndarray, max_lag: int = 200) -> dict[str, float]:
+    """Compute Sokal initial-positive-sequence integrated autocorrelation time tau_int and T_eff."""
+    X = history.astype(np.float64) * 2.0 - 1.0  # {-1, +1}
+    T = X.shape[0]
+    m = X.mean(axis=1)
+    m_abs = np.abs(m)
+
+    def _tau_for_series(y: np.ndarray) -> float:
+        yc = y - y.mean()
+        var = float(np.dot(yc, yc) / T)
+        if var < 1e-12:
+            return float(T)
+        # FFT autocorrelation
+        nfft = 1 << (2 * T - 1).bit_length()
+        f = np.fft.rfft(yc, n=nfft)
+        ac = np.fft.irfft(f * np.conjugate(f), n=nfft)[: min(T // 2, max_lag)]
+        ac = ac / (var * T)
+        tau = 0.5
+        for lag in range(1, len(ac)):
+            if ac[lag] <= 0.0:
+                break
+            tau += float(ac[lag])
+        return max(0.5, tau)
+
+    tau_m = _tau_for_series(m)
+    tau_abs = _tau_for_series(m_abs)
+    return {
+        "tau_int_mag": float(tau_m),
+        "tau_int_abs_mag": float(tau_abs),
+        "T_eff_mag": float(T / (2.0 * tau_m)),
+        "T_eff_abs_mag": float(T / (2.0 * tau_abs)),
+    }
+
+
+def simulate_collider_binary_network(
+    n_triples: int = 10,
+    n_samples: int = 2500,
+    noise_p: float = 0.05,
+    seed: int = 0,
+) -> np.ndarray:
+    """Non-Ising collider/v-structure binary network violating Griffiths' Second Inequality.
+
+    For each triple (A, B, C): A and B are independent uniform bits (rho_AB = 0),
+    and C = A if A == B else random bit (or noisy AND/OR collider) => |rho_AC| = |rho_BC| ~ 0.67
+    so 1 - |rho_AB| = 1.0 > (1 - 0.67) + (1 - 0.67) = 0.66!
+    """
+    rng = np.random.default_rng(seed)
+    cols = []
+    for _ in range(n_triples):
+        a = rng.integers(0, 2, size=n_samples, dtype=np.uint8)
+        b = rng.integers(0, 2, size=n_samples, dtype=np.uint8)
+        # Collider: C = A & B (gives rho(A,C) = rho(B,C) = 1/sqrt(3) = 0.5774, rho(A,B) = 0 => 1 > 0.423+0.423 = 0.845!)
+        # Even stronger: C = majority(A, B, U) or C = A if U<0.5 else B gives rho=0.5;
+        # C = (A & B) with noise_p gives exact rho = (1-2p)/sqrt(3) -> for p=0.02, rho=0.554 => 1 > 0.892!
+        # Better: 3-state/binary asymmetric collider: C = 1 iff (A==1 and B==1) with low noise, AND also include
+        # correlated pair with negative partial: C = (A & B) flipped w.p. noise_p
+        c = (a & b).astype(np.uint8)
+        if noise_p > 0:
+            flips = rng.random(n_samples) < noise_p
+            c = np.where(flips, 1 - c, c).astype(np.uint8)
+        cols.extend([a, b, c])
+    return np.column_stack(cols)
+
