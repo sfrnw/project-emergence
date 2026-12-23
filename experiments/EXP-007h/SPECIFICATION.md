@@ -1,110 +1,110 @@
-# EXP-007h Specification — Automated Reversible Rule Search (ASAL-Style) & Bystander-Safe Two-Body Soliton Scattering
+# EXP-007h Specification — Exhaustive C4 Mass-Conservative Reversible Block-CA Soliton Discovery & Bystander-Safe Two-Body Scattering (`H041a` / `H041b`)
 
-**Status**: Pre-registered (committed prior to experiment code and execution)  
-**Date**: 2026-12-23  
-**Session**: 17  
-**Target Stage**: Stage 5 — `OBJECTS` (currently `1/4` under the conservative Week 1 Astra rubric)  
-**Target Hypotheses**: `H041a` (Detector Zero-FP Null & Automated Non-Trivial Soliton Rule Discovery), `H041b` (Bystander-Safe Shift-Tolerant Two-Body Soliton Survival in Reversible Mass-Conserving vs Irreversible Rules)
+**Status**: PRE-REGISTERED (Frozen before code execution)  
+**Session**: Session 17 (Stage 5 `OBJECTS`, currently `1/4`; Credited Evidence Ledger `10/28`)  
+**Frontier Motivation (2024–2025)**:
+- Kumar et al. / Sakana AI (2024–2025), *ASAL: Automating the Search for Artificial Life with Foundation Models* (`arXiv:2412.17799`) — systematic automated discovery over local rule spaces rather than manual rule hand-picking.
+- Plantec et al. / *Flow-Lenia* (2025) (`arXiv:2505.15998`, `arXiv:2506.08569`) — mass-conservative spatially localized patterns (solitons) and their persistence under genuine two-body interactions.
 
----
-
-## 1. Scientific Motivation & 2024–2025 Frontier Context
-
-Following the Week 1 Astra cross-model audit (`reports/negative_results/cross_model_audit_astra_week1.md`) and the Session 11 Role 6 review of `EXP-007g` (`reports/negative_results/adversarial_review_session11.md`), Stage 5 (`OBJECTS`) remains capped at `1/4` for three specific, unresolved reasons:
-
-1. **Automated detector false positives (`EXP-007f`)**: The greedy centroid-jump tracker (`max_jump = 3.2`) produced a non-zero false-positive glider track on `iid_white_noise_null`.
-2. **Assay degeneracies in `EXP-007g`**: All 16 `block` trials reduced to a single physical impact geometry shifted in time; 23 non-interacting bystander placements falsely failed `recovered` by entering the late measurement box; exact pixel lock conflated deflected/phase-shifted surviving solitons with mutual annihilation; and `recovered_after_contact` was `0/16` in Conway Life.
-3. **Manual rule selection**: Prior CA sweeps tested only a handful of hand-picked rules.
-
-Two 2024–2025 frontier research directions motivate `EXP-007h`:
-- **ASAL** (Kumar et al. / Sakana AI, 2024–2025, `arXiv:2412.17799`): automated search over local artificial-life rule spaces rather than manual cherry-picking.
-- **Flow-Lenia** (Plantec et al., 2025, `arXiv:2505.15998`, `arXiv:2506.08569`): mass-conserving local dynamics that sustain spatially localized coherent solitons capable of surviving genuine multi-body collisions.
-
-In discrete 2D cellular automata, the exact discrete counterpart of locally reversible, mass-conserving physics is the **2×2 Margolus block-CA rule space** ($414{,}720$ strictly particle-conserving bijections plus $414{,}720$ two-step complement-conserving bijections).
+**Direct Resolution of Prior Audit Findings**:
+1. **Session 10 (`EXP-007f`) & Astra Week 1 Audit**: Greedy centroid tracking (`max_jump = 3.2`) produced `1/30` false gliders in iid white noise. `EXP-007h` replaces heuristic nearest-centroid linking with an **exact morphology-locked, constant-velocity periodic composite soliton detector** (`s >= 2`) requiring `0/60` false positives on iid white noise and `0/60` on frame-shuffled trajectories.
+2. **Session 11 Role 6 Audit (`adversarial_review_session11.md` on `EXP-007g`)**:
+   - *Bystander false non-recovery*: `23` inert static block placements never interacted with the glider yet scored `recovered = 0` by entering a late `+/-2` reference box. `EXP-007h` defines physical contact strictly via deviation from bare non-interacting superposition `fg_ref | fg_obs` (or overlap `fg_ref & fg_obs`), and requires **`0/23` false contacts and `23/23` intact recoveries** on Session 11's exact `23` Conway Life bystander placements.
+   - *Exact pixel/phase lock*: `EXP-007g` rejected intact deflected or phase-shifted surviving solitons. `EXP-007h` uses exact periodic morphology-family detection in a strictly disjoint late window (`[56, 96]`) to separate `exact_unperturbed`, `elastic_shifted_or_deflected`, `inelastic_soliton`, and `annihilation_or_trapping`.
+   - *Single-geometry time-shift degeneracy*: `EXP-007g`'s `16` block runs collapsed to `1` physical collision. `EXP-007h` sweeps `11` transverse impact offsets (`b in {-5..+5}`) × `2` relative longitudinal shifts (`dl in {0, 1}`), deduplicates exact spacetime translations, and tests genuine **moving two-body soliton–soliton collisions** across distinct colliding geometries.
+   - *Supplied-only glider*: `EXP-007h` uses solitons **autonomously discovered from localized droplet evolution** across the complete 128-rule $C_4$-equivariant mass-conservative reversible 2×2 Margolus rule space (plus Critters and Conway Life benchmarks).
 
 ---
 
-## 2. Exact Algorithmic Definitions
+## 1. Mathematical Rule Space (Complete & Exact)
 
-### 2.1 Foreground Polarity Normalization
-For any rule $R$ and trajectory $\mathrm{traj}[0..T]$ on an $H \times W$ periodic torus (with $H, W$ even), let $v_R(t) \in \{0, 1\}$ be the uniform state of an all-zero board evolved under $R$ for $t$ steps (`0` for static-vacuum rules; alternating `0, 1, 0, 1, ...` for complement-conserving rules). The exact foreground frame is
-$$\mathrm{fg}(t) = \mathrm{traj}[t] \oplus v_R(t).$$
-No majority-density heuristic is used.
+Let a 2×2 Margolus block contain 4 binary cells $(a, b, d, e) \in \{0,1\}^4$ encoded as 4-bit integer `(a<<3)|(b<<2)|(d<<1)|e`. Under the cyclic rotation group $C_4$ generated by $90^\circ$ clockwise rotation $R_{90}(a,b,d,e) = (d,a,e,b)$:
+- Hamming weight $k = 0$: 1 fixed state (`0000`).
+- Hamming weight $k = 1$: 1 orbit of size 4 $\implies 4$ equivariant bijections $R_{90}^{r_1}$ ($r_1 \in \{0,1,2,3\}$).
+- Hamming weight $k = 2$: 1 diagonal orbit of size 2 (`{1001, 0110}`, invariant under $R_{90}^2$) $\implies 2$ equivariant bijections $R_{90}^{r_{2d}}$ ($r_{2d} \in \{0,1\}$); and 1 edge-adjacent orbit of size 4 (`{1100, 0101, 0011, 1010}`) $\implies 4$ equivariant bijections $R_{90}^{r_{2e}}$ ($r_{2e} \in \{0,1,2,3\}$).
+- Hamming weight $k = 3$: 1 orbit of size 4 $\implies 4$ equivariant bijections $R_{90}^{r_3}$ ($r_3 \in \{0,1,2,3\}$).
+- Hamming weight $k = 4$: 1 fixed state (`1111`).
 
-### 2.2 Morphology-Locked Exact Periodic Composite Soliton Detector
-To eliminate greedy-jump noise artifacts completely:
-1. At candidate start tick $t_0 \in [t_{\text{start}}, t_{\text{end}} - 24]$, extract all 8-connected components $C$ of $\mathrm{fg}(t_0)$ satisfying **composite size** $3 \le |C| \le 16$ and torus bounding-box span $\le 12$ in both axes (preventing torus wrap ambiguity).
-2. Let $H(C)$ be the 1-cell Moore halo of $C$ (all 8-neighbors of $C$ outside $C$). By construction of an 8-connected component, $\mathrm{fg}(t_0)|_C \equiv 1$ and $\mathrm{fg}(t_0)|_{H(C)} \equiv 0$.
-3. Test candidate periods $p \in \{2, 4\}$ with duration $D = 24$ steps ($K = D / p \in \{12, 6\}$ consecutive intervals). For each period $p$, inspect the candidate displacement $(\Delta r, \Delta c) \in \mathbb{Z}^2 \setminus \{(0, 0)\}$ deduced from exact component match at $t_0 + p$ within the causal cone $|\Delta r| \le p, |\Delta c| \le p$ and requiring **net displacement over 24 steps**
-   $$\sqrt{(K \Delta r)^2 + (K \Delta c)^2} \ge 6.0.$$
-4. A candidate is certified as an **Exact Periodic Composite Ballistic Soliton** at certification tick $t_{\text{cert}} = t_0 + 24$ (strictly prospective: ZERO lookahead past $t_{\text{cert}}$) iff for **every** $m \in \{1, 2, \dots, K\}$:
-   $$\mathrm{fg}(t_0 + m p)\big|_{C + m(\Delta r, \Delta c)} \equiv 1 \quad \text{and} \quad \mathrm{fg}(t_0 + m p)\big|_{H(C) + m(\Delta r, \Delta c)} \equiv 0.$$
-5. Deduplicate overlapping detections of the same continuous soliton trajectory (same `(p, dr, dc)` whose shifted cell sets coincide at the later start tick).
+Because $R_{90}^2$ fixes the diagonal orbit and moves every edge state, no $C_4$-equivariant bijection can mix them. Therefore the tuple `(r1, r2d, r2e, r3)` exhaustively enumerates **all $4 \times 2 \times 4 \times 4 = 128$** $C_4$-equivariant exact particle-number-conserving reversible 2×2 Margolus block cellular automata.
 
-### 2.3 Non-Triviality (Anti-Affine-Shift) Filter
-Any affine bit-permutation / sublattice-shift 2×2 Margolus rule preserves Hamming weight `1` under any single-bit flip for all $t \ge 0$ (`damage == 1` everywhere). A rule $R$ passes the **Non-Triviality (Nonlinear Interaction) Gate** iff, across 3 independent `16×16` random droplets ($p = 0.50$) on a `64×64` torus, flipping a single interior bit at the droplet center produces maximum Hamming damage $\ge 4$ within 32 steps in at least `2/3` trials. Rules failing this gate are explicitly labeled `trivial_linear_or_frozen` and excluded from soliton discovery claims.
-
-### 2.4 Rule Library (56 Pre-Registered Rules)
-1. **6 Canonical Benchmarks**:
-   - Irreversible non-conserving: `conway_life` (`B3/S23`), `highlife` (`B36/S23`).
-   - Reversible strictly particle-conserving: `margolus_gas`, `margolus_bbm` (Margolus 1984 Billiard-Ball Model), `margolus_single_rot` (Single-Rotation: `k=1` rotates $90^\circ$ CW, all others identity).
-   - Reversible two-step complement-conserving: `margolus_critters` (Toffoli–Margolus 1987 Critters).
-2. **50 Automated ASAL-Sampled Reversible 2×2 Margolus Rules** (generated deterministically from `SeedSequence(20261223017)`):
-   - `asal_mass_00`..`asal_mass_24`: 25 uniformly sampled strictly particle-conserving bijections (`k=0, 4` fixed; random permutations on `k=1, 2, 3`).
-   - `asal_comp_00`..`asal_comp_24`: 25 uniformly sampled two-step complement-conserving bijections (`0 <-> 15`, random bijection `k=1 -> k=3`, random bijection `k=3 -> k=1`, random permutation on `k=2`).
-
-Every Margolus rule is verified by exact assertion to satisfy `len(set(lut)) == 16`, exact 1-step invertibility (`step_backward(step_forward(g, t), t) == g`), and exact 2-step particle conservation.
+Benchmarks included alongside all 128 $C_4$ rules:
+- **Critters** (`Toffoli-Margolus 1987`): exact reversible bijection with alternating vacuum `v(t) = t & 1` and exact 2-step particle conservation; exact foreground is `fg(frame, t) = frame ^ (t & 1)`.
+- **Conway's Game of Life (`B3/S23`)**: dissipative non-conservative Moore-neighborhood CA benchmark; exact foreground is `fg(frame, t) = frame`.
+- For all 128 $C_4$ rules, vacuum `0` is invariant so `fg(frame, t) = frame`.
 
 ---
 
-## 3. Experimental Protocol
+## 2. Exact Morphology-Locked Composite Soliton Detector (No Pre-Supplied Templates)
 
-### Pillar 1 — Zero-FP Null Validation & Automated Soliton Screening (`H041a`)
-1. **Null Validation Suite (60 independent null trajectories on `64×64`, `T = 160`, `t_start = 40`)**:
-   - 30 `iid_white_noise_null` trajectories (10 each at densities `0.05, 0.10, 0.15`).
-   - 30 `matched_mass_permuted_null` trajectories (taking real `margolus_critters` and `conway_life` droplet trajectories and independently permuting pixel coordinates uniformly at random on every frame).
-2. **56-Rule Droplet Discovery Screen (`64×64`, `T = 160`, `t_start = 40`)**:
-   - 6 independent localized `16×16` random droplets ($p = 0.50$, centered) per rule (`336` trajectories) + 2 matched-mass spatially uniform controls per rule (`112` trajectories), using deterministic child seeds from `SeedSequence(2026122301701)`.
-   - Record per rule: `nonlinear_max_damage`, `is_nontrivial`, exact `n_solitons_droplet`, `n_solitons_uniform`, distinct soliton speeds/sizes, and first certification tick.
+Given a binary foreground trajectory `fg` of shape `(T + 1, H, W)` on a periodic torus, sample even-parity frames `t = t_start, t_start + 2, ..., t_end` (`stride = 2`, preserving exact Margolus parity).
+1. Skip any frame with foreground density `> 0.25`.
+2. Extract 8-connected foreground components of size `s in [2, 16]` (explicitly excluding trivial 1-cell free particles `s = 1` and percolating clusters `s > 16`) that are **isolated** (zero other foreground live cells in the 1-cell Chebyshev halo around the component's periodic bounding box).
+3. Represent each isolated component by its exact cropped binary bitmask `M` (bytes, shape `(h, w)`) and top-left torus anchor `(r0, c0)`.
+4. A sequence forms a **raw periodic composite soliton track** if there exist an even period $P \in \{2, 4, 6, 8\}$ and nonzero integer velocity $(\Delta r, \Delta c) \ne (0, 0)$ satisfying the causal bound $\max(|\Delta r|, |\Delta c|) \le P$ over at least `L_min = 32` elapsed ticks (giving $N_{\mathrm{chk}} = \lceil 32 / P \rceil + 1 \in \{5, 7, 9, 17\}$ checkpoints `t_m = t_0 + m*P`, `m = 0..N_chk-1`) such that:
+   - At every checkpoint `t_m`, an isolated component exists with **byte-for-byte identical bitmask `M`** at **exact integer anchor `((r0 + m*dr) mod H, (c0 + m*dc) mod W)`**; AND
+   - At every intermediate even tick `t_0 + 2k` (`t_0 < t_0 + 2k < t_0 + (N_chk - 1)*P`), an isolated component of size `s in [2, 16]` exists whose anchor lies within Chebyshev distance `<= 2` of the linearly interpolated ray `r0 + (2k/P)*dr, c0 + (2k/P)*dc` (with tolerance `<= 3` cells to allow internal breathing).
+5. A raw periodic track is **vacuum-verified** iff placing ONLY its isolated bitmask `M` in an empty `32 x 32` torus at matching Margolus parity `t_0 & 1` and evolving `P` ticks under the rule reproduces `M` shifted by `(dr, dc)` with **zero residual pixels** (and likewise after `2*P` ticks shifted by `(2*dr, 2*dc)`).
 
-### Pillar 2 — Bystander-Safe, Shift-Tolerant Two-Body Scattering Assay (`H041b`)
-Applied to every **non-trivial rule** that yields $\ge 1$ spontaneously discovered composite soliton in Pillar 1 (up to the top 6 rules: always including `conway_life`, `highlife`, `margolus_critters` if discovered, plus up to 3 top-ranked newly discovered non-trivial ASAL rules!).
-- Take the first prospectively certified soliton $S$ from Pillar 1 (isolated at $t_{\text{cert}}$ with its exact template $C$, period $p$, velocity $(\Delta r/p, \Delta c/p)$, and starting Margolus parity $t_{\text{cert}} \bmod 2$).
-- Place $S$ on a clean `96×96` torus so its unperturbed trajectory crosses the board center `(48, 48)` around tick `t_hit = 24` (strictly within the contact window `t in [1, 48]`).
-- Construct two distinct collision families with **genuinely distinct impact parameters** (avoiding Session 11's time-shift degeneracy):
-  1. **Soliton–Soliton Two-Body Scattering (`soliton_pair`)**: A second identical soliton $S'$ placed at 90° rotated heading (or 180° head-on if orthogonal) timed to intersect $S$ at `(48, 48)` at `t = 24`, across **5 perpendicular transverse impact offsets** $d \in \{-2, -1, 0, +1, +2\}$ (5 distinct physical impact geometries; verified pairwise non-equivalent under time-shift!).
-  2. **Soliton–2×2-Block Scattering (`block_target`)**: A `2×2` target patch positioned across **5 transverse offsets** $d \in \{-2, -1, 0, +1, +2\}$ perpendicular to $S$'s velocity vector at the `t = 24` impact point.
-  3. **Bystander & Sham Controls (`bystander` × 3, `sham` × 1)**:
-     - 3 inert `2×2` bystander placements placed near the late-window trajectory (Chebyshev distance `4–6` from the unperturbed soliton path during `t in [64, 120]`, verified non-interacting via `fg(trial) == fg(ref_A) | fg(ref_B)` across `[0, 128]`), directly testing Session 11's bystander trap.
-     - 1 `sham` trial (no partner).
-- **Evolution & Disjoint Windows**: Evolve `ref_A`, `ref_B`, and `trial` for `T = 128` ticks.
-  - **Contact Window**: `t in [1, 56]`. Physical contact occurs iff $\exists t \in [1, 56]$ such that $\mathrm{fg}(\mathrm{trial}(t)) \neq (\mathrm{fg}(\mathrm{ref}_A(t)) \lor \mathrm{fg}(\mathrm{ref}_B(t)))$.
-  - **Late Post-Collision Window**: `t in [64, 128]`. Run the exact Morphology-Locked Periodic Composite Soliton Detector on `trial[64:129]` (and for `bystander`/`sham`, also check `fg(trial) ^ fg(ref_B)` inside $S$'s box).
-- **Mutually Exclusive Outcome Classification for Verified Contacts (`contact == 1`)**:
-  1. `exact_elastic`: unperturbed $S$ reappears in exact position & phase in `[64, 128]` (after masking bare `ref_B` if still separated).
-  2. `surviving_soliton`: NOT `exact_elastic`, AND the Morphology-Locked Detector certifies $\ge 1$ composite ballistic soliton ($s \ge 3$, exact periodicity $\ge 24$ steps, net disp $\ge 6.0$) in `[64, 128]`. Record `n_outgoing_solitons`.
-  3. `bound_or_debris`: `0` outgoing composite ballistic solitons in `[64, 128]`, foreground mass $> 0$.
-  4. `annihilated`: `0` outgoing composite ballistic solitons in `[64, 128]`, foreground mass $= 0$.
+Tracks are deduplicated per trajectory by merging identical `(P, dr, dc, canonical_orbit_id)` detections overlapping along the same worldline. Both `raw_periodic_tracks` (zero rule knowledge) and `vacuum_verified_tracks` are archived and evaluated on all nulls.
 
 ---
 
-## 4. Pre-Registered Acceptance & Falsification Criteria
+## 3. Experimental Protocol & Seed Discipline
 
-- **`H041a` (Zero-FP Detector & Non-Trivial Soliton Rule Discovery)** is **ACCEPTED (`[OBSERVED]`)** iff ALL of the following hold:
-  1. Exact **`0/60`** false-positive composite solitons across all 60 null trajectories (`30` `iid_white_noise_null` + `30` `matched_mass_permuted_null`).
-  2. Both canonical benchmarks `conway_life` and `margolus_critters` pass the Non-Triviality Gate (`nonlinear_max_damage >= 4`) AND spontaneously produce $\ge 1$ certified composite soliton from `16×16` droplets.
-  3. At least `1` newly discovered non-trivial ASAL-sampled reversible rule (`asal_mass_*` or `asal_comp_*`) passes the Non-Triviality Gate AND spontaneously produces $\ge 1$ certified composite soliton from `16×16` droplets (OR if `0/50` ASAL rules succeed, `H041a` is **REFUTED** on automated discovery and the rarity bound `< 1/50` is logged honestly!).
+All randomness uses fresh disjoint `np.random.SeedSequence([717, ...])` streams (strictly disjoint from all prior sessions).
 
-- **`H041b` (Bystander-Safe Two-Body Soliton Survival Advantage in Reversible Mass-Conserving Rules)** is **ACCEPTED (`[OBSERVED]`)** iff ALL of the following hold:
-  1. **Zero bystander false failures**: across every tested rule's `sham` and `bystander` trials where `contact == 0`, `100%` certify exact unperturbed soliton recovery (`0` false non-recoveries from inert bystanders).
-  2. **Non-degenerate multi-geometry contacts**: at least `3` distinct non-time-shift-equivalent `contact == 1` impact geometries are verified in `soliton_pair` for both `conway_life` and `margolus_critters` (and any qualifying ASAL rule).
-  3. **Genuine post-collision composite soliton survival**: at least one reversible mass-conserving rule (`margolus_critters` or a discovered non-trivial ASAL rule) achieves **$\ge 40\%$ post-collision composite soliton survival** (`exact_elastic` + `surviving_soliton`, with $\ge 2$ distinct impact geometries yielding surviving composite solitons in `[64, 128]`) across verified-contact `soliton_pair` collisions, strictly exceeding `conway_life`'s survival fraction on the identical assay.
+### Phase 1 — Exhaustive 130-Rule ASAL Discovery Screen
+- Rules: all `128` $C_4$ exact mass-conserving rules + `Critters` + `Conway Life` (`130` rules total).
+- Lattice: `64 x 64` periodic torus, `160` steps, measurement window `t in [40, 160]`.
+- Initial state: `4` localized droplets per rule (`20 x 20` central patch at density `p = 0.35`, empty vacuum outside; exact same `4` initial arrays shared across all `130` rules for fair paired comparison).
+- Output: complete census of all `130` rules' composite soliton emission counts, distinct canonical soliton morphologies (`D4`-deduplicated), periods, velocities, and masses.
 
-- **Stage Promotion Policy**: Even if both `H041a` and `H041b` pass, `OBJECTS` (`1/4`) will NOT be promoted without an independent Session 17 Role 6 audit verifying exact simulator replay, zero false positives, genuine non-degenerate two-body survival, and strict compliance with the conservative evidence rubric.
+### Phase 2 — Out-of-Sample Spontaneous Confirmation & Null Calibration
+- Select up to the **top 6** chiral-distinct $C_4$ rules from Phase 1 that produced `>= 1` vacuum-verified composite soliton (deduplicating exact chiral reflections `(r1, r2d, r2e, r3) <-> (-r1 % 4, r2d, -r2e % 4, -r3 % 4)`, ranked deterministically by Phase-1 vacuum-verified track count then lexicographic rule tuple), PLUS `Critters` and `Conway Life`.
+- For each selected rule, run `20` **fresh held-out** localized droplet seeds (`64 x 64`, `180` steps, `t in [40, 180]`) vs `20` matched-mass spatially uniform equilibrium controls (exact same total bit count uniformly shuffled across `64 x 64`).
+- **Null suite (`120` null trajectories total)**:
+  - `30` iid Bernoulli white-noise trajectories at `p = 0.05` (`64 x 64`, `180` steps).
+  - `30` iid Bernoulli white-noise trajectories at `p = 0.15` (`64 x 64`, `180` steps).
+  - `60` time-shuffled null trajectories (randomly permuting the temporal order of even frames of real Phase-2 droplet trajectories drawn across the selected rules).
+
+### Phase 3 — Bystander-Safe, Shift-Tolerant Multi-Geometry Two-Body Scattering
+1. **Calibration Gate B0 (Conway Life Session 11 Stress Set)**:
+   - Re-evaluate all `23` non-interacting static `2 x 2` block placements from Session 11 (`adversarial_review_session11.md`, `[35..48]^2` on `96 x 96`, `48` ticks) plus the `5` `EXP-007g` arms (`sham`, `off_path`, `single`, `internal`, `block`) using the exact superposition-difference contact detector (`fg_trial[t] != (fg_ref[t] | fg_obs[t])` or `(fg_ref[t] & fg_obs[t]).any()`) and late-window exact periodic soliton recovery (`t in [32, 48]`, `L_min_cal = 12` ticks = 4 checkpoints for `P=4`).
+2. **Protocol B1 (Moving Two-Body Soliton–Soliton Scattering)**:
+   - Evaluated on `Conway Life`, `Critters`, and up to the **top 4** chiral-distinct Phase-1 $C_4$ composite-soliton rules (if `>= 1` exists).
+   - For each rule, use its **most frequent spontaneously discovered composite soliton `M*`** from Phase 1 (requiring `s >= 2`, vacuum-verified).
+   - Launch Soliton A (`M*`) and Soliton B (a rotated copy of `M*` with intersecting velocity — testing both **90-degree perpendicular** and **180-degree head-on** geometries!) on a `96 x 96` periodic torus for `T = 96` ticks (early contact window `t in [1, 48]`, strictly disjoint late survival window `t in [56, 96]` of length `40` ticks $\ge 32$).
+   - Sweep `11` transverse impact offsets `b in {-5, -4, -3, -2, -1, 0, +1, +2, +3, +4, +5}` × `2` relative longitudinal shifts `dl in {0, 1}` (22 settings per collision angle; deduplicated against exact spacetime translations so every counted colliding case is a genuinely distinct physical collision!), plus `2` non-colliding `off_path` controls (`b = +-20`).
+   - Record per trial: `true_contact`, `first_contact_tick`, `exact_unperturbed_count`, `same_family_survivor_count`, `total_mobile_soliton_count`, `outcome_class` (`exact_unperturbed` / `elastic_shifted_or_deflected` / `inelastic_soliton` / `annihilation_or_trapping`), and `max_mass_error`.
 
 ---
 
-## 5. Budgets & Artifacts
-- **Compute budget**: `< 240 s` wall-clock on single-threaded BLAS (`OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`).
-- **Storage budget**: `< 15 MB` under `results/EXP-007h/`.
-- **Outputs**: `results/EXP-007h/rule_screen.csv`, `results/EXP-007h/null_validation.csv`, `results/EXP-007h/scattering_trials.csv`, `results/EXP-007h/summary.json`, `results/EXP-007h/provenance.json`, `results/EXP-007h/snapshots/` (archived `.npz` trajectories for Role 6 independent replay), `visualizations/figures/exp007h_asal_soliton_scattering.png`, and `tests/test_session17.py`.
+## 4. Pre-Registered Hypotheses & Pass/Fail Gates
+
+### `H041a` (Zero-Noise Exact Detector & Spontaneous Composite Soliton Discovery in $C_4$ Mass-Conservative Space)
+**PASSES iff ALL of the following hold**:
+1. **Strict Null Immunity**: `raw_periodic_tracks == 0` AND `vacuum_verified_tracks == 0` across ALL `60/60` iid white-noise runs (`p = 0.05` and `p = 0.15`) AND ALL `60/60` frame-shuffled trajectories (`0/120` total false positives).
+2. **Exhaustive Discovery**: At least `1` rule among the `128` $C_4$-equivariant exact mass-conservative reversible rules spontaneously emits vacuum-verified composite (`s >= 2`) mobile solitons from localized droplets in Phase 1 AND replicates in Phase 2 (`>= 50%` of 20 held-out droplet seeds).
+3. **Localized-vs-Equilibrium Enrichment**: Across held-out Phase-2 seeds (`n = 20` vs `20`), `Conway Life`, `Critters`, and the top confirmed $C_4$ rule each emit strictly more vacuum-verified composite solitons in localized droplets than in matched-mass uniform equilibrium controls (`one-sided Mann-Whitney U p < 0.005` after Holm–Bonferroni correction across all confirmed rules).
+
+### `H041b` (Bystander-Safe Multi-Geometry Two-Body Scattering Survival Advantage of Reversible Mass-Conservative Solitons)
+**PASSES iff ALL of the following hold**:
+1. **Calibration Gate B0**: `0/23` false contacts and `23/23` intact target soliton recoveries on Session 11's `23` Conway Life inert bystander placements; `0` contacts and `100%` recovery on `sham`/`off_path`/`single`; `100%` contact and `0%` recovery on `internal`/`block`.
+2. **Non-Degenerate Two-Body Contacts**: Each evaluated rule has `>= 9` genuinely distinct colliding two-body geometries (`true_contact == 1` in `[1, 48]`, deduplicated against spacetime translation) and `0` false contacts on `off_path` controls.
+3. **Reversible Survival Advantage**: At least one reversible mass-conservative rule (either a discovered $C_4$ rule or `Critters`) achieves:
+   - Post-contact mobile soliton survival rate (`total_mobile_soliton_count >= 1` after `true_contact == 1`) `>= 0.30` across all its distinct colliding two-body geometries, AND
+   - Strictly higher post-contact mobile soliton survival rate than `Conway Life` (`two-sided Fisher exact p < 0.01`, Holm–Bonferroni corrected across tested reversible rules), AND
+   - Exact microscopic mass conservation (`max_mass_error == 0` on all ticks for $C_4$ rules; `0` on even ticks for `Critters`).
+
+**Falsification & Anti-Inflation Guard**:
+- If any gate fails, mark the corresponding hypothesis `REFUTED` (or `PARTIAL` only with explicit failure reasons) and preserve all negative data.
+- Any Stage 5 `OBJECTS` score update requires independent Session 17 Role 6 audit confirming exact replay, zero circularity, and strict compliance with the Astra Week 1 rubric.
+
+---
+
+## 5. Planned Artifacts & Tests
+- Runner: `experiments/EXP-007h/run_exp007h.py`
+- Results: `results/EXP-007h/phase1_c4_census.csv`, `results/EXP-007h/phase2_confirmation.csv`, `results/EXP-007h/phase2_nulls.csv`, `results/EXP-007h/phase3_bystander_calibration.csv`, `results/EXP-007h/phase3_scattering.csv`, `results/EXP-007h/summary.json`, `results/EXP-007h/provenance.json`
+- Figure: `src/emergence/visualize_session17.py` -> `visualizations/figures/exp007h_c4_soliton_scattering.png`
+- Tests: `tests/test_session17.py` (exact 128-rule $C_4$ bijection/mass-conservation proof check, exact 23-bystander Life calibration check, exact white-noise immunity & shift-tolerant survival check)
+- Runtime budget: `<= 300 s` wall-clock on CPU; storage budget `<= 25 MB`.
