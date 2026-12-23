@@ -1,0 +1,127 @@
+{
+  "experiment": "EXP-006",
+  "elapsed_seconds": 13.271913299991866,
+  "z2_comparison": [
+    {
+      "substrate": "ising_2d_wolff",
+      "control_param": 0.25,
+      "mean_abs_order": 0.06573688271604938,
+      "susceptibility_chi": 1.4321942129629628,
+      "susceptibility_sd": 0.33883749417793585,
+      "powerlaw_alpha": 1.696961166340182,
+      "powerlaw_ks": 0.09753304308797386,
+      "mean_avalanche_or_cluster": 12.692862426035504
+    },
+    {
+      "substrate": "ising_2d_wolff",
+      "control_param": 0.38,
+      "mean_abs_order": 0.1899266975308642,
+      "susceptibility_chi": 10.54421835133745,
+      "susceptibility_sd": 1.203263421609212,
+      "powerlaw_alpha": 1.5680624053814458,
+      "powerlaw_ks": 0.07461969855397893,
+      "mean_avalanche_or_cluster": 20.81578947368421
+    },
+    {
+      "substrate": "ising_2d_wolff",
+      "control_param": 0.44,
+      "mean_abs_order": 0.6675009645061728,
+      "susceptibility_chi": 19.249204083076133,
+      "susceptibility_sd": 2.2676965552146324,
+      "powerlaw_alpha": 1.5668620079647742,
+      "powerlaw_ks": 0.09624874594467714,
+      "mean_avalanche_or_cluster": 28.58693115519253
+    },
+    {
+      "substrate": "ising_2d_wolff",
+      "control_param": 0.55,
+      "mean_abs_order": 0.9535841049382716,
+      "susceptibility_chi": 0.22186478909465016,
+      "susceptibility_sd": 0.02953068222951612,
+      "powerlaw_alpha": 1.2924844784257308,
+      "powerlaw_ks": 0.4047273517967091,
+      "mean_avalanche_or_cluster": 51.45353455123114
+    },
+    {
+      "substrate": "noisy_majority_2d",
+      "control_param": 0.03,
+      "mean_abs_order": 0.8149681712962962,
+      "susceptibility_chi": 6.138555189043209,
+      "susceptibility_sd": 16.935336443389776,
+      "powerlaw_alpha": 1.2855205276802149,
+      "powerlaw_ks": 0.33374274803742787,
+      "mean_avalanche_or_cluster": 22.833061224489796
+    },
+    {
+      "substrate": "noisy_majority_2d",
+      "control_param": 0.075,
+      "mean_abs_order": 0.5691936728395063,
+      "susceptibility_chi": 12.745035313786012,
+      "susceptibility_sd": 10.375030098543906,
+      "powerlaw_alpha": 1.6768663889022675,
+      "powerlaw_ks": 0.09606304929911169,
+      "mean_avalanche_or_cluster": 12.815873693193941
+    },
+    {
+      "substrate": "noisy_majority_2d",
+      "control_param": 0.12,
+      "mean_abs_order": 0.13269193672839508,
+      "susceptibility_chi": 5.080287519290124,
+      "susceptibility_sd": 1.393734920562178,
+      "powerlaw_alpha": 1.5756121971546544,
+      "powerlaw_ks": 0.07317878248498803,
+      "mean_avalanche_or_cluster": 16.636191378493606
+    },
+    {
+      "substrate": "noisy_majority_2d",
+      "control_param": 0.25,
+      "mean_abs_order": 0.056154513888888896,
+      "susceptibility_chi": 1.019915117026749,
+      "susceptibility_sd": 0.13396854336562475,
+      "powerlaw_alpha": 1.7041746359187528,
+      "powerlaw_ks": 0.08929111913781948,
+      "mean_avalanche_or_cluster": 11.143684633950121
+    }
+  ],
+  "rbn_and_life": [
+    {
+      "substrate": "kauffman_RBN_K1",
+      "control_param": 1.0,
+      "derrida_sensitivity": 0.5666666666666667,
+      "derrida_sd": 0.8359957469322968,
+      "final_damage_t40": 0.0,
+      "powerlaw_alpha": 2.687353466037205,
+      "powerlaw_ks": 0.2370429566643607,
+      "mean_avalanche_or_cluster": 2.1266666666666665
+    },
+    {
+      "substrate": "kauffman_RBN_K2",
+      "control_param": 2.0,
+      "derrida_sensitivity": 0.9866666666666667,
+      "derrida_sd": 0.916418148130111,
+      "final_damage_t40": 0.005807291666666666,
+      "powerlaw_alpha": 1.5020496723074306,
+      "powerlaw_ks": 0.07464963363086448,
+      "mean_avalanche_or_cluster": 58.306666666666665
+    },
+    {
+      "substrate": "kauffman_RBN_K3",
+      "control_param": 3.0,
+      "derrida_sensitivity": 1.4333333333333333,
+      "derrida_sd": 1.1855612829185826,
+      "final_damage_t40": 0.20471354166666667,
+      "powerlaw_alpha": 1.174427953506238,
+      "powerlaw_ks": 0.4567456756066704,
+      "mean_avalanche_or_cluster": 1573.0266666666666
+    },
+    {
+      "substrate": "conway_life_2d",
+      "control_param": 0.3,
+      "derrida_sensitivity": 1.29,
+      "derrida_sd": 1.7960790628477357,
+      "powerlaw_alpha": 1.1526599990863204,
+      "powerlaw_ks": 0.40372480317775306,
+      "mean_avalanche_or_cluster": 1398.2
+    }
+  ]
+}

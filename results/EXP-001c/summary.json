@@ -1,0 +1,272 @@
+{
+  "experiment": "EXP-001c",
+  "elapsed_seconds": 375.26282309999806,
+  "h015_summary": [
+    {
+      "family": "erdos_renyi",
+      "n": 16,
+      "d_NVI_spearman": 0.7271265747520613,
+      "d_cmi_stitch_spearman": 0.961283127988462,
+      "d_cmi_stitch_pearson": 0.9605190553660592,
+      "cmi_edge_f1": 0.9758478528793638,
+      "n_pred_edges": 34.9,
+      "n_true_edges": 35.0
+    },
+    {
+      "family": "erdos_renyi",
+      "n": 36,
+      "d_NVI_spearman": 0.7254510575397044,
+      "d_cmi_stitch_spearman": 0.9509917145501869,
+      "d_cmi_stitch_pearson": 0.9523239019293996,
+      "cmi_edge_f1": 0.971257577629491,
+      "n_pred_edges": 70.6,
+      "n_true_edges": 72.6
+    },
+    {
+      "family": "erdos_renyi",
+      "n": 64,
+      "d_NVI_spearman": 0.6782078464784534,
+      "d_cmi_stitch_spearman": 0.8917977598135751,
+      "d_cmi_stitch_pearson": 0.8899016765372796,
+      "cmi_edge_f1": 0.9547789640210358,
+      "n_pred_edges": 136.4,
+      "n_true_edges": 128.7
+    },
+    {
+      "family": "erdos_renyi",
+      "n": 144,
+      "d_NVI_spearman": 0.6191514272257985,
+      "d_cmi_stitch_spearman": 0.8170627430052061,
+      "d_cmi_stitch_pearson": 0.8217023083422585,
+      "cmi_edge_f1": 0.9413739792806928,
+      "n_pred_edges": 321.2,
+      "n_true_edges": 297.0
+    },
+    {
+      "family": "erdos_renyi",
+      "n": 256,
+      "d_NVI_spearman": 0.6063086546339218,
+      "d_cmi_stitch_spearman": 0.7460244080237767,
+      "d_cmi_stitch_pearson": 0.750421083626876,
+      "cmi_edge_f1": 0.9267379033927787,
+      "n_pred_edges": 599.0,
+      "n_true_edges": 522.0
+    },
+    {
+      "family": "lattice_2d",
+      "n": 16,
+      "d_NVI_spearman": 0.9115802793498047,
+      "d_cmi_stitch_spearman": 0.9827386474104113,
+      "d_cmi_stitch_pearson": 0.9787257685246994,
+      "cmi_edge_f1": 0.9897959183673469,
+      "n_pred_edges": 24.5,
+      "n_true_edges": 24.0
+    },
+    {
+      "family": "lattice_2d",
+      "n": 36,
+      "d_NVI_spearman": 0.7943678829255107,
+      "d_cmi_stitch_spearman": 0.7521950239998894,
+      "d_cmi_stitch_pearson": 0.7242223868157749,
+      "cmi_edge_f1": 0.9354936541178038,
+      "n_pred_edges": 68.4,
+      "n_true_edges": 60.0
+    },
+    {
+      "family": "lattice_2d",
+      "n": 64,
+      "d_NVI_spearman": 0.5854984686643283,
+      "d_cmi_stitch_spearman": 0.4195967316856971,
+      "d_cmi_stitch_pearson": 0.4042028791633908,
+      "cmi_edge_f1": 0.8209610590663676,
+      "n_pred_edges": 160.8,
+      "n_true_edges": 112.0
+    },
+    {
+      "family": "lattice_2d",
+      "n": 144,
+      "d_NVI_spearman": 0.3207577802234771,
+      "d_cmi_stitch_spearman": 0.08438464017764251,
+      "d_cmi_stitch_pearson": 0.08569932385101153,
+      "cmi_edge_f1": 0.39795739062515045,
+      "n_pred_edges": 1058.3,
+      "n_true_edges": 264.0
+    },
+    {
+      "family": "lattice_2d",
+      "n": 256,
+      "d_NVI_spearman": 0.17259966653746225,
+      "d_cmi_stitch_spearman": 0.05582508441195146,
+      "d_cmi_stitch_pearson": 0.0547001008882354,
+      "cmi_edge_f1": 0.25657474010241155,
+      "n_pred_edges": 3247.2,
+      "n_true_edges": 480.0
+    },
+    {
+      "family": "regular",
+      "n": 16,
+      "d_NVI_spearman": 0.8598921738770958,
+      "d_cmi_stitch_spearman": 0.9922827806477436,
+      "d_cmi_stitch_pearson": 0.9919823718450124,
+      "cmi_edge_f1": 0.9969230769230769,
+      "n_pred_edges": 32.2,
+      "n_true_edges": 32.0
+    },
+    {
+      "family": "regular",
+      "n": 36,
+      "d_NVI_spearman": 0.7943683632402425,
+      "d_cmi_stitch_spearman": 0.953651260745497,
+      "d_cmi_stitch_pearson": 0.9562709307049786,
+      "cmi_edge_f1": 0.9825640805785667,
+      "n_pred_edges": 74.6,
+      "n_true_edges": 72.0
+    },
+    {
+      "family": "regular",
+      "n": 64,
+      "d_NVI_spearman": 0.6530357735747528,
+      "d_cmi_stitch_spearman": 0.8088197191035847,
+      "d_cmi_stitch_pearson": 0.8275782832267833,
+      "cmi_edge_f1": 0.9398811574567327,
+      "n_pred_edges": 143.8,
+      "n_true_edges": 128.0
+    },
+    {
+      "family": "regular",
+      "n": 144,
+      "d_NVI_spearman": 0.4067088854875621,
+      "d_cmi_stitch_spearman": 0.24879744570252735,
+      "d_cmi_stitch_pearson": 0.33390284486422167,
+      "cmi_edge_f1": 0.5971694351691044,
+      "n_pred_edges": 680.1,
+      "n_true_edges": 288.0
+    },
+    {
+      "family": "regular",
+      "n": 256,
+      "d_NVI_spearman": 0.2365550535228529,
+      "d_cmi_stitch_spearman": 0.10096276814417374,
+      "d_cmi_stitch_pearson": 0.15641191851216082,
+      "cmi_edge_f1": 0.32653752897859734,
+      "n_pred_edges": 2622.4,
+      "n_true_edges": 512.0
+    },
+    {
+      "family": "tree",
+      "n": 16,
+      "d_NVI_spearman": 0.6195594722619802,
+      "d_cmi_stitch_spearman": 0.9336715401817344,
+      "d_cmi_stitch_pearson": 0.9224814724621895,
+      "cmi_edge_f1": 0.9653225806451612,
+      "n_pred_edges": 16.1,
+      "n_true_edges": 15.0
+    },
+    {
+      "family": "tree",
+      "n": 36,
+      "d_NVI_spearman": 0.2902532601928886,
+      "d_cmi_stitch_spearman": 0.3929962058453681,
+      "d_cmi_stitch_pearson": 0.3750209636091431,
+      "cmi_edge_f1": 0.7117511486866187,
+      "n_pred_edges": 64.5,
+      "n_true_edges": 35.0
+    },
+    {
+      "family": "tree",
+      "n": 64,
+      "d_NVI_spearman": 0.12582047534420354,
+      "d_cmi_stitch_spearman": 0.14868082224728063,
+      "d_cmi_stitch_pearson": 0.14900155163869416,
+      "cmi_edge_f1": 0.37667174109748225,
+      "n_pred_edges": 269.7,
+      "n_true_edges": 63.0
+    },
+    {
+      "family": "tree",
+      "n": 144,
+      "d_NVI_spearman": 0.04923784055394106,
+      "d_cmi_stitch_spearman": 0.03774833346069777,
+      "d_cmi_stitch_pearson": 0.042266118201523886,
+      "cmi_edge_f1": 0.15294280778055994,
+      "n_pred_edges": 1727.6,
+      "n_true_edges": 143.0
+    },
+    {
+      "family": "tree",
+      "n": 256,
+      "d_NVI_spearman": 0.013039873526681057,
+      "d_cmi_stitch_spearman": 0.03587283365959878,
+      "d_cmi_stitch_pearson": 0.03934312242533135,
+      "cmi_edge_f1": 0.14355293263798138,
+      "n_pred_edges": 3310.8,
+      "n_true_edges": 255.0
+    }
+  ],
+  "odd_wolff_summary": [
+    {
+      "family": "lattice_2d",
+      "clusters_per_sample": 3,
+      "d_NVI_spearman": 0.4331063427056669,
+      "mean_entropy": 0.9999765673884222,
+      "mean_abs_rho": 0.979137987235901,
+      "T_eff_mag": 1500.0
+    },
+    {
+      "family": "lattice_2d",
+      "clusters_per_sample": 4,
+      "d_NVI_spearman": 0.4402101152320688,
+      "mean_entropy": 0.9802136678327151,
+      "mean_abs_rho": 0.9785264394116723,
+      "T_eff_mag": 59.40130437209484
+    },
+    {
+      "family": "regular",
+      "clusters_per_sample": 3,
+      "d_NVI_spearman": 0.020689687496211754,
+      "mean_entropy": 0.9999985109946821,
+      "mean_abs_rho": 0.9985467271430793,
+      "T_eff_mag": 1500.0
+    },
+    {
+      "family": "regular",
+      "clusters_per_sample": 4,
+      "d_NVI_spearman": 0.015707713136722815,
+      "mean_entropy": 0.8593736109441639,
+      "mean_abs_rho": 0.9981234451809764,
+      "T_eff_mag": 8.98840856156917
+    },
+    {
+      "family": "scale_free",
+      "clusters_per_sample": 3,
+      "d_NVI_spearman": 0.40727827804178235,
+      "mean_entropy": 0.9999527346178134,
+      "mean_abs_rho": 0.9592526085776037,
+      "T_eff_mag": 1500.0
+    },
+    {
+      "family": "scale_free",
+      "clusters_per_sample": 4,
+      "d_NVI_spearman": 0.4054003454935274,
+      "mean_entropy": 0.994892629922139,
+      "mean_abs_rho": 0.9590261917119324,
+      "T_eff_mag": 136.58169785231664
+    },
+    {
+      "family": "tree",
+      "clusters_per_sample": 3,
+      "d_NVI_spearman": 0.9821767781819364,
+      "mean_entropy": 0.99918540655941,
+      "mean_abs_rho": 0.2571380294372453,
+      "T_eff_mag": 1426.0972939440717
+    },
+    {
+      "family": "tree",
+      "clusters_per_sample": 4,
+      "d_NVI_spearman": 0.9821789297129125,
+      "mean_entropy": 0.9994024244638742,
+      "mean_abs_rho": 0.25491055496046866,
+      "T_eff_mag": 1404.977263897433
+    }
+  ]
+}
