@@ -87,3 +87,7 @@
 ## Session 8 — 2026-12-23
 
 Applied the [weekly referee rulings](reports/negative_results/cross_model_audit_astra_week1.md) and superseded past completion claims. H031 missed active connectivity and H032 retained a noise track at 28 steps. Archived matrix checkpoints, trial-level gate calculations and both census versions. The [technical record](reports/daily/2026-12-23_session8_technical.md) documents the limitations. 68 tests passed.
+
+## Session 9 — 2026-12-23
+
+[EXP-008h](reports/daily/2026-12-23_session9_technical.md) rejected H033 at 90% retained mass. All 432 checkpoints and 2,880 shuffles independently checked. The public explorer covers five targets and four sizes. All 73 Python tests passed.

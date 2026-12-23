@@ -7,6 +7,7 @@ generated from a shared evidence ledger.
 
 from __future__ import annotations
 
+import csv
 import json
 from html import escape
 from pathlib import Path
@@ -21,6 +22,23 @@ def _load(rel: str) -> dict:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
+def mass_curve() -> list[dict]:
+    """Render the mean of each six-seed group without pooling the stress test."""
+    groups = {}
+    with (ROOT / "results/EXP-008h/sensitivity.csv").open(encoding="utf-8") as file:
+        for row in csv.DictReader(file):
+            if row["epoch"] != "120":
+                continue
+            key = row["mode"], int(row["N"]), int(row["level"])
+            groups.setdefault(key, []).append(row)
+    if len(groups) != 120 or any(len(group) != 6 for group in groups.values()):
+        raise ValueError("Incomplete EXP-008h curves")
+    return [dict(mode=mode, n=n, target=level, **{
+        field: round(sum(float(r[field]) for r in rows) / len(rows), 6)
+        for field in ("lcc", "degree", "mass")
+    }) for (mode, n, level), rows in groups.items()]
+
+
 def build_dashboard() -> Path:
     progress = _load("assets/progress.json")
     hyps = _load("hypotheses/hypothesis_registry.json").get("hypotheses", [])
@@ -30,8 +48,11 @@ def build_dashboard() -> Path:
     s8g = _load("results/EXP-008g/summary.json")
     s9c = _load("results/EXP-009c/summary.json")
 
+    if progress["stats"]["kg_nodes"] != kg["node_count"]:
+        raise ValueError("Update the evidence ledger after regenerating the graph")
     payload = {
         "progress": progress,
+        "massCurve": mass_curve(),
         "hypotheses": hyps,
         "kg_counts": {"nodes": kg.get("node_count", 0), "edges": kg.get("edge_count", 0)},
         "exp003b": s3b.get("summary", []),
@@ -191,6 +212,17 @@ def build_dashboard() -> Path:
     th {{ color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }}
     .footer {{ margin-top: 40px; text-align: center; color: var(--muted); font-size: 0.85rem; }}
     a {{ color: var(--cyan); }}
+
+    .explorer {{ margin: 22px 0; border-top: 3px solid var(--amber); }}
+    .explorer select {{ font: inherit; margin: 6px 12px 12px 4px; background: var(--card-hi);
+      color: var(--text); padding: 6px; border: 1px solid #53688f; border-radius: 6px; }}
+    .explorer table {{ min-width: 550px; font-variant-numeric: tabular-nums; }}
+    .explorer td:not(:first-child), .explorer th:not(:first-child) {{ text-align: right; }}
+    .explorer td:first-child {{ width: 26%; }}
+    .explorer .meter {{ display: inline-block; vertical-align: middle; width: 48%; height: 7px;
+      background: #233559; border-radius: 4px; overflow: hidden; margin-right: 10px; }}
+    .meter i {{ display: block; height: 100%; background: var(--cyan); }}
+    .panel {{ min-width: 0; }}
   </style>
 </head>
 <body>
@@ -209,7 +241,7 @@ def build_dashboard() -> Path:
       <div>
         <h1 data-i18n="hero_title">Can Space, Time, and Particles Emerge Purely From Bits?</h1>
         <p class="lead" data-i18n="hero_lead">
-          An open, autonomous AI research laboratory testing whether geometry, dimension, locality, arrow of time, and persistent objects can emerge from discrete relational rules—without smuggling coordinates in—and brutally documenting every place the dream breaks.
+          Can a network learn which bits are neighbors without being given a map? Explore the simulations, change the measurement threshold and inspect the failed predictions.
         </p>
         <div class="seg-bar" id="segBar"></div>
         <div style="font-size:0.82rem; color:var(--amber); font-weight:700;" id="frontierNote"></div>
@@ -225,6 +257,22 @@ def build_dashboard() -> Path:
     <div class="stats-row" id="statsRow"></div>
   </section>
 
+  <section class="panel explorer">
+    <h3>EXP-008h · How many links keep the network together?</h3>
+    <p>Keep the strongest links until they carry the selected share of total weight. Equal weights stay together. The target is a connected group covering at least 98% of vertices with at most six neighbors per vertex on average.</p>
+    <label>Vertices <select id="nodes" onchange="renderMass()">
+      <option>36</option><option>64</option><option selected>100</option><option value="144">144 · stress test</option>
+    </select></label>
+    <label>Weight target <select id="mass" onchange="renderMass()">
+      <option value="50">50%</option><option value="75">75%</option><option value="90" selected>90%</option>
+      <option value="95">95%</option><option value="99">99%</option>
+    </select></label>
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>Rule</th><th>Weight kept</th><th>Largest group</th><th>Mean neighbors</th></tr></thead>
+      <tbody id="curves" aria-live="polite"></tbody></table>
+    </div>
+    <p style="margin-top:12px">Six-run means at epoch 120. The registered 90% test also requires the same seeds to pass at epoch 80 and checks row budgets. No learned rule passed across all three primary sizes. <a href="https://github.com/sfrnw/project-emergence/tree/main/results/EXP-008h">Inspect the data</a></p>
+  </section>
   <h2 class="section-title" data-i18n="sec_stages">Evidence by stage</h2>
   <div class="stages" id="stagesList"></div>
 
@@ -313,6 +361,22 @@ function copyPrompt() {{
   const old = b.textContent;
   b.textContent = "✅ Copied to clipboard!";
   setTimeout(() => b.textContent = old, 2200);
+}}
+
+function renderMass() {{
+  const names = {{ birkhoff_box_cap_mi_ep120: "Baseline", adaptive_fiedler_mi: "Adaptive Fiedler",
+    const_fiedler_mi: "Constant Fiedler", kirchhoff_reff_mi: "Resistance",
+    fixed_2d_torus_ref: "Supplied torus", random_4reg_ctrl: "Random regular" }};
+  const n = Number(document.getElementById("nodes").value);
+  const target = Number(document.getElementById("mass").value);
+  const rows = DATA.massCurve.filter(r => r.n === n && r.target === target);
+  const pct = x => (100*x).toFixed(1) + "%";
+  document.getElementById("curves").innerHTML = Object.entries(names).map(([key, name]) => {{
+    const r = rows.find(row => row.mode === key);
+    return '<tr><td>' + name + '</td><td>' + pct(r.mass) +
+      '</td><td><span class="meter"><i style="width:' + pct(r.lcc) +
+      '"></i></span>' + pct(r.lcc) + '</td><td>' + r.degree.toFixed(2) + '</td></tr>';
+  }}).join("");
 }}
 
 function renderHeader() {{
@@ -452,6 +516,7 @@ function filterHyps(kind, btn) {{
   ).join("");
 }}
 
+renderMass();
 renderHeader();
 renderStages();
 filterHyps("ALL");

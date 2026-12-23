@@ -6,14 +6,14 @@
   "x_thread": "https://x.com/aloexandro/status/2135771658723926447",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 8,
-    "experiments": 31,
-    "tests_passed": 68,
+    "sessions": 9,
+    "experiments": 32,
+    "tests_passed": 73,
     "verified_papers": 45,
-    "refuted_hypotheses": 14,
+    "refuted_hypotheses": 15,
     "proved_theorems": 2,
-    "role6_audits": 8,
-    "kg_nodes": 182
+    "role6_audits": 9,
+    "kg_nodes": 184
   },
   "checks": [
     {
@@ -34,7 +34,7 @@
     }
   ],
   "frontier": "LOCALITY",
-  "frontier_note": "Can a global connectivity constraint keep a learned network in one piece?",
+  "frontier_note": "How much weight can we keep while staying sparse and connected?",
   "stages": [
     {
       "name": "METRIC",
@@ -57,8 +57,8 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 2,
       "verdict": "FRONTIER",
-      "note": "At N = 64, the best spectral rule connects 64% of nodes. Target 98%.",
-      "status": "At epoch 120 all three spectral priors miss the 98% target at N = 64. The best reaches 64.1% averaged over six seeds. Lowering the edge threshold can change the apparent connectivity markedly."
+      "note": "At 90% weight, the baseline fragments at 100 and densifies at 144.",
+      "status": "At epoch 120 the baseline retains about four neighbors per vertex at size 100. Its largest group covers 33% of vertices. At size 144 all vertices connect at a cost of 45 neighbors per vertex. No learned rule passes the joint test at both late checkpoints across all primary sizes."
     },
     {
       "name": "TIME",

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-23T19:16:34.191658+00:00",
-  "node_count": 182,
-  "edge_count": 63,
+  "generated_utc": "2026-12-23T19:28:00.281923+00:00",
+  "node_count": 184,
+  "edge_count": 64,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1265,6 +1265,18 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H033",
+      "type": "Hypothesis",
+      "label": "H033: Persistent sparse coverage at 90% retained weight (missed by all four learned modes).",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "exp:EXP-008h",
+      "type": "Experiment",
+      "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-007f",
       "type": "Experiment",
       "label": "EXP-007f: A 28-step glider candidate survives in independent noise.",
@@ -1885,6 +1897,16 @@
       "evidence": "Many radius-three flips fail to reach the tracked object.",
       "confidence": 0.99,
       "source_ref": "reports/negative_results/adversarial_review_session7.md",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008h",
+      "target": "hyp:H033",
+      "type": "Contradicts",
+      "evidence": "All learned modes miss joint sparse coverage at 90% retained weight.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008h/summary_table.csv",
       "date": "2026-12-23",
       "epistemic_status": "OBSERVED"
     },

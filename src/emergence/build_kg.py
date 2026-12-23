@@ -455,6 +455,8 @@ if __name__ == "__main__":
             s1_nodes.append({"id": "hyp:" + h["id"], "type": "Hypothesis",
                              "label": h["id"] + ": " + h["title"], "epistemic_status": h["epistemic_tag"]})
     for experiment, hypothesis, finding, source in [
+        ("EXP-008h", "H033", "All learned modes miss joint sparse coverage at 90% retained weight.",
+         "results/EXP-008h/summary_table.csv"),
         ("EXP-007f", "H032", "A 28-step glider candidate survives in independent noise.",
          "results/EXP-007f/census28/exp007f_trials.csv"),
         ("EXP-008g", "H031", "No tested spectral prior clears the joint criteria at epoch 120.",
