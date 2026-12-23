@@ -205,7 +205,7 @@ def render_banner() -> Path:
     draw.rounded_rectangle([40, fy, W - 36, H - 24], radius=8, fill=(16, 26, 48), outline=(45, 72, 118), width=1)
     footer_left = (
         f"SESSIONS: {stats['sessions']}  |  EXPERIMENTS: {stats['experiments']}  |  "
-        f"PROVED THEOREMS: {stats['proved_theorems']}  |  REFUTED: {stats['refuted_hypotheses']}  |  "
+        f"DERIVED PROPS: {stats['proved_theorems']}  |  REFUTED: {stats['refuted_hypotheses']}  |  "
         f"ROLE 6 AUDITS: {stats['role6_audits']}  |  TESTS: {stats['tests_passed']}/{stats['tests_passed']} PASS"
     )
     draw.text((56, fy + 11), footer_left, fill=(148, 198, 255), font=f_small)

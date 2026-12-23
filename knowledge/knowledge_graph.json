@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-23T17:44:25.055148+00:00",
+  "generated_utc": "2026-12-23T17:47:45.692811+00:00",
   "node_count": 180,
   "edge_count": 61,
   "nodes": [
@@ -919,7 +919,7 @@
     {
       "id": "hyp:H019",
       "type": "Hypothesis",
-      "label": "H019: Pure 1-Edge Confluent No-Go Theorem vs non-circular multi-edge schedule instability",
+      "label": "H019: Pure 1-Edge Confluent No-Go Proposition (Robertson-Seymour / Dorogovtsev / Kigami synthesis) vs non-circular multi-edge schedule instability",
       "epistemic_status": "DERIVED"
     },
     {
@@ -985,13 +985,13 @@
     {
       "id": "eq:sym_binary_metric_thm",
       "type": "Equation",
-      "label": "Symmetric-Binary Metric Theorem: For P(X_i=1)=1/2, d_TV_ind = 1-|rho| = 2 min_{s=+-1} P(S_i != s S_j) is an exact pseudometric",
+      "label": "Symmetric-Binary Metric Lemma (Z2 Hamming quotient, cf. Deza & Laurent 1997): For P(X_i=1)=1/2, d_TV_ind = 1-|rho| = 2 min_{s=+-1} P(S_i != s S_j) is an exact pseudometric",
       "epistemic_status": "DERIVED"
     },
     {
       "id": "eq:pure_edge_nogo_thm",
       "type": "Equation",
-      "label": "Pure 1-Edge Confluent No-Go: d_H=1 => tw<=O(1) & d_S<2; d_H>=2 => max deg = d_0 d_H^g -> inf",
+      "label": "Pure 1-Edge Confluent No-Go Proposition (cf. Robertson-Seymour 1986; Dorogovtsev et al. 2002; Kigami 2001): d_H=1 => tw<=O(1) & d_S<2; d_H>=2 => max deg = d_0 d_H^g -> inf",
       "epistemic_status": "DERIVED"
     },
     {
@@ -1117,7 +1117,7 @@
     {
       "id": "obs:exp007c_liouville_past",
       "type": "Observation",
-      "label": "True Critters emits 0.00 gliders in uniform equilibrium soups (even at stride=4) yet radiates 4.3-6.7 gliders/droplet from low-entropy vacuum droplets (Liouville Past-Hypothesis law)",
+      "label": "True Critters emits 0.00 gliders in uniform equilibrium soups (even at stride=4) yet radiates 4.3-6.7 gliders/droplet from low-entropy vacuum droplets (empirical confirmation of Liouville's Theorem & Past Hypothesis)",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -1153,7 +1153,7 @@
     {
       "id": "hyp:H027",
       "type": "Hypothesis",
-      "label": "H027: Stride=4 dual-phase tracker confirms Liouville Past-Hypothesis glider law (3.73/droplet vs 0.00 soup) & 0.000 nulls; random_bs RNG fix in EXP-007e",
+      "label": "H027: Stride=4 dual-phase tracker empirically confirms Liouville's Theorem & Past Hypothesis (3.73/droplet vs 0.00 soup) & 0.000 nulls; random_bs RNG fix in EXP-007e",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -1237,7 +1237,7 @@
     {
       "id": "cex:exp008f_k5_clique_gas",
       "type": "Counterexample",
-      "label": "Long-epoch (ep=120) box-Birkhoff MI (W_ij<=cap/k) shatters lcc 0.97->0.24 into 17.7 detached K_5 cliques (K_{k+1}-clique gas law); 4-cycle plaquettes collapse into bipartite K_{a,b} blocks",
+      "label": "Long-epoch (ep=120) box-Birkhoff MI (W_ij<=cap/k) shatters lcc 0.97->0.24 into 17.7 detached K_5 cliques (K_{k+1}-clique gas observation); 4-cycle plaquettes collapse into bipartite K_{a,b} blocks",
       "epistemic_status": "OBSERVED"
     },
     {

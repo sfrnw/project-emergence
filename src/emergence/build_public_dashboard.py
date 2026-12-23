@@ -220,10 +220,10 @@ def build_dashboard() -> Path:
     <div class="panel" style="border-color:#1f6f5c;">
       <h3 style="color:var(--emerald);" data-i18n="survived_h">✅ What Survived Independent AI Audit</h3>
       <ul style="padding-left:18px; margin:8px 0 0; color:#cfe0fb; font-size:0.91rem;">
-        <li><b>Exact Kesten–Stigum Phase Transition via Tree BP (EXP-009c):</b> At matched β=0.78 across depth h=2..30, p=3 plateaus at 0.308 bits (acc=0.772, &gt;10¹⁰× single-leaf pairwise MI) while p=2 decays to 0.0016 bits!</li>
-        <li><b>Liouville Past-Hypothesis Law for Reversible Particles (EXP-007d/e):</b> Dual-phase stride=4 gives 0.000 false gliders (90/90 nulls) and proves reversible Critters radiates 3.67–3.73 gliders/droplet (str=0.990–0.995) into vacuum vs 0.00 in uniform equilibrium soups!</li>
-        <li><b>True Critters Arrow of Time &amp; 2D Ising Universality (EXP-003b / 006c):</b> 0 reversal errors, 107× stronger Loschmidt irreversibility than Gas; L²-equilibrated 2D Majority hits exact Ising Binder U<sub>4</sub>=0.6081–0.6084 (discrete FK KS=0.009).</li>
-        <li><b>Two Proved Theorems [DERIVED]:</b> Symmetric-Binary Metric Theorem (+ exact Bern(2/3) 5/27=18.52% violation of d<sub>TV-ind</sub>) and Pure 1-Edge Confluent No-Go Theorem.</li>
+        <li><b>Exact Kesten–Stigum Phase Transition Confirmation (EXP-009c):</b> Reproduces <a href="https://doi.org/10.1214/aoms/1177699139" target="_blank">Kesten–Stigum (1966)</a> / <a href="https://doi.org/10.1214/aoap/1019487349" target="_blank">Evans et al. (2000)</a> via exact Tree BP: at matched β=0.78 across h=2..30, p=3 plateaus at 0.308 bits (acc=0.772, &gt;10¹⁰× pairwise MI) while p=2 decays to 0.0016 bits.</li>
+        <li><b>Liouville &amp; Past-Hypothesis Empirical Confirmation (EXP-007d/e):</b> Dual-phase stride=4 gives 0.000 false gliders (90/90 nulls) and confirms classical Liouville/Past-Hypothesis dynamics in <a href="https://doi.org/10.1016/0167-2789(90)90185-R" target="_blank">Toffoli–Margolus</a> reversible Critters: 3.67–3.73 gliders/droplet into vacuum vs 0.00 in uniform equilibrium soups.</li>
+        <li><b>True Critters Arrow of Time &amp; 2D Ising Universality (EXP-003b / 006c):</b> 0 reversal errors, 107× stronger Loschmidt irreversibility than Gas; L²-equilibrated 2D Majority hits exact <a href="https://doi.org/10.1007/BF01293604" target="_blank">Binder (1981)</a> Ising plateau U<sub>4</sub>=0.6081–0.6084 (<a href="https://doi.org/10.1016/0031-8914(72)90045-6" target="_blank">Fortuin–Kasteleyn</a> discrete KS=0.009).</li>
+        <li><b>Two Working Propositions / Lemmas [DERIVED] (grounded in prior art):</b> Symmetric-Binary Metric Lemma (ℤ₂ Hamming-quotient corollary of <a href="https://doi.org/10.1007/978-3-642-04295-9" target="_blank">Deza &amp; Laurent 1997</a> + exact Bern(2/3) 5/27=18.52% counterexample) and Pure 1-Edge Confluent No-Go Proposition (<a href="https://doi.org/10.1016/0095-8956(86)90030-4" target="_blank">Robertson–Seymour 1986</a> / <a href="https://doi.org/10.1103/PhysRevE.65.066122" target="_blank">Dorogovtsev et al. 2002</a> / <a href="https://doi.org/10.1017/CBO9780511470943" target="_blank">Kigami 2001</a>).</li>
       </ul>
     </div>
     <div class="panel" style="border-color:#7d2c3f;">
@@ -250,7 +250,7 @@ def build_dashboard() -> Path:
       <div class="plot-box" id="plot2"></div>
     </div>
     <div class="panel">
-      <h3>EXP-007d/e: Liouville Past-Hypothesis Law (Vacuum Droplet vs Soup)</h3>
+      <h3>EXP-007d/e: Liouville &amp; Past-Hypothesis Confirmation (Vacuum Droplet vs Soup)</h3>
       <p>Dual-phase stride=4 tracker: reversible Critters radiates 3.7 gliders/droplet into vacuum vs 0.00 in uniform equilibrium soups (0.000 on all nulls!).</p>
       <div class="plot-box" id="plot3"></div>
     </div>
@@ -299,7 +299,8 @@ Fork the repo, push a branch, and open a Pull Request with exact reproduction co
     <p>
       <a href="https://github.com/sfrnw/project-emergence">GitHub</a> ·
       <a href="https://x.com/aloexandro/status/2135771658723926447">X Thread</a> ·
-      <a href="https://github.com/sfrnw/project-emergence/tree/main/mathematics/proofs">Formal Proofs</a> ·
+      <a href="https://github.com/sfrnw/project-emergence/tree/main/mathematics/proofs">Lemmas &amp; Propositions</a> ·
+      <a href="https://github.com/sfrnw/project-emergence/blob/main/mathematics/FOUNDATIONAL_THEOREMS_MAP.md">Foundational Theorems Map</a> ·
       <a href="https://github.com/sfrnw/project-emergence/tree/main/reports/negative_results">Role 6 Audits</a> ·
       <a href="https://github.com/sfrnw/project-emergence/tree/main/reports/daily">Session Reports</a>
     </p>
@@ -338,7 +339,7 @@ function renderHeader() {{
   const items = [
     [st.sessions, "Autonomous Sessions"],
     [st.experiments, "Completed Suites"],
-    [st.proved_theorems, "Proved Theorems"],
+    [st.proved_theorems, "Derived Propositions"],
     [st.refuted_hypotheses, "Refuted Hypotheses"],
     [st.role6_audits, "Role 6 AI Audits"],
     [st.tests_passed + "/" + st.tests_passed, "Pytest Passing"],

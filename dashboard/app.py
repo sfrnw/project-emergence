@@ -138,7 +138,7 @@ def main() -> None:
             "8. EXP-008/8b/8c: Locality",
             "9. Live Simulation Lab",
             "10. Hypotheses & Role 6 Audits",
-            "11. Literature & Proofs",
+            "11. Literature, Lemmas & Map",
         ]
     )
 
@@ -291,9 +291,13 @@ def main() -> None:
                 st.markdown(nf.read_text(encoding="utf-8"))
 
     with tabs[10]:
-        st.header("Verified Literature (45 Papers) & Formal Mathematical Proofs")
+        st.header("Verified Literature (45 Papers), Working Lemmas/Propositions & Foundational Theorems Map")
+        map_file = ROOT / "mathematics" / "FOUNDATIONAL_THEOREMS_MAP.md"
+        if map_file.exists():
+            with st.expander("Foundational Theorems Map & Prior-Art Attribution", expanded=True):
+                st.markdown(map_file.read_text(encoding="utf-8"))
         for pf in sorted((ROOT / "mathematics" / "proofs").glob("*.md")):
-            with st.expander(f"Proof: {pf.name}"):
+            with st.expander(f"Working Derivation: {pf.name}"):
                 st.markdown(pf.read_text(encoding="utf-8"))
         if papers:
             df_lit = pd.DataFrame(papers)

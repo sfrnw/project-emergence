@@ -16,7 +16,7 @@
     "kg_nodes": 180
   },
   "checks": [
-    {"name": "found", "meaning": "An effect, counterexample, or theorem is demonstrated on record"},
+    {"name": "found", "meaning": "An effect, counterexample, or derived proposition/lemma is demonstrated on record"},
     {"name": "held", "meaning": "Pre-registered test replicated across seeds and strictly out-of-sample"},
     {"name": "non-circular", "meaning": "Verified free of hidden coordinates, 2D face lists, or null-model leaks"},
     {"name": "settled", "meaning": "Survived independent AI Skeptical Reviewer (Role 6) audit with rivals ruled out"}
@@ -30,7 +30,7 @@
       "level": 4,
       "verdict": "SETTLED",
       "note": "5 METRICS + FWER STITCH (F1=1.00) + EXACT KESTEN-STIGUM BP (h=2..30)",
-      "status": "Settled. Proved Symmetric-Binary Metric Theorem & Bern(2/3) d_TV_ind counterexample (18.45% vs 5/27=18.52%). FWER precision stitching hits F1=0.998–1.000 at N=256. EXP-009c exact Tree Belief Propagation reproduces the true asymptotic Kesten-Stigum phase transition across h=2..30 (p=3 plateau 0.308 bits vs p=2 decay 0.0016 bits at matched beta=0.78)."
+      "status": "Settled. Derived Symmetric-Binary Metric Lemma (elementary Z2 Hamming-quotient corollary of Deza & Laurent 1997, refining Session 1's Griffiths 1967 attribution) & Bern(2/3) d_TV_ind counterexample (18.45% vs 5/27=18.52%). FWER precision stitching hits F1=0.998–1.000 at N=256. EXP-009c exact Tree Belief Propagation reproduces the established asymptotic Kesten-Stigum (1966) / Evans et al. (2000) phase transition across h=2..30 (p=3 plateau 0.308 bits vs p=2 decay 0.0016 bits at matched beta=0.78)."
     },
     {
       "name": "SPACE",
@@ -38,7 +38,7 @@
       "level": 3,
       "verdict": "NO-GO PROVED",
       "note": "PURE 1-EDGE NO-GO PROVED; 0/13 RULES FORM MANIFOLDS (SWING 1.8–6.4 DIMS)",
-      "status": "Proved Pure 1-Edge Confluent No-Go Theorem (d_H=1 traps treewidth<=O(1) & d_S<2; d_H>=2 causes exponential 2^g hub blowup). GPU RTX A500 tests show non-circular multi-edge rules (R05, R07, W01) swing 1.80–6.40 dimensions across schedules; circular 2D face-list rules (C02/C03) were vetoed."
+      "status": "Derived Pure 1-Edge Confluent No-Go Proposition (synthesizing Robertson-Seymour 1986 2-sum treewidth, Berker-Ostlund 1979 / Dorogovtsev-Goltsev-Mendes 2002 degree blowup, and Kigami 2001 resistance scaling: d_H=1 traps tw<=O(1) & d_S<2; d_H>=2 causes exponential d_H^g hub blowup). GPU RTX A500 tests show non-circular multi-edge rules (R05, R07, W01) swing 1.80–6.40 dimensions across schedules; circular 2D face-list rules (C02/C03) were vetoed."
     },
     {
       "name": "LOCALITY",
@@ -61,8 +61,8 @@
       "goal": "Detect cohesive mobile gliders (0% noise) & test discrete curvature vs information flow.",
       "level": 3,
       "verdict": "NON-CIRCULAR",
-      "note": "LIOUVILLE LAW (3.67/DROPLET VS 0 SOUP, 0 NULLS); r=3 VETOED NON-INTERACTING",
-      "status": "Held at 3/4. EXP-007d/e confirmed 0.000 false gliders (90/90 nulls), 0.000 empty-point IoU null, and the Liouville Past-Hypothesis Law (Critters 3.67 gliders/droplet vs 0.00 uniform soup). Role 6 vetoed 4/4 because near_field_r3 did not causally interact in 84–92% of trials; Session 8 tests active period>=2 oscillators & genuine glider collisions."
+      "note": "LIOUVILLE/PAST HYP. CONFIRMED (3.67/DROPLET VS 0 SOUP); r=3 VETOED",
+      "status": "Held at 3/4. EXP-007d/e confirmed 0.000 false gliders (90/90 nulls), 0.000 empty-point IoU null, and Liouville's Theorem & Boltzmann's Past Hypothesis in reversible Critters (3.67 gliders/droplet vs 0.00 uniform soup; cf. Toffoli & Margolus 1990). Role 6 vetoed 4/4 because near_field_r3 did not causally interact in 84–92% of trials; Session 8 tests active period>=2 oscillators & genuine glider collisions."
     },
     {
       "name": "SCALE",
@@ -78,7 +78,7 @@
       "level": 0,
       "verdict": "OPEN",
       "note": "NOT YET ACHIEVED — REACHING THIS WITHOUT HIDDEN COORDINATES IS 100%",
-      "status": "Open grand challenge. Seven sessions of adversarial testing (plus weekly GPT-6.3-Astra High cross-model audit in progress) have mapped deep mathematical obstructions: Pure 1-Edge Confluent No-Go, Finite-Order Renyi Bimodal Loophole, the 4-Corner Locality Plasticity Quadrillema (K_2 dimers / K_{k+1} cliques / K_{a,b} blocks / expanders), Exact Kesten-Stigum BP Transition, and the Liouville Past-Hypothesis Law."
+      "status": "Open grand challenge. Seven sessions of adversarial testing (plus weekly GPT-6.3-Astra High cross-model audit in progress) have mapped structural constraints grounded in classical theory: Pure 1-Edge Confluent No-Go Proposition, Finite-Order Renyi Bimodal Loophole Remark, the 4-Corner Locality Plasticity Quadrillema (K_2 dimers / K_{k+1} cliques / K_{a,b} blocks / expanders), Kesten-Stigum BP Confirmation, and Liouville / Past-Hypothesis Confirmation."
     }
   ]
 }
