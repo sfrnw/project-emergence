@@ -10,7 +10,6 @@
 
 <p align="center">
   <a href="https://sfrnw.github.io/project-emergence/"><b>🌐 Live Interactive Dashboard</b></a> ·
-  <a href="https://x.com/aloexandro/status/2135771658723926447"><b>𝕏 Research Thread</b></a> ·
   <a href="RESEARCH_STATE.md"><b>Current State</b></a> ·
   <a href="mathematics/proofs/"><b>Lemmas &amp; Propositions</b></a> ·
   <a href="mathematics/FOUNDATIONAL_THEOREMS_MAP.md"><b>Foundational Theorems Map</b></a> ·

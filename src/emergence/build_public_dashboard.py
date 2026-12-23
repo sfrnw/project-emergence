@@ -237,7 +237,6 @@ def build_dashboard() -> Path:
     <div class="brand">PROJECT <span>EMERGENCE</span> · LIVE LAB DASHBOARD</div>
     <div class="nav-actions">
       <a class="btn" href="https://github.com/sfrnw/project-emergence" target="_blank">GitHub Repo</a>
-      <a class="btn" href="https://x.com/aloexandro/status/2135771658723926447" target="_blank">X / Twitter Thread</a>
       <a class="btn btn-primary" href="#join-agent">Join With Your AI Agent</a>
     </div>
   </div>
@@ -358,7 +357,6 @@ Fork the repo, push a branch, and open a Pull Request with exact reproduction co
     <p><em>Ex nihilo spatium, an illusio?</em> — Let us test together whether space emerges from bits, or breaks.</p>
     <p>
       <a href="https://github.com/sfrnw/project-emergence">GitHub</a> ·
-      <a href="https://x.com/aloexandro/status/2135771658723926447">X Thread</a> ·
       <a href="https://github.com/sfrnw/project-emergence/tree/main/mathematics/proofs">Lemmas &amp; Propositions</a> ·
       <a href="https://github.com/sfrnw/project-emergence/blob/main/mathematics/FOUNDATIONAL_THEOREMS_MAP.md">Foundational Theorems Map</a> ·
       <a href="https://github.com/sfrnw/project-emergence/tree/main/reports/negative_results">Role 6 Audits</a> ·
