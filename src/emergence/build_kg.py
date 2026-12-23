@@ -315,4 +315,32 @@ def build_initial_knowledge_graph(root: Path, extra_nodes: list[dict[str, Any]] 
 
 
 if __name__ == "__main__":
-    build_initial_knowledge_graph(Path(__file__).resolve().parents[2])
+    s1_nodes = [
+        {"id": "obs:exp001_proven_metrics_pass", "type": "Observation", "label": "All 5 proven metrics (d_VI, d_NVI, d_JSD_prof, d_corr_euclid, d_corr_sine) had 0 triangle violations across 5,670 trials + F1", "epistemic_status": "REPRODUCED"},
+        {"id": "obs:exp001_log_proxies_fail", "type": "Observation", "label": "d_neglog_MI (65.7% runs) and d_neglog_corr (99.7% runs) violate triangle inequality in finite samples", "epistemic_status": "OBSERVED"},
+        {"id": "obs:exp001_jsd_prof_gain", "type": "Observation", "label": "d_JSD_prof (Hilbertian MI-profile metric) achieves rho_S=0.916 on lattice_2d vs 0.821 for d_NVI", "epistemic_status": "OBSERVED"},
+        {"id": "obs:exp001_tree_no_high_beta_collapse", "type": "Observation", "label": "Acyclic trees (beta_c=inf) show no high-beta collapse (rho_S -> 0.919 at beta=1.0), unlike cyclic graphs", "epistemic_status": "OBSERVED"},
+        {"id": "obs:exp001_N_horizon_decay", "type": "Observation", "label": "Global Spearman rho_S decays monotonically with N (16->64) at fixed beta due to finite correlation length xi", "epistemic_status": "OBSERVED"},
+        {"id": "obs:exp002_no_3d_preference", "type": "Observation", "label": "Across 420 valid runs of 10 rewriting rules, median d_S=1.85, d_V=1.91; 0/10 rules converge to d>=1.5 manifold after drift audit", "epistemic_status": "OBSERVED"},
+        {"id": "cex:gks_enforces_1_minus_rho", "type": "Counterexample", "label": "Griffiths' Second Inequality forces 1-|rho| to pass triangle inequality on ferromagnetic Ising (confounds H1)", "epistemic_status": "ESTABLISHED"},
+        {"id": "cex:d_vi_hub_entropy_leak", "type": "Counterexample", "label": "Unnormalized d_VI yields AUROC=0.627 on temporally shuffled scale_free histories via hub marginal entropy", "epistemic_status": "OBSERVED"},
+        {"id": "cex:er_mimics_3d_spectral", "type": "Counterexample", "label": "Non-geometric ER random graph (N=180) yields d_S=3.535, mimicking finite 3D torus (3.576)", "epistemic_status": "OBSERVED"},
+        {"id": "cex:r07_apollonian_drift", "type": "Counterexample", "label": "R07_tri_barycentric (Random Apollonian) passes static N=180 manifold check yet drifts +0.908 in d_V from N=80->320", "epistemic_status": "OBSERVED"},
+        {"id": "hyp:H006", "type": "Hypothesis", "label": "H006: Wolff cluster sampling separates true thermodynamic locking from Glauber non-ergodicity", "epistemic_status": "HYPOTHESIS"},
+        {"id": "hyp:H007", "type": "Hypothesis", "label": "H007: Matched rho_nn collapses cross-topology recovery onto diam(G)/xi", "epistemic_status": "HYPOTHESIS"},
+        {"id": "hyp:H008", "type": "Hypothesis", "label": "H008: Local-edge geodesic stitching overcomes correlation-length horizon as N grows", "epistemic_status": "HYPOTHESIS"},
+        {"id": "hyp:H010", "type": "Hypothesis", "label": "H010: Large-N (1024-4096) spectral and vertex-link tests separate manifolds from fractals", "epistemic_status": "HYPOTHESIS"},
+        {"id": "hyp:H011", "type": "Hypothesis", "label": "H011: Bijective Margolus CA exhibits coarse-grained entropy growth without microscopic information loss", "epistemic_status": "HYPOTHESIS"},
+    ]
+    s1_edges = [
+        {"source": "obs:exp001_proven_metrics_pass", "target": "hyp:H001", "type": "Supports", "evidence": "0 violations across 5,670 trials + F1 for all 5 proven metrics.", "confidence": 0.99, "source_ref": "results/EXP-001/summary.json", "date": TODAY, "epistemic_status": "REPRODUCED"},
+        {"source": "cex:gks_enforces_1_minus_rho", "target": "hyp:H001", "type": "Contradicts", "evidence": "1-|rho| and d_TV_ind had 0 violations on ferromagnetic Ising due to Griffiths' 2nd inequality.", "confidence": 0.99, "source_ref": "reports/negative_results/adversarial_review_session1.md", "date": TODAY, "epistemic_status": "ESTABLISHED"},
+        {"source": "obs:exp001_log_proxies_fail", "target": "paper:cao2017space", "type": "Contradicts", "evidence": "Finite-sample -log(I) and -log|rho| frequently violate triangle inequality (65.7%-99.7% of runs).", "confidence": 0.95, "source_ref": "results/EXP-001/summary.json", "date": TODAY, "epistemic_status": "OBSERVED"},
+        {"source": "obs:exp001_jsd_prof_gain", "target": "concept:diffusion_distance", "type": "Is analogous to", "evidence": "d_JSD_prof acts as an observer-computable empirical diffusion metric on MI rows.", "confidence": 0.90, "source_ref": "results/EXP-001/main_summary.csv", "date": TODAY, "epistemic_status": "OBSERVED"},
+        {"source": "cex:d_vi_hub_entropy_leak", "target": "hyp:H002", "type": "Contradicts", "evidence": "Unnormalized d_VI leaks hub degree on shuffled scale-free histories (AUROC=0.627).", "confidence": 0.98, "source_ref": "reports/negative_results/adversarial_review_session1.md", "date": TODAY, "epistemic_status": "OBSERVED"},
+        {"source": "obs:exp001_tree_no_high_beta_collapse", "target": "hyp:H004", "type": "Contradicts", "evidence": "Trees have beta_c=inf and climb monotonically to rho_S=0.919 at beta=1.00, refuting universal collapse.", "confidence": 0.99, "source_ref": "results/EXP-001/beta_sweep.csv", "date": TODAY, "epistemic_status": "OBSERVED"},
+        {"source": "obs:exp001_N_horizon_decay", "target": "rq:RQ15", "type": "Supports", "evidence": "Documents finite correlation-length epistemic horizon as N grows at fixed beta.", "confidence": 0.95, "source_ref": "results/EXP-001/N_sweep.csv", "date": TODAY, "epistemic_status": "OBSERVED"},
+        {"source": "cex:er_mimics_3d_spectral", "target": "hyp:H005", "type": "Contradicts", "evidence": "Finite-N ER random graph mimics 3D torus d_S; 6^3 3D torus failed +-0.35 pre-registered calibration.", "confidence": 0.98, "source_ref": "results/EXP-002/controls.csv", "date": TODAY, "epistemic_status": "OBSERVED"},
+        {"source": "cex:r07_apollonian_drift", "target": "obs:exp002_no_3d_preference", "type": "Supports", "evidence": "Size scaling N=80->320 exposes R07/R09 as small-world hubs rather than finite manifolds.", "confidence": 0.95, "source_ref": "results/EXP-002/size_scaling.csv", "date": TODAY, "epistemic_status": "OBSERVED"},
+    ]
+    build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

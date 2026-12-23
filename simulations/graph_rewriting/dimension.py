@@ -130,11 +130,14 @@ def spectral_dimension_profile(
     num = np.mean(exps * eigvals[None, :], axis=1)
     d_S_curve = 2.0 * t_grid * num / np.maximum(P_t, 1e-300)
 
-    # Intermediate diffusive window: normalized return probability in [0.08, 0.55] and t >= 1.5
-    p_excess = (P_t - 1.0 / n) / (1.0 - 1.0 / n)
-    mask = (p_excess >= 0.08) & (p_excess <= 0.55) & (t_grid >= 1.5)
+    # Intermediate diffusive window:
+    # Avoid UV discrete-lattice overshoot (t < 4.0) and IR zero-mode saturation (P_ex < 2/N)
+    p_ex_raw = np.maximum(0.0, P_t - 1.0 / n)
+    mask = (t_grid >= 4.0) & (p_ex_raw >= 2.0 / n) & (p_ex_raw <= 0.45)
     if np.sum(mask) < 3:
-        mask = (p_excess >= 0.05) & (p_excess <= 0.70) & (t_grid >= 1.0)
+        mask = (t_grid >= 2.0) & (p_ex_raw >= 1.5 / n) & (p_ex_raw <= 0.55)
+    if np.sum(mask) < 2:
+        mask = (t_grid >= 1.0) & (p_ex_raw >= 1.0 / n)
 
     if np.sum(mask) >= 2:
         win_vals = d_S_curve[mask]
@@ -147,10 +150,12 @@ def spectral_dimension_profile(
 
     # Discrete lazy random walk cross-check: eigenvalues of P_lazy = I - 0.5 * L_norm are 1 - 0.5*lambda_k
     mu = np.clip(1.0 - 0.5 * eigvals, 0.0, 1.0)
-    steps = np.unique(np.round(np.geomspace(2, 200, 35)).astype(int))
+    steps = np.unique(np.round(np.geomspace(2, 250, 45)).astype(int))
     P_rw = np.array([float(np.mean(mu**s)) for s in steps], dtype=np.float64)
-    p_rw_ex = (P_rw - 1.0 / n) / (1.0 - 1.0 / n)
-    rw_mask = (p_rw_ex >= 0.08) & (p_rw_ex <= 0.55) & (steps >= 4)
+    p_rw_ex = np.maximum(0.0, P_rw - 1.0 / n)
+    rw_mask = (steps >= 8) & (p_rw_ex >= 2.0 / n) & (p_rw_ex <= 0.45)
+    if np.sum(rw_mask) < 3:
+        rw_mask = (steps >= 4) & (p_rw_ex >= 1.5 / n) & (p_rw_ex <= 0.55)
     if np.sum(rw_mask) >= 3:
         slope_rw, _, _ = _ols_r2(np.log(steps[rw_mask].astype(np.float64)), np.log(P_rw[rw_mask]))
         d_S_rw_est = float(-2.0 * slope_rw)
@@ -189,18 +194,22 @@ def box_covering_dimension(G: nx.Graph, seed: int = 0) -> dict[str, Any]:
     scales = list(range(2, max_lb + 1))
     counts = []
     for lb in scales:
-        # Greedy coloring of dual graph (nodes within distance < lb can share a box)
-        # Compact ball-covering heuristic: pick uncovered node with largest uncovered neighborhood of radius floor((lb-1)/2)
-        rad = max(1, (lb - 1) // 2)
+        # Strict diameter-bounded greedy box covering: every pair (u, v) in a box satisfies D[u, v] < lb
         uncovered = np.ones(n, dtype=bool)
         n_boxes = 0
         order = rng.permutation(n)
-        while np.any(uncovered):
-            # Pick first uncovered center or highest-coverage center among uncovered
-            rem = order[uncovered[order]]
-            center = int(rem[0])
-            ball = (D[center] <= rad) & uncovered
-            uncovered[ball] = False
+        for seed_node in order:
+            if not uncovered[seed_node]:
+                continue
+            box = [int(seed_node)]
+            uncovered[seed_node] = False
+            # Greedily add uncovered nodes whose distance to ALL current box members is < lb
+            candidates = np.where(uncovered & (D[seed_node] < lb))[0]
+            for cand in candidates:
+                c = int(cand)
+                if all(D[c, m] < lb for m in box):
+                    box.append(c)
+                    uncovered[c] = False
             n_boxes += 1
         counts.append(n_boxes)
 

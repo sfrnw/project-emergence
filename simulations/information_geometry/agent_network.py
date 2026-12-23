@@ -95,7 +95,7 @@ def graph_to_csr(G: nx.Graph) -> tuple[np.ndarray, np.ndarray]:
     return indptr, indices
 
 
-@njit(cache=True)
+@njit
 def _glauber_ising_numba(
     indptr: np.ndarray,
     indices: np.ndarray,
@@ -137,7 +137,7 @@ def _glauber_ising_numba(
     return history
 
 
-@njit(cache=True)
+@njit
 def _noisy_majority_numba(
     indptr: np.ndarray,
     indices: np.ndarray,
@@ -258,7 +258,7 @@ def simulate_dynamic_glauber(
     return history, G_curr, d_mean
 
 
-@njit(cache=True)
+@njit
 def _glauber_continue_numba(
     indptr: np.ndarray,
     indices: np.ndarray,

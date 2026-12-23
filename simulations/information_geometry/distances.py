@@ -170,25 +170,18 @@ def compute_all_observer_distances(history: np.ndarray, delta: float = 1e-4) -> 
     d_TV_ind = np.clip(1.0 - 2.0 * tv_ind, 0.0, 1.0)
     np.fill_diagonal(d_TV_ind, 0.0)
 
-    # 5. Information-profile Jensen-Shannon distance sqrt(JSD(w_i || w_j))
-    # Build normalized MI profile per node (with tiny uniform floor to handle frozen nodes)
+    # 5. Information-profile Jensen-Shannon distance sqrt(JSD(w_i || w_j)) (vectorized)
     W = MI.copy()
     row_sums = W.sum(axis=1, keepdims=True)
     W_norm = np.where(row_sums > 1e-12, W / np.maximum(row_sums, 1e-12), 1.0 / N)
-    # Pairwise JSD in base 2 => sqrt(JSD) in [0, 1]
-    d_JSD_prof = np.zeros((N, N), dtype=np.float64)
-    for i in range(N):
-        pi = W_norm[i]
-        for j in range(i + 1, N):
-            pj = W_norm[j]
-            m = 0.5 * (pi + pj)
-            # KL(pi || m) + KL(pj || m)
-            kl_i = np.sum(np.where(pi > 0, pi * np.log2(np.maximum(pi, 1e-300) / np.maximum(m, 1e-300)), 0.0))
-            kl_j = np.sum(np.where(pj > 0, pj * np.log2(np.maximum(pj, 1e-300) / np.maximum(m, 1e-300)), 0.0))
-            jsd = max(0.0, 0.5 * (kl_i + kl_j))
-            val = float(np.sqrt(jsd))
-            d_JSD_prof[i, j] = val
-            d_JSD_prof[j, i] = val
+    # JSD(p || q) = H((p+q)/2) - 0.5*(H(p) + H(q))
+    H_rows = -np.sum(_xlog2x(W_norm), axis=1)
+    M = 0.5 * (W_norm[:, None, :] + W_norm[None, :, :])
+    H_M = -np.sum(_xlog2x(M), axis=2)
+    jsd_mat = np.maximum(0.0, H_M - 0.5 * (H_rows[:, None] + H_rows[None, :]))
+    d_JSD_prof = np.sqrt(jsd_mat)
+    d_JSD_prof = 0.5 * (d_JSD_prof + d_JSD_prof.T)
+    np.fill_diagonal(d_JSD_prof, 0.0)
 
     # 6. Euclidean correlation distance sqrt(2*(1 - rho))
     d_corr_euclid = np.sqrt(np.maximum(0.0, 2.0 * (1.0 - rho)))
@@ -226,7 +219,7 @@ def compute_all_observer_distances(history: np.ndarray, delta: float = 1e-4) -> 
     return distances, meta
 
 
-@njit(cache=True)
+@njit
 def _triangle_audit_numba(D: np.ndarray, tol: float) -> tuple[int, int, float]:
     n = D.shape[0]
     violations = 0
@@ -370,10 +363,13 @@ def evaluate_distance_vs_graph(
     else:
         top_e_f1 = 0.0
 
-    # Classical MDS 2D and 3D reconstruction quality
-    coords2, stress2 = classical_mds(D_obs, n_components=2)
+    # Classical MDS 2D and 3D reconstruction quality (single eigendecomposition)
     coords3, stress3 = classical_mds(D_obs, n_components=3)
-    d2_mat = np.linalg.norm(coords2[:, None, :] - coords2[None, :, :], axis=-1)
+    coords2 = coords3[:, :2]
+    diff2 = coords2[:, None, :] - coords2[None, :, :]
+    d2_mat = np.sqrt(np.maximum(0.0, np.sum(diff2 * diff2, axis=-1)))
+    denom_mds = float(np.sum(obs_vec ** 2))
+    stress2 = float(np.sqrt(np.sum((obs_vec - d2_mat[iu]) ** 2) / denom_mds)) if denom_mds > 1e-12 else 0.0
     d3_mat = np.linalg.norm(coords3[:, None, :] - coords3[None, :, :], axis=-1)
     mds2_spearman_geo = _safe_spearman(d2_mat[iu], geo_vec)
     mds3_spearman_geo = _safe_spearman(d3_mat[iu], geo_vec)

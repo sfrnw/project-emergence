@@ -1,0 +1,68 @@
+{
+  "mean_entropy": 0.9936361712343238,
+  "metrics": {
+    "d_VI": {
+      "theoretically_metric": true,
+      "is_pseudometric": true,
+      "triangle_violations": 0,
+      "triangle_violation_rate": 0.0,
+      "max_rel_excess": 0.0
+    },
+    "d_NVI": {
+      "theoretically_metric": true,
+      "is_pseudometric": true,
+      "triangle_violations": 0,
+      "triangle_violation_rate": 0.0,
+      "max_rel_excess": 0.0
+    },
+    "d_neglog_MI": {
+      "theoretically_metric": false,
+      "is_pseudometric": false,
+      "triangle_violations": 780,
+      "triangle_violation_rate": 0.056522,
+      "max_rel_excess": 0.5394
+    },
+    "d_TV_ind": {
+      "theoretically_metric": false,
+      "is_pseudometric": true,
+      "triangle_violations": 0,
+      "triangle_violation_rate": 0.0,
+      "max_rel_excess": 0.0
+    },
+    "d_JSD_prof": {
+      "theoretically_metric": true,
+      "is_pseudometric": true,
+      "triangle_violations": 0,
+      "triangle_violation_rate": 0.0,
+      "max_rel_excess": 0.0
+    },
+    "d_corr_euclid": {
+      "theoretically_metric": true,
+      "is_pseudometric": true,
+      "triangle_violations": 0,
+      "triangle_violation_rate": 0.0,
+      "max_rel_excess": 0.0
+    },
+    "d_corr_sine": {
+      "theoretically_metric": true,
+      "is_pseudometric": true,
+      "triangle_violations": 0,
+      "triangle_violation_rate": 0.0,
+      "max_rel_excess": 0.0
+    },
+    "d_corr_naive": {
+      "theoretically_metric": false,
+      "is_pseudometric": true,
+      "triangle_violations": 0,
+      "triangle_violation_rate": 0.0,
+      "max_rel_excess": 0.0
+    },
+    "d_neglog_corr": {
+      "theoretically_metric": false,
+      "is_pseudometric": false,
+      "triangle_violations": 1232,
+      "triangle_violation_rate": 0.089275,
+      "max_rel_excess": 0.6222
+    }
+  }
+}
