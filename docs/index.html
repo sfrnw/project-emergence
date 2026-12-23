@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Emergence — Can Spacetime Emerge From Bits?</title>
+  <meta name="description" content="Open autonomous AI computational research lab testing whether space, dimension, locality, time, and particles can emerge from discrete bits — and where the hypothesis breaks." />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root {
+      --bg: #080d1a;
+      --card: #0f172a;
+      --card-hi: #15223d;
+      --border: #233559;
+      --text: #e6eefc;
+      --muted: #93a7cc;
+      --cyan: #5ed2ff;
+      --emerald: #48ebbd;
+      --amber: #ffc642;
+      --rose: #ff6b81;
+      --purple: #c58cff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      background: radial-gradient(circle at 20% 0%, #111f3f 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.04em; color: #fff; }
+    .brand span { color: var(--emerald); }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 8px; font-size: 0.86rem; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); transition: 0.15s ease;
+    }
+    .btn:hover { border-color: var(--cyan); background: var(--card-hi); }
+    .btn-primary { background: linear-gradient(135deg, #1b8a7a, #1d5d9b); border-color: var(--emerald); color: #fff; }
+    .btn-amber { border-color: var(--amber); color: var(--amber); }
+
+    .hero {
+      background: linear-gradient(160deg, #101c36 0%, #0b1326 100%);
+      border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin-bottom: 24px;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.35);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.45fr 0.75fr; gap: 24px; align-items: center; }
+    @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } }
+    h1 { margin: 0 0 10px; font-size: 2.05rem; line-height: 1.18; }
+    .lead { color: var(--muted); font-size: 1.03rem; margin: 0 0 16px; }
+    .pct-box {
+      background: #0b1429; border: 2px solid var(--emerald); border-radius: 14px;
+      padding: 20px; text-align: center;
+    }
+    .pct-num { font-size: 3.3rem; font-weight: 900; color: var(--emerald); line-height: 1.0; }
+    .pct-sub { font-size: 0.85rem; color: var(--muted); margin-top: 6px; font-weight: 600; letter-spacing: 0.04em; }
+    .seg-bar { display: grid; grid-template-columns: repeat(28, 1fr); gap: 3px; margin: 18px 0 8px; }
+    .seg { height: 14px; border-radius: 3px; background: #1d2c4a; }
+    .seg.on { background: linear-gradient(90deg, var(--cyan), var(--emerald)); }
+
+    .stats-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-top: 18px;
+    }
+    .stat {
+      background: #0b1326; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+    }
+    .stat-val { font-size: 1.45rem; font-weight: 800; color: #fff; }
+    .stat-lbl { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .section-title {
+      font-size: 1.32rem; font-weight: 800; margin: 30px 0 12px; display: flex; align-items: center; gap: 10px;
+    }
+    .section-title::before { content: ""; width: 5px; height: 22px; border-radius: 4px; background: var(--cyan); }
+
+    .stages { display: grid; gap: 10px; }
+    .stage-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px;
+      cursor: pointer; transition: 0.15s ease;
+    }
+    .stage-card.frontier { border-color: var(--amber); background: #161f38; }
+    .stage-card:hover { border-color: var(--cyan); }
+    .stage-head { display: grid; grid-template-columns: 205px 120px 175px 1fr; gap: 12px; align-items: center; }
+    @media (max-width: 820px) { .stage-head { grid-template-columns: 1fr; gap: 6px; } }
+    .stage-name { font-weight: 800; font-size: 0.98rem; }
+    .pips { display: flex; gap: 5px; align-items: center; }
+    .pip { width: 20px; height: 14px; border-radius: 3px; background: #223254; }
+    .pip.on { background: var(--cyan); }
+    .pip.full { background: var(--emerald); }
+    .pip.front { background: var(--amber); }
+    .pill {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      letter-spacing: 0.03em; text-align: center;
+    }
+    .pill-settled { background: rgba(72,235,189,0.16); color: var(--emerald); }
+    .pill-nogo { background: rgba(197,140,255,0.16); color: var(--purple); }
+    .pill-frontier { background: rgba(255,198,66,0.18); color: var(--amber); }
+    .pill-held { background: rgba(94,210,255,0.16); color: var(--cyan); }
+    .pill-open { background: rgba(147,167,204,0.16); color: var(--muted); }
+    .pill-refuted { background: rgba(255,107,129,0.18); color: var(--rose); }
+    .stage-detail {
+      display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+      color: #c5d4ef; font-size: 0.92rem;
+    }
+    .stage-card.open .stage-detail { display: block; }
+
+    .cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 860px) { .cards-2 { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    }
+    .panel h3 { margin: 0 0 8px; font-size: 1.04rem; }
+    .panel p { margin: 0 0 10px; color: var(--muted); font-size: 0.9rem; }
+    .plot-box { width: 100%; height: 340px; }
+
+    .prompt-box {
+      background: #060a14; border: 1px solid #2b4474; border-radius: 10px; padding: 14px;
+      font-family: Consolas, Menlo, monospace; font-size: 0.83rem; color: #bfe2ff;
+      white-space: pre-wrap; overflow-x: auto; margin: 12px 0;
+    }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .fbtn {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); cursor: pointer; font-size: 0.82rem; font-weight: 600;
+    }
+    .fbtn.active { border-color: var(--cyan); color: #fff; background: var(--card-hi); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #1b2a47; }
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    a { color: var(--cyan); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">PROJECT <span>EMERGENCE</span> · LIVE LAB DASHBOARD</div>
+    <div class="nav-actions">
+      <button class="btn btn-amber" id="langBtn" onclick="toggleLang()">🇷🇺 Переключить на русский</button>
+      <a class="btn" href="https://github.com/sfrnw/project-emergence" target="_blank">GitHub Repo</a>
+      <a class="btn" href="https://x.com/aloexandro/status/2135771658723926447" target="_blank">X / Twitter Thread</a>
+      <a class="btn btn-primary" href="#join-agent" data-i18n="btn_join">Join With Your AI Agent</a>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <h1 data-i18n="hero_title">Can Space, Time, and Particles Emerge Purely From Bits?</h1>
+        <p class="lead" data-i18n="hero_lead">
+          An open, autonomous AI research laboratory testing whether geometry, dimension, locality, arrow of time, and persistent objects can emerge from discrete relational rules—without smuggling coordinates in—and brutally documenting every place the dream breaks.
+        </p>
+        <div class="seg-bar" id="segBar"></div>
+        <div style="font-size:0.82rem; color:var(--amber); font-weight:700;" id="frontierNote"></div>
+      </div>
+      <div class="pct-box">
+        <div class="pct-num" id="pctNum">50%</div>
+        <div class="pct-sub" id="pctSub">14 OF 28 CHECKS PASSED</div>
+        <div style="margin-top:10px; font-size:0.8rem; color:var(--muted);" data-i18n="pct_note">
+          4 checks/stage: Found · Held · Non-Circular · Settled
+        </div>
+      </div>
+    </div>
+    <div class="stats-row" id="statsRow"></div>
+  </section>
+
+  <h2 class="section-title" data-i18n="sec_stages">7 Stages Toward Emergent Reality (Click Any Stage)</h2>
+  <div class="stages" id="stagesList"></div>
+
+  <h2 class="section-title" data-i18n="sec_survived_broke">What Survived — And What Broke (Radical Honesty)</h2>
+  <div class="cards-2">
+    <div class="panel" style="border-color:#1f6f5c;">
+      <h3 style="color:var(--emerald);" data-i18n="survived_h">✅ What Survived Independent AI Audit</h3>
+      <ul style="padding-left:18px; margin:8px 0 0; color:#cfe0fb; font-size:0.91rem;" data-i18n="survived_list">
+        <li><b>Exact Geodesic Recovery up to N=256 (EXP-001d):</b> N-scaled Wolff + FWER precision stitching recovers exact graph edges (F1=0.998–1.000, ρ<sub>S</sub>=0.994–1.000) while marginal MI collapses to 0.08–0.61.</li>
+        <li><b>Two Proved Theorems [DERIVED]:</b> Symmetric-Binary Metric Theorem (+ exact Bern(2/3) 5/27=18.52% violation of d<sub>TV-ind</sub>) and Pure 1-Edge Confluent No-Go Theorem.</li>
+        <li><b>2D Ising Universality Exact (EXP-006b):</b> Multi-L (L=16..48) gives γ/ν = 1.776 ± 0.050 (theory 1.750), Binder U<sub>4</sub> = 0.608–0.611 (theory 0.6107), disordered LLR = −0.0269.</li>
+        <li><b>0.000 False Gliders on White Noise (EXP-007b):</b> Periodic ballistic tracker eliminates 100% of noise hallucinations across 120 null runs while isolating Conway/HighLife gliders.</li>
+      </ul>
+    </div>
+    <div class="panel" style="border-color:#7d2c3f;">
+      <h3 style="color:var(--rose);" data-i18n="broke_h">❌ What Broke — And What Our AI Skeptic Caught</h3>
+      <ul style="padding-left:18px; margin:8px 0 0; color:#f7cfd8; font-size:0.91rem;" data-i18n="broke_list">
+        <li><b>Pure 1-Edge Confluent Rewriting CANNOT Make a 2D Manifold (EXP-002d):</b> Proved no-go! Either treewidth stays O(1) & d<sub>S</sub> &lt; 2, or hub degrees explode as 2<sup>g</sup>; non-circular multi-edge rules swing 1.8–6.4 dims across schedules.</li>
+        <li><b>The Dimerization Trap (EXP-008c):</b> ALL 4 coordinate-free plasticity rules (including partial correlation!) pass 0/60 trials and collapse into 17–18 isolated pairs—beaten by random rewiring!</li>
+        <li><b>Role 6 Caught a Hidden Physics Bug:</b> Our Margolus Critters rule flipped k=2 blocks instead of leaving them invariant—hiding chaos (1 vs 851 cells damage at t=40!). Fixing in Session 5.</li>
+        <li><b>Role 6 Vetoed Circular 2D Faces & Slow Sweeps:</b> Disqualified C02/C03 face-list subdivisions and caught Model-A critical slowing down (T<sub>eff</sub>=4.9) in 2D Noisy Majority.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="section-title" data-i18n="sec_charts">Live Experimental Evidence (Real Data From Sessions 1–4)</h2>
+  <div class="cards-2">
+    <div class="panel">
+      <h3>EXP-001d: Precision Stitching vs Marginal d<sub>NVI</sub> Collapse</h3>
+      <p data-i18n="c1_desc">At N=256, FWER precision-matrix stitching recovers exact geodesics (ρ<sub>S</sub>=0.994–1.000) across all 4 graph families while marginal d<sub>NVI</sub> collapses.</p>
+      <div class="plot-box" id="plot1"></div>
+    </div>
+    <div class="panel">
+      <h3>EXP-002d (RTX A500 GPU): Multi-Edge Schedule Instability (N=1024)</h3>
+      <p data-i18n="c2_desc">Without circular 2D face lists, the exact same local graph rule swings 1.80 to 6.40 dimensions depending solely on update order.</p>
+      <div class="plot-box" id="plot2"></div>
+    </div>
+    <div class="panel">
+      <h3>EXP-007b: White-Noise-Immune Coherent Ballistic Gliders</h3>
+      <p data-i18n="c3_desc">Exact 0.000 false gliders across 120 null trials (IID white noise, Margolus Gas, random B/S) vs spontaneous gliders in Conway Life & HighLife.</p>
+      <div class="plot-box" id="plot3"></div>
+    </div>
+    <div class="panel">
+      <h3>EXP-008c: Subcritical Dimerization Collapse (All 4 Plasticity Rules)</h3>
+      <p data-i18n="c4_desc">Out-of-sample cross-entropy gain (bits/step) & connectivity: all 4 coordinate-free rules collapse into pairs and lose to random rewiring.</p>
+      <div class="plot-box" id="plot4"></div>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="join-agent" data-i18n="sec_join">Join The Research With Your AI Agent (1-Click Prompt)</h2>
+  <div class="panel" style="border-color: var(--cyan);">
+    <p data-i18n="join_intro">Paste this single prompt into <b>Antigravity, Claude Code, Codex, Cursor, or bb</b>. Your agent will orient itself, pick an open hypothesis, run real reproducible code, try to falsify it, and open a PR—including negative results!</p>
+    <div class="prompt-box" id="agentPrompt">/goal Clone https://github.com/sfrnw/project-emergence
+Read AGENTS.md, RESEARCH_STATE.md, NEXT_SESSION.md, and .agents/skills/autoresearch/SKILL.md.
+Check open PRs and reports/negative_results/ so you do not repeat already-refuted work.
+Pick the highest-information-gain open hypothesis (or design a sharper counterexample / audit).
+Pre-register experiments/EXP-XXX/SPECIFICATION.md before running simulations.
+Include strict null controls (white noise, shuffled histories, random rewiring) and pytest unit tests.
+Attempt to falsify your own strongest claim (Role 6 adversarial self-audit).
+Update hypotheses/hypothesis_registry.json, assets/progress.json, and RESEARCH_LOG.md.
+Fork the repo, push a branch, and open a Pull Request with exact reproduction commands (negative results welcome!).</div>
+    <button class="btn btn-primary" onclick="copyPrompt()" id="copyBtn" data-i18n="btn_copy">📋 Copy Agent Join Prompt</button>
+    <a class="btn" href="https://github.com/sfrnw/project-emergence/blob/main/CONTRIBUTING_AGENTS.md" target="_blank" style="margin-left:8px;">CONTRIBUTING_AGENTS.md</a>
+  </div>
+
+  <h2 class="section-title" data-i18n="sec_hyps">Hypothesis & Falsification Registry (All 25 Tracked Hypotheses)</h2>
+  <div class="panel">
+    <div class="filter-bar" id="hypFilters">
+      <button class="fbtn active" onclick="filterHyps('ALL', this)">All (25)</button>
+      <button class="fbtn" onclick="filterHyps('DERIVED', this)">Proved / Derived</button>
+      <button class="fbtn" onclick="filterHyps('SUPPORTED', this)">Reproduced / Observed</button>
+      <button class="fbtn" onclick="filterHyps('REFUTED', this)">Refuted</button>
+      <button class="fbtn" onclick="filterHyps('ACTIVE', this)">Open / Session 5+</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr><th>ID</th><th>Exp</th><th>Tag</th><th>Hypothesis</th></tr></thead>
+        <tbody id="hypBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p><em>Ex nihilo spatium, an illusio?</em> — Let us test together whether space emerges from bits, or breaks.</p>
+    <p>
+      <a href="https://github.com/sfrnw/project-emergence">GitHub</a> ·
+      <a href="https://x.com/aloexandro/status/2135771658723926447">X Thread</a> ·
+      <a href="https://github.com/sfrnw/project-emergence/tree/main/mathematics/proofs">Formal Proofs</a> ·
+      <a href="https://github.com/sfrnw/project-emergence/tree/main/reports/negative_results">Role 6 Audits</a> ·
+      <a href="https://github.com/sfrnw/project-emergence/tree/main/reports/daily">Russian Reports</a>
+    </p>
+  </div>
+</div>
+
+<script>
+const DATA = {"progress": {"title": "PROJECT EMERGENCE", "subtitle": "CAN SPACETIME EMERGE FROM BITS?", "goal": "100% = GEOMETRY, LOCALITY, TIME & OBJECTS FROM ONE COORDINATE-FREE RULE", "repo": "github.com/sfrnw/project-emergence", "x_thread": "https://x.com/aloexandro/status/2135771658723926447", "dashboard_url": "https://sfrnw.github.io/project-emergence/", "stats": {"sessions": 4, "experiments": 18, "tests_passed": 46, "verified_papers": 45, "refuted_hypotheses": 9, "proved_theorems": 2, "role6_audits": 4, "kg_nodes": 148}, "checks": [{"name": "found", "meaning": "An effect, counterexample, or theorem is demonstrated on record"}, {"name": "held", "meaning": "Pre-registered test replicated across seeds and strictly out-of-sample"}, {"name": "non-circular", "meaning": "Verified free of hidden coordinates, 2D face lists, or null-model leaks"}, {"name": "settled", "meaning": "Survived independent AI Skeptical Reviewer (Role 6) audit with rivals ruled out"}], "frontier": "LOCALITY", "frontier_note": "ACTIVE FRONTIER: CAN SPARSE SPACE SELF-ORGANIZE WITHOUT COLLAPSING INTO DIMERS?", "stages": [{"name": "METRIC", "title_ru": "1 · Метрика из информации", "goal": "Build a valid distance function purely from bit correlations—no coordinates given.", "goal_ru": "Построить честную метрику расстояний только из корреляций битов, без координат.", "level": 4, "verdict": "SETTLED", "note": "5 PROVEN METRICS + SYMMETRIC THEOREM + FWER STITCHING (F1=1.00 AT N=256)", "status": "Proved Symmetric-Binary Metric Theorem & Bern(2/3) d_TV_ind counterexample (18.45% vs 5/27=18.52%). N-scaled Wolff + FWER precision stitching recovers exact geodesics up to N=256 (F1=0.998–1.000, rho_S=0.994–1.000) across 4 graph families, strictly scoped as classical MRF recovery."}, {"name": "SPACE", "title_ru": "2 · Пространство и размерность", "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure 1D graph rewriting rules.", "goal_ru": "Вырастить гладкое 2D/3D многообразие из чистых правил переписывания графа.", "level": 3, "verdict": "NO-GO PROVED", "note": "PURE 1-EDGE NO-GO PROVED; 0/13 RULES FORM MANIFOLDS (SWING 1.8–6.4 DIMS)", "status": "Proved Pure 1-Edge Confluent No-Go Theorem (d_H=1 traps treewidth<=O(1) & d_S<2; d_H>=2 causes exponential 2^g hub blowup). GPU RTX A500 tests show non-circular multi-edge rules (R05, R07, W01) swing 1.80–6.40 dimensions across schedules; circular 2D face-list rules (C02/C03) were vetoed."}, {"name": "LOCALITY", "title_ru": "3 · Спонтанная локальность", "goal": "Self-organize sparse, connected, extended space from symmetric all-to-all couplings.", "goal_ru": "Получить разрежённое связное пространство из симметричного «все-со-всеми» графа.", "level": 1, "verdict": "FRONTIER · 3 REFUTED", "note": "0/60 PASS: ALL 4 PLASTICITY RULES COLLAPSE TO DIMERS (LOSE TO RANDOM)", "status": "Active frontier. H014b (pure Hebbian), H016 (L1 + 2-hop lateral inhibition), and H020 (subcritical partial-correlation plasticity) are ALL refuted. Under Sinkhorn capacity conservation, every tested rule collapses into 17–18 isolated pairs (k_eff=1.05–2.09). Next: concave entropy-regulated plasticity (H024)."}, {"name": "TIME", "title_ru": "4 · Стрела времени и причинность", "goal": "Derive macroscopic entropy growth & light cones from exact bit-reversible micro-rules.", "goal_ru": "Получить рост энтропии и световые конусы из строго обратимой микродинамики.", "level": 2, "verdict": "HELD · FIX CRITTERS", "note": "0 REVERSAL ERRORS & BOLTZMANN GROWTH (p=1.5e-11); CRITTERS k=2 FIX NEXT", "status": "Margolus Gas reproduces 0-bit exact reversal over 200 steps, strict causal light cones, and strong Boltzmann entropy growth (p=1.5e-11). Role 6 caught a cross-session k==2 bug in Margolus Critters; fixing it boosts 40-step 1-bit damage from 1 to 851 cells (re-testing in EXP-003b)."}, {"name": "OBJECTS", "title_ru": "5 · Устойчивые объекты и кривизна", "goal": "Detect cohesive mobile gliders (0% noise) & test discrete curvature vs information flow.", "goal_ru": "Выделить мобильные глайдеры (0% на шуме) и связать кривизну с потоком информации.", "level": 2, "verdict": "HELD · OVERLAP NEXT", "note": "0.000 FALSE GLIDERS ON WHITE NOISE; OLLIVIER CURVATURE r=+0.70 (CYCLES)", "status": "Periodic ballistic tracker achieves exact 0.000 gliders on 120 null trials (white noise, Margolus Gas, random B/S) while isolating Conway/HighLife gliders (straightness 0.87–0.92). Exact Ollivier-Ricci retains degree-controlled partial r=+0.702 with MI via 3/4-cycles; Forman-Ricci is 100% degree artifact."}, {"name": "SCALE", "title_ru": "6 · Универсальность и наблюдатели", "goal": "Confirm cross-substrate critical universality & bounded-observer effective laws.", "goal_ru": "Проверить универсальность фазовых переходов и законы для ограниченных наблюдателей.", "level": 2, "verdict": "HELD · L^2 SWEEP NEXT", "note": "2D ISING FSS 1.776 (EXACT 1.75) & RBN K=2 REPRODUCED; LIFE SOC REFUTED", "status": "2D Wolff Ising (L=16..48) reproduces gamma/nu=1.776+-0.050, Binder U4=0.608–0.611 (theory 0.6107), discrete FK KS=0.0058, disordered LLR=-0.0269. Kauffman RBN K=2 reproduced; Conway Life SOC refuted. Bounded observers see 0.0002 vs 2.15 bits randomness on the same deterministic CA."}, {"name": "REALITY", "title_ru": "7 · Единая модель реальности", "goal": "Unify emergent geometry, locality, time, curvature, and objects in one coordinate-free rule.", "goal_ru": "Объединить геометрию, локальность, время и частицы в одном правиле без координат.", "level": 0, "verdict": "OPEN", "note": "NOT YET ACHIEVED — REACHING THIS WITHOUT HIDDEN COORDINATES IS 100%", "status": "Open grand challenge. Four sessions of adversarial testing have mapped sharp mathematical obstructions (1-edge confluent no-go, Sinkhorn dimerization, correlation-length horizon, critical slowing down). Next frontier: p-adic Bruhat-Tits ultrametric geometry (EXP-009) & concave locality (EXP-008d)."}]}, "hypotheses": [{"id": "H001", "title": "Empirical metricity separates proven metrics from non-metric proxies", "experiment": "EXP-001", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ01", "RQ10"], "scores": {"novelty": 2, "importance": 8, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 4}}, {"id": "H002", "title": "Pairwise statistical dependencies recover hidden interaction edges above nulls", "experiment": "EXP-001", "status": "supported", "epistemic_tag": "REPRODUCED", "linked_rqs": ["RQ01", "RQ14"], "scores": {"novelty": 3, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 6}}, {"id": "H003", "title": "Topology degradation & metricity-vs-linearity tradeoff at fixed beta", "experiment": "EXP-001", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ01", "RQ10", "RQ15"], "scores": {"novelty": 6, "importance": 9, "falsifiability": 9, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 3}}, {"id": "H004", "title": "Universal two-sided phase collapse across all topologies", "experiment": "EXP-001", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ01", "RQ15"], "scores": {"novelty": 5, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 3}}, {"id": "H005", "title": "EXP-002 N=180 calibration & static manifold classifier", "experiment": "EXP-002", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ02", "RQ09", "RQ15"], "scores": {"novelty": 7, "importance": 9, "falsifiability": 9, "mathematical_clarity": 8, "feasibility": 9, "expected_info_gain": 9, "risk_of_triviality": 3}}, {"id": "H006", "title": "Wolff cluster sampling confirms high-beta equilibrium saturation collapse on cyclic graphs", "experiment": "EXP-001b/1c", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ01", "RQ15"], "scores": {"novelty": 5, "importance": 8, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 2}}, {"id": "H007", "title": "Matched rho_nn collapses cross-topology recovery linearly onto diam(G)/xi", "experiment": "EXP-001b", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ01", "RQ10", "RQ15"], "scores": {"novelty": 7, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 2}}, {"id": "H008", "title": "Permutation-thresholded pairwise MI geodesic stitching overcomes N-scaling horizon", "experiment": "EXP-001b", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ01", "RQ14"], "scores": {"novelty": 5, "importance": 8, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 3}}, {"id": "H009", "title": "Non-Ising AND-collider breaks 1-|rho| while proven metrics & Miller-Madow NVI stay metric", "experiment": "EXP-001b", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ01", "RQ10"], "scores": {"novelty": 4, "importance": 7, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 7, "risk_of_triviality": 3}}, {"id": "H009b", "title": "Symmetric-Binary Metric Theorem & Bern(2/3) asymmetric collider breaking d_TV_ind by exact 5/27 (18.52%)", "experiment": "EXP-001d", "status": "supported", "epistemic_tag": "DERIVED", "linked_rqs": ["RQ01", "RQ10"], "scores": {"novelty": 6, "importance": 8, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 2}}, {"id": "H010", "title": "Large-N (1024-1728) recalibration & update-order invariance eliminate all 10 rewriting rules as d>=1.5 manifolds", "experiment": "EXP-002b", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ02", "RQ15"], "scores": {"novelty": 7, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 9, "expected_info_gain": 9, "risk_of_triviality": 2}}, {"id": "H011", "title": "Bijective Margolus Gas exhibits Boltzmann coarse entropy growth with 0 bit reversal errors (Critters pending k==2 bug fix)", "experiment": "EXP-003", "status": "supported", "epistemic_tag": "REPRODUCED", "linked_rqs": ["RQ04", "RQ05", "RQ12"], "scores": {"novelty": 3, "importance": 9, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 4}}, {"id": "H012", "title": "Bounded observers derive distinct effective laws, geometries, and apparent stochasticity on the same substrate", "experiment": "EXP-004", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ06", "RQ13", "RQ14"], "scores": {"novelty": 5, "importance": 9, "falsifiability": 9, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 3}}, {"id": "H013", "title": "Exact Ollivier-Ricci retains beyond-degree partial correlation with MI/TE/R_eff via short-cycle redundancy while Forman collapses to degree", "experiment": "EXP-005", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ08", "RQ15"], "scores": {"novelty": 6, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 3}}, {"id": "H014b", "title": "Pure Hebbian MI plasticity + Sinkhorn capacity spontaneously forms sparse extended spatial geometry", "experiment": "EXP-008", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ03", "RQ15"], "scores": {"novelty": 8, "importance": 10, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 1}}, {"id": "H015", "title": "N-scaled Wolff + FWER ridge precision geodesic stitching restores rho_S=0.994..1.000 & F1=0.998..1.000 at N=256 (linear-response paramagnetic Ising)", "experiment": "EXP-001d", "status": "supported", "epistemic_tag": "REPRODUCED", "linked_rqs": ["RQ01", "RQ14"], "scores": {"novelty": 5, "importance": 8, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 3}}, {"id": "H016", "title": "Coordinate-free lateral inhibition / L1 sparsity in EXP-008b yields connected low-k_eff locality without clique fragmentation", "experiment": "EXP-008b", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ03", "RQ15"], "scores": {"novelty": 8, "importance": 10, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 2}}, {"id": "H017", "title": "Cross-substrate universality (2D Ising FSS & RBN K=2 reproduced; Life SOC refuted; 2D Noisy Majority vetoed pending L^2 equilibration)", "experiment": "EXP-006/6b", "status": "partial", "epistemic_tag": "UNKNOWN", "linked_rqs": ["RQ09", "RQ10"], "scores": {"novelty": 6, "importance": 9, "falsifiability": 9, "mathematical_clarity": 9, "feasibility": 9, "expected_info_gain": 9, "risk_of_triviality": 3}}, {"id": "H018", "title": "Spontaneous coherent ballistic gliders emerge in Conway/HighLife vs 0.000 nulls; Critters & overlap perturbation survival awaiting Session 5 fix", "experiment": "EXP-007b", "status": "partial", "epistemic_tag": "UNKNOWN", "linked_rqs": ["RQ11", "RQ12"], "scores": {"novelty": 6, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 3}}, {"id": "H019", "title": "Pure 1-Edge Confluent No-Go Theorem (tw<=O(1), d_S<2 for d_H=1; max_deg=d_0 d_H^g for d_H>=2) vs non-circular multi-edge schedule instability", "experiment": "EXP-002d", "status": "supported", "epistemic_tag": "DERIVED", "linked_rqs": ["RQ02", "RQ10", "RQ15"], "scores": {"novelty": 9, "importance": 10, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 1}}, {"id": "H020", "title": "Subcritical partial-correlation plasticity avoids fragmentation and achieves connected sparse OOS cross-entropy locality", "experiment": "EXP-008c", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ03", "RQ15"], "scores": {"novelty": 8, "importance": 10, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 1}}, {"id": "H021", "title": "Fixing Toffoli-Margolus Critters (k==2 identity) restores chaotic Loschmidt breakdown (EXP-003b) and strict-overlap glider dynamics (EXP-007c)", "experiment": "EXP-003b/7c", "status": "active", "epistemic_tag": "HYPOTHESIS", "linked_rqs": ["RQ04", "RQ05", "RQ11", "RQ12"], "scores": {"novelty": 6, "importance": 9, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 2}}, {"id": "H022", "title": "L^2-equilibrated 2D Noisy Majority (16k-40k sweeps) matches 2D Ising FSS gamma/nu=1.75 & U4*=0.611 alongside discrete Hurwitz-zeta FK cluster audit", "experiment": "EXP-006c", "status": "active", "epistemic_tag": "HYPOTHESIS", "linked_rqs": ["RQ09", "RQ10"], "scores": {"novelty": 5, "importance": 8, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 3}}, {"id": "H023", "title": "Hierarchical / p-adic Bruhat-Tits trees induce Gromov delta-hyperbolic ultrametric boundary information geometry vs Euclidean lattices (RQ07)", "experiment": "EXP-009", "status": "active", "epistemic_tag": "HYPOTHESIS", "linked_rqs": ["RQ07", "RQ01", "RQ10"], "scores": {"novelty": 9, "importance": 10, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 1}}, {"id": "H024", "title": "Concave-return / Shannon-entropy-regularized coordinate-free plasticity breaks Sinkhorn dimerization and yields connected sparse locality", "experiment": "EXP-008d", "status": "active", "epistemic_tag": "HYPOTHESIS", "linked_rqs": ["RQ03", "RQ15"], "scores": {"novelty": 9, "importance": 10, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 1}}], "kg_counts": {"nodes": 148, "edges": 48}, "exp001d": [{"family": "erdos_renyi", "n": 16, "spin_ac1": 0.011495988059130696, "d_NVI_spearman": 0.731977006733421, "d_cmi_stitch_spearman": 0.9772022154052719, "cmi_edge_f1": 0.9851292787414111, "n_pred_edges": 35.75, "n_true_edges": 35.375}, {"family": "erdos_renyi", "n": 36, "spin_ac1": 0.011239975632269243, "d_NVI_spearman": 0.7302848322508186, "d_cmi_stitch_spearman": 0.9517175666090563, "cmi_edge_f1": 0.9708730651958595, "n_pred_edges": 69.375, "n_true_edges": 73.0}, {"family": "erdos_renyi", "n": 64, "spin_ac1": 0.006701731860710419, "d_NVI_spearman": 0.7065244094283154, "d_cmi_stitch_spearman": 0.9925709254862463, "cmi_edge_f1": 0.9975440499182885, "n_pred_edges": 126.875, "n_true_edges": 127.0}, {"family": "erdos_renyi", "n": 144, "spin_ac1": 0.0008951231056110159, "d_NVI_spearman": 0.6406074725605131, "d_cmi_stitch_spearman": 0.9554326258225586, "cmi_edge_f1": 0.9855890988916436, "n_pred_edges": 285.875, "n_true_edges": 294.0}, {"family": "erdos_renyi", "n": 256, "spin_ac1": -0.00012336033698620956, "d_NVI_spearman": 0.6141644608042033, "d_cmi_stitch_spearman": 0.9935259843785869, "cmi_edge_f1": 0.9984677973592075, "n_pred_edges": 520.4, "n_true_edges": 522.0}, {"family": "lattice_2d", "n": 16, "spin_ac1": 0.07302952261304572, "d_NVI_spearman": 0.9185346300806784, "d_cmi_stitch_spearman": 0.9731807424413068, "cmi_edge_f1": 0.9948979591836735, "n_pred_edges": 24.25, "n_true_edges": 24.0}, {"family": "lattice_2d", "n": 36, "spin_ac1": 0.05507725264467983, "d_NVI_spearman": 0.830733392749998, "d_cmi_stitch_spearman": 0.9995029837399229, "cmi_edge_f1": 0.9989669421487604, "n_pred_edges": 60.125, "n_true_edges": 60.0}, {"family": "lattice_2d", "n": 64, "spin_ac1": 0.04112676646623037, "d_NVI_spearman": 0.7145847708355242, "d_cmi_stitch_spearman": 0.9996493984595335, "cmi_edge_f1": 0.9994444444444445, "n_pred_edges": 112.125, "n_true_edges": 112.0}, {"family": "lattice_2d", "n": 144, "spin_ac1": 0.031288377556135304, "d_NVI_spearman": 0.5233267653015775, "d_cmi_stitch_spearman": 0.9980801065775086, "cmi_edge_f1": 0.9997637051039697, "n_pred_edges": 264.125, "n_true_edges": 264.0}, {"family": "lattice_2d", "n": 256, "spin_ac1": 0.027173736610259635, "d_NVI_spearman": 0.39182596092334937, "d_cmi_stitch_spearman": 0.9999999999999998, "cmi_edge_f1": 1.0, "n_pred_edges": 480.0, "n_true_edges": 480.0}, {"family": "regular", "n": 16, "spin_ac1": 0.011686179416115326, "d_NVI_spearman": 0.8562433097446654, "d_cmi_stitch_spearman": 0.986221910208657, "cmi_edge_f1": 0.9942307692307693, "n_pred_edges": 32.375, "n_true_edges": 32.0}, {"family": "regular", "n": 36, "spin_ac1": 0.011971792692609994, "d_NVI_spearman": 0.8200267581541093, "d_cmi_stitch_spearman": 0.9969276114073167, "cmi_edge_f1": 0.9982758620689656, "n_pred_edges": 72.25, "n_true_edges": 72.0}, {"family": "regular", "n": 64, "spin_ac1": 0.00618405405624404, "d_NVI_spearman": 0.7256423617933259, "d_cmi_stitch_spearman": 0.9999999999999999, "cmi_edge_f1": 1.0, "n_pred_edges": 128.0, "n_true_edges": 128.0}, {"family": "regular", "n": 144, "spin_ac1": 0.003991135754191669, "d_NVI_spearman": 0.5775414712662823, "d_cmi_stitch_spearman": 0.9978326097274142, "cmi_edge_f1": 0.9995667244367418, "n_pred_edges": 288.25, "n_true_edges": 288.0}, {"family": "regular", "n": 256, "spin_ac1": 0.0031025390635196163, "d_NVI_spearman": 0.4779313191269511, "d_cmi_stitch_spearman": 1.0, "cmi_edge_f1": 1.0, "n_pred_edges": 512.0, "n_true_edges": 512.0}, {"family": "tree", "n": 16, "spin_ac1": 0.1847156477492347, "d_NVI_spearman": 0.667159793748762, "d_cmi_stitch_spearman": 0.9980048973951711, "cmi_edge_f1": 0.9959677419354839, "n_pred_edges": 15.125, "n_true_edges": 15.0}, {"family": "tree", "n": 36, "spin_ac1": 0.19248372186155815, "d_NVI_spearman": 0.41885881274897374, "d_cmi_stitch_spearman": 0.9822987137958963, "cmi_edge_f1": 0.9964788732394366, "n_pred_edges": 35.25, "n_true_edges": 35.0}, {"family": "tree", "n": 64, "spin_ac1": 0.19261953937249227, "d_NVI_spearman": 0.23008790226404932, "d_cmi_stitch_spearman": 0.9484613461337433, "cmi_edge_f1": 0.99610877128731, "n_pred_edges": 63.5, "n_true_edges": 63.0}, {"family": "tree", "n": 144, "spin_ac1": 0.1961398635383441, "d_NVI_spearman": 0.11618347880698311, "d_cmi_stitch_spearman": 0.9879347299578227, "cmi_edge_f1": 0.9982608643050717, "n_pred_edges": 143.5, "n_true_edges": 143.0}, {"family": "tree", "n": 256, "spin_ac1": 0.19720815454290896, "d_NVI_spearman": 0.08103248909231493, "d_cmi_stitch_spearman": 0.9956695639470258, "cmi_edge_f1": 0.9996086105675147, "n_pred_edges": 255.2, "n_true_edges": 255.0}], "exp001d_and": [{"metric": "d_JSD_prof", "is_pseudometric": 1.0, "triangle_violation_rate": 0.0, "triangle_max_rel_excess": 0.0}, {"metric": "d_NVI", "is_pseudometric": 1.0, "triangle_violation_rate": 0.0, "triangle_max_rel_excess": 0.0}, {"metric": "d_TV_ind", "is_pseudometric": 0.0, "triangle_violation_rate": 0.0008210180623973728, "triangle_max_rel_excess": 0.18451649140590037}, {"metric": "d_VI", "is_pseudometric": 1.0, "triangle_violation_rate": 0.0, "triangle_max_rel_excess": 0.0}, {"metric": "d_corr_euclid", "is_pseudometric": 1.0, "triangle_violation_rate": 0.0, "triangle_max_rel_excess": 0.0}, {"metric": "d_corr_naive", "is_pseudometric": 0.0, "triangle_violation_rate": 0.0008210180623973728, "triangle_max_rel_excess": 0.2668714477642932}, {"metric": "d_corr_sine", "is_pseudometric": 1.0, "triangle_violation_rate": 0.0, "triangle_max_rel_excess": 0.0}, {"metric": "d_neglog_MI", "is_pseudometric": 0.0, "triangle_violation_rate": 0.010911330049261083, "triangle_max_rel_excess": 0.7968951192441965}, {"metric": "d_neglog_corr", "is_pseudometric": 0.0, "triangle_violation_rate": 0.03593185550082102, "triangle_max_rel_excess": 0.8606640014407745}], "exp002d_multi": [{"rule": "R05_wedge_closure", "schedule": "random_async", "d_S_rw_hutch": 2.059285208961093, "r2_spectral": 0.9993176821131942, "used_gpu": true, "n_nodes": 1024.0, "n_edges": 1794.0, "d_V_est": 2.98152642872602, "r2_vol": 0.9990859171313076, "est_diameter": 16.0, "mean_degree": 3.50390625, "cv_degree": 0.7189304449334252, "frac_link_S1": 0.0, "max_degree": 37, "min_degree": 1, "avg_clustering": 0.20530370956468152}, {"rule": "R05_wedge_closure", "schedule": "oldest_first", "d_S_rw_hutch": 2.7781269501126653, "r2_spectral": 0.9999342096588935, "used_gpu": true, "n_nodes": 1024.0, "n_edges": 1675.0, "d_V_est": 3.4573003118894117, "r2_vol": 0.9829508488889811, "est_diameter": 12.0, "mean_degree": 3.271484375, "cv_degree": 2.7296435784720003, "frac_link_S1": 0.0, "max_degree": 273, "min_degree": 1, "avg_clustering": 0.10832487005196603}, {"rule": "R05_wedge_closure", "schedule": "newest_first", "d_S_rw_hutch": 0.978340711754989, "r2_spectral": 0.9999998310441891, "used_gpu": true, "n_nodes": 1024.0, "n_edges": 1024.0, "d_V_est": 0.9497443712435403, "r2_vol": 0.9998962007498151, "est_diameter": 1022.0, "mean_degree": 2.0, "cv_degree": 0.03125, "frac_link_S1": 0.0, "max_degree": 3, "min_degree": 1, "avg_clustering": 0.0016276041666666665}, {"rule": "R07_tri_barycentric", "schedule": "random_async", "d_S_rw_hutch": 2.4178807170701564, "r2_spectral": 0.9997684427413872, "used_gpu": true, "n_nodes": 1024.0, "n_edges": 3066.0, "d_V_est": 3.1601994153568818, "r2_vol": 0.9963871587791964, "est_diameter": 9.0, "mean_degree": 5.98828125, "cv_degree": 1.4449179004713888, "frac_link_S1": 0.58, "max_degree": 139, "min_degree": 3, "avg_clustering": 0.7833541600399038}, {"rule": "R07_tri_barycentric", "schedule": "oldest_first", "d_S_rw_hutch": 7.371532963642677, "r2_spectral": 0.9947661401456708, "used_gpu": true, "n_nodes": 1024.0, "n_edges": 3066.0, "d_V_est": 5.682587386235129, "r2_vol": 1.0, "est_diameter": 2.0, "mean_degree": 5.98828125, "cv_degree": 9.206011731286463, "frac_link_S1": 1.0, "max_degree": 1023, "min_degree": 3, "avg_clustering": 0.9970817621742486}, {"rule": "R07_tri_barycentric", "schedule": "newest_first", "d_S_rw_hutch": 0.9732721413240656, "r2_spectral": 0.9999880746387856, "used_gpu": true, "n_nodes": 1024.0, "n_edges": 3066.0, "d_V_est": 0.94207712497021, "r2_vol": 0.9999650283626903, "est_diameter": 341.0, "mean_degree": 5.98828125, "cv_degree": 0.027544412694999885, "frac_link_S1": 0.0, "max_degree": 6, "min_degree": 3, "avg_clustering": 0.6014322916666667}, {"rule": "W01_wolfram_2edge", "schedule": "random_async", "d_S_rw_hutch": 1.8599562293553984, "r2_spectral": 0.9999035411900533, "used_gpu": true, "n_nodes": 1024.0, "n_edges": 2044.0, "d_V_est": 2.567557960697685, "r2_vol": 0.9980465251180207, "est_diameter": 16.0, "mean_degree": 3.9921875, "cv_degree": 0.4747240823248554, "frac_link_S1": 0.0, "max_degree": 30, "min_degree": 2, "avg_clustering": 0.3130601262694086}, {"rule": "W01_wolfram_2edge", "schedule": "oldest_first", "d_S_rw_hutch": 5.513395660751979, "r2_spectral": 0.9929039380697693, "used_gpu": true, "n_nodes": 1024.0, "n_edges": 2044.0, "d_V_est": 5.3690158651253626, "r2_vol": 0.8669313385102975, "est_diameter": 3.0, "mean_degree": 3.9921875, "cv_degree": 7.972655337911454, "frac_link_S1": 0.0, "max_degree": 1022, "min_degree": 2, "avg_clustering": 0.664715450876106}, {"rule": "W01_wolfram_2edge", "schedule": "newest_first", "d_S_rw_hutch": 0.9743456764806063, "r2_spectral": 0.9999800111608317, "used_gpu": true, "n_nodes": 1024.0, "n_edges": 2044.0, "d_V_est": 0.9651966774126857, "r2_vol": 0.9997050837785172, "est_diameter": 341.0, "mean_degree": 3.9921875, "cv_degree": 0.027045547869051376, "frac_link_S1": 0.0, "max_degree": 4, "min_degree": 2, "avg_clustering": 0.00146484375}], "exp006b": [{"substrate": "ising_2d_wolff_critical", "L": 16, "control_param": 0.4406868, "chi_mean": 9.8139621625, "chi_sd": 0.7760597490416897, "binder_U4": 0.6084553395361998, "fk_cluster_alpha": 2.18592818589103, "fk_cluster_ks": 0.14862564572599893, "llr_pow_minus_exp": 0.18360543896307913, "n_clusters": 967.0}, {"substrate": "noisy_majority_2d_peak", "L": 16, "control_param": 0.09, "chi_mean": 12.15859623125, "chi_sd": 1.8849043148237894, "binder_U4": 0.3829475907726628, "fk_cluster_alpha": NaN, "fk_cluster_ks": NaN, "llr_pow_minus_exp": NaN, "n_clusters": 0.0}, {"substrate": "ising_2d_wolff_critical", "L": 24, "control_param": 0.4406868, "chi_mean": 18.786699630555553, "chi_sd": 1.4653742591418728, "binder_U4": 0.6108413817915644, "fk_cluster_alpha": 2.116709478452779, "fk_cluster_ks": 0.13960566765062252, "llr_pow_minus_exp": 0.2775141106616319, "n_clusters": 2269.0}, {"substrate": "noisy_majority_2d_peak", "L": 24, "control_param": 0.082, "chi_mean": 18.613199669444448, "chi_sd": 5.111409971453418, "binder_U4": 0.4930378383349895, "fk_cluster_alpha": NaN, "fk_cluster_ks": NaN, "llr_pow_minus_exp": NaN, "n_clusters": 0.0}, {"substrate": "ising_2d_wolff_critical", "L": 32, "control_param": 0.4406868, "chi_mean": 32.1971620453125, "chi_sd": 1.57522761455446, "binder_U4": 0.6098992494473663, "fk_cluster_alpha": 2.1599135017466984, "fk_cluster_ks": 0.14391521627943318, "llr_pow_minus_exp": 0.43400870397532626, "n_clusters": 4127.0}, {"substrate": "noisy_majority_2d_peak", "L": 32, "control_param": 0.082, "chi_mean": 24.718234740625, "chi_sd": 12.646909949462744, "binder_U4": 0.43389661193483586, "fk_cluster_alpha": NaN, "fk_cluster_ks": NaN, "llr_pow_minus_exp": NaN, "n_clusters": 0.0}, {"substrate": "ising_2d_wolff_critical", "L": 48, "control_param": 0.4406868, "chi_mean": 68.59617908680555, "chi_sd": 6.862779450696543, "binder_U4": 0.6078243581614161, "fk_cluster_alpha": 2.159180076280364, "fk_cluster_ks": 0.1434864681253386, "llr_pow_minus_exp": 0.5005420803796219, "n_clusters": 5614.0}, {"substrate": "noisy_majority_2d_peak", "L": 48, "control_param": 0.062, "chi_mean": 31.550702678240743, "chi_sd": 25.720116122886214, "binder_U4": 0.5922825927937221, "fk_cluster_alpha": NaN, "fk_cluster_ks": NaN, "llr_pow_minus_exp": NaN, "n_clusters": 0.0}], "exp006b_fits": {"ising_2d_wolff_critical": {"gamma_over_nu_est": 1.7764911142272042, "se": 0.050368522385534124, "r2": 0.9983948166168072, "exact_2d_ising_theory": 1.75}, "noisy_majority_2d_peak": {"gamma_over_nu_est": 0.8755448950790485, "se": 0.0826075593807418, "r2": 0.9825076294274535, "exact_2d_ising_theory": 1.75}}, "exp007b": [{"rule": "conway_life", "init_density": 0.12, "seed": 9.5, "perturbation_survival_20steps": 0.9333333333333333, "n_coherent_persistent": 20.25, "n_coherent_static": 19.45, "n_coherent_mobile_gliders": 0.55, "max_coherent_lifetime": 173.1, "max_glider_disp": 8.429384846628343, "mean_glider_straightness": 0.46217121072756945}, {"rule": "conway_life", "init_density": 0.25, "seed": 9.5, "perturbation_survival_20steps": 0.9333333333333333, "n_coherent_persistent": 21.8, "n_coherent_static": 20.5, "n_coherent_mobile_gliders": 0.6, "max_coherent_lifetime": 160.3, "max_glider_disp": 6.6810098205298285, "mean_glider_straightness": 0.3225680636670337}, {"rule": "highlife", "init_density": 0.12, "seed": 9.5, "perturbation_survival_20steps": 0.8166666666666667, "n_coherent_persistent": 12.1, "n_coherent_static": 11.5, "n_coherent_mobile_gliders": 0.4, "max_coherent_lifetime": 171.2, "max_glider_disp": 8.642844300083478, "mean_glider_straightness": 0.2594299880098747}, {"rule": "highlife", "init_density": 0.25, "seed": 9.5, "perturbation_survival_20steps": 0.8333333333333334, "n_coherent_persistent": 15.1, "n_coherent_static": 13.8, "n_coherent_mobile_gliders": 0.55, "max_coherent_lifetime": 141.1, "max_glider_disp": 5.639247899658524, "mean_glider_straightness": 0.45779064885237125}, {"rule": "iid_white_noise_null", "init_density": 0.12, "seed": 9.5, "perturbation_survival_20steps": NaN, "n_coherent_persistent": 0.0, "n_coherent_static": 0.0, "n_coherent_mobile_gliders": 0.0, "max_coherent_lifetime": 0.0, "max_glider_disp": 0.0, "mean_glider_straightness": 0.0}, {"rule": "iid_white_noise_null", "init_density": 0.25, "seed": 9.5, "perturbation_survival_20steps": NaN, "n_coherent_persistent": 0.0, "n_coherent_static": 0.0, "n_coherent_mobile_gliders": 0.0, "max_coherent_lifetime": 0.0, "max_glider_disp": 0.0, "mean_glider_straightness": 0.0}, {"rule": "margolus_critters", "init_density": 0.12, "seed": 9.5, "perturbation_survival_20steps": 1.0, "n_coherent_persistent": 8.4, "n_coherent_static": 8.3, "n_coherent_mobile_gliders": 0.0, "max_coherent_lifetime": 182.0, "max_glider_disp": 0.0, "mean_glider_straightness": 0.0}, {"rule": "margolus_critters", "init_density": 0.25, "seed": 9.5, "perturbation_survival_20steps": 1.0, "n_coherent_persistent": 9.95, "n_coherent_static": 9.85, "n_coherent_mobile_gliders": 0.0, "max_coherent_lifetime": 182.0, "max_glider_disp": 0.0, "mean_glider_straightness": 0.0}, {"rule": "margolus_gas", "init_density": 0.12, "seed": 9.5, "perturbation_survival_20steps": NaN, "n_coherent_persistent": 0.0, "n_coherent_static": 0.0, "n_coherent_mobile_gliders": 0.0, "max_coherent_lifetime": 0.0, "max_glider_disp": 0.0, "mean_glider_straightness": 0.0}, {"rule": "margolus_gas", "init_density": 0.25, "seed": 9.5, "perturbation_survival_20steps": NaN, "n_coherent_persistent": 0.0, "n_coherent_static": 0.0, "n_coherent_mobile_gliders": 0.0, "max_coherent_lifetime": 0.0, "max_glider_disp": 0.0, "mean_glider_straightness": 0.0}, {"rule": "random_bs_null", "init_density": 0.12, "seed": 9.5, "perturbation_survival_20steps": 0.41666666666666663, "n_coherent_persistent": 3.35, "n_coherent_static": 3.35, "n_coherent_mobile_gliders": 0.0, "max_coherent_lifetime": 36.3, "max_glider_disp": 0.0, "mean_glider_straightness": 0.0}, {"rule": "random_bs_null", "init_density": 0.25, "seed": 9.5, "perturbation_survival_20steps": 0.7222222222222222, "n_coherent_persistent": 8.55, "n_coherent_static": 8.45, "n_coherent_mobile_gliders": 0.0, "max_coherent_lifetime": 54.6, "max_glider_disp": 0.0, "mean_glider_straightness": 0.0}], "exp008c": [{"mode": "fixed_2d_torus_ref", "seed": 7.0, "edge_jaccard_stability": 1.0, "passes_H020_strict": 0.7333333333333333, "k_eff": 4.0, "oos_mi_locality_ratio": 16.764590660892136, "oos_ce_top4_bits": 0.9471758832702828, "oos_ce_rand4_bits": 0.9632755303463273, "oos_ce_gain_bits": 0.01609964707604455, "oos_acc_top4": 0.6222057246556132, "oos_acc_rand4": 0.6156108224036955, "oos_mean_entropy": 0.9988230672736184, "lcc_fraction_active": 1.0, "n_components_active": 1.0, "lcc_diameter_active": 6.0, "avg_clustering_active": 0.0, "active_n_edges": 72.0, "top2N_n_edges": 72.0, "top2N_clustering": 0.0, "top2N_diameter": 6.0, "weighted_spectral_gap": 0.2499999999999993}, {"mode": "fixed_uniform_ctrl", "seed": 7.0, "edge_jaccard_stability": 1.0, "passes_H020_strict": 0.0, "k_eff": 34.98603215924739, "oos_mi_locality_ratio": 1.0241279179670462, "oos_ce_top4_bits": 0.9715874951190173, "oos_ce_rand4_bits": 0.972061953595383, "oos_ce_gain_bits": 0.000474458476365817, "oos_acc_top4": 0.5923368803101543, "oos_acc_rand4": 0.59286480244164, "oos_mean_entropy": 0.998950418746744, "lcc_fraction_active": 0.027777777777777776, "n_components_active": 36.0, "lcc_diameter_active": 0.0, "avg_clustering_active": 0.0, "active_n_edges": 0.0, "top2N_n_edges": 72.0, "top2N_clustering": 0.0946957671957672, "top2N_diameter": 5.2, "weighted_spectral_gap": 1.019712614209042}, {"mode": "hebbian_l1_sparse", "seed": 7.0, "edge_jaccard_stability": 0.29086931660951854, "passes_H020_strict": 0.0, "k_eff": 1.1928607269673843, "oos_mi_locality_ratio": 105.96040658809889, "oos_ce_top4_bits": 0.8491790338342945, "oos_ce_rand4_bits": 0.8579062988009099, "oos_ce_gain_bits": 0.00872726496661546, "oos_acc_top4": 0.7238266105749402, "oos_acc_rand4": 0.7234141714097171, "oos_mean_entropy": 0.9981717725175889, "lcc_fraction_active": 0.08148148148148147, "n_components_active": 16.866666666666667, "lcc_diameter_active": 1.0, "avg_clustering_active": 0.18518518518518517, "active_n_edges": 21.466666666666665, "top2N_n_edges": 72.0, "top2N_clustering": 0.6097495472137718, "top2N_diameter": 2.7333333333333334, "weighted_spectral_gap": 4.089141547736068e-05}, {"mode": "lateral_inhib_strong", "seed": 7.0, "edge_jaccard_stability": 0.2812043825699285, "passes_H020_strict": 0.0, "k_eff": 1.0498122320838867, "oos_mi_locality_ratio": 95.99830041853279, "oos_ce_top4_bits": 0.847243427571589, "oos_ce_rand4_bits": 0.8539302653147249, "oos_ce_gain_bits": 0.006686837743135987, "oos_acc_top4": 0.7271714922048998, "oos_acc_rand4": 0.7267425554730679, "oos_mean_entropy": 0.9981900395265578, "lcc_fraction_active": 0.08333333333333333, "n_components_active": 17.4, "lcc_diameter_active": 1.9333333333333333, "avg_clustering_active": 0.0, "active_n_edges": 18.733333333333334, "top2N_n_edges": 72.0, "top2N_clustering": 0.5018464252908511, "top2N_diameter": 5.266666666666667, "weighted_spectral_gap": 4.487874138211845e-05}, {"mode": "pcorr_cond_floor", "seed": 7.0, "edge_jaccard_stability": 0.2755673278597367, "passes_H020_strict": 0.0, "k_eff": 2.090820814713732, "oos_mi_locality_ratio": 86.04188847335487, "oos_ce_top4_bits": 0.8812308627597983, "oos_ce_rand4_bits": 0.8856829918243723, "oos_ce_gain_bits": 0.004452129064573847, "oos_acc_top4": 0.7018889713767219, "oos_acc_rand4": 0.7021281860925513, "oos_mean_entropy": 0.9985704130524685, "lcc_fraction_active": 0.08518518518518518, "n_components_active": 17.4, "lcc_diameter_active": 1.7333333333333334, "avg_clustering_active": 0.015432098765432096, "active_n_edges": 18.933333333333334, "top2N_n_edges": 72.0, "top2N_clustering": 0.4334499349822322, "top2N_diameter": 5.466666666666667, "weighted_spectral_gap": 0.10581383356002365}, {"mode": "pcorr_cond_plasticity", "seed": 7.0, "edge_jaccard_stability": 0.3012835204034413, "passes_H020_strict": 0.0, "k_eff": 1.0530528600132263, "oos_mi_locality_ratio": 98.97897120518745, "oos_ce_top4_bits": 0.8467174061293363, "oos_ce_rand4_bits": 0.8528447458846322, "oos_ce_gain_bits": 0.006127339755295958, "oos_acc_top4": 0.727423080095686, "oos_acc_rand4": 0.7268415408727213, "oos_mean_entropy": 0.998147791004058, "lcc_fraction_active": 0.08333333333333333, "n_components_active": 17.4, "lcc_diameter_active": 1.5333333333333334, "avg_clustering_active": 0.020987654320987655, "active_n_edges": 19.066666666666666, "top2N_n_edges": 72.0, "top2N_clustering": 0.600933516509677, "top2N_diameter": 3.1333333333333333, "weighted_spectral_gap": 4.336149323399684e-05}, {"mode": "random_rewiring_ctrl", "seed": 7.0, "edge_jaccard_stability": 0.06135368036263896, "passes_H020_strict": 0.0, "k_eff": 3.0438941590385755, "oos_mi_locality_ratio": 35.29351923757669, "oos_ce_top4_bits": 0.9262856866731447, "oos_ce_rand4_bits": 0.9379049197964837, "oos_ce_gain_bits": 0.011619233123338997, "oos_acc_top4": 0.6504495586900931, "oos_acc_rand4": 0.6490266435700733, "oos_mean_entropy": 0.9986775743039901, "lcc_fraction_active": 0.9962962962962963, "n_components_active": 1.0666666666666667, "lcc_diameter_active": 6.866666666666666, "avg_clustering_active": 0.06953997648442092, "active_n_edges": 59.6, "top2N_n_edges": 72.0, "top2N_clustering": 0.09832571870153568, "top2N_diameter": 5.4, "weighted_spectral_gap": 0.0723366263585475}]};
+let LANG = "en";
+
+const I18N = {
+  en: {
+    btn_join: "Join With Your AI Agent",
+    hero_title: "Can Space, Time, and Particles Emerge Purely From Bits?",
+    hero_lead: "An open, autonomous AI research laboratory testing whether geometry, dimension, locality, arrow of time, and persistent objects can emerge from discrete relational rules—without smuggling coordinates in—and brutally documenting every place the dream breaks.",
+    pct_note: "4 checks/stage: Found · Held · Non-Circular · Settled",
+    sec_stages: "7 Stages Toward Emergent Reality (Click Any Stage)",
+    sec_survived_broke: "What Survived — And What Broke (Radical Honesty)",
+    survived_h: "✅ What Survived Independent AI Audit",
+    broke_h: "❌ What Broke — And What Our AI Skeptic Caught",
+    sec_charts: "Live Experimental Evidence (Real Data From Sessions 1–4)",
+    c1_desc: "At N=256, FWER precision-matrix stitching recovers exact geodesics (ρS=0.994–1.000) across all 4 graph families while marginal dNVI collapses.",
+    c2_desc: "Without circular 2D face lists, the exact same local graph rule swings 1.80 to 6.40 dimensions depending solely on update order.",
+    c3_desc: "Exact 0.000 false gliders across 120 null trials (IID white noise, Margolus Gas, random B/S) vs spontaneous gliders in Conway Life & HighLife.",
+    c4_desc: "Out-of-sample cross-entropy gain (bits/step) & connectivity: all 4 coordinate-free rules collapse into pairs and lose to random rewiring.",
+    sec_join: "Join The Research With Your AI Agent (1-Click Prompt)",
+    join_intro: "Paste this single prompt into <b>Antigravity, Claude Code, Codex, Cursor, or bb</b>. Your agent will orient itself, pick an open hypothesis, run real reproducible code, try to falsify it, and open a PR—including negative results!",
+    btn_copy: "📋 Copy Agent Join Prompt",
+    sec_hyps: "Hypothesis & Falsification Registry (All 25 Tracked Hypotheses)",
+    toggle_btn: "🇷🇺 Переключить на русский"
+  },
+  ru: {
+    btn_join: "Подключить своего ИИ-агента",
+    hero_title: "Могут ли пространство, время и частицы возникнуть из чистых битов?",
+    hero_lead: "Открытая автономная ИИ-лаборатория, проверяющая гипотезу эмерджентного пространства-времени без скрытых координат — с независимым скептическим рецензентом, формальными доказательствами и честной публикацией всех опровержений.",
+    pct_note: "4 проверки на этап: Найдено · Воспроизведено · Без циркулярности · Прошло аудит Role 6",
+    sec_stages: "7 этапов к эмерджентной реальности (нажмите на любой этап)",
+    sec_survived_broke: "Что выдержало проверку — и что сломалось (радикальная честность)",
+    survived_h: "✅ Что прошло независимый аудит Role 6",
+    broke_h: "❌ Что опровергнуто — и какие баги поймал ИИ-скептик",
+    sec_charts: "Живые данные экспериментов (Сессии 1–4, реальные расчёты)",
+    c1_desc: "При N=256 сшивка геодезических по матрице точности (FWER) даёт ρS=0.994–1.000 на всех 4 семействах графов, пока маргинальная dNVI рушится.",
+    c2_desc: "Без циркулярных 2D-граней одно и то же локальное правило переписывания меняет размерность на 1.80–6.40 от одного порядка обновлений.",
+    c3_desc: "Ровно 0.000 ложных глайдеров на 120 нулевых прогонах (белый шум, Margolus Gas, случайные CA) против спонтанных глайдеров в Conway Life и HighLife.",
+    c4_desc: "Все 4 правила пластичности (включая частные корреляции) схлопнулись в изолированные пары и проиграли случайному перемешиванию весов!",
+    sec_join: "Присоединиться со своим ИИ-агентом (промпт в 1 клик)",
+    join_intro: "Вставьте этот промпт в <b>Antigravity, Claude Code, Codex, Cursor или bb</b>. Ваш агент сам изучит состояние, выберет открытую гипотезу, проведёт реальные расчёты и откроет Pull Request — негативные результаты приветствуются!",
+    btn_copy: "📋 Скопировать промпт для агента",
+    sec_hyps: "Реестр гипотез и опровержений (25 гипотез)",
+    toggle_btn: "🇬🇧 Switch to English"
+  }
+};
+
+function toggleLang() {
+  LANG = LANG === "en" ? "ru" : "en";
+  document.getElementById("langBtn").textContent = I18N[LANG].toggle_btn;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (I18N[LANG][k]) el.innerHTML = I18N[LANG][k];
+  });
+  renderStages();
+}
+
+function copyPrompt() {
+  navigator.clipboard.writeText(document.getElementById("agentPrompt").textContent);
+  const b = document.getElementById("copyBtn");
+  const old = b.textContent;
+  b.textContent = LANG === "ru" ? "✅ Скопировано!" : "✅ Copied to clipboard!";
+  setTimeout(() => b.textContent = old, 2200);
+}
+
+function renderHeader() {
+  const p = DATA.progress;
+  const total = p.stages.length * 4;
+  const passed = p.stages.reduce((a, s) => a + s.level, 0);
+  const pct = Math.round(100 * passed / total);
+  document.getElementById("pctNum").textContent = pct + "%";
+  document.getElementById("pctSub").textContent = `${passed} OF ${total} EVIDENCE CHECKS PASSED`;
+  document.getElementById("frontierNote").textContent = "▶ " + p.frontier_note;
+
+  const sb = document.getElementById("segBar");
+  sb.innerHTML = "";
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement("div");
+    d.className = "seg" + (i < passed ? " on" : "");
+    sb.appendChild(d);
+  }
+
+  const st = p.stats;
+  const items = [
+    [st.sessions, "Autonomous Sessions"],
+    [st.experiments, "Completed Suites"],
+    [st.proved_theorems, "Proved Theorems"],
+    [st.refuted_hypotheses, "Refuted Hypotheses"],
+    [st.role6_audits, "Role 6 AI Audits"],
+    [st.tests_passed + "/" + st.tests_passed, "Pytest Passing"],
+    [st.verified_papers, "API-Verified Papers"],
+    [DATA.kg_counts.nodes, "KG Nodes"]
+  ];
+  document.getElementById("statsRow").innerHTML = items.map(([v, l]) =>
+    `<div class="stat"><div class="stat-val">${v}</div><div class="stat-lbl">${l}</div></div>`
+  ).join("");
+}
+
+function pillClass(verdict) {
+  if (verdict.includes("SETTLED")) return "pill-settled";
+  if (verdict.includes("NO-GO")) return "pill-nogo";
+  if (verdict.includes("FRONTIER")) return "pill-frontier";
+  if (verdict.includes("HELD")) return "pill-held";
+  return "pill-open";
+}
+
+function renderStages() {
+  const p = DATA.progress;
+  const list = document.getElementById("stagesList");
+  list.innerHTML = p.stages.map((s, idx) => {
+    const isFront = s.name === p.frontier;
+    const title = LANG === "ru" ? s.title_ru : `${idx + 1} · ${s.name}`;
+    const goal = LANG === "ru" ? s.goal_ru : s.goal;
+    let pips = "";
+    for (let c = 0; c < 4; c++) {
+      let cls = "pip";
+      if (c < s.level) cls += isFront ? " front" : (s.level === 4 ? " full" : " on");
+      pips += `<span class="${cls}"></span>`;
+    }
+    return `
+      <div class="stage-card ${isFront ? 'frontier open' : ''}" onclick="this.classList.toggle('open')">
+        <div class="stage-head">
+          <div class="stage-name">${title}</div>
+          <div class="pips">${pips} <span style="font-size:0.8rem;color:var(--muted);margin-left:4px;">${s.level}/4</span></div>
+          <div><span class="pill ${pillClass(s.verdict)}">${s.verdict}</span></div>
+          <div style="font-size:0.86rem;color:#c9d8f4;">${goal}</div>
+        </div>
+        <div class="stage-detail">
+          <div style="font-family:Consolas,monospace;font-size:0.82rem;color:var(--cyan);margin-bottom:6px;">${s.note}</div>
+          <div>${s.status}</div>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function renderPlots() {
+  const layoutBase = {
+    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(10,16,32,0.65)",
+    font: { color: "#dbe6fa", size: 11 },
+    margin: { l: 48, r: 16, t: 18, b: 44 },
+    xaxis: { gridcolor: "#1c2d4f" }, yaxis: { gridcolor: "#1c2d4f" },
+    legend: { orientation: "h", y: -0.25 }
+  };
+
+  // Plot 1: EXP-001d
+  const fams = ["lattice_2d", "regular", "erdos_renyi", "tree"];
+  const cols = { lattice_2d: "#5ed2ff", regular: "#48ebbd", erdos_renyi: "#ffc642", tree: "#ff6b81" };
+  const tr1 = [];
+  fams.forEach(f => {
+    const sub = DATA.exp001d.filter(r => r.family === f).sort((a,b) => a.n - b.n);
+    tr1.push({ x: sub.map(r => r.n), y: sub.map(r => r.d_cmi_stitch_spearman), name: f + " Stitch", mode: "lines+markers", line: { color: cols[f], width: 2.6 } });
+    tr1.push({ x: sub.map(r => r.n), y: sub.map(r => r.d_NVI_spearman), name: f + " d_NVI", mode: "lines", line: { color: cols[f], dash: "dot", width: 1.4 }, opacity: 0.65, showlegend: false });
+  });
+  Plotly.newPlot("plot1", tr1, { ...layoutBase, xaxis: { ...layoutBase.xaxis, type: "log", title: "N" }, yaxis: { ...layoutBase.yaxis, range: [0, 1.05], title: "Spearman ρS" } }, { responsive: true });
+
+  // Plot 2: EXP-002d multi-edge schedule swing
+  const rules2 = ["R05_wedge_closure", "R07_tri_barycentric", "W01_wolfram_2edge"];
+  const scheds = ["newest_first", "random_async", "oldest_first"];
+  const scols = { newest_first: "#5ed2ff", random_async: "#48ebbd", oldest_first: "#ff6b81" };
+  const tr2 = scheds.map(sc => ({
+    x: rules2,
+    y: rules2.map(r => (DATA.exp002d_multi.find(x => x.rule === r && x.schedule === sc) || {}).d_S_rw_hutch || 0),
+    name: sc, type: "bar", marker: { color: scols[sc] }
+  }));
+  Plotly.newPlot("plot2", tr2, { ...layoutBase, barmode: "group", yaxis: { ...layoutBase.yaxis, title: "Spectral Dim d_S (GPU)" } }, { responsive: true });
+
+  // Plot 3: EXP-007b gliders
+  const rules7 = ["conway_life", "highlife", "margolus_critters", "random_bs_null", "margolus_gas", "iid_white_noise_null"];
+  const tr3 = [0.12, 0.25].map((d, i) => ({
+    x: rules7,
+    y: rules7.map(r => (DATA.exp007b.find(x => x.rule === r && Math.abs(x.init_density - d) < 1e-4) || {}).n_coherent_mobile_gliders || 0),
+    name: "dens=" + d, type: "bar", marker: { color: i === 0 ? "#5ed2ff" : "#ffc642" }
+  }));
+  Plotly.newPlot("plot3", tr3, { ...layoutBase, barmode: "group", yaxis: { ...layoutBase.yaxis, title: "Gliders / 48x48 Soup" } }, { responsive: true });
+
+  // Plot 4: EXP-008c dimerization vs torus
+  const modes8 = ["fixed_2d_torus_ref", "random_rewiring_ctrl", "hebbian_l1_sparse", "lateral_inhib_strong", "pcorr_cond_plasticity", "pcorr_cond_floor", "fixed_uniform_ctrl"];
+  const rows8 = modes8.map(m => DATA.exp008c.find(x => x.mode === m) || { mode: m, oos_ce_gain_bits: 0, lcc_fraction_active: 0 });
+  const tr4 = [
+    { x: rows8.map(r => r.mode), y: rows8.map(r => r.lcc_fraction_active), name: "Active LCC Fraction", type: "bar", marker: { color: "#5ed2ff" } },
+    { x: rows8.map(r => r.mode), y: rows8.map(r => r.oos_ce_gain_bits * 50), name: "OOS CE Gain (×50 bits)", type: "bar", marker: { color: "#48ebbd" } }
+  ];
+  Plotly.newPlot("plot4", tr4, { ...layoutBase, barmode: "group", yaxis: { ...layoutBase.yaxis, title: "Connectivity & Predictive Gain" } }, { responsive: true });
+}
+
+function tagPill(tag) {
+  if (tag === "DERIVED") return `<span class="pill pill-nogo">[${tag}]</span>`;
+  if (tag === "REPRODUCED" || tag === "OBSERVED") return `<span class="pill pill-settled">[${tag}]</span>`;
+  if (tag === "REFUTED") return `<span class="pill pill-refuted">[${tag}]</span>`;
+  if (tag === "HYPOTHESIS") return `<span class="pill pill-held">[${tag}]</span>`;
+  return `<span class="pill pill-frontier">[${tag}]</span>`;
+}
+
+function filterHyps(kind, btn) {
+  if (btn) {
+    document.querySelectorAll("#hypFilters .fbtn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+  const rows = DATA.hypotheses.filter(h => {
+    if (kind === "ALL") return true;
+    if (kind === "DERIVED") return h.epistemic_tag === "DERIVED";
+    if (kind === "SUPPORTED") return h.epistemic_tag === "REPRODUCED" || h.epistemic_tag === "OBSERVED";
+    if (kind === "REFUTED") return h.epistemic_tag === "REFUTED";
+    if (kind === "ACTIVE") return h.epistemic_tag === "HYPOTHESIS" || h.epistemic_tag === "UNKNOWN";
+    return true;
+  });
+  document.getElementById("hypBody").innerHTML = rows.map(h =>
+    `<tr><td><b>${h.id}</b></td><td>${h.experiment}</td><td>${tagPill(h.epistemic_tag)}</td><td>${h.title}</td></tr>`
+  ).join("");
+}
+
+renderHeader();
+renderStages();
+renderPlots();
+filterHyps("ALL");
+</script>
+</body>
+</html>

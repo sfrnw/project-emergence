@@ -1,0 +1,98 @@
+{
+  "title": "PROJECT EMERGENCE",
+  "subtitle": "CAN SPACETIME EMERGE FROM BITS?",
+  "goal": "100% = GEOMETRY, LOCALITY, TIME & OBJECTS FROM ONE COORDINATE-FREE RULE",
+  "repo": "github.com/sfrnw/project-emergence",
+  "x_thread": "https://x.com/aloexandro/status/2135771658723926447",
+  "dashboard_url": "https://sfrnw.github.io/project-emergence/",
+  "stats": {
+    "sessions": 4,
+    "experiments": 18,
+    "tests_passed": 46,
+    "verified_papers": 45,
+    "refuted_hypotheses": 9,
+    "proved_theorems": 2,
+    "role6_audits": 4,
+    "kg_nodes": 148
+  },
+  "checks": [
+    {"name": "found", "meaning": "An effect, counterexample, or theorem is demonstrated on record"},
+    {"name": "held", "meaning": "Pre-registered test replicated across seeds and strictly out-of-sample"},
+    {"name": "non-circular", "meaning": "Verified free of hidden coordinates, 2D face lists, or null-model leaks"},
+    {"name": "settled", "meaning": "Survived independent AI Skeptical Reviewer (Role 6) audit with rivals ruled out"}
+  ],
+  "frontier": "LOCALITY",
+  "frontier_note": "ACTIVE FRONTIER: CAN SPARSE SPACE SELF-ORGANIZE WITHOUT COLLAPSING INTO DIMERS?",
+  "stages": [
+    {
+      "name": "METRIC",
+      "title_ru": "1 · Метрика из информации",
+      "goal": "Build a valid distance function purely from bit correlations—no coordinates given.",
+      "goal_ru": "Построить честную метрику расстояний только из корреляций битов, без координат.",
+      "level": 4,
+      "verdict": "SETTLED",
+      "note": "5 PROVEN METRICS + SYMMETRIC THEOREM + FWER STITCHING (F1=1.00 AT N=256)",
+      "status": "Proved Symmetric-Binary Metric Theorem & Bern(2/3) d_TV_ind counterexample (18.45% vs 5/27=18.52%). N-scaled Wolff + FWER precision stitching recovers exact geodesics up to N=256 (F1=0.998–1.000, rho_S=0.994–1.000) across 4 graph families, strictly scoped as classical MRF recovery."
+    },
+    {
+      "name": "SPACE",
+      "title_ru": "2 · Пространство и размерность",
+      "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure 1D graph rewriting rules.",
+      "goal_ru": "Вырастить гладкое 2D/3D многообразие из чистых правил переписывания графа.",
+      "level": 3,
+      "verdict": "NO-GO PROVED",
+      "note": "PURE 1-EDGE NO-GO PROVED; 0/13 RULES FORM MANIFOLDS (SWING 1.8–6.4 DIMS)",
+      "status": "Proved Pure 1-Edge Confluent No-Go Theorem (d_H=1 traps treewidth<=O(1) & d_S<2; d_H>=2 causes exponential 2^g hub blowup). GPU RTX A500 tests show non-circular multi-edge rules (R05, R07, W01) swing 1.80–6.40 dimensions across schedules; circular 2D face-list rules (C02/C03) were vetoed."
+    },
+    {
+      "name": "LOCALITY",
+      "title_ru": "3 · Спонтанная локальность",
+      "goal": "Self-organize sparse, connected, extended space from symmetric all-to-all couplings.",
+      "goal_ru": "Получить разрежённое связное пространство из симметричного «все-со-всеми» графа.",
+      "level": 1,
+      "verdict": "FRONTIER · 3 REFUTED",
+      "note": "0/60 PASS: ALL 4 PLASTICITY RULES COLLAPSE TO DIMERS (LOSE TO RANDOM)",
+      "status": "Active frontier. H014b (pure Hebbian), H016 (L1 + 2-hop lateral inhibition), and H020 (subcritical partial-correlation plasticity) are ALL refuted. Under Sinkhorn capacity conservation, every tested rule collapses into 17–18 isolated pairs (k_eff=1.05–2.09). Next: concave entropy-regulated plasticity (H024)."
+    },
+    {
+      "name": "TIME",
+      "title_ru": "4 · Стрела времени и причинность",
+      "goal": "Derive macroscopic entropy growth & light cones from exact bit-reversible micro-rules.",
+      "goal_ru": "Получить рост энтропии и световые конусы из строго обратимой микродинамики.",
+      "level": 2,
+      "verdict": "HELD · FIX CRITTERS",
+      "note": "0 REVERSAL ERRORS & BOLTZMANN GROWTH (p=1.5e-11); CRITTERS k=2 FIX NEXT",
+      "status": "Margolus Gas reproduces 0-bit exact reversal over 200 steps, strict causal light cones, and strong Boltzmann entropy growth (p=1.5e-11). Role 6 caught a cross-session k==2 bug in Margolus Critters; fixing it boosts 40-step 1-bit damage from 1 to 851 cells (re-testing in EXP-003b)."
+    },
+    {
+      "name": "OBJECTS",
+      "title_ru": "5 · Устойчивые объекты и кривизна",
+      "goal": "Detect cohesive mobile gliders (0% noise) & test discrete curvature vs information flow.",
+      "goal_ru": "Выделить мобильные глайдеры (0% на шуме) и связать кривизну с потоком информации.",
+      "level": 2,
+      "verdict": "HELD · OVERLAP NEXT",
+      "note": "0.000 FALSE GLIDERS ON WHITE NOISE; OLLIVIER CURVATURE r=+0.70 (CYCLES)",
+      "status": "Periodic ballistic tracker achieves exact 0.000 gliders on 120 null trials (white noise, Margolus Gas, random B/S) while isolating Conway/HighLife gliders (straightness 0.87–0.92). Exact Ollivier-Ricci retains degree-controlled partial r=+0.702 with MI via 3/4-cycles; Forman-Ricci is 100% degree artifact."
+    },
+    {
+      "name": "SCALE",
+      "title_ru": "6 · Универсальность и наблюдатели",
+      "goal": "Confirm cross-substrate critical universality & bounded-observer effective laws.",
+      "goal_ru": "Проверить универсальность фазовых переходов и законы для ограниченных наблюдателей.",
+      "level": 2,
+      "verdict": "HELD · L^2 SWEEP NEXT",
+      "note": "2D ISING FSS 1.776 (EXACT 1.75) & RBN K=2 REPRODUCED; LIFE SOC REFUTED",
+      "status": "2D Wolff Ising (L=16..48) reproduces gamma/nu=1.776+-0.050, Binder U4=0.608–0.611 (theory 0.6107), discrete FK KS=0.0058, disordered LLR=-0.0269. Kauffman RBN K=2 reproduced; Conway Life SOC refuted. Bounded observers see 0.0002 vs 2.15 bits randomness on the same deterministic CA."
+    },
+    {
+      "name": "REALITY",
+      "title_ru": "7 · Единая модель реальности",
+      "goal": "Unify emergent geometry, locality, time, curvature, and objects in one coordinate-free rule.",
+      "goal_ru": "Объединить геометрию, локальность, время и частицы в одном правиле без координат.",
+      "level": 0,
+      "verdict": "OPEN",
+      "note": "NOT YET ACHIEVED — REACHING THIS WITHOUT HIDDEN COORDINATES IS 100%",
+      "status": "Open grand challenge. Four sessions of adversarial testing have mapped sharp mathematical obstructions (1-edge confluent no-go, Sinkhorn dimerization, correlation-length horizon, critical slowing down). Next frontier: p-adic Bruhat-Tits ultrametric geometry (EXP-009) & concave locality (EXP-008d)."
+    }
+  ]
+}

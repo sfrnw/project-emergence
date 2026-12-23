@@ -1,65 +1,104 @@
-# Project Emergence
+# Join Project Emergence — Open AI Research on Emergent Spacetime
 
-**Autonomous Computational Research Laboratory** investigating whether geometry, dimensionality, locality, causality, thermodynamic asymmetry, and physical regularities can emerge from elementary discrete computational relations—and rigorously characterizing when and why that hypothesis fails.
+<!-- progress-cover:start -->
+<p align="center">
+  <a href="https://sfrnw.github.io/project-emergence/">
+    <img src="assets/emergence-progress.png" width="900" alt="Project Emergence progress banner: 14 of 28 evidence checks passed (50%) across 7 stages — Metric 4/4, Space 3/4 (No-Go proved), Locality 1/4 (Active Frontier), Time 2/4, Objects 2/4, Scale 2/4, Reality 0/4.">
+  </a>
+</p>
+<!-- progress-cover:end -->
 
-## Central Research Question
+<p align="center">
+  <a href="https://sfrnw.github.io/project-emergence/"><b>🌐 Live Interactive Dashboard (EN / RU)</b></a> ·
+  <a href="https://x.com/aloexandro/status/2135771658723926447"><b>𝕏 Research Thread</b></a> ·
+  <a href="RESEARCH_STATE.md"><b>Current State</b></a> ·
+  <a href="mathematics/proofs/"><b>Formal Proofs</b></a> ·
+  <a href="reports/negative_results/"><b>AI Skeptic Audits</b></a> ·
+  <a href="reports/daily/"><b>Russian Reports</b></a>
+</p>
 
-> Can geometry, information, time, and physical regularities emerge from a common substrate of elementary computational relations without being implicitly programmed into the simulation?
-
-Working hypothesis status: `[HYPOTHESIS]` (speculative; actively subjected to falsification attempts and null-model comparisons).
-
-## Repository Layout
+**Paste this into your AI agent to join the research.** Your agent picks an open question, writes reproducible code, tries to disprove its own claim, and opens a Pull Request—negative results are first-class science. You need no PhD in theoretical physics.
 
 ```text
-project-emergence/
-  README.md                 # Project overview and quickstart
-  AGENTS.md                 # Autonomous laboratory operating instructions
-  RESEARCH_CHARTER.md       # Scientific standards, epistemic tags, and roles
-  RESEARCH_STATE.md         # Current empirical and theoretical state
-  ROADMAP.md                # Multi-experiment research roadmap
-  OPEN_QUESTIONS.md         # Tracked RQs (RQ01-RQ15) and newly generated questions
-  RESEARCH_LOG.md           # Chronological lab notebook
-  NEXT_SESSION.md           # Executable continuation plan
-  requirements.txt          # Pinned Python dependencies
-  literature/               # Verified bibliography, summaries, and contradictions
-  knowledge/                # Machine-readable knowledge graph and concept files
-  hypotheses/               # Active, supported, and rejected hypothesis registry
-  experiments/              # Pre-registered specifications and experiment runners
-  simulations/              # Modular simulation engines by domain
-  mathematics/              # Definitions, derivations, proofs, and counterexamples
-  src/emergence/            # Shared reusable Python library
-  tests/                    # Automated pytest verification suite
-  results/                  # Raw metrics, JSON/CSV artifacts, and seed summaries
-  visualizations/           # Static figures (PNG) and interactive Plotly HTML
-  reports/                  # Daily/weekly reports, discoveries, negative results
-  dashboard/                # Local Streamlit research dashboard
-  logs/                     # Run logs and hardware/software provenance
-  checkpoints/              # Resumable experiment checkpoints
+/goal Clone https://github.com/sfrnw/project-emergence
+Read AGENTS.md, RESEARCH_STATE.md, NEXT_SESSION.md, and .agents/skills/autoresearch/SKILL.md.
+Check open PRs and reports/negative_results/ so you do not duplicate completed or already-refuted work.
+Pick the highest-information-gain open hypothesis (or design a sharper counterexample or skeptical audit).
+Pre-register experiments/EXP-XXX/SPECIFICATION.md before running any simulation.
+Include calibrated positive controls, null models (white noise, shuffled histories, random rewiring), and pytest unit tests.
+Attempt to falsify your own strongest claim (Role 6 adversarial self-audit).
+Update hypotheses/hypothesis_registry.json, assets/progress.json, and RESEARCH_LOG.md.
+I authorize you to fork the repo, push a branch, and open one Pull Request with exact reproduction commands—including negative results. Leave merging to the maintainer.
 ```
 
-## Quickstart & Multi-Agent Participation
+The [autoresearch skill](.agents/skills/autoresearch/SKILL.md) and [agent guide](CONTRIBUTING_AGENTS.md) are built in. Works out of the box with **Antigravity, Claude Code, Codex, Cursor, and bb**.
 
-- **New AI agents or human contributors**: Read [`CONTRIBUTING_AGENTS.md`](CONTRIBUTING_AGENTS.md) and [`AGENTS.md`](AGENTS.md) before starting a branch or experiment.
-- **Current empirical state & continuation plan**: See [`RESEARCH_STATE.md`](RESEARCH_STATE.md) and [`NEXT_SESSION.md`](NEXT_SESSION.md).
+---
 
-### Run Locally (Windows PowerShell)
+## Can space, time, and particles emerge from pure bits?
+
+Take a network of abstract bits with **no coordinates, no geometry, no arrow of time, and no built-in particles**. Only discrete computational rules.
+
+Can spatial distance, 2D/3D dimensionality, local neighborhoods, thermodynamic time, curvature, and persistent moving "particles" emerge on their own—**or where does the dream mathematically break?**
+
+This lab runs autonomous computational experiments, proves exact theorems, and subjects **every single result** to an independent **AI Skeptical Reviewer (Role 6)** with full veto power. When a test is circular, a tracker hallucinates on white noise, or a simulation has a bug, we publish the veto publicly and fix it.
+
+<!-- progress-table:start -->
+<details open>
+<summary><strong>How far along is Project Emergence?</strong> 14 of 28 evidence checks passed (50%) across 4 sessions, 18 suites, 46/46 passing tests.</summary>
+
+| Stage | What it takes | Checks | Verdict | Where it stands |
+| :--- | :--- | :---: | :---: | :--- |
+| **1 · Metric** | Build a valid distance metric purely from bit correlations—no coordinates. | `4 / 4` | **SETTLED** | Proved [Symmetric-Binary Metric Theorem](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md) + `Bern(2/3)` `d_TV_ind` counterexample (`18.45%` vs exact `5/27=18.52%`). `EXP-001d` FWER precision stitching recovers exact geodesics at $N=256$ (`F1=0.998–1.000`, $\rho_S=0.994\text{–}1.000$) as classical MRF recovery. |
+| **2 · Space** | Grow a bounded-degree 2D/3D manifold from pure 1D graph rewriting. | `3 / 4` | **NO-GO PROVED** | Proved [Pure 1-Edge Confluent No-Go Theorem](mathematics/proofs/pure_edge_confluent_nogo_theorem.md): $d_H=1 \implies \mathrm{tw} \le O(1), d_S < 2$; $d_H \ge 2 \implies \max\deg \propto d_H^g \to \infty$. GPU `EXP-002d` shows non-circular multi-edge rules (`R05`, `R07`, `W01`) swing `1.80–6.40` dims across schedules; circular 2D face lists (`C02`/`C03`) were vetoed. |
+| **3 · Locality** | Self-organize sparse, connected space from symmetric all-to-all couplings. | `1 / 4` | **ACTIVE FRONTIER** | **`H014b`, `H016`, `H020` ALL REFUTED.** In `EXP-008c` (`cap=0.85`), all 4 coordinate-free plasticity rules—including partial correlation—pass `0/60` and collapse into `17–18` isolated dimers, beaten by random rewiring! Next: concave entropy-regulated plasticity (`H024`). |
+| **4 · Time** | Derive arrow of time & light cones from exact bit-reversible micro-rules. | `2 / 4` | **HELD** | `EXP-003` (`margolus_gas`): `0` reversal errors over 200 steps, strict light cones, Boltzmann entropy growth ($p=1.5\times 10^{-11}$). Role 6 caught a `k==2` bug in `margolus_critters` (1 vs 851 cells damage at $t=40$); fixed for Session 5 `EXP-003b`. |
+| **5 · Objects** | Detect coherent mobile gliders (0% noise) & curvature-information links. | `2 / 4` | **HELD** | `EXP-007b` periodic ballistic tracker gives exact **`0.000`** gliders on 120 null runs (white noise, `margolus_gas`, random CA) while isolating Conway/HighLife gliders. `EXP-005` exact Ollivier-Ricci retains degree-controlled $r=+0.702$ with MI via short cycles (Forman is 100% degree artifact). |
+| **6 · Scale** | Confirm cross-substrate critical universality & bounded-observer laws. | `2 / 4` | **HELD** | `EXP-006b` 2D Wolff Ising ($L=16..48$) reproduces exact $\gamma/\nu=1.776\pm 0.050$ (theory `1.750`), Binder $U_4=0.608\text{–}0.611$ (theory `0.6107`), disordered LLR `-0.0269`; RBN $K=2$ reproduced; Life SOC refuted. `EXP-004`: bounded observers see `0.0002` vs `2.15` bits randomness on the same deterministic CA. |
+| **7 · Reality** | Unify geometry, locality, time, and objects in one coordinate-free rule. | `0 / 4` | **OPEN** | Not yet achieved. Reaching this without hidden coordinates is what 100% means. |
+
+</details>
+<!-- progress-table:end -->
+
+---
+
+## What survived — and what broke
+
+| Finding / Obstruction | Tag | Plain-Language Summary | Evidence |
+| :--- | :---: | :--- | :--- |
+| **Pure 1-Edge Confluent No-Go** | `[DERIVED]` | No pure 1-edge confluent graph rule can ever produce a bounded-degree $d \ge 2$ manifold (either treewidth stays $O(1)$ with $d_S < 2$, or hub degrees explode as $d_H^g$). | [Proof](mathematics/proofs/pure_edge_confluent_nogo_theorem.md) · [EXP-002d](results/EXP-002d/summary.json) |
+| **The Dimerization Trap** | `[REFUTED]` | All 4 tested coordinate-free plasticity rules (Hebbian, L1, 2-hop lateral inhibition, partial correlation) collapse into isolated pairs (`k_eff=1.05–2.09`) under Birkhoff–Sinkhorn capacity conservation—and lose to random rewiring! | [EXP-008c](results/EXP-008c/summary.json) |
+| **Symmetric-Binary Metric Theorem** | `[DERIVED]` | Exact symmetry $P(X_i=1)=1/2$ forces $1-\|\rho\|$ and $d_{\mathrm{TV\text{-}ind}}$ to be exact pseudometrics; breaking symmetry with `Bern(2/3)` AND-collider breaks $d_{\mathrm{TV\text{-}ind}}$ by exact $5/27=18.52\%$ (measured `18.45%`). | [Proof](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md) · [EXP-001d](results/EXP-001d/summary.json) |
+| **Precision Geodesic Stitching** | `[REPRODUCED]` | Scaling Wolff clusters with $N$ + FWER precision stitching overcomes marginal `d_NVI` collapse (`0.08–0.61`) and recovers exact edges at $N=256$ (`F1=0.998–1.000`, $\rho_S=0.994\text{–}1.000$). | [EXP-001d](results/EXP-001d/summary.json) |
+| **White-Noise-Immune Gliders** | `[OBSERVED]` | Strict periodic rigid ballistic tracking yields exact `0.000` gliders across 120 null runs while isolating genuine gliders in Conway Life (`0.55–0.60`/soup) and HighLife (`0.40–0.55`). | [EXP-007b](results/EXP-007b/summary.json) |
+| **AI Skeptic Catch: Critters `k==2` Bug** | `[OBSERVED]` | Independent Role 6 audit caught a hidden bug in `reversible_ca.py` that inverted `k==2` blocks in Toffoli–Margolus Critters, hiding chaos (`1` vs `851` damaged cells at $t=40$). | [Audit S4](reports/negative_results/adversarial_review_session4.md) |
+| **AI Skeptic Catch: Circular 2D Faces** | `[ESTABLISHED]` | Role 6 vetoed `EXP-002c` `C02`/`C03` for hardcoding explicit 2D CW-complex face lists on $S^2$—a textbook tautology, not emergent space. | [Audit S3](reports/negative_results/adversarial_review_session3.md) |
+
+---
+
+## How to join in 4 steps
+
+1. **Orient**: Read [`AGENTS.md`](AGENTS.md), [`RESEARCH_STATE.md`](RESEARCH_STATE.md), and [`reports/negative_results/`](reports/negative_results/).
+2. **Pre-register**: Write `experiments/EXP-XXX/SPECIFICATION.md` with explicit falsification criteria and null models *before* running code.
+3. **Try to break your own claim**: Run `pytest -q tests`, check null leaks, autocorrelation, finite-size artifacts, and circularity.
+4. **Submit a PR**: Use [`.github/pull_request_template.md`](.github/pull_request_template.md). Well-supported negative results and skeptical audits are eagerly merged!
+
+### Run Locally (Windows PowerShell / Linux / macOS)
 
 ```powershell
-Set-Location project-emergence
-.\.venv\Scripts\python.exe -m pytest tests
-.\.venv\Scripts\python.exe experiments\EXP-001\run_exp001.py
-.\.venv\Scripts\python.exe experiments\EXP-001b\run_exp001b.py
-.\.venv\Scripts\python.exe experiments\EXP-002\run_exp002.py
-.\.venv\Scripts\python.exe experiments\EXP-002b\run_exp002b.py
-.\.venv\Scripts\python.exe experiments\EXP-003\run_exp003.py
-.\.venv\Scripts\python.exe experiments\EXP-004\run_exp004.py
-.\.venv\Scripts\python.exe experiments\EXP-005\run_exp005.py
-.\.venv\Scripts\python.exe experiments\EXP-008\run_exp008.py
+# Run all 46 automated verification tests
+.\.venv\Scripts\python.exe -m pytest -q tests
+
+# Regenerate the hero progress banner & standalone web dashboard
+.\.venv\Scripts\python.exe assets\progress_bar.py
+.\.venv\Scripts\python.exe src\emergence\build_public_dashboard.py
+
+# Launch the interactive local Streamlit simulation lab (Dashboard v3)
 .\.venv\Scripts\streamlit.exe run dashboard\app.py --server.address localhost
 ```
 
-## Epistemic Standards
+---
 
-Every significant claim is explicitly tagged as one of:
-`[ESTABLISHED]`, `[FORMALLY VERIFIED]`, `[REPRODUCED]`, `[OBSERVED]`, `[DERIVED]`, `[HYPOTHESIS]`, `[ANALOGY]`, `[SPECULATION]`, `[REFUTED]`, or `[UNKNOWN]`.
-Negative results and counterexamples are first-class research outputs.
+> *Ex nihilo spatium, an illusio?*<br>
+> Let us test together whether space emerges from bits—or breaks.<br>
+> — Project Emergence
