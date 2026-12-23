@@ -61,7 +61,7 @@ def partial_corr_abs(history: np.ndarray, ridge: float = 0.02) -> np.ndarray:
 
 
 def fwer_precision_stitch(history: np.ndarray, seed: int = 0, ridge: float = 0.02) -> tuple[np.ndarray, nx.Graph, float]:
-    """Zero-prior conditional-independence stitching with strict FWER max-null threshold over 3 shuffles."""
+    """Legacy three-shuffle heuristic. Forced spanning edges invalidate familywise error control."""
     n = history.shape[1]
     iu = np.triu_indices(n, k=1)
     pcorr = partial_corr_abs(history, ridge=ridge)

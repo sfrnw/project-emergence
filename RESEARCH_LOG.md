@@ -10,14 +10,14 @@
 - **13:27 UTC** — Completed full 5-stage EXP-001 suite (442.8s): 7 topologies $\times$ 30 seeds + 2 null controls + $\beta$-sweep + $T$-sweep + $N$-sweep + Noisy Majority rule sensitivity. Generated interactive Plotly HTML and high-DPI PNG visualizations for EXP-001 & EXP-002; verified Streamlit v1 dashboard (`dashboard/app.py`).
 - **13:34 UTC** — Independent Role 6 (Skeptical Reviewer) & Role 7 (Research Historian) subagent delivered brutal audit (`reports/negative_results/adversarial_review_session1.md`): downgraded EXP-001 framing to classical MRF/Ising recovery, refuted H1 (partially via Griffiths' 2nd inequality), H3, universal H4, and H5a calibration; exposed hub-entropy leakage in shuffled `d_VI`, low MCMC $T_{\mathrm{eff}}$ at high $\beta$, a `rad`-mapping bug in `box_covering_dimension`, and broken EXP-002 classifiers.
 - **13:37 UTC** — Accepted all Role 6 vetoes in full; fixed `box_covering_dimension` bug and added 1D-ring regression test (25/25 `pytest` tests pass); ran F1 frustrated $\pm J$ spin-glass test confirming 780–1,232 triangle violations in log proxies vs 0 in proven metrics.
-- **13:40 UTC** — Updated Knowledge Graph, Hypothesis Registry (added H006–H011), `RESEARCH_STATE.md`, `NEXT_SESSION.md`, and generated Russian daily reports (accessible summary + detailed technical report). Committed all work locally.
+- **13:40 UTC** — Updated Knowledge Graph, Hypothesis Registry (added H006–H011), `RESEARCH_STATE.md`, `NEXT_SESSION.md`, and generated daily reports (accessible summary + detailed technical report). Committed all work locally.
 
 ## Session 2 — 2026-12-23
 
 - **14:44 UTC** — Executed mandatory startup audit; expanded verified literature from 33 to **45 live-verified primary papers** (Griffiths 1967, Kelly–Sherman 1968, Wolff 1989, Dorogovtsev 2002, Berker–Ostlund 1979, Andrade 2005, Song–Havlin–Makse 2005, Margolus 1984, Lieb–Robinson 1972, Schreiber 2000, Forman 2003, Maslov–Sneppen 2002).
 - **14:46–15:03 UTC** — Implemented, unit-tested (all **39/39 `pytest`** tests passing), and executed six full computational suites in parallel: **EXP-001b** (714.9s), **EXP-002b** (538.6s), **EXP-003** (83.8s), **EXP-004** (326.3s), **EXP-005** (172.7s), and **EXP-008** (189.2s).
 - **15:03 UTC** — Generated all Session 2 Plotly HTML + PNG visualizations (`src/emergence/visualize_session2.py`) and upgraded Streamlit dashboard to v2 (`dashboard/app.py`, 11 tabs + live Wolff Ising, graph rewriting, and reversible CA demos).
-- **15:14 UTC** — Completed Session 2 Role 6 + Role 7 adversarial audit (`reports/negative_results/adversarial_review_session2.md`), wrote multi-agent GitHub onboarding guide (`CONTRIBUTING_AGENTS.md`), verified `gh` CLI auth (`sfrnw`), noted user GPU authorization (RTX A500 CUDA 12.8 for Session 3), updated KG, hypothesis registry (H015–H019), `RESEARCH_STATE.md`, `NEXT_SESSION.md`, and generated Session 2 Russian morning reports. Committed all work locally.
+- **15:14 UTC** — Completed Session 2 Role 6 + Role 7 adversarial audit (`reports/negative_results/adversarial_review_session2.md`), wrote multi-agent GitHub onboarding guide (`CONTRIBUTING_AGENTS.md`), verified `gh` CLI auth (`sfrnw`), noted user GPU authorization (RTX A500 CUDA 12.8 for Session 3), updated KG, hypothesis registry (H015–H019), `RESEARCH_STATE.md`, `NEXT_SESSION.md`, and generated Session 2 morning reports. Committed all work locally.
 - **15:18 UTC** — Created public GitHub repository `https://github.com/sfrnw/project-emergence` per explicit user authorization and pushed `main`.
 
 ## Session 3 — 2026-12-23
@@ -43,7 +43,7 @@
 - Executed `EXP-007b`: white-noise-immune periodic ballistic tracker achieved `0.000` gliders across 120 null trials (`iid_white_noise_null`, `margolus_gas`, `random_bs_null`) vs `conway_life` (`0.55–0.60`) and `highlife` (`0.40–0.55`).
 - Executed `EXP-008c`: subcritical (`capacity=0.85`) OOS cross-entropy & partial-correlation plasticity refuted `H020` (`0/60` pass; universal Birkhoff–Sinkhorn dimerization collapse `k_eff=1.05..2.09`, beaten by `random_rewiring_ctrl`).
 - Independent Role 6 audit (`reports\negative_results\adversarial_review_session4.md`) accepted in full: vetoed `EXP-006b` Noisy Majority (`T_eff=4.9`), vetoed `EXP-007b` radius-8 perturbation survival (80–100% empty-point null), discovered cross-session `k==2` Critters bug in `reversible_ca.py`, and tightened `pure_edge_confluent_nogo_theorem.md` treewidth bound.
-- Upgraded Dashboard to v3 (`dashboard\app.py`), rebuilt KG, updated hypotheses/state/Russian reports, committed & pushed to GitHub (`origin/main`).
+- Upgraded Dashboard to v3 (`dashboard\app.py`), rebuilt KG, updated hypotheses/state/reports, committed & pushed to GitHub (`origin/main`).
 
 
 ---
@@ -58,7 +58,7 @@
   - Uncovered the **Liouville Past-Hypothesis Law** (`EXP-007c` + Role 6 `stride=4` check: Critters emits `0/80` gliders in uniform equilibrium soups vs `4.3–6.7` gliders/droplet from vacuum droplets).
   - Refuted `H024` (`EXP-008d`, `0/45` pass) and uncovered the **Bimodal Entropy Loophole** (`70%` dimer + `25%` background faking `k_eff=4` and $K_{36}$ spectral gap).
   - First RQ07 study (`EXP-009`): UPGMA from boundary spins recovered `87.3%` binary & `100%` (`12/12`) ternary hidden bulk clades, while exposing bounded-metric spurious ultrametricity and the exact **Kesten–Stigum threshold** ($\beta_c^{\mathrm{KS}}=0.8814$, rescued cleanly at $\beta=1.10$).
-- Rebuilt KG (`162` nodes, `54` edges), refreshed `assets\emergence-progress.png` (`61% · 17/28 checks settled incl. no-gos`) and live GitHub Pages `docs\index.html`, wrote Russian Session 5 reports, committed & pushed to `origin/main`.
+- Rebuilt KG (`162` nodes, `54` edges), refreshed `assets\emergence-progress.png` (`61% · 17/28 checks settled incl. no-gos`) and live GitHub Pages `docs\index.html`, wrote Session 5 reports, committed & pushed to `origin/main`.
 
 
 ---
@@ -69,7 +69,7 @@
   - **Stage 3 `LOCALITY` promoted `1/4 -> 2/4`**: `EXP-008e` `birkhoff_box_cap_mi` ($W_{ij} \le \mathrm{cap}/4$) broke the 4-session dimer wall coordinate-freely (`12/15` at $N=36$, `8/8` at $N=64$, `lcc=0.97–1.00`, `CE=+0.0222` bits). Role 6 $N$-scaling ($N=36 \to 100$) refuted 2D manifold `H026b` (`diam 6.0->6.5 ~ ln N`, clustered small-world cliques) and proved every finite-order Rényi $H_\alpha$ admits a bimodal dimer loophole (`renyi2_homeo_pcorr` `0/15`).
   - **Stage 5 `OBJECTS` promoted `2/4 -> 3/4`**: `EXP-007d` dual-phase `stride=4` tracker achieved `0.000` gliders (`90/90` nulls) and `0.000` empty-point IoU (`180/180`), proving the Liouville Past-Hypothesis Law (`margolus_critters`: `3.73` gliders/droplet `str=0.990` vs `0.00` uniform soup); caught `random_bs_null` droplet RNG misalignment for Session 7 `EXP-007e`.
   - **`EXP-009b` (`H025`)**: High-SNR unbounded `-log|rho|` cleanly separated $p$-adic trees (`ultra=90–98%`, `delta=0.03–0.04`, `recall=100%`) from Euclidean rings (`23%`, `0.15`), while Role 6 matched-depth $h=4$ diagnostics proved pairwise `-log|rho|` tracks a finite-depth SNR cutoff rather than asymptotic Kesten–Stigum (scheduled for global BP test in `EXP-009c`).
-- Rebuilt KG (`172` nodes, `58` edges), refreshed `assets\emergence-progress.png` (`68% · 19/28` checks settled incl. no-gos) and live GitHub Pages `docs\index.html`, wrote Russian Session 6 reports, committed & pushed to `origin/main`.
+- Rebuilt KG (`172` nodes, `58` edges), refreshed `assets\emergence-progress.png` (`68% · 19/28` checks settled incl. no-gos) and live GitHub Pages `docs\index.html`, wrote Session 6 reports, committed & pushed to `origin/main`.
 
 
 ---
@@ -83,3 +83,7 @@
   - **`EXP-007e` (`H030` vetoed for `4/4`)**: Caught `near_field_r3` non-interaction (`84–92%` causally disconnected), birthless `random_bs_null` beating Critters on static survival, and duplicate track counting; Stage 5 `OBJECTS` held at `3/4`.
 - Rebuilt KG (`180` nodes, `61` edges), refreshed `assets\emergence-progress.png` (`68% · 19/28`) and live GitHub Pages `docs\index.html`, wrote Session 7 reports, committed & pushed to `origin/main`.
 - **Epistemic Attribution & Prior-Art Audit (Post-Session 7)**: Reclassified overstated internal "Theorem"/"Law" headings into honest **Proposition / Lemma / Remark / Empirical Confirmation** labels across `mathematics/`, `README.md`, `RESEARCH_STATE.md`, `assets/progress.json`, `hypotheses/hypothesis_registry.json`, KG, and public dashboard; added live-verified DOIs to classical prior art (Robertson–Seymour 1986, Berker–Ostlund 1979, Dorogovtsev–Goltsev–Mendes 2002, Kigami 2001, Deza–Laurent 1997, Griffiths 1967, Rajski 1961, Rényi 1961, Sinkhorn 1964, Kesten–Stigum 1966, Evans et al. 2000, Trugenberger 2017, Binder 1981, Fortuin–Kasteleyn 1972, Onsager 1944, Malament 1977, Kleitman–Rothschild 1975) with explicit agent-discovery provenance, and created `mathematics/FOUNDATIONAL_THEOREMS_MAP.md`.
+
+## Session 8 — 2026-12-23
+
+Applied the [weekly referee rulings](reports/negative_results/cross_model_audit_astra_week1.md) and superseded past completion claims. H031 missed active connectivity and H032 retained a noise track at 28 steps. Archived matrix checkpoints, trial-level gate calculations and both census versions. The [technical record](reports/daily/2026-12-23_session8_technical.md) documents the limitations. 68 tests passed.

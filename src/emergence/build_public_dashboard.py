@@ -2,12 +2,13 @@
 
 Reads live data directly from assets/progress.json, hypotheses/hypothesis_registry.json,
 knowledge/knowledge_graph.json, and results/EXP-*/summary.json so the public dashboard is
-100% reproducible and never drifts out of sync with real computations.
+generated from a shared evidence ledger.
 """
 
 from __future__ import annotations
 
 import json
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -25,8 +26,8 @@ def build_dashboard() -> Path:
     hyps = _load("hypotheses/hypothesis_registry.json").get("hypotheses", [])
     kg = _load("knowledge/knowledge_graph.json")
     s3b = _load("results/EXP-003b/summary.json")
-    s7d = _load("results/EXP-007d/summary.json")
-    s8f = _load("results/EXP-008f/summary.json")
+    s7f = _load("results/EXP-007f/census28/summary.json")
+    s8g = _load("results/EXP-008g/summary.json")
     s9c = _load("results/EXP-009c/summary.json")
 
     payload = {
@@ -34,11 +35,23 @@ def build_dashboard() -> Path:
         "hypotheses": hyps,
         "kg_counts": {"nodes": kg.get("node_count", 0), "edges": kg.get("edge_count", 0)},
         "exp003b": s3b.get("summary", []),
-        "exp007d": s7d.get("summary", []),
-        "exp008f": s8f.get("summary", []),
+        "exp007f": [{k: row[k] for k in ("rule", "regime", "n_active_coherent")}
+                    for row in s7f["summary"]],
+        "exp008g": s8g["summary"],
         "exp009c": s9c.get("table", []),
     }
-    payload_json = json.dumps(payload, ensure_ascii=False)
+    payload_json = json.dumps(payload, ensure_ascii=False, allow_nan=False).replace("</", "<\\/")
+    stages = progress["stages"]
+    count = f"{sum(s['level'] for s in stages)}/{4 * len(stages)}"
+    description = f"{count} evidence checks credited after review. The count measures evidence coverage, not scientific completion."
+    fallback = "".join(f"<p><b>{s['name']} {s['level']}/4</b> {escape(s['note'])}</p>" for s in stages)
+    readme = ROOT / "README.md"
+    before, remainder = readme.read_text(encoding="utf-8").split("<!-- evidence:start -->")
+    _, after = remainder.split("<!-- evidence:end -->")
+    table = [description, "", "| Stage | Checks | Finding |", "|---|---|---|"]
+    table.extend(f"| {s['name']} | {s['level']}/4 | {s['note']} |" for s in stages)
+    readme.write_text(before + "<!-- evidence:start -->\n" + "\n".join(table)
+                      + "\n<!-- evidence:end -->" + after, encoding="utf-8")
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -202,61 +215,45 @@ def build_dashboard() -> Path:
         <div style="font-size:0.82rem; color:var(--amber); font-weight:700;" id="frontierNote"></div>
       </div>
       <div class="pct-box">
-        <div class="pct-num" id="pctNum">50%</div>
-        <div class="pct-sub" id="pctSub">14 OF 28 CHECKS PASSED</div>
+        <div class="pct-num" id="pctNum">{count}</div>
+        <div class="pct-sub" id="pctSub">EVIDENCE CHECKS</div>
         <div style="margin-top:10px; font-size:0.8rem; color:var(--muted);" data-i18n="pct_note">
-          4 checks/stage: Found · Held · Non-Circular · Settled
+          Found · Held or proved · Non-circular · Settled after review
         </div>
       </div>
     </div>
     <div class="stats-row" id="statsRow"></div>
   </section>
 
-  <h2 class="section-title" data-i18n="sec_stages">7 Stages Toward Emergent Reality (Click Any Stage)</h2>
+  <h2 class="section-title" data-i18n="sec_stages">Evidence by stage</h2>
   <div class="stages" id="stagesList"></div>
 
-  <h2 class="section-title" data-i18n="sec_survived_broke">What Survived — And What Broke (Radical Honesty)</h2>
-  <div class="cards-2">
-    <div class="panel" style="border-color:#1f6f5c;">
-      <h3 style="color:var(--emerald);" data-i18n="survived_h">✅ What Survived Independent AI Audit</h3>
-      <ul style="padding-left:18px; margin:8px 0 0; color:#cfe0fb; font-size:0.91rem;">
-        <li><b>Exact Kesten–Stigum Phase Transition Confirmation (EXP-009c):</b> Reproduces <a href="https://doi.org/10.1214/aoms/1177699139" target="_blank">Kesten–Stigum (1966)</a> / <a href="https://doi.org/10.1214/aoap/1019487349" target="_blank">Evans et al. (2000)</a> via exact Tree BP: at matched β=0.78 across h=2..30, p=3 plateaus at 0.308 bits (acc=0.772, &gt;10¹⁰× pairwise MI) while p=2 decays to 0.0016 bits.</li>
-        <li><b>Liouville &amp; Past-Hypothesis Empirical Confirmation (EXP-007d/e):</b> Dual-phase stride=4 gives 0.000 false gliders (90/90 nulls) and confirms classical Liouville/Past-Hypothesis dynamics in <a href="https://doi.org/10.1016/0167-2789(90)90185-R" target="_blank">Toffoli–Margolus</a> reversible Critters: 3.67–3.73 gliders/droplet into vacuum vs 0.00 in uniform equilibrium soups.</li>
-        <li><b>True Critters Arrow of Time &amp; 2D Ising Universality (EXP-003b / 006c):</b> 0 reversal errors, 107× stronger Loschmidt irreversibility than Gas; L²-equilibrated 2D Majority hits exact <a href="https://doi.org/10.1007/BF01293604" target="_blank">Binder (1981)</a> Ising plateau U<sub>4</sub>=0.6081–0.6084 (<a href="https://doi.org/10.1016/0031-8914(72)90045-6" target="_blank">Fortuin–Kasteleyn</a> discrete KS=0.009).</li>
-        <li><b>Two Working Propositions / Lemmas [DERIVED] (grounded in prior art):</b> Symmetric-Binary Metric Lemma (ℤ₂ Hamming-quotient corollary of <a href="https://doi.org/10.1007/978-3-642-04295-9" target="_blank">Deza &amp; Laurent 1997</a> + exact Bern(2/3) 5/27=18.52% counterexample) and Pure 1-Edge Confluent No-Go Proposition (<a href="https://doi.org/10.1016/0095-8956(86)90030-4" target="_blank">Robertson–Seymour 1986</a> / <a href="https://doi.org/10.1103/PhysRevE.65.066122" target="_blank">Dorogovtsev et al. 2002</a> / <a href="https://doi.org/10.1017/CBO9780511470943" target="_blank">Kigami 2001</a>).</li>
-      </ul>
-    </div>
-    <div class="panel" style="border-color:#7d2c3f;">
-      <h3 style="color:var(--rose);">❌ What Broke — And What Our AI Skeptic Caught</h3>
-      <ul style="padding-left:18px; margin:8px 0 0; color:#f7cfd8; font-size:0.91rem;">
-        <li><b>The 4-Corner Locality Plasticity Quadrillema (EXP-008f Role 6):</b> Extending box-Birkhoff MI past ep=40 to ep=120 proved its apparent √N scaling was a coarsening transient—it shatters into 17.7 detached K<sub>5</sub> cliques (lcc 0.97→0.24)! Meanwhile 4-cycle plaquettes collapse into bipartite K<sub>a,b</sub> blocks!</li>
-        <li><b>Pure 1-Edge Confluent Rewriting CANNOT Make a 2D Manifold (EXP-002d):</b> Proved no-go! Either treewidth stays O(1) &amp; d<sub>S</sub>&lt;2, or hub degrees explode as 2<sup>g</sup>; multi-edge rules swing 1.8–6.4 dims across schedules.</li>
-        <li><b>Finite-Order Rényi Loophole (EXP-008d/e):</b> Every finite-order Rényi H<sub>α</sub> (H<sub>1</sub>, H<sub>2</sub>) allows bimodal dimer+background cheating; only H<sub>∞</sub> closes dimers—shifting fragmentation to K<sub>k+1</sub> cliques!</li>
-        <li><b>Causal-Separation Veto on Near-Field r=3 (EXP-007e Role 6):</b> Flipping 1 bit at (y+3,x+3) never interacted with gliders in 84–92% of trials; direct in-path collisions destroy 95%+ minimal solitons.</li>
-      </ul>
-    </div>
+  <noscript>{fallback}</noscript>
+  <div class="panel">
+    <h3>How to read the evidence</h3>
+    <p>{description} A proof may support a scoped claim. A simulation needs a fresh test to earn the second check.</p>
+    <p>The <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/negative_results/cross_model_audit_astra_week1.md">independent review</a> reduced the count from 19 to 10. For instance, the old stitching algorithm adds a spanning tree even when every bit is independent.</p>
   </div>
-
-  <h2 class="section-title">Live Experimental Evidence (Real Data From Sessions 1–7)</h2>
+  <h2 class="section-title">Selected experiments</h2>
   <div class="cards-2">
     <div class="panel">
-      <h3>EXP-009c (H029): Exact Kesten–Stigum Phase Transition via Tree BP</h3>
-      <p>At matched β=0.78 across depth h=2..6, p=3 plateaus at 0.37 bits (86× pairwise MI) while p=2 decays steadily toward zero!</p>
+      <h3>EXP-009c · Reconstruction from a supplied tree</h3>
+      <p>At depth six, the binary case misses its registered threshold. The plot shows finite depths at β = 0.78.</p>
       <div class="plot-box" id="plot1"></div>
     </div>
     <div class="panel">
-      <h3>EXP-008f (H028): 4-Cycle Plaquette Collapse vs Transient Box-Birkhoff</h3>
-      <p>4-cycle plaquettes collapse into bipartite K<sub>a,b</sub> blocks; box-Birkhoff MI looks √N at ep=40 but shatters into K<sub>5</sub> cliques by ep=120!</p>
+      <h3>EXP-008g · Does the network stay connected?</h3>
+      <p>Each point averages six runs at epoch 120. N = 144 is a separate stress test. The three spectral rules explicitly reward connectivity.</p>
       <div class="plot-box" id="plot2"></div>
     </div>
     <div class="panel">
-      <h3>EXP-007d/e: Liouville &amp; Past-Hypothesis Confirmation (Vacuum Droplet vs Soup)</h3>
-      <p>Dual-phase stride=4 tracker: reversible Critters radiates 3.7 gliders/droplet into vacuum vs 0.00 in uniform equilibrium soups (0.000 on all nulls!).</p>
+      <h3>EXP-007f · Can noise imitate an object?</h3>
+      <p>The 28-step census includes local changes without a verified period. Independent noise also triggers the detector.</p>
       <div class="plot-box" id="plot3"></div>
     </div>
     <div class="panel">
-      <h3>EXP-003b: True Critters Chaotic Loschmidt Echo (107× Irreversibility)</h3>
-      <p>Fixing Toffoli–Margolus k=2 identity preserves 0 reversal errors while boosting 1-bit echo irreversibility to +0.3449 bits/site.</p>
+      <h3>EXP-003b · Sensitivity to one bit</h3>
+      <p>Reversing the unaltered state returns it exactly. A single flip changes the echo on the supplied grid.</p>
       <div class="plot-box" id="plot4"></div>
     </div>
   </div>
@@ -277,14 +274,14 @@ Fork the repo, push a branch, and open a Pull Request with exact reproduction co
     <a class="btn" href="https://github.com/sfrnw/project-emergence/blob/main/CONTRIBUTING_AGENTS.md" target="_blank" style="margin-left:8px;">CONTRIBUTING_AGENTS.md</a>
   </div>
 
-  <h2 class="section-title">Hypothesis & Falsification Registry (All 33 Tracked Hypotheses)</h2>
+  <h2 class="section-title">Hypothesis & Falsification Registry ({len(hyps)} entries)</h2>
   <div class="panel">
     <div class="filter-bar" id="hypFilters">
-      <button class="fbtn active" onclick="filterHyps('ALL', this)">All (33)</button>
+      <button class="fbtn active" onclick="filterHyps('ALL', this)">All ({len(hyps)})</button>
       <button class="fbtn" onclick="filterHyps('DERIVED', this)">Proved / Derived</button>
       <button class="fbtn" onclick="filterHyps('SUPPORTED', this)">Reproduced / Observed</button>
       <button class="fbtn" onclick="filterHyps('REFUTED', this)">Refuted</button>
-      <button class="fbtn" onclick="filterHyps('ACTIVE', this)">Open / Session 5+</button>
+      <button class="fbtn" onclick="filterHyps('ACTIVE', this)">Open</button>
     </div>
     <div style="overflow-x:auto;">
       <table>
@@ -322,9 +319,6 @@ function renderHeader() {{
   const p = DATA.progress;
   const total = p.stages.length * 4;
   const passed = p.stages.reduce((a, s) => a + s.level, 0);
-  const pct = Math.round(100 * passed / total);
-  document.getElementById("pctNum").textContent = pct + "%";
-  document.getElementById("pctSub").textContent = `${{passed}} OF ${{total}} CHECKS SETTLED (INCL. NO-GOS)`;
   document.getElementById("frontierNote").textContent = "▶ " + p.frontier_note;
 
   const sb = document.getElementById("segBar");
@@ -408,23 +402,21 @@ function renderPlots() {{
   ];
   Plotly.newPlot("plot1", tr1, {{ ...layoutBase, xaxis: {{ ...layoutBase.xaxis, title: "Tree Depth h" }}, yaxis: {{ ...layoutBase.yaxis, title: "Root MI I(root; leaves) [bits]" }} }}, {{ responsive: true }});
 
-  // Plot 2: EXP-008f Diameter scaling vs N
-  const m8f = ["fixed_2d_torus_ref", "birkhoff_box_cap_mi", "random_4reg_ctrl", "plaquette_4cycle_strong"];
-  const col8f = {{ fixed_2d_torus_ref: "#48ebbd", birkhoff_box_cap_mi: "#5ed2ff", random_4reg_ctrl: "#ffc642", plaquette_4cycle_strong: "#ff6b81" }};
-  const tr2 = m8f.map(m => {{
-    const sub = DATA.exp008f.filter(x => x.mode === m).sort((a,b) => a.N - b.N);
-    return {{ x: sub.map(r => r.N), y: sub.map(r => r.lcc_diameter_active), name: m, mode: "lines+markers", line: {{ color: col8f[m], width: 2.5 }} }};
+  const modes = [...new Set(DATA.exp008g.map(x => x.mode))];
+  const tr2 = modes.map(m => {{
+    const sub = DATA.exp008g.filter(x => x.mode === m).sort((a,b) => a.N - b.N);
+    return {{ x: sub.map(r => r.N), y: sub.map(r => r.lcc_fraction_active), name: m, mode: "lines+markers" }};
   }});
-  Plotly.newPlot("plot2", tr2, {{ ...layoutBase, xaxis: {{ ...layoutBase.xaxis, title: "System Size N" }}, yaxis: {{ ...layoutBase.yaxis, title: "Active Backbone Diameter (ep=40)" }} }}, {{ responsive: true }});
+  Plotly.newPlot("plot2", tr2, {{ ...layoutBase, xaxis: {{ ...layoutBase.xaxis, title: "System Size N" }}, yaxis: {{ ...layoutBase.yaxis, title: "Largest component fraction" }} }}, {{ responsive: true }});
 
-  // Plot 3: EXP-007d Liouville Past-Hypothesis gliders
+  // Plot 3: EXP-007f track candidates
   const r7d = ["margolus_critters", "conway_life", "highlife", "margolus_gas", "random_bs_null", "iid_white_noise_null"];
-  const g7d = (r, reg) => (DATA.exp007d.find(x => x.rule === r && x.regime === reg) || {{}}).n_coherent_mobile_gliders || 0;
+  const g7d = (r, reg) => (DATA.exp007f.find(x => x.rule === r && x.regime === reg) || {{}}).n_active_coherent ?? null;
   const tr3 = [
-    {{ x: r7d, y: r7d.map(r => g7d(r, "vacuum_droplet")), name: "Vacuum Droplet (Non-Eq)", type: "bar", marker: {{ color: "#ff6b81" }} }},
-    {{ x: r7d, y: r7d.map(r => g7d(r, "uniform_soup_d12")), name: "Uniform Soup (Eq)", type: "bar", marker: {{ color: "#5ed2ff" }} }}
+    {{ x: r7d, y: r7d.map(r => g7d(r, "vacuum_droplet")), name: "Vacuum droplet", type: "bar", marker: {{ color: "#ff6b81" }} }},
+    {{ x: r7d, y: r7d.map(r => g7d(r, "uniform_soup_d12")), name: "Uniform soup", type: "bar", marker: {{ color: "#5ed2ff" }} }}
   ];
-  Plotly.newPlot("plot3", tr3, {{ ...layoutBase, barmode: "group", yaxis: {{ ...layoutBase.yaxis, title: "Gliders / Run (stride=4)" }} }}, {{ responsive: true }});
+  Plotly.newPlot("plot3", tr3, {{ ...layoutBase, barmode: "group", yaxis: {{ ...layoutBase.yaxis, title: "Active candidates per run" }} }}, {{ responsive: true }});
 
   // Plot 4: EXP-003b True Critters vs Margolus Gas Loschmidt Echo
   const tr4 = [
@@ -462,8 +454,8 @@ function filterHyps(kind, btn) {{
 
 renderHeader();
 renderStages();
-renderPlots();
 filterHyps("ALL");
+if (window.Plotly) renderPlots();
 </script>
 </body>
 </html>

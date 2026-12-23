@@ -1,0 +1,526 @@
+{
+  "H031": {
+    "primary_sizes": [
+      36,
+      64,
+      100
+    ],
+    "diameter_slopes": {
+      "adaptive_fiedler_mi": 0.5504744844542622,
+      "birkhoff_box_cap_mi_ep120": 0.7613992524693326,
+      "const_fiedler_mi": 0.856775566599371,
+      "fixed_2d_torus_ref": 0.5000000000000008,
+      "kirchhoff_reff_mi": 0.525074586614974,
+      "random_4reg_ctrl": 0.20972757297313321
+    },
+    "modes": {
+      "adaptive_fiedler_mi": {
+        "missed_sizes": {
+          "connected": [
+            36,
+            64,
+            100
+          ],
+          "gap": [],
+          "cliques": [
+            36,
+            64,
+            100
+          ],
+          "clustering": [
+            36,
+            64,
+            100
+          ],
+          "prediction": []
+        },
+        "scaling_pass": true,
+        "joint_pass": false
+      },
+      "const_fiedler_mi": {
+        "missed_sizes": {
+          "connected": [
+            36,
+            64
+          ],
+          "gap": [],
+          "cliques": [
+            64
+          ],
+          "clustering": [
+            64
+          ],
+          "prediction": [
+            100
+          ]
+        },
+        "scaling_pass": true,
+        "joint_pass": false
+      },
+      "kirchhoff_reff_mi": {
+        "missed_sizes": {
+          "connected": [
+            36,
+            64,
+            100
+          ],
+          "gap": [
+            64
+          ],
+          "cliques": [
+            36,
+            64,
+            100
+          ],
+          "clustering": [
+            36,
+            64,
+            100
+          ],
+          "prediction": []
+        },
+        "scaling_pass": true,
+        "joint_pass": false
+      }
+    },
+    "passes": false,
+    "seed_ranges": {
+      "index": [
+        [
+          "adaptive_fiedler_mi",
+          36
+        ],
+        [
+          "adaptive_fiedler_mi",
+          64
+        ],
+        [
+          "adaptive_fiedler_mi",
+          100
+        ],
+        [
+          "birkhoff_box_cap_mi_ep120",
+          36
+        ],
+        [
+          "birkhoff_box_cap_mi_ep120",
+          64
+        ],
+        [
+          "birkhoff_box_cap_mi_ep120",
+          100
+        ],
+        [
+          "const_fiedler_mi",
+          36
+        ],
+        [
+          "const_fiedler_mi",
+          64
+        ],
+        [
+          "const_fiedler_mi",
+          100
+        ],
+        [
+          "fixed_2d_torus_ref",
+          36
+        ],
+        [
+          "fixed_2d_torus_ref",
+          64
+        ],
+        [
+          "fixed_2d_torus_ref",
+          100
+        ],
+        [
+          "kirchhoff_reff_mi",
+          36
+        ],
+        [
+          "kirchhoff_reff_mi",
+          64
+        ],
+        [
+          "kirchhoff_reff_mi",
+          100
+        ],
+        [
+          "random_4reg_ctrl",
+          36
+        ],
+        [
+          "random_4reg_ctrl",
+          64
+        ],
+        [
+          "random_4reg_ctrl",
+          100
+        ]
+      ],
+      "columns": [
+        [
+          "lcc_fraction_active",
+          "min"
+        ],
+        [
+          "lcc_fraction_active",
+          "max"
+        ],
+        [
+          "weighted_spectral_gap",
+          "min"
+        ],
+        [
+          "weighted_spectral_gap",
+          "max"
+        ],
+        [
+          "frac_nodes_in_k5",
+          "min"
+        ],
+        [
+          "frac_nodes_in_k5",
+          "max"
+        ],
+        [
+          "avg_clustering_active",
+          "min"
+        ],
+        [
+          "avg_clustering_active",
+          "max"
+        ],
+        [
+          "oos_ce_gain_bits",
+          "min"
+        ],
+        [
+          "oos_ce_gain_bits",
+          "max"
+        ],
+        [
+          "lcc_diameter_active",
+          "min"
+        ],
+        [
+          "lcc_diameter_active",
+          "max"
+        ]
+      ],
+      "data": [
+        [
+          0.3888888888888889,
+          0.8611111111111112,
+          0.0007917841609818531,
+          0.05014506890928174,
+          0.2777777777777778,
+          0.8888888888888888,
+          0.6666666666666666,
+          0.8518518518518519,
+          0.02609266825081058,
+          0.03535645473999793,
+          5.0,
+          8.0
+        ],
+        [
+          0.3125,
+          0.75,
+          0.007420965581722127,
+          0.02937819910452481,
+          0.46875,
+          0.921875,
+          0.7661458333333333,
+          0.9203125,
+          0.031576959043508435,
+          0.03496533729004181,
+          6.0,
+          12.0
+        ],
+        [
+          0.3,
+          0.51,
+          0.007521366492765223,
+          0.02088137551654197,
+          0.67,
+          0.89,
+          0.8511428571428571,
+          0.9146190476190477,
+          0.032378974770674196,
+          0.03621458629422625,
+          8.0,
+          15.0
+        ],
+        [
+          0.16666666666666666,
+          0.8611111111111112,
+          3.991559465032132e-05,
+          4.37284637437476e-05,
+          0.2777777777777778,
+          1.0,
+          0.6444444444444444,
+          1.0,
+          0.029501414612270405,
+          0.04092995906464347,
+          1.0,
+          7.0
+        ],
+        [
+          0.09375,
+          0.671875,
+          7.471803674569659e-05,
+          0.0029842235093892415,
+          0.625,
+          1.0,
+          0.7979166666666667,
+          1.0,
+          0.03381108845366865,
+          0.042000606598613044,
+          1.0,
+          11.0
+        ],
+        [
+          0.3,
+          0.49,
+          0.002294080030306698,
+          0.006803131459262916,
+          0.67,
+          0.84,
+          0.8372857142857143,
+          0.915904761904762,
+          0.0338800544391159,
+          0.03985170794175308,
+          9.0,
+          14.0
+        ],
+        [
+          0.8055555555555556,
+          1.0,
+          0.004949407169069069,
+          0.14132723904727715,
+          0.0,
+          0.4722222222222222,
+          0.3333333333333333,
+          0.7,
+          0.018618580856261446,
+          0.029154613566315768,
+          5.0,
+          7.0
+        ],
+        [
+          0.34375,
+          0.921875,
+          0.0060217117193933235,
+          0.04728552142484216,
+          0.3125,
+          0.96875,
+          0.6046875,
+          0.9088541666666666,
+          0.025644937860880956,
+          0.03541876267065658,
+          4.0,
+          9.0
+        ],
+        [
+          0.92,
+          1.0,
+          0.16560719581751238,
+          0.25213308670836215,
+          0.0,
+          0.0,
+          0.39299999999999996,
+          0.531,
+          0.010043594579645099,
+          0.014367875728266588,
+          13.0,
+          16.0
+        ],
+        [
+          1.0,
+          1.0,
+          0.2124999999999999,
+          0.2124999999999999,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.013994714258110719,
+          0.016596129438242513,
+          6.0,
+          6.0
+        ],
+        [
+          1.0,
+          1.0,
+          0.12447961799571683,
+          0.12447961799571683,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.014842981255054233,
+          0.017510384126621537,
+          8.0,
+          8.0
+        ],
+        [
+          1.0,
+          1.0,
+          0.08116777739064683,
+          0.08116777739064683,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.01571553670877268,
+          0.01797236363076904,
+          10.0,
+          10.0
+        ],
+        [
+          0.3888888888888889,
+          0.8611111111111112,
+          4.344220641281866e-05,
+          0.017822739138686726,
+          0.2777777777777778,
+          0.75,
+          0.6666666666666666,
+          0.8333333333333334,
+          0.028715648730525123,
+          0.03594289566582476,
+          5.0,
+          8.0
+        ],
+        [
+          0.46875,
+          0.75,
+          0.002232258355775585,
+          0.009488825756473999,
+          0.46875,
+          0.78125,
+          0.7786458333333334,
+          0.8458333333333333,
+          0.033234148078078896,
+          0.03570019734038832,
+          7.0,
+          11.0
+        ],
+        [
+          0.3,
+          0.51,
+          0.003940931215267404,
+          0.007974244133515029,
+          0.69,
+          0.81,
+          0.8274285714285715,
+          0.8906666666666666,
+          0.0338649984146947,
+          0.03888658641996612,
+          9.0,
+          13.0
+        ],
+        [
+          1.0,
+          1.0,
+          0.14462834298479926,
+          0.17313724879252085,
+          0.0,
+          0.0,
+          0.06944444444444445,
+          0.09722222222222222,
+          0.014786591146299988,
+          0.01681428630651205,
+          4.0,
+          5.0
+        ],
+        [
+          1.0,
+          1.0,
+          0.1350066007762128,
+          0.185317709407574,
+          0.0,
+          0.0,
+          0.0234375,
+          0.0703125,
+          0.013142374655076727,
+          0.015084018808789068,
+          5.0,
+          6.0
+        ],
+        [
+          1.0,
+          1.0,
+          0.12902227232172359,
+          0.13830869399118345,
+          0.0,
+          0.0,
+          0.015,
+          0.04,
+          0.012636626548800933,
+          0.01455579888904257,
+          6.0,
+          6.0
+        ]
+      ],
+      "index_names": [
+        "mode",
+        "N"
+      ],
+      "column_names": [
+        null,
+        null
+      ]
+    }
+  },
+  "H032": {
+    "initial24": {
+      "noise_candidates": 2,
+      "noise_zero": false,
+      "random_bs_pass": true,
+      "comparison_p": {
+        "uniform_soup_d12/conway_life/iid_white_noise_null": 6.028012044601382e-07,
+        "uniform_soup_d12/conway_life/random_bs_null": 3.2798110256111134e-07,
+        "uniform_soup_d12/conway_life/margolus_gas": 3.2798110256111134e-07,
+        "uniform_soup_d12/highlife/iid_white_noise_null": 7.299866437552198e-07,
+        "uniform_soup_d12/highlife/random_bs_null": 3.21592194487196e-07,
+        "uniform_soup_d12/highlife/margolus_gas": 3.21592194487196e-07,
+        "vacuum_droplet/conway_life/iid_white_noise_null": 1.2394205743984755e-06,
+        "vacuum_droplet/conway_life/random_bs_null": 1.2394205743984755e-06,
+        "vacuum_droplet/conway_life/margolus_gas": 1.2394205743984755e-06,
+        "vacuum_droplet/highlife/iid_white_noise_null": 1.2464692247999035e-05,
+        "vacuum_droplet/highlife/random_bs_null": 1.2464692247999035e-05,
+        "vacuum_droplet/highlife/margolus_gas": 1.2464692247999035e-05,
+        "vacuum_droplet/margolus_critters/iid_white_noise_null": 2.816342368269138e-07,
+        "vacuum_droplet/margolus_critters/random_bs_null": 2.816342368269138e-07,
+        "vacuum_droplet/margolus_critters/margolus_gas": 2.816342368269138e-07
+      },
+      "contrasts_pass": true,
+      "interaction": "missing unbiased contact test"
+    },
+    "replay28": {
+      "noise_candidates": 1,
+      "noise_zero": false,
+      "random_bs_pass": true,
+      "comparison_p": {
+        "uniform_soup_d12/conway_life/iid_white_noise_null": 5.220843058476916e-07,
+        "uniform_soup_d12/conway_life/random_bs_null": 3.3557036797498864e-07,
+        "uniform_soup_d12/conway_life/margolus_gas": 3.3557036797498864e-07,
+        "uniform_soup_d12/highlife/iid_white_noise_null": 5.503512499335756e-07,
+        "uniform_soup_d12/highlife/random_bs_null": 3.173917515788915e-07,
+        "uniform_soup_d12/highlife/margolus_gas": 3.173917515788915e-07,
+        "vacuum_droplet/conway_life/iid_white_noise_null": 1.1840526082118076e-06,
+        "vacuum_droplet/conway_life/random_bs_null": 1.1840526082118076e-06,
+        "vacuum_droplet/conway_life/margolus_gas": 1.1840526082118076e-06,
+        "vacuum_droplet/highlife/iid_white_noise_null": 0.00029491537027514966,
+        "vacuum_droplet/highlife/random_bs_null": 0.00029491537027514966,
+        "vacuum_droplet/highlife/margolus_gas": 0.00029491537027514966,
+        "vacuum_droplet/margolus_critters/iid_white_noise_null": 3.1530902155264467e-07,
+        "vacuum_droplet/margolus_critters/random_bs_null": 3.1530902155264467e-07,
+        "vacuum_droplet/margolus_critters/margolus_gas": 3.1530902155264467e-07
+      },
+      "contrasts_pass": false,
+      "interaction": "missing unbiased contact test"
+    }
+  }
+}

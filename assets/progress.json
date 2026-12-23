@@ -1,84 +1,96 @@
 {
   "title": "PROJECT EMERGENCE",
   "subtitle": "CAN SPACETIME EMERGE FROM BITS?",
-  "goal": "100% = GEOMETRY, LOCALITY, TIME & OBJECTS FROM ONE COORDINATE-FREE RULE",
+  "goal": "ONE COORDINATE-FREE RULE FOR GEOMETRY, LOCALITY, TIME AND OBJECTS",
   "repo": "github.com/sfrnw/project-emergence",
   "x_thread": "https://x.com/aloexandro/status/2135771658723926447",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 7,
-    "experiments": 29,
-    "tests_passed": 58,
+    "sessions": 8,
+    "experiments": 31,
+    "tests_passed": 68,
     "verified_papers": 45,
-    "refuted_hypotheses": 13,
+    "refuted_hypotheses": 14,
     "proved_theorems": 2,
-    "role6_audits": 7,
-    "kg_nodes": 180
+    "role6_audits": 8,
+    "kg_nodes": 182
   },
   "checks": [
-    {"name": "found", "meaning": "An effect, counterexample, or derived proposition/lemma is demonstrated on record"},
-    {"name": "held", "meaning": "Pre-registered test replicated across seeds and strictly out-of-sample"},
-    {"name": "non-circular", "meaning": "Verified free of hidden coordinates, 2D face lists, or null-model leaks"},
-    {"name": "settled", "meaning": "Survived independent AI Skeptical Reviewer (Role 6) audit with rivals ruled out"}
+    {
+      "name": "found",
+      "meaning": "An effect, counterexample, or derived proposition/lemma is demonstrated on record"
+    },
+    {
+      "name": "held",
+      "meaning": "A predeclared empirical test holds out of sample or a scoped mathematical claim has a proof."
+    },
+    {
+      "name": "non-circular",
+      "meaning": "Verified free of hidden coordinates, 2D face lists, or null-model leaks"
+    },
+    {
+      "name": "settled",
+      "meaning": "Survived independent AI Skeptical Reviewer (Role 6) audit with rivals ruled out"
+    }
   ],
   "frontier": "LOCALITY",
-  "frontier_note": "LOCALITY QUADRILLEMA: EVEN BOX-BIRKHOFF DETACHES INTO K_5 CLIQUES BY EPOCH 120!",
+  "frontier_note": "Can a global connectivity constraint keep a learned network in one piece?",
   "stages": [
     {
       "name": "METRIC",
       "goal": "Build a valid distance function purely from bit correlations—no coordinates given.",
-      "level": 4,
-      "verdict": "SETTLED",
-      "note": "5 METRICS + FWER STITCH (F1=1.00) + EXACT KESTEN-STIGUM BP (h=2..30)",
-      "status": "Settled. Derived Symmetric-Binary Metric Lemma (elementary Z2 Hamming-quotient corollary of Deza & Laurent 1997, refining Session 1's Griffiths 1967 attribution) & Bern(2/3) d_TV_ind counterexample (18.45% vs 5/27=18.52%). FWER precision stitching hits F1=0.998–1.000 at N=256. EXP-009c exact Tree Belief Propagation reproduces the established asymptotic Kesten-Stigum (1966) / Evans et al. (2000) phase transition across h=2..30 (p=3 plateau 0.308 bits vs p=2 decay 0.0016 bits at matched beta=0.78)."
+      "level": 3,
+      "verdict": "SCOPED LEMMA",
+      "note": "Fair bits give a pseudometric. Spanning trees force false edges.",
+      "status": "The fair-bit distance identifies identical or complementary histories. At N=36 the stitching method added 35 spurious edges on each of ten independent controls."
     },
     {
       "name": "SPACE",
       "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure 1D graph rewriting rules.",
-      "level": 3,
-      "verdict": "NO-GO PROVED",
-      "note": "PURE 1-EDGE NO-GO PROVED; 0/13 RULES FORM MANIFOLDS (SWING 1.8–6.4 DIMS)",
-      "status": "Derived Pure 1-Edge Confluent No-Go Proposition (synthesizing Robertson-Seymour 1986 2-sum treewidth, Berker-Ostlund 1979 / Dorogovtsev-Goltsev-Mendes 2002 degree blowup, and Kigami 2001 resistance scaling: d_H=1 traps tw<=O(1) & d_S<2; d_H>=2 causes exponential d_H^g hub blowup). GPU RTX A500 tests show non-circular multi-edge rules (R05, R07, W01) swing 1.80–6.40 dimensions across schedules; circular 2D face-list rules (C02/C03) were vetoed."
+      "level": 2,
+      "verdict": "WIDTH BOUND",
+      "note": "Fixed two-terminal substitutions exclude arbitrarily large grid minors.",
+      "status": "The corrected proof bounds treewidth at every generation for synchronous substitutions with fresh interiors. It makes no general spectral or manifold claim."
     },
     {
       "name": "LOCALITY",
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 2,
-      "verdict": "FRONTIER · K5-CLIQUE GAS",
-      "note": "H028 REFUTED (K_a,b CUBES); BOX-BIRKHOFF DETACHES INTO K_5 CLIQUES AT ep=120",
-      "status": "Held at 2/4. EXP-008f + Role 6 uncovered the 4-corner Locality Plasticity Quadrillema: (1) unconstrained Hebbian -> K_2 dimers; (2) box-Birkhoff MI (W_ij<=cap/4) -> metastable connected web at ep=40 that shatters into 17.7 detached K_5 cliques by ep=120 (lcc 0.97->0.24); (3) 4-cycle plaquettes -> bipartite K_{a,b} blocks; (4) pcorr_inhib -> random 4-regular expander. Next: global resistance/Fiedler pressure (EXP-008g)."
+      "verdict": "FRONTIER",
+      "note": "At N = 64, the best spectral rule connects 64% of nodes. Target 98%.",
+      "status": "At epoch 120 all three spectral priors miss the 98% target at N = 64. The best reaches 64.1% averaged over six seeds. Lowering the edge threshold can change the apparent connectivity markedly."
     },
     {
       "name": "TIME",
       "goal": "Derive macroscopic entropy growth & light cones from exact bit-reversible micro-rules.",
-      "level": 4,
-      "verdict": "SETTLED",
-      "note": "TRUE CRITTERS (k=2 FIXED): 0 ERRORS, LOSCHMIDT H=0.265, 107x IRREV VS GAS",
-      "status": "Settled in EXP-003b after fixing Toffoli-Margolus Critters k==2 identity! Both Margolus Gas and True Critters achieve 0 reversal errors over 200 steps, exact conservation, and 0 light-cone violations, while True Critters delivers chaotic 1-bit Loschmidt breakdown (H=0.2651) and +0.3449 bits/site echo irreversibility (107x stronger than Gas)."
+      "level": 1,
+      "verdict": "ECHO OBSERVED",
+      "note": "One altered bit changes the echo. Entropy grows in both directions.",
+      "status": "Critters reversed exactly in the benchmark. Perturbing one bit gave a Hamming fraction of 0.265. Growth from a special initial state also occurs in reverse on the supplied grid."
     },
     {
       "name": "OBJECTS",
       "goal": "Detect cohesive mobile gliders (0% noise) & test discrete curvature vs information flow.",
-      "level": 3,
-      "verdict": "NON-CIRCULAR",
-      "note": "LIOUVILLE/PAST HYP. CONFIRMED (3.67/DROPLET VS 0 SOUP); r=3 VETOED",
-      "status": "Held at 3/4. EXP-007d/e confirmed 0.000 false gliders (90/90 nulls), 0.000 empty-point IoU null, and Liouville's Theorem & Boltzmann's Past Hypothesis in reversible Critters (3.67 gliders/droplet vs 0.00 uniform soup; cf. Toffoli & Margolus 1990). Role 6 vetoed 4/4 because near_field_r3 did not causally interact in 84–92% of trials; Session 8 tests active period>=2 oscillators & genuine glider collisions."
+      "level": 1,
+      "verdict": "NOISE DETECTED",
+      "note": "One false glider in 30 noise runs, even with 28 steps of tracking.",
+      "status": "EXP-007f finds moving and locally changing tracks. Noise triggers the detector, and endpoint filtering limits interpretation of the apparent contacts. Collision resistance remains open."
     },
     {
       "name": "SCALE",
       "goal": "Confirm cross-substrate critical universality & bounded-observer effective laws.",
-      "level": 3,
-      "verdict": "NON-CIRCULAR",
-      "note": "2D ISING FSS 1.776 + MAJORITY BINDER 0.608 EXACT; DISCRETE FK KS=0.009",
-      "status": "EXP-006c L^2-equilibrated 2D Noisy Majority (T_eff>=49.2) locked onto exact 2D Ising torus Binder plateau U4=0.6081–0.6084 (theory 0.6107; chi_2 slope 1.726 vs 1.750). Exact discrete Hurwitz-zeta FK MLE dropped KS 16x to 0.0088–0.0132 while rejecting disordered beta=0.25 (LLR=-0.0079). RBN K=2 reproduced; Life SOC refuted."
+      "level": 1,
+      "verdict": "PARTIAL",
+      "note": "The registered majority slope missed its target.",
+      "status": "Finite-size Binder statistics are informative. A different susceptibility slope was selected after observing the results. Five of thirty regenerated chains fell below the effective sample threshold."
     },
     {
       "name": "REALITY",
       "goal": "Unify geometry, locality, time, curvature, and objects in one coordinate-free rule.",
       "level": 0,
       "verdict": "OPEN",
-      "note": "NOT YET ACHIEVED — REACHING THIS WITHOUT HIDDEN COORDINATES IS 100%",
-      "status": "Open grand challenge. Seven sessions of adversarial testing (plus weekly GPT-6.3-Astra High cross-model audit in progress) have mapped structural constraints grounded in classical theory: Pure 1-Edge Confluent No-Go Proposition, Finite-Order Renyi Bimodal Loophole Remark, the 4-Corner Locality Plasticity Quadrillema (K_2 dimers / K_{k+1} cliques / K_{a,b} blocks / expanders), Kesten-Stigum BP Confirmation, and Liouville / Past-Hypothesis Confirmation."
+      "note": "No single rule has demonstrated all required properties.",
+      "status": "The benchmarks use different substrates. In particular, supplying a lattice or a tree already provides geometry."
     }
   ]
 }

@@ -1,7 +1,7 @@
 # EXP-008g Specification: Breaking the $K_{k+1}$-Clique Gas with Coordinate-Free Spectral Connectivity Gradients (`H031`, Long-Epoch `ep = 120`)
 
-**Experiment ID**: `EXP-008g`  
-**Linked Hypothesis**: `H031` (Stage 3 `LOCALITY` — Escaping the 4-Corner Locality Plasticity Quadrillema)  
+**Experiment ID**: `EXP-008g`
+**Linked Hypothesis**: `H031` (Stage 3 `LOCALITY` — Escaping the 4-Corner Locality Plasticity Quadrillema)
 **Pre-Registration Date**: 2026-12-23 (Session 8)
 
 ---

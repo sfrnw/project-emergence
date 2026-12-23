@@ -90,7 +90,6 @@ def render_banner() -> Path:
     stages = data["stages"]
     total_checks = len(stages) * 4
     passed_checks = sum(int(s["level"]) for s in stages)
-    pct = int(round(100.0 * passed_checks / max(total_checks, 1)))
 
     W, H = 1280, 680
     img = Image.new("RGB", (W, H), (9, 14, 26))
@@ -119,10 +118,10 @@ def render_banner() -> Path:
     # Header Center-Right: Pixel-art artwork
     _draw_pixel_artwork(draw, 695, 28, 280, 106)
 
-    # Header Far-Right: Bold percentage badge
+    # Header Far-Right: Evidence count
     draw.rounded_rectangle([995, 28, W - 36, 134], radius=12, fill=(16, 29, 52), outline=(72, 235, 190), width=2)
-    draw.text((1036, 36), f"{pct}%", fill=(72, 235, 190), font=f_big)
-    draw.text((1008, 104), f"{passed_checks}/{total_checks} CHECKS (INCL. NO-GO)", fill=(210, 226, 248), font=f_small)
+    draw.text((1036, 36), f"{passed_checks}/{total_checks}", fill=(72, 235, 190), font=f_big)
+    draw.text((1008, 104), "EVIDENCE CHECKS", fill=(210, 226, 248), font=f_small)
 
     # Master segmented progress bar across top
     bx0, by0, bx1, by1 = 40, 152, W - 36, 178
@@ -142,7 +141,7 @@ def render_banner() -> Path:
     # Legend for 4 checks
     draw.text(
         (40, 188),
-        "4 CHECKS PER STAGE:  [1] FOUND   [2] HELD OUT-OF-SAMPLE   [3] NON-CIRCULAR   [4] SETTLED (ROLE 6 AUDIT)",
+        "EVIDENCE LEVELS     [1] FOUND     [2] HELD OR PROVED     [3] NON-CIRCULAR     [4] SETTLED AFTER REVIEW",
         fill=(140, 162, 198),
         font=f_small,
     )
@@ -213,7 +212,7 @@ def render_banner() -> Path:
 
     out_path = ASSETS / "emergence-progress.png"
     img.save(out_path, format="PNG", optimize=True)
-    print(f"Rendered hero progress banner ({W}x{H}, {pct}% = {passed_checks}/{total_checks}) -> {out_path}")
+    print(f"Rendered hero progress banner ({W}x{H}, {passed_checks}/{total_checks}) -> {out_path}")
     return out_path
 
 

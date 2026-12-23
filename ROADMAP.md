@@ -14,7 +14,7 @@
   - Multi-estimator dimension profiles: volume-growth (Hausdorff-like) dimension, spectral dimension (heat kernel / random-walk return probability), and local neighborhood scaling.
   - Full distribution reporting (zero cherry-picking of $d \approx 3$).
 - [ ] Interactive visualizations & v1 local Streamlit dashboard (`dashboard/app.py`).
-- [ ] Independent adversarial review and Russian daily reports.
+- [ ] Independent adversarial review and daily reports.
 
 ## Phase 2: Reversibility, Observers & Discrete Curvature (Sessions 2–3)
 - [ ] **EXP-003: Emergent Arrow of Time** (RQ05) — explicitly reversible cellular automata (Margolus / Fredkin / Q2R Ising), coarse-grained vs. fine-grained entropy, mutual information, recurrence.

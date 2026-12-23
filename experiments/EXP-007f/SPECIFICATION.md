@@ -1,7 +1,7 @@
 # EXP-007f Specification: Active Non-Frozen Coherent Objects & Causal-Cone Collision Dynamics (`H032`)
 
-**Experiment ID**: `EXP-007f`  
-**Linked Hypothesis**: `H032` (Stage 5 `OBJECTS` — Settling Active Emergent Objects & Causal Interaction)  
+**Experiment ID**: `EXP-007f`
+**Linked Hypothesis**: `H032` (Stage 5 `OBJECTS` — Settling Active Emergent Objects & Causal Interaction)
 **Pre-Registration Date**: 2026-12-23 (Session 8)
 
 ---
