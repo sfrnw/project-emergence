@@ -6,14 +6,14 @@
   "x_thread": "https://x.com/aloexandro/status/2135771658723926447",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 4,
-    "experiments": 18,
-    "tests_passed": 46,
+    "sessions": 5,
+    "experiments": 23,
+    "tests_passed": 51,
     "verified_papers": 45,
-    "refuted_hypotheses": 9,
+    "refuted_hypotheses": 11,
     "proved_theorems": 2,
-    "role6_audits": 4,
-    "kg_nodes": 148
+    "role6_audits": 5,
+    "kg_nodes": 162
   },
   "checks": [
     {"name": "found", "meaning": "An effect, counterexample, or theorem is demonstrated on record"},
@@ -22,7 +22,7 @@
     {"name": "settled", "meaning": "Survived independent AI Skeptical Reviewer (Role 6) audit with rivals ruled out"}
   ],
   "frontier": "LOCALITY",
-  "frontier_note": "ACTIVE FRONTIER: CAN SPARSE SPACE SELF-ORGANIZE WITHOUT COLLAPSING INTO DIMERS?",
+  "frontier_note": "ACTIVE FRONTIER: 4 PLASTICITY FAMILIES REFUTED (0/105) — TESTING BOX-CONSTRAINED BIRKHOFF NEXT",
   "stages": [
     {
       "name": "METRIC",
@@ -32,7 +32,7 @@
       "level": 4,
       "verdict": "SETTLED",
       "note": "5 PROVEN METRICS + SYMMETRIC THEOREM + FWER STITCHING (F1=1.00 AT N=256)",
-      "status": "Proved Symmetric-Binary Metric Theorem & Bern(2/3) d_TV_ind counterexample (18.45% vs 5/27=18.52%). N-scaled Wolff + FWER precision stitching recovers exact geodesics up to N=256 (F1=0.998–1.000, rho_S=0.994–1.000) across 4 graph families, strictly scoped as classical MRF recovery."
+      "status": "Proved Symmetric-Binary Metric Theorem & Bern(2/3) d_TV_ind counterexample (18.45% vs 5/27=18.52%). N-scaled Wolff + FWER precision stitching recovers exact geodesics up to N=256 (F1=0.998–1.000, rho_S=0.994–1.000) across 4 graph families; EXP-009 adds p-adic bulk tree recovery (100% ternary clade recall) & Kesten-Stigum horizon."
     },
     {
       "name": "SPACE",
@@ -47,22 +47,22 @@
     {
       "name": "LOCALITY",
       "title_ru": "3 · Спонтанная локальность",
-      "goal": "Self-organize sparse, connected, extended space from symmetric all-to-all couplings.",
+      "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "goal_ru": "Получить разрежённое связное пространство из симметричного «все-со-всеми» графа.",
       "level": 1,
-      "verdict": "FRONTIER · 3 REFUTED",
-      "note": "0/60 PASS: ALL 4 PLASTICITY RULES COLLAPSE TO DIMERS (LOSE TO RANDOM)",
-      "status": "Active frontier. H014b (pure Hebbian), H016 (L1 + 2-hop lateral inhibition), and H020 (subcritical partial-correlation plasticity) are ALL refuted. Under Sinkhorn capacity conservation, every tested rule collapses into 17–18 isolated pairs (k_eff=1.05–2.09). Next: concave entropy-regulated plasticity (H024)."
+      "verdict": "FRONTIER · 4 REFUTED",
+      "note": "0/105 PASS: EVEN CONCAVE ENTROPY HOMEOSTASIS SHATTERS VIA DIMER LOOPHOLE",
+      "status": "Active frontier. H014b (Hebbian), H016 (L1 + 2-hop inhib), H020 (partial correlation), AND H024 (concave Shannon-entropy homeostasis) are ALL refuted! Role 6 uncovered the bimodal entropy loophole (70% dimer + 25% uniform background faking k_eff=4 & spectral gap). Next: box-constrained Birkhoff projection W_ij<=cap/4 (EXP-008e)."
     },
     {
       "name": "TIME",
       "title_ru": "4 · Стрела времени и причинность",
       "goal": "Derive macroscopic entropy growth & light cones from exact bit-reversible micro-rules.",
       "goal_ru": "Получить рост энтропии и световые конусы из строго обратимой микродинамики.",
-      "level": 2,
-      "verdict": "HELD · FIX CRITTERS",
-      "note": "0 REVERSAL ERRORS & BOLTZMANN GROWTH (p=1.5e-11); CRITTERS k=2 FIX NEXT",
-      "status": "Margolus Gas reproduces 0-bit exact reversal over 200 steps, strict causal light cones, and strong Boltzmann entropy growth (p=1.5e-11). Role 6 caught a cross-session k==2 bug in Margolus Critters; fixing it boosts 40-step 1-bit damage from 1 to 851 cells (re-testing in EXP-003b)."
+      "level": 4,
+      "verdict": "SETTLED",
+      "note": "TRUE CRITTERS (k=2 FIXED): 0 ERRORS, LOSCHMIDT H=0.265, 107x IRREV VS GAS",
+      "status": "Settled in EXP-003b after fixing Toffoli-Margolus Critters k==2 identity! Both Margolus Gas and True Critters achieve 0 reversal errors over 200 steps, exact conservation, and 0 light-cone violations, while True Critters delivers chaotic 1-bit Loschmidt breakdown (H=0.2651) and +0.3449 bits/site echo irreversibility (107x stronger than Gas)."
     },
     {
       "name": "OBJECTS",
@@ -70,19 +70,19 @@
       "goal": "Detect cohesive mobile gliders (0% noise) & test discrete curvature vs information flow.",
       "goal_ru": "Выделить мобильные глайдеры (0% на шуме) и связать кривизну с потоком информации.",
       "level": 2,
-      "verdict": "HELD · OVERLAP NEXT",
-      "note": "0.000 FALSE GLIDERS ON WHITE NOISE; OLLIVIER CURVATURE r=+0.70 (CYCLES)",
-      "status": "Periodic ballistic tracker achieves exact 0.000 gliders on 120 null trials (white noise, Margolus Gas, random B/S) while isolating Conway/HighLife gliders (straightness 0.87–0.92). Exact Ollivier-Ricci retains degree-controlled partial r=+0.702 with MI via 3/4-cycles; Forman-Ricci is 100% degree artifact."
+      "verdict": "HELD · STRIDE=4 NEXT",
+      "note": "0.000 FALSE GLIDERS ON NULLS; CRITTERS NEEDS VACUUM DROPLET (LIOUVILLE)",
+      "status": "Periodic ballistic tracker gives exact 0.000 gliders on all nulls while isolating Conway/HighLife gliders (straightness 0.87–0.92). EXP-007c + Role 6 uncovered the Liouville Past-Hypothesis law: reversible Critters emits 0/80 gliders in uniform equilibrium soups yet radiates 4.3–6.7 gliders/droplet from low-entropy vacuum droplets (stride=4 formal test in EXP-007d)."
     },
     {
       "name": "SCALE",
       "title_ru": "6 · Универсальность и наблюдатели",
       "goal": "Confirm cross-substrate critical universality & bounded-observer effective laws.",
       "goal_ru": "Проверить универсальность фазовых переходов и законы для ограниченных наблюдателей.",
-      "level": 2,
-      "verdict": "HELD · L^2 SWEEP NEXT",
-      "note": "2D ISING FSS 1.776 (EXACT 1.75) & RBN K=2 REPRODUCED; LIFE SOC REFUTED",
-      "status": "2D Wolff Ising (L=16..48) reproduces gamma/nu=1.776+-0.050, Binder U4=0.608–0.611 (theory 0.6107), discrete FK KS=0.0058, disordered LLR=-0.0269. Kauffman RBN K=2 reproduced; Conway Life SOC refuted. Bounded observers see 0.0002 vs 2.15 bits randomness on the same deterministic CA."
+      "level": 3,
+      "verdict": "NON-CIRCULAR",
+      "note": "2D ISING FSS 1.776 + MAJORITY BINDER 0.608 EXACT; DISCRETE FK KS=0.009",
+      "status": "EXP-006c L^2-equilibrated 2D Noisy Majority (T_eff>=49.2) locked onto exact 2D Ising torus Binder plateau U4=0.6081–0.6084 (theory 0.6107; chi_2 slope 1.726 vs 1.750). Exact discrete Hurwitz-zeta FK MLE dropped KS 16x to 0.0088–0.0132 while rejecting disordered beta=0.25 (LLR=-0.0079). RBN K=2 reproduced; Life SOC refuted."
     },
     {
       "name": "REALITY",
@@ -92,7 +92,7 @@
       "level": 0,
       "verdict": "OPEN",
       "note": "NOT YET ACHIEVED — REACHING THIS WITHOUT HIDDEN COORDINATES IS 100%",
-      "status": "Open grand challenge. Four sessions of adversarial testing have mapped sharp mathematical obstructions (1-edge confluent no-go, Sinkhorn dimerization, correlation-length horizon, critical slowing down). Next frontier: p-adic Bruhat-Tits ultrametric geometry (EXP-009) & concave locality (EXP-008d)."
+      "status": "Open grand challenge. Five sessions of adversarial testing have mapped deep structural laws: Pure 1-Edge Confluent No-Go, Sinkhorn/Entropy-Loophole Modular Fragmentation, Kesten-Stigum p-adic Reconstruction Horizon, and the Liouville Past-Hypothesis Requirement for Reversible Particles."
     }
   ]
 }

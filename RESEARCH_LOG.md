@@ -44,3 +44,18 @@
 - Executed `EXP-008c`: subcritical (`capacity=0.85`) OOS cross-entropy & partial-correlation plasticity refuted `H020` (`0/60` pass; universal Birkhoff–Sinkhorn dimerization collapse `k_eff=1.05..2.09`, beaten by `random_rewiring_ctrl`).
 - Independent Role 6 audit (`reports\negative_results\adversarial_review_session4.md`) accepted in full: vetoed `EXP-006b` Noisy Majority (`T_eff=4.9`), vetoed `EXP-007b` radius-8 perturbation survival (80–100% empty-point null), discovered cross-session `k==2` Critters bug in `reversible_ca.py`, and tightened `pure_edge_confluent_nogo_theorem.md` treewidth bound.
 - Upgraded Dashboard to v3 (`dashboard\app.py`), rebuilt KG, updated hypotheses/state/Russian reports, committed & pushed to GitHub (`origin/main`).
+
+
+---
+
+## Session 5 Log (2026-12-23)
+- Built `whales2human`-inspired viral public interface (commit `df34ca5`, pushed to `origin/main` + GitHub Pages live at `https://sfrnw.github.io/project-emergence/`): hero progress banner (`assets\progress_bar.py` -> `assets\emergence-progress.png`), zero-install bilingual EN/RU interactive Plotly dashboard (`docs\index.html`), 1-click `/goal` agent onboarding README, `.agents\skills\autoresearch\SKILL.md`, and `.github\pull_request_template.md`.
+- Fixed cross-session `margolus_critters` `k == 2` identity bug in `simulations\cellular_automata\reversible_ca.py` (+ added even-dimension `ValueError` guard) and fixed `pyproject.toml` `pythonpath = [".", "src"]`.
+- Executed 5 Session 5 experiments (`EXP-003b`, `EXP-006c`, `EXP-007c`, `EXP-008d`, `EXP-009`), generated 5 PNG + 4 Plotly HTML figures (`src\emergence\visualize_session5.py`), and passed `51/51` pytest tests.
+- Independent Role 6 + Role 7 audit (`reports\negative_results\adversarial_review_session5.md`) accepted in full:
+  - Settled Stage 4 `TIME` (`4/4`): `EXP-003b` true Critters achieved `0` reversal errors, `0` light-cone violations, chaotic 1-bit Loschmidt `H=0.2651` and `+0.3449` bits/site echo irreversibility ($107\times$ `margolus_gas`).
+  - Upgraded Stage 6 `SCALE` (`3/4`): `EXP-006c` $L^2$-equilibrated 2D Noisy Majority hit exact Ising Binder `U4=0.6081–0.6084` (`T_eff>=49.2`; $\chi_2$ slope `1.726`), discrete Hurwitz-zeta FK dropped `KS` $16\times$ to `0.0088–0.0132`.
+  - Uncovered the **Liouville Past-Hypothesis Law** (`EXP-007c` + Role 6 `stride=4` check: Critters emits `0/80` gliders in uniform equilibrium soups vs `4.3–6.7` gliders/droplet from vacuum droplets).
+  - Refuted `H024` (`EXP-008d`, `0/45` pass) and uncovered the **Bimodal Entropy Loophole** (`70%` dimer + `25%` background faking `k_eff=4` and $K_{36}$ spectral gap).
+  - First RQ07 study (`EXP-009`): UPGMA from boundary spins recovered `87.3%` binary & `100%` (`12/12`) ternary hidden bulk clades, while exposing bounded-metric spurious ultrametricity and the exact **Kesten–Stigum threshold** ($\beta_c^{\mathrm{KS}}=0.8814$, rescued cleanly at $\beta=1.10$).
+- Rebuilt KG (`162` nodes, `54` edges), refreshed `assets\emergence-progress.png` (`61% · 17/28 checks settled incl. no-gos`) and live GitHub Pages `docs\index.html`, wrote Russian Session 5 reports, committed & pushed to `origin/main`.

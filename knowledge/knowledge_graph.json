@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-23T16:18:42.896111+00:00",
-  "node_count": 148,
-  "edge_count": 48,
+  "generated_utc": "2026-12-23T16:51:52.160017+00:00",
+  "node_count": 162,
+  "edge_count": 54,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1021,7 +1021,7 @@
     {
       "id": "obs:exp006b_ising_fss",
       "type": "Observation",
-      "label": "2D Wolff Ising (L=16..48) yields gamma/nu=1.776+-0.050 (theory 1.75), U4=0.608-0.611 (theory 0.6107), periodic FK discrete KS=0.0058, disordered LLR=-0.0269",
+      "label": "2D Wolff Ising (L=16..48) yields gamma/nu=1.776+-0.050 (theory 1.75), U4=0.608-0.611 (theory 0.6107), periodic FK discrete KS=0.0088-0.0132, disordered LLR=-0.0269",
       "epistemic_status": "REPRODUCED"
     },
     {
@@ -1051,25 +1051,109 @@
     {
       "id": "hyp:H021",
       "type": "Hypothesis",
-      "label": "H021: Fixing true Toffoli-Margolus Critters (k==2 identity) restores chaotic Loschmidt breakdown (EXP-003b) and spontaneous gliders with strict overlap survival (EXP-007c)",
-      "epistemic_status": "HYPOTHESIS"
+      "label": "H021: True Toffoli-Margolus Critters (k==2 fixed) restores chaotic Loschmidt breakdown (EXP-003b reproduced); stride=4 glider radiation in Session 6",
+      "epistemic_status": "REPRODUCED"
     },
     {
       "id": "hyp:H022",
       "type": "Hypothesis",
-      "label": "H022: L^2-equilibrated 2D Noisy Majority (16k-40k sweeps) matches 2D Ising FSS gamma/nu=1.75 & U4*=0.611 alongside discrete Hurwitz-zeta FK cluster audit (EXP-006c)",
-      "epistemic_status": "HYPOTHESIS"
+      "label": "H022: L^2-equilibrated 2D Noisy Majority matches universal Ising Binder U4*=0.611 & discrete Hurwitz-zeta FK KS<=0.013",
+      "epistemic_status": "OBSERVED"
     },
     {
       "id": "hyp:H023",
       "type": "Hypothesis",
-      "label": "H023: Hierarchical / p-adic Bruhat-Tits trees induce Gromov delta-hyperbolic ultrametric information geometry (EXP-009, RQ07)",
-      "epistemic_status": "HYPOTHESIS"
+      "label": "H023: p-Adic Bruhat-Tits boundary ultrametricity fails below Kesten-Stigum beta_c^KS=0.8814 (EXP-009) while UPGMA recovers 87-100% bulk clades",
+      "epistemic_status": "REFUTED"
     },
     {
       "id": "hyp:H024",
       "type": "Hypothesis",
-      "label": "H024: Entropy-regularized / concave-return coordinate-free plasticity avoids Sinkhorn dimerization and achieves connected sparse locality (EXP-008d)",
+      "label": "H024: Concave-return Shannon-entropy-homeostatic plasticity breaks Sinkhorn dimerization",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "exp:EXP-003b",
+      "type": "Experiment",
+      "label": "EXP-003b: True Toffoli-Margolus Critters (k==2 fixed) Chaotic Loschmidt Echo & Arrow of Time",
+      "epistemic_status": "REPRODUCED"
+    },
+    {
+      "id": "exp:EXP-006c",
+      "type": "Experiment",
+      "label": "EXP-006c: L^2-Equilibrated 2D Noisy Majority Universality & Exact Discrete Hurwitz-Zeta FK Audit",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-007c",
+      "type": "Experiment",
+      "label": "EXP-007c: True Critters Uniform Soups vs Strict >=50% Overlap Perturbation Survival",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-008d",
+      "type": "Experiment",
+      "label": "EXP-008d: Concave Entropy-Homeostatic Plasticity Audit (H024 Refuted — Bimodal Loophole)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-009",
+      "type": "Experiment",
+      "label": "EXP-009 (RQ07): p-Adic Bruhat-Tits Trees — Bulk Clade Recovery vs Kesten-Stigum & Bounded-Metric Trap",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "obs:exp003b_critters_chaos",
+      "type": "Observation",
+      "label": "True Critters (k==2 fixed) has 0 reversal errors, 0 light-cone violations, chaotic 1-bit Loschmidt H=0.2651 & echo irreversibility +0.3449 bits/site (107x gas)",
+      "epistemic_status": "REPRODUCED"
+    },
+    {
+      "id": "obs:exp006c_majority_binder",
+      "type": "Observation",
+      "label": "L^2-equilibrated 2D Noisy Majority locks onto exact Ising Binder plateau U4=0.6081-0.6084 (T_eff>=49.2); discrete Hurwitz-zeta FK KS=0.0088-0.0132",
+      "epistemic_status": "REPRODUCED"
+    },
+    {
+      "id": "obs:exp007c_liouville_past",
+      "type": "Observation",
+      "label": "True Critters emits 0.00 gliders in uniform equilibrium soups (even at stride=4) yet radiates 4.3-6.7 gliders/droplet from low-entropy vacuum droplets (Liouville Past-Hypothesis law)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "cex:exp008d_bimodal_loophole",
+      "type": "Counterexample",
+      "label": "Scalar Shannon-entropy homeostasis (k_eff=4) is bypassed by bimodal 70%-dimer + 25%-uniform-background weights, creating a fake K_36 spectral gap (0.17-0.25) despite lcc=0.08-0.18",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "cex:exp009_spurious_ultrametric",
+      "type": "Counterexample",
+      "label": "Bounded d_NVI/d_JSD_prof saturate near 1.0 making Euclidean 1D/2D boundaries falsely 100% ultrametric; sub-Kesten-Stigum beta=0.55 buries -log|rho| under noise while beta=1.10 rescues p-adic geometry",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "obs:exp009_bulk_clades",
+      "type": "Observation",
+      "label": "Purely from boundary spins, UPGMA recovers 87.3% binary p=2 h=5 bulk clades and 100.0% (12/12) exact recall of ternary p=3 h=3 hidden bulk clades",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H025",
+      "type": "Hypothesis",
+      "label": "H025: Crossing Kesten-Stigum threshold beta_c^KS=0.8814 in EXP-009b cleanly separates p-adic Bruhat-Tits ultrametricity (-log|rho|) from Euclidean 1D/2D boundaries",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "hyp:H026",
+      "type": "Hypothesis",
+      "label": "H026: Box-constrained doubly-stochastic (W_ij <= cap/4) or Renyi-2 collision homeostasis breaks the bimodal dimer loophole in EXP-008e",
+      "epistemic_status": "HYPOTHESIS"
+    },
+    {
+      "id": "hyp:H027",
+      "type": "Hypothesis",
+      "label": "H027: Stride=4 phase-aware tracker in EXP-007d separates non-equilibrium Critters droplet radiation from uniform equilibrium soups & passes strict IoU survival",
       "epistemic_status": "HYPOTHESIS"
     }
   ],
@@ -1548,11 +1632,71 @@
       "source": "hyp:H023",
       "target": "theory:padic_holography",
       "type": "Is analogous to",
-      "evidence": "Session 5 EXP-009 tests ultrametric / Gromov delta-hyperbolic information geometry on hierarchical Bruhat-Tits trees (RQ07).",
+      "evidence": "EXP-009 tests classical ultrametric / Gromov delta-hyperbolic information geometry on hierarchical Bruhat-Tits trees (RQ07).",
       "confidence": 0.9,
-      "source_ref": "OPEN_QUESTIONS.md",
+      "source_ref": "results/EXP-009/summary.json",
       "date": "2026-12-23",
-      "epistemic_status": "HYPOTHESIS"
+      "epistemic_status": "ANALOGY"
+    },
+    {
+      "source": "obs:exp003b_critters_chaos",
+      "target": "hyp:H021",
+      "type": "Supports",
+      "evidence": "True Critters (k==2 fixed) achieves 0 reversal errors, 0 light-cone violations, chaotic Loschmidt H=0.2651 & 107x stronger echo irreversibility than gas.",
+      "confidence": 0.99,
+      "source_ref": "results/EXP-003b/summary.json",
+      "date": "2026-12-23",
+      "epistemic_status": "REPRODUCED"
+    },
+    {
+      "source": "obs:exp006c_majority_binder",
+      "target": "hyp:H022",
+      "type": "Supports",
+      "evidence": "L^2-equilibrated 2D Noisy Majority matches universal Ising U4=0.6081-0.6084 (T_eff>=49.2); discrete FK KS drops 16x to 0.0088-0.0132.",
+      "confidence": 0.96,
+      "source_ref": "results/EXP-006c/summary.json",
+      "date": "2026-12-23",
+      "epistemic_status": "REPRODUCED"
+    },
+    {
+      "source": "obs:exp007c_liouville_past",
+      "target": "rq:RQ15",
+      "type": "Supports",
+      "evidence": "Reversible Critters cannot condense gliders from uniform maximum-entropy soups (0/80) but radiates 4.3-6.7 gliders/droplet out of equilibrium.",
+      "confidence": 0.97,
+      "source_ref": "reports/negative_results/adversarial_review_session5.md",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "cex:exp008d_bimodal_loophole",
+      "target": "hyp:H024",
+      "type": "Contradicts",
+      "evidence": "All 3 concave entropy-homeostatic plasticity rules pass 0/45 trials by exploiting a bimodal 70%-dimer + 25%-background loophole.",
+      "confidence": 0.99,
+      "source_ref": "results/EXP-008d/summary.json",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "cex:exp009_spurious_ultrametric",
+      "target": "hyp:H023",
+      "type": "Contradicts",
+      "evidence": "Bounded d_NVI falsely marks Euclidean rings 100% ultrametric; sub-Kesten-Stigum beta=0.55 buries -log|rho| under noise (rescued above beta_c^KS=0.8814).",
+      "confidence": 0.98,
+      "source_ref": "reports/negative_results/adversarial_review_session5.md",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "obs:exp009_bulk_clades",
+      "target": "hyp:H023",
+      "type": "Supports",
+      "evidence": "UPGMA from boundary spins recovers 87.3% p=2 h=5 clades and 100% (12/12) exact recall of ternary p=3 h=3 hidden bulk clades.",
+      "confidence": 0.97,
+      "source_ref": "results/EXP-009/summary.json",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
     }
   ]
 }

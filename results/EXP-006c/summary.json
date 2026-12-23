@@ -1,0 +1,119 @@
+{
+  "experiment": "EXP-006c",
+  "elapsed_seconds": 277.0032338000019,
+  "noisy_majority_fss_fit": {
+    "gamma_over_nu_est": 1.951388934842743,
+    "se": 0.05100255396049781,
+    "r2": 0.9986356266645964,
+    "exact_2d_ising_theory": 1.75
+  },
+  "noisy_majority_table": [
+    {
+      "substrate": "noisy_majority_2d_L2_equil",
+      "L": 12,
+      "control_param": 0.075,
+      "n_burn": 2500,
+      "n_samples": 6000,
+      "chi_mean": 4.291219523919754,
+      "chi_sd": 0.5323802902295667,
+      "binder_U4": 0.6163290097995127,
+      "binder_sd": 0.005645991635522693,
+      "T_eff_abs_mag_mean": 119.32639718859677
+    },
+    {
+      "substrate": "noisy_majority_2d_L2_equil",
+      "L": 16,
+      "control_param": 0.075,
+      "n_burn": 3072,
+      "n_samples": 7168,
+      "chi_mean": 8.095743741117873,
+      "chi_sd": 1.9464132193886021,
+      "binder_U4": 0.6084168579510371,
+      "binder_sd": 0.015454282246053153,
+      "T_eff_abs_mag_mean": 70.2293726447435
+    },
+    {
+      "substrate": "noisy_majority_2d_L2_equil",
+      "L": 24,
+      "control_param": 0.075,
+      "n_burn": 6912,
+      "n_samples": 16128,
+      "chi_mean": 16.946794337633094,
+      "chi_sd": 3.4044461989753017,
+      "binder_U4": 0.608096095760029,
+      "binder_sd": 0.01293920490863687,
+      "T_eff_abs_mag_mean": 61.18287870079383
+    },
+    {
+      "substrate": "noisy_majority_2d_L2_equil",
+      "L": 32,
+      "control_param": 0.075,
+      "n_burn": 12288,
+      "n_samples": 28672,
+      "chi_mean": 29.73262666898295,
+      "chi_sd": 7.327163013120774,
+      "binder_U4": 0.6084196362508313,
+      "binder_sd": 0.01437606738445973,
+      "T_eff_abs_mag_mean": 49.184634398398
+    }
+  ],
+  "noisy_majority_disordered_ctrl": {
+    "substrate": "noisy_majority_2d_disordered_ctrl",
+    "L": 24,
+    "control_param": 0.25,
+    "n_burn": 2000,
+    "n_samples": 6000,
+    "chi_mean": 1.061699537037037,
+    "chi_sd": 0.0,
+    "binder_U4": 0.06555408694897158,
+    "binder_sd": 0.0,
+    "T_eff_abs_mag_mean": 1835.5799185039914
+  },
+  "discrete_fk_audit": [
+    {
+      "condition": "ising_critical_L16",
+      "L": 16,
+      "beta": 0.4406868,
+      "alpha_disc": 2.175822717058828,
+      "ks_disc": 0.013179926919743234,
+      "llr_disc_pow_minus_geom": 0.18898150612502448,
+      "n_clusters": 886.0
+    },
+    {
+      "condition": "ising_critical_L24",
+      "L": 24,
+      "beta": 0.4406868,
+      "alpha_disc": 2.1752950918947835,
+      "ks_disc": 0.009279437888057407,
+      "llr_disc_pow_minus_geom": 0.3041063791854028,
+      "n_clusters": 2032.0
+    },
+    {
+      "condition": "ising_critical_L32",
+      "L": 32,
+      "beta": 0.4406868,
+      "alpha_disc": 2.143381812931324,
+      "ks_disc": 0.010732472111777192,
+      "llr_disc_pow_minus_geom": 0.42946048913448237,
+      "n_clusters": 3424.0
+    },
+    {
+      "condition": "ising_critical_L48",
+      "L": 48,
+      "beta": 0.4406868,
+      "alpha_disc": 2.1431254828234874,
+      "ks_disc": 0.008780093033993575,
+      "llr_disc_pow_minus_geom": 0.5081076187678315,
+      "n_clusters": 6360.0
+    },
+    {
+      "condition": "ising_disordered_L32",
+      "L": 32,
+      "beta": 0.25,
+      "alpha_disc": 2.986146000114708,
+      "ks_disc": 0.0496498805086924,
+      "llr_disc_pow_minus_geom": -0.007883470105424074,
+      "n_clusters": 13482.0
+    }
+  ]
+}

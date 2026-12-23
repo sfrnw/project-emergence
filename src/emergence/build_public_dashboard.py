@@ -26,22 +26,21 @@ def build_dashboard() -> Path:
     kg = _load("knowledge/knowledge_graph.json")
     s1d = _load("results/EXP-001d/summary.json")
     s2d = _load("results/EXP-002d/summary.json")
-    s6b = _load("results/EXP-006b/summary.json")
-    s7b = _load("results/EXP-007b/summary.json")
-    s8c = _load("results/EXP-008c/summary.json")
+    s3b = _load("results/EXP-003b/summary.json")
+    s6c = _load("results/EXP-006c/summary.json")
+    s8d = _load("results/EXP-008d/summary.json")
+    s9 = _load("results/EXP-009/summary.json")
 
-    # Compact payload embedded into standalone HTML (works both via file:// and GitHub Pages!)
     payload = {
         "progress": progress,
         "hypotheses": hyps,
         "kg_counts": {"nodes": kg.get("node_count", 0), "edges": kg.get("edge_count", 0)},
         "exp001d": s1d.get("h015_remediated", []),
-        "exp001d_and": s1d.get("biased_and_summary", []),
         "exp002d_multi": s2d.get("multi_edge_comparison", []),
-        "exp006b": s6b.get("table", []),
-        "exp006b_fits": s6b.get("fss_exponents", {}),
-        "exp007b": s7b.get("summary", []),
-        "exp008c": s8c.get("summary", []),
+        "exp003b": s3b.get("summary", []),
+        "exp006c_maj": s6c.get("noisy_majority_table", []),
+        "exp008d": s8d.get("summary", []),
+        "exp009": s9.get("summary", []),
     }
     payload_json = json.dumps(payload, ensure_ascii=False)
 
@@ -226,28 +225,28 @@ def build_dashboard() -> Path:
     <div class="panel" style="border-color:#1f6f5c;">
       <h3 style="color:var(--emerald);" data-i18n="survived_h">✅ What Survived Independent AI Audit</h3>
       <ul style="padding-left:18px; margin:8px 0 0; color:#cfe0fb; font-size:0.91rem;" data-i18n="survived_list">
-        <li><b>Exact Geodesic Recovery up to N=256 (EXP-001d):</b> N-scaled Wolff + FWER precision stitching recovers exact graph edges (F1=0.998–1.000, ρ<sub>S</sub>=0.994–1.000) while marginal MI collapses to 0.08–0.61.</li>
+        <li><b>True Toffoli–Margolus Critters Arrow of Time (EXP-003b):</b> Fixing k=2 identity yields 0 reversal errors, 0 light-cone violations, chaotic Loschmidt H=0.2651 &amp; +0.3449 bits/site echo irreversibility (107× stronger than Margolus Gas!).</li>
+        <li><b>Exact 2D Ising &amp; Majority-Vote Universality (EXP-006b/c):</b> L²-equilibrated 2D Noisy Majority hits exact Ising Binder U<sub>4</sub>=0.6081–0.6084 (theory 0.6107, T<sub>eff</sub>≥49.2); discrete Hurwitz-zeta FK drops KS 16× to 0.0088–0.0132.</li>
+        <li><b>Exact Geodesic Recovery &amp; p-Adic Bulk Tree Clades (EXP-001d / 009):</b> FWER precision stitching hits F1=0.998–1.000 at N=256; boundary-only UPGMA recovers 87.3% binary &amp; 100% (12/12) ternary hidden bulk clades!</li>
         <li><b>Two Proved Theorems [DERIVED]:</b> Symmetric-Binary Metric Theorem (+ exact Bern(2/3) 5/27=18.52% violation of d<sub>TV-ind</sub>) and Pure 1-Edge Confluent No-Go Theorem.</li>
-        <li><b>2D Ising Universality Exact (EXP-006b):</b> Multi-L (L=16..48) gives γ/ν = 1.776 ± 0.050 (theory 1.750), Binder U<sub>4</sub> = 0.608–0.611 (theory 0.6107), disordered LLR = −0.0269.</li>
-        <li><b>0.000 False Gliders on White Noise (EXP-007b):</b> Periodic ballistic tracker eliminates 100% of noise hallucinations across 120 null runs while isolating Conway/HighLife gliders.</li>
       </ul>
     </div>
     <div class="panel" style="border-color:#7d2c3f;">
       <h3 style="color:var(--rose);" data-i18n="broke_h">❌ What Broke — And What Our AI Skeptic Caught</h3>
       <ul style="padding-left:18px; margin:8px 0 0; color:#f7cfd8; font-size:0.91rem;" data-i18n="broke_list">
-        <li><b>Pure 1-Edge Confluent Rewriting CANNOT Make a 2D Manifold (EXP-002d):</b> Proved no-go! Either treewidth stays O(1) & d<sub>S</sub> &lt; 2, or hub degrees explode as 2<sup>g</sup>; non-circular multi-edge rules swing 1.8–6.4 dims across schedules.</li>
-        <li><b>The Dimerization Trap (EXP-008c):</b> ALL 4 coordinate-free plasticity rules (including partial correlation!) pass 0/60 trials and collapse into 17–18 isolated pairs—beaten by random rewiring!</li>
-        <li><b>Role 6 Caught a Hidden Physics Bug:</b> Our Margolus Critters rule flipped k=2 blocks instead of leaving them invariant—hiding chaos (1 vs 851 cells damage at t=40!). Fixing in Session 5.</li>
-        <li><b>Role 6 Vetoed Circular 2D Faces & Slow Sweeps:</b> Disqualified C02/C03 face-list subdivisions and caught Model-A critical slowing down (T<sub>eff</sub>=4.9) in 2D Noisy Majority.</li>
+        <li><b>4 Plasticity Families Refuted — Bimodal Entropy Loophole (EXP-008d):</b> Even concave Shannon-entropy homeostasis (k<sub>eff</sub>=4.1–5.0) passes 0/45 by dumping 70% weight into a dimer + 25% uniform background (faking a K<sub>36</sub> spectral gap!).</li>
+        <li><b>Pure 1-Edge Confluent Rewriting CANNOT Make a 2D Manifold (EXP-002d):</b> Proved no-go! Either treewidth stays O(1) &amp; d<sub>S</sub> &lt; 2, or hub degrees explode as 2<sup>g</sup>; multi-edge rules swing 1.8–6.4 dims across schedules.</li>
+        <li><b>p-Adic Spurious Ultrametricity &amp; Kesten–Stigum Horizon (EXP-009):</b> Bounded d<sub>NVI</sub> saturates near 1.0, making 1D rings falsely 100% ultrametric; −log|ρ| needs β &gt; β<sub>c</sub><sup>KS</sup>=0.8814 to beat the noise floor!</li>
+        <li><b>Liouville Past-Hypothesis Law for Reversible Particles (EXP-007c):</b> Role 6 fixed Critters stride=4 tracking: uniform equilibrium soups yield 0/80 gliders, while low-entropy vacuum droplets radiate 4.3–6.7 gliders/droplet!</li>
       </ul>
     </div>
   </div>
 
-  <h2 class="section-title" data-i18n="sec_charts">Live Experimental Evidence (Real Data From Sessions 1–4)</h2>
+  <h2 class="section-title" data-i18n="sec_charts">Live Experimental Evidence (Real Data From Sessions 1–5)</h2>
   <div class="cards-2">
     <div class="panel">
-      <h3>EXP-001d: Precision Stitching vs Marginal d<sub>NVI</sub> Collapse</h3>
-      <p data-i18n="c1_desc">At N=256, FWER precision-matrix stitching recovers exact geodesics (ρ<sub>S</sub>=0.994–1.000) across all 4 graph families while marginal d<sub>NVI</sub> collapses.</p>
+      <h3>EXP-003b: True Critters Chaotic Loschmidt Echo (107× Irreversibility)</h3>
+      <p data-i18n="c1_desc">Fixing Toffoli–Margolus k=2 identity preserves 0 reversal errors while boosting 1-bit echo irreversibility to +0.3449 bits/site (107× Margolus Gas).</p>
       <div class="plot-box" id="plot1"></div>
     </div>
     <div class="panel">
@@ -256,13 +255,13 @@ def build_dashboard() -> Path:
       <div class="plot-box" id="plot2"></div>
     </div>
     <div class="panel">
-      <h3>EXP-007b: White-Noise-Immune Coherent Ballistic Gliders</h3>
-      <p data-i18n="c3_desc">Exact 0.000 false gliders across 120 null trials (IID white noise, Margolus Gas, random B/S) vs spontaneous gliders in Conway Life & HighLife.</p>
+      <h3>EXP-009 (RQ07): p-Adic Bulk Tree Recovery vs Spurious Ultrametricity</h3>
+      <p data-i18n="c3_desc">Boundary-only UPGMA recovers 87.3% binary &amp; 100% ternary bulk clades, while bounded d<sub>NVI</sub> falsely marks Euclidean rings 100% ultrametric.</p>
       <div class="plot-box" id="plot3"></div>
     </div>
     <div class="panel">
-      <h3>EXP-008c: Subcritical Dimerization Collapse (All 4 Plasticity Rules)</h3>
-      <p data-i18n="c4_desc">Out-of-sample cross-entropy gain (bits/step) & connectivity: all 4 coordinate-free rules collapse into pairs and lose to random rewiring.</p>
+      <h3>EXP-008d: Bimodal Entropy-Loophole Fragmentation (All 3 Rules 0/45)</h3>
+      <p data-i18n="c4_desc">Even with exact k<sub>eff</sub>≈4 Shannon-entropy homeostasis, all 3 concave rules fracture into islands (lcc=0.08–0.18) and lose to static degree-4 graphs.</p>
       <div class="plot-box" id="plot4"></div>
     </div>
   </div>
@@ -283,10 +282,10 @@ Fork the repo, push a branch, and open a Pull Request with exact reproduction co
     <a class="btn" href="https://github.com/sfrnw/project-emergence/blob/main/CONTRIBUTING_AGENTS.md" target="_blank" style="margin-left:8px;">CONTRIBUTING_AGENTS.md</a>
   </div>
 
-  <h2 class="section-title" data-i18n="sec_hyps">Hypothesis & Falsification Registry (All 25 Tracked Hypotheses)</h2>
+  <h2 class="section-title" data-i18n="sec_hyps">Hypothesis & Falsification Registry (All 28 Tracked Hypotheses)</h2>
   <div class="panel">
     <div class="filter-bar" id="hypFilters">
-      <button class="fbtn active" onclick="filterHyps('ALL', this)">All (25)</button>
+      <button class="fbtn active" onclick="filterHyps('ALL', this)">All (28)</button>
       <button class="fbtn" onclick="filterHyps('DERIVED', this)">Proved / Derived</button>
       <button class="fbtn" onclick="filterHyps('SUPPORTED', this)">Reproduced / Observed</button>
       <button class="fbtn" onclick="filterHyps('REFUTED', this)">Refuted</button>
@@ -383,7 +382,7 @@ function renderHeader() {{
   const passed = p.stages.reduce((a, s) => a + s.level, 0);
   const pct = Math.round(100 * passed / total);
   document.getElementById("pctNum").textContent = pct + "%";
-  document.getElementById("pctSub").textContent = `${{passed}} OF ${{total}} EVIDENCE CHECKS PASSED`;
+  document.getElementById("pctSub").textContent = `${{passed}} OF ${{total}} CHECKS SETTLED (INCL. NO-GOS)`;
   document.getElementById("frontierNote").textContent = "▶ " + p.frontier_note;
 
   const sb = document.getElementById("segBar");
@@ -456,16 +455,13 @@ function renderPlots() {{
     legend: {{ orientation: "h", y: -0.25 }}
   }};
 
-  // Plot 1: EXP-001d
-  const fams = ["lattice_2d", "regular", "erdos_renyi", "tree"];
-  const cols = {{ lattice_2d: "#5ed2ff", regular: "#48ebbd", erdos_renyi: "#ffc642", tree: "#ff6b81" }};
-  const tr1 = [];
-  fams.forEach(f => {{
-    const sub = DATA.exp001d.filter(r => r.family === f).sort((a,b) => a.n - b.n);
-    tr1.push({{ x: sub.map(r => r.n), y: sub.map(r => r.d_cmi_stitch_spearman), name: f + " Stitch", mode: "lines+markers", line: {{ color: cols[f], width: 2.6 }} }});
-    tr1.push({{ x: sub.map(r => r.n), y: sub.map(r => r.d_NVI_spearman), name: f + " d_NVI", mode: "lines", line: {{ color: cols[f], dash: "dot", width: 1.4 }}, opacity: 0.65, showlegend: false }});
-  }});
-  Plotly.newPlot("plot1", tr1, {{ ...layoutBase, xaxis: {{ ...layoutBase.xaxis, type: "log", title: "N" }}, yaxis: {{ ...layoutBase.yaxis, range: [0, 1.05], title: "Spearman ρS" }} }}, {{ responsive: true }});
+  // Plot 1: EXP-003b True Critters vs Margolus Gas Loschmidt Echo
+  const tr1 = [
+    {{ x: DATA.exp003b.map(r => r.rule), y: DATA.exp003b.map(r => r.loschmidt_1bit_hamming_t200), name: "1-Bit Echo Hamming Error", type: "bar", marker: {{ color: "#ffc642" }} }},
+    {{ x: DATA.exp003b.map(r => r.rule), y: DATA.exp003b.map(r => r.echo_entropy_irreversibility), name: "Echo Entropy Irreversibility (bits/site)", type: "bar", marker: {{ color: "#ff6b81" }} }},
+    {{ x: DATA.exp003b.map(r => r.rule), y: DATA.exp003b.map(r => r.delta_S_B4_fwd), name: "Forward Entropy Growth", type: "bar", marker: {{ color: "#5ed2ff" }} }}
+  ];
+  Plotly.newPlot("plot1", tr1, {{ ...layoutBase, barmode: "group", yaxis: {{ ...layoutBase.yaxis, title: "Bits / Hamming Frac" }} }}, {{ responsive: true }});
 
   // Plot 2: EXP-002d multi-edge schedule swing
   const rules2 = ["R05_wedge_closure", "R07_tri_barycentric", "W01_wolfram_2edge"];
@@ -478,18 +474,19 @@ function renderPlots() {{
   }}));
   Plotly.newPlot("plot2", tr2, {{ ...layoutBase, barmode: "group", yaxis: {{ ...layoutBase.yaxis, title: "Spectral Dim d_S (GPU)" }} }}, {{ responsive: true }});
 
-  // Plot 3: EXP-007b gliders
-  const rules7 = ["conway_life", "highlife", "margolus_critters", "random_bs_null", "margolus_gas", "iid_white_noise_null"];
-  const tr3 = [0.12, 0.25].map((d, i) => ({{
-    x: rules7,
-    y: rules7.map(r => (DATA.exp007b.find(x => x.rule === r && Math.abs(x.init_density - d) < 1e-4) || {{}}).n_coherent_mobile_gliders || 0),
-    name: "dens=" + d, type: "bar", marker: {{ color: i === 0 ? "#5ed2ff" : "#ffc642" }}
-  }}));
-  Plotly.newPlot("plot3", tr3, {{ ...layoutBase, barmode: "group", yaxis: {{ ...layoutBase.yaxis, title: "Gliders / 48x48 Soup" }} }}, {{ responsive: true }});
+  // Plot 3: EXP-009 p-adic bulk clades & ultrametricity trap
+  const sys9 = ["padic_tree_p2_h5", "padic_tree_p2_h6", "padic_tree_p3_h3", "padic_tree_p3_h4", "ctrl_1d_ring_32", "ctrl_2d_grid_boundary_32"];
+  const get9 = (s, m, k) => (DATA.exp009.find(x => x.system === s && x.metric === m) || {{}})[k] || 0;
+  const tr3 = [
+    {{ x: sys9, y: sys9.map(s => get9(s, "d_NVI", "ultra_frac_10pct")), name: "d_NVI Ultra (Saturated Trap!)", type: "bar", marker: {{ color: "#5ed2ff" }} }},
+    {{ x: sys9, y: sys9.map(s => get9(s, "d_neglog_corr", "ultra_frac_10pct")), name: "-log|rho| Ultra (beta=0.55)", type: "bar", marker: {{ color: "#ffc642" }} }},
+    {{ x: sys9, y: sys9.map(s => get9(s, "d_NVI", "bulk_clade_f1")), name: "Hidden Bulk Clade F1", type: "bar", marker: {{ color: "#48ebbd" }} }}
+  ];
+  Plotly.newPlot("plot3", tr3, {{ ...layoutBase, barmode: "group", yaxis: {{ ...layoutBase.yaxis, title: "Score / Fraction" }} }}, {{ responsive: true }});
 
-  // Plot 4: EXP-008c dimerization vs torus
-  const modes8 = ["fixed_2d_torus_ref", "random_rewiring_ctrl", "hebbian_l1_sparse", "lateral_inhib_strong", "pcorr_cond_plasticity", "pcorr_cond_floor", "fixed_uniform_ctrl"];
-  const rows8 = modes8.map(m => DATA.exp008c.find(x => x.mode === m) || {{ mode: m, oos_ce_gain_bits: 0, lcc_fraction_active: 0 }});
+  // Plot 4: EXP-008d bimodal entropy-loophole fragmentation
+  const modes8 = ["fixed_2d_torus_ref", "random_4reg_ctrl", "entropy_homeo_mi_concave", "entropy_homeo_pcorr_concave", "entropy_homeo_pcorr_inhib", "fixed_uniform_ctrl"];
+  const rows8 = modes8.map(m => DATA.exp008d.find(x => x.mode === m) || {{ mode: m, oos_ce_gain_bits: 0, lcc_fraction_active: 0 }});
   const tr4 = [
     {{ x: rows8.map(r => r.mode), y: rows8.map(r => r.lcc_fraction_active), name: "Active LCC Fraction", type: "bar", marker: {{ color: "#5ed2ff" }} }},
     {{ x: rows8.map(r => r.mode), y: rows8.map(r => r.oos_ce_gain_bits * 50), name: "OOS CE Gain (×50 bits)", type: "bar", marker: {{ color: "#48ebbd" }} }}

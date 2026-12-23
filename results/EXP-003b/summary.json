@@ -1,0 +1,38 @@
+{
+  "experiment": "EXP-003b",
+  "elapsed_seconds": 1.4698754999990342,
+  "summary": [
+    {
+      "rule": "margolus_critters",
+      "seed": 9.5,
+      "exact_reversal_bit_errors": 0.0,
+      "S_B4_t0": 0.13800198159750834,
+      "S_B4_t100_fwd": 0.4549408301304097,
+      "delta_S_B4_fwd": 0.31693884853290133,
+      "S_B4_eq_t100": 0.5524763371260064,
+      "S_B4_t200_exact_rewind": 0.13800198159750834,
+      "S_B4_t200_pert_rewind": 0.48294154385965093,
+      "echo_entropy_irreversibility": 0.3449395622621426,
+      "loschmidt_1bit_hamming_t200": 0.26513671875,
+      "damage_60steps_hamming": 0.246533203125,
+      "v_front_chebyshev": 0.608418579366079,
+      "exceeds_lightcone": 0.0
+    },
+    {
+      "rule": "margolus_gas",
+      "seed": 9.5,
+      "exact_reversal_bit_errors": 0.0,
+      "S_B4_t0": 0.13800198159750834,
+      "S_B4_t100_fwd": 0.26757527127139563,
+      "delta_S_B4_fwd": 0.1295732896738873,
+      "S_B4_eq_t100": 0.5526218446884552,
+      "S_B4_t200_exact_rewind": 0.13800198159750834,
+      "S_B4_t200_pert_rewind": 0.14123614154160785,
+      "echo_entropy_irreversibility": 0.0032341599440995406,
+      "loschmidt_1bit_hamming_t200": 0.06416015625,
+      "damage_60steps_hamming": 0.0254638671875,
+      "v_front_chebyshev": 0.33083333333333326,
+      "exceeds_lightcone": 0.0
+    }
+  ]
+}

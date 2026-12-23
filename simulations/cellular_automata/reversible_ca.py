@@ -46,15 +46,18 @@ def _margolus_block_step(grid: np.ndarray, rule_id: int, offset: int, inverse: b
                     else:
                         na, nb, nd, ne = e, d, b, a  # 180 deg
             else:
-                # Margolus Critters exact bijection
-                if not inverse:
-                    # Forward: flip all 4; if k==3 also rotate 180 deg
+                # True Toffoli-Margolus (1987) Critters exact bijection:
+                # k == 2 is strictly invariant (identity); k in {0, 1, 4} flips all 4 bits;
+                # forward k == 3 (inverse k == 1) flips all 4 bits AND rotates 180 deg.
+                # Satisfies k' = 4 - k for every k in {0..4}, preserving exact 2-step particle conservation!
+                if k == 2:
+                    na, nb, nd, ne = a, b, d, e
+                elif not inverse:
                     if k == 3:
                         na, nb, nd, ne = 1 - e, 1 - d, 1 - b, 1 - a
                     else:
                         na, nb, nd, ne = 1 - a, 1 - b, 1 - d, 1 - e
                 else:
-                    # Inverse: if k==1 rotate 180 deg and flip all 4; else flip all 4
                     if k == 1:
                         na, nb, nd, ne = 1 - e, 1 - d, 1 - b, 1 - a
                     else:
@@ -68,12 +71,18 @@ def _margolus_block_step(grid: np.ndarray, rule_id: int, offset: int, inverse: b
 
 
 def step_forward(grid: np.ndarray, rule: str, step_idx: int) -> np.ndarray:
+    H, W = grid.shape
+    if (H % 2 != 0) or (W % 2 != 0):
+        raise ValueError(f"Margolus 2x2 partition requires even lattice dimensions, got ({H}, {W})")
     rule_id = 0 if rule == "margolus_gas" else 1
     return _margolus_block_step(grid, rule_id, step_idx & 1, False)
 
 
 def step_backward(grid: np.ndarray, rule: str, prev_step_idx: int) -> np.ndarray:
     """Invert the forward step that was executed at step_idx = prev_step_idx."""
+    H, W = grid.shape
+    if (H % 2 != 0) or (W % 2 != 0):
+        raise ValueError(f"Margolus 2x2 partition requires even lattice dimensions, got ({H}, {W})")
     rule_id = 0 if rule == "margolus_gas" else 1
     return _margolus_block_step(grid, rule_id, prev_step_idx & 1, True)
 

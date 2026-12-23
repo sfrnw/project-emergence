@@ -122,7 +122,7 @@ def render_banner() -> Path:
     # Header Far-Right: Bold percentage badge
     draw.rounded_rectangle([995, 28, W - 36, 134], radius=12, fill=(16, 29, 52), outline=(72, 235, 190), width=2)
     draw.text((1036, 36), f"{pct}%", fill=(72, 235, 190), font=f_big)
-    draw.text((1020, 104), f"{passed_checks} / {total_checks} CHECKS PASSED", fill=(210, 226, 248), font=f_small)
+    draw.text((1008, 104), f"{passed_checks}/{total_checks} CHECKS (INCL. NO-GO)", fill=(210, 226, 248), font=f_small)
 
     # Master segmented progress bar across top
     bx0, by0, bx1, by1 = 40, 152, W - 36, 178
