@@ -35,3 +35,7 @@ In Sessions 5–7 (`EXP-007c/d/e`), dual-phase `stride = 4` tracking verified `0
 2. `random_bs_null` collapses to near-zero active non-frozen objects (`n_active_coherent < 0.25` in both regimes, separating genuine dynamics from frozen birthless blobs!).
 3. Structured physical/CA rules (`margolus_critters` in vacuum droplets, `conway_life` and `highlife` in both regimes) achieve strictly higher `n_active_coherent` than `margolus_gas`, `random_bs_null`, and `iid_white_noise_null` (Mann-Whitney $p < 10^{-4}$).
 4. Causal manipulation checks succeed transparently (`glider_causal_hit_rate >= 0.75` for in-path collisions), reporting exact elastic survival vs post-collision scattering honestly with ZERO circularity.
+
+## Implementation disclosure and census replay
+
+The interrupted run used 24 elapsed steps and past activity. Its results remain in the original directory. After inspecting those outputs, replay the identical 180 trajectories with 28 elapsed steps and the specified four-frame activity window starting at the seventh sample. Save this census separately under census28. Keep the existing dual-phase maximum in both versions. Compare all three census criteria. The initial false positives cannot decide the corrected result. No new intervention estimates in the replay. The original phase choice and endpoint screening prevent prospective claims, and patch changes alone cannot establish periodicity.

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import math
+import json
 import sys
 import time
 from pathlib import Path
@@ -64,6 +65,7 @@ def _track_single_phase_disjoint(
     start_step: int = 40,
     max_jump: float = 3.2,
     max_fg_density: float = 0.25,
+    registered: bool = False,
 ) -> dict[str, Any]:
     """Track coherent objects on a single stride phase and partition into strictly disjoint categories.
 
@@ -189,7 +191,7 @@ def _track_single_phase_disjoint(
 
         elapsed_steps = tr["last_frame"] - tr["start_frame"]
         sz_std = float(np.std(tr["sizes"]))
-        if elapsed_steps >= 24 and sz_std <= 0.50:
+        if elapsed_steps >= (28 if registered else 24) and sz_std <= 0.50:
             net_disp = math.hypot(tr["cum_dy"], tr["cum_dx"])
             straightness = net_disp / max(tr["path_len"], 1e-9) if tr["path_len"] > 1e-6 else 0.0
             tr["elapsed_steps"] = elapsed_steps
@@ -198,6 +200,12 @@ def _track_single_phase_disjoint(
             t_check = tr["sample_frame"] if tr["sample_frame"] >= 0 else tr["last_frame"]
             tr["step_change_rate"] = _local_step_change_rate(traj, t_check, tr["sample_y"], tr["sample_x"], radius=3)
 
+            if registered:
+                # The census is retrospective. The original intervention screen remains separate.
+                patch = traj[t_check:t_check + 4]
+                tr["step_change_rate"] = _local_step_change_rate(
+                    patch, 3, tr["sample_y"], tr["sample_x"], radius=3
+                )
             if net_disp >= 8.0 and straightness >= 0.85:
                 gliders.append(tr)
             elif net_disp < 4.0:
@@ -222,10 +230,10 @@ def _track_single_phase_disjoint(
     }
 
 
-def track_disjoint_dual_phase(traj: np.ndarray, start_step: int = 40) -> dict[str, Any]:
+def track_disjoint_dual_phase(traj: np.ndarray, start_step: int = 40, *, registered: bool = False) -> dict[str, Any]:
     """Check both even Margolus phases (t%4==0 and t%4==2) and return strictly disjoint track lists."""
-    r0 = _track_single_phase_disjoint(traj, stride=4, start_step=start_step)
-    r2 = _track_single_phase_disjoint(traj, stride=4, start_step=start_step + 2)
+    r0 = _track_single_phase_disjoint(traj, stride=4, start_step=start_step, registered=registered)
+    r2 = _track_single_phase_disjoint(traj, stride=4, start_step=start_step + 2, registered=registered)
     key0 = (r0["n_gliders"], r0["n_active_coherent"], r0["n_total_persistent"])
     key2 = (r2["n_gliders"], r2["n_active_coherent"], r2["n_total_persistent"])
     return r0 if key0 >= key2 else r2
@@ -401,9 +409,11 @@ def eval_critters_time_symmetry_and_matched_mass(n_seeds: int = 15, L: int = 64,
     }
 
 
-def main() -> None:
+def main(registered: bool = False) -> None:
     t0 = time.perf_counter()
     res_dir = ROOT / "results" / "EXP-007f"
+    if registered:
+        res_dir = res_dir / "census28"
     res_dir.mkdir(parents=True, exist_ok=True)
 
     rules = ["margolus_critters", "margolus_gas", "conway_life", "highlife", "random_bs_null", "iid_white_noise_null"]
@@ -433,9 +443,12 @@ def main() -> None:
                         g0 = (rng.random((L, L)) < 0.12).astype(np.uint8)
                     traj = evolve_with_spec(g0, rule, T, b_mask, s_mask, start_step=0)
 
-                res = track_disjoint_dual_phase(traj, start_step=40)
+                res = track_disjoint_dual_phase(traj, start_step=40, registered=registered)
                 gl_trks = res.pop("glider_tracks")
                 osc_trks = res.pop("active_osc_tracks")
+                if registered:
+                    rows.append({"rule": rule, "regime": regime, "seed": seed, **res})
+                    continue
                 gl_p = eval_prospective_causal_pert(traj, rule, b_mask, s_mask, gl_trks, "glider_in_path", seed)
                 osc_p = eval_prospective_causal_pert(traj, rule, b_mask, s_mask, osc_trks, "osc_causal_r2", seed + 200)
 
@@ -458,6 +471,8 @@ def main() -> None:
                         **res,
                     }
                 )
+        if registered:
+            continue
         sub_v = [r for r in rows if r["rule"] == rule and r["regime"] == "vacuum_droplet"]
         sub_u = [r for r in rows if r["rule"] == rule and r["regime"] == "uniform_soup_d12"]
         print(
@@ -471,7 +486,7 @@ def main() -> None:
             flush=True,
         )
 
-    sym_check = eval_critters_time_symmetry_and_matched_mass(n_seeds=15, L=64, T=240)
+    sym_check = None if registered else eval_critters_time_symmetry_and_matched_mass(n_seeds=15, L=64, T=240)
     print(f"  [TIME-SYMMETRY & MATCHED-MASS CHECK]: {sym_check}", flush=True)
 
     df = pd.DataFrame(rows)
@@ -501,7 +516,8 @@ def main() -> None:
             "elapsed_seconds": elapsed,
             "critters_time_symmetry_check": sym_check,
             "mwu_active_coherent_tests": mwu_tests,
-            "summary": agg.to_dict(orient="records"),
+            "summary": json.loads(agg.to_json(orient="records", double_precision=15)),
+            "census_min_steps": 28 if registered else 24,
         },
     )
     save_json(res_dir / "provenance.json", collect_provenance({"experiment": "EXP-007f", "elapsed_seconds": elapsed}))
@@ -509,4 +525,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main(registered="--census28" in sys.argv)
