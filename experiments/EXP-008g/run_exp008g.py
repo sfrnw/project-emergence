@@ -220,8 +220,11 @@ def run_exp008g_trial(
     capacity: float = 0.85,
     seed: int = 0,
     archive: Path | None = None,
+    seed_schedule: tuple[int, ...] | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    rng = np.random.default_rng(seed)
+    if seed_schedule is not None and len(seed_schedule) != n_epochs + 2:
+        raise ValueError("Expected initialization, one seed per epoch, and evaluation")
+    rng = np.random.default_rng(seed if seed_schedule is None else seed_schedule[0])
     alpha = 0.35
     lam_shrink = 0.28 * capacity / (n - 1)
     lam_target = 1.6 * capacity / n
@@ -244,7 +247,7 @@ def run_exp008g_trial(
     matrices = {}
     if mode not in ("fixed_2d_torus_ref", "random_4reg_ctrl"):
         for ep in range(1, n_epochs + 1):
-            hist = _weighted_glauber_numba(W, n_burn=50, n_samples=350, thin=2, seed=seed * 2027 + ep * 53 + n)
+            hist = _weighted_glauber_numba(W, n_burn=50, n_samples=350, thin=2, seed=seed * 2027 + ep * 53 + n if seed_schedule is None else seed_schedule[ep])
             MI = compute_pairwise_information_stats(hist)["MI"].copy()
             np.fill_diagonal(MI, 0.0)
             drive = (MI + 1e-6) ** 1.5
@@ -288,7 +291,7 @@ def run_exp008g_trial(
     if archive is not None:
         archive.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(archive / f"{mode}_{n}_{seed}.npz", **(matrices or {"fixed": W}))
-    oos = evaluate_oos_final(W, seed=seed * 9973 + n * 17 + 11, capacity=capacity)
+    oos = evaluate_oos_final(W, seed=seed * 9973 + n * 17 + 11 if seed_schedule is None else seed_schedule[-1], capacity=capacity)
     final_row = {"mode": mode, "N": n, "seed": seed, "n_epochs": n_epochs, "active_edge_jaccard": float(last_jacc), **oos}
     return final_row, checkpoints
 
