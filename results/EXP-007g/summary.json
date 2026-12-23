@@ -1,0 +1,36 @@
+{
+  "experiment": "EXP-007g",
+  "calibration_pass": true,
+  "arms": {
+    "sham": {
+      "assigned": 16,
+      "contacts": 0,
+      "recovered": 16,
+      "recovered_after_contact": null
+    },
+    "internal": {
+      "assigned": 16,
+      "contacts": 16,
+      "recovered": 0,
+      "recovered_after_contact": 0
+    },
+    "single": {
+      "assigned": 16,
+      "contacts": 0,
+      "recovered": 16,
+      "recovered_after_contact": null
+    },
+    "block": {
+      "assigned": 16,
+      "contacts": 16,
+      "recovered": 0,
+      "recovered_after_contact": 0
+    },
+    "off_path": {
+      "assigned": 16,
+      "contacts": 0,
+      "recovered": 16,
+      "recovered_after_contact": null
+    }
+  }
+}
