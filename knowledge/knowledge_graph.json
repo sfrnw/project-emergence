@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-23T20:34:13.040700+00:00",
-  "node_count": 189,
-  "edge_count": 67,
+  "generated_utc": "2026-12-23T20:44:50.903868+00:00",
+  "node_count": 192,
+  "edge_count": 69,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1289,6 +1289,18 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H036a",
+      "type": "Hypothesis",
+      "label": "H036a: Constant Fiedler feedback retains a 5-epoch persistent core dominating held-out prediction across N=36,64,100 (missed at N=100; MI/CE gap confounded by W120 weight magnitude).",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H036b",
+      "type": "Hypothesis",
+      "label": "H036b: The 5-epoch persistent intersection graph G_cap stays globally connected (LCC>=0.90) with >=50% edge retention across N=36,64,100.",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1316,6 +1328,12 @@
       "id": "exp:EXP-007g",
       "type": "Experiment",
       "label": "EXP-007g deterministic prospective contact calibration in Conway Life",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-008j",
+      "type": "Experiment",
+      "label": "EXP-008j 5-checkpoint edge persistence and persistent-vs-transient prediction",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -1987,6 +2005,26 @@
       "evidence": "All 80 assignments match independent replay (16/16 block and internal contact, 0/16 sham/off-path/single); block tests 1 impact geometry across 4 time shifts x 4 rotations.",
       "confidence": 1.0,
       "source_ref": "results/EXP-007g/summary.json",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008j",
+      "target": "hyp:H036a",
+      "type": "Contradicts",
+      "evidence": "const_fiedler_mi passed only 2/6 at N=100 (CE_pers < 0.010 in 4/6 runs); apparent persistent MI/CE dominance is confounded by W120 weight magnitude.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008j/decisions.csv",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008j",
+      "target": "hyp:H036b",
+      "type": "Contradicts",
+      "evidence": "5-epoch persistent intersection fractured to mean LCC 0.760 (1/6) at N=64 and 0.547 (0/6) at N=100 with 34.3% edge retention.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008j/decisions.csv",
       "date": "2026-12-23",
       "epistemic_status": "OBSERVED"
     }

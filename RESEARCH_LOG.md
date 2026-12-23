@@ -99,3 +99,7 @@ Applied the [weekly referee rulings](reports/negative_results/cross_model_audit_
 ## Session 11 (2026-12-23)
 
 [EXP-007g](reports/daily/2026-12-23_session11_technical.md) passed its deterministic prospective contact calibration (`H035 [OBSERVED]`) across 80 assignments on a supplied Conway Life glider and periodic lattice. Independent Role 6 review verified all 80 trajectories with a standalone stepper and identified time-shift degeneracy in `block` (1 physical impact geometry) plus bystander false non-recovery in `measure`. No stage promotion (`10/28`). 81 tests passed.
+
+## Session 12 (2026-12-23)
+
+[EXP-008j](reports/daily/2026-12-23_session12_technical.md) refuted both `H036a` and `H036b` across five late checkpoints (`ep = 80..120`, 36 fresh runs). At `N = 100`, constant Fiedler feedback cut 5-epoch edge retention to `34.3%` (`LCC = 0.547`, `0/6`), halved persistent weight mass (`45.0%`), and dropped persistent predictive gain below `0.010` bits in `4/6` runs (`2/6`), while Role 6 proved persistent-vs-transient MI/CE excess tracks static `W120` weight magnitude rather than temporal history. No stage promotion (`10/28`). 84 tests passed.

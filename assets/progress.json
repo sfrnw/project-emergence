@@ -6,14 +6,14 @@
   "x_thread": "https://x.com/aloexandro/status/2135771658723926447",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 11,
-    "experiments": 34,
-    "tests_passed": 81,
+    "sessions": 12,
+    "experiments": 35,
+    "tests_passed": 84,
     "verified_papers": 45,
-    "refuted_hypotheses": 16,
+    "refuted_hypotheses": 18,
     "proved_theorems": 2,
-    "role6_audits": 11,
-    "kg_nodes": 189
+    "role6_audits": 12,
+    "kg_nodes": 192
   },
   "checks": [
     {
@@ -57,8 +57,8 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 2,
       "verdict": "FRONTIER",
-      "note": "The top 3N links connect, but randomized links also connect.",
-      "status": "In fresh runs with a global Fiedler term, coverage and budget checks passed in 17 of 18 trajectories. All 360 degree-preserving rewires were connected too. At N = 100 every run missed the weight and stability requirements. The choice of six neighbors on average is imposed."
+      "note": "5-checkpoint intersection fractures to LCC 0.55 at N=100 under Fiedler feedback.",
+      "status": "EXP-008j refuted H036a and H036b across 5 late checkpoints (ep 80..120): constant Fiedler feedback diluted persistent edges to 34.3% (LCC 0.547, 0/6) and cut predictive CE gain at N=100 (2/6), while Role 6 showed persistent MI/CE excess tracks static W120 weight magnitude."
     },
     {
       "name": "TIME",

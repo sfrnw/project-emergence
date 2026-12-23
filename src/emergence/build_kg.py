@@ -482,4 +482,13 @@ if __name__ == "__main__":
     s1_edges.append({"source": "exp:EXP-007g", "target": "hyp:H035", "type": "Supports",
                      "evidence": "All 80 assignments match independent replay (16/16 block and internal contact, 0/16 sham/off-path/single); block tests 1 impact geometry across 4 time shifts x 4 rotations.",
                      "confidence": 1.0, "source_ref": "results/EXP-007g/summary.json", "date": TODAY, "epistemic_status": "OBSERVED"})
+    s1_nodes.append({"id": "exp:EXP-008j", "type": "Experiment",
+                     "label": "EXP-008j 5-checkpoint edge persistence and persistent-vs-transient prediction", "epistemic_status": "OBSERVED"})
+    for target, evidence in [
+        ("H036a", "const_fiedler_mi passed only 2/6 at N=100 (CE_pers < 0.010 in 4/6 runs); apparent persistent MI/CE dominance is confounded by W120 weight magnitude."),
+        ("H036b", "5-epoch persistent intersection fractured to mean LCC 0.760 (1/6) at N=64 and 0.547 (0/6) at N=100 with 34.3% edge retention."),
+    ]:
+        s1_edges.append({"source": "exp:EXP-008j", "target": "hyp:" + target, "type": "Contradicts",
+                         "evidence": evidence, "confidence": 1.0, "source_ref": "results/EXP-008j/decisions.csv",
+                         "date": TODAY, "epistemic_status": "OBSERVED"})
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)
