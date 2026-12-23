@@ -477,4 +477,9 @@ if __name__ == "__main__":
                          "type": relation, "evidence": evidence, "confidence": 1.0,
                          "source_ref": "results/EXP-008i/decisions.csv", "date": TODAY,
                          "epistemic_status": "OBSERVED"})
+    s1_nodes.append({"id": "exp:EXP-007g", "type": "Experiment",
+                     "label": "EXP-007g deterministic prospective contact calibration in Conway Life", "epistemic_status": "OBSERVED"})
+    s1_edges.append({"source": "exp:EXP-007g", "target": "hyp:H035", "type": "Supports",
+                     "evidence": "All 80 assignments match independent replay (16/16 block and internal contact, 0/16 sham/off-path/single); block tests 1 impact geometry across 4 time shifts x 4 rotations.",
+                     "confidence": 1.0, "source_ref": "results/EXP-007g/summary.json", "date": TODAY, "epistemic_status": "OBSERVED"})
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

@@ -6,14 +6,14 @@
   "x_thread": "https://x.com/aloexandro/status/2135771658723926447",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 10,
-    "experiments": 33,
-    "tests_passed": 78,
+    "sessions": 11,
+    "experiments": 34,
+    "tests_passed": 81,
     "verified_papers": 45,
     "refuted_hypotheses": 16,
     "proved_theorems": 2,
-    "role6_audits": 10,
-    "kg_nodes": 187
+    "role6_audits": 11,
+    "kg_nodes": 189
   },
   "checks": [
     {
@@ -74,7 +74,7 @@
       "level": 1,
       "verdict": "NOISE DETECTED",
       "note": "One false glider in 30 noise runs, even with 28 steps of tracking.",
-      "status": "EXP-007f finds moving and locally changing tracks. Noise triggers the detector, and endpoint filtering limits interpretation of the apparent contacts. Collision resistance remains open."
+      "status": "EXP-007f finds moving and locally changing tracks, but noise triggers the detector. EXP-007g calibrated prospective contact on a supplied Life glider against a static block (1 impact geometry) with zero stage promotion; spontaneous production and bystander-safe survival remain open."
     },
     {
       "name": "SCALE",

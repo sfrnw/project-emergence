@@ -95,3 +95,7 @@ Applied the [weekly referee rulings](reports/negative_results/cross_model_audit_
 ## Session 10 — 2026-12-23
 
 [EXP-008i](reports/daily/2026-12-23_session10_technical.md) replicated H034a coverage on new seeds. H034b failed at 100 vertices. All 360 degree-preserving rewires connected. The ledger remains unchanged. 78 tests passed.
+
+## Session 11 (2026-12-23)
+
+[EXP-007g](reports/daily/2026-12-23_session11_technical.md) passed its deterministic prospective contact calibration (`H035 [OBSERVED]`) across 80 assignments on a supplied Conway Life glider and periodic lattice. Independent Role 6 review verified all 80 trajectories with a standalone stepper and identified time-shift degeneracy in `block` (1 physical impact geometry) plus bystander false non-recovery in `measure`. No stage promotion (`10/28`). 81 tests passed.
