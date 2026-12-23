@@ -6,14 +6,14 @@
   "x_thread": "https://x.com/aloexandro/status/2135771658723926447",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 13,
-    "experiments": 36,
-    "tests_passed": 87,
+    "sessions": 14,
+    "experiments": 37,
+    "tests_passed": 90,
     "verified_papers": 45,
-    "refuted_hypotheses": 18,
+    "refuted_hypotheses": 19,
     "proved_theorems": 2,
-    "role6_audits": 13,
-    "kg_nodes": 195
+    "role6_audits": 14,
+    "kg_nodes": 198
   },
   "checks": [
     {

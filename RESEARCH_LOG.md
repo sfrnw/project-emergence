@@ -107,3 +107,7 @@ Applied the [weekly referee rulings](reports/negative_results/cross_model_audit_
 ## Session 13 (2026-12-23)
 
 [EXP-001e](reports/daily/2026-12-23_session13_technical.md) passed both `H037a` and `H037b` (`[OBSERVED]`) with abstention-capable Bonferroni precision and Ising logistic Wald estimators (`iid FWER = 0.050`, `AR(1) FWER = 0.033`, `20/20` exact disconnected grids, connected min-cell `F1 >= 0.992`, strong FWER `0.062–0.094`), contrasting against legacy MST `1.000` null FWER. Role 6 audited all 612 rows, noted the `500.1 s` runtime overrun, and demonstrated multi-lag noisy-HMM null breakdown (`10/10` FWER). Stage 1 `METRIC` stays `3/4` (`10/28`). 87 tests passed.
+
+## Session 14 (2026-12-23)
+
+[EXP-010](reports/daily/2026-12-23_session14_technical.md) (`H038a partial [OBSERVED]`, `H038b [REFUTED]`) tested late-2026 ATG half-perimeter scaling, 3-body O-information, and coordinate-free cut-MI area-law scaling across 6 matched `N = 64` substrates. Role 6 proved $-\ln\mathrm{TC}_3$ vs half-perimeter is a pairwise algebraic tautology (blind XOR hit `1/210`), `expander_4reg` missed both gates (`0.460 < 0.70`, `0.459 < 0.55`), and Wishart bias $\frac{k(N-k)}{2T\ln 2}$ drove raw nulls above the expander gates; Wishart-debiased half-system compression cleanly ordered the four matched-coupling topologies at `N = 64` and `144`. No stage promotion (`10/28`). 90 tests passed.

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-23T21:17:19.793348+00:00",
-  "node_count": 195,
-  "edge_count": 71,
+  "generated_utc": "2026-12-23T21:29:04.591954+00:00",
+  "node_count": 198,
+  "edge_count": 73,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1313,6 +1313,18 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H038a",
+      "type": "Hypothesis",
+      "label": "H038a: Inverse half-perimeter correlation of 3-body TC3 is a pairwise algebraic tautology (partial rank corr negative given pairwise sum; blind XOR hit 1/210 vs oracle lookup -0.9996).",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H038b",
+      "type": "Hypothesis",
+      "label": "H038b: Coordinate-free Fiedler cut-MI scaling separates 1D, 2D, tree, and expander with expander gamma>=0.70 and eta>=0.55 (refuted: expander 0.460/0.459; Wishart bias inflates raw nulls).",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1352,6 +1364,12 @@
       "id": "exp:EXP-001e",
       "type": "Experiment",
       "label": "EXP-001e abstention-capable FWER-calibrated precision and Ising logistic recovery",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-010",
+      "type": "Experiment",
+      "label": "EXP-010 inverse Cauchy-Crofton half-perimeter, O-information and cut-MI area law",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -2063,6 +2081,26 @@
       "evidence": "Without MST, connected beta=0.30 Ising min-cell F1 0.992-0.999, geodesic rho_S 0.973-0.996, and strong FWER 0.062 (logistic) / 0.094 (precision).",
       "confidence": 1.0,
       "source_ref": "results/EXP-001e/summary.json",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-010",
+      "target": "hyp:H038a",
+      "type": "Supports",
+      "evidence": "Numerically passed pre-registered thresholds but Role 6 showed -ln(TC3) vs half-perimeter is a pairwise algebraic tautology and XOR O3=-0.9996 used oracle triple indices (blind hit 1/210).",
+      "confidence": 1.0,
+      "source_ref": "reports/negative_results/adversarial_review_session14.md",
+      "date": "2026-12-23",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-010",
+      "target": "hyp:H038b",
+      "type": "Contradicts",
+      "evidence": "expander_4reg missed both hard thresholds (gamma=0.460 < 0.70, eta=0.459 < 0.55) on 10/10 runs; Wishart bias k(N-k)/(2T ln2) drove raw nulls to pass expander gates.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-010/summary.json",
       "date": "2026-12-23",
       "epistemic_status": "OBSERVED"
     }

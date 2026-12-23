@@ -500,4 +500,12 @@ if __name__ == "__main__":
         s1_edges.append({"source": "exp:EXP-001e", "target": "hyp:" + target, "type": "Supports",
                          "evidence": evidence, "confidence": 1.0, "source_ref": "results/EXP-001e/summary.json",
                          "date": TODAY, "epistemic_status": "OBSERVED"})
+    s1_nodes.append({"id": "exp:EXP-010", "type": "Experiment",
+                     "label": "EXP-010 inverse Cauchy-Crofton half-perimeter, O-information and cut-MI area law", "epistemic_status": "OBSERVED"})
+    s1_edges.append({"source": "exp:EXP-010", "target": "hyp:H038a", "type": "Supports",
+                     "evidence": "Numerically passed pre-registered thresholds but Role 6 showed -ln(TC3) vs half-perimeter is a pairwise algebraic tautology and XOR O3=-0.9996 used oracle triple indices (blind hit 1/210).",
+                     "confidence": 1.0, "source_ref": "reports/negative_results/adversarial_review_session14.md", "date": TODAY, "epistemic_status": "OBSERVED"})
+    s1_edges.append({"source": "exp:EXP-010", "target": "hyp:H038b", "type": "Contradicts",
+                     "evidence": "expander_4reg missed both hard thresholds (gamma=0.460 < 0.70, eta=0.459 < 0.55) on 10/10 runs; Wishart bias k(N-k)/(2T ln2) drove raw nulls to pass expander gates.",
+                     "confidence": 1.0, "source_ref": "results/EXP-010/summary.json", "date": TODAY, "epistemic_status": "OBSERVED"})
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)
