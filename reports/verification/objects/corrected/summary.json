@@ -1,0 +1,160 @@
+{
+  "experiment": "EXP-007h",
+  "analysis": "post hoc verification before track deduplication",
+  "elapsed_seconds": 135.14,
+  "phase1_summary": {
+    "total_rules_screened": 130,
+    "c4_rules_screened": 128,
+    "c4_rules_with_composite_solitons": 0,
+    "c4_chiral_distinct_with_composite_solitons": 0,
+    "selected_top_c4_rules": [],
+    "critters_p1_vac_tracks": 2,
+    "life_p1_vac_tracks": 4
+  },
+  "phase2_confirmation": {
+    "critters": {
+      "alias": "critters",
+      "family": "reversible_alt_vacuum",
+      "droplet_mean_vac": 2.0,
+      "droplet_median_vac": 2.0,
+      "droplet_nonzero_frac": 0.75,
+      "uniform_mean_vac": 0.0,
+      "uniform_nonzero_frac": 0.0,
+      "mwu_u": 350.0,
+      "mwu_p_raw": 1.5833687167218247e-06,
+      "mwu_p_holm": 3.1667374334436494e-06
+    },
+    "conway_life": {
+      "alias": "conway_life",
+      "family": "dissipative_benchmark",
+      "droplet_mean_vac": 0.55,
+      "droplet_median_vac": 0.0,
+      "droplet_nonzero_frac": 0.45,
+      "uniform_mean_vac": 0.0,
+      "uniform_nonzero_frac": 0.0,
+      "mwu_u": 290.0,
+      "mwu_p_raw": 0.0004381781118778947,
+      "mwu_p_holm": 0.0004381781118778947
+    }
+  },
+  "phase2_nulls": {
+    "white_noise_p005_raw_fp": 0,
+    "white_noise_p015_raw_fp": 0,
+    "frame_shuffled_raw_fp": 0,
+    "unique_shuffle_sources": 20,
+    "total_raw_fp_of_120": 0,
+    "total_vac_fp_of_120": 0
+  },
+  "phase3_gate_b0_calibration": {
+    "gate_b0_pass": true,
+    "n_session11_bystanders": 23,
+    "arm_summary": {
+      "session11_bystander": {
+        "n": 23,
+        "true_contacts": 0,
+        "exact_unperturbed": 23,
+        "any_mobile_survived": 23
+      },
+      "sham": {
+        "n": 4,
+        "true_contacts": 0,
+        "exact_unperturbed": 4,
+        "any_mobile_survived": 4
+      },
+      "off_path": {
+        "n": 4,
+        "true_contacts": 0,
+        "exact_unperturbed": 4,
+        "any_mobile_survived": 4
+      },
+      "single": {
+        "n": 4,
+        "true_contacts": 0,
+        "exact_unperturbed": 4,
+        "any_mobile_survived": 4
+      },
+      "internal": {
+        "n": 4,
+        "true_contacts": 4,
+        "exact_unperturbed": 0,
+        "any_mobile_survived": 0
+      },
+      "block": {
+        "n": 4,
+        "true_contacts": 4,
+        "exact_unperturbed": 0,
+        "any_mobile_survived": 0
+      }
+    }
+  },
+  "phase3_scattering": {
+    "conway_life": {
+      "alias": "conway_life",
+      "family": "dissipative_benchmark",
+      "template_family_id": "3x3:000001010001000101",
+      "template_period": 4,
+      "template_size": 5,
+      "template_dr_dc": [
+        -1,
+        1
+      ],
+      "off_path_n": 4,
+      "off_path_false_contacts": 0,
+      "distinct_colliding_geometries": 27,
+      "any_mobile_survived_n": 2,
+      "any_mobile_survived_rate": 0.07407407407407407,
+      "same_family_survived_n": 2,
+      "same_family_survived_rate": 0.07407407407407407,
+      "elastic_pair_survived_n": 0,
+      "elastic_pair_survived_rate": 0.0,
+      "inelastic_soliton_n": 0,
+      "annihilation_or_trapping_n": 25,
+      "max_mass_error": 64
+    },
+    "critters": {
+      "alias": "critters",
+      "family": "reversible_alt_vacuum",
+      "template_family_id": "2x4:0001010001000001",
+      "template_period": 4,
+      "template_size": 4,
+      "template_dr_dc": [
+        2,
+        0
+      ],
+      "off_path_n": 4,
+      "off_path_false_contacts": 0,
+      "distinct_colliding_geometries": 16,
+      "any_mobile_survived_n": 16,
+      "any_mobile_survived_rate": 1.0,
+      "same_family_survived_n": 16,
+      "same_family_survived_rate": 1.0,
+      "elastic_pair_survived_n": 9,
+      "elastic_pair_survived_rate": 0.5625,
+      "inelastic_soliton_n": 0,
+      "annihilation_or_trapping_n": 0,
+      "max_mass_error": 0,
+      "fisher_vs_life_p_raw": 5.769619125992613e-10,
+      "fisher_vs_life_p_holm": 5.769619125992613e-10
+    }
+  },
+  "hypotheses": {
+    "H041a": {
+      "pass": false,
+      "gate1_zero_null_fp": true,
+      "gate2_c4_discovery_and_replication": false,
+      "gate3_droplet_vs_uniform_enrichment": false,
+      "top_c4_rule": null
+    },
+    "H041b": {
+      "pass": true,
+      "comparison_evaluable": true,
+      "missing_templates": [],
+      "gate1_bystander_calibration_b0": true,
+      "gate2_nondegenerate_geometries": true,
+      "gate3_reversible_survival_advantage": true,
+      "winning_reversible_rules": [
+        "critters"
+      ]
+    }
+  }
+}

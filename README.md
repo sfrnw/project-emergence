@@ -14,6 +14,7 @@
   <a href="mathematics/proofs/"><b>Lemmas &amp; Propositions</b></a> ·
   <a href="mathematics/FOUNDATIONAL_THEOREMS_MAP.md"><b>Foundational Theorems Map</b></a> ·
   <a href="reports/negative_results/"><b>AI Skeptic Audits</b></a> ·
+  <a href="reports/verification/"><b>Numerical corrections</b></a> ·
   <a href="reports/daily/"><b>Session Reports</b></a>
 </p>
 
@@ -44,11 +45,11 @@ The question remains open. A learned network can predict its neighbors while spl
 
 | Stage | Checks | Finding |
 |---|---|---|
-| METRIC | 3/4 | Abstention-capable FWER passes iid/AR(1) nulls & disjoint grids, fails on non-AR(1) HMM. |
+| METRIC | 3/4 | FWER passes iid and AR(1) null checks but fails a noisy HMM check. |
 | SPACE | 2/4 | Fixed two-terminal substitutions exclude arbitrarily large grid minors. |
-| LOCALITY | 2/4 | Local Ricci flow faces a curvature-connectivity dilemma: boost bridges -> expander; penalize -> fragment. |
+| LOCALITY | 2/4 | Corrected Ricci runs still miss the joint criteria at all three sizes. |
 | TIME | 1/4 | One altered bit changes the echo. Entropy grows in both directions. |
-| OBJECTS | 1/4 | One false glider in 30 noise runs, even with 28 steps of tracking. |
+| OBJECTS | 1/4 | Role 6 verified 9/9 Critters vs 1/19 Life unique D4 classes (5/9 vs 0/19 pairs); prospective EXP-007i pending. |
 | SCALE | 1/4 | The registered majority slope missed its target. |
 | REALITY | 0/4 | No single rule has demonstrated all required properties. |
 <!-- evidence:end -->

@@ -1,4 +1,4 @@
-"""Run EXP-008k (H039a/H039b): Strictly Local Entropic-OT Ollivier-Ricci Curvature-Flattening Flow vs Global Fiedler & Box-Cap MI."""
+"""Paired numerical correction to EXP-008k. Local curvature on a globally ranked backbone."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ if str(ROOT) not in sys.path:
 from emergence.provenance import collect_provenance, save_json
 from simulations.information_geometry.distances import compute_pairwise_information_stats
 
-OUT = ROOT / "results" / "EXP-008k"
+OUT = ROOT / "reports" / "verification" / "ricci" / "EXP-008k"
 SIZES = (36, 64, 100)
 MODES = ("ricci_flow_mi_mild", "ricci_flow_mi_strong", "birkhoff_box_cap_mi_ep120", "const_fiedler_mi")
 CHECKPOINTS = (80, 90, 100, 110, 120)
@@ -78,6 +78,60 @@ def validate_seeds() -> int:
     return len(vals)
 
 
+# The archived runs used a fixed iteration ceiling with no feasibility check.
+# Keep the corrected, paired reanalysis separate from those original records.
+OT_TOL = 1e-13
+OT_MAX_ITER = 256
+
+
+@njit
+def _uniform_transport_plan(cost: np.ndarray, eps: float, max_iter: int) -> np.ndarray:
+    """Scale exp(-cost/eps) to uniform margins, or fail before using a biased cost.
+
+    For these hop distances and eps=.05, kernel entries are in [exp(-60), 1].
+    After eight Sinkhorn steps accelerate slow modes by Newton updates to the
+    log column multipliers. Row normalization eliminates the row potentials.
+    """
+    if not (eps >= 0.01 and math.isfinite(eps)):
+        raise ValueError("Expected finite eps >= 0.01 for the bounded hop kernel")
+    m, n = cost.shape
+    plan = np.exp(-cost / eps)
+    target_row = 1.0 / m
+    target_col = 1.0 / n
+    col = np.empty(n)
+    for it in range(max_iter):
+        col.fill(0.0)
+        error = 0.0
+        for i in range(m):
+            scale = target_row / plan[i].sum()
+            row_sum = 0.0
+            for j in range(n):
+                plan[i, j] *= scale
+                col[j] += plan[i, j]
+                row_sum += plan[i, j]
+            error = max(error, abs(row_sum - target_row))
+        for j in range(n):
+            error = max(error, abs(col[j] - target_col))
+        if error <= OT_TOL:
+            return plan
+
+        if it < 8:
+            factor = target_col / col
+        else:
+            # Jacobian of column sums after row normalization. The constant
+            # direction is a gauge freedom. A small ridge also stabilizes
+            # nearly disconnected kernels without changing the stopping test.
+            jac = np.diag(col + 1e-14) - m * (plan.T @ plan)
+            delta = np.linalg.solve(jac, target_col - col)
+            # Bound the change in pairwise log odds during the damped phase.
+            delta -= delta.mean()
+            factor = np.exp(delta / max(1.0, delta.max() - delta.min()))
+        for i in range(m):
+            for j in range(n):
+                plan[i, j] *= factor[j]
+    raise RuntimeError("Entropic OT marginal tolerance not reached")
+
+
 @njit
 def _entropic_ot_ricci_numba(
     A: np.ndarray,
@@ -85,14 +139,9 @@ def _entropic_ot_ricci_numba(
     edge_u: np.ndarray,
     edge_v: np.ndarray,
     eps: float = 0.05,
-    n_sinkhorn: int = 120,
+    n_sinkhorn: int = OT_MAX_ITER,
 ) -> np.ndarray:
-    """Exact-distance (d in {0,1,2,3}) log-stabilized entropic-OT Ollivier-Ricci curvature for every edge (u, v).
-
-    Because (u, v) is an edge, every x in N(u) and y in N(v) satisfies d_G(x, y) <= 3 via x-u-v-y,
-    so A and A2 determine the exact shortest-path cost matrix C_xy in O(1) without BFS.
-    Log-domain Sinkhorn with marginal convergence check avoids underflow across cost jumps d=1 -> d=3.
-    """
+    """Entropic transport cost on exact hop distances in {0, 1, 2, 3}."""
     n = A.shape[0]
     m = len(edge_u)
     kappas = np.zeros(m, dtype=np.float64)
@@ -115,8 +164,6 @@ def _entropic_ot_ricci_numba(
             if A[i, j] > 0:
                 nbrs[i, idx] = j
                 idx += 1
-
-    inv_eps = 1.0 / eps
 
     for e in range(m):
         u = edge_u[e]
@@ -141,53 +188,11 @@ def _entropic_ot_ricci_numba(
                     d_xy = 3.0
                 C[i, j] = d_xy
 
-        # Log-domain Sinkhorn: f_i = log(r_i), g_j = log(c_j), P_ij = exp(f_i + g_j - C_ij / eps)
-        log_a = -math.log(float(du))
-        log_b = -math.log(float(dv))
-        f = np.zeros(du, dtype=np.float64)
-        g = np.zeros(dv, dtype=np.float64)
-
-        for it in range(n_sinkhorn):
-            max_diff = 0.0
-            for i in range(du):
-                m_val = -1e300
-                for j in range(dv):
-                    val = g[j] - C[i, j] * inv_eps
-                    if val > m_val:
-                        m_val = val
-                s = 0.0
-                for j in range(dv):
-                    s += math.exp(g[j] - C[i, j] * inv_eps - m_val)
-                new_f = log_a - (m_val + math.log(s))
-                diff = abs(new_f - f[i])
-                if diff > max_diff:
-                    max_diff = diff
-                f[i] = new_f
-
-            for j in range(dv):
-                m_val = -1e300
-                for i in range(du):
-                    val = f[i] - C[i, j] * inv_eps
-                    if val > m_val:
-                        m_val = val
-                s = 0.0
-                for i in range(du):
-                    s += math.exp(f[i] - C[i, j] * inv_eps - m_val)
-                new_g = log_b - (m_val + math.log(s))
-                diff = abs(new_g - g[j])
-                if diff > max_diff:
-                    max_diff = diff
-                g[j] = new_g
-
-            if max_diff < 1e-7 and it >= 8:
-                break
-
+        plan = _uniform_transport_plan(C, eps, n_sinkhorn)
         w1 = 0.0
         for i in range(du):
-            fi = f[i]
             for j in range(dv):
-                p_ij = math.exp(fi + g[j] - C[i, j] * inv_eps)
-                w1 += p_ij * C[i, j]
+                w1 += plan[i, j] * C[i, j]
         kap = 1.0 - w1
         if kap < -1.5:
             kap = -1.5
@@ -210,7 +215,7 @@ def ollivier_ricci_matrix(G: nx.Graph) -> tuple[np.ndarray, float]:
     edges = list(G.edges())
     eu = np.array([u for u, _ in edges], dtype=np.int64)
     ev = np.array([v for _, v in edges], dtype=np.int64)
-    kappas = _entropic_ot_ricci_numba(A, A2, eu, ev, eps=0.05, n_sinkhorn=120)
+    kappas = _entropic_ot_ricci_numba(A, A2, eu, ev, eps=0.05)
     for idx in range(m):
         u, v = int(eu[idx]), int(ev[idx])
         kv = float(kappas[idx])
@@ -467,6 +472,9 @@ def main() -> None:
         OUT / "summary.json",
         {
             "experiment": "EXP-008k",
+            "analysis": "paired OT correction",
+            "ot_marginal_tolerance": OT_TOL,
+            "ot_iteration_limit": OT_MAX_ITER,
             "elapsed_seconds": elapsed,
             "distinct_seed_count": n_seeds_total,
             "passes": overall,

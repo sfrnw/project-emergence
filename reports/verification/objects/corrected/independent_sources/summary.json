@@ -1,0 +1,67 @@
+{
+  "analysis": "exploratory follow-up",
+  "benchmarks": {
+    "critters": {
+      "verified_family_counts": {
+        "2x4:0001010001000001": 73
+      },
+      "scattering": {
+        "source_run": 0,
+        "template": {
+          "period": 4,
+          "dr": 0,
+          "dc": 2,
+          "size": 4,
+          "h": 4,
+          "w": 2,
+          "r0": 35,
+          "c0": 43,
+          "t0": 48,
+          "duration_ticks": 76,
+          "n_checkpoints": 20,
+          "vacuum_verified": true,
+          "family_id": "2x4:0001010001000001",
+          "mask_hex": "0100000100010100"
+        },
+        "off_path_cases": 4,
+        "off_path_contacts": 0,
+        "contact_cases": 16,
+        "any_mobile": 16,
+        "same_family_pair": 9,
+        "max_mass_error": 0
+      }
+    },
+    "conway_life": {
+      "verified_family_counts": {
+        "3x3:000001010001000101": 17
+      },
+      "scattering": {
+        "source_run": 1,
+        "template": {
+          "period": 4,
+          "dr": 1,
+          "dc": 1,
+          "size": 5,
+          "h": 3,
+          "w": 3,
+          "r0": 43,
+          "c0": 10,
+          "t0": 98,
+          "duration_ticks": 36,
+          "n_checkpoints": 10,
+          "vacuum_verified": true,
+          "family_id": "3x3:000001010001000101",
+          "mask_hex": "010001000101000100"
+        },
+        "off_path_cases": 4,
+        "off_path_contacts": 0,
+        "contact_cases": 30,
+        "any_mobile": 3,
+        "same_family_pair": 0,
+        "max_mass_error": 64
+      }
+    }
+  },
+  "unique_sources": 60,
+  "shuffled_raw_positive_runs": 0
+}

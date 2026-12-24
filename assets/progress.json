@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 16,
-    "experiments": 39,
-    "tests_passed": 96,
+    "sessions": 17,
+    "experiments": 40,
+    "tests_passed": 103,
     "verified_papers": 45,
-    "refuted_hypotheses": 23,
+    "refuted_hypotheses": 24,
     "proved_theorems": 2,
-    "role6_audits": 16,
-    "kg_nodes": 204
+    "role6_audits": 17,
+    "kg_nodes": 207
   },
   "checks": [
     {
@@ -40,7 +40,7 @@
       "goal": "Build a valid distance function purely from bit correlations—no coordinates given.",
       "level": 3,
       "verdict": "SCOPED LEMMA",
-      "note": "Abstention-capable FWER passes iid/AR(1) nulls & disjoint grids, fails on non-AR(1) HMM.",
+      "note": "FWER passes iid and AR(1) null checks but fails a noisy HMM check.",
       "status": "The fair-bit pseudometric lemma holds on a common law. EXP-001e replaced forced MST edges with abstention-capable Bartlett precision and Ising logistic Wald tests (iid FWER 0.050, AR(1) 0.033, 20/20 disjoint grids, strong FWER 0.062-0.094 at beta=0.30), but Role 6 showed lag-1 Bartlett fails on multi-lag noisy HMM nulls (10/10 FWER); METRIC remains 3/4."
     },
     {
@@ -56,8 +56,8 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 2,
       "verdict": "FRONTIER",
-      "note": "Local Ricci flow faces a curvature-connectivity dilemma: boost bridges -> expander; penalize -> fragment.",
-      "status": "EXP-008k/l mapped a sharp local curvature-connectivity obstruction: monotonic Ricci flow (-1.15 to -1.6*kappa) achieves 99-100% 5-epoch connectivity (82-91% mass) as a negative-curvature quasi-expander (flat<=19%, alpha<=0.29), while quadratic flat potentials (-gamma*kappa^2) sever bridges and fragment/delocalize (0/18); Locality stays 2/4."
+      "note": "Corrected Ricci runs still miss the joint criteria at all three sizes.",
+      "status": "EXP-008k/l use global top-3N selection. After numerical correction, strong monotonic flow passes the joint run criteria in 3/6, 2/6 and 1/6 at N=36, 64 and 100. Each quadratic arm passes 0/18 under its own criteria. These finite failures leave other dynamics open."
     },
     {
       "name": "TIME",
@@ -71,9 +71,9 @@
       "name": "OBJECTS",
       "goal": "Detect cohesive mobile gliders (0% noise) & test discrete curvature vs information flow.",
       "level": 1,
-      "verdict": "NOISE DETECTED",
-      "note": "One false glider in 30 noise runs, even with 28 steps of tracking.",
-      "status": "EXP-007f finds moving and locally changing tracks, but noise triggers the detector. EXP-007g calibrated prospective contact on a supplied Life glider against a static block (1 impact geometry) with zero stage promotion; spontaneous production and bystander-safe survival remain open."
+      "verdict": "PROVISIONAL",
+      "note": "Role 6 verified 9/9 Critters vs 1/19 Life unique D4 classes (5/9 vs 0/19 pairs); prospective EXP-007i pending.",
+      "status": "EXP-007h found 0/128 8-connected C4 composites in the 4-droplet screen (H041a REFUTED; 0/120 + 0/60 null FPs; 23/23 Session-11 bystander immunity). After post-hoc Critters detector repair and Role 6 standalone replay, unordered D4+exchange classes show 9/9 Critters (5/9 exact pairs, 4/9 glider+oscillator captures) vs 1/19 Life (0/19 pairs). Held at 1/4 pending prospective centered EXP-007i confirmation."
     },
     {
       "name": "SCALE",

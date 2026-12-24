@@ -508,22 +508,32 @@ if __name__ == "__main__":
     s1_edges.append({"source": "exp:EXP-010", "target": "hyp:H038b", "type": "Contradicts",
                      "evidence": "expander_4reg missed both hard thresholds (gamma=0.460 < 0.70, eta=0.459 < 0.55) on 10/10 runs; Wishart bias k(N-k)/(2T ln2) drove raw nulls to pass expander gates.",
                      "confidence": 1.0, "source_ref": "results/EXP-010/summary.json", "date": TODAY, "epistemic_status": "OBSERVED"})
-    s1_nodes.append({"id": "exp:EXP-008k", "type": "Experiment",
-                     "label": "EXP-008k strictly local entropic-OT Ollivier-Ricci curvature flow plasticity", "epistemic_status": "OBSERVED"})
-    for target, evidence in [
-        ("H039a", "ricci_flow_mi_strong cleared 5/6 gates on 18/18 runs (lcc_cap=1.000, mass_cap=90.9%, 0 isolated K5, max_row_err<=0.0085) but missed CE>=0.015 at N=64,100 (0.0145, 0.0138); mild failed clustering (0.56)."),
-        ("H039b", "Monotonic exp(-gamma*kappa) rewards negative curvature, driving strong flow into a hyperbolic quasi-expander (kappa=-0.49, eta=0.447, alpha=0.208), while mild kappa=-0.01 is bimodal cancellation (kap_std=0.607, 27.7 embedded K5s)."),
+    for experiment, label, findings in [
+        ("EXP-008k", "Monotonic Ricci updates on a global top-3N graph", [
+            ("H039a", "Strong flow passes 3/6, 2/6 and 1/6 after transport correction."),
+            ("H039b", "Strong flow has diameter exponent 0.208 and eta 0.471. Neither arm passes H039a."),
+        ]),
+        ("EXP-008l", "Quadratic curvature penalties and intermediate monotonic flow", [
+            ("H040a", "Each tested quadratic arm passes 0/18 after transport correction."),
+            ("H040b", "H040a fails. Intermediate monotonic flow has diameter exponent 0.315."),
+        ]),
     ]:
-        s1_edges.append({"source": "exp:EXP-008k", "target": "hyp:" + target, "type": "Contradicts",
-                         "evidence": evidence, "confidence": 1.0, "source_ref": "results/EXP-008k/summary.json",
-                         "date": TODAY, "epistemic_status": "OBSERVED"})
-    s1_nodes.append({"id": "exp:EXP-008l", "type": "Experiment",
-                     "label": "EXP-008l quadratic flat-curvature Ollivier-Ricci potentials vs monotonic Ricci flow", "epistemic_status": "OBSERVED"})
-    for target, evidence in [
-        ("H040a", "Quadratic flat potentials scored 0/18 across all sizes (fragmenting into K5 cliques at N=36,64 and delocalizing at N=100; Role 6 counterfactual proved fragmentation persists even without non-edge bias)."),
-        ("H040b", "No arm achieved flat manifold scaling; mono_mid stayed a weakly modular negative-curvature quasi-expander (kappa=-0.290, flat=18.6%, alpha=0.292)."),
+        s1_nodes.append({"id": "exp:" + experiment, "type": "Experiment",
+                         "label": experiment + " " + label, "epistemic_status": "OBSERVED"})
+        for target, evidence in findings:
+            s1_edges.append({"source": "exp:" + experiment, "target": "hyp:" + target,
+                             "type": "Contradicts", "evidence": evidence, "confidence": 1.0,
+                             "source_ref": f"reports/verification/ricci/{experiment}/summary.json",
+                             "date": TODAY, "epistemic_status": "OBSERVED"})
+    s1_nodes.append({"id": "exp:EXP-007h", "type": "Experiment",
+                     "label": "EXP-007h C4 screen and two-body scattering", "epistemic_status": "OBSERVED"})
+    for source, target, relation, evidence in [
+        ("exp:EXP-007h", "hyp:H041a", "Contradicts", "No C4 hits on four shared droplets per rule."),
+        ("hyp:H041b", "exp:EXP-007h", "Is experimentally tested by",
+         "Post-hoc repaired replay audited by Role 6: 9/9 Critters (5/9 exact pairs) vs 1/19 Life (0/19 pairs) unique D4+exchange classes; held provisional pending EXP-007i."),
     ]:
-        s1_edges.append({"source": "exp:EXP-008l", "target": "hyp:" + target, "type": "Contradicts",
-                         "evidence": evidence, "confidence": 1.0, "source_ref": "results/EXP-008l/summary.json",
+        s1_edges.append({"source": source, "target": target, "type": relation,
+                         "evidence": evidence, "confidence": 1.0,
+                         "source_ref": "reports/verification/objects/corrected/summary.json",
                          "date": TODAY, "epistemic_status": "OBSERVED"})
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

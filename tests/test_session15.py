@@ -7,6 +7,8 @@ from pathlib import Path
 
 import networkx as nx
 import numpy as np
+import pytest
+from scipy.optimize import linprog
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -52,8 +54,37 @@ def test_exp008k_ollivier_ricci_strict_permutation_equivariance() -> None:
     K1, _ = m.ollivier_ricci_matrix(G)
     rng = np.random.default_rng(42)
     perm = rng.permutation(n)
-    mapping = {int(old): int(new) for old, new in enumerate(perm)}
-    # Build permuted graph where new index i corresponds to old index perm_inv[i]
-    G_perm = nx.relabel_nodes(G, {int(old): int(new) for new, old in enumerate(perm)})
+    # Rebuild in label order. relabel_nodes can preserve the original edge
+    # orientation, masking bias from unconverged alternating row/column steps.
+    A = nx.to_numpy_array(G, weight=None)
+    G_perm = nx.from_numpy_array(A[np.ix_(perm, perm)])
     K2, _ = m.ollivier_ricci_matrix(G_perm)
-    assert np.allclose(K1[np.ix_(perm, perm)], K2, atol=1e-10)
+    np.testing.assert_allclose(K1[np.ix_(perm, perm)], K2, atol=1e-10, rtol=0)
+
+
+def test_archived_curvature_reversal_and_marginals():
+    m = _load("exp008k_mod", "experiments/EXP-008k/run_exp008k.py")
+    with np.load(ROOT / "results/EXP-008l/weights/ricci_quad_flat_asym_100_4.npz") as archive:
+        weights = archive["ep120"]
+    G, _ = m.extract_top_3n(weights)
+    reversed_graph, _ = m.extract_top_3n(weights[::-1, ::-1])
+    K, _ = m.ollivier_ricci_matrix(G)
+    K_rev, _ = m.ollivier_ricci_matrix(reversed_graph)
+    np.testing.assert_allclose(K, K_rev[::-1, ::-1], atol=1e-10, rtol=0)
+
+    # The archived 120-step solver gave 0.399694 and 0.342789 on this edge.
+    cost = np.array([[nx.shortest_path_length(G, i, j) for j in G[68]]
+                     for i in G[52]], dtype=float)
+    r, c = cost.shape
+    plan = m._uniform_transport_plan(cost, 0.05, m.OT_MAX_ITER)
+    np.testing.assert_allclose(plan.sum(axis=1), 1 / r, atol=m.OT_TOL, rtol=0)
+    np.testing.assert_allclose(plan.sum(axis=0), 1 / c, atol=m.OT_TOL, rtol=0)
+    np.testing.assert_allclose(plan, m._uniform_transport_plan(cost.T.copy(), 0.05, m.OT_MAX_ITER).T,
+                               atol=1e-10, rtol=0)
+    # Independent unregularized benchmark for this particular low-bias case.
+    constraints = np.vstack((np.kron(np.eye(r), np.ones(c)), np.tile(np.eye(c), (1, r))))
+    lp = linprog(cost.ravel(), A_eq=constraints, b_eq=np.r_[np.full(r, 1/r), np.full(c, 1/c)])
+    assert lp.success
+    assert abs(K[52, 68] - (1 - lp.fun)) < 1e-6
+    with pytest.raises(RuntimeError, match="marginal tolerance"):
+        m._uniform_transport_plan(cost, 0.05, 1)

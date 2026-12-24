@@ -1,16 +1,21 @@
-# NEXT_SESSION — Session 17 Plan (Stage 5 `OBJECTS` — 2024–2025 ASAL / Flow-Lenia Frontier Pivot)
+# NEXT_SESSION — Session 18 Plan (`EXP-007i`: Prospectively Frozen, Centered, $D_4$+Exchange-Complete Two-Body Soliton Scattering Census)
 
-**Prepared**: 2026-12-23 (Post-Session 16 Role 6 Audit; Credited Evidence Ledger `10/28`)  
-**Policy**: No additional weekly `GPT-6.3-Astra High` cross-model audit before `2026-12-30 17:32 UTC` (`logs/astra_weekly_audit_ledger.json`). Keep all public repository files 100% English. Publish each completed session to `origin/main` after routine independent Role 6 review and full verification.
+**Prepared**: 2026-12-24 (Post-Session 17 Role 6 Audit; Credited Evidence Ledger `10/28`)  
+**Policy**: No additional weekly `GPT-6.3-Astra High` cross-model audit before `2026-12-30 17:32 UTC` (`logs/astra_weekly_audit_ledger.json`). Enforce all 5 Golden Library verification rules in `AGENTS.md`. Keep all public repository files 100% English. Publish each completed session to `origin/main` after routine independent Role 6 review and full verification.
 
-## Session 17 Primary Objective — `EXP-007h` (`H041a` & `H041b`)
+## Session 18 Primary Objective — `EXP-007i` (`H042a` & `H042b`, Stage 5 `OBJECTS`)
 
-- **Frontier Motivation (2024–2025)**:
-  - Kumar et al. / Sakana AI (2024–2025), *ASAL: Automating the Search for Artificial Life with Foundation Models* ([arXiv:2412.17799](https://arxiv.org/abs/2412.17799)) — automated search over discrete/continuous local rule spaces rather than manual rule hand-picking.
-  - Plantec et al. / *Flow-Lenia* (2025) ([arXiv:2505.15998](https://arxiv.org/abs/2505.15998), [arXiv:2506.08569](https://arxiv.org/abs/2506.08569)) — mass-conservative spatially localized patterns (solitons) that survive genuine two-body collisions.
-  - Directly resolves all three assay limitations identified by Role 6 in Session 11 (`adversarial_review_session11.md`) on `EXP-007g`:
-    1. **Bystander-safe & shift-tolerant recovery metric**: separate true physical contact (excess XOR against bare superposition $\max(\text{ref}, \text{obstacle})$!) from inert bystanders entering a bounding box, AND allow surviving deflected/phase-shifted solitons to be recognized as **surviving coherent solitons** rather than falsely lumped with mutual annihilation!
-    2. **Zero false positives on white-noise / shuffled nulls (`0/60`)**: replace greedy `max_jump=3.2` linking (`EXP-007f` had 1 false white-noise glider!) with an **exact periodic-template / morphology-locked ballistic soliton detector** (requiring exact shape/mass recurrence modulo periodic translation at period $p \in \{1, 2, 4\}$ over $\ge 24$ steps!).
-    3. **ASAL-style Automated Search over Reversible 2×2 Margolus Block-CA Rule Space** (there are $16!$ bijections, and specifically all **particle-number-conserving / complement-symmetric** local reversible block rules like Critters, BBM/Billiard-Ball Model, Tron, Single-Rotation, plus systematic search over **mass-conservative 2×2 permutation rules**!):
-       - Screen a clean, pre-registered library of **mass-conservative / reversible 2×2 Margolus rules** (including exact **Margolus Billiard-Ball Model (BBM)**, **Critters**, **Single Rotation**, **Margolus Gas**, plus **50 randomly sampled mass-conserving block permutations** — automated ASAL-style rule discovery!) on `vacuum_droplet` vs matched-mass permuted vs `iid_white_noise_null`!
-       - Run the **bystander-safe, shift-tolerant two-body soliton scattering assay** across multiple impact parameters (`offset d in {-2, -1, 0, +1, +2}`) on discovered mobile solitons — testing directly whether **reversible mass-conserving rules** produce **genuine non-annihilating elastic / inelastic soliton survival after verified two-body contact** (contrast with Conway Life's 0/16 annihilation in `EXP-007g`!)!
+Directly fulfills every Session 17 Role 6 requirement (`reports/negative_results/adversarial_review_session17.md`) to resolve whether `OBJECTS` earns promotion from `1/4 -> 2/4`:
+
+1. **Frozen Detector + Decoupled Full-Orbit Verifier**: Use the already-frozen repaired verify-before-claim detector *and* an independent tracker-free full-orbit classifier (`t in [56, 96]`, exact support match across every tick, separating `exact_unperturbed`, `exact_full_pair`, `single_orbit_plus_oscillator`, `single_orbit_plus_debris`, and `annihilation_or_trapping`) as co-primary endpoints.
+2. **Multi-Rule Comparator Panel (Zero Single-Rule Overclaiming)**:
+   - Reversible mass-conserving: **`Critters`** (Toffoli–Margolus 1987, 4-cell composite glider, exact even-tick mass conservation) + **`Margolus BBM`** (1984 Billiard-Ball Model, 2-cell disconnected composite pair / diagonal elastic benchmark — explicitly testing whether a second reversible rule exhibits 2-to-2 elastic scattering or only trivial 1-cell scattering, keeping 8-connected vs disconnected scope crystal clear!).
+   - Dissipative non-conserving benchmarks: **`Conway Life` (`B3/S23`)** AND **`HighLife` (`B36/S23`)** (both supporting the canonical 5-cell glider, plus prospective held-out droplet spontaneous emission census on fresh seeds!).
+3. **Centered, Boundary-Free, Complete Collision Sweeps**:
+   - Compute exact center-of-mass trajectory midpoints at target tick `t* = 24` so `b = 0` aligns with the true collision axis for every rule, angle (`90°` crossing and `180°` head-on), and relative temporal phase shift `dl in {0, 1, ..., P-1}` (`dl in {0, 1}` for even-parity Margolus `Critters`, `dl in {0, 1, 2, 3}` for `Life`/`HighLife`).
+   - Expand transverse offset `b` automatically until **at least 2 consecutive zero-contact offsets** exist at BOTH `b_min` and `b_max` (proving zero sweep truncation!).
+4. **Exact Unordered $D_4$ + Particle-Exchange Deduplication**:
+   - Deduplicate every colliding geometry on its last pre-contact frame modulo full rule-preserving symmetry (unordered `{A, B}`, $D_4$ rotations/reflections preserving Margolus `2×2` block parity where applicable, and torus translations).
+   - Report **both** per-assignment rates (over the complete symmetric bounding sweep) AND contact-conditioned rates (over unique $D_4$+exchange contact classes), using pre-registered deterministic survival thresholds rather than an uncalibrated exchangeable Fisher test.
+5. **Bystander Immunity Across All Tested Rules**:
+   - Verify `0` false contacts and `100%` intact target recovery on non-interacting bystander placements for BOTH `Critters` AND `Conway Life` / `HighLife`.

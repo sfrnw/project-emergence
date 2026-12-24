@@ -19,7 +19,7 @@ if str(ROOT) not in sys.path:
 from emergence.provenance import collect_provenance, save_json
 from simulations.information_geometry.distances import compute_pairwise_information_stats
 
-OUT = ROOT / "results" / "EXP-008l"
+OUT = ROOT / "reports" / "verification" / "ricci" / "EXP-008l"
 SIZES = (36, 64, 100)
 MODES = ("ricci_quad_flat_sym", "ricci_quad_flat_asym", "ricci_mono_mid", "birkhoff_box_cap_mi_ep120")
 CHECKPOINTS = (80, 90, 100, 110, 120)
@@ -351,6 +351,9 @@ def main() -> None:
         OUT / "summary.json",
         {
             "experiment": "EXP-008l",
+            "analysis": "paired OT correction",
+            "ot_marginal_tolerance": _mod8k.OT_TOL,
+            "ot_iteration_limit": _mod8k.OT_MAX_ITER,
             "elapsed_seconds": elapsed,
             "distinct_seed_count": n_seeds_total,
             "passes": overall,

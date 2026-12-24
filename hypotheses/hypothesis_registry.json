@@ -1,53 +1,875 @@
 {
   "schema_version": "1.3",
-  "updated_utc": "2026-12-23T19:33:41.843849+00:00",
+  "updated_utc": "2026-12-23T22:55:00+00:00",
   "hypotheses": [
-    {"id": "H001", "title": "Empirical metricity separates proven metrics from non-metric proxies", "experiment": "EXP-001", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ01", "RQ10"], "scores": {"novelty": 2, "importance": 8, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 4}},
-    {"id": "H002", "title": "Pairwise statistical dependencies recover hidden interaction edges above nulls", "experiment": "EXP-001", "status": "supported", "epistemic_tag": "REPRODUCED", "linked_rqs": ["RQ01", "RQ14"], "scores": {"novelty": 3, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 6}},
-    {"id": "H003", "title": "Topology degradation & metricity-vs-linearity tradeoff at fixed beta", "experiment": "EXP-001", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ01", "RQ10", "RQ15"], "scores": {"novelty": 6, "importance": 9, "falsifiability": 9, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 3}},
-    {"id": "H004", "title": "Universal two-sided phase collapse across all topologies", "experiment": "EXP-001", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ01", "RQ15"], "scores": {"novelty": 5, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 3}},
-    {"id": "H005", "title": "EXP-002 N=180 calibration & static manifold classifier", "experiment": "EXP-002", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ02", "RQ09", "RQ15"], "scores": {"novelty": 7, "importance": 9, "falsifiability": 9, "mathematical_clarity": 8, "feasibility": 9, "expected_info_gain": 9, "risk_of_triviality": 3}},
-    {"id": "H006", "title": "Wolff cluster sampling confirms high-beta equilibrium saturation collapse on cyclic graphs", "experiment": "EXP-001b/1c", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ01", "RQ15"], "scores": {"novelty": 5, "importance": 8, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 2}},
-    {"id": "H007", "title": "Matched rho_nn collapses cross-topology recovery linearly onto diam(G)/xi", "experiment": "EXP-001b", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ01", "RQ10", "RQ15"], "scores": {"novelty": 7, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 2}},
-    {"id": "H008", "title": "Permutation-thresholded pairwise MI geodesic stitching overcomes N-scaling horizon", "experiment": "EXP-001b", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ01", "RQ14"], "scores": {"novelty": 5, "importance": 8, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 3}},
-    {"id": "H009", "title": "Non-Ising AND-collider breaks 1-|rho| while proven metrics & Miller-Madow NVI stay metric", "experiment": "EXP-001b", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ01", "RQ10"], "scores": {"novelty": 4, "importance": 7, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 7, "risk_of_triviality": 3}},
-    {"id": "H009b", "title": "Symmetric-Binary Metric Lemma (Z2 Hamming quotient, cf. Deza & Laurent 1997) & Bern(2/3) asymmetric collider breaking d_TV_ind by exact 5/27 (18.52%)", "experiment": "EXP-001d", "status": "supported", "epistemic_tag": "DERIVED", "linked_rqs": ["RQ01", "RQ10"], "scores": {"novelty": 6, "importance": 8, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 2}},
-    {"id": "H010", "title": "Large-N (1024-1728) recalibration & update-order invariance eliminate all 10 rewriting rules as d>=1.5 manifolds", "experiment": "EXP-002b", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ02", "RQ15"], "scores": {"novelty": 7, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 9, "expected_info_gain": 9, "risk_of_triviality": 2}},
-    {"id": "H011", "title": "Bijective Margolus Gas & True Critters exhibit Boltzmann coarse entropy growth with 0 bit reversal errors", "experiment": "EXP-003/3b", "status": "supported", "epistemic_tag": "REPRODUCED", "linked_rqs": ["RQ04", "RQ05", "RQ12"], "scores": {"novelty": 3, "importance": 9, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 4}},
-    {"id": "H012", "title": "Bounded observers derive distinct effective laws, geometries, and apparent stochasticity on the same substrate", "experiment": "EXP-004", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ06", "RQ13", "RQ14"], "scores": {"novelty": 5, "importance": 9, "falsifiability": 9, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 3}},
-    {"id": "H013", "title": "Exact Ollivier-Ricci retains beyond-degree partial correlation with MI/TE/R_eff via short-cycle redundancy while Forman collapses to degree", "experiment": "EXP-005", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ08", "RQ15"], "scores": {"novelty": 6, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 3}},
-    {"id": "H014b", "title": "Pure Hebbian MI plasticity + Sinkhorn capacity spontaneously forms sparse extended spatial geometry", "experiment": "EXP-008", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ03", "RQ15"], "scores": {"novelty": 8, "importance": 10, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 1}},
-    {"id": "H015", "title": "High edge recovery on connected Ising benchmarks at N=256. Forced spanning edges invalidate familywise error control.", "experiment": "EXP-001d", "status": "partial", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ01", "RQ14"], "scores": {"novelty": 5, "importance": 8, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 3}},
-    {"id": "H016", "title": "Coordinate-free lateral inhibition / L1 sparsity in EXP-008b yields connected low-k_eff locality without clique fragmentation", "experiment": "EXP-008b", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ03", "RQ15"], "scores": {"novelty": 8, "importance": 10, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 2}},
-    {"id": "H017", "title": "Finite-size Ising, majority and random Boolean benchmarks. The cross-substrate universality claim remains open.", "experiment": "EXP-006/6b/6c", "status": "partial", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ09", "RQ10"], "scores": {"novelty": 6, "importance": 9, "falsifiability": 9, "mathematical_clarity": 9, "feasibility": 9, "expected_info_gain": 9, "risk_of_triviality": 3}},
-    {"id": "H018", "title": "Spontaneous coherent ballistic gliders emerge in dissipative Conway/HighLife soups vs 0.000 nulls; reversible Critters requires non-equilibrium vacuum gradient", "experiment": "EXP-007b/7c", "status": "partial", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ11", "RQ12"], "scores": {"novelty": 7, "importance": 9, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 2}},
-    {"id": "H019", "title": "Synchronous two-terminal substitutions with fixed attachments have uniformly bounded treewidth. Equal terminal degrees give a degree recurrence.", "experiment": "EXP-002d", "status": "supported", "epistemic_tag": "DERIVED", "linked_rqs": ["RQ02", "RQ10", "RQ15"], "scores": {"novelty": 9, "importance": 10, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 1}},
-    {"id": "H020", "title": "Subcritical partial-correlation plasticity avoids fragmentation and achieves connected sparse OOS cross-entropy locality", "experiment": "EXP-008c", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ03", "RQ15"], "scores": {"novelty": 8, "importance": 10, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 1}},
-    {"id": "H021", "title": "Critters shows exact reversal and strong response to an altered bit on a supplied lattice. No intrinsic arrow follows.", "experiment": "EXP-003b", "status": "partial", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ04", "RQ05", "RQ12"], "scores": {"novelty": 6, "importance": 9, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 2}},
-    {"id": "H022", "title": "Finite majority Binder values near 0.608. The registered slope misses and the alternative susceptibility is exploratory.", "experiment": "EXP-006c", "status": "partial", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ09", "RQ10"], "scores": {"novelty": 5, "importance": 8, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 3}},
-    {"id": "H023", "title": "p-Adic Bruhat-Tits boundary ultrametricity fails at sub-Kesten-Stigum beta=0.55 (d_NVI saturates; -log|rho| hits noise) while UPGMA recovers 87-100% bulk clades", "experiment": "EXP-009", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ07", "RQ01", "RQ10"], "scores": {"novelty": 9, "importance": 10, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 1}},
-    {"id": "H024", "title": "Concave-return Shannon-entropy-homeostatic coordinate-free plasticity breaks Sinkhorn dimerization", "experiment": "EXP-008d", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ03", "RQ15"], "scores": {"novelty": 9, "importance": 10, "falsifiability": 10, "mathematical_clarity": 9, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 1}},
-    {"id": "H025", "title": "High-signal boundary separation only. Full registered conjunction missed. No generic clustering ceiling.", "experiment": "EXP-009b", "status": "partial", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ07", "RQ01", "RQ15"], "scores": {"novelty": 9, "importance": 10, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 1}},
-    {"id": "H026", "title": "H026a passes at the specified finite horizon. H026b misses. Long-term connectivity remains open.", "experiment": "EXP-008e", "status": "partial", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ03", "RQ15"], "scores": {"novelty": 9, "importance": 10, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 1}},
-    {"id": "H027", "title": "More Critters tracks from droplets than soup. Tracks also occur in reverse. No directional law follows.", "experiment": "EXP-007d", "status": "partial", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ05", "RQ11", "RQ12"], "scores": {"novelty": 8, "importance": 9, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 2}},
-    {"id": "H028", "title": "Both tested plaquette rules miss the extended geometry criteria. No universal obstruction inferred.", "experiment": "EXP-008f", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ03", "RQ02", "RQ15"], "scores": {"novelty": 10, "importance": 10, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 1}},
-    {"id": "H029", "title": "Finite-depth belief propagation separates branching factors. The registered binary depth-six endpoint misses.", "experiment": "EXP-009c", "status": "partial", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ07", "RQ14", "RQ15"], "scores": {"novelty": 9, "importance": 10, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 1}},
-    {"id": "H030", "title": "Near-field flips often fail to reach the tracked object. Collision robustness remains unresolved.", "experiment": "EXP-007e", "status": "active", "epistemic_tag": "UNKNOWN", "linked_rqs": ["RQ05", "RQ11", "RQ12"], "scores": {"novelty": 6, "importance": 8, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 8, "risk_of_triviality": 2}},
-    {"id": "H031", "title": "All three tested spectral priors miss active connectivity at N=64 and epoch 120. No universal impossibility result.", "experiment": "EXP-008g", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ03", "RQ02", "RQ15"], "scores": {"novelty": 10, "importance": 10, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 10, "risk_of_triviality": 1}},
-    {"id": "H032", "title": "The 28-step replay flags a white-noise glider and misses three HighLife contrasts. Contact remains unresolved.", "experiment": "EXP-007f", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ05", "RQ11", "RQ12"], "scores": {"novelty": 7, "importance": 9, "falsifiability": 10, "mathematical_clarity": 10, "feasibility": 10, "expected_info_gain": 9, "risk_of_triviality": 2}},
-    {"id": "H033", "title": "Persistent sparse coverage at 90% retained weight (missed by all four learned modes).", "experiment": "EXP-008h", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ01", "RQ02", "RQ15"]},
-    {"id": "H034a", "title": "Fixed 3N-edge coverage with constant Fiedler feedback repeats on fresh runs. Degree-preserving rewires also connect.", "experiment": "EXP-008i", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ02", "RQ03", "RQ15"]},
-    {"id": "H034b", "title": "The same coverage also retains weight, stable edges and predictive gain across sizes (missed at N=100).", "experiment": "EXP-008i", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ02", "RQ03", "RQ15"]},
-    {"id": "H035", "title": "Deterministic prospective contact calibration on a supplied Conway Life glider separates a static block from a dying single bit and off-path/sham controls (1 impact geometry; no spontaneous-object or survival claim).", "experiment": "EXP-007g", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ05", "RQ11"]},
-    {"id": "H036a", "title": "Constant Fiedler feedback retains a 5-epoch persistent core dominating held-out prediction across N=36,64,100 (missed at N=100; MI/CE gap confounded by W120 weight magnitude).", "experiment": "EXP-008j", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ02", "RQ03", "RQ15"]},
-    {"id": "H036b", "title": "The 5-epoch persistent intersection graph G_cap stays globally connected (LCC>=0.90) with >=50% edge retention across N=36,64,100.", "experiment": "EXP-008j", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ02", "RQ03", "RQ15"]},
-    {"id": "H037a", "title": "Abstention-capable Bartlett precision and Ising logistic Wald Bonferroni estimators control FWER on edgeless iid and AR(1) nulls and recover exact disconnected Ising components (breaks on non-AR(1) HMM nulls).", "experiment": "EXP-001e", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ01", "RQ14", "RQ15"]},
-    {"id": "H037b", "title": "Without forced MST edges, both calibrated estimators achieve F1>=0.99, geodesic rho_S>=0.97, and strong FWER 0.062-0.094 across connected beta=0.30 Ising families (conditioned inference; runtime exceeded 5 min budget).", "experiment": "EXP-001e", "status": "supported", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ01", "RQ14", "RQ15"]},
-    {"id": "H038a", "title": "Inverse half-perimeter correlation of 3-body TC3 is a pairwise algebraic tautology (partial rank corr negative given pairwise sum; blind XOR hit 1/210 vs oracle lookup -0.9996).", "experiment": "EXP-010", "status": "partial", "epistemic_tag": "OBSERVED", "linked_rqs": ["RQ01", "RQ02", "RQ15"]},
-    {"id": "H038b", "title": "Coordinate-free Fiedler cut-MI scaling separates 1D, 2D, tree, and expander with expander gamma>=0.70 and eta>=0.55 (refuted: expander 0.460/0.459; Wishart bias inflates raw nulls).", "experiment": "EXP-010", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ01", "RQ02", "RQ07", "RQ15"]},
-    {"id": "H039a", "title": "Strictly local monotonic Ollivier-Ricci flow exp(-gamma*kappa) clears all 6 persistence/budget/clique/CE gates across N=36,64,100 (refuted: strong clears 5/6 gates on 18/18 with lcc_cap=1.00 & 91% mass but hits expander CE ceiling 0.0138<0.015; mild stays bimodal clustered).", "experiment": "EXP-008k", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ02", "RQ03", "RQ08", "RQ15"]},
-    {"id": "H039b", "title": "Local monotonic Ollivier-Ricci flow yields manifold-like area-law compression (eta<=0.40) and diameter growth (alpha>=0.35) at N=100 (refuted: strong locks into hyperbolic quasi-expander kappa=-0.49; mild is bimodal bridged cliques).", "experiment": "EXP-008k", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ02", "RQ03", "RQ08", "RQ15"]},
-    {"id": "H040a", "title": "Quadratic flat-curvature Ollivier-Ricci potentials exp(-gamma*kappa^2) achieve true flatness (flat>=0.45, kap_std<=0.35), clique suppression, and 5-epoch persistence (refuted 0/18: fragments at N=36,64 and delocalizes at N=100 via non-edge f(0)=1 bias).", "experiment": "EXP-008l", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ02", "RQ03", "RQ08", "RQ15"]},
-    {"id": "H040b", "title": "Quadratic flat-curvature Ricci potentials yield manifold area-law scaling (eta<=0.40, alpha_diam>=0.35) alongside H040a (refuted: prerequisite H040a fails 0/18; mono_mid closes 0.8-1.6 gap as a modular quasi-expander with flat=0.19, alpha=0.292).", "experiment": "EXP-008l", "status": "rejected", "epistemic_tag": "REFUTED", "linked_rqs": ["RQ02", "RQ03", "RQ08", "RQ15"]}
+    {
+      "id": "H001",
+      "title": "Empirical metricity separates proven metrics from non-metric proxies",
+      "experiment": "EXP-001",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ01",
+        "RQ10"
+      ],
+      "scores": {
+        "novelty": 2,
+        "importance": 8,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 8,
+        "risk_of_triviality": 4
+      }
+    },
+    {
+      "id": "H002",
+      "title": "Pairwise statistical dependencies recover hidden interaction edges above nulls",
+      "experiment": "EXP-001",
+      "status": "supported",
+      "epistemic_tag": "REPRODUCED",
+      "linked_rqs": [
+        "RQ01",
+        "RQ14"
+      ],
+      "scores": {
+        "novelty": 3,
+        "importance": 9,
+        "falsifiability": 10,
+        "mathematical_clarity": 9,
+        "feasibility": 10,
+        "expected_info_gain": 8,
+        "risk_of_triviality": 6
+      }
+    },
+    {
+      "id": "H003",
+      "title": "Topology degradation & metricity-vs-linearity tradeoff at fixed beta",
+      "experiment": "EXP-001",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ01",
+        "RQ10",
+        "RQ15"
+      ],
+      "scores": {
+        "novelty": 6,
+        "importance": 9,
+        "falsifiability": 9,
+        "mathematical_clarity": 9,
+        "feasibility": 10,
+        "expected_info_gain": 9,
+        "risk_of_triviality": 3
+      }
+    },
+    {
+      "id": "H004",
+      "title": "Universal two-sided phase collapse across all topologies",
+      "experiment": "EXP-001",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ01",
+        "RQ15"
+      ],
+      "scores": {
+        "novelty": 5,
+        "importance": 9,
+        "falsifiability": 10,
+        "mathematical_clarity": 9,
+        "feasibility": 10,
+        "expected_info_gain": 9,
+        "risk_of_triviality": 3
+      }
+    },
+    {
+      "id": "H005",
+      "title": "EXP-002 N=180 calibration & static manifold classifier",
+      "experiment": "EXP-002",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ09",
+        "RQ15"
+      ],
+      "scores": {
+        "novelty": 7,
+        "importance": 9,
+        "falsifiability": 9,
+        "mathematical_clarity": 8,
+        "feasibility": 9,
+        "expected_info_gain": 9,
+        "risk_of_triviality": 3
+      }
+    },
+    {
+      "id": "H006",
+      "title": "Wolff cluster sampling confirms high-beta equilibrium saturation collapse on cyclic graphs",
+      "experiment": "EXP-001b/1c",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ01",
+        "RQ15"
+      ],
+      "scores": {
+        "novelty": 5,
+        "importance": 8,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 9,
+        "risk_of_triviality": 2
+      }
+    },
+    {
+      "id": "H007",
+      "title": "Matched rho_nn collapses cross-topology recovery linearly onto diam(G)/xi",
+      "experiment": "EXP-001b",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ01",
+        "RQ10",
+        "RQ15"
+      ],
+      "scores": {
+        "novelty": 7,
+        "importance": 9,
+        "falsifiability": 10,
+        "mathematical_clarity": 9,
+        "feasibility": 10,
+        "expected_info_gain": 9,
+        "risk_of_triviality": 2
+      }
+    },
+    {
+      "id": "H008",
+      "title": "Permutation-thresholded pairwise MI geodesic stitching overcomes N-scaling horizon",
+      "experiment": "EXP-001b",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ01",
+        "RQ14"
+      ],
+      "scores": {
+        "novelty": 5,
+        "importance": 8,
+        "falsifiability": 10,
+        "mathematical_clarity": 9,
+        "feasibility": 10,
+        "expected_info_gain": 8,
+        "risk_of_triviality": 3
+      }
+    },
+    {
+      "id": "H009",
+      "title": "Non-Ising AND-collider breaks 1-|rho| while proven metrics & Miller-Madow NVI stay metric",
+      "experiment": "EXP-001b",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ01",
+        "RQ10"
+      ],
+      "scores": {
+        "novelty": 4,
+        "importance": 7,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 7,
+        "risk_of_triviality": 3
+      }
+    },
+    {
+      "id": "H009b",
+      "title": "Symmetric-Binary Metric Lemma (Z2 Hamming quotient, cf. Deza & Laurent 1997) & Bern(2/3) asymmetric collider breaking d_TV_ind by exact 5/27 (18.52%)",
+      "experiment": "EXP-001d",
+      "status": "supported",
+      "epistemic_tag": "DERIVED",
+      "linked_rqs": [
+        "RQ01",
+        "RQ10"
+      ],
+      "scores": {
+        "novelty": 6,
+        "importance": 8,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 8,
+        "risk_of_triviality": 2
+      }
+    },
+    {
+      "id": "H010",
+      "title": "Large-N (1024-1728) recalibration & update-order invariance eliminate all 10 rewriting rules as d>=1.5 manifolds",
+      "experiment": "EXP-002b",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ15"
+      ],
+      "scores": {
+        "novelty": 7,
+        "importance": 9,
+        "falsifiability": 10,
+        "mathematical_clarity": 9,
+        "feasibility": 9,
+        "expected_info_gain": 9,
+        "risk_of_triviality": 2
+      }
+    },
+    {
+      "id": "H011",
+      "title": "Bijective Margolus Gas & True Critters exhibit Boltzmann coarse entropy growth with 0 bit reversal errors",
+      "experiment": "EXP-003/3b",
+      "status": "supported",
+      "epistemic_tag": "REPRODUCED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ05",
+        "RQ12"
+      ],
+      "scores": {
+        "novelty": 3,
+        "importance": 9,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 8,
+        "risk_of_triviality": 4
+      }
+    },
+    {
+      "id": "H012",
+      "title": "Bounded observers derive distinct effective laws, geometries, and apparent stochasticity on the same substrate",
+      "experiment": "EXP-004",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ06",
+        "RQ13",
+        "RQ14"
+      ],
+      "scores": {
+        "novelty": 5,
+        "importance": 9,
+        "falsifiability": 9,
+        "mathematical_clarity": 9,
+        "feasibility": 10,
+        "expected_info_gain": 9,
+        "risk_of_triviality": 3
+      }
+    },
+    {
+      "id": "H013",
+      "title": "Exact Ollivier-Ricci retains beyond-degree partial correlation with MI/TE/R_eff via short-cycle redundancy while Forman collapses to degree",
+      "experiment": "EXP-005",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ08",
+        "RQ15"
+      ],
+      "scores": {
+        "novelty": 6,
+        "importance": 9,
+        "falsifiability": 10,
+        "mathematical_clarity": 9,
+        "feasibility": 10,
+        "expected_info_gain": 9,
+        "risk_of_triviality": 3
+      }
+    },
+    {
+      "id": "H014b",
+      "title": "Pure Hebbian MI plasticity + Sinkhorn capacity spontaneously forms sparse extended spatial geometry",
+      "experiment": "EXP-008",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ15"
+      ],
+      "scores": {
+        "novelty": 8,
+        "importance": 10,
+        "falsifiability": 10,
+        "mathematical_clarity": 9,
+        "feasibility": 10,
+        "expected_info_gain": 10,
+        "risk_of_triviality": 1
+      }
+    },
+    {
+      "id": "H015",
+      "title": "High edge recovery on connected Ising benchmarks at N=256. Forced spanning edges invalidate familywise error control.",
+      "experiment": "EXP-001d",
+      "status": "partial",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ01",
+        "RQ14"
+      ],
+      "scores": {
+        "novelty": 5,
+        "importance": 8,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 9,
+        "risk_of_triviality": 3
+      }
+    },
+    {
+      "id": "H016",
+      "title": "Coordinate-free lateral inhibition / L1 sparsity in EXP-008b yields connected low-k_eff locality without clique fragmentation",
+      "experiment": "EXP-008b",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ15"
+      ],
+      "scores": {
+        "novelty": 8,
+        "importance": 10,
+        "falsifiability": 10,
+        "mathematical_clarity": 9,
+        "feasibility": 10,
+        "expected_info_gain": 10,
+        "risk_of_triviality": 2
+      }
+    },
+    {
+      "id": "H017",
+      "title": "Finite-size Ising, majority and random Boolean benchmarks. The cross-substrate universality claim remains open.",
+      "experiment": "EXP-006/6b/6c",
+      "status": "partial",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ09",
+        "RQ10"
+      ],
+      "scores": {
+        "novelty": 6,
+        "importance": 9,
+        "falsifiability": 9,
+        "mathematical_clarity": 9,
+        "feasibility": 9,
+        "expected_info_gain": 9,
+        "risk_of_triviality": 3
+      }
+    },
+    {
+      "id": "H018",
+      "title": "Spontaneous coherent ballistic gliders emerge in dissipative Conway/HighLife soups vs 0.000 nulls; reversible Critters requires non-equilibrium vacuum gradient",
+      "experiment": "EXP-007b/7c",
+      "status": "partial",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ11",
+        "RQ12"
+      ],
+      "scores": {
+        "novelty": 7,
+        "importance": 9,
+        "falsifiability": 10,
+        "mathematical_clarity": 9,
+        "feasibility": 10,
+        "expected_info_gain": 9,
+        "risk_of_triviality": 2
+      }
+    },
+    {
+      "id": "H019",
+      "title": "Synchronous two-terminal substitutions with fixed attachments have uniformly bounded treewidth. Equal terminal degrees give a degree recurrence.",
+      "experiment": "EXP-002d",
+      "status": "supported",
+      "epistemic_tag": "DERIVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ10",
+        "RQ15"
+      ],
+      "scores": {
+        "novelty": 9,
+        "importance": 10,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 10,
+        "risk_of_triviality": 1
+      }
+    },
+    {
+      "id": "H020",
+      "title": "Subcritical partial-correlation plasticity avoids fragmentation and achieves connected sparse OOS cross-entropy locality",
+      "experiment": "EXP-008c",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ15"
+      ],
+      "scores": {
+        "novelty": 8,
+        "importance": 10,
+        "falsifiability": 10,
+        "mathematical_clarity": 9,
+        "feasibility": 10,
+        "expected_info_gain": 10,
+        "risk_of_triviality": 1
+      }
+    },
+    {
+      "id": "H021",
+      "title": "Critters shows exact reversal and strong response to an altered bit on a supplied lattice. No intrinsic arrow follows.",
+      "experiment": "EXP-003b",
+      "status": "partial",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ05",
+        "RQ12"
+      ],
+      "scores": {
+        "novelty": 6,
+        "importance": 9,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 9,
+        "risk_of_triviality": 2
+      }
+    },
+    {
+      "id": "H022",
+      "title": "Finite majority Binder values near 0.608. The registered slope misses and the alternative susceptibility is exploratory.",
+      "experiment": "EXP-006c",
+      "status": "partial",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ09",
+        "RQ10"
+      ],
+      "scores": {
+        "novelty": 5,
+        "importance": 8,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 8,
+        "risk_of_triviality": 3
+      }
+    },
+    {
+      "id": "H023",
+      "title": "p-Adic Bruhat-Tits boundary ultrametricity fails at sub-Kesten-Stigum beta=0.55 (d_NVI saturates; -log|rho| hits noise) while UPGMA recovers 87-100% bulk clades",
+      "experiment": "EXP-009",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ07",
+        "RQ01",
+        "RQ10"
+      ],
+      "scores": {
+        "novelty": 9,
+        "importance": 10,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 10,
+        "risk_of_triviality": 1
+      }
+    },
+    {
+      "id": "H024",
+      "title": "Concave-return Shannon-entropy-homeostatic coordinate-free plasticity breaks Sinkhorn dimerization",
+      "experiment": "EXP-008d",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ15"
+      ],
+      "scores": {
+        "novelty": 9,
+        "importance": 10,
+        "falsifiability": 10,
+        "mathematical_clarity": 9,
+        "feasibility": 10,
+        "expected_info_gain": 10,
+        "risk_of_triviality": 1
+      }
+    },
+    {
+      "id": "H025",
+      "title": "High-signal boundary separation only. Full registered conjunction missed. No generic clustering ceiling.",
+      "experiment": "EXP-009b",
+      "status": "partial",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ07",
+        "RQ01",
+        "RQ15"
+      ],
+      "scores": {
+        "novelty": 9,
+        "importance": 10,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 10,
+        "risk_of_triviality": 1
+      }
+    },
+    {
+      "id": "H026",
+      "title": "H026a passes at the specified finite horizon. H026b misses. Long-term connectivity remains open.",
+      "experiment": "EXP-008e",
+      "status": "partial",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ15"
+      ],
+      "scores": {
+        "novelty": 9,
+        "importance": 10,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 10,
+        "risk_of_triviality": 1
+      }
+    },
+    {
+      "id": "H027",
+      "title": "More Critters tracks from droplets than soup. Tracks also occur in reverse. No directional law follows.",
+      "experiment": "EXP-007d",
+      "status": "partial",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11",
+        "RQ12"
+      ],
+      "scores": {
+        "novelty": 8,
+        "importance": 9,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 9,
+        "risk_of_triviality": 2
+      }
+    },
+    {
+      "id": "H028",
+      "title": "Both tested plaquette rules miss the extended geometry criteria. No universal obstruction inferred.",
+      "experiment": "EXP-008f",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ02",
+        "RQ15"
+      ],
+      "scores": {
+        "novelty": 10,
+        "importance": 10,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 10,
+        "risk_of_triviality": 1
+      }
+    },
+    {
+      "id": "H029",
+      "title": "Finite-depth belief propagation separates branching factors. The registered binary depth-six endpoint misses.",
+      "experiment": "EXP-009c",
+      "status": "partial",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ07",
+        "RQ14",
+        "RQ15"
+      ],
+      "scores": {
+        "novelty": 9,
+        "importance": 10,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 10,
+        "risk_of_triviality": 1
+      }
+    },
+    {
+      "id": "H030",
+      "title": "Near-field flips often fail to reach the tracked object. Collision robustness remains unresolved.",
+      "experiment": "EXP-007e",
+      "status": "active",
+      "epistemic_tag": "UNKNOWN",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11",
+        "RQ12"
+      ],
+      "scores": {
+        "novelty": 6,
+        "importance": 8,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 8,
+        "risk_of_triviality": 2
+      }
+    },
+    {
+      "id": "H031",
+      "title": "All three tested spectral priors miss active connectivity at N=64 and epoch 120. No universal impossibility result.",
+      "experiment": "EXP-008g",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ02",
+        "RQ15"
+      ],
+      "scores": {
+        "novelty": 10,
+        "importance": 10,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 10,
+        "risk_of_triviality": 1
+      }
+    },
+    {
+      "id": "H032",
+      "title": "The 28-step replay flags a white-noise glider and misses three HighLife contrasts. Contact remains unresolved.",
+      "experiment": "EXP-007f",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11",
+        "RQ12"
+      ],
+      "scores": {
+        "novelty": 7,
+        "importance": 9,
+        "falsifiability": 10,
+        "mathematical_clarity": 10,
+        "feasibility": 10,
+        "expected_info_gain": 9,
+        "risk_of_triviality": 2
+      }
+    },
+    {
+      "id": "H033",
+      "title": "Persistent sparse coverage at 90% retained weight (missed by all four learned modes).",
+      "experiment": "EXP-008h",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ01",
+        "RQ02",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H034a",
+      "title": "Fixed 3N-edge coverage with constant Fiedler feedback repeats on fresh runs. Degree-preserving rewires also connect.",
+      "experiment": "EXP-008i",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H034b",
+      "title": "The same coverage also retains weight, stable edges and predictive gain across sizes (missed at N=100).",
+      "experiment": "EXP-008i",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H035",
+      "title": "Deterministic prospective contact calibration on a supplied Conway Life glider separates a static block from a dying single bit and off-path/sham controls (1 impact geometry; no spontaneous-object or survival claim).",
+      "experiment": "EXP-007g",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H036a",
+      "title": "Constant Fiedler feedback retains a 5-epoch persistent core dominating held-out prediction across N=36,64,100 (missed at N=100; MI/CE gap confounded by W120 weight magnitude).",
+      "experiment": "EXP-008j",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H036b",
+      "title": "The 5-epoch persistent intersection graph G_cap stays globally connected (LCC>=0.90) with >=50% edge retention across N=36,64,100.",
+      "experiment": "EXP-008j",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H037a",
+      "title": "Abstention-capable Bartlett precision and Ising logistic Wald Bonferroni estimators control FWER on edgeless iid and AR(1) nulls and recover exact disconnected Ising components (breaks on non-AR(1) HMM nulls).",
+      "experiment": "EXP-001e",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ01",
+        "RQ14",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H037b",
+      "title": "Without forced MST edges, both calibrated estimators achieve F1>=0.99, geodesic rho_S>=0.97, and strong FWER 0.062-0.094 across connected beta=0.30 Ising families (conditioned inference; runtime exceeded 5 min budget).",
+      "experiment": "EXP-001e",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ01",
+        "RQ14",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H038a",
+      "title": "Inverse half-perimeter correlation of 3-body TC3 is a pairwise algebraic tautology (partial rank corr negative given pairwise sum; blind XOR hit 1/210 vs oracle lookup -0.9996).",
+      "experiment": "EXP-010",
+      "status": "partial",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ01",
+        "RQ02",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H038b",
+      "title": "Coordinate-free Fiedler cut-MI scaling separates 1D, 2D, tree, and expander with expander gamma>=0.70 and eta>=0.55 (refuted: expander 0.460/0.459; Wishart bias inflates raw nulls).",
+      "experiment": "EXP-010",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ01",
+        "RQ02",
+        "RQ07",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H039a",
+      "title": "Monotonic Ricci updates with global top-3N selection meet the joint gates at each size. Corrected strong counts reach only 3, 2 and 1 of six.",
+      "experiment": "EXP-008k",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H039b",
+      "title": "The same monotonic arm passes H039a and the compression and diameter gates. Neither arm passes H039a.",
+      "experiment": "EXP-008k",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H040a",
+      "title": "Quadratic curvature penalties meet flatness and persistence gates. Each tested quadratic arm passes 0 of 18 runs after correction.",
+      "experiment": "EXP-008l",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H040b",
+      "title": "The same arm passes H040a and the scaling criteria. No tested arm passes H040a.",
+      "experiment": "EXP-008l",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H041a",
+      "title": "At least one C4 rule emits a detectable composite that replicates under the registered screen. No hits in 128 rules on four shared droplets.",
+      "experiment": "EXP-007h",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H041b",
+      "title": "Higher post-contact mobile soliton survival in reversible Critters than in Life. Post-hoc detector repair audited by Role 6: 9/9 Critters (5/9 pairs, 4/9 glider+oscillator) vs 1/19 Life (0/19 pairs) unique D4+exchange classes; held provisional pending centered prospective EXP-007i.",
+      "experiment": "EXP-007h",
+      "status": "partial",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
+    }
   ]
 }
