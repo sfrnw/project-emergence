@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24T08:00:42.702250+00:00",
-  "node_count": 228,
-  "edge_count": 93,
+  "generated_utc": "2026-12-24T08:03:57.303412+00:00",
+  "node_count": 231,
+  "edge_count": 95,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1445,6 +1445,18 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H049a",
+      "type": "Hypothesis",
+      "label": "H049a: Long histories at least halve one-step disagreement and add 15 points of persistence in five of six pairs. No pair reached the persistence threshold.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H049b",
+      "type": "Hypothesis",
+      "label": "H049b: Long histories restore joint stability and near-flat geometry on at least five starts. No start passed.",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1550,6 +1562,12 @@
       "id": "exp:EXP-008m",
       "type": "Experiment",
       "label": "EXP-008m Mutual selection versus two global controls",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-008n",
+      "type": "Experiment",
+      "label": "EXP-008n Paired short and long histories from identical local states",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -2481,6 +2499,26 @@
       "evidence": "Local selection rescues joint persistence and flatness with a five-point advantage over matched global selection. Zero of six seeds met either condition.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008m/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008n",
+      "target": "hyp:H049a",
+      "type": "Contradicts",
+      "evidence": "Long histories at least halve one-step disagreement and add 15 points of persistence in five of six pairs. No pair reached the persistence threshold.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008n/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008n",
+      "target": "hyp:H049b",
+      "type": "Contradicts",
+      "evidence": "Long histories restore joint stability and near-flat geometry on at least five starts. No start passed.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008n/summary.json",
       "date": "2026-12-24",
       "epistemic_status": "OBSERVED"
     }

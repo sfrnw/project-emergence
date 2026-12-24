@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 24,
-    "experiments": 47,
-    "tests_passed": 127,
+    "sessions": 25,
+    "experiments": 48,
+    "tests_passed": 130,
     "verified_papers": 45,
-    "refuted_hypotheses": 30,
+    "refuted_hypotheses": 32,
     "proved_theorems": 2,
-    "role6_audits": 24,
-    "kg_nodes": 228
+    "role6_audits": 25,
+    "kg_nodes": 231
   },
   "checks": [
     {
@@ -56,8 +56,8 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 2,
       "verdict": "FRONTIER",
-      "note": "All 90 snapshots connected. Local selection kept only 41 to 47 links across all five snapshots per seed.",
-      "status": "H048a passed the conditional locality checks. H048b failed in all six paired runs. The largest persistent local component contained 8 to 14 of 64 vertices. Density matching did not restore persistence."
+      "note": "Tenfold histories reduced disagreement in 6/6 pairs. Persistent link share rose by only 4.33 points.",
+      "status": "H049a and H049b failed. With 3500 samples, five-checkpoint retention improved on every start but by at most 7.53 percentage points against a 15-point criterion. At most 32 of 64 vertices remained together. Changing history length also altered mean coupling strength."
     },
     {
       "name": "TIME",
