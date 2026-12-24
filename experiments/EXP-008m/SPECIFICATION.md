@@ -1,0 +1,32 @@
+# EXP-008m | Does mutual selection preserve connected, flat backbones?
+
+Session 24, 2026-12-24. Prospective pilot for LOCALITY. Freeze in Git before implementation or inspection of outcomes. No stage credit.
+
+## Question and scope
+
+The [corrected 008k/l analysis](../../reports/verification/README.md) found persistent connectivity under strong monotonic feedback but failed the joint geometry gates. A global ranking let remote edges compete. Can endpoint decisions alone recover a stable connected backbone with narrowly distributed curvature? The null is that local selection fails the joint criterion or gives no consistent flatness advantage at matched edge count.
+
+Use a **supplied** sparse contact network to bound each vertex's information. All arms change the old dense substrate and normalization together. Only within-pilot arm comparisons isolate selection. This cannot establish emergence of the candidate network, scaling, or a physical law.
+
+## Paired design
+
+- Six independent seeds s = 0,...,5 at N = 64. Use the first NetworkX random 10-regular graph on N vertices per seed, without connectivity rejection. Retain all vertices, including isolates in selected subgraphs. Use one fixed graph per triplet. Use the first uint32 from NumPy SeedSequence([824,64,s,slot]) and check uniqueness across used slots. Slot 0 seeds the graph. Slot 121 seeds default_rng for a permutation of distinct edge priorities assigned in lexicographic undirected edge order, then independent uniform initial weights in [0.08,0.09] on those edges. Carry priorities with edges under relabeling. Zero diagonal and off-support throughout.
+- At each state W (including W0 and W120), rank by decreasing weight, then decreasing priority. **L** keeps an edge iff both endpoints rank it among their six best candidate neighbors. **G** keeps the globally strongest 3N candidate edges. **M** keeps its own globally strongest edges up to the exact count selected by L at that same epoch and seed. Run L first, save its count path, then run both comparators separately. M is a density control with one-way dependence on L. Neither comparator can feed L. G anchors the earlier edge budget.
+- For epochs t = 1,...,120 sample on the **full candidate weights** W(t-1) using the corrected EXP-008k Glauber kernel with burn 50, 350 samples, thinning 2 and slot t shared within each triplet. Use only empirical binary pair MI in bits on candidate edges. Obtain K from the current selected graph using corrected EXP-008k uniform-neighbor entropic transport (epsilon 0.05, marginal tolerance 1e-13, raise on nonconvergence, inherited clipping to [-1.5,1]). K = 0 on unselected candidates. This is a regularized curvature proxy.
+- For each candidate edge ij set D_ij = (MI_ij + 1e-6)^1.5 exp(-1.6 K_ij). Each endpoint proposes P_ij = 0.85 D_ij / sum_k D_ik over its incident candidates. Update synchronously by W'_ij = 0.65 W_ij + 0.35 min(P_ij, P_ji, 0.2125). No global rescaling, redistribution, or iterative projection. Unspent budget is allowed. Initial row sums can exceed 0.85. At epoch t the analytic upper bound is 0.85 + 0.05 (0.65)^t by convexity. Report actual mean and minimum final row sums to expose budget loss.
+
+## H048a | Locality and correctness
+
+All checks must pass. Any failure blocks interpretation of H048b. Test every epoch for finite symmetric nonnegative supported weights, row bound (1e-12 slack), exact arm counts for G and M, and maximum selected degree six for L. Archive all count paths and late weights (epochs 80, 90, 100, 110, 120).
+
+1. On two disjoint complete graphs of size 11, hold A fixed and raise all B weights from below all A weights to above them. Use equal weights within each component, unique edge priorities, and fixed positive MI. L must leave A's selected edges and updated weights unchanged (absolute tolerance 1e-10). G must change A's selected count from 55 to 11. Rebuild under vertex reversal in new numeric order with priorities transported. Require identical mapped L edges and one-step weights within 1e-10. Also check one-step reversal at W0 for each seed with the same MI transported.
+2. Independently check selected edge sets at all archived snapshots against direct rank counts. Check regularized K on a single edge (zero) and triangle (0.5 / (1 + exp(-10)) within 1e-8, from the 2 by 2 kernel cross ratio), and compare at least one final L graph against independently constructed shortest-path costs and independently solved entropic plans (max absolute K error 1e-8, report marginal error).
+3. Audit the dependency radius. With histories fixed, selecting ij reads incident weights of i and j. A neighbor-to-neighbor hop cost is at most three through ij, so testing a two-hop shortcut needs only intermediates adjacent to a neighbor. For updating ij, other incident curvatures also enter the endpoint sums. All necessary candidate weights are within four candidate hops of {i,j}, including the extra rank lists. No graph-wide summary may enter L. This is locality of the conditional plasticity map. Spin histories themselves can transmit signals over many updates.
+
+## H048b | Joint rescue under local selection
+
+For each arm intersect selected edges at the five archived epochs. Measure largest connected component fraction of this intersection over all 64 vertices and retained fraction relative to the final selected count. On the final selected graph measure fraction f with |K| <= 0.15 and population SD of K. Empty selected graphs are a failed run with undefined edge metrics, never omitted from denominators.
+
+Pass only if **at least five of six** L runs jointly achieve persistent component fraction >= 0.90, retained fraction >= 0.50, f >= 0.45 and SD <= 0.35, **and** at least five of six paired differences f(L) - f(M) are >= 0.05. Missing comparator data invalidate the decision. Report each arm's joint count, all seed values, mean and sample SD of paired differences to M and G, and exact 95% binomial intervals for joint counts. The five-point margin is a prospective practical threshold. Seeds are the units, with no inference from pooling edges or epochs. Failure refutes this operational rescue only.
+
+Budget 480 seconds wall time including compilation for the primary sweep, one process, single-thread BLAS, under 15 MB of output. Preserve incomplete rows and failures separately. Independent verification is outside the primary timing. No tuning or replacement seeds.
