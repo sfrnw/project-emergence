@@ -45,7 +45,7 @@ The question remains open. A learned network can predict its neighbors while spl
 
 | Stage | Checks | Finding |
 |---|---|---|
-| METRIC | 3/4 | FWER passes iid and AR(1) null checks but fails a noisy HMM check. |
+| METRIC | 3/4 | Multi-lag HAC (0/30) & circular shift (1/30) fix noisy HMM nulls; sub-c_T & T_eff bounds mapped. |
 | SPACE | 2/4 | Fixed two-terminal substitutions exclude arbitrarily large grid minors. |
 | LOCALITY | 2/4 | Corrected Ricci runs still miss the joint criteria at all three sizes. |
 | TIME | 1/4 | One altered bit changes the echo. Entropy grows in both directions. |

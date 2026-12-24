@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24T02:00:00.847875+00:00",
-  "node_count": 210,
-  "edge_count": 81,
+  "generated_utc": "2026-12-24T02:21:21.116210+00:00",
+  "node_count": 213,
+  "edge_count": 83,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1373,6 +1373,18 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H043a",
+      "type": "Hypothesis",
+      "label": "H043a: Multi-lag FWER calibration clears <=0.133 per null and <=0.083 pooled across iid, AR(1), oscillatory AR(2), and sticky noisy-HMM nulls where lag-1 Bartlett fails (30/30=1.000, 54.5 FPs/run). Both Politis-White flat-top HAC (3/120=0.025; 0/30 noisy HMM) and circular-shift Westfall-Young (4/120=0.033; 1/30 noisy HMM) pass cleanly within stationary scope.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H043b",
+      "type": "Hypothesis",
+      "label": "H043b: An H043a-calibrated estimator simultaneously recovers disconnected/connected Ising grids (F1>=0.98) and temporally sticky noisy-HMM 2D Gaussian MRF (F1>=0.85, recall>=0.90). Refuted: flattop_pw clears 30/30 exact disconnected Ising partitions and Ising F1>=0.9995 but hits the exact T_eff=237 power barrier on sticky HMM 2D MRF (r_min=0.311>2*r_X); circular_shift collapses on disjoint_4x via birthday-paradox shift collisions.",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1442,6 +1454,12 @@
       "id": "exp:EXP-007i",
       "type": "Experiment",
       "label": "EXP-007i C4-comp screen & centered D4+exchange scattering",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-001f",
+      "type": "Experiment",
+      "label": "EXP-001f multi-lag HAC and circular-shift FWER recovery",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -2253,6 +2271,26 @@
       "evidence": "58/58 multi-rule bystander immunity and zero-truncation census: Critters 9/9 (5/9 pairs) vs reversible counterexample c4comp_1_1_0_3 2/6 (0/6 pairs, open 1-cell photon radiation) and Life/HighLife 1/45 (0/45 pairs).",
       "confidence": 1.0,
       "source_ref": "results/EXP-007i/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-001f",
+      "target": "hyp:H043a",
+      "type": "Supports",
+      "evidence": "Politis-White flat-top HAC (3/120=0.025; 0/30 noisy HMM) and circular-shift Westfall-Young (4/120=0.033; 1/30 noisy HMM) beat legacy lag-1 Bartlett (30/30=1.000, 54.5 FPs/run).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-001f/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-001f",
+      "target": "hyp:H043b",
+      "type": "Contradicts",
+      "evidence": "flattop_pw clears 30/30 exact disconnected partitions and Ising F1>=0.9995, but fails connected_gauss_hmm_2d via exact T_eff=237 power barrier (r_min=0.311>2*r_X); circular_shift collapses on disjoint_4x via shift collisions.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-001f/summary.json",
       "date": "2026-12-24",
       "epistemic_status": "OBSERVED"
     }

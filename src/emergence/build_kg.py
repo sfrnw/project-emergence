@@ -548,4 +548,16 @@ if __name__ == "__main__":
                          "evidence": evidence, "confidence": 1.0,
                          "source_ref": "results/EXP-007i/summary.json",
                          "date": TODAY, "epistemic_status": "OBSERVED"})
+    s1_nodes.append({"id": "exp:EXP-001f", "type": "Experiment",
+                     "label": "EXP-001f multi-lag HAC and circular-shift FWER recovery", "epistemic_status": "OBSERVED"})
+    for source, target, relation, evidence in [
+        ("exp:EXP-001f", "hyp:H043a", "Supports",
+         "Politis-White flat-top HAC (3/120=0.025; 0/30 noisy HMM) and circular-shift Westfall-Young (4/120=0.033; 1/30 noisy HMM) beat legacy lag-1 Bartlett (30/30=1.000, 54.5 FPs/run)."),
+        ("exp:EXP-001f", "hyp:H043b", "Contradicts",
+         "flattop_pw clears 30/30 exact disconnected partitions and Ising F1>=0.9995, but fails connected_gauss_hmm_2d via exact T_eff=237 power barrier (r_min=0.311>2*r_X); circular_shift collapses on disjoint_4x via shift collisions."),
+    ]:
+        s1_edges.append({"source": source, "target": target, "type": relation,
+                         "evidence": evidence, "confidence": 1.0,
+                         "source_ref": "results/EXP-001f/summary.json",
+                         "date": TODAY, "epistemic_status": "OBSERVED"})
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

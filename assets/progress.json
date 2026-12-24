@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 18,
-    "experiments": 41,
-    "tests_passed": 106,
+    "sessions": 19,
+    "experiments": 42,
+    "tests_passed": 109,
     "verified_papers": 45,
-    "refuted_hypotheses": 26,
+    "refuted_hypotheses": 27,
     "proved_theorems": 2,
-    "role6_audits": 18,
-    "kg_nodes": 210
+    "role6_audits": 19,
+    "kg_nodes": 213
   },
   "checks": [
     {
@@ -40,8 +40,8 @@
       "goal": "Build a valid distance function purely from bit correlations\u2014no coordinates given.",
       "level": 3,
       "verdict": "SCOPED LEMMA",
-      "note": "FWER passes iid and AR(1) null checks but fails a noisy HMM check.",
-      "status": "The fair-bit pseudometric lemma holds on a common law. EXP-001e replaced forced MST edges with abstention-capable Bartlett precision and Ising logistic Wald tests (iid FWER 0.050, AR(1) 0.033, 20/20 disjoint grids, strong FWER 0.062-0.094 at beta=0.30), but Role 6 showed lag-1 Bartlett fails on multi-lag noisy HMM nulls (10/10 FWER); METRIC remains 3/4."
+      "note": "Multi-lag HAC (0/30) & circular shift (1/30) fix noisy HMM nulls; sub-c_T & T_eff bounds mapped.",
+      "status": "The fair-bit pseudometric lemma holds on a common law. EXP-001f resolved Session 13's noisy-HMM FWER collapse (H043a OBSERVED: Politis-White flat-top HAC 3/120=0.025, 0/30 noisy HMM; circular-shift 4/120=0.033, 1/30 vs legacy 30/30=1.000) with 30/30 exact disconnected Ising partitions and F1>=0.9995, while H043b REFUTED exposed the exact T_eff power barrier on sticky HMM 2D MRFs, shift-collision collapse in circular-shift, and sub-c_T sticky-tail FWER breaks; METRIC remains 3/4."
     },
     {
       "name": "SPACE",

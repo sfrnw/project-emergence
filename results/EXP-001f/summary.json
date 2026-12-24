@@ -1,0 +1,82 @@
+{
+  "experiment": "EXP-001f",
+  "elapsed_seconds": 291.7,
+  "n_trials_total": 210,
+  "legacy_noisy_hmm_fwer": 1.0,
+  "legacy_positive_control_ok": true,
+  "estimators": {
+    "bartlett_lag1_legacy": {
+      "per_null_fwer": {
+        "null_iid": 0.03333333333333333,
+        "null_ar1_phi70": 0.06666666666666667,
+        "null_ar2_osc": 0.0,
+        "null_noisy_hmm": 1.0
+      },
+      "pooled_null_fwer": 0.275,
+      "H043a_each_null_ok": false,
+      "H043a_pooled_null_ok": false,
+      "H043a_pass": false,
+      "H043b_disjoint_ok": true,
+      "H043b_connected_ising_ok": true,
+      "H043b_connected_gauss_hmm_ok": false,
+      "connected_gauss_hmm_metrics": {
+        "mean_edge_f1": 0.5731965468758342,
+        "mean_recall": 0.481547619047619,
+        "mean_geodesic_spearman": 0.2249075754710899,
+        "mean_fp": 22.0,
+        "mean_two_hop_fp": 2.8666666666666667
+      },
+      "H043b_pass": false
+    },
+    "flattop_pw_precision_bonf": {
+      "per_null_fwer": {
+        "null_iid": 0.03333333333333333,
+        "null_ar1_phi70": 0.06666666666666667,
+        "null_ar2_osc": 0.0,
+        "null_noisy_hmm": 0.0
+      },
+      "pooled_null_fwer": 0.025,
+      "H043a_each_null_ok": true,
+      "H043a_pooled_null_ok": true,
+      "H043a_pass": true,
+      "H043b_disjoint_ok": true,
+      "H043b_connected_ising_ok": true,
+      "H043b_connected_gauss_hmm_ok": false,
+      "connected_gauss_hmm_metrics": {
+        "mean_edge_f1": 0.002359882005899705,
+        "mean_recall": 0.0011904761904761904,
+        "mean_geodesic_spearman": 0.0,
+        "mean_fp": 0.0,
+        "mean_two_hop_fp": 0.0
+      },
+      "H043b_pass": false
+    },
+    "circular_shift_precision_fwer": {
+      "per_null_fwer": {
+        "null_iid": 0.03333333333333333,
+        "null_ar1_phi70": 0.06666666666666667,
+        "null_ar2_osc": 0.0,
+        "null_noisy_hmm": 0.03333333333333333
+      },
+      "pooled_null_fwer": 0.03333333333333333,
+      "H043a_each_null_ok": true,
+      "H043a_pooled_null_ok": true,
+      "H043a_pass": true,
+      "H043b_disjoint_ok": false,
+      "H043b_connected_ising_ok": false,
+      "H043b_connected_gauss_hmm_ok": false,
+      "connected_gauss_hmm_metrics": {
+        "mean_edge_f1": 0.05851151995831995,
+        "mean_recall": 0.030357142857142857,
+        "mean_geodesic_spearman": 0.0,
+        "mean_fp": 0.06666666666666667,
+        "mean_two_hop_fp": 0.0
+      },
+      "H043b_pass": false
+    }
+  },
+  "hypotheses": {
+    "H043a_any_new_pass": true,
+    "H043b_any_new_pass": false
+  }
+}
