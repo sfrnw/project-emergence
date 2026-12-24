@@ -602,6 +602,7 @@ if __name__ == "__main__":
         ("EXP-008n", "Paired short and long histories from identical local states"),
         ("EXP-008o", "Curvature refresh with frozen information"),
         ("EXP-008p", "Exact conditional stability and single-edge interventions"),
+        ("EXP-008r", "Factorial intervention on exchanged drives"),
         ("EXP-008q", "Withdrawal of a one-step pulse in a selected network"),
     ]:
         s1_nodes.append({"id": "exp:" + experiment, "type": "Experiment",
@@ -613,4 +614,16 @@ if __name__ == "__main__":
                                  "evidence": h["title"], "confidence": 1.0,
                                  "source_ref": f"results/{experiment}/summary.json",
                                  "date": TODAY, "epistemic_status": "DERIVED" if h["id"] == "H051a" else "OBSERVED"})
+    for child, parent, reason in [
+        ("n", "m", "Local weights and priorities at epoch 80"),
+        ("o", "n", "Frozen long-history MI and first-step controls"),
+        ("p", "o", "Terminal dynamic graphs and weights"),
+        ("q", "p", "Selection of the four witnesses on seed 4"),
+        ("r", "q", "Two coefficient arrays and exact control paths"),
+    ]:
+        s1_edges.append({"source": "exp:EXP-008"+child, "target": "exp:EXP-008"+parent,
+                         "type": "Depends on", "evidence": reason,
+                         "source_ref": f"experiments/EXP-008{child}/SPECIFICATION.md",
+                         "verifier": f"reports/verification/check_008{child}.py",
+                         "confidence": 1.0, "date": TODAY, "epistemic_status": "OBSERVED"})
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

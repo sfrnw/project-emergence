@@ -79,6 +79,8 @@ def build_dashboard() -> Path:
         "massCurve": mass_curve(),
         "backbones": backbone_panel(),
         "pulse": _load("results/EXP-008q/paths.json"),
+        "factorial": {f"{i:03b}": [row["path"] for row in _load(
+            f"results/EXP-008r/arm_{i:03b}.json")] for i in range(8)},
         "hypotheses": hyps,
         "kg_counts": {"nodes": kg.get("node_count", 0), "edges": kg.get("edge_count", 0)},
         "exp003b": s3b.get("summary", []),
@@ -283,14 +285,20 @@ def build_dashboard() -> Path:
   </section>
 
   <section class="panel explorer">
-    <h3>EXP-008q · One pulse, two outcomes</h3>
+    <h3>EXP-008q / r · Which update keeps the new neighbor?</h3>
     <p>Vertex 47 can trade neighbor 14 for 41. Apply a one-step change to a single drive, then remove it.
-    Both rows start with the same network and measurements. Only the second row lets curvature respond to the new links.</p>
+    All rows start with the same network and measurements. Compare fixed and fully refreshed curvature with a choice of which drives to refresh.</p>
     <label>Pulse <select id="pulseCase" onchange="renderPulse()">
       <option value="0">14–27 · +1%</option><option value="1">14–47 · −1%</option>
       <option value="2">22–41 · −1%</option><option value="3">41–47 · +1%</option>
       <option value="4">No pulse</option><option value="5">41–47 · −1% (directed only)</option>
     </select></label>
+    <fieldset style="border:0;padding:12px 0">
+      <legend>Refresh after the pulse</legend>
+      <label><input id="removed" type="checkbox" onchange="renderPulse()"> Removed link 14–47</label>
+      <label><input id="added" type="checkbox" checked onchange="renderPulse()"> Added link 41–47</label>
+      <label><input id="others" type="checkbox" onchange="renderPulse()"> Other 31 drives</label>
+    </fieldset>
     <div style="overflow-x:auto">
       <table aria-label="Which of the two links is present at each step?">
         <thead><tr><th>Curvature</th><th>Start</th><th>Pulse</th><th>Step 2</th><th>Step 3</th><th>Stable link</th></tr></thead>
@@ -299,7 +307,8 @@ def build_dashboard() -> Path:
     </div>
     <p>A dash marks steps after the stability proof stopped the calculation. The stable link follows from exact arithmetic with fixed measurements.
     All four active pulses were selected for causing the same switch in one network.
-    <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session28_technical.md">Proof and controls</a></p>
+    <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session29_technical.md">Evidence and limits</a> ·
+    <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/verification/replay_switch.py">Replay six experiments</a></p>
   </section>
   <section class="panel explorer">
     <h3>EXP-008m · Which neighbors stay together?</h3>
@@ -440,9 +449,10 @@ function copyPrompt() {{
 
 function renderPulse() {{
   const pulse = document.getElementById('pulseCase').value;
-  document.getElementById('pulseRows').innerHTML = ['F','D'].map(arm => {{
-    const path = DATA.pulse[arm+pulse];
-    const label = arm === 'F' ? 'Fixed' : 'Recomputed';
+  const mask = ['removed','added','others'].map(id => document.getElementById(id).checked ? 1 : 0).join('');
+  const rows = [['Fixed', DATA.pulse['F'+pulse]], ['Full refresh', DATA.pulse['D'+pulse]],
+                ['Your selection', DATA.factorial[mask][pulse]]];
+  document.getElementById('pulseRows').innerHTML = rows.map(([label,path]) => {{
     const cells = [path[0], path[1], path[2], path[3], path[path.length-1]].map(g =>
       g === undefined ? '<td>—</td>' :
         `<td style="color:var(--${{g ? 'amber':'cyan'}})">47–${{g ? 41:14}}</td>`

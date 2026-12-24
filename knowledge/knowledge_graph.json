@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24T08:15:35.384766+00:00",
-  "node_count": 240,
-  "edge_count": 101,
+  "generated_utc": "2026-12-24T13:58:45.956090+00:00",
+  "node_count": 243,
+  "edge_count": 108,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1493,6 +1493,18 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H053a",
+      "type": "Hypothesis",
+      "label": "H053a: Exact replay matches both anchor arms and all controls on the selected network.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H053b",
+      "type": "Hypothesis",
+      "label": "H053b: Refreshing the exchanged pair suffices for the selected switch. Without both updates the other 31 drives alone fail to preserve it. Either single exchange update also suffices.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1616,6 +1628,12 @@
       "id": "exp:EXP-008p",
       "type": "Experiment",
       "label": "EXP-008p Exact conditional stability and single-edge interventions",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-008r",
+      "type": "Experiment",
+      "label": "EXP-008r Factorial intervention on exchanged drives",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -2617,6 +2635,26 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "source": "exp:EXP-008r",
+      "target": "hyp:H053a",
+      "type": "Supports",
+      "evidence": "Exact replay matches both anchor arms and all controls on the selected network.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008r/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008r",
+      "target": "hyp:H053b",
+      "type": "Supports",
+      "evidence": "Refreshing the exchanged pair suffices for the selected switch. Without both updates the other 31 drives alone fail to preserve it. Either single exchange update also suffices.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008r/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "source": "exp:EXP-008q",
       "target": "hyp:H052a",
       "type": "Supports",
@@ -2633,6 +2671,61 @@
       "evidence": "Recomputed curvature maintains the same selected switch after withdrawal of all four pulses under exact conditional dynamics.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008q/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008n",
+      "target": "exp:EXP-008m",
+      "type": "Depends on",
+      "evidence": "Local weights and priorities at epoch 80",
+      "source_ref": "experiments/EXP-008n/SPECIFICATION.md",
+      "verifier": "reports/verification/check_008n.py",
+      "confidence": 1.0,
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008o",
+      "target": "exp:EXP-008n",
+      "type": "Depends on",
+      "evidence": "Frozen long-history MI and first-step controls",
+      "source_ref": "experiments/EXP-008o/SPECIFICATION.md",
+      "verifier": "reports/verification/check_008o.py",
+      "confidence": 1.0,
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008p",
+      "target": "exp:EXP-008o",
+      "type": "Depends on",
+      "evidence": "Terminal dynamic graphs and weights",
+      "source_ref": "experiments/EXP-008p/SPECIFICATION.md",
+      "verifier": "reports/verification/check_008p.py",
+      "confidence": 1.0,
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008q",
+      "target": "exp:EXP-008p",
+      "type": "Depends on",
+      "evidence": "Selection of the four witnesses on seed 4",
+      "source_ref": "experiments/EXP-008q/SPECIFICATION.md",
+      "verifier": "reports/verification/check_008q.py",
+      "confidence": 1.0,
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008r",
+      "target": "exp:EXP-008q",
+      "type": "Depends on",
+      "evidence": "Two coefficient arrays and exact control paths",
+      "source_ref": "experiments/EXP-008r/SPECIFICATION.md",
+      "verifier": "reports/verification/check_008r.py",
+      "confidence": 1.0,
       "date": "2026-12-24",
       "epistemic_status": "OBSERVED"
     }

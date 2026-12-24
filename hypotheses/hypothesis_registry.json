@@ -1,6 +1,6 @@
 {
   "schema_version": "1.3",
-  "updated_utc": "2026-12-24T08:15:34+00:00",
+  "updated_utc": "2026-12-24T13:58:30+00:00",
   "hypotheses": [
     {
       "id": "H001",
@@ -1106,6 +1106,28 @@
       "id": "H052b",
       "title": "Recomputed curvature maintains the same selected switch after withdrawal of all four pulses under exact conditional dynamics.",
       "experiment": "EXP-008q",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03"
+      ]
+    },
+    {
+      "id": "H053a",
+      "title": "Exact replay matches both anchor arms and all controls on the selected network.",
+      "experiment": "EXP-008r",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03"
+      ]
+    },
+    {
+      "id": "H053b",
+      "title": "Refreshing the exchanged pair suffices for the selected switch. Without both updates the other 31 drives alone fail to preserve it. Either single exchange update also suffices.",
+      "experiment": "EXP-008r",
       "status": "accepted",
       "epistemic_tag": "OBSERVED",
       "linked_rqs": [
