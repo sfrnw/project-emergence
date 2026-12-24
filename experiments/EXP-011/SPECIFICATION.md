@@ -4,7 +4,7 @@ Session 34, RQ02/RQ08/RQ15. Replication and stress test of a published positive 
 
 ## Why this experiment
 
-EXP-008v produced connected persistent graphs that look random. The literature contains a coordinate-free model reported to produce a circle. [Kelly, Trugenberger and Biancalana (2021)](https://arxiv.org/abs/2008.11779) sample cubic graphs with weight exp(-beta A), where A is minus the total Ollivier curvature, under the condition that cycles of length at most five share at most one edge. They report that all low-action states are prisms or Mobius ladders, 100 runs at each even N from 20 to 50 without exception, and prove the circle limit for girth at least 4. They leave unexplained why the two types alternate with N. We read Sections 1 to 3 and Appendix B in full text. We have not seen their code.
+EXP-008v produced connected persistent graphs that look random. The literature contains a coordinate-free model reported to produce a circle. [Kelly, Trugenberger and Biancalana (2021)](https://arxiv.org/abs/2008.11779) sample cubic graphs with weight exp(-beta A), where A is minus the total Ollivier curvature, under the condition that cycles of length at most five share at most one edge. They report that all low-action states are prisms or Mobius ladders, 100 runs at each even N from 20 to 50 without exception, and prove the circle limit for girth at least 4. They leave unexplained why the two types alternate with N. We read Sections 2.1, 3.1 and the statements of Lemma 17 and Theorem 19 in full text and searched the rest. The paper does not describe the starting graphs. We have not seen their code.
 
 ## Predictions from theory
 
