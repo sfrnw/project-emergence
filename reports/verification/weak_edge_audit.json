@@ -1,0 +1,506 @@
+{
+  "cap": 0.2125,
+  "strong_threshold": 0.10625,
+  "weak_threshold": 0.01,
+  "focal_edges": {
+    "14-47": {
+      "start": 0.00019854694037072288,
+      "after_pulse": 0.00019787226305997306,
+      "after_sham": 0.00019854694037072288,
+      "max_after_fresh_update": 0.02545427875621527,
+      "start_over_cap": 0.0009343385429210489
+    },
+    "41-47": {
+      "start": 0.00019816781956284734,
+      "after_pulse": 0.00019816781956284732,
+      "after_sham": 0.00019816781956284732,
+      "max_after_fresh_update": 0.07250940875887402,
+      "start_over_cap": 0.0009325544450016345
+    },
+    "14-27": {
+      "start": 0.21249999999999997,
+      "after_pulse": 0.21249999999999997,
+      "after_sham": 0.21249999999999997,
+      "max_after_fresh_update": 0.21249999999999997,
+      "start_over_cap": 0.9999999999999999
+    }
+  },
+  "archives": {
+    "EXP-008m local": [
+      {
+        "seed": 0,
+        "selected": 166,
+        "below_weak": 32,
+        "strong": 38,
+        "strong_selected": 38,
+        "strong_retained": 0.6842105263157895,
+        "selected_retained": 0.28313253012048195,
+        "largest_strong_component": 5,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 1,
+        "selected": 172,
+        "below_weak": 35,
+        "strong": 40,
+        "strong_selected": 40,
+        "strong_retained": 0.625,
+        "selected_retained": 0.23837209302325582,
+        "largest_strong_component": 7,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 2,
+        "selected": 165,
+        "below_weak": 31,
+        "strong": 36,
+        "strong_selected": 36,
+        "strong_retained": 0.6666666666666666,
+        "selected_retained": 0.26666666666666666,
+        "largest_strong_component": 6,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 3,
+        "selected": 170,
+        "below_weak": 33,
+        "strong": 40,
+        "strong_selected": 40,
+        "strong_retained": 0.65,
+        "selected_retained": 0.2647058823529412,
+        "largest_strong_component": 9,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 4,
+        "selected": 170,
+        "below_weak": 27,
+        "strong": 36,
+        "strong_selected": 36,
+        "strong_retained": 0.5833333333333334,
+        "selected_retained": 0.2647058823529412,
+        "largest_strong_component": 5,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 5,
+        "selected": 168,
+        "below_weak": 34,
+        "strong": 36,
+        "strong_selected": 36,
+        "strong_retained": 0.6388888888888888,
+        "selected_retained": 0.24404761904761904,
+        "largest_strong_component": 6,
+        "largest_selected_component": 64
+      }
+    ],
+    "EXP-008m global": [
+      {
+        "seed": 0,
+        "selected": 192,
+        "below_weak": 52,
+        "strong": 39,
+        "strong_selected": 39,
+        "strong_retained": 0.717948717948718,
+        "selected_retained": 0.3020833333333333,
+        "largest_strong_component": 7,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 1,
+        "selected": 192,
+        "below_weak": 38,
+        "strong": 38,
+        "strong_selected": 38,
+        "strong_retained": 0.6578947368421053,
+        "selected_retained": 0.296875,
+        "largest_strong_component": 5,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 2,
+        "selected": 192,
+        "below_weak": 52,
+        "strong": 39,
+        "strong_selected": 39,
+        "strong_retained": 0.5897435897435898,
+        "selected_retained": 0.3020833333333333,
+        "largest_strong_component": 11,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 3,
+        "selected": 192,
+        "below_weak": 28,
+        "strong": 41,
+        "strong_selected": 41,
+        "strong_retained": 0.6829268292682927,
+        "selected_retained": 0.3229166666666667,
+        "largest_strong_component": 14,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 4,
+        "selected": 192,
+        "below_weak": 32,
+        "strong": 37,
+        "strong_selected": 37,
+        "strong_retained": 0.6756756756756757,
+        "selected_retained": 0.2864583333333333,
+        "largest_strong_component": 9,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 5,
+        "selected": 192,
+        "below_weak": 42,
+        "strong": 38,
+        "strong_selected": 38,
+        "strong_retained": 0.7105263157894737,
+        "selected_retained": 0.296875,
+        "largest_strong_component": 9,
+        "largest_selected_component": 64
+      }
+    ],
+    "EXP-008m matched": [
+      {
+        "seed": 0,
+        "selected": 166,
+        "below_weak": 20,
+        "strong": 40,
+        "strong_selected": 40,
+        "strong_retained": 0.65,
+        "selected_retained": 0.24096385542168675,
+        "largest_strong_component": 8,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 1,
+        "selected": 172,
+        "below_weak": 20,
+        "strong": 39,
+        "strong_selected": 39,
+        "strong_retained": 0.7435897435897436,
+        "selected_retained": 0.2558139534883721,
+        "largest_strong_component": 9,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 2,
+        "selected": 165,
+        "below_weak": 35,
+        "strong": 35,
+        "strong_selected": 35,
+        "strong_retained": 0.6857142857142857,
+        "selected_retained": 0.28484848484848485,
+        "largest_strong_component": 4,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 3,
+        "selected": 170,
+        "below_weak": 38,
+        "strong": 36,
+        "strong_selected": 36,
+        "strong_retained": 0.6388888888888888,
+        "selected_retained": 0.2647058823529412,
+        "largest_strong_component": 9,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 4,
+        "selected": 170,
+        "below_weak": 17,
+        "strong": 39,
+        "strong_selected": 39,
+        "strong_retained": 0.6153846153846154,
+        "selected_retained": 0.27647058823529413,
+        "largest_strong_component": 13,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 5,
+        "selected": 168,
+        "below_weak": 25,
+        "strong": 42,
+        "strong_selected": 42,
+        "strong_retained": 0.6190476190476191,
+        "selected_retained": 0.30357142857142855,
+        "largest_strong_component": 9,
+        "largest_selected_component": 64
+      }
+    ],
+    "EXP-008n short": [
+      {
+        "seed": 0,
+        "selected": 167,
+        "below_weak": 31,
+        "strong": 42,
+        "strong_selected": 42,
+        "strong_retained": 0.7142857142857143,
+        "selected_retained": 0.2934131736526946,
+        "largest_strong_component": 9,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 1,
+        "selected": 162,
+        "below_weak": 35,
+        "strong": 36,
+        "strong_selected": 36,
+        "strong_retained": 0.75,
+        "selected_retained": 0.2839506172839506,
+        "largest_strong_component": 5,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 2,
+        "selected": 172,
+        "below_weak": 37,
+        "strong": 32,
+        "strong_selected": 32,
+        "strong_retained": 0.75,
+        "selected_retained": 0.25,
+        "largest_strong_component": 5,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 3,
+        "selected": 164,
+        "below_weak": 35,
+        "strong": 41,
+        "strong_selected": 41,
+        "strong_retained": 0.6585365853658537,
+        "selected_retained": 0.27439024390243905,
+        "largest_strong_component": 7,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 4,
+        "selected": 161,
+        "below_weak": 33,
+        "strong": 39,
+        "strong_selected": 39,
+        "strong_retained": 0.6666666666666666,
+        "selected_retained": 0.2732919254658385,
+        "largest_strong_component": 5,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 5,
+        "selected": 169,
+        "below_weak": 38,
+        "strong": 36,
+        "strong_selected": 36,
+        "strong_retained": 0.5555555555555556,
+        "selected_retained": 0.28994082840236685,
+        "largest_strong_component": 6,
+        "largest_selected_component": 64
+      }
+    ],
+    "EXP-008n long": [
+      {
+        "seed": 0,
+        "selected": 168,
+        "below_weak": 130,
+        "strong": 37,
+        "strong_selected": 37,
+        "strong_retained": 1.0,
+        "selected_retained": 0.34523809523809523,
+        "largest_strong_component": 8,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 1,
+        "selected": 168,
+        "below_weak": 132,
+        "strong": 36,
+        "strong_selected": 36,
+        "strong_retained": 0.9722222222222222,
+        "selected_retained": 0.30952380952380953,
+        "largest_strong_component": 5,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 2,
+        "selected": 166,
+        "below_weak": 128,
+        "strong": 37,
+        "strong_selected": 37,
+        "strong_retained": 0.9459459459459459,
+        "selected_retained": 0.3253012048192771,
+        "largest_strong_component": 7,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 3,
+        "selected": 167,
+        "below_weak": 130,
+        "strong": 37,
+        "strong_selected": 37,
+        "strong_retained": 0.972972972972973,
+        "selected_retained": 0.31137724550898205,
+        "largest_strong_component": 5,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 4,
+        "selected": 166,
+        "below_weak": 130,
+        "strong": 36,
+        "strong_selected": 36,
+        "strong_retained": 1.0,
+        "selected_retained": 0.3373493975903614,
+        "largest_strong_component": 5,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 5,
+        "selected": 169,
+        "below_weak": 134,
+        "strong": 35,
+        "strong_selected": 35,
+        "strong_retained": 0.9714285714285714,
+        "selected_retained": 0.2958579881656805,
+        "largest_strong_component": 4,
+        "largest_selected_component": 64
+      }
+    ],
+    "EXP-008o curvature refreshed": [
+      {
+        "seed": 0,
+        "selected": 173,
+        "below_weak": 105,
+        "strong": 41,
+        "strong_selected": 41,
+        "strong_retained": 1.0,
+        "selected_retained": 1.0,
+        "largest_strong_component": 9,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 1,
+        "selected": 170,
+        "below_weak": 118,
+        "strong": 39,
+        "strong_selected": 39,
+        "strong_retained": 1.0,
+        "selected_retained": 1.0,
+        "largest_strong_component": 5,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 2,
+        "selected": 172,
+        "below_weak": 109,
+        "strong": 37,
+        "strong_selected": 37,
+        "strong_retained": 1.0,
+        "selected_retained": 1.0,
+        "largest_strong_component": 9,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 3,
+        "selected": 167,
+        "below_weak": 111,
+        "strong": 38,
+        "strong_selected": 38,
+        "strong_retained": 1.0,
+        "selected_retained": 1.0,
+        "largest_strong_component": 5,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 4,
+        "selected": 170,
+        "below_weak": 115,
+        "strong": 37,
+        "strong_selected": 37,
+        "strong_retained": 1.0,
+        "selected_retained": 1.0,
+        "largest_strong_component": 8,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 5,
+        "selected": 170,
+        "below_weak": 110,
+        "strong": 37,
+        "strong_selected": 37,
+        "strong_retained": 1.0,
+        "selected_retained": 1.0,
+        "largest_strong_component": 5,
+        "largest_selected_component": 64
+      }
+    ],
+    "EXP-008o curvature fixed": [
+      {
+        "seed": 0,
+        "selected": 172,
+        "below_weak": 109,
+        "strong": 39,
+        "strong_selected": 39,
+        "strong_retained": 1.0,
+        "selected_retained": 1.0,
+        "largest_strong_component": 9,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 1,
+        "selected": 166,
+        "below_weak": 116,
+        "strong": 38,
+        "strong_selected": 38,
+        "strong_retained": 1.0,
+        "selected_retained": 1.0,
+        "largest_strong_component": 5,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 2,
+        "selected": 170,
+        "below_weak": 108,
+        "strong": 39,
+        "strong_selected": 39,
+        "strong_retained": 1.0,
+        "selected_retained": 1.0,
+        "largest_strong_component": 9,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 3,
+        "selected": 162,
+        "below_weak": 101,
+        "strong": 38,
+        "strong_selected": 38,
+        "strong_retained": 1.0,
+        "selected_retained": 1.0,
+        "largest_strong_component": 5,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 4,
+        "selected": 166,
+        "below_weak": 107,
+        "strong": 40,
+        "strong_selected": 40,
+        "strong_retained": 1.0,
+        "selected_retained": 1.0,
+        "largest_strong_component": 8,
+        "largest_selected_component": 64
+      },
+      {
+        "seed": 5,
+        "selected": 168,
+        "below_weak": 112,
+        "strong": 38,
+        "strong_selected": 38,
+        "strong_retained": 1.0,
+        "selected_retained": 1.0,
+        "largest_strong_component": 7,
+        "largest_selected_component": 64
+      }
+    ]
+  }
+}
