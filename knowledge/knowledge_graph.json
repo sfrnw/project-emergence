@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24T03:24:09.368733+00:00",
-  "node_count": 222,
-  "edge_count": 89,
+  "generated_utc": "2026-12-24T07:55:04.995651+00:00",
+  "node_count": 225,
+  "edge_count": 91,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1421,6 +1421,18 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H047a",
+      "type": "Hypothesis",
+      "label": "H047a: Phase-preserving periods 4,2,2,4,4 recovered with zero raw detections in 120 nulls and 58/58 bystanders intact.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H047b",
+      "type": "Hypothesis",
+      "label": "H047b: Full-window detectors agree on 900 placements across five rules. All 161 symmetry classes preserve outcomes and pass the registered channel gates.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1514,6 +1526,12 @@
       "id": "exp:EXP-007k",
       "type": "Experiment",
       "label": "EXP-007k H=192 2c-wrap-free & full-parity kinematic radiation-channel test",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-007l",
+      "type": "Experiment",
+      "label": "EXP-007l Collision-relative orbit persistence on five periodic lattices",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -2405,6 +2423,26 @@
       "evidence": "All 3 physical gates passed 100% on 192x192 (Critters 9/9 any, 5/9 pairs, 0/9 photons; c4comp_1_0_0_3 4/4 photons, 0 head-on; c4comp_1_1_0_3 6/6 photons, 2 head-on; Life/HighLife 71 exact classes, 0/71 pairs; 0/161 unique-class disagreements), but failed g4 on 1/844 ordered placement (conway_life (90,3,1) t_birth=58 methuselah glider accepted by Classifier 1 without a t=56 precursor check).",
       "confidence": 1.0,
       "source_ref": "results/EXP-007k/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-007l",
+      "target": "hyp:H047a",
+      "type": "Supports",
+      "evidence": "Phase-preserving periods 4,2,2,4,4 recovered with zero raw detections in 120 nulls and 58/58 bystanders intact.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-007l/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-007l",
+      "target": "hyp:H047b",
+      "type": "Supports",
+      "evidence": "Full-window detectors agree on 900 placements across five rules. All 161 symmetry classes preserve outcomes and pass the registered channel gates.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-007l/summary.json",
       "date": "2026-12-24",
       "epistemic_status": "OBSERVED"
     }

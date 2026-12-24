@@ -596,4 +596,16 @@ if __name__ == "__main__":
                          "evidence": evidence, "confidence": 1.0,
                          "source_ref": "results/EXP-007k/summary.json",
                          "date": TODAY, "epistemic_status": "OBSERVED"})
+    for experiment, label in [
+        ("EXP-007l", "Collision-relative orbit persistence on five periodic lattices"),
+    ]:
+        s1_nodes.append({"id": "exp:" + experiment, "type": "Experiment",
+                         "label": experiment + " " + label, "epistemic_status": "OBSERVED"})
+        for h in registry["hypotheses"]:
+            if h.get("experiment") == experiment:
+                s1_edges.append({"source": "exp:" + experiment, "target": "hyp:" + h["id"],
+                                 "type": "Supports" if h["status"] == "accepted" else "Contradicts",
+                                 "evidence": h["title"], "confidence": 1.0,
+                                 "source_ref": f"results/{experiment}/summary.json",
+                                 "date": TODAY, "epistemic_status": "OBSERVED"})
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)
