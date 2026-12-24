@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 19,
-    "experiments": 42,
-    "tests_passed": 109,
+    "sessions": 20,
+    "experiments": 43,
+    "tests_passed": 112,
     "verified_papers": 45,
     "refuted_hypotheses": 27,
     "proved_theorems": 2,
-    "role6_audits": 19,
-    "kg_nodes": 213
+    "role6_audits": 20,
+    "kg_nodes": 216
   },
   "checks": [
     {
@@ -78,10 +78,10 @@
     {
       "name": "SCALE",
       "goal": "Confirm cross-substrate critical universality & bounded-observer effective laws.",
-      "level": 1,
-      "verdict": "PARTIAL",
-      "note": "The registered majority slope missed its target.",
-      "status": "Finite-size Binder statistics are informative. A different susceptibility slope was selected after observing the results. Five of thirty regenerated chains fell below the effective sample threshold."
+      "level": 2,
+      "verdict": "HELD (CAPPED)",
+      "note": "EXP-006d passes 160/160 Teff>=80 & separates 3 2D-Ising rules from Mean-Field; capped at 2/4.",
+      "status": "EXP-006d (H044a/H044b OBSERVED, audited by Role 6) passed all 7 pre-registered gates with 160/160 chains clearing first-zero Sokal T_eff>=80 (min 137.3, verified conservatively against Sokal c=5): 2D Wolff (g/nu=1.754, U4=0.6119), 2D Glauber (1.725, 0.6113), and non-equilibrium 2D Noisy Majority at numerical q_c=0.0750 (1.789, 0.6167) collapsed cleanly while separating from disordered Ising (-0.016, -0.0101) and exact-Z_N-verified critical Mean-Field Curie-Weiss (1.020, 0.2800). Historical EXP-006c miss preserved; SCALE is hard-capped at 2/4 on supplied lattices/complete graphs."
     },
     {
       "name": "REALITY",

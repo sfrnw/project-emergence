@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24T02:21:21.116210+00:00",
-  "node_count": 213,
-  "edge_count": 83,
+  "generated_utc": "2026-12-24T02:43:29.576048+00:00",
+  "node_count": 216,
+  "edge_count": 85,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1385,6 +1385,18 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H044a",
+      "type": "Hypothesis",
+      "label": "H044a: Pre-registered cross-substrate 2D Ising universality collapse with 100% first-zero Sokal T_eff>=80 across 3 distinct microscopic dynamics (2D Wolff, local 2D Glauber, non-equilibrium 2D Noisy Majority at numerical q_c=0.0750). Passed all gates (160/160 chains min T_eff=137.3; g/nu_full=1.754, 1.725, 1.789; U4(40)=0.6119, 0.6113, 0.6167, spread 0.0054). Scoped to supplied periodic 2D tori.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H044b",
+      "type": "Hypothesis",
+      "label": "H044b: Clean non-overlapping 95% CI universality separation of the 3 2D Ising-class dynamics from disordered 2D Ising (beta=0.30) and critical Mean-Field Curie-Weiss (beta_c=1.0). Passed all gates (disordered g/nu=-0.016, U4=-0.0101; Curie-Weiss g/nu=1.020, b/nu=0.493, U4=0.2800 matching exact analytical Z_N benchmarks). Promoted Stage 6 SCALE 1/4 -> 2/4 (hard-capped at 2/4 on supplied geometries).",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1460,6 +1472,12 @@
       "id": "exp:EXP-001f",
       "type": "Experiment",
       "label": "EXP-001f multi-lag HAC and circular-shift FWER recovery",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-006d",
+      "type": "Experiment",
+      "label": "EXP-006d cross-substrate 2D Ising universality & Curie-Weiss separation",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -2291,6 +2309,26 @@
       "evidence": "flattop_pw clears 30/30 exact disconnected partitions and Ising F1>=0.9995, but fails connected_gauss_hmm_2d via exact T_eff=237 power barrier (r_min=0.311>2*r_X); circular_shift collapses on disjoint_4x via shift collisions.",
       "confidence": 1.0,
       "source_ref": "results/EXP-001f/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-006d",
+      "target": "hyp:H044a",
+      "type": "Supports",
+      "evidence": "160/160 chains cleared first-zero Sokal T_eff>=80 (min 137.3); Wolff (1.754), Glauber (1.725), and Noisy Majority (1.789) collapsed to U4(40)=0.6113-0.6167 (spread 0.0054).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-006d/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-006d",
+      "target": "hyp:H044b",
+      "type": "Supports",
+      "evidence": "Clean non-overlapping 95% CI separation from disordered 2D Ising (-0.016, U4=-0.0101) and exact-Z_N-verified critical Mean-Field Curie-Weiss (1.020, U4=0.2800). Stage 6 SCALE -> 2/4 (capped).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-006d/summary.json",
       "date": "2026-12-24",
       "epistemic_status": "OBSERVED"
     }

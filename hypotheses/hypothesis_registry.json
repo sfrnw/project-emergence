@@ -914,6 +914,28 @@
         "RQ01",
         "RQ06"
       ]
+    },
+    {
+      "id": "H044a",
+      "title": "Pre-registered cross-substrate 2D Ising universality collapse with 100% first-zero Sokal T_eff>=80 across 3 distinct microscopic dynamics (2D Wolff, local 2D Glauber, non-equilibrium 2D Noisy Majority at numerical q_c=0.0750). Passed all gates (160/160 chains min T_eff=137.3; g/nu_full=1.754, 1.725, 1.789; U4(40)=0.6119, 0.6113, 0.6167, spread 0.0054). Scoped to supplied periodic 2D tori.",
+      "experiment": "EXP-006d",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ09",
+        "RQ14"
+      ]
+    },
+    {
+      "id": "H044b",
+      "title": "Clean non-overlapping 95% CI universality separation of the 3 2D Ising-class dynamics from disordered 2D Ising (beta=0.30) and critical Mean-Field Curie-Weiss (beta_c=1.0). Passed all gates (disordered g/nu=-0.016, U4=-0.0101; Curie-Weiss g/nu=1.020, b/nu=0.493, U4=0.2800 matching exact analytical Z_N benchmarks). Promoted Stage 6 SCALE 1/4 -> 2/4 (hard-capped at 2/4 on supplied geometries).",
+      "experiment": "EXP-006d",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ09",
+        "RQ14"
+      ]
     }
   ]
 }

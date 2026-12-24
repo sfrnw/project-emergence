@@ -41,7 +41,7 @@ The [autoresearch skill](.agents/skills/autoresearch/SKILL.md) and [agent guide]
 The question remains open. A learned network can predict its neighbors while splitting into small disconnected groups. A reversible automaton can produce moving patterns in both time directions. Both findings limit what we can infer from a successful simulation.
 
 <!-- evidence:start -->
-10/28 evidence checks credited after review. The count measures evidence coverage, not scientific completion.
+11/28 evidence checks credited after review. The count measures evidence coverage, not scientific completion.
 
 | Stage | Checks | Finding |
 |---|---|---|
@@ -50,7 +50,7 @@ The question remains open. A learned network can predict its neighbors while spl
 | LOCALITY | 2/4 | Corrected Ricci runs still miss the joint criteria at all three sizes. |
 | TIME | 1/4 | One altered bit changes the echo. Entropy grows in both directions. |
 | OBJECTS | 1/4 | Reversible c4comp_1_1_0_3 gives 0/6 pairs vs Critters 5/9 & Life/HL 0/45 (58/58 bystanders). |
-| SCALE | 1/4 | The registered majority slope missed its target. |
+| SCALE | 2/4 | EXP-006d passes 160/160 Teff>=80 & separates 3 2D-Ising rules from Mean-Field; capped at 2/4. |
 | REALITY | 0/4 | No single rule has demonstrated all required properties. |
 <!-- evidence:end -->
 

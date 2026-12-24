@@ -560,4 +560,16 @@ if __name__ == "__main__":
                          "evidence": evidence, "confidence": 1.0,
                          "source_ref": "results/EXP-001f/summary.json",
                          "date": TODAY, "epistemic_status": "OBSERVED"})
+    s1_nodes.append({"id": "exp:EXP-006d", "type": "Experiment",
+                     "label": "EXP-006d cross-substrate 2D Ising universality & Curie-Weiss separation", "epistemic_status": "OBSERVED"})
+    for source, target, relation, evidence in [
+        ("exp:EXP-006d", "hyp:H044a", "Supports",
+         "160/160 chains cleared first-zero Sokal T_eff>=80 (min 137.3); Wolff (1.754), Glauber (1.725), and Noisy Majority (1.789) collapsed to U4(40)=0.6113-0.6167 (spread 0.0054)."),
+        ("exp:EXP-006d", "hyp:H044b", "Supports",
+         "Clean non-overlapping 95% CI separation from disordered 2D Ising (-0.016, U4=-0.0101) and exact-Z_N-verified critical Mean-Field Curie-Weiss (1.020, U4=0.2800). Stage 6 SCALE -> 2/4 (capped)."),
+    ]:
+        s1_edges.append({"source": source, "target": target, "type": relation,
+                         "evidence": evidence, "confidence": 1.0,
+                         "source_ref": "results/EXP-006d/summary.json",
+                         "date": TODAY, "epistemic_status": "OBSERVED"})
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)
