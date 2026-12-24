@@ -584,4 +584,16 @@ if __name__ == "__main__":
                          "evidence": evidence, "confidence": 1.0,
                          "source_ref": "results/EXP-007j/summary.json",
                          "date": TODAY, "epistemic_status": "OBSERVED"})
+    s1_nodes.append({"id": "exp:EXP-007k", "type": "Experiment",
+                     "label": "EXP-007k H=192 2c-wrap-free & full-parity kinematic radiation-channel test", "epistemic_status": "OBSERVED"})
+    for source, target, relation, evidence in [
+        ("exp:EXP-007k", "hyp:H046a", "Supports",
+         "Minimal-period single-count detector passed all 5 templates (4,2,2,4,4), 0/120 independent-source nulls, and 58/58 exact-size Gate B0+ bystanders including 12/12 Critters on 192x192."),
+        ("exp:EXP-007k", "hyp:H046b", "Contradicts",
+         "All 3 physical gates passed 100% on 192x192 (Critters 9/9 any, 5/9 pairs, 0/9 photons; c4comp_1_0_0_3 4/4 photons, 0 head-on; c4comp_1_1_0_3 6/6 photons, 2 head-on; Life/HighLife 71 exact classes, 0/71 pairs; 0/161 unique-class disagreements), but failed g4 on 1/844 ordered placement (conway_life (90,3,1) t_birth=58 methuselah glider accepted by Classifier 1 without a t=56 precursor check)."),
+    ]:
+        s1_edges.append({"source": source, "target": target, "type": relation,
+                         "evidence": evidence, "confidence": 1.0,
+                         "source_ref": "results/EXP-007k/summary.json",
+                         "date": TODAY, "epistemic_status": "OBSERVED"})
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

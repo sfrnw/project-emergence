@@ -1,0 +1,340 @@
+{
+  "experiment": "EXP-007k",
+  "elapsed_seconds": 103.16,
+  "board_size": 192,
+  "kinematic_1cell_channels": {
+    "critters": {
+      "rule_id": "critters",
+      "is_1cell_ballistic": false,
+      "n_ballistic_parities": 0,
+      "ballistic_parities": []
+    },
+    "c4comp_1_0_0_3": {
+      "rule_id": "c4comp_1_0_0_3",
+      "is_1cell_ballistic": true,
+      "n_ballistic_parities": 4,
+      "ballistic_parities": [
+        {
+          "par_r": 0,
+          "par_c": 0,
+          "dr_per_2": 0,
+          "dc_per_2": 2
+        },
+        {
+          "par_r": 0,
+          "par_c": 1,
+          "dr_per_2": 2,
+          "dc_per_2": 0
+        },
+        {
+          "par_r": 1,
+          "par_c": 0,
+          "dr_per_2": -2,
+          "dc_per_2": 0
+        },
+        {
+          "par_r": 1,
+          "par_c": 1,
+          "dr_per_2": 0,
+          "dc_per_2": -2
+        }
+      ]
+    },
+    "c4comp_1_1_0_3": {
+      "rule_id": "c4comp_1_1_0_3",
+      "is_1cell_ballistic": true,
+      "n_ballistic_parities": 4,
+      "ballistic_parities": [
+        {
+          "par_r": 0,
+          "par_c": 0,
+          "dr_per_2": 0,
+          "dc_per_2": 2
+        },
+        {
+          "par_r": 0,
+          "par_c": 1,
+          "dr_per_2": 2,
+          "dc_per_2": 0
+        },
+        {
+          "par_r": 1,
+          "par_c": 0,
+          "dr_per_2": -2,
+          "dc_per_2": 0
+        },
+        {
+          "par_r": 1,
+          "par_c": 1,
+          "dr_per_2": 0,
+          "dc_per_2": -2
+        }
+      ]
+    },
+    "conway_life": {
+      "rule_id": "conway_life",
+      "is_1cell_ballistic": false,
+      "n_ballistic_parities": 0,
+      "ballistic_parities": []
+    },
+    "highlife": {
+      "rule_id": "highlife",
+      "is_1cell_ballistic": false,
+      "n_ballistic_parities": 0,
+      "ballistic_parities": []
+    }
+  },
+  "phase1_templates": {
+    "critters": {
+      "n_vac_tracks_12": 33,
+      "periods_observed": [
+        4
+      ],
+      "selected_family_id": "2x4:0001010001000001",
+      "selected_period": 4,
+      "selected_size": 4,
+      "selected_dr_dc": [
+        0,
+        -2
+      ]
+    },
+    "c4comp_1_0_0_3": {
+      "n_vac_tracks_12": 6,
+      "periods_observed": [
+        2
+      ],
+      "selected_family_id": "1x3:010101",
+      "selected_period": 2,
+      "selected_size": 3,
+      "selected_dr_dc": [
+        -2,
+        0
+      ]
+    },
+    "c4comp_1_1_0_3": {
+      "n_vac_tracks_12": 4,
+      "periods_observed": [
+        2
+      ],
+      "selected_family_id": "1x3:010101",
+      "selected_period": 2,
+      "selected_size": 3,
+      "selected_dr_dc": [
+        0,
+        2
+      ]
+    },
+    "conway_life": {
+      "n_vac_tracks_12": 9,
+      "periods_observed": [
+        4
+      ],
+      "selected_family_id": "3x3:000001010001000101",
+      "selected_period": 4,
+      "selected_size": 5,
+      "selected_dr_dc": [
+        1,
+        1
+      ]
+    },
+    "highlife": {
+      "n_vac_tracks_12": 3,
+      "periods_observed": [
+        4
+      ],
+      "selected_family_id": "3x3:000001010001000101",
+      "selected_period": 4,
+      "selected_size": 5,
+      "selected_dr_dc": [
+        -1,
+        1
+      ]
+    }
+  },
+  "phase1_nulls": {
+    "raw_fp_of_120": 0,
+    "vac_fp_of_120": 0
+  },
+  "phase1_bystanders": {
+    "pass": true,
+    "by_rule": {
+      "conway_life": {
+        "n": 23,
+        "board_size": 96,
+        "false_contacts": 0,
+        "exact_unperturbed": 23
+      },
+      "critters": {
+        "n": 12,
+        "board_size": 192,
+        "false_contacts": 0,
+        "exact_unperturbed": 12
+      },
+      "highlife": {
+        "n": 23,
+        "board_size": 96,
+        "false_contacts": 0,
+        "exact_unperturbed": 23
+      }
+    }
+  },
+  "phase2_scattering": {
+    "critters": {
+      "rule_id": "critters",
+      "board_size": 192,
+      "template_period_min": 4,
+      "template_size": 4,
+      "template_dr_dc": [
+        0,
+        -2
+      ],
+      "n_unique_classes": 9,
+      "n_unique_90": 5,
+      "n_unique_180": 4,
+      "head_on_ordered_contacts": 7,
+      "unique_any_n": 9,
+      "unique_any_rate": 1.0,
+      "unique_pair_n": 5,
+      "unique_pair_rate": 0.5555555555555556,
+      "unique_photon_n": 0,
+      "unique_photon_rate": 0.0,
+      "unique_channel_counts": {
+        "single_orbit_plus_oscillator": 4,
+        "exact_full_pair": 4,
+        "exact_unperturbed_recovery": 1
+      },
+      "all_zero_truncation_ok": true,
+      "off_path_false_contacts": 0,
+      "classifier_disagreements": 0,
+      "late_emitted_after_56_count": 0,
+      "max_mass_error": 0
+    },
+    "c4comp_1_0_0_3": {
+      "rule_id": "c4comp_1_0_0_3",
+      "board_size": 192,
+      "template_period_min": 2,
+      "template_size": 3,
+      "template_dr_dc": [
+        -2,
+        0
+      ],
+      "n_unique_classes": 4,
+      "n_unique_90": 4,
+      "n_unique_180": 0,
+      "head_on_ordered_contacts": 0,
+      "unique_any_n": 2,
+      "unique_any_rate": 0.5,
+      "unique_pair_n": 0,
+      "unique_pair_rate": 0.0,
+      "unique_photon_n": 4,
+      "unique_photon_rate": 1.0,
+      "unique_channel_counts": {
+        "single_orbit_plus_1cell_photons": 2,
+        "dissociation_into_1cell_photons": 2
+      },
+      "all_zero_truncation_ok": true,
+      "off_path_false_contacts": 0,
+      "classifier_disagreements": 0,
+      "late_emitted_after_56_count": 0,
+      "max_mass_error": 0
+    },
+    "c4comp_1_1_0_3": {
+      "rule_id": "c4comp_1_1_0_3",
+      "board_size": 192,
+      "template_period_min": 2,
+      "template_size": 3,
+      "template_dr_dc": [
+        0,
+        2
+      ],
+      "n_unique_classes": 6,
+      "n_unique_90": 4,
+      "n_unique_180": 2,
+      "head_on_ordered_contacts": 2,
+      "unique_any_n": 2,
+      "unique_any_rate": 0.3333333333333333,
+      "unique_pair_n": 0,
+      "unique_pair_rate": 0.0,
+      "unique_photon_n": 6,
+      "unique_photon_rate": 1.0,
+      "unique_channel_counts": {
+        "single_orbit_plus_1cell_photons": 2,
+        "dissociation_into_1cell_photons": 4
+      },
+      "all_zero_truncation_ok": true,
+      "off_path_false_contacts": 0,
+      "classifier_disagreements": 0,
+      "late_emitted_after_56_count": 0,
+      "max_mass_error": 0
+    },
+    "conway_life": {
+      "rule_id": "conway_life",
+      "board_size": 192,
+      "template_period_min": 4,
+      "template_size": 5,
+      "template_dr_dc": [
+        1,
+        1
+      ],
+      "n_unique_classes": 71,
+      "n_unique_90": 38,
+      "n_unique_180": 33,
+      "head_on_ordered_contacts": 52,
+      "unique_any_n": 2,
+      "unique_any_rate": 0.028169014084507043,
+      "unique_pair_n": 0,
+      "unique_pair_rate": 0.0,
+      "unique_photon_n": 0,
+      "unique_photon_rate": 0.0,
+      "unique_channel_counts": {
+        "annihilation_or_trapping": 69,
+        "single_orbit_plus_recoil_or_debris": 2
+      },
+      "all_zero_truncation_ok": true,
+      "off_path_false_contacts": 0,
+      "classifier_disagreements": 1,
+      "late_emitted_after_56_count": 3,
+      "max_mass_error": 133
+    },
+    "highlife": {
+      "rule_id": "highlife",
+      "board_size": 192,
+      "template_period_min": 4,
+      "template_size": 5,
+      "template_dr_dc": [
+        -1,
+        1
+      ],
+      "n_unique_classes": 71,
+      "n_unique_90": 38,
+      "n_unique_180": 33,
+      "head_on_ordered_contacts": 52,
+      "unique_any_n": 2,
+      "unique_any_rate": 0.028169014084507043,
+      "unique_pair_n": 0,
+      "unique_pair_rate": 0.0,
+      "unique_photon_n": 0,
+      "unique_photon_rate": 0.0,
+      "unique_channel_counts": {
+        "annihilation_or_trapping": 69,
+        "single_orbit_plus_recoil_or_debris": 2
+      },
+      "all_zero_truncation_ok": true,
+      "off_path_false_contacts": 0,
+      "classifier_disagreements": 0,
+      "late_emitted_after_56_count": 0,
+      "max_mass_error": 110
+    }
+  },
+  "gates": {
+    "H046a_g1_minimal_period_templates": true,
+    "H046a_g2_zero_null_fp": true,
+    "H046a_g3_exact_size_bystanders": true,
+    "H046a_pass": true,
+    "H046b_g4_zero_trunc_and_zero_disagree": false,
+    "H046b_g5_closed_1cell_critters": true,
+    "H046b_g6_open_1cell_and_r2d_transparency": true,
+    "H046b_g7_dissipative_full_parity": true,
+    "H046b_pass": false
+  }
+}

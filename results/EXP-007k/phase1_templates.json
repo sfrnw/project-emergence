@@ -1,0 +1,67 @@
+{
+  "critters": {
+    "n_vac_tracks_12": 33,
+    "periods_observed": [
+      4
+    ],
+    "selected_family_id": "2x4:0001010001000001",
+    "selected_period": 4,
+    "selected_size": 4,
+    "selected_dr_dc": [
+      0,
+      -2
+    ]
+  },
+  "c4comp_1_0_0_3": {
+    "n_vac_tracks_12": 6,
+    "periods_observed": [
+      2
+    ],
+    "selected_family_id": "1x3:010101",
+    "selected_period": 2,
+    "selected_size": 3,
+    "selected_dr_dc": [
+      -2,
+      0
+    ]
+  },
+  "c4comp_1_1_0_3": {
+    "n_vac_tracks_12": 4,
+    "periods_observed": [
+      2
+    ],
+    "selected_family_id": "1x3:010101",
+    "selected_period": 2,
+    "selected_size": 3,
+    "selected_dr_dc": [
+      0,
+      2
+    ]
+  },
+  "conway_life": {
+    "n_vac_tracks_12": 9,
+    "periods_observed": [
+      4
+    ],
+    "selected_family_id": "3x3:000001010001000101",
+    "selected_period": 4,
+    "selected_size": 5,
+    "selected_dr_dc": [
+      1,
+      1
+    ]
+  },
+  "highlife": {
+    "n_vac_tracks_12": 3,
+    "periods_observed": [
+      4
+    ],
+    "selected_family_id": "3x3:000001010001000101",
+    "selected_period": 4,
+    "selected_size": 5,
+    "selected_dr_dc": [
+      -1,
+      1
+    ]
+  }
+}

@@ -958,6 +958,28 @@
         "RQ05",
         "RQ11"
       ]
+    },
+    {
+      "id": "H046a",
+      "title": "H=192 minimal-period single-count detector certifies all 5 rule templates at true P_min (4,2,2,4,4) with 0/120 independent-source null FPs and 58/58 exact-size Gate B0+ bystanders (including 12/12 Critters directly on 192x192). Passed all 3 gates on fresh SeedSequence([722, 22]).",
+      "experiment": "EXP-007k",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H046b",
+      "title": "H=192 2c-wrap-free & full-checkerboard-parity kinematic 1-cell radiation-channel law clears all 4 scattering gates with 0 disagreements across all 5 rules. Strictly refuted on gate g4 by 1/844 ordered placement (conway_life (90,3,1) methuselah glider detached at t_birth=58 accepted by Classifier 1 without a t=56 precursor check; 0/161 unique-class disagreements; 4/5 rules at 0), while all 3 physical gates (g5/g6/g7: Critters 9/9 any & 5/9 pairs & 0/9 photons; c4comp_1_0_0_3 4/4 photons & 0 head-on; c4comp_1_1_0_3 6/6 photons & 2 head-on; Life/HighLife 71 exact classes & 0/71 pairs) passed 100%.",
+      "experiment": "EXP-007k",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
     }
   ]
 }

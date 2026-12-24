@@ -1,20 +1,16 @@
-# NEXT_SESSION — Session 22 Plan (`EXP-007k`: `H = 192` `2c`-Wrap-Free & Full-Checkerboard-Parity Confirmation of the Kinematic 1-Cell Radiation-Channel Law — Stage 5 `OBJECTS` `1/4 -> 2/4` Test)
+# NEXT_SESSION — Session 23 Plan (`EXP-007l`: Precursor-Guarded Collision-Relative Certification of the Kinematic 1-Cell Radiation-Channel Law — Stage 5 `OBJECTS` `1/4 -> 2/4` Test) & Session 24 (`EXP-008m`: Strict Local Per-Vertex Plasticity without Global Top-3N Sort)
 
-**Prepared**: 2026-12-24 (Post-Session 21 Role 6 Audit; Credited Evidence Ledger `11/28`)  
+**Prepared**: 2026-12-24 (Post-Session 22 Role 6 Audit; Credited Evidence Ledger `11/28`)  
 **Policy**: No additional weekly `GPT-6.3-Astra High` cross-model audit before `2026-12-30 17:32 UTC` (`logs/astra_weekly_audit_ledger.json`). Enforce all 5 Golden Library verification rules in `AGENTS.md`. Keep all public repository files 100% English. Publish each completed session to `origin/main` after routine independent Role 6 review and full verification.
 
-## Session 22 Primary Objective — `EXP-007k` (`H046a` & `H046b`, Stage 5 `OBJECTS`)
+## Session 23 Primary Objective — `EXP-007l` (`H047a` & `H047b`, Stage 5 `OBJECTS`, ~`105 s`)
 
-Executes Role 6's exact Session 21 clean blueprint (`reports/negative_results/adversarial_review_session21.md`) to resolve every remaining geometric/board-size defect from `EXP-007j` on fresh disjoint seeds (`SeedSequence([722, 22])`):
+Executes Role 6's exact Session 22 clean blueprint (`reports/negative_results/adversarial_review_session22.md`) on fresh disjoint seeds (`SeedSequence([723, 22])`) to close the single `1/844` `t_birth = 58` methuselah boundary mismatch and earn a spotless prospective `OBJECTS: 1/4 -> 2/4` promotion (`11/28 -> 12/28`, hard-capped at `2/4` on supplied periodic lattices):
 
-1. **`H = 192` True `2c`-Wrap-Free Torus (Matching Bystander Board Size)**:
-   - Counter-propagating speed-$c$ bars crossing at `t* = 24` cannot re-meet at the antipode until `t = 24 + 192/2 = 120 > 96`, eliminating all `14/14` antipodal merges (`0` classifier disagreements across all `5/5` rules!) and preserving exact `6/6` photon counts in dissociation channels!
-   - Run `Critters` `12` odd-corner breathing-block bystanders directly on `192 × 192` (matching spec size exactly!).
-2. **Full Checkerboard Parity Sweep for Diagonal Moore Gliders (`Conway Life` & `HighLife`)**:
-   - Sweep BOTH `(r + c) mod 2` checkerboard parities (`shift(k, rem) = (k * perp_r + rem * perp_r, k * perp_c)`) so diagonal glider–glider scattering is **100% phase-invariant** and recovers the exact complete `71` unique $D_4$+exchange classes (`38` `90°` + `33` `180°`) for BOTH `Conway Life` and `HighLife`!
-3. **Exact Pre-Registered Physics of `r2d = 0` Transparency vs `r2d = 1` Dissociation**:
-   - `critters` (closed 1-cell channel): `9` unique classes, `0%` photons, `>= 90%` any-orbit, `>= 50%` exact pairs, `0` disagreements.
-   - `c4comp_1_0_0_3` (open 1-cell channel, `r2d = 0`): `>= 4` unique classes (`0` head-on contacts via `LUT[6]=6` identity transparency!), `100%` photon emission, `0%` exact pairs, `0` disagreements.
-   - `c4comp_1_1_0_3` (open 1-cell channel, `r2d = 1`): `>= 6` unique classes (`2` head-on dissociating classes via `LUT[6]=9`), `100%` photon emission, `0%` exact pairs, `0` disagreements.
-   - `conway_life` & `highlife` (dissipative): `>= 65` (`71` exact) unique phase-invariant classes each, `<= 5%` `[56..96]` full-orbit survival, `0%` exact pairs, `0` disagreements!
-- Passing `H046a` & `H046b` cleanly with `0/5` disagreements and surviving independent Role 6 audit promotes Stage 5 **`OBJECTS` `1/4 -> 2/4`** (`11/28 -> 12/28`, hard-capped at `2/4` on supplied periodic lattices!).
+1. **Exact `t = t_start` Vacuum Precursor Guard in Classifier 1**: Whenever a candidate periodic track begins at `t_start < t0 < t_start + P` (needed for `Critters` gliders whose `t_start` phase splits into disconnected `[1, 1, 2]` components), verify that the exact vacuum-evolved precursor at `t_start` (`evolve_vacuum_back` / phase-shifted orbit check) actually matches the live cells on the `192 × 192` board at `t = t_start` (with clean 1-cell Moore halo isolation). This retains 100% of `Critters` gliders while rejecting newborn methuselah gliders (`t_birth = 58`).
+2. **Collision-Relative Evaluation Window `[t_c + 40, t_c + 80]` & Intra-Class $D_4$-Invariance Assertion**: Evaluate every colliding placement on its exact collision-relative window `[t_start, t_end] = [t_c + 40, t_c + 80]` (matching the `40`-tick span of `[56, 96]` while remaining strictly below `t_antipode = t_c + 96` on `192 × 192`!) so all $D_4$-equivalent members of every symmetry class (`fc = 15` vs `fc = 16`) have **100% identical post-contact dynamics and classifier outcomes** (`0` intra-class outcome disagreements across all `161` classes and all `844` sweep rows!).
+3. **Actual Dual-Classifier Execution on `off_path` Rows**: Run both Classifier 1 and Classifier 2 directly on all `56` `off_path` control placements (eliminating the hardcoded `1` flags caught by Role 6 in Session 22).
+
+## Session 24 Objective — `EXP-008m` (Stage 3 `LOCALITY` `2/4`, Uncapped Frontier!)
+
+Remove the global top-$3N$ selection caveat (`extract_top_3n(W)`) flagged by Astra and Role 6 in `EXP-008k/l` by testing a **genuinely local per-vertex degree-capped / mutual-$k$NN / local-budget plasticity rule (ZERO global top-$3N$ sort!)** coupled with exact converged damped-Newton Ollivier–Ricci curvature (`OT_TOL = 1e-13`) and modern 2025–2026 Coherence–Curvature dynamics (`arXiv:2511.13423`), probing whether removing global edge ranking breaks or sharpens the curvature–connectivity trade-off.

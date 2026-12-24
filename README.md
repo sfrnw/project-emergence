@@ -49,7 +49,7 @@ The question remains open. A learned network can predict its neighbors while spl
 | SPACE | 2/4 | Fixed two-terminal substitutions exclude arbitrarily large grid minors. |
 | LOCALITY | 2/4 | Corrected Ricci runs still miss the joint criteria at all three sizes. |
 | TIME | 1/4 | One altered bit changes the echo. Entropy grows in both directions. |
-| OBJECTS | 1/4 | EXP-007j passed H045a (0/120 nulls, 58/58 bystanders) & confirmed 0/9 vs 4/4 & 6/6 1-cell photons; H=192 EXP-007k next. |
+| OBJECTS | 1/4 | EXP-007k (H=192) confirmed 100% physical gates & 71 Life/HL classes (0/161 unique disagree); 1/844 Life t=58 boundary miss -> EXP-007l. |
 | SCALE | 2/4 | EXP-006d passes 160/160 Teff>=80 & separates 3 2D-Ising rules from Mean-Field; capped at 2/4. |
 | REALITY | 0/4 | No single rule has demonstrated all required properties. |
 <!-- evidence:end -->

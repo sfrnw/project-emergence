@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24T03:01:07.258056+00:00",
-  "node_count": 219,
-  "edge_count": 87,
+  "generated_utc": "2026-12-24T03:24:09.368733+00:00",
+  "node_count": 222,
+  "edge_count": 89,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1409,6 +1409,18 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H046a",
+      "type": "Hypothesis",
+      "label": "H046a: H=192 minimal-period single-count detector certifies all 5 rule templates at true P_min (4,2,2,4,4) with 0/120 independent-source null FPs and 58/58 exact-size Gate B0+ bystanders (including 12/12 Critters directly on 192x192). Passed all 3 gates on fresh SeedSequence([722, 22]).",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H046b",
+      "type": "Hypothesis",
+      "label": "H046b: H=192 2c-wrap-free & full-checkerboard-parity kinematic 1-cell radiation-channel law clears all 4 scattering gates with 0 disagreements across all 5 rules. Strictly refuted on gate g4 by 1/844 ordered placement (conway_life (90,3,1) methuselah glider detached at t_birth=58 accepted by Classifier 1 without a t=56 precursor check; 0/161 unique-class disagreements; 4/5 rules at 0), while all 3 physical gates (g5/g6/g7: Critters 9/9 any & 5/9 pairs & 0/9 photons; c4comp_1_0_0_3 4/4 photons & 0 head-on; c4comp_1_1_0_3 6/6 photons & 2 head-on; Life/HighLife 71 exact classes & 0/71 pairs) passed 100%.",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1496,6 +1508,12 @@
       "id": "exp:EXP-007j",
       "type": "Experiment",
       "label": "EXP-007j kinematic 1-cell radiation-channel test & minimal-period scattering",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-007k",
+      "type": "Experiment",
+      "label": "EXP-007k H=192 2c-wrap-free & full-parity kinematic radiation-channel test",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -2367,6 +2385,26 @@
       "evidence": "Physical 1-cell radiation separation confirmed 100% (Critters 0/9 photons, 5/9 pairs vs c4comp 4/4 & 6/6 photons, 0/4 & 0/6 pairs), but failed gates g4/g6/g7 via 2c antipodal wrap on 128x128, diagonal half-lattice parity, and genuine r2d=0 head-on transparency.",
       "confidence": 1.0,
       "source_ref": "results/EXP-007j/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-007k",
+      "target": "hyp:H046a",
+      "type": "Supports",
+      "evidence": "Minimal-period single-count detector passed all 5 templates (4,2,2,4,4), 0/120 independent-source nulls, and 58/58 exact-size Gate B0+ bystanders including 12/12 Critters on 192x192.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-007k/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-007k",
+      "target": "hyp:H046b",
+      "type": "Contradicts",
+      "evidence": "All 3 physical gates passed 100% on 192x192 (Critters 9/9 any, 5/9 pairs, 0/9 photons; c4comp_1_0_0_3 4/4 photons, 0 head-on; c4comp_1_1_0_3 6/6 photons, 2 head-on; Life/HighLife 71 exact classes, 0/71 pairs; 0/161 unique-class disagreements), but failed g4 on 1/844 ordered placement (conway_life (90,3,1) t_birth=58 methuselah glider accepted by Classifier 1 without a t=56 precursor check).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-007k/summary.json",
       "date": "2026-12-24",
       "epistemic_status": "OBSERVED"
     }
