@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24T16:58:05.935890+00:00",
-  "node_count": 263,
-  "edge_count": 130,
+  "generated_utc": "2026-12-24T17:28:02.564541+00:00",
+  "node_count": 277,
+  "edge_count": 141,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1595,6 +1595,72 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H059a",
+      "type": "Hypothesis",
+      "label": "H059a: Annealed bipartite graphs of degree four have mean distances at least 1.2 to 1.3 times those of a matched random control from N=64 to 196.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H059b",
+      "type": "Hypothesis",
+      "label": "H059b: The slope of log distance on log N lies between 0.40 and 0.75 with the action and is at most 0.30 without it. The value depends on N=36 and does not identify a dimension.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H059c",
+      "type": "Hypothesis",
+      "label": "H059c: At least 60% of edges lie in exactly two squares from N=64 up.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H059d",
+      "type": "Hypothesis",
+      "label": "H059d: The obstruction index falls to at most 0.6 of its value between N=36 and 196 with the action and stays above 0.95 without it. Thin tubes pass too.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H060a",
+      "type": "Hypothesis",
+      "label": "H060a: A square-counting action splits graphs into closed pieces of 14 or 16 vertices.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H060b",
+      "type": "Hypothesis",
+      "label": "H060b: With connection required the square action puts at least 45% of edges in three squares, the capped curvature action at most 35%.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H060c",
+      "type": "Hypothesis",
+      "label": "H060c: The exact Ising weight is within 0.25 of its square-counting limit at t=0.1. The error was 0.476, as the exact t^2 correction predicts.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H060d",
+      "type": "Hypothesis",
+      "label": "H060d: At least 10 of 12 runs with the exact Ising weight at t=0.3 end at the 4-cube. 8 did, close to the exact expectation.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H061a",
+      "type": "Hypothesis",
+      "label": "H061a: With slower annealing the number of vertices within radius 8 at N=400 falls below the value of a flat sheet.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H061b",
+      "type": "Hypothesis",
+      "label": "H061b: At 8,000 sweeps mean distances exceed 1.1 times those of a square torus at N=196 and 400.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H061c",
+      "type": "Hypothesis",
+      "label": "H061c: At 8,000 sweeps at least 70% of edges lie in exactly two squares while the action is lower than at 100 sweeps in every pair.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1748,6 +1814,24 @@
       "id": "exp:EXP-011",
       "type": "Experiment",
       "label": "EXP-011 Curvature action on cubic graphs and its exact minimizers",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-012",
+      "type": "Experiment",
+      "label": "EXP-012 Distances of degree-four graphs under a curvature action",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-013",
+      "type": "Experiment",
+      "label": "EXP-013 Square-counting action induced by equilibrium bits",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-014",
+      "type": "Experiment",
+      "label": "EXP-014 Annealing time against large-scale shape",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -2901,6 +2985,116 @@
       "evidence": "Without the connectivity requirement at least 5 of 20 bipartite runs split into several circles. 14 did.",
       "confidence": 1.0,
       "source_ref": "results/EXP-011/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-012",
+      "target": "hyp:H059a",
+      "type": "Supports",
+      "evidence": "Annealed bipartite graphs of degree four have mean distances at least 1.2 to 1.3 times those of a matched random control from N=64 to 196.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-012/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-012",
+      "target": "hyp:H059b",
+      "type": "Supports",
+      "evidence": "The slope of log distance on log N lies between 0.40 and 0.75 with the action and is at most 0.30 without it. The value depends on N=36 and does not identify a dimension.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-012/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-012",
+      "target": "hyp:H059c",
+      "type": "Supports",
+      "evidence": "At least 60% of edges lie in exactly two squares from N=64 up.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-012/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-012",
+      "target": "hyp:H059d",
+      "type": "Supports",
+      "evidence": "The obstruction index falls to at most 0.6 of its value between N=36 and 196 with the action and stays above 0.95 without it. Thin tubes pass too.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-012/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-013",
+      "target": "hyp:H060a",
+      "type": "Supports",
+      "evidence": "A square-counting action splits graphs into closed pieces of 14 or 16 vertices.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-013/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-013",
+      "target": "hyp:H060b",
+      "type": "Supports",
+      "evidence": "With connection required the square action puts at least 45% of edges in three squares, the capped curvature action at most 35%.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-013/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-013",
+      "target": "hyp:H060c",
+      "type": "Contradicts",
+      "evidence": "The exact Ising weight is within 0.25 of its square-counting limit at t=0.1. The error was 0.476, as the exact t^2 correction predicts.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-013/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-013",
+      "target": "hyp:H060d",
+      "type": "Contradicts",
+      "evidence": "At least 10 of 12 runs with the exact Ising weight at t=0.3 end at the 4-cube. 8 did, close to the exact expectation.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-013/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-014",
+      "target": "hyp:H061a",
+      "type": "Supports",
+      "evidence": "With slower annealing the number of vertices within radius 8 at N=400 falls below the value of a flat sheet.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-014/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-014",
+      "target": "hyp:H061b",
+      "type": "Supports",
+      "evidence": "At 8,000 sweeps mean distances exceed 1.1 times those of a square torus at N=196 and 400.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-014/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-014",
+      "target": "hyp:H061c",
+      "type": "Supports",
+      "evidence": "At 8,000 sweeps at least 70% of edges lie in exactly two squares while the action is lower than at 100 sweeps in every pair.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-014/summary.json",
       "date": "2026-12-24",
       "epistemic_status": "OBSERVED"
     },

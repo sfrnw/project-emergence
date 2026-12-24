@@ -1,8 +1,14 @@
-# Research state through Session 34
+# Research state through Session 37
 
-24 December 2026 | 57 suites | 167 tests passed | 34 Role 6 reviews | [Dashboard](https://sfrnw.github.io/project-emergence/)
+24 December 2026 | 60 suites | 181 tests passed | 37 Role 6 reviews | [Dashboard](https://sfrnw.github.io/project-emergence/)
 
 The [Week 1 referee report](reports/negative_results/cross_model_audit_astra_week1.md) supersedes previous scientific completion claims. Credited checks by stage are Metric 3, Space 2, Locality 2, Time 1, Objects 2, Scale 2, Reality 0 (`12/28`, with Stage 6 `SCALE` promoted `1/4 -> 2/4` in Session 20 and hard-capped at `2/4` on supplied lattices/complete graphs). The fair-bit pseudometric and the synchronous bounded-treewidth result survive with explicit scope. Formal familywise error control, a directional law, universality and asymptotic scaling claims remain scoped to verified finite-size evidence. H025 and H029 retain finite observations only.
+
+**Session 37.** [EXP-014](reports/daily/2026-12-24_session37_technical.md) H061a, H061b, H061c [OBSERVED]. Slower annealing lowers the curvature action and moves graphs of degree four away from a square sheet. A long flat torus would pass the same gates, but 45% of vertices are not flat. At N=400 the median number of vertices within radius 8 falls from 210 to 149 to 100 (a sheet has 145). The action leaves the global shape open. [Independent review](reports/negative_results/adversarial_review_session37.md).
+
+**Session 36.** [EXP-013](reports/daily/2026-12-24_session36_technical.md) H060a, H060b [OBSERVED], H060c, H060d [REFUTED] by thresholds that exact theory shows were badly chosen. In a weak-coupling limit many Ising bits [induce a square-counting action](mathematics/proofs/bits_count_squares.md) [DERIVED]. Its minimizers are closed pieces of 14 or 16 vertices. The graph phases were reported by Gorsky and Valba (2021). [Independent review](reports/negative_results/adversarial_review_session36.md).
+
+**Session 35.** [EXP-012](reports/daily/2026-12-24_session35_technical.md) H059a to H059d [OBSERVED] with low severity. A curvature action gives degree-four graphs longer distances than a matched random control up to N=196. They are defect-rich patches joined by tubes and handles, not a sheet. Thin tubes pass the same gates. [Independent review](reports/negative_results/adversarial_review_session35.md) vetoed stage credit. SPACE stays at 2/4.
 
 **Session 34.** [EXP-011](reports/daily/2026-12-24_session34_technical.md) H058a to H058d [OBSERVED], [ground state bounds](mathematics/proofs/cubic_curvature_ground_states.md) [DERIVED]. Stress test of a published curvature model on cubic graphs. With triangles allowed the action is at least -N/10, attained by disjoint 10-vertex tiles, and at least -N/15 for connected graphs, attained by rings of tiles. The published ladders have action zero. The large-scale shape in the connected case is still a circle. Parity is sufficient for the published alternation of ladder types. A circle and a network with logarithmic distances can share the same action. [Independent review](reports/negative_results/adversarial_review_session34.md) confirmed the proof.
 

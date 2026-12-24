@@ -1,0 +1,101 @@
+{
+  "H060a": {
+    "two_closed_N32": 8,
+    "some_closed": {
+      "64": 8,
+      "112": 8
+    },
+    "passed": true
+  },
+  "H060b": {
+    "counts": {
+      "S": {
+        "64": 8,
+        "112": 8
+      },
+      "T": {
+        "64": 8,
+        "112": 8
+      }
+    },
+    "passed": true
+  },
+  "H060c": {
+    "errors": [
+      5.539025797222341,
+      3.905549317471171,
+      1.8547913768169844,
+      0.47567560448391166
+    ],
+    "passed": false
+  },
+  "H060d": {
+    "cubes": 8,
+    "passed": false
+  },
+  "limit_square_counts": [
+    21,
+    21,
+    20,
+    20,
+    21,
+    21,
+    24,
+    22,
+    21,
+    21,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    22,
+    24,
+    24,
+    21,
+    24,
+    22,
+    24,
+    21,
+    24,
+    24,
+    24,
+    24,
+    21,
+    22,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24
+  ],
+  "elapsed_seconds": 200.50912509998307,
+  "provenance": {
+    "timestamp_utc": "2026-12-24T16:51:02.856717+00:00",
+    "python_version": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "cpu_count_logical": 22,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "networkx": "3.7",
+      "igraph": "1.0.0",
+      "sympy": "1.14.0",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "plotly": "7.2.0",
+      "scikit-learn": "1.10.0",
+      "streamlit": "1.69.0",
+      "numba": "0.68.1",
+      "pytest": "9.2.0",
+      "requests": "2.34.2"
+    }
+  }
+}

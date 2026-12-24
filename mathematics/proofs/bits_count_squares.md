@@ -12,7 +12,7 @@ Fix N and beta >= 0. Let J tend to 0 with M t^4 -> beta. Then for any two graphs
 
 *Proof.* The high-temperature expansion is Z = 2^N cosh(J)^(2N) times the sum of t^|H| over subgraphs H with all degrees even. The prefactor is the same for all graphs of degree 4 on N vertices. The smallest nonempty even subgraphs are squares, and all others have at least six edges. The sum is 1 + Q t^4 + O(t^6), with finitely many terms for fixed N. Its logarithm times M tends to beta Q. QED.
 
-Without the bipartition triangles would enter at order t^3. In the same limit M t^3 diverges, so bits then favor triangles without bound.
+Without the bipartition triangles would enter at order t^3. For J > 0 the product M t^3 diverges in the same limit, so bits then favor triangles without bound.
 
 ## Proposition 2 (what the count prefers)
 
@@ -33,3 +33,7 @@ The 4-cube has 16 vertices. The 14-vertex case is the incidence graph of the com
 ## Comparison with the curvature action
 
 In this class the Ollivier curvature action is the sum over edges of [1 - s/2]_+, where s is the number of squares on the edge. The square count gives the sum of 1 - s/2 without the cut at zero, because the sum of s over edges is 4Q and 2N - 2Q is that sum. The two agree when no edge has three squares. They differ in one respect. Curvature gives no further reward after two squares per edge, so flat sheets, tubes and cubes all cost zero. The bits reward the third square, so closed pieces of 14 or 16 vertices win over any sheet, which has Q = N.
+
+## Earlier work
+
+Gorsky and Valba ([2021](https://arxiv.org/abs/2101.04072)) study the same square count under the same short-cycle condition. They report isolated hypercubes and closed chains of hypercubes. The derivation from Ising bits and the 14-vertex minimizer do not appear there, as far as a short search shows.

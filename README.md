@@ -46,7 +46,7 @@ The question remains open. A learned network can predict its neighbors while spl
 | Stage | Checks | Finding |
 |---|---|---|
 | METRIC | 3/4 | Multi-lag HAC (0/30) & circular shift (1/30) fix noisy HMM nulls; sub-c_T & T_eff bounds mapped. |
-| SPACE | 2/4 | Fixed two-terminal substitutions exclude arbitrarily large grid minors. |
+| SPACE | 2/4 | A curvature action leaves global shape open. Slower runs moved graphs further from a square sheet. |
 | LOCALITY | 2/4 | From noisy all-to-all links a stable connected network forms in 22/22 runs. It looks random, not spatial. |
 | TIME | 1/4 | One altered bit changes the echo. Entropy grows in both directions. |
 | OBJECTS | 2/4 | Two detectors agree on 900 placements. Critters retained a pair in 5/9 classes, Life in 0/71. |

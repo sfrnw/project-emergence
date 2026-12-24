@@ -1,0 +1,9 @@
+# Session 37 | The longer we wait, the less it looks like a square sheet
+
+24 December 2026 | [Technical report](2026-12-24_session37_technical.md) | [Independent review](../negative_results/adversarial_review_session37.md)
+
+If the curvature rule really wants a flat sheet, giving it more time should make the sheet better. We gave it 10 and then 80 times more time.
+
+**The opposite happened.** With 400 vertices, a flat sheet has 145 others within eight steps. The networks went from 210 to 149 to 100. The middle value looks like a sheet only because the process was passing by. More vertices ended up with a tidy grid right around them, yet the whole network grew longer than a flat square of the same size. A long flat strip could give similar numbers. But almost half of the vertices still sit at some defect, so the networks are not flat strips either.
+
+The rule sees only what happens around each link. A sheet, a tube and a small cube all look perfect to it. Something else has to decide the overall shape. That is now the open question.

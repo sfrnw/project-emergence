@@ -163,3 +163,7 @@ Recorded in the [daily reports](reports/daily/) and summarized in [RESEARCH_STAT
 ## Session 34 (2026-12-24)
 
 [EXP-011](reports/daily/2026-12-24_session34_technical.md): H058a to H058d [OBSERVED]. Exact lower bounds for the curvature action of cubic graphs with independent short cycles, checked by enumeration up to 16 vertices. Role 6 confirmed the proof, corrected three steps in wording and rejected the phrase "not circles" for the connected case.
+
+## Sessions 35 to 37 (2026-12-24)
+
+[EXP-012](reports/daily/2026-12-24_session35_technical.md): H059a to H059d [OBSERVED], stage credit vetoed, sheet reading rejected. [EXP-013](reports/daily/2026-12-24_session36_technical.md): H060a, H060b [OBSERVED], H060c, H060d [REFUTED], square-counting limit of Ising bits [DERIVED]. [EXP-014](reports/daily/2026-12-24_session37_technical.md): H061a to H061c [OBSERVED], slower annealing moves the graphs away from a square sheet. The new engine is about 60 times faster than the first one.

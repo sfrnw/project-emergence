@@ -18,7 +18,7 @@ const document = {
 };
 document.getElementById("nodes").value = 100;
 document.getElementById("mass").value = 90;
-const defaults = {pulseCase: "0", selection: "L", pairSeed: "0", appear: "5", capArm: "A", capSeed: "0"};
+const defaults = {pulseCase: "0", selection: "L", pairSeed: "0", appear: "5", capArm: "A", capSeed: "0", curvKind: "grid", curvRun: "0"};
 for (const [id, value] of Object.entries(defaults)) document.getElementById(id).value = value;
 const context = {document, window: {}};
 vm.runInNewContext(script, context);
@@ -52,4 +52,17 @@ for (const name of ["0", "1", "2", "3", "4", "5"]) {
   context.renderPulse();
   assert.doesNotMatch(document.getElementById("pulseRows").innerHTML, /NaN|undefined/);
 }
-console.log("Dashboard smoke test passed, 20 mass selections, 36 capacity runs, 6 pulse cases.");
+const pieces = {grid: 100, chance: 100, even: 40, odd: 42, free: 60, joined: 60};
+for (const [kind, size] of Object.entries(pieces)) {
+  for (let run = 0; run < 6; run++) {
+    document.getElementById("curvKind").value = kind;
+    document.getElementById("curvRun").value = String(run);
+    context.renderCurvature();
+    assert.equal(document.getElementById("curvLinks").innerHTML.split("<circle").length, size + 1);
+    for (const id of ["curvLinks", "curvChart", "curvTable", "curvStats"]) {
+      const item = document.getElementById(id);
+      assert.doesNotMatch((item.innerHTML || "") + (item.textContent || ""), /NaN|undefined/);
+    }
+  }
+}
+console.log("Dashboard smoke test passed, 20 mass selections, 36 capacity runs, 36 curvature graphs, 6 pulse cases.");

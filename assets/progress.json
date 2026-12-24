@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 34,
-    "experiments": 57,
-    "tests_passed": 167,
+    "sessions": 37,
+    "experiments": 60,
+    "tests_passed": 181,
     "verified_papers": 45,
-    "refuted_hypotheses": 37,
-    "proved_theorems": 3,
-    "role6_audits": 34,
-    "kg_nodes": 263
+    "refuted_hypotheses": 39,
+    "proved_theorems": 4,
+    "role6_audits": 37,
+    "kg_nodes": 277
   },
   "checks": [
     {
@@ -48,8 +48,8 @@
       "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure 1D graph rewriting rules.",
       "level": 2,
       "verdict": "WIDTH BOUND",
-      "note": "Fixed two-terminal substitutions exclude arbitrarily large grid minors.",
-      "status": "The corrected proof bounds treewidth at every generation for synchronous substitutions with fresh interiors. It makes no general spectral or manifold claim."
+      "note": "A curvature action leaves global shape open. Slower runs moved graphs further from a square sheet.",
+      "status": "The bounded-treewidth proposition stands. EXP-011 to EXP-014 tested a published curvature action. Sheets, tubes and closed cubes can share action zero. Degree-four graphs had longer distances than random controls, but reviewers found patches joined by tubes and handles. At N=400 slower annealing took the count within radius 8 from 210 to 100, against 145 for a square sheet. Stage credit was vetoed."
     },
     {
       "name": "LOCALITY",

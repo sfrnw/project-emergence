@@ -1307,6 +1307,138 @@
         "RQ08",
         "RQ15"
       ]
+    },
+    {
+      "id": "H059a",
+      "title": "Annealed bipartite graphs of degree four have mean distances at least 1.2 to 1.3 times those of a matched random control from N=64 to 196.",
+      "experiment": "EXP-012",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H059b",
+      "title": "The slope of log distance on log N lies between 0.40 and 0.75 with the action and is at most 0.30 without it. The value depends on N=36 and does not identify a dimension.",
+      "experiment": "EXP-012",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H059c",
+      "title": "At least 60% of edges lie in exactly two squares from N=64 up.",
+      "experiment": "EXP-012",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H059d",
+      "title": "The obstruction index falls to at most 0.6 of its value between N=36 and 196 with the action and stays above 0.95 without it. Thin tubes pass too.",
+      "experiment": "EXP-012",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H060a",
+      "title": "A square-counting action splits graphs into closed pieces of 14 or 16 vertices.",
+      "experiment": "EXP-013",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H060b",
+      "title": "With connection required the square action puts at least 45% of edges in three squares, the capped curvature action at most 35%.",
+      "experiment": "EXP-013",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H060c",
+      "title": "The exact Ising weight is within 0.25 of its square-counting limit at t=0.1. The error was 0.476, as the exact t^2 correction predicts.",
+      "experiment": "EXP-013",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H060d",
+      "title": "At least 10 of 12 runs with the exact Ising weight at t=0.3 end at the 4-cube. 8 did, close to the exact expectation.",
+      "experiment": "EXP-013",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H061a",
+      "title": "With slower annealing the number of vertices within radius 8 at N=400 falls below the value of a flat sheet.",
+      "experiment": "EXP-014",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H061b",
+      "title": "At 8,000 sweeps mean distances exceed 1.1 times those of a square torus at N=196 and 400.",
+      "experiment": "EXP-014",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H061c",
+      "title": "At 8,000 sweeps at least 70% of edges lie in exactly two squares while the action is lower than at 100 sweeps in every pair.",
+      "experiment": "EXP-014",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
     }
   ]
 }

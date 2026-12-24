@@ -84,6 +84,36 @@ def capacity_panel():
     return runs
 
 
+def curvature_panel():
+    """Final graphs of EXP-011 and EXP-012 with display coordinates, and the distance table."""
+    import networkx as nx
+    import numpy as np
+
+    def packed(nb):
+        g = nx.Graph((u, int(v)) for u, row in enumerate(nb) for v in row)
+        parts = sorted((g.subgraph(k) for k in nx.connected_components(g)), key=len, reverse=True)
+        side = int(np.ceil(np.sqrt(len(parts))))
+        xy = np.zeros((len(g), 2))
+        for i, h in enumerate(parts):
+            pos = nx.kamada_kawai_layout(h)
+            q = np.array([pos[v] for v in h])
+            q = (q - (q.max(0) + q.min(0)) / 2) / (np.ptp(q, axis=0).max() / 2)
+            center = np.array([(i % side + .5) / side, (i // side + .5) / side]) * 2 - 1
+            xy[list(h)] = center + q * (.94 if side == 1 else .8) / side
+        return dict(e=[list(map(int, e)) for e in g.edges], p=np.round(146 * xy).astype(int).tolist())
+
+    out = {}
+    with np.load(ROOT / "results/EXP-011/graphs.npz") as z:
+        for name, arm, n in (("free", "U", 60), ("joined", "Uc", 60), ("even", "B", 40), ("odd", "B", 42)):
+            out[name] = [packed(z[f"{arm}_{n}_{s}"]) for s in range(1000, 1006)]
+    with np.load(ROOT / "results/EXP-012/graphs.npz") as z:
+        for name, arm in (("grid", "T"), ("chance", "R")):
+            out[name] = [packed(z[f"{arm}_100_{s}"]) for s in range(2000, 2006)]
+    with (ROOT / "results/EXP-012/decisions.csv").open(encoding="utf-8") as file:
+        rows = [[r["arm"], int(r["n"]), round(float(r["distance"]), 3)] for r in csv.DictReader(file) if r["arm"] in "TR"]
+    return dict(graphs=out, distance=rows)
+
+
 def build_dashboard() -> Path:
     progress = _load("assets/progress.json")
     hyps = _load("hypotheses/hypothesis_registry.json").get("hypotheses", [])
@@ -128,6 +158,7 @@ def build_dashboard() -> Path:
         "massCurve": mass_curve(),
         "backbones": backbone_panel(),
         "capacity": capacity_panel(),
+        "curvature": curvature_panel(),
         "fresh": _load("results/EXP-008s/summary.json")["long"],
         "pulse": _load("results/EXP-008q/paths.json"),
         "factorial": {f"{i:03b}": [row["path"] for row in _load(
@@ -370,6 +401,35 @@ def build_dashboard() -> Path:
     <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session30_technical.md">Inspect the failed prediction</a></p>
   </section>
   <section class="panel explorer">
+    <h3>EXP-011 and EXP-012 · What does a curvature rule build from a random graph?</h3>
+    <p>Links are swapped at random. Swaps that raise curvature are favored, and short loops may touch along one link only. No positions, no grid and no target size are given.</p>
+    <label>Conditions <select id="curvKind" onchange="renderCurvature()">
+      <option value="grid">4 links each, no odd loops, 100 vertices</option>
+      <option value="chance">Same start, curvature switched off</option>
+      <option value="even">3 links each, no odd loops, 40 vertices</option>
+      <option value="odd">3 links each, no odd loops, 42 vertices</option>
+      <option value="free">3 links each, triangles allowed, 60 vertices</option>
+      <option value="joined">Same, must stay in one piece</option>
+    </select></label>
+    <label>Run <input type="range" min="0" max="5" value="0" id="curvRun" oninput="renderCurvature()">
+      <output id="curvRunValue" for="curvRun"></output></label>
+    <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+      <svg viewBox="-160 -160 320 320" style="width:min(100%,400px)" id="curvLinks" role="img" aria-label="Final graph"></svg>
+      <div style="flex:1;min-width:260px">
+        <strong id="curvStats" aria-live="polite"></strong>
+        <p id="curvNote"></p>
+        <svg viewBox="0 0 420 250" style="width:100%;max-width:520px" id="curvChart" role="img"
+          aria-label="Average steps between two vertices against number of vertices, table below"></svg>
+        <details><summary>Show the numbers</summary><div style="overflow-x:auto"><table>
+          <thead><tr><th>Vertices</th><th>Curvature on, median of 6</th><th>Curvature off, median of 6</th><th>Square torus</th></tr></thead>
+          <tbody id="curvTable"></tbody></table></div></details>
+        <p>With curvature on, distances are longer than in a random network. The result is not a sheet. The networks are flat patches with many defects and narrow necks, and slower runs move further away from a square sheet.
+        <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session35_technical.md">Degree four</a> ·
+        <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session34_technical.md">Degree three</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="panel explorer">
     <h3>EXP-008v · Sixty-four agents start fully connected. What remains?</h3>
     <p>Every pair starts with the same weak link, up to 3% noise. After 120 updates only strong links are drawn. Change how many strong links one agent can afford, and whether the rule avoids tight triangles.</p>
     <label>Rule <select id="capArm" onchange="renderCapacity()">
@@ -578,6 +638,50 @@ function renderBackbone() {{
   el('linkStats').textContent = `${{edges.length}} links · largest group ${{sizes[largest]}} / 64`;
 }}
 
+function renderCurvature() {{
+  const el = id => document.getElementById(id);
+  const kind = el('curvKind').value || 'grid', run = Number(el('curvRun').value || 0);
+  const g = DATA.curvature.graphs[kind][run], n = g.p.length;
+  const groups = Array.from({{length:n}}, (_,i) => i);
+  for (const [i,j] of g.e) {{
+    const from = groups[j], to = groups[i];
+    for (let v = 0; v < n; v++) if (groups[v] === from) groups[v] = to;
+  }}
+  const pieces = new Set(groups).size;
+  const ink = kind === 'chance' ? '#d95926' : '#3987e5';
+  el('curvLinks').innerHTML = g.e.map(([i,j]) =>
+    `<line x1="${{g.p[i][0]}}" y1="${{g.p[i][1]}}" x2="${{g.p[j][0]}}" y2="${{g.p[j][1]}}" stroke="${{ink}}" stroke-width="1.5" opacity=".7"/>`
+  ).join('') + g.p.map(([x,y], i) => `<circle cx="${{x}}" cy="${{y}}" r="3" fill="#e6eefc"><title>Vertex ${{i}}</title></circle>`).join('');
+  el('curvRunValue').textContent = (run + 1) + ' of 6';
+  el('curvStats').textContent = `${{n}} vertices · ${{g.e.length}} links · ${{pieces}} ${{pieces === 1 ? 'piece' : 'pieces'}}`;
+  el('curvNote').textContent = {{
+    grid: 'Most links end up in exactly two squares. The flat patches are joined by tubes and handles.',
+    chance: 'The same swaps without curvature leave a tangle.',
+    even: 'A closed band of 20 squares. With an even number of squares it is a cylinder.',
+    odd: 'A closed band of 21 squares. With an odd number and no odd loops it must be a Mobius strip.',
+    free: 'With triangles allowed the best state is a set of separate 10-vertex tiles.',
+    joined: 'The best single piece is a ring of small tiles. From far away it is a circle again.'
+  }}[kind];
+  const sizes = [36,64,100,144,196], rows = DATA.curvature.distance;
+  const median = (arm,m) => {{ const v = rows.filter(r => r[0] === arm && r[1] === m).map(r => r[2]).sort((a,b) => a-b); return (v[2]+v[3])/2; }};
+  const torus = m => (Math.sqrt(m)/2)*m/(m-1);
+  const top = Math.ceil(Math.max(...rows.map(r => r[2]), torus(196)));
+  const X = m => 44 + (m-20)/(200-20)*300, Y = d => 214 - d/top*190;
+  const line = f => sizes.map((m,i) => (i ? 'L' : 'M') + X(m).toFixed(1) + ' ' + Y(f(m)).toFixed(1)).join('');
+  const grid = Array.from({{length: Math.floor(top/2)+1}}, (_,i) => 2*i);
+  const dots = (arm,color,name) => rows.filter(r => r[0] === arm).map(r =>
+    `<circle cx="${{X(r[1])}}" cy="${{Y(r[2]).toFixed(1)}}" r="4" fill="${{color}}" stroke="#0f172a" stroke-width="2"><title>${{name}}, ${{r[1]}} vertices: ${{r[2].toFixed(2)}} steps</title></circle>`).join('');
+  const label = (y,t) => `<text x="350" y="${{y}}" fill="#e6eefc" font-size="11">${{t}}</text>`;
+  el('curvChart').innerHTML = grid.map(d => `<line x1="44" x2="344" y1="${{Y(d)}}" y2="${{Y(d)}}" stroke="#233559"/><text x="38" y="${{Y(d)+4}}" text-anchor="end" fill="#93a7cc" font-size="11">${{d}}</text>`).join('')
+    + sizes.map(m => `<text x="${{X(m)}}" y="230" text-anchor="middle" fill="#93a7cc" font-size="11">${{m}}</text>`).join('')
+    + `<text x="194" y="246" text-anchor="middle" fill="#93a7cc" font-size="11">Vertices</text><text x="44" y="12" fill="#93a7cc" font-size="11">Average steps between two vertices</text>`
+    + `<path d="${{line(torus)}}" fill="none" stroke="#93a7cc" stroke-width="1.5" stroke-dasharray="5 4"/>`
+    + `<path d="${{line(m => median('R',m))}}" fill="none" stroke="#d95926" stroke-width="2"/><path d="${{line(m => median('T',m))}}" fill="none" stroke="#3987e5" stroke-width="2"/>`
+    + dots('R','#d95926','Curvature off') + dots('T','#3987e5','Curvature on')
+    + label(Y(median('T',196))+16,'Curvature on') + label(Y(torus(196))-4,'Square torus') + label(Y(median('R',196))+4,'Curvature off');
+  el('curvTable').innerHTML = sizes.map(m => `<tr><td>${{m}}</td><td>${{median('T',m).toFixed(2)}}</td><td>${{median('R',m).toFixed(2)}}</td><td>${{torus(m).toFixed(2)}}</td></tr>`).join('');
+}}
+
 function renderCapacity() {{
   const el = id => document.getElementById(id);
   const seed = Number(el('capSeed').value || 0);
@@ -756,6 +860,7 @@ function filterHyps(kind, btn) {{
 
 document.getElementById('freshJoint').textContent = DATA.fresh.joint;
 renderPulse();
+renderCurvature();
 renderCapacity();
 renderBackbone();
 renderMass();

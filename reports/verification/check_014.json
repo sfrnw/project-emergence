@@ -1,0 +1,12 @@
+{
+  "graphs": 30,
+  "max_difference": 1.7763568394002505e-15,
+  "median_within8": [
+    209.78,
+    149.0925,
+    99.8825
+  ],
+  "H061a": true,
+  "H061b": true,
+  "H061c": true
+}
