@@ -1,0 +1,148 @@
+{
+  "H062a": {
+    "unknown": 0,
+    "passed": true
+  },
+  "H062b": {
+    "scores": [
+      0.024,
+      -0.086,
+      2.97,
+      3.447,
+      0.848,
+      -1.638
+    ],
+    "pooled": [
+      0.54963,
+      0.13666,
+      0.08192,
+      0.0823,
+      0.0822,
+      0.06729
+    ],
+    "total_variation": 0.011733515335316594,
+    "passed": true
+  },
+  "H062c": {
+    "shares": {
+      "chain": 0.5202716641013028,
+      "klein": 0.2538758152303274,
+      "torus": 0.2258525206683699
+    },
+    "passed": true
+  },
+  "exact_checks": {
+    "search_nodes": 4277,
+    "largest_partial": 21,
+    "chain_nodes": 266950,
+    "weights": [
+      {
+        "n": 26,
+        "torus": "3/104",
+        "klein": "0",
+        "chain": "1/8"
+      },
+      {
+        "n": 28,
+        "torus": "1/28",
+        "klein": "0",
+        "chain": "43/224"
+      },
+      {
+        "n": 30,
+        "torus": "1/15",
+        "klein": "11/120",
+        "chain": "1/16"
+      },
+      {
+        "n": 32,
+        "torus": "15/256",
+        "klein": "1/32",
+        "chain": "3/16"
+      },
+      {
+        "n": 34,
+        "torus": "5/136",
+        "klein": "0",
+        "chain": "1/8"
+      },
+      {
+        "n": 36,
+        "torus": "23/288",
+        "klein": "1/12",
+        "chain": "53/288"
+      },
+      {
+        "n": 38,
+        "torus": "3/76",
+        "klein": "0",
+        "chain": "1/16"
+      },
+      {
+        "n": 40,
+        "torus": "13/160",
+        "klein": "13/160",
+        "chain": "29/160"
+      },
+      {
+        "n": 42,
+        "torus": "1/14",
+        "klein": "13/168",
+        "chain": "1/8"
+      },
+      {
+        "n": 44,
+        "torus": "5/88",
+        "klein": "0",
+        "chain": "63/352"
+      },
+      {
+        "n": 46,
+        "torus": "1/23",
+        "klein": "0",
+        "chain": "1/16"
+      },
+      {
+        "n": 48,
+        "torus": "11/96",
+        "klein": "7/48",
+        "chain": "17/96"
+      },
+      {
+        "n": 50,
+        "torus": "23/400",
+        "klein": "1/20",
+        "chain": "1/8"
+      },
+      {
+        "n": 52,
+        "torus": "1/16",
+        "klein": "0",
+        "chain": "73/416"
+      }
+    ]
+  },
+  "elapsed_seconds": 351.0208910999936,
+  "provenance": {
+    "timestamp_utc": "2026-12-24T18:50:07.924156+00:00",
+    "python_version": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "cpu_count_logical": 22,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "networkx": "3.7",
+      "igraph": "1.0.0",
+      "sympy": "1.14.0",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "plotly": "7.2.0",
+      "scikit-learn": "1.10.0",
+      "streamlit": "1.69.0",
+      "numba": "0.68.1",
+      "pytest": "9.2.0",
+      "requests": "2.34.2"
+    }
+  }
+}
