@@ -51,11 +51,14 @@ On a scattering trajectory `fg_trial[56:97]` (`128 × 128`), extract isolated 1-
 ### Phase 2 — Centered, Wrap-Free (`128 × 128`), Zero-Truncation Symmetry-Complete Scattering Census
 Evaluated on **all `5` rules** (`critters`, `c4comp_1_0_0_3`, `c4comp_1_1_0_3`, `conway_life`, `highlife`) using each rule's prospectively discovered Phase-1 template `M*`:
 - **Board & Windows**: `128 × 128` periodic torus, target collision tick `t* = 24`, early contact window `t in [1, 48]`, late survival window `t in [56, 96]` (evolved to `T = 120` for stationary oscillator confirmation).
-- **Centered Placement & Complete Phase Enumeration**:
-  - Center Soliton A so its center-of-mass hits `(64, 64)` at `t* = 24`; rotate by `angle in {90°, 180°}` and advance by `step * dl` for all distinct phases modulo `P_min` (`dl in {0}` for `P_min = 2` Margolus rules `c4comp_1_0_0_3` / `c4comp_1_1_0_3`; `dl in {0, 1}` for `P_min = 4` `critters`; `dl in {0, 1, 2, 3}` for `P_min = 4` `conway_life` / `highlife`); center B's `t = 24` center-of-mass onto A's.
+- **Centered Placement & Complete Phase / Longitudinal-Parity Enumeration**:
+  - Center Soliton A so its center-of-mass hits `(64, 64)` at `t* = 24`; rotate by `angle in {90°, 180°}` and enumerate all distinct relative phases/longitudinal collision parities:
+    - For `P_min = 4` `critters` (`step = 2`): `dl in {0, 1}` (advancing B by `2*dl` ticks, covering both even phases of `P = 4`).
+    - For `P_min = 2` speed-$c$ Margolus rules (`c4comp_1_0_0_3`, `c4comp_1_1_0_3`, `step = 2`): `dl in {0, 1}` applied as a relative longitudinal offset of `2*dl` cells along B's velocity vector after centering at `t* = 24`, covering both distinct head-on closing parities (`0 mod 4` and `2 mod 4`).
+    - For `P_min = 4` Moore rules (`conway_life`, `highlife`, `step = 1`): `dl in {0, 1, 2, 3}` (advancing B by `dl` ticks, covering all 4 glider phases).
   - Sweep transverse offset `b` symmetrically (`B_max` starting at `10`, expanding up to `16` until `>= 3` consecutive zero-contact margins on both ends), plus `2` `off_path` controls (`b = +-28`) per `(rule, angle, dl)`.
-- **Aligned Co-Primary Classifiers (`[56, 96]`, exact 41-tick unbroken window)**:
-  - **Classifier 1 (Aligned Minimal-Period Tracker)**: Detect vacuum-verified composite solitons (`s in [2, 16]`) starting at **`t0 == 56`** and spanning **`span_ticks >= 40`** (all ticks `56..96`), plus separate diagnostic `late_emitted_after_56` (`t0 > 56`, `L_min = 32`).
+- **Aligned Co-Primary Classifiers (`[56, 96]`, exact unbroken late-window criterion)**:
+  - **Classifier 1 (Aligned Minimal-Period Tracker)**: Detect vacuum-verified composite solitons (`s in [2, 16]`) starting within the first period (`56 <= t0 < 56 + P_min`) and persisting through the end of the late window (`t0 + span_ticks >= 96 - (P_min - 2)`), accommodating Critters' alternating connected/disconnected `P = 4` phase while excluding late-emitted `t0 >= 56 + P_min` methuselah gliders (logged separately in `late_emitted_after_56`).
   - **Classifier 2 (Decoupled Full-Orbit Verifier)**: Exact support match on all 41 ticks `t = 56..96`, plus exact pair partition check, stationary periodic residual check through `t = 120`, and free 1-cell ballistic photon detection (`detect_free_1cell_photons`).
 - **Exact Unordered $D_4$/$C_4$ + Particle-Exchange Deduplication**: Canonical key on last pre-contact frame `t_pre = first_contact_tick - 1` modulo full rule symmetry (`D_4` for `critters`/`conway_life`/`highlife`, `C_4` for chiral `c4comp_*`), valid translations, vacuum polarity, and particle exchange `A <-> B`, with hard assertion that symmetry duplicates share identical physical outcomes!
 
