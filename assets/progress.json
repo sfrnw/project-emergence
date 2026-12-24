@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 20,
-    "experiments": 43,
-    "tests_passed": 112,
+    "sessions": 21,
+    "experiments": 44,
+    "tests_passed": 115,
     "verified_papers": 45,
-    "refuted_hypotheses": 27,
+    "refuted_hypotheses": 28,
     "proved_theorems": 2,
-    "role6_audits": 20,
-    "kg_nodes": 216
+    "role6_audits": 21,
+    "kg_nodes": 219
   },
   "checks": [
     {
@@ -71,9 +71,9 @@
       "name": "OBJECTS",
       "goal": "Detect cohesive mobile gliders (0% noise) & test discrete curvature vs information flow.",
       "level": 1,
-      "verdict": "COUNTEREXAMPLE",
-      "note": "Reversible c4comp_1_1_0_3 gives 0/6 pairs vs Critters 5/9 & Life/HL 0/45 (58/58 bystanders).",
-      "status": "EXP-007i screened all 128 C4 complement-conserving reversible rules (6/128 hits in 3 classes: Critters + 2 novel chiral classes; 0/120 independent-source null FPs) and ran a centered zero-truncation D4+exchange scattering census (58/58 bystander immunity). Reversible mass-conserving c4comp_1_1_0_3 gave 0/6 exact pairs (dissociating into 1-cell photons) vs Critters 5/9 pairs (9/9 any) and Life/HighLife 0/45 pairs (1/45 any), refuting naive reversibility sufficiency (H042a/b REFUTED); OBJECTS remains 1/4."
+      "verdict": "RADIATION LAW",
+      "note": "EXP-007j passed H045a (0/120 nulls, 58/58 bystanders) & confirmed 0/9 vs 4/4 & 6/6 1-cell photons; H=192 EXP-007k next.",
+      "status": "EXP-007j passed H045a (minimal-period 1x detector, 0/120 independent-source nulls, 58/58 Gate B0+ bystanders) and confirmed 100% physical 1-cell radiation-channel separation (closed Critters 0/9 photons, 5/9 exact pairs vs open c4comp_1_0_0_3 4/4 & c4comp_1_1_0_3 6/6 photons, 0% pairs vs dissipative Life/HighLife 0% pairs), while H045b REFUTED caught 2c antipodal wrap on 128x128, diagonal half-lattice parity, and genuine r2d=0 head-on transparency. OBJECTS stays 1/4 pending EXP-007k."
     },
     {
       "name": "SCALE",

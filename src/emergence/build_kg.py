@@ -572,4 +572,16 @@ if __name__ == "__main__":
                          "evidence": evidence, "confidence": 1.0,
                          "source_ref": "results/EXP-006d/summary.json",
                          "date": TODAY, "epistemic_status": "OBSERVED"})
+    s1_nodes.append({"id": "exp:EXP-007j", "type": "Experiment",
+                     "label": "EXP-007j kinematic 1-cell radiation-channel test & minimal-period scattering", "epistemic_status": "OBSERVED"})
+    for source, target, relation, evidence in [
+        ("exp:EXP-007j", "hyp:H045a", "Supports",
+         "Minimal-period single-count detector passed all 5 templates (4,2,2,4,4), 0/120 independent-source nulls, and 58/58 Gate B0+ bystanders."),
+        ("exp:EXP-007j", "hyp:H045b", "Contradicts",
+         "Physical 1-cell radiation separation confirmed 100% (Critters 0/9 photons, 5/9 pairs vs c4comp 4/4 & 6/6 photons, 0/4 & 0/6 pairs), but failed gates g4/g6/g7 via 2c antipodal wrap on 128x128, diagonal half-lattice parity, and genuine r2d=0 head-on transparency."),
+    ]:
+        s1_edges.append({"source": source, "target": target, "type": relation,
+                         "evidence": evidence, "confidence": 1.0,
+                         "source_ref": "results/EXP-007j/summary.json",
+                         "date": TODAY, "epistemic_status": "OBSERVED"})
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

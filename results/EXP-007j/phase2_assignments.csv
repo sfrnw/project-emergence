@@ -1,0 +1,645 @@
+rule_id,angle_deg,dl,offset_b,arm,true_contact,first_contact_tick,overlap_ticks,deviation_ticks,exact_late_superposition,tracker_any_aligned,tracker_pair_aligned,full_orbit_any,full_orbit_pair,late_emitted_after_56,n_free_1cell_photons,has_free_1cell_photons,channel,osc_period,max_mass_error,symmetry_class_key
+critters,90,0,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,0,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,0,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,0,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,0,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,0,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,0,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,0,-3,sweep,1,27,2,22,0,1,0,1,0,0,0,0,single_orbit_plus_oscillator,4,0,"vp0:(((0, 2), (0, 3), (2, 1), (2, 4)), ((3, 1), (4, 3), (5, 3), (6, 1)))"
+critters,90,0,-2,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,0,-1,sweep,1,19,6,30,0,1,1,1,1,0,0,0,exact_full_pair,-1,0,"vp0:(((0, 2), (0, 3), (2, 1), (2, 4)), ((3, 5), (4, 7), (5, 7), (6, 5)))"
+critters,90,0,0,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,0,1,sweep,1,19,2,30,0,1,0,1,0,0,0,0,single_orbit_plus_oscillator,4,0,"vp0:(((0, 2), (0, 3), (2, 1), (2, 4)), ((3, 1), (4, 3), (5, 3), (6, 1)))"
+critters,90,0,2,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,0,3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,0,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,0,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,0,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,0,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,0,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,0,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,0,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,0,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+critters,90,0,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+critters,90,1,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,1,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,1,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,1,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,1,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,1,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,1,-4,sweep,1,33,0,16,0,1,1,1,1,0,0,0,exact_full_pair,-1,0,"vp0:(((0, 2), (0, 3), (2, 1), (2, 4)), ((3, 5), (4, 6), (5, 6), (6, 5)))"
+critters,90,1,-3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,1,-2,sweep,1,25,2,24,0,1,1,1,1,0,0,0,exact_full_pair,-1,0,"vp0:(((0, 2), (0, 3), (2, 1), (2, 4)), ((3, 1), (4, 2), (5, 2), (6, 1)))"
+critters,90,1,-1,sweep,1,23,4,26,0,1,0,1,0,0,0,0,single_orbit_plus_oscillator,12,0,"vp0:(((0, 2), (0, 3), (2, 1), (2, 4)), ((1, 6), (2, 5), (3, 5), (4, 6)))"
+critters,90,1,0,sweep,1,21,4,28,0,1,0,1,0,0,0,0,single_orbit_plus_oscillator,12,0,"vp0:(((0, 2), (0, 3), (2, 1), (2, 4)), ((1, 6), (2, 5), (3, 5), (4, 6)))"
+critters,90,1,1,sweep,1,19,2,30,0,1,1,1,1,0,0,0,exact_full_pair,-1,0,"vp0:(((0, 2), (0, 3), (2, 1), (2, 4)), ((3, 1), (4, 2), (5, 2), (6, 1)))"
+critters,90,1,2,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,1,3,sweep,1,19,0,30,0,1,1,1,1,0,0,0,exact_full_pair,-1,0,"vp0:(((0, 2), (0, 3), (2, 1), (2, 4)), ((3, 5), (4, 6), (5, 6), (6, 5)))"
+critters,90,1,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,1,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,1,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,1,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,1,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,1,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,1,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,90,1,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+critters,90,1,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+critters,180,0,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,-3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,-2,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,-1,sweep,1,22,2,4,1,1,1,1,1,0,0,0,exact_unperturbed_recovery,-1,0,"vp1:(((0, 0), (0, 3), (2, 1), (2, 2)), ((3, 3), (3, 4), (5, 2), (5, 5)))"
+critters,180,0,0,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,1,sweep,1,22,2,4,1,1,1,1,1,0,0,0,exact_unperturbed_recovery,-1,0,"vp1:(((0, 0), (0, 3), (2, 1), (2, 2)), ((3, 3), (3, 4), (5, 2), (5, 5)))"
+critters,180,0,2,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,0,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+critters,180,0,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+critters,180,1,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,1,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,1,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,1,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,1,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,1,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,1,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,1,-3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,1,-2,sweep,1,25,0,24,0,1,1,1,1,0,0,0,exact_full_pair,-1,0,"vp0:(((0, 2), (0, 3), (2, 1), (2, 4)), ((1, 6), (1, 7), (2, 5), (2, 8)))"
+critters,180,1,-1,sweep,1,23,2,26,0,1,0,1,0,0,0,0,single_orbit_plus_oscillator,8,0,"vp0:(((0, 2), (0, 3), (2, 1), (2, 4)), ((3, 4), (3, 5), (4, 3), (4, 6)))"
+critters,180,1,0,sweep,1,24,2,25,0,1,0,1,0,0,0,0,single_orbit_plus_oscillator,4,0,"vp1:(((0, 0), (0, 3), (2, 1), (2, 2)), ((2, 0), (2, 3), (3, 1), (3, 2)))"
+critters,180,1,1,sweep,1,23,2,26,0,1,0,1,0,0,0,0,single_orbit_plus_oscillator,8,0,"vp0:(((0, 2), (0, 3), (2, 1), (2, 4)), ((3, 4), (3, 5), (4, 3), (4, 6)))"
+critters,180,1,2,sweep,1,25,0,24,0,1,1,1,1,0,0,0,exact_full_pair,-1,0,"vp0:(((0, 2), (0, 3), (2, 1), (2, 4)), ((1, 6), (1, 7), (2, 5), (2, 8)))"
+critters,180,1,3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,1,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,1,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,1,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,1,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,1,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,1,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,1,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+critters,180,1,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+critters,180,1,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+c4comp_1_0_0_3,90,0,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,0,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,0,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,0,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,0,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,0,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,0,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,0,-3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,0,-2,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,0,-1,sweep,1,25,0,24,0,1,0,1,0,0,3,1,single_orbit_plus_1cell_photons,-1,0,"vp0:(((0, 0), (1, 0), (2, 0)), ((2, 1), (2, 2), (2, 3)))"
+c4comp_1_0_0_3,90,0,0,sweep,1,23,2,26,0,0,0,0,0,0,4,1,dissociation_into_1cell_photons,-1,0,"vp0:(((0, 0), (1, 0), (2, 0)), ((0, 1), (0, 2), (0, 3)))"
+c4comp_1_0_0_3,90,0,1,sweep,1,22,2,27,0,0,0,0,0,0,4,1,dissociation_into_1cell_photons,-1,0,"vp1:(((0, 0), (0, 1), (0, 2)), ((0, 3), (1, 3), (2, 3)))"
+c4comp_1_0_0_3,90,0,2,sweep,1,22,0,27,0,1,0,1,0,0,3,1,single_orbit_plus_1cell_photons,-1,0,"vp1:(((0, 0), (0, 1), (0, 2)), ((1, 2), (2, 2), (3, 2)))"
+c4comp_1_0_0_3,90,0,3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,0,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,0,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,0,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,0,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,0,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,0,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,0,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,0,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+c4comp_1_0_0_3,90,0,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+c4comp_1_0_0_3,90,1,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,1,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,1,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,1,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,1,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,1,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,1,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,1,-3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,1,-2,sweep,1,25,0,24,0,1,0,1,0,0,3,1,single_orbit_plus_1cell_photons,-1,0,"vp0:(((0, 0), (1, 0), (2, 0)), ((2, 1), (2, 2), (2, 3)))"
+c4comp_1_0_0_3,90,1,-1,sweep,1,23,2,26,0,0,0,0,0,0,4,1,dissociation_into_1cell_photons,-1,0,"vp0:(((0, 0), (1, 0), (2, 0)), ((0, 1), (0, 2), (0, 3)))"
+c4comp_1_0_0_3,90,1,0,sweep,1,22,2,27,0,0,0,0,0,0,4,1,dissociation_into_1cell_photons,-1,0,"vp1:(((0, 0), (0, 1), (0, 2)), ((0, 3), (1, 3), (2, 3)))"
+c4comp_1_0_0_3,90,1,1,sweep,1,22,0,27,0,1,0,1,0,0,3,1,single_orbit_plus_1cell_photons,-1,0,"vp1:(((0, 0), (0, 1), (0, 2)), ((1, 2), (2, 2), (3, 2)))"
+c4comp_1_0_0_3,90,1,2,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,1,3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,1,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,1,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,1,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,1,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,1,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,1,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,1,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,90,1,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+c4comp_1_0_0_3,90,1,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+c4comp_1_0_0_3,180,0,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,-3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,-2,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,-1,sweep,0,-1,0,0,1,0,0,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,0,sweep,0,-1,0,0,1,0,0,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,1,sweep,0,-1,0,0,1,0,0,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,2,sweep,0,-1,0,0,1,0,0,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,0,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+c4comp_1_0_0_3,180,0,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+c4comp_1_0_0_3,180,1,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,-3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,-2,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,-1,sweep,0,-1,0,0,1,0,0,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,0,sweep,0,-1,0,0,1,0,0,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,1,sweep,0,-1,0,0,1,0,0,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,2,sweep,0,-1,0,0,1,0,0,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_0_0_3,180,1,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+c4comp_1_0_0_3,180,1,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+c4comp_1_1_0_3,90,0,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,0,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,0,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,0,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,0,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,0,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,0,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,0,-3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,0,-2,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,0,-1,sweep,1,24,0,25,0,1,0,1,0,0,3,1,single_orbit_plus_1cell_photons,-1,0,"vp1:(((0, 0), (0, 1), (0, 2)), ((1, 2), (2, 2), (3, 2)))"
+c4comp_1_1_0_3,90,0,0,sweep,1,24,2,25,0,0,0,0,0,0,4,1,dissociation_into_1cell_photons,-1,0,"vp1:(((0, 0), (0, 1), (0, 2)), ((0, 3), (1, 3), (2, 3)))"
+c4comp_1_1_0_3,90,0,1,sweep,1,25,2,24,0,0,0,0,0,0,4,1,dissociation_into_1cell_photons,-1,0,"vp0:(((0, 0), (1, 0), (2, 0)), ((0, 1), (0, 2), (0, 3)))"
+c4comp_1_1_0_3,90,0,2,sweep,1,27,0,22,0,1,0,1,0,0,3,1,single_orbit_plus_1cell_photons,-1,0,"vp0:(((0, 0), (1, 0), (2, 0)), ((2, 1), (2, 2), (2, 3)))"
+c4comp_1_1_0_3,90,0,3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,0,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,0,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,0,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,0,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,0,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,0,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,0,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,0,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+c4comp_1_1_0_3,90,0,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+c4comp_1_1_0_3,90,1,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,1,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,1,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,1,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,1,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,1,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,1,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,1,-3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,1,-2,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,1,-1,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,1,0,sweep,1,24,0,25,0,1,0,1,0,0,3,1,single_orbit_plus_1cell_photons,-1,0,"vp1:(((0, 0), (0, 1), (0, 2)), ((1, 2), (2, 2), (3, 2)))"
+c4comp_1_1_0_3,90,1,1,sweep,1,24,2,25,0,0,0,0,0,0,4,1,dissociation_into_1cell_photons,-1,0,"vp1:(((0, 0), (0, 1), (0, 2)), ((0, 3), (1, 3), (2, 3)))"
+c4comp_1_1_0_3,90,1,2,sweep,1,25,2,24,0,0,0,0,0,0,4,1,dissociation_into_1cell_photons,-1,0,"vp0:(((0, 0), (1, 0), (2, 0)), ((0, 1), (0, 2), (0, 3)))"
+c4comp_1_1_0_3,90,1,3,sweep,1,27,0,22,0,1,0,1,0,0,3,1,single_orbit_plus_1cell_photons,-1,0,"vp0:(((0, 0), (1, 0), (2, 0)), ((2, 1), (2, 2), (2, 3)))"
+c4comp_1_1_0_3,90,1,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,1,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,1,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,1,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,1,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,1,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,1,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,90,1,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+c4comp_1_1_0_3,90,1,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+c4comp_1_1_0_3,180,0,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,-3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,-2,sweep,1,24,0,25,0,0,0,0,0,0,2,1,dissociation_into_1cell_photons,-1,0,"vp1:(((0, 0), (0, 1), (0, 2)), ((1, 3), (1, 4), (1, 5)))"
+c4comp_1_1_0_3,180,0,-1,sweep,0,-1,0,0,1,0,0,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,0,sweep,0,-1,0,0,1,0,0,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,1,sweep,0,-1,0,0,1,0,0,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,2,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,0,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+c4comp_1_1_0_3,180,0,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+c4comp_1_1_0_3,180,1,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,-3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,-2,sweep,0,-1,0,0,1,0,0,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,-1,sweep,0,-1,0,0,1,0,0,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,0,sweep,0,-1,0,0,1,0,0,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,1,sweep,1,23,0,26,0,0,0,0,0,0,2,1,dissociation_into_1cell_photons,-1,0,"vp0:(((0, 0), (1, 0), (2, 0)), ((3, 1), (4, 1), (5, 1)))"
+c4comp_1_1_0_3,180,1,2,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+c4comp_1_1_0_3,180,1,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+c4comp_1_1_0_3,180,1,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+conway_life,90,0,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,0,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,0,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,0,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,0,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,0,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,0,-4,sweep,1,33,0,16,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,13,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((4, 1), (4, 2), (5, 1), (5, 3), (6, 1)))"
+conway_life,90,0,-3,sweep,1,27,0,22,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 1), (0, 2), (1, 0), (1, 2), (2, 2)), ((4, 3), (4, 4), (4, 5), (5, 3), (6, 4)))"
+conway_life,90,0,-2,sweep,1,23,2,26,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,7,"vp0:(((0, 1), (0, 2), (1, 0), (1, 2), (2, 2)), ((3, 4), (3, 5), (3, 6), (4, 4), (5, 5)))"
+conway_life,90,0,-1,sweep,1,20,5,29,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((1, 5), (2, 4), (2, 5), (3, 4), (3, 6)))"
+conway_life,90,0,0,sweep,1,18,9,31,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,7,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((4, 1), (4, 2), (5, 2), (5, 3), (6, 1)))"
+conway_life,90,0,1,sweep,1,16,9,33,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,7,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((4, 1), (4, 2), (5, 2), (5, 3), (6, 1)))"
+conway_life,90,0,2,sweep,1,14,5,35,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((1, 5), (2, 4), (2, 5), (3, 4), (3, 6)))"
+conway_life,90,0,3,sweep,1,13,2,36,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,7,"vp0:(((0, 1), (0, 2), (1, 0), (1, 2), (2, 2)), ((3, 4), (3, 5), (3, 6), (4, 4), (5, 5)))"
+conway_life,90,0,4,sweep,1,13,0,36,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 1), (0, 2), (1, 0), (1, 2), (2, 2)), ((4, 3), (4, 4), (4, 5), (5, 3), (6, 4)))"
+conway_life,90,0,5,sweep,1,15,0,34,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,13,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((4, 1), (4, 2), (5, 1), (5, 3), (6, 1)))"
+conway_life,90,0,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,0,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,0,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,0,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,0,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,0,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+conway_life,90,0,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+conway_life,90,1,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,1,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,1,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,1,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,1,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,1,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,1,-4,sweep,1,32,0,17,0,1,0,1,0,0,0,0,single_orbit_plus_recoil_or_debris,-1,5,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((4, 1), (4, 2), (5, 1), (5, 3), (6, 1)))"
+conway_life,90,1,-3,sweep,1,26,0,23,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 1), (1, 1), (1, 2), (2, 0), (2, 2)), ((4, 3), (4, 4), (4, 5), (5, 3), (6, 4)))"
+conway_life,90,1,-2,sweep,1,22,2,27,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,76,"vp0:(((0, 1), (1, 1), (1, 2), (2, 0), (2, 2)), ((3, 4), (3, 5), (3, 6), (4, 4), (5, 5)))"
+conway_life,90,1,-1,sweep,1,20,8,29,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((1, 4), (1, 5), (2, 4), (2, 6), (3, 4)))"
+conway_life,90,1,0,sweep,1,17,9,32,0,0,0,0,0,1,0,0,annihilation_or_trapping,-1,79,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((0, 5), (0, 6), (1, 4), (1, 5), (2, 6)))"
+conway_life,90,1,1,sweep,1,16,8,33,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((4, 1), (4, 2), (4, 3), (5, 3), (6, 2)))"
+conway_life,90,1,2,sweep,1,13,6,36,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((2, 4), (2, 5), (2, 6), (3, 4), (4, 5)))"
+conway_life,90,1,3,sweep,1,13,0,36,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((3, 3), (3, 4), (3, 5), (4, 3), (5, 4)))"
+conway_life,90,1,4,sweep,1,14,0,35,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((3, 3), (4, 2), (4, 3), (5, 2), (5, 4)))"
+conway_life,90,1,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,1,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,1,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,1,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,1,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,1,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,1,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+conway_life,90,1,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+conway_life,90,2,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,2,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,2,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,2,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,2,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,2,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,2,-4,sweep,1,29,0,20,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((4, 2), (4, 3), (4, 4), (5, 2), (6, 3)))"
+conway_life,90,2,-3,sweep,1,25,0,24,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,6,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((3, 3), (3, 4), (3, 5), (4, 3), (5, 4)))"
+conway_life,90,2,-2,sweep,1,21,3,28,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((2, 4), (2, 5), (2, 6), (3, 4), (4, 5)))"
+conway_life,90,2,-1,sweep,1,20,7,29,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,20,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((1, 4), (1, 5), (2, 3), (2, 4), (3, 5)))"
+conway_life,90,2,0,sweep,1,19,12,30,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,4,"vp0:(((0, 1), (0, 2), (1, 0), (1, 2), (2, 2)), ((0, 4), (0, 5), (1, 4), (1, 6), (2, 4)))"
+conway_life,90,2,1,sweep,1,16,7,33,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,20,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((1, 4), (1, 5), (2, 3), (2, 4), (3, 5)))"
+conway_life,90,2,2,sweep,1,13,3,36,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((2, 4), (2, 5), (2, 6), (3, 4), (4, 5)))"
+conway_life,90,2,3,sweep,1,13,0,36,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,6,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((3, 3), (3, 4), (3, 5), (4, 3), (5, 4)))"
+conway_life,90,2,4,sweep,1,13,0,36,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((4, 2), (4, 3), (4, 4), (5, 2), (6, 3)))"
+conway_life,90,2,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,2,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,2,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,2,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,2,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,2,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,2,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+conway_life,90,2,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+conway_life,90,3,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,3,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,3,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,3,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,3,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,3,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,3,-4,sweep,1,29,0,20,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((3, 3), (4, 2), (4, 3), (5, 2), (5, 4)))"
+conway_life,90,3,-3,sweep,1,24,0,25,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((3, 3), (3, 4), (3, 5), (4, 3), (5, 4)))"
+conway_life,90,3,-2,sweep,1,20,6,29,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((2, 4), (2, 5), (2, 6), (3, 4), (4, 5)))"
+conway_life,90,3,-1,sweep,1,19,8,30,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((4, 1), (4, 2), (4, 3), (5, 3), (6, 2)))"
+conway_life,90,3,0,sweep,1,16,9,33,0,0,0,0,0,1,0,0,annihilation_or_trapping,-1,91,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((0, 5), (0, 6), (1, 4), (1, 5), (2, 6)))"
+conway_life,90,3,1,sweep,1,15,8,34,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((1, 4), (1, 5), (2, 4), (2, 6), (3, 4)))"
+conway_life,90,3,2,sweep,1,13,2,36,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,76,"vp0:(((0, 1), (1, 1), (1, 2), (2, 0), (2, 2)), ((3, 4), (3, 5), (3, 6), (4, 4), (5, 5)))"
+conway_life,90,3,3,sweep,1,13,0,36,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 1), (1, 1), (1, 2), (2, 0), (2, 2)), ((4, 3), (4, 4), (4, 5), (5, 3), (6, 4)))"
+conway_life,90,3,4,sweep,1,15,0,34,0,1,0,1,0,0,0,0,single_orbit_plus_recoil_or_debris,-1,5,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((4, 1), (4, 2), (5, 1), (5, 3), (6, 1)))"
+conway_life,90,3,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,3,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,3,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,3,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,3,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,3,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,90,3,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+conway_life,90,3,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+conway_life,180,0,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,0,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,0,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,0,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,0,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,0,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,0,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,0,-3,sweep,1,24,0,25,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,36,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((2, 5), (3, 3), (3, 4), (4, 4), (4, 5)))"
+conway_life,180,0,-2,sweep,1,23,0,26,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 1), (0, 2), (1, 0), (1, 2), (2, 2)), ((1, 4), (2, 4), (2, 6), (3, 4), (3, 5)))"
+conway_life,180,0,-1,sweep,1,20,2,29,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((3, 3), (4, 2), (4, 3), (5, 2), (5, 4)))"
+conway_life,180,0,0,sweep,1,19,5,30,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 1), (1, 2), (2, 0), (2, 1), (2, 2)), ((4, 3), (4, 4), (4, 5), (5, 3), (6, 4)))"
+conway_life,180,0,1,sweep,1,19,4,30,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 1), (1, 2), (2, 0), (2, 1), (2, 2)), ((3, 4), (3, 5), (3, 6), (4, 4), (5, 5)))"
+conway_life,180,0,2,sweep,1,22,0,27,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((0, 5), (1, 3), (1, 4), (2, 4), (2, 5)))"
+conway_life,180,0,3,sweep,1,23,0,26,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((1, 5), (2, 4), (3, 4), (3, 5), (3, 6)))"
+conway_life,180,0,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,0,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,0,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,0,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,0,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,0,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,0,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,0,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+conway_life,180,0,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+conway_life,180,1,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,1,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,1,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,1,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,1,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,1,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,1,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,1,-3,sweep,1,23,0,26,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,6,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((2, 4), (3, 4), (3, 6), (4, 4), (4, 5)))"
+conway_life,180,1,-2,sweep,1,20,0,29,0,0,0,0,0,1,0,0,annihilation_or_trapping,-1,78,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((4, 1), (4, 2), (5, 1), (5, 3), (6, 1)))"
+conway_life,180,1,-1,sweep,1,19,5,30,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((4, 2), (4, 3), (4, 4), (5, 2), (6, 3)))"
+conway_life,180,1,0,sweep,1,19,5,30,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((3, 3), (3, 4), (3, 5), (4, 3), (5, 4)))"
+conway_life,180,1,1,sweep,1,19,5,30,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((2, 4), (2, 5), (2, 6), (3, 4), (4, 5)))"
+conway_life,180,1,2,sweep,1,21,0,28,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((0, 4), (1, 4), (1, 6), (2, 4), (2, 5)))"
+conway_life,180,1,3,sweep,1,22,0,27,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((1, 6), (2, 4), (2, 5), (3, 5), (3, 6)))"
+conway_life,180,1,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,1,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,1,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,1,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,1,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,1,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,1,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,1,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+conway_life,180,1,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+conway_life,180,2,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,2,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,2,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,2,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,2,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,2,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,2,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,2,-3,sweep,1,24,0,25,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,76,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((2, 4), (2, 6), (3, 4), (3, 5), (4, 5)))"
+conway_life,180,2,-2,sweep,1,22,0,27,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,133,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((0, 4), (0, 6), (1, 4), (1, 5), (2, 5)))"
+conway_life,180,2,-1,sweep,1,21,5,28,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,5,"vp0:(((0, 1), (1, 2), (2, 0), (2, 1), (2, 2)), ((2, 4), (2, 5), (3, 4), (3, 6), (4, 4)))"
+conway_life,180,2,0,sweep,1,22,8,27,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((2, 3), (2, 4), (3, 2), (3, 3), (4, 4)))"
+conway_life,180,2,1,sweep,1,21,5,28,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,5,"vp0:(((0, 1), (1, 2), (2, 0), (2, 1), (2, 2)), ((2, 4), (2, 5), (3, 4), (3, 6), (4, 4)))"
+conway_life,180,2,2,sweep,1,22,0,27,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,133,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((0, 4), (0, 6), (1, 4), (1, 5), (2, 5)))"
+conway_life,180,2,3,sweep,1,24,0,25,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,76,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((2, 4), (2, 6), (3, 4), (3, 5), (4, 5)))"
+conway_life,180,2,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,2,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,2,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,2,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,2,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,2,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,2,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,2,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+conway_life,180,2,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+conway_life,180,3,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,3,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,3,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,3,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,3,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,3,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,3,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,3,-3,sweep,1,24,0,25,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,6,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((2, 4), (3, 4), (3, 6), (4, 4), (4, 5)))"
+conway_life,180,3,-2,sweep,1,21,0,28,0,0,0,0,0,1,0,0,annihilation_or_trapping,-1,78,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((4, 1), (4, 2), (5, 1), (5, 3), (6, 1)))"
+conway_life,180,3,-1,sweep,1,20,5,29,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((4, 2), (4, 3), (4, 4), (5, 2), (6, 3)))"
+conway_life,180,3,0,sweep,1,20,5,29,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((3, 3), (3, 4), (3, 5), (4, 3), (5, 4)))"
+conway_life,180,3,1,sweep,1,20,5,29,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((2, 4), (2, 5), (2, 6), (3, 4), (4, 5)))"
+conway_life,180,3,2,sweep,1,22,0,27,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((0, 4), (1, 4), (1, 6), (2, 4), (2, 5)))"
+conway_life,180,3,3,sweep,1,23,0,26,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((1, 6), (2, 4), (2, 5), (3, 5), (3, 6)))"
+conway_life,180,3,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,3,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,3,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,3,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,3,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,3,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,3,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+conway_life,180,3,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+conway_life,180,3,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+highlife,90,0,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,0,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,0,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,0,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,0,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,0,-5,sweep,1,32,0,17,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,42,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((4, 2), (4, 3), (5, 2), (5, 4), (6, 2)))"
+highlife,90,0,-4,sweep,1,28,0,21,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,4,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((3, 3), (3, 4), (4, 3), (4, 5), (5, 3)))"
+highlife,90,0,-3,sweep,1,24,1,25,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,6,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((2, 4), (2, 5), (3, 4), (3, 6), (4, 4)))"
+highlife,90,0,-2,sweep,1,21,8,28,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((4, 2), (4, 3), (5, 3), (5, 4), (6, 2)))"
+highlife,90,0,-1,sweep,1,19,9,30,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((0, 5), (1, 4), (1, 5), (2, 4), (2, 6)))"
+highlife,90,0,0,sweep,1,17,9,32,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((0, 5), (1, 4), (1, 5), (2, 4), (2, 6)))"
+highlife,90,0,1,sweep,1,15,8,34,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((4, 2), (4, 3), (5, 3), (5, 4), (6, 2)))"
+highlife,90,0,2,sweep,1,14,1,35,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,6,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((2, 4), (2, 5), (3, 4), (3, 6), (4, 4)))"
+highlife,90,0,3,sweep,1,14,0,35,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,4,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((3, 3), (3, 4), (4, 3), (4, 5), (5, 3)))"
+highlife,90,0,4,sweep,1,14,0,35,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,48,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((4, 2), (4, 3), (5, 2), (5, 4), (6, 2)))"
+highlife,90,0,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,0,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,0,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,0,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,0,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,0,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,0,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+highlife,90,0,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+highlife,90,1,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,1,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,1,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,1,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,1,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,1,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,1,-4,sweep,1,31,0,18,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,50,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((4, 1), (4, 2), (5, 1), (5, 3), (6, 1)))"
+highlife,90,1,-3,sweep,1,25,0,24,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,6,"vp0:(((0, 1), (1, 1), (1, 2), (2, 0), (2, 2)), ((4, 3), (4, 4), (4, 5), (5, 3), (6, 4)))"
+highlife,90,1,-2,sweep,1,21,2,28,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 1), (1, 1), (1, 2), (2, 0), (2, 2)), ((3, 4), (3, 5), (3, 6), (4, 4), (5, 5)))"
+highlife,90,1,-1,sweep,1,19,8,30,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((1, 4), (1, 5), (2, 4), (2, 6), (3, 4)))"
+highlife,90,1,0,sweep,1,16,9,33,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,110,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((0, 5), (0, 6), (1, 4), (1, 5), (2, 6)))"
+highlife,90,1,1,sweep,1,15,8,34,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((4, 1), (4, 2), (4, 3), (5, 3), (6, 2)))"
+highlife,90,1,2,sweep,1,12,6,37,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((2, 4), (2, 5), (2, 6), (3, 4), (4, 5)))"
+highlife,90,1,3,sweep,1,12,0,37,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,4,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((3, 3), (3, 4), (3, 5), (4, 3), (5, 4)))"
+highlife,90,1,4,sweep,1,13,0,36,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((3, 3), (4, 2), (4, 3), (5, 2), (5, 4)))"
+highlife,90,1,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,1,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,1,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,1,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,1,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,1,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,1,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+highlife,90,1,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+highlife,90,2,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,2,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,2,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,2,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,2,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,2,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,2,-4,sweep,1,28,0,21,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,14,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((4, 2), (4, 3), (4, 4), (5, 2), (6, 3)))"
+highlife,90,2,-3,sweep,1,24,0,25,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,6,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((3, 3), (3, 4), (3, 5), (4, 3), (5, 4)))"
+highlife,90,2,-2,sweep,1,20,3,29,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((2, 4), (2, 5), (2, 6), (3, 4), (4, 5)))"
+highlife,90,2,-1,sweep,1,19,7,30,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,19,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((1, 4), (1, 5), (2, 3), (2, 4), (3, 5)))"
+highlife,90,2,0,sweep,1,18,12,30,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 1), (0, 2), (1, 0), (1, 2), (2, 2)), ((0, 4), (0, 5), (1, 4), (1, 6), (2, 4)))"
+highlife,90,2,1,sweep,1,15,7,34,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,19,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((1, 4), (1, 5), (2, 3), (2, 4), (3, 5)))"
+highlife,90,2,2,sweep,1,12,3,37,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((2, 4), (2, 5), (2, 6), (3, 4), (4, 5)))"
+highlife,90,2,3,sweep,1,12,0,37,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,6,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((3, 3), (3, 4), (3, 5), (4, 3), (5, 4)))"
+highlife,90,2,4,sweep,1,12,0,37,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,14,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((4, 2), (4, 3), (4, 4), (5, 2), (6, 3)))"
+highlife,90,2,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,2,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,2,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,2,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,2,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,2,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,2,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+highlife,90,2,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+highlife,90,3,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,3,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,3,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,3,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,3,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,3,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,3,-4,sweep,1,29,0,20,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,13,"vp0:(((0, 1), (1, 1), (1, 2), (2, 0), (2, 2)), ((4, 3), (4, 4), (5, 3), (5, 5), (6, 3)))"
+highlife,90,3,-3,sweep,1,25,1,24,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 1), (1, 1), (1, 2), (2, 0), (2, 2)), ((3, 4), (3, 5), (4, 4), (4, 6), (5, 4)))"
+highlife,90,3,-2,sweep,1,22,5,27,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,49,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((4, 2), (4, 3), (4, 4), (5, 4), (6, 3)))"
+highlife,90,3,-1,sweep,1,19,9,30,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((1, 4), (1, 5), (1, 6), (2, 4), (3, 5)))"
+highlife,90,3,0,sweep,1,18,8,31,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,48,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((0, 4), (0, 5), (1, 4), (1, 6), (2, 4)))"
+highlife,90,3,1,sweep,1,15,6,34,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((1, 5), (1, 6), (2, 4), (2, 5), (3, 6)))"
+highlife,90,3,2,sweep,1,14,3,35,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,19,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((2, 4), (2, 5), (3, 4), (3, 6), (4, 4)))"
+highlife,90,3,3,sweep,1,14,0,35,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((3, 3), (3, 4), (4, 3), (4, 5), (5, 3)))"
+highlife,90,3,4,sweep,1,15,0,34,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,7,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((4, 2), (4, 3), (5, 1), (5, 2), (6, 3)))"
+highlife,90,3,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,3,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,3,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,3,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,3,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,3,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,90,3,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+highlife,90,3,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+highlife,180,0,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,0,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,0,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,0,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,0,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,0,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,0,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,0,-3,sweep,1,23,0,26,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,34,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((1, 5), (2, 3), (2, 4), (3, 4), (3, 5)))"
+highlife,180,0,-2,sweep,1,20,5,29,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 1), (1, 2), (2, 0), (2, 1), (2, 2)), ((2, 4), (2, 5), (2, 6), (3, 4), (4, 5)))"
+highlife,180,0,-1,sweep,1,21,4,28,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,6,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((1, 4), (2, 3), (2, 4), (3, 3), (3, 5)))"
+highlife,180,0,0,sweep,1,20,7,29,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,46,"vp0:(((0, 1), (1, 2), (2, 0), (2, 1), (2, 2)), ((4, 2), (4, 3), (4, 4), (5, 2), (6, 3)))"
+highlife,180,0,1,sweep,1,21,1,28,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((3, 2), (4, 1), (4, 2), (5, 1), (5, 3)))"
+highlife,180,0,2,sweep,1,22,0,27,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((0, 5), (1, 4), (2, 4), (2, 5), (2, 6)))"
+highlife,180,0,3,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,0,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,0,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,0,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,0,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,0,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,0,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,0,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,0,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+highlife,180,0,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+highlife,180,1,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,1,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,1,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,1,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,1,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,1,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,1,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,1,-3,sweep,1,23,0,26,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((1, 6), (2, 4), (2, 5), (3, 5), (3, 6)))"
+highlife,180,1,-2,sweep,1,22,0,27,0,1,0,1,0,0,0,0,single_orbit_plus_recoil_or_debris,-1,5,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((0, 4), (1, 4), (1, 6), (2, 4), (2, 5)))"
+highlife,180,1,-1,sweep,1,20,5,29,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((2, 4), (2, 5), (2, 6), (3, 4), (4, 5)))"
+highlife,180,1,0,sweep,1,20,5,29,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((3, 3), (3, 4), (3, 5), (4, 3), (5, 4)))"
+highlife,180,1,1,sweep,1,20,5,29,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((4, 2), (4, 3), (4, 4), (5, 2), (6, 3)))"
+highlife,180,1,2,sweep,1,21,0,28,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,100,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((4, 1), (4, 2), (5, 1), (5, 3), (6, 1)))"
+highlife,180,1,3,sweep,1,24,0,25,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((2, 4), (3, 4), (3, 6), (4, 4), (4, 5)))"
+highlife,180,1,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,1,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,1,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,1,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,1,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,1,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,1,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,1,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+highlife,180,1,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+highlife,180,2,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,2,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,2,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,2,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,2,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,2,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,2,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,2,-3,sweep,1,23,0,26,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,31,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((2, 4), (2, 6), (3, 4), (3, 5), (4, 5)))"
+highlife,180,2,-2,sweep,1,21,0,28,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,60,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((0, 4), (0, 6), (1, 4), (1, 5), (2, 5)))"
+highlife,180,2,-1,sweep,1,20,5,29,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,5,"vp0:(((0, 1), (1, 2), (2, 0), (2, 1), (2, 2)), ((2, 4), (2, 5), (3, 4), (3, 6), (4, 4)))"
+highlife,180,2,0,sweep,1,21,8,28,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((2, 3), (2, 4), (3, 2), (3, 3), (4, 4)))"
+highlife,180,2,1,sweep,1,20,5,29,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,5,"vp0:(((0, 1), (1, 2), (2, 0), (2, 1), (2, 2)), ((2, 4), (2, 5), (3, 4), (3, 6), (4, 4)))"
+highlife,180,2,2,sweep,1,21,0,28,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,60,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((0, 4), (0, 6), (1, 4), (1, 5), (2, 5)))"
+highlife,180,2,3,sweep,1,23,0,26,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,31,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((2, 4), (2, 6), (3, 4), (3, 5), (4, 5)))"
+highlife,180,2,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,2,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,2,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,2,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,2,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,2,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,2,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,2,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+highlife,180,2,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+highlife,180,3,-10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,3,-9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,3,-8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,3,-7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,3,-6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,3,-5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,3,-4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,3,-3,sweep,1,23,0,26,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((2, 4), (3, 4), (3, 6), (4, 4), (4, 5)))"
+highlife,180,3,-2,sweep,1,20,0,29,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,100,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((4, 1), (4, 2), (5, 1), (5, 3), (6, 1)))"
+highlife,180,3,-1,sweep,1,19,5,30,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((4, 2), (4, 3), (4, 4), (5, 2), (6, 3)))"
+highlife,180,3,0,sweep,1,19,5,30,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((3, 3), (3, 4), (3, 5), (4, 3), (5, 4)))"
+highlife,180,3,1,sweep,1,19,5,30,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 2), (1, 1), (1, 2), (2, 1)), ((2, 4), (2, 5), (2, 6), (3, 4), (4, 5)))"
+highlife,180,3,2,sweep,1,21,0,28,0,1,0,1,0,0,0,0,single_orbit_plus_recoil_or_debris,-1,5,"vp0:(((0, 0), (0, 1), (1, 1), (1, 2), (2, 0)), ((0, 4), (1, 4), (1, 6), (2, 4), (2, 5)))"
+highlife,180,3,3,sweep,1,22,0,27,0,0,0,0,0,0,0,0,annihilation_or_trapping,-1,10,"vp0:(((0, 0), (0, 1), (0, 2), (1, 2), (2, 1)), ((1, 6), (2, 4), (2, 5), (3, 5), (3, 6)))"
+highlife,180,3,4,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,3,5,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,3,6,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,3,7,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,3,8,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,3,9,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,3,10,sweep,0,-1,0,0,1,1,1,1,1,0,0,0,no_contact_exact,-1,0,no_contact
+highlife,180,3,-28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path
+highlife,180,3,28,off_path,0,-1,0,0,1,1,1,1,1,0,0,0,off_path_exact,-1,0,off_path

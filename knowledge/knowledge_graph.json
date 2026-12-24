@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24T02:43:29.576048+00:00",
-  "node_count": 216,
-  "edge_count": 85,
+  "generated_utc": "2026-12-24T03:01:07.258056+00:00",
+  "node_count": 219,
+  "edge_count": 87,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1397,6 +1397,18 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H045a",
+      "type": "Hypothesis",
+      "label": "H045a: Minimal-period single-count detector certifies all 5 rule templates at true P_min (4,2,2,4,4) with 0/120 independent-source null FPs and 58/58 Gate B0+ multi-rule bystander immunity. Passed all 3 gates on fresh SeedSequence([721, 22]).",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H045b",
+      "type": "Hypothesis",
+      "label": "H045b: Kinematic 1-cell radiation-channel scattering gates across all 5 rules on 128x128 with 0 disagreements and >=6/>=40 classes. Refuted on gates g4/g6/g7 via 2c antipodal torus re-encounter on 128x128 (disagree=8,6), diagonal half-lattice parity skipping (37 vs 45 instead of 71), and genuine r2d=0 head-on transparency (4 classes in c4comp_1_0_0_3), while confirming 100% physical separation (0/9 vs 4/4 & 6/6 photons, 5/9 vs 0% pairs).",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1478,6 +1490,12 @@
       "id": "exp:EXP-006d",
       "type": "Experiment",
       "label": "EXP-006d cross-substrate 2D Ising universality & Curie-Weiss separation",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-007j",
+      "type": "Experiment",
+      "label": "EXP-007j kinematic 1-cell radiation-channel test & minimal-period scattering",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -2329,6 +2347,26 @@
       "evidence": "Clean non-overlapping 95% CI separation from disordered 2D Ising (-0.016, U4=-0.0101) and exact-Z_N-verified critical Mean-Field Curie-Weiss (1.020, U4=0.2800). Stage 6 SCALE -> 2/4 (capped).",
       "confidence": 1.0,
       "source_ref": "results/EXP-006d/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-007j",
+      "target": "hyp:H045a",
+      "type": "Supports",
+      "evidence": "Minimal-period single-count detector passed all 5 templates (4,2,2,4,4), 0/120 independent-source nulls, and 58/58 Gate B0+ bystanders.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-007j/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-007j",
+      "target": "hyp:H045b",
+      "type": "Contradicts",
+      "evidence": "Physical 1-cell radiation separation confirmed 100% (Critters 0/9 photons, 5/9 pairs vs c4comp 4/4 & 6/6 photons, 0/4 & 0/6 pairs), but failed gates g4/g6/g7 via 2c antipodal wrap on 128x128, diagonal half-lattice parity, and genuine r2d=0 head-on transparency.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-007j/summary.json",
       "date": "2026-12-24",
       "epistemic_status": "OBSERVED"
     }

@@ -1,25 +1,20 @@
-# NEXT_SESSION — Session 21 Plan (`EXP-007j`: Pre-Registered Kinematic 1-Cell Radiation-Channel Test & Clean Minimal-Period Soliton Scattering — Stage 5 `OBJECTS` `1/4 -> 2/4` Test)
+# NEXT_SESSION — Session 22 Plan (`EXP-007k`: `H = 192` `2c`-Wrap-Free & Full-Checkerboard-Parity Confirmation of the Kinematic 1-Cell Radiation-Channel Law — Stage 5 `OBJECTS` `1/4 -> 2/4` Test)
 
-**Prepared**: 2026-12-24 (Post-Session 20 Role 6 Audit; Credited Evidence Ledger `11/28`, `SCALE` promoted `1/4 -> 2/4`)  
+**Prepared**: 2026-12-24 (Post-Session 21 Role 6 Audit; Credited Evidence Ledger `11/28`)  
 **Policy**: No additional weekly `GPT-6.3-Astra High` cross-model audit before `2026-12-30 17:32 UTC` (`logs/astra_weekly_audit_ledger.json`). Enforce all 5 Golden Library verification rules in `AGENTS.md`. Keep all public repository files 100% English. Publish each completed session to `origin/main` after routine independent Role 6 review and full verification.
 
-## Session 21 Primary Objective — `EXP-007j` (`H045a` & `H045b`, Stage 5 `OBJECTS`)
+## Session 22 Primary Objective — `EXP-007k` (`H046a` & `H046b`, Stage 5 `OBJECTS`)
 
-Session 18 (`EXP-007i`) uncovered the exact physical mechanism behind elastic two-body soliton pair survival in reversible 2×2 Margolus CAs and exposed two specific detector implementation defects (`adversarial_review_session18.md`):
-1. **Kinematic 1-Cell Radiation-Channel Mechanism**: Among all `128` $C_4$ complement-conserving reversible rules, `6` rules across `3` conjugacy classes emit composite solitons:
-   - **Closed 1-cell ballistic channel (`r1 = 0, r3 = 2`, `Critters` class)**: single isolated foreground cells have velocity `0` (cannot radiate ballistically). Colliding 4-cell gliders are forced into `5/9` exact 2-to-2 elastic pairs + `4/9` clean 1-glider + stationary oscillator captures (`9/9` survival, `0` photon dissociation).
-   - **Open 1-cell ballistic channel (`r1 = 1, r3 = 3`, classes `1_0_0_3` and `1_1_0_3`)**: single isolated foreground cells propagate at speed $c = 1$. Colliding `1×3` bars dissociate into free 1-cell photons (`0/6` and `0/8` exact pairs!).
-2. **Exact Session 18 Detector Fixes**:
-   - Restore the `8`-line intermediate-frame claiming loop so `Conway Life` / `HighLife` gliders are NEVER double-counted (`1×` exact count, zero false-pair risk).
-   - Enforce **minimal period** (`P_min`) inside `verify_vacuum_soliton` (rejecting period aliasing `P = 4, 6, 8` when `P_min = 2` holds!) so `c4comp_1_0_0_3`, `c4comp_3_0_0_1`, and `c4comp_1_1_0_3` are all uniformly classified at their true `P_min = 2`!
-   - Align the co-primary tracker and full-orbit verifier on the exact same late-window support condition (`t = 56..96`, unbroken 41-tick trajectory from `t = 56`, while separately logging late-emitted `t0 > 56` methuselah gliders as a secondary diagnostic!) -> guaranteeing **`0` classifier disagreements**!
+Executes Role 6's exact Session 21 clean blueprint (`reports/negative_results/adversarial_review_session21.md`) to resolve every remaining geometric/board-size defect from `EXP-007j` on fresh disjoint seeds (`SeedSequence([722, 22])`):
 
-### Pre-Registered Design for `EXP-007j`
-- Test **all 3 reversible $C_4$-comp conjugacy classes** (`critters (0,0,0,2)` [closed 1-cell channel] vs `c4comp_1_0_0_3` & `c4comp_1_1_0_3` [open 1-cell channel]) PLUS **both dissipative benchmarks** (`conway_life`, `highlife`) with:
-  1. Direct programmatic certification of the **1-cell kinematic channel** (`is_1cell_ballistic` in empty vacuum: `False` for `Critters`, `True` for `c4comp_1_0_0_3` and `c4comp_1_1_0_3`!),
-  2. Clean minimal-period, single-count detector passing **`0/120`** fresh independent-source nulls (`60` white noise + `60` independent-source shuffles) and **`58/58`** multi-rule bystander immunity (`Gate B0+`),
-  3. Centered, zero-truncation, $D_4$/$C_4$+exchange-complete two-body scattering across ALL `5` rules (including `c4comp_1_0_0_3` at its true `P_min = 2`!) proving quantitatively that:
-     - Closed 1-cell channel (`Critters`): `0%` free-1-cell photon emission, `>= 50%` exact 2-to-2 elastic pair survival (`5/9`), `>= 90%` any-soliton survival (`9/9`);
-     - Open 1-cell channel (`c4comp_1_0_0_3` and `c4comp_1_1_0_3`): `100%` of colliding classes emit free 1-cell ballistic photons (`0%` exact 2-to-2 pairs!);
-     - Dissipative (`Conway Life` and `HighLife`): `<= 5%` full-orbit survival, `0%` exact pairs, `max_mass_error > 0`.
-- Passing `H045a` & `H045b` cleanly + surviving independent Role 6 audit earns Stage 5 **`OBJECTS` `1/4 -> 2/4`** (`11/28 -> 12/28`, hard-capped at `2/4` on supplied periodic lattices!).
+1. **`H = 192` True `2c`-Wrap-Free Torus (Matching Bystander Board Size)**:
+   - Counter-propagating speed-$c$ bars crossing at `t* = 24` cannot re-meet at the antipode until `t = 24 + 192/2 = 120 > 96`, eliminating all `14/14` antipodal merges (`0` classifier disagreements across all `5/5` rules!) and preserving exact `6/6` photon counts in dissociation channels!
+   - Run `Critters` `12` odd-corner breathing-block bystanders directly on `192 × 192` (matching spec size exactly!).
+2. **Full Checkerboard Parity Sweep for Diagonal Moore Gliders (`Conway Life` & `HighLife`)**:
+   - Sweep BOTH `(r + c) mod 2` checkerboard parities (`shift(k, rem) = (k * perp_r + rem * perp_r, k * perp_c)`) so diagonal glider–glider scattering is **100% phase-invariant** and recovers the exact complete `71` unique $D_4$+exchange classes (`38` `90°` + `33` `180°`) for BOTH `Conway Life` and `HighLife`!
+3. **Exact Pre-Registered Physics of `r2d = 0` Transparency vs `r2d = 1` Dissociation**:
+   - `critters` (closed 1-cell channel): `9` unique classes, `0%` photons, `>= 90%` any-orbit, `>= 50%` exact pairs, `0` disagreements.
+   - `c4comp_1_0_0_3` (open 1-cell channel, `r2d = 0`): `>= 4` unique classes (`0` head-on contacts via `LUT[6]=6` identity transparency!), `100%` photon emission, `0%` exact pairs, `0` disagreements.
+   - `c4comp_1_1_0_3` (open 1-cell channel, `r2d = 1`): `>= 6` unique classes (`2` head-on dissociating classes via `LUT[6]=9`), `100%` photon emission, `0%` exact pairs, `0` disagreements.
+   - `conway_life` & `highlife` (dissipative): `>= 65` (`71` exact) unique phase-invariant classes each, `<= 5%` `[56..96]` full-orbit survival, `0%` exact pairs, `0` disagreements!
+- Passing `H046a` & `H046b` cleanly with `0/5` disagreements and surviving independent Role 6 audit promotes Stage 5 **`OBJECTS` `1/4 -> 2/4`** (`11/28 -> 12/28`, hard-capped at `2/4` on supplied periodic lattices!).

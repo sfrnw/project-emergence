@@ -936,6 +936,28 @@
         "RQ09",
         "RQ14"
       ]
+    },
+    {
+      "id": "H045a",
+      "title": "Minimal-period single-count detector certifies all 5 rule templates at true P_min (4,2,2,4,4) with 0/120 independent-source null FPs and 58/58 Gate B0+ multi-rule bystander immunity. Passed all 3 gates on fresh SeedSequence([721, 22]).",
+      "experiment": "EXP-007j",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H045b",
+      "title": "Kinematic 1-cell radiation-channel scattering gates across all 5 rules on 128x128 with 0 disagreements and >=6/>=40 classes. Refuted on gates g4/g6/g7 via 2c antipodal torus re-encounter on 128x128 (disagree=8,6), diagonal half-lattice parity skipping (37 vs 45 instead of 71), and genuine r2d=0 head-on transparency (4 classes in c4comp_1_0_0_3), while confirming 100% physical separation (0/9 vs 4/4 & 6/6 photons, 5/9 vs 0% pairs).",
+      "experiment": "EXP-007j",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
     }
   ]
 }
