@@ -19,7 +19,7 @@ Session 18 (`EXP-007i`) exhaustively screened all `128` $C_4$-equivariant comple
 
 ## 2. Five-Rule Panel & Programmatic 1-Cell Channel Certification
 
-All `5` rules are evaluated prospectively with fresh disjoint seeds `np.random.SeedSequence([721, ...])` (zero data pooling from Sessions 17–18):
+All `5` rules are evaluated prospectively with fresh disjoint seeds `np.random.SeedSequence([721, 22])` (strictly disjoint from Sessions 17–18 and from the preliminary `[721, 21]` minimal-period feasibility check that confirmed speed-$c$ `P_min = 2` bars on `64×64` droplets require `n_intervals = 8` consecutive periods = `16` ticks rather than `16` periods = `32` ticks due to background 1-cell photon encounters):
 
 1. **`critters`** (`(0,0,0,2)`, $D_4$-symmetric reversible $C_4$-comp, exact 2-step mass conservation, `P_min = 4` 4-cell glider).
 2. **`c4comp_1_0_0_3`** (`(1,0,0,3)`, chiral reversible $C_4$-comp, exact 2-step mass conservation, `P_min = 2` cooperatively bound `1×3` bar, speed $c = 1$).
@@ -38,7 +38,7 @@ On a scattering trajectory `fg_trial[56:97]` (`128 × 128`), extract isolated 1-
 ## 3. Experimental Protocol
 
 ### Phase 1 — Clean Minimal-Period Detector Validation, Fresh `0/120` Nulls & `58/58` Bystanders
-1. **Single-Count & Minimal-Period Template Discovery**: Run `12` fresh localized droplets (`64 × 64`, `20 × 20` at `p = 0.35`, `160` ticks) per rule using the repaired minimal-period single-count detector to harvest each rule's most frequent vacuum-verified composite soliton `M*` at its exact minimal period `P_min` (`t0 % 2 == 0`).
+1. **Single-Count & Minimal-Period Template Discovery**: Run `12` fresh localized droplets (`64 × 64`, `20 × 20` at `p = 0.35`, `160` ticks) per rule using the repaired minimal-period single-count detector with period-matched minimum span `min_span(P) = 16` ticks (`8` consecutive periods = `16` cells travel) for `P = 2` and `32` ticks (`8` consecutive periods) for `P >= 4` (applied identically across all `120` nulls!) to harvest each rule's most frequent vacuum-verified composite soliton `M*` at its exact minimal period `P_min` (`t0 % 2 == 0`).
 2. **Fresh Independent-Source Null Suite (`120` nulls, zero source reuse)**:
    - `30` iid Bernoulli white noise at `p = 0.05` (`64 × 64`, `180` ticks).
    - `30` iid Bernoulli white noise at `p = 0.15` (`64 × 64`, `180` ticks).
