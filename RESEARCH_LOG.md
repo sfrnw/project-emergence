@@ -143,3 +143,15 @@ Applied the [weekly referee rulings](reports/negative_results/cross_model_audit_
 ## Session 22 (2026-12-24)
 
 [EXP-007k](reports/daily/2026-12-24_session22_technical.md) (`H046a [OBSERVED]`, `H046b [REFUTED]` strictly on `g4`, [Role 6 audit](reports/negative_results/adversarial_review_session22.md)) resolved all three Session 21 geometric/board-size defects on `192×192` (`SeedSequence([722, 22])`, `103.16 s`). `H046a` passed `3/3` gates (`P_min = 4, 2, 2, 4, 4`, `0/120` nulls, `58/58` exact-size bystanders including `12/12` Critters on `192×192`). All `3` physical gates (`g5/g6/g7`) passed 100% and were independently reproduced in pure NumPy (`Critters`: `9/9` any, `5/9` pairs, `0/9` photons, `0` disagree; `c4comp_1_0_0_3`: `4/4` photons, `0` head-on `r2d=0`, `0` disagree; `c4comp_1_1_0_3`: `6/6` photons, `2` head-on `r2d=1`, `0` disagree; `Conway Life` & `HighLife`: exact `71` full-checkerboard classes, `0/71` pairs, `2/71` any, `0` disagree on HighLife). Gate `g4` failed strictly by `1/844` ordered placement (`conway_life (90, 3, 1)`, row `412`, `0/161` unique-class disagreements) where a methuselah glider detached at `t_birth = 58` and entered Classifier 1's `[56, 56+P)` window without a `t = 56` vacuum precursor check. By binding Role 6 ruling, `OBJECTS` stays `1/4` (`11/28`) pending prospective `EXP-007l`. 118 tests passed.
+
+## Sessions 23 to 30 (2026-12-24)
+
+Recorded in the [daily reports](reports/daily/) and summarized in [RESEARCH_STATE.md](RESEARCH_STATE.md).
+
+## Session 31 (2026-12-24)
+
+[EXP-008t](reports/daily/2026-12-24_session31_technical.md): H055a [OBSERVED], H055b [REFUTED] (26 of 32 long pairs survived a 1% renewal, at most 8 predicted). The inherited draft runner used a population SD and was repaired before any data. An archive audit showed that the switched edges weigh 0.0002.
+
+## Session 32 (2026-12-24)
+
+[EXP-008u](reports/daily/2026-12-24_session32_technical.md): H056a, H056b, H056c [OBSERVED], 12 of 12 supports each. Role 6 rated the severity as low and H056b as nearly guaranteed. Saturated edges persist at 3,500 samples and form fragments of at most 12 vertices.

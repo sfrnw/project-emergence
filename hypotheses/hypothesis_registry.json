@@ -1156,6 +1156,61 @@
         "RQ02",
         "RQ03"
       ]
+    },
+    {
+      "id": "H055a",
+      "title": "Partial-renewal controls reproduce both endpoints, all 2,048 conditions and every rank decision.",
+      "experiment": "EXP-008t",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03"
+      ]
+    },
+    {
+      "id": "H055b",
+      "title": "Replacing 1% of the information estimate leaves at most 8 of 32 long paired contrasts. 26 survived.",
+      "experiment": "EXP-008t",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03"
+      ]
+    },
+    {
+      "id": "H056a",
+      "title": "With 3,500 samples, plug-in or conditional, saturated edges keep at least 90% of their identity from epoch 80 to 120 in at least 11 of 12 new supports.",
+      "experiment": "EXP-008u",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H056b",
+      "title": "With 3,500 samples at least 95% of mutual top-six edge changes fall on vanished edges in at least 11 of 12 supports. Close to guaranteed by construction.",
+      "experiment": "EXP-008u",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H056c",
+      "title": "The saturated graph stays fragmented. Its largest component has at most 16 of 64 vertices in at least 11 of 12 supports.",
+      "experiment": "EXP-008u",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ15"
+      ]
     }
   ]
 }

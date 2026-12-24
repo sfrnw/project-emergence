@@ -603,6 +603,8 @@ if __name__ == "__main__":
         ("EXP-008o", "Curvature refresh with frozen information"),
         ("EXP-008p", "Exact conditional stability and single-edge interventions"),
         ("EXP-008s", "Fresh histories after pulse withdrawal"),
+        ("EXP-008t", "Partial renewal of measured information"),
+        ("EXP-008u", "Saturated versus vanished couplings on new supports"),
         ("EXP-008r", "Factorial intervention on exchanged drives"),
         ("EXP-008q", "Withdrawal of a one-step pulse in a selected network"),
     ]:
@@ -623,6 +625,9 @@ if __name__ == "__main__":
         ("s", "q", "Exact first-step states and post-pulse curvature"),
         ("s", "n", "Frozen control information array"),
         ("r", "q", "Two coefficient arrays and exact control paths"),
+        ("t", "s", "Archived fresh information, states and endpoint masks"),
+        ("t", "n", "Original information array"),
+        ("u", "m", "Update rule, selector and support model"),
     ]:
         s1_edges.append({"source": "exp:EXP-008"+child, "target": "exp:EXP-008"+parent,
                          "type": "Depends on", "evidence": reason,

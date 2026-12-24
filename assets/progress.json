@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 30,
-    "experiments": 53,
-    "tests_passed": 145,
+    "sessions": 32,
+    "experiments": 55,
+    "tests_passed": 153,
     "verified_papers": 45,
-    "refuted_hypotheses": 35,
+    "refuted_hypotheses": 36,
     "proved_theorems": 2,
-    "role6_audits": 30,
-    "kg_nodes": 246
+    "role6_audits": 32,
+    "kg_nodes": 253
   },
   "checks": [
     {
@@ -56,8 +56,8 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 2,
       "verdict": "FRONTIER",
-      "note": "One new observation window preserved the selected pulse contrast in just 1/32 paired trials.",
-      "status": "H054a passed all controls. H054b failed. Both lengths gave 1/32 successes on different streams. These are paired observations on a single selected network. Fixed-measurement certificates remain conditional."
+      "note": "With 3,500 samples strong links persist on 12/12 new networks but form groups of at most 12 of 64.",
+      "status": "H056a to H056c passed. Saturated edges kept at least 95% of their identity while the largest saturated group had 12 of 64 vertices. H055b failed. The switch of EXP-008p to EXP-008t exchanged two couplings of weight 0.0002, so it concerns ranks only."
     },
     {
       "name": "TIME",

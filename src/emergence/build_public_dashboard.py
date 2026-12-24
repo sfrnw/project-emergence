@@ -74,6 +74,13 @@ def build_dashboard() -> Path:
         f"<td>{r['min_mass_mean']:.1%}</td><td>{r['jaccard_mean']:.3f}</td></tr>"
         for r in validation if r["mode"] == "const_fiedler_mi"
     )
+    audit = _load("reports/verification/check_008u.json")["min_median_max"]
+    strong_rows = "".join(
+        f"<tr><td>{name}</td><td>{m['strong_retained'][1]:.0%} ({m['strong_retained'][0]:.0%}–{m['strong_retained'][2]:.0%})</td>"
+        f"<td>{m['selected_retained'][1]:.0%} ({m['selected_retained'][0]:.0%}–{m['selected_retained'][2]:.0%})</td>"
+        f"<td>{m['component'][1]:g} of 64 ({m['component'][0]:g}–{m['component'][2]:g})</td></tr>"
+        for name, m in (("350 observations", audit["S"]), ("3,500 observations", audit["L"]),
+                        ("3,500, pair averaged exactly", audit["E"])))
     payload = {
         "progress": progress,
         "massCurve": mass_curve(),
@@ -287,6 +294,9 @@ def build_dashboard() -> Path:
 
   <section class="panel explorer">
     <h3>EXP-008q / r · Which update keeps the new neighbor?</h3>
+    <p><strong>Read this first.</strong> A later audit found that links 14–47 and 41–47 each weigh 0.0002, about a thousandth of the maximum.
+    The panel shows a change in the order of two nearly vanished links. It is not a change in who influences whom.
+    <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session31_technical.md">See the audit</a></p>
     <p>Vertex 47 can trade neighbor 14 for 41. Apply a one-step change to a single drive, then remove it.
     All rows start with the same network and measurements. Compare fixed and fully refreshed curvature with a choice of which drives to refresh.</p>
     <label>Pulse <select id="pulseCase" onchange="renderPulse()">
@@ -315,6 +325,16 @@ def build_dashboard() -> Path:
     <strong>Only <span id="freshJoint"></span> of 32 pairs</strong> kept both expected links exclusively.
     The proof above holds while measurements stay fixed.
     <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session30_technical.md">Inspect the failed prediction</a></p>
+  </section>
+  <section class="panel explorer">
+    <h3>EXP-008u · Strong links last but form small islands</h3>
+    <p>Each step measures the network and updates every link. Twelve new networks of 64 vertices. A strong link has at least half the maximum weight. Median and range over networks.</p>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>Measurement per step</th><th>Strong links kept, steps 80–120</th><th>Six-best-neighbor links kept</th><th>Largest strong group</th></tr></thead>
+      <tbody>{strong_rows}</tbody>
+    </table></div>
+    <p>The list of six best neighbors must be filled even when only one or two links are strong. With 3,500 observations every change in it involved links below 0.01.
+    <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session32_technical.md">Evidence and limits</a></p>
   </section>
   <section class="panel explorer">
     <h3>EXP-008m · Which neighbors stay together?</h3>

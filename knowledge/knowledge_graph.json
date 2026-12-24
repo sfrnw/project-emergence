@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24T14:06:35.799851+00:00",
-  "node_count": 246,
-  "edge_count": 112,
+  "generated_utc": "2026-12-24T15:51:49.030616+00:00",
+  "node_count": 253,
+  "edge_count": 120,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1517,6 +1517,36 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H055a",
+      "type": "Hypothesis",
+      "label": "H055a: Partial-renewal controls reproduce both endpoints, all 2,048 conditions and every rank decision.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H055b",
+      "type": "Hypothesis",
+      "label": "H055b: Replacing 1% of the information estimate leaves at most 8 of 32 long paired contrasts. 26 survived.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H056a",
+      "type": "Hypothesis",
+      "label": "H056a: With 3,500 samples, plug-in or conditional, saturated edges keep at least 90% of their identity from epoch 80 to 120 in at least 11 of 12 new supports.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H056b",
+      "type": "Hypothesis",
+      "label": "H056b: With 3,500 samples at least 95% of mutual top-six edge changes fall on vanished edges in at least 11 of 12 supports. Close to guaranteed by construction.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H056c",
+      "type": "Hypothesis",
+      "label": "H056c: The saturated graph stays fragmented. Its largest component has at most 16 of 64 vertices in at least 11 of 12 supports.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1646,6 +1676,18 @@
       "id": "exp:EXP-008s",
       "type": "Experiment",
       "label": "EXP-008s Fresh histories after pulse withdrawal",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-008t",
+      "type": "Experiment",
+      "label": "EXP-008t Partial renewal of measured information",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-008u",
+      "type": "Experiment",
+      "label": "EXP-008u Saturated versus vanished couplings on new supports",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -2673,6 +2715,56 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "source": "exp:EXP-008t",
+      "target": "hyp:H055a",
+      "type": "Supports",
+      "evidence": "Partial-renewal controls reproduce both endpoints, all 2,048 conditions and every rank decision.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008t/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008t",
+      "target": "hyp:H055b",
+      "type": "Contradicts",
+      "evidence": "Replacing 1% of the information estimate leaves at most 8 of 32 long paired contrasts. 26 survived.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008t/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008u",
+      "target": "hyp:H056a",
+      "type": "Supports",
+      "evidence": "With 3,500 samples, plug-in or conditional, saturated edges keep at least 90% of their identity from epoch 80 to 120 in at least 11 of 12 new supports.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008u/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008u",
+      "target": "hyp:H056b",
+      "type": "Supports",
+      "evidence": "With 3,500 samples at least 95% of mutual top-six edge changes fall on vanished edges in at least 11 of 12 supports. Close to guaranteed by construction.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008u/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008u",
+      "target": "hyp:H056c",
+      "type": "Supports",
+      "evidence": "The saturated graph stays fragmented. Its largest component has at most 16 of 64 vertices in at least 11 of 12 supports.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008u/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "source": "exp:EXP-008r",
       "target": "hyp:H053a",
       "type": "Supports",
@@ -2785,6 +2877,39 @@
       "evidence": "Two coefficient arrays and exact control paths",
       "source_ref": "experiments/EXP-008r/SPECIFICATION.md",
       "verifier": "reports/verification/check_008r.py",
+      "confidence": 1.0,
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008t",
+      "target": "exp:EXP-008s",
+      "type": "Depends on",
+      "evidence": "Archived fresh information, states and endpoint masks",
+      "source_ref": "experiments/EXP-008t/SPECIFICATION.md",
+      "verifier": "reports/verification/check_008t.py",
+      "confidence": 1.0,
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008t",
+      "target": "exp:EXP-008n",
+      "type": "Depends on",
+      "evidence": "Original information array",
+      "source_ref": "experiments/EXP-008t/SPECIFICATION.md",
+      "verifier": "reports/verification/check_008t.py",
+      "confidence": 1.0,
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008u",
+      "target": "exp:EXP-008m",
+      "type": "Depends on",
+      "evidence": "Update rule, selector and support model",
+      "source_ref": "experiments/EXP-008u/SPECIFICATION.md",
+      "verifier": "reports/verification/check_008u.py",
       "confidence": 1.0,
       "date": "2026-12-24",
       "epistemic_status": "OBSERVED"

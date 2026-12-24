@@ -1,0 +1,76 @@
+{
+  "H056a": {
+    "counts": {
+      "L": 12,
+      "E": 12
+    },
+    "ci": {
+      "L": [
+        0.7353515306029488,
+        1.0
+      ],
+      "E": [
+        0.7353515306029488,
+        1.0
+      ]
+    },
+    "passed": true
+  },
+  "H056b": {
+    "counts": {
+      "L": 12
+    },
+    "ci": {
+      "L": [
+        0.7353515306029488,
+        1.0
+      ]
+    },
+    "passed": true
+  },
+  "H056c": {
+    "counts": {
+      "L": 12,
+      "E": 12
+    },
+    "ci": {
+      "L": [
+        0.7353515306029488,
+        1.0
+      ],
+      "E": [
+        0.7353515306029488,
+        1.0
+      ]
+    },
+    "passed": true
+  },
+  "control_max_z": [
+    2.48880457179193,
+    1.9025905393151383,
+    1.6517574304158618
+  ],
+  "elapsed_seconds": 106.86726190001355,
+  "provenance": {
+    "timestamp_utc": "2026-12-24T15:22:25.846573+00:00",
+    "python_version": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "cpu_count_logical": 22,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "networkx": "3.7",
+      "igraph": "1.0.0",
+      "sympy": "1.14.0",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "plotly": "7.2.0",
+      "scikit-learn": "1.10.0",
+      "streamlit": "1.69.0",
+      "numba": "0.68.1",
+      "pytest": "9.2.0",
+      "requests": "2.34.2"
+    }
+  }
+}

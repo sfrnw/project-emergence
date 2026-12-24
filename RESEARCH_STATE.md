@@ -1,8 +1,12 @@
-# Research state through Session 30
+# Research state through Session 32
 
-24 December 2026 | 53 suites | 145 tests passed | 30 Role 6 reviews | [Dashboard](https://sfrnw.github.io/project-emergence/)
+24 December 2026 | 55 suites | 153 tests passed | 32 Role 6 reviews | [Dashboard](https://sfrnw.github.io/project-emergence/)
 
 The [Week 1 referee report](reports/negative_results/cross_model_audit_astra_week1.md) supersedes previous scientific completion claims. Credited checks by stage are Metric 3, Space 2, Locality 2, Time 1, Objects 2, Scale 2, Reality 0 (`12/28`, with Stage 6 `SCALE` promoted `1/4 -> 2/4` in Session 20 and hard-capped at `2/4` on supplied lattices/complete graphs). The fair-bit pseudometric and the synchronous bounded-treewidth result survive with explicit scope. Formal familywise error control, a directional law, universality and asymptotic scaling claims remain scoped to verified finite-size evidence. H025 and H029 retain finite observations only.
+
+**Session 32.** [EXP-008u](reports/daily/2026-12-24_session32_technical.md) H056a, H056b, H056c [OBSERVED] on twelve unused supports. With 3,500 samples per update saturated edges keep at least 95% of their identity, and turnover of the mutual top-six graph sits on edges below 0.01. H056b was nearly guaranteed by construction. The saturated graph is fragmented, at most 12 of 64 vertices. At 350 samples saturated edges do turn over. [Independent review](reports/negative_results/adversarial_review_session32.md). LOCALITY stays at 2/4.
+
+**Session 31.** [EXP-008t](reports/daily/2026-12-24_session31_technical.md) H055a [OBSERVED], H055b [REFUTED]. Replacing 1% of the information estimate kept 26 of 32 long contrasts. A [post hoc audit](reports/verification/weak_edge_audit.json) found that both edges of the switch studied since Session 27 weigh 0.0002, a thousandth of the cap. Those sessions describe rank order, not a change of interaction. [Independent review](reports/negative_results/adversarial_review_session31.md).
 
 **Session 30.** [EXP-008s](reports/daily/2026-12-24_session30_technical.md) H054a [OBSERVED], H054b [REFUTED]. After one fresh observation window only 1/32 long paired histories retained the selected contrast. The fixed-information certificates do not extend to new measurements. [Independent review](reports/negative_results/adversarial_review_session30.md). LOCALITY stays at 2/4.
 
