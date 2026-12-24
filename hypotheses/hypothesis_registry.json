@@ -1259,6 +1259,54 @@
         "RQ03",
         "RQ15"
       ]
+    },
+    {
+      "id": "H058a",
+      "title": "With triangles allowed, annealed cubic graphs reach negative curvature action and never end as ladders. Bounds of -N/10 and, if connected, -N/15 hold in all 56 runs. The connected minimizer is a ring of tiles, again a circle at large scale.",
+      "experiment": "EXP-011",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H058b",
+      "title": "Bipartite connected runs give prisms at N=40 and Mobius ladders at N=42 in 40 of 40 cases.",
+      "experiment": "EXP-011",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H058c",
+      "title": "Without a parity constraint both ladder types appear at the same size when triangles are forbidden.",
+      "experiment": "EXP-011",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H058d",
+      "title": "Without the connectivity requirement at least 5 of 20 bipartite runs split into several circles. 14 did.",
+      "experiment": "EXP-011",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
     }
   ]
 }

@@ -1,8 +1,10 @@
-# Research state through Session 33
+# Research state through Session 34
 
-24 December 2026 | 56 suites | 158 tests passed | 33 Role 6 reviews | [Dashboard](https://sfrnw.github.io/project-emergence/)
+24 December 2026 | 57 suites | 167 tests passed | 34 Role 6 reviews | [Dashboard](https://sfrnw.github.io/project-emergence/)
 
 The [Week 1 referee report](reports/negative_results/cross_model_audit_astra_week1.md) supersedes previous scientific completion claims. Credited checks by stage are Metric 3, Space 2, Locality 2, Time 1, Objects 2, Scale 2, Reality 0 (`12/28`, with Stage 6 `SCALE` promoted `1/4 -> 2/4` in Session 20 and hard-capped at `2/4` on supplied lattices/complete graphs). The fair-bit pseudometric and the synchronous bounded-treewidth result survive with explicit scope. Formal familywise error control, a directional law, universality and asymptotic scaling claims remain scoped to verified finite-size evidence. H025 and H029 retain finite observations only.
+
+**Session 34.** [EXP-011](reports/daily/2026-12-24_session34_technical.md) H058a to H058d [OBSERVED], [ground state bounds](mathematics/proofs/cubic_curvature_ground_states.md) [DERIVED]. Stress test of a published curvature model on cubic graphs. With triangles allowed the action is at least -N/10, attained by disjoint 10-vertex tiles, and at least -N/15 for connected graphs, attained by rings of tiles. The published ladders have action zero. The large-scale shape in the connected case is still a circle. Parity is sufficient for the published alternation of ladder types. A circle and a network with logarithmic distances can share the same action. [Independent review](reports/negative_results/adversarial_review_session34.md) confirmed the proof.
 
 **Session 33.** [EXP-008v](reports/daily/2026-12-24_session33_technical.md) H057a, H057b, H057c [OBSERVED], H057d [REFUTED]. From noisy all-to-all couplings a rule with capacity 16 leaves a saturated graph that covers at least 96.9% of 64, 128 and 256 agents and keeps every edge from step 80 to 120 (22/22 seeds). Capacity 4 gives fragments of at most 11. Without curvature the graph splits into cliques. Distances match rewired graphs, most surviving edges were favored by the random start, and an ablation without measured information gives nearly the same network. A truly symmetric start failed the registered conditions. The new obstruction index kept 83% of its value against a registered 85%. [Independent review](reports/negative_results/adversarial_review_session33.md) vetoed a promotion. LOCALITY stays at 2/4.
 

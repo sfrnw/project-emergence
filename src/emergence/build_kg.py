@@ -606,6 +606,7 @@ if __name__ == "__main__":
         ("EXP-008t", "Partial renewal of measured information"),
         ("EXP-008u", "Saturated versus vanished couplings on new supports"),
         ("EXP-008v", "Connected backbone from all-to-all couplings and a dimension obstruction"),
+        ("EXP-011", "Curvature action on cubic graphs and its exact minimizers"),
         ("EXP-008r", "Factorial intervention on exchanged drives"),
         ("EXP-008q", "Withdrawal of a one-step pulse in a selected network"),
     ]:

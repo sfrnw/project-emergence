@@ -1,0 +1,59 @@
+{
+  "states": 156,
+  "max_action_error": 3.333386899839752e-10,
+  "exhaustive": [
+    {
+      "n": 10,
+      "connected_cubic": 19,
+      "allowed": 4,
+      "minimum_action": -1.0000000000000007,
+      "negative": [
+        "tile"
+      ]
+    },
+    {
+      "n": 12,
+      "connected_cubic": 85,
+      "allowed": 15,
+      "minimum_action": -4.440892098500626e-16,
+      "negative": []
+    }
+  ],
+  "arms": {
+    "U": {
+      "negative": 20,
+      "ladder_runs": 0,
+      "at_bound": 18
+    },
+    "Uc": {
+      "negative": 20,
+      "ladder_runs": 0,
+      "at_bound": 15
+    }
+  },
+  "bipartite": {
+    "40": [
+      20,
+      20
+    ],
+    "42": [
+      20,
+      20
+    ]
+  },
+  "both_types": {
+    "40": [
+      10,
+      9
+    ],
+    "42": [
+      11,
+      8
+    ]
+  },
+  "split": 14,
+  "H058a": true,
+  "H058b": true,
+  "H058c": true,
+  "H058d": true
+}

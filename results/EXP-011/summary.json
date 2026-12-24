@@ -1,0 +1,97 @@
+{
+  "H058a": {
+    "U": {
+      "negative": 20,
+      "ladder_runs": 0,
+      "at_bound": 18,
+      "below": 0
+    },
+    "Uc": {
+      "negative": 20,
+      "ladder_runs": 0,
+      "at_bound": 15,
+      "below": 0
+    },
+    "passed": true,
+    "ci": {
+      "U": [
+        0.6830172859809177,
+        0.9876514728297052
+      ],
+      "Uc": [
+        0.5089541282920425,
+        0.9134285308985655
+      ]
+    }
+  },
+  "H058b": {
+    "sizes": {
+      "40": {
+        "zero": 20,
+        "expected_type": 20
+      },
+      "42": {
+        "zero": 20,
+        "expected_type": 20
+      }
+    },
+    "passed": true
+  },
+  "H058c": {
+    "sizes": {
+      "40": {
+        "zero": 19,
+        "prisms": 10,
+        "mobius": 9
+      },
+      "42": {
+        "zero": 19,
+        "prisms": 11,
+        "mobius": 8
+      }
+    },
+    "passed": true,
+    "ci": {
+      "40": [
+        0.28864324791699886,
+        0.7555253105338039
+      ],
+      "42": [
+        0.33499784401173544,
+        0.7974785610228372
+      ]
+    }
+  },
+  "H058d": {
+    "split": 14,
+    "passed": true,
+    "ci": [
+      0.4572108177237109,
+      0.8810684095942722
+    ]
+  },
+  "max_curvature_error": 2.220446049250313e-16,
+  "elapsed_seconds": 117.06105610000668,
+  "provenance": {
+    "timestamp_utc": "2026-12-24T16:26:19.342826+00:00",
+    "python_version": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "cpu_count_logical": 22,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "networkx": "3.7",
+      "igraph": "1.0.0",
+      "sympy": "1.14.0",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "plotly": "7.2.0",
+      "scikit-learn": "1.10.0",
+      "streamlit": "1.69.0",
+      "numba": "0.68.1",
+      "pytest": "9.2.0",
+      "requests": "2.34.2"
+    }
+  }
+}
