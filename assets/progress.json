@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 27,
-    "experiments": 50,
-    "tests_passed": 136,
+    "sessions": 28,
+    "experiments": 51,
+    "tests_passed": 139,
     "verified_papers": 45,
     "refuted_hypotheses": 34,
     "proved_theorems": 2,
-    "role6_audits": 27,
-    "kg_nodes": 237
+    "role6_audits": 28,
+    "kg_nodes": 240
   },
   "checks": [
     {
@@ -56,8 +56,8 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 2,
       "verdict": "FRONTIER",
-      "note": "Only four of 3840 single-edge perturbations changed a mutual link. All triggered the same switch.",
-      "status": "H051a is derived for six exact continuations from stored coefficients. Every initial top-six set survives simultaneous drive perturbations up to 0.01% on every step. H051b failed. Only one start responded to a single 1% drive change within 40 ticks."
+      "note": "A one-step pulse switched a neighbor. Only curvature feedback kept the change in this selected case.",
+      "status": "H052a and H052b passed for a single selected transition. Four pulse paths replaced neighbor 14 with 41 at vertex 47. Fixed curvature restored the original graph at tick three. Recalculated curvature preserved the new graph under a frozen information array and exact updates from stored coefficients."
     },
     {
       "name": "TIME",

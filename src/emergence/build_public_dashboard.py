@@ -78,6 +78,7 @@ def build_dashboard() -> Path:
         "progress": progress,
         "massCurve": mass_curve(),
         "backbones": backbone_panel(),
+        "pulse": _load("results/EXP-008q/paths.json"),
         "hypotheses": hyps,
         "kg_counts": {"nodes": kg.get("node_count", 0), "edges": kg.get("edge_count", 0)},
         "exp003b": s3b.get("summary", []),
@@ -282,7 +283,26 @@ def build_dashboard() -> Path:
   </section>
 
   <section class="panel explorer">
-    <h3>EXP-008m ? Which neighbors stay together?</h3>
+    <h3>EXP-008q · One pulse, two outcomes</h3>
+    <p>Vertex 47 can trade neighbor 14 for 41. Apply a one-step change to a single drive, then remove it.
+    Both rows start with the same network and measurements. Only the second row lets curvature respond to the new links.</p>
+    <label>Pulse <select id="pulseCase" onchange="renderPulse()">
+      <option value="0">14–27 · +1%</option><option value="1">14–47 · −1%</option>
+      <option value="2">22–41 · −1%</option><option value="3">41–47 · +1%</option>
+      <option value="4">No pulse</option><option value="5">41–47 · −1% (directed only)</option>
+    </select></label>
+    <div style="overflow-x:auto">
+      <table aria-label="Which of the two links is present at each step?">
+        <thead><tr><th>Curvature</th><th>Start</th><th>Pulse</th><th>Step 2</th><th>Step 3</th><th>Stable link</th></tr></thead>
+        <tbody id="pulseRows" aria-live="polite"></tbody>
+      </table>
+    </div>
+    <p>A dash marks steps after the stability proof stopped the calculation. The stable link follows from exact arithmetic with fixed measurements.
+    All four active pulses were selected for causing the same switch in one network.
+    <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session28_technical.md">Proof and controls</a></p>
+  </section>
+  <section class="panel explorer">
+    <h3>EXP-008m · Which neighbors stay together?</h3>
     <p>All 90 individual networks were connected. Keep only links that appeared at several of the five checkpoints to see where the network breaks apart.</p>
     <label>Selection <select id="selection" onchange="renderBackbone()">
       <option value="L">Mutual top six</option><option value="G">Global top 192</option>
@@ -418,6 +438,19 @@ function copyPrompt() {{
   setTimeout(() => b.textContent = old, 2200);
 }}
 
+function renderPulse() {{
+  const pulse = document.getElementById('pulseCase').value;
+  document.getElementById('pulseRows').innerHTML = ['F','D'].map(arm => {{
+    const path = DATA.pulse[arm+pulse];
+    const label = arm === 'F' ? 'Fixed' : 'Recomputed';
+    const cells = [path[0], path[1], path[2], path[3], path[path.length-1]].map(g =>
+      g === undefined ? '<td>—</td>' :
+        `<td style="color:var(--${{g ? 'amber':'cyan'}})">47–${{g ? 41:14}}</td>`
+    ).join('');
+    return `<tr><th scope="row">${{label}}</th>${{cells}}</tr>`;
+  }}).join('');
+}}
+
 function renderBackbone() {{
   const el = id => document.getElementById(id);
   const k = Number(el('appear').value);
@@ -438,7 +471,7 @@ function renderBackbone() {{
     `<circle cx="${{xy[i][0]}}" cy="${{xy[i][1]}}" r="3.5" fill="${{color(i)}}"><title>Vertex ${{i}}</title></circle>`
   ).join('');
   el('appearValue').textContent = k + ' / 5';
-  el('linkStats').textContent = `${{edges.length}} links ? largest group ${{sizes[largest]}} / 64`;
+  el('linkStats').textContent = `${{edges.length}} links · largest group ${{sizes[largest]}} / 64`;
 }}
 
 function renderMass() {{
@@ -594,6 +627,7 @@ function filterHyps(kind, btn) {{
   ).join("");
 }}
 
+renderPulse();
 renderBackbone();
 renderMass();
 renderHeader();

@@ -602,6 +602,7 @@ if __name__ == "__main__":
         ("EXP-008n", "Paired short and long histories from identical local states"),
         ("EXP-008o", "Curvature refresh with frozen information"),
         ("EXP-008p", "Exact conditional stability and single-edge interventions"),
+        ("EXP-008q", "Withdrawal of a one-step pulse in a selected network"),
     ]:
         s1_nodes.append({"id": "exp:" + experiment, "type": "Experiment",
                          "label": experiment + " " + label, "epistemic_status": "OBSERVED"})

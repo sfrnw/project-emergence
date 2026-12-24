@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24T08:11:46.091424+00:00",
-  "node_count": 237,
-  "edge_count": 99,
+  "generated_utc": "2026-12-24T08:15:35.384766+00:00",
+  "node_count": 240,
+  "edge_count": 101,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1481,6 +1481,18 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H052a",
+      "type": "Hypothesis",
+      "label": "H052a: The single-step pulse panel reproduces all initial changes and the fixed-curvature controls return to the initial graph.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H052b",
+      "type": "Hypothesis",
+      "label": "H052b: Recomputed curvature maintains the same selected switch after withdrawal of all four pulses under exact conditional dynamics.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1604,6 +1616,12 @@
       "id": "exp:EXP-008p",
       "type": "Experiment",
       "label": "EXP-008p Exact conditional stability and single-edge interventions",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-008q",
+      "type": "Experiment",
+      "label": "EXP-008q Withdrawal of a one-step pulse in a selected network",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -2595,6 +2613,26 @@
       "evidence": "Single-drive perturbations of 1% switch mutual links in five or more starts. Only one of six starts switched.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008p/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008q",
+      "target": "hyp:H052a",
+      "type": "Supports",
+      "evidence": "The single-step pulse panel reproduces all initial changes and the fixed-curvature controls return to the initial graph.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008q/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008q",
+      "target": "hyp:H052b",
+      "type": "Supports",
+      "evidence": "Recomputed curvature maintains the same selected switch after withdrawal of all four pulses under exact conditional dynamics.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008q/summary.json",
       "date": "2026-12-24",
       "epistemic_status": "OBSERVED"
     }
