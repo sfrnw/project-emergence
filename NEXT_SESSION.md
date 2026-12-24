@@ -4,6 +4,12 @@
 
 Session 28 complete, ledger 12/28. Read the Session 27 and 28 daily reports and skeptical reviews. EXP-008q stores two graphs in graphs.npz, with 33 changed drives and one common neighbor swap. The four paths are selected interventions on a single state. No extrapolation to new histories.
 
-The [EXP-008r specification](experiments/EXP-008r/SPECIFICATION.md) is frozen. No hybrid results yet. Start by confirming the spec commit and checking git status, then implement the eight permission sets for the removed edge, added edge and remaining 31 drives. Use the original seed 4 and compare 000 and 111 against EXP-008q before interpreting the other arms. Preserve third-graph exits as unresolved. A separate independent verifier must check all 48 paths. A later test with fresh histories is needed for noisy persistence.
+## Session 29 in progress | Local checkpoint only
+
+The [EXP-008r specification](experiments/EXP-008r/SPECIFICATION.md) was frozen at 3c4d4f8. The primary sweep finished. DO NOT rerun or overwrite results/EXP-008r. The eight arm files store all 48 exact paths. Read summary.json and run_exp008r.py. The permission bits are removed edge, added edge, other 31 drives.
+
+Provisional only. The runner reports H053a controls passed and H053b positive. Arms 000 and 001 fail to sustain the exchange. Arms 010 and 100 each suffice in the four selected cases. Do not count these as separate independent networks. No stage credit.
+
+Next implement reports/verification/check_008r.py using the independent integer arithmetic of check_008q.py and check_008p.py, reconstruct each hybrid drive before normalization and verify all ticks, changes, exact gaps, signs, minimal subsets and controls. Obtain independent Role 6 audit. Add automated tests, both daily reports, state, registry and graph updates. Run the entire suite, rebuild and verify the dashboard, check English and publish only after verification. The last published session is 28 at 3ff920e. The 139 passing tests apply through Session 28 only.
 
 From the repository root set PYTHONPATH to src and both OPENBLAS_NUM_THREADS and MKL_NUM_THREADS to 1. Run python reports/verification/check_008q.py and python -m pytest -q. Do not overwrite any primary archives. The dashboard reads both EXP-008m masks and EXP-008q paths. Refresh build_kg.py, build_public_dashboard.py and assets/progress_bar.py after the next audited decision.
