@@ -14,6 +14,7 @@ ROOT = HERE.parents[1]
 sys.path[:0] = [str(HERE), str(ROOT/"src")]
 import exact_shapes as e
 import sampling as s
+from emergence.compute import full_speed
 from emergence.provenance import collect_provenance
 
 OUT = ROOT/"results/EXP-015"
@@ -91,7 +92,7 @@ def main(workers=6):
     OUT.mkdir(exist_ok=False)
     rows = []
     try:
-        with ProcessPoolExecutor(workers) as pool:
+        with ProcessPoolExecutor(workers, initializer=full_speed) as pool:
             check = pool.submit(exact_checks)
             exact = {n: pool.submit(exact_table, n) for n in (28, 32, 36, 40)}
             jobs = [pool.submit(sample, j) for j in RUNS]
@@ -105,7 +106,7 @@ def main(workers=6):
                 for key, blocks in found.items():
                     rows.append(dict(n=n, seed=seed, index=lookup[n].get(key, -1), visits=int(blocks.sum()),
                                      blocks=json.dumps(blocks.astype(int).tolist()), **info))
-                if time.perf_counter()-start > 1800:
+                if time.perf_counter()-start > 3600:
                     raise TimeoutError("Budget exceeded")
             check = check.result()
         freq, exact = pd.DataFrame(rows), pd.DataFrame(tables)

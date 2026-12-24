@@ -42,3 +42,7 @@ Budget: six processes, 1,800 seconds, 5 MB.
 ## What this cannot show
 
 The classification covers action exactly zero. States with small positive action are far more numerous at large N and may look different.
+
+## Amendment 1, before any result
+
+The first launch was stopped after 27 minutes with an empty results folder and an empty log. Windows had put the background processes into an energy saving mode at about 0.2 cores each. The workers now opt out of that mode, and the wall limit is raised to 3,600 seconds. Seeds, run lengths, hypotheses and thresholds are unchanged.
