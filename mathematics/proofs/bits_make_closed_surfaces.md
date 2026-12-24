@@ -31,9 +31,13 @@ Let J tend to 0 with M t^4 -> beta > 0, and put tanh h = exp(-c) with c > 0. For
 
 ## Theorem
 
-Let c > beta/4 and suppose N admits a flat torus or Klein bottle in this class. Then the graphs of largest limiting weight on N vertices are exactly the square grids on flat tori and flat Klein bottles.
+Let c > beta/4. Suppose there is a flat torus or Klein bottle on N vertices, tiled by squares, whose shortest closed path that cannot be contracted has at least six steps. Then the graphs of largest limiting weight on N vertices are exactly the square grids on such surfaces. By enumeration they exist for every even N from 18 to 40.
 
-*Proof.* For r > 1/2 all four energies are nonnegative and only s = 2 costs nothing. The largest weight belongs to graphs in which every edge lies in exactly two squares. Case 1 of the classification applies. That case did not need N > 24, because without an edge in three squares there are no lines. QED.
+*Proof.* For r > 1/2 all four energies are nonnegative and only s = 2 costs nothing. The largest weight belongs to graphs in which every edge lies in exactly two squares. Case 1 of the classification applies. That case did not need N > 24, because without an edge in three squares there are no lines. A path of four steps that cannot be contracted would add a square to its edges, so the shortest such path has at least six steps. QED.
+
+The condition on short paths is needed. The 4-cube is a 4 by 4 torus grid, yet each of its edges lies in three squares. An earlier version of this note omitted the condition, and the Session 41 review found the gap.
+
+The theorem concerns the limit of weak coupling. At finite coupling longer even subgraphs contribute as well, and other graphs can have a larger weight. The review found such cases at N = 28 to 36 for t = 0.2 to 0.6, some of them with c = beta.
 
 For c < beta/4 a third square lowers the energy. Without edge bits (c = 0) the maximum lies at closed pieces of 14 or 16 vertices, as shown before.
 
@@ -53,6 +57,6 @@ Call a state even when every edge lies in 0 or 2 squares. Edges in no square are
 
 **Corollary.** Let h = 0, so that only even states have weight. In the limit of Proposition 2 the bits give an even graph the weight exp(-beta chi(X)) up to a constant factor.
 
-Every sphere costs exp(-2 beta) and every projective plane exp(-beta), whatever its size and shape. Tori and Klein bottles cost nothing. This is the two-dimensional form of a total curvature. It counts pieces and handles and sees nothing else. Handles that would make chi negative cannot occur, because a vertex would need five squares.
+Every sphere has the factor exp(-2 beta) and every projective plane or single vertex exp(-beta), whatever its size and shape. Tori and Klein bottles have the factor one. This is the two-dimensional form of a total curvature. It counts components by type and sees nothing else. The sign is opposite to weakly coupled strings, where spheres are favored, and at most one handle per component is possible here. Handles that would make chi negative cannot occur, because a vertex would need five squares.
 
 The theorem explains the states in which Session 40 got stuck. Energy 4 is one sphere and energy 2 is one projective plane.

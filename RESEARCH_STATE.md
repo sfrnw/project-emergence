@@ -1,8 +1,10 @@
-# Research state through Session 40
+# Research state through Session 41
 
-24 December 2026 | 63 suites | 201 tests passed | 40 Role 6 reviews | [Dashboard](https://sfrnw.github.io/project-emergence/)
+24 December 2026 | 64 suites | 208 tests passed | 41 Role 6 reviews | [Dashboard](https://sfrnw.github.io/project-emergence/)
 
 The [Week 1 referee report](reports/negative_results/cross_model_audit_astra_week1.md) supersedes previous scientific completion claims. Credited checks by stage are Metric 3, Space 2, Locality 2, Time 1, Objects 2, Scale 2, Reality 0 (`12/28`, with Stage 6 `SCALE` promoted `1/4 -> 2/4` in Session 20 and hard-capped at `2/4` on supplied lattices/complete graphs). The fair-bit pseudometric and the synchronous bounded-treewidth result survive with explicit scope. Formal familywise error control, a directional law, universality and asymptotic scaling claims remain scoped to verified finite-size evidence. H025 and H029 retain finite observations only.
+
+**Session 41.** [EXP-018](reports/daily/2026-12-24_session41_technical.md) H065c, H065d [OBSERVED], H065a, H065b [REFUTED]. Bits on edges that multiply around squares cancel every edge in an odd number of squares. With the square reward of vertex bits this [selects flat closed surfaces in the weak-coupling limit](mathematics/proofs/bits_make_closed_surfaces.md) [DERIVED]. At finite coupling other graphs can win. In every state where all edges lie in 0 or 2 squares the number of long links is twice the Euler characteristic of the remaining surfaces [DERIVED]. Annealing under this weight gave many small spheres. [Independent review](reports/negative_results/adversarial_review_session41.md).
 
 **Session 40.** [EXP-017](reports/daily/2026-12-24_session40_technical.md) H064a, H064c, H064d, H064e [OBSERVED], H064b [REFUTED] (9 of 24, 10 required). Random degree-four graphs held under a local two-square rule closed into defect-free flat tori and Klein bottles in 24 of 24 runs at N=36, 23 of 24 at N=48, 9 of 24 at N=64 and 3 of 12 at N=80. The first shapes do not follow the exact counts. Unfinished runs sit in spheres and projective planes. Two-dimensionality is an input. [Independent review](reports/negative_results/adversarial_review_session40.md) vetoed stage credit.
 

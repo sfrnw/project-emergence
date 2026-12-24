@@ -1,0 +1,21 @@
+{
+  "even_states": 17,
+  "identity_holds": 17,
+  "pieces": {
+    "sphere": 394
+  },
+  "small": {
+    "196": 8,
+    "400": 8
+  },
+  "median_largest": {
+    "bits": 13.0,
+    "two-square": 50.0
+  },
+  "ising_difference": 2.042810365310288e-14,
+  "smallest_margin": -0.39219477848220663,
+  "H065a": false,
+  "H065b": false,
+  "H065c": true,
+  "H065d": true
+}

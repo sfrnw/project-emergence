@@ -1583,6 +1583,58 @@
         "RQ03",
         "RQ08"
       ]
+    },
+    {
+      "id": "H065a",
+      "title": "With edge bits a flat surface has the largest exact weight in all 24 tested cases at finite coupling. It lost 2 in our catalog and at least 8 after a wider search.",
+      "experiment": "EXP-018",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H065b",
+      "title": "At least 20 of 24 runs under the bit-induced energy end in an even state. 17 did. The identity long links = 2 chi held in all of them.",
+      "experiment": "EXP-018",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H065c",
+      "title": "Under the bit-induced energy the largest closed surface holds at most 15% of the vertices in at least 7 of 8 runs at N=196 and 400.",
+      "experiment": "EXP-018",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H065d",
+      "title": "At N=196 the median largest surface under the two-square rule is at least twice that under the bit rule.",
+      "experiment": "EXP-018",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ08",
+        "RQ15"
+      ]
     }
   ]
 }

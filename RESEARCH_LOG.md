@@ -175,3 +175,7 @@ Recorded in the [daily reports](reports/daily/) and summarized in [RESEARCH_STAT
 ## Session 40 (2026-12-24)
 
 [EXP-017](reports/daily/2026-12-24_session40_technical.md): H064a, H064c, H064d, H064e [OBSERVED], H064b [REFUTED]. Perfect closed flat surfaces from random graphs by local switches. Role 6 found a missing registered comparison, which shows that arrival is not equilibrium, and vetoed stage credit.
+
+## Session 41 (2026-12-24)
+
+[EXP-018](reports/daily/2026-12-24_session41_technical.md): H065c, H065d [OBSERVED], H065a, H065b [REFUTED]. Signed edge bits and a topological energy. Role 6 narrowed the theorem to surfaces without short loops, showed that the catalog behind H065a was too small and confirmed the identity on 176 further states.

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24T20:17:19.036037+00:00",
-  "node_count": 292,
-  "edge_count": 153,
+  "generated_utc": "2026-12-24T20:43:44.218574+00:00",
+  "node_count": 297,
+  "edge_count": 157,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1733,6 +1733,30 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H065a",
+      "type": "Hypothesis",
+      "label": "H065a: With edge bits a flat surface has the largest exact weight in all 24 tested cases at finite coupling. It lost 2 in our catalog and at least 8 after a wider search.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H065b",
+      "type": "Hypothesis",
+      "label": "H065b: At least 20 of 24 runs under the bit-induced energy end in an even state. 17 did. The identity long links = 2 chi held in all of them.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H065c",
+      "type": "Hypothesis",
+      "label": "H065c: Under the bit-induced energy the largest closed surface holds at most 15% of the vertices in at least 7 of 8 runs at N=196 and 400.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H065d",
+      "type": "Hypothesis",
+      "label": "H065d: At N=196 the median largest surface under the two-square rule is at least twice that under the bit rule.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1922,6 +1946,12 @@
       "id": "exp:EXP-017",
       "type": "Experiment",
       "label": "EXP-017 Crystallization of random graphs into perfect closed surfaces",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-018",
+      "type": "Experiment",
+      "label": "EXP-018 Edge bits, closed surfaces and a topological energy",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3305,6 +3335,46 @@
       "evidence": "Under the plain curvature rule at least 25% of first zero-energy graphs at N=48 are chains. 15 of 24 were.",
       "confidence": 1.0,
       "source_ref": "results/EXP-017/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-018",
+      "target": "hyp:H065a",
+      "type": "Contradicts",
+      "evidence": "With edge bits a flat surface has the largest exact weight in all 24 tested cases at finite coupling. It lost 2 in our catalog and at least 8 after a wider search.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-018/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-018",
+      "target": "hyp:H065b",
+      "type": "Contradicts",
+      "evidence": "At least 20 of 24 runs under the bit-induced energy end in an even state. 17 did. The identity long links = 2 chi held in all of them.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-018/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-018",
+      "target": "hyp:H065c",
+      "type": "Supports",
+      "evidence": "Under the bit-induced energy the largest closed surface holds at most 15% of the vertices in at least 7 of 8 runs at N=196 and 400.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-018/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-018",
+      "target": "hyp:H065d",
+      "type": "Supports",
+      "evidence": "At N=196 the median largest surface under the two-square rule is at least twice that under the bit rule.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-018/summary.json",
       "date": "2026-12-24",
       "epistemic_status": "OBSERVED"
     },

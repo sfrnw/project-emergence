@@ -1,0 +1,49 @@
+{
+  "H065a": {
+    "surface_wins": 22,
+    "without_edge_bits": 12,
+    "passed": false
+  },
+  "H065b": {
+    "even": 17,
+    "identity": true,
+    "passed": false
+  },
+  "H065c": {
+    "small": {
+      "196": 8,
+      "400": 8
+    },
+    "passed": true
+  },
+  "H065d": {
+    "median_largest": {
+      "bits": 13.0,
+      "two-square": 50.0
+    },
+    "passed": true
+  },
+  "elapsed_seconds": 420.0255773999961,
+  "provenance": {
+    "timestamp_utc": "2026-12-24T20:23:12.855016+00:00",
+    "python_version": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "cpu_count_logical": 22,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "networkx": "3.7",
+      "igraph": "1.0.0",
+      "sympy": "1.14.0",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "plotly": "7.2.0",
+      "scikit-learn": "1.10.0",
+      "streamlit": "1.69.0",
+      "numba": "0.68.1",
+      "pytest": "9.2.0",
+      "requests": "2.34.2"
+    }
+  }
+}
