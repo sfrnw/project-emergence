@@ -155,3 +155,7 @@ Recorded in the [daily reports](reports/daily/) and summarized in [RESEARCH_STAT
 ## Session 32 (2026-12-24)
 
 [EXP-008u](reports/daily/2026-12-24_session32_technical.md): H056a, H056b, H056c [OBSERVED], 12 of 12 supports each. Role 6 rated the severity as low and H056b as nearly guaranteed. Saturated edges persist at 3,500 samples and form fragments of at most 12 vertices.
+
+## Session 33 (2026-12-24)
+
+[EXP-008v](reports/daily/2026-12-24_session33_technical.md): H057a, H057b, H057c [OBSERVED], H057d [REFUTED] (index ratio 0.831 against 0.85). Connected persistent backbone from noisy all-to-all couplings at three sizes. It resembles a random graph and does not need measured information. Role 6 corrected Proposition 2, found an undeclared random tie rank and vetoed a stage change. The dashboard smoke test had been failing since Session 29 and was repaired.

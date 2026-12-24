@@ -1,0 +1,64 @@
+sparse 0 5 1.5 0.8 linear live {'deg': 2.16, 'lcc': 60, 'R': 1.0, 'kmean': -0.18, 'flat': 0.49, 'sd': 0.22, 'triangles': (1.0, 0.0), 'squares': (1.0, 1.2), 'path': (7.4, 6.9), 'diameter': (18, 17.0)}
+sparse 1 5 1.5 0.8 linear live {'deg': 2.22, 'lcc': 59, 'R': 1.0, 'kmean': -0.42, 'flat': 0.2, 'sd': 0.27, 'triangles': (0.0, 1.2), 'squares': (0.0, 0.8), 'path': (5.5, 5.8), 'diameter': (14, 14.0)}
+sparse 0 5 1.5 1.6 linear live {'deg': 1.66, 'lcc': 37, 'R': 1.0, 'kmean': -0.15, 'flat': 0.64, 'sd': 0.22, 'triangles': (0.0, 0.6), 'squares': (0.0, 0.2), 'path': (7.0, 6.5), 'diameter': (17, 15.4)}
+sparse 1 5 1.5 1.6 linear live {'deg': 2.03, 'lcc': 55, 'R': 1.0, 'kmean': -0.22, 'flat': 0.43, 'sd': 0.21, 'triangles': (0.0, 0.2), 'squares': (0.0, 0.2), 'path': (7.1, 7.6), 'diameter': (20, 19.6)}
+sparse 0 5 1.5 3.0 square live {'deg': 1.97, 'lcc': 7, 'R': 1.0, 'kmean': 0.22, 'flat': 0.44, 'sd': 0.28, 'triangles': (2.0, 1.0), 'squares': (1.0, 0.4), 'path': (2.2, 1.9), 'diameter': (5, 3.6)}
+sparse 1 5 1.5 3.0 square live {'deg': 1.78, 'lcc': 7, 'R': 1.0, 'kmean': 0.24, 'flat': 0.54, 'sd': 0.27, 'triangles': (0.0, 0.0), 'squares': (0.0, 0.0), 'path': (2.7, 2.7), 'diameter': (6, 6.0)}
+sparse 0 5 1.5 10.0 square live {'deg': 1.47, 'lcc': 5, 'R': 1.0, 'kmean': 0.18, 'flat': 0.68, 'sd': 0.27}
+sparse 1 5 1.5 10.0 square live {'deg': 1.44, 'lcc': 4, 'R': 1.0, 'kmean': 0.16, 'flat': 0.67, 'sd': 0.23}
+sparse 0 5 1.0 0.8 linear live {'deg': 2.53, 'lcc': 64, 'R': 1.0, 'kmean': -0.42, 'flat': 0.16, 'sd': 0.3, 'triangles': (1.0, 0.6), 'squares': (0.0, 1.6), 'path': (5.1, 5.4), 'diameter': (12, 12.4)}
+sparse 1 5 1.0 0.8 linear live {'deg': 2.38, 'lcc': 58, 'R': 1.0, 'kmean': -0.33, 'flat': 0.2, 'sd': 0.32, 'triangles': (3.0, 1.4), 'squares': (1.0, 1.2), 'path': (5.2, 5.0), 'diameter': (12, 10.8)}
+sparse 0 5 1.0 1.6 linear live {'deg': 1.84, 'lcc': 55, 'R': 1.0, 'kmean': -0.23, 'flat': 0.42, 'sd': 0.22, 'triangles': (0.0, 0.0), 'squares': (0.0, 0.6), 'path': (8.7, 8.2), 'diameter': (22, 20.0)}
+sparse 1 5 1.0 1.6 linear live {'deg': 2.09, 'lcc': 54, 'R': 1.0, 'kmean': -0.39, 'flat': 0.22, 'sd': 0.25, 'triangles': (0.0, 0.4), 'squares': (0.0, 1.0), 'path': (5.6, 5.7), 'diameter': (15, 14.2)}
+sparse 0 5 1.0 3.0 square live {'deg': 2.62, 'lcc': 8, 'R': 1.0, 'kmean': 0.28, 'flat': 0.27, 'sd': 0.23, 'triangles': (3.0, 4.8), 'squares': (11.0, 7.0), 'path': (1.5, 1.5), 'diameter': (3, 2.6)}
+sparse 1 5 1.0 3.0 square live {'deg': 2.47, 'lcc': 9, 'R': 0.97, 'kmean': 0.27, 'flat': 0.24, 'sd': 0.24, 'triangles': (3.0, 1.2), 'squares': (0.0, 1.4), 'path': (2.1, 1.9), 'diameter': (4, 3.2)}
+sparse 0 5 1.0 10.0 square live {'deg': 1.56, 'lcc': 7, 'R': 1.0, 'kmean': 0.03, 'flat': 0.94, 'sd': 0.12, 'triangles': (0.0, 0.0), 'squares': (0.0, 0.0), 'path': (2.7, 2.7), 'diameter': (6, 6.0)}
+sparse 1 5 1.0 10.0 square live {'deg': 1.81, 'lcc': 8, 'R': 0.98, 'kmean': 0.09, 'flat': 0.78, 'sd': 0.2, 'triangles': (0.0, 0.0), 'squares': (0.0, 0.0), 'path': (2.8, 2.7), 'diameter': (6, 5.8)}
+sparse 0 8 1.5 0.8 linear live {'deg': 4.22, 'lcc': 63, 'R': 1.0, 'kmean': -0.69, 'flat': 0.01, 'sd': 0.28, 'triangles': (9.0, 9.6), 'squares': (14.0, 20.0), 'path': (3.0, 3.0), 'diameter': (6, 5.6)}
+sparse 1 8 1.5 0.8 linear live {'deg': 4.03, 'lcc': 62, 'R': 1.0, 'kmean': -0.69, 'flat': 0.03, 'sd': 0.27, 'triangles': (4.0, 7.4), 'squares': (9.0, 19.2), 'path': (3.0, 3.0), 'diameter': (6, 6.0)}
+sparse 0 8 1.5 1.6 linear live {'deg': 3.44, 'lcc': 60, 'R': 1.0, 'kmean': -0.75, 'flat': 0.01, 'sd': 0.2, 'triangles': (0.0, 3.6), 'squares': (1.0, 6.4), 'path': (3.2, 3.3), 'diameter': (6, 6.2)}
+sparse 1 8 1.5 1.6 linear live {'deg': 3.09, 'lcc': 56, 'R': 0.98, 'kmean': -0.7, 'flat': 0.04, 'sd': 0.24, 'triangles': (0.0, 2.4), 'squares': (1.0, 5.4), 'path': (3.3, 3.4), 'diameter': (7, 7.0)}
+sparse 0 8 1.5 3.0 square live {'deg': 3.03, 'lcc': 11, 'R': 1.0, 'kmean': 0.23, 'flat': 0.25, 'sd': 0.23, 'triangles': (6.0, 5.4), 'squares': (17.0, 13.0), 'path': (2.0, 1.9), 'diameter': (4, 3.8)}
+sparse 1 8 1.5 3.0 square live {'deg': 2.81, 'lcc': 12, 'R': 1.0, 'kmean': 0.24, 'flat': 0.13, 'sd': 0.26, 'triangles': (7.0, 3.2), 'squares': (4.0, 4.0), 'path': (2.5, 2.1), 'diameter': (5, 3.8)}
+sparse 0 8 1.5 10.0 square live {'deg': 2.0, 'lcc': 7, 'R': 1.0, 'kmean': 0.08, 'flat': 0.72, 'sd': 0.17, 'triangles': (0.0, 1.8), 'squares': (5.0, 1.8), 'path': (1.5, 1.6), 'diameter': (2, 2.6)}
+sparse 1 8 1.5 10.0 square live {'deg': 1.84, 'lcc': 8, 'R': 1.0, 'kmean': 0.1, 'flat': 0.68, 'sd': 0.19, 'triangles': (1.0, 0.6), 'squares': (1.0, 1.8), 'path': (1.8, 1.8), 'diameter': (3, 3.0)}
+sparse 0 8 1.0 0.8 linear live {'deg': 4.72, 'lcc': 64, 'R': 1.0, 'kmean': -0.68, 'flat': 0.01, 'sd': 0.28, 'triangles': (13.0, 8.6), 'squares': (18.0, 26.6), 'path': (2.8, 2.8), 'diameter': (5, 5.0)}
+sparse 1 8 1.0 0.8 linear live {'deg': 4.69, 'lcc': 63, 'R': 1.0, 'kmean': -0.61, 'flat': 0.02, 'sd': 0.23, 'triangles': (8.0, 11.6), 'squares': (17.0, 29.2), 'path': (2.7, 2.8), 'diameter': (5, 5.0)}
+sparse 0 8 1.0 1.6 linear live {'deg': 3.66, 'lcc': 63, 'R': 1.0, 'kmean': -0.78, 'flat': 0.01, 'sd': 0.2, 'triangles': (0.0, 5.4), 'squares': (0.0, 8.2), 'path': (3.2, 3.4), 'diameter': (7, 6.6)}
+sparse 1 8 1.0 1.6 linear live {'deg': 3.66, 'lcc': 62, 'R': 1.0, 'kmean': -0.77, 'flat': 0.0, 'sd': 0.16, 'triangles': (0.0, 3.4), 'squares': (0.0, 10.8), 'path': (3.1, 3.2), 'diameter': (5, 5.8)}
+sparse 0 8 1.0 3.0 square live {'deg': 3.41, 'lcc': 15, 'R': 1.0, 'kmean': 0.22, 'flat': 0.29, 'sd': 0.21, 'triangles': (5.0, 3.8), 'squares': (15.0, 6.6), 'path': (3.0, 2.2), 'diameter': (8, 4.8)}
+sparse 1 8 1.0 3.0 square live {'deg': 3.47, 'lcc': 12, 'R': 0.99, 'kmean': 0.2, 'flat': 0.4, 'sd': 0.23, 'triangles': (10.0, 9.4), 'squares': (24.0, 21.2), 'path': (1.8, 1.7), 'diameter': (3, 3.0)}
+sparse 0 8 1.0 10.0 square live {'deg': 2.06, 'lcc': 8, 'R': 0.97, 'kmean': -0.01, 'flat': 0.85, 'sd': 0.11, 'triangles': (0.0, 1.8), 'squares': (4.0, 1.6), 'path': (1.7, 1.8), 'diameter': (3, 3.0)}
+sparse 1 8 1.0 10.0 square live {'deg': 2.09, 'lcc': 8, 'R': 1.0, 'kmean': 0.04, 'flat': 0.84, 'sd': 0.14, 'triangles': (0.0, 1.0), 'squares': (1.0, 0.4), 'path': (1.9, 2.1), 'diameter': (3, 3.8)}
+complete 0 5 1.5 0.8 linear live {'deg': 1.38, 'lcc': 20, 'R': 1.0, 'kmean': -0.06, 'flat': 0.84, 'sd': 0.15, 'triangles': (0.0, 0.0), 'squares': (0.0, 0.0), 'path': (5.4, 5.3), 'diameter': (14, 12.8)}
+complete 1 5 1.5 0.8 linear live {'deg': 1.5, 'lcc': 9, 'R': 1.0, 'kmean': -0.02, 'flat': 0.81, 'sd': 0.19, 'triangles': (0.0, 0.0), 'squares': (0.0, 0.0), 'path': (2.6, 2.8), 'diameter': (5, 5.8)}
+complete 0 5 1.5 1.6 linear live {'deg': 1.41, 'lcc': 10, 'R': 1.0, 'kmean': -0.01, 'flat': 0.96, 'sd': 0.07, 'triangles': (0.0, 0.0), 'squares': (0.0, 0.0), 'path': (3.7, 3.7), 'diameter': (9, 9.0)}
+complete 1 5 1.5 1.6 linear live {'deg': 1.56, 'lcc': 14, 'R': 1.0, 'kmean': -0.02, 'flat': 0.94, 'sd': 0.08, 'triangles': (0.0, 0.0), 'squares': (0.0, 0.0), 'path': (5.0, 5.0), 'diameter': (13, 13.0)}
+complete 0 5 1.5 3.0 square live {'deg': 0.84, 'lcc': 3, 'R': 0.96, 'kmean': 0.11, 'flat': 0.78, 'sd': 0.21}
+complete 1 5 1.5 3.0 square live {'deg': 0.84, 'lcc': 3, 'R': 0.96, 'kmean': 0.06, 'flat': 0.89, 'sd': 0.16}
+complete 0 5 1.5 10.0 square live {'deg': 0.72, 'lcc': 3, 'R': 0.87, 'kmean': 0.0, 'flat': 1.0, 'sd': 0.0}
+complete 1 5 1.5 10.0 square live {'deg': 0.81, 'lcc': 3, 'R': 0.85, 'kmean': 0.0, 'flat': 1.0, 'sd': 0.0}
+complete 0 5 1.0 0.8 linear live {'deg': 3.38, 'lcc': 10, 'R': 0.42, 'kmean': 0.71, 'flat': 0.06, 'sd': 0.22, 'triangles': (82.0, 82.0), 'squares': (379.0, 379.6), 'path': (1.1, 1.1), 'diameter': (2, 2.0)}
+complete 1 5 1.0 0.8 linear live {'deg': 4.06, 'lcc': 10, 'R': 0.7, 'kmean': 0.68, 'flat': 0.08, 'sd': 0.27, 'triangles': (27.0, 26.0), 'squares': (76.0, 72.8), 'path': (1.5, 1.5), 'diameter': (3, 3.0)}
+complete 0 5 1.0 1.6 linear live {'deg': 2.16, 'lcc': 13, 'R': 0.57, 'kmean': 0.3, 'flat': 0.25, 'sd': 0.34, 'triangles': (1.0, 1.2), 'squares': (0.0, 0.4), 'path': (3.1, 3.1), 'diameter': (8, 6.6)}
+complete 1 5 1.0 1.6 linear live {'deg': 1.72, 'lcc': 12, 'R': 0.75, 'kmean': 0.24, 'flat': 0.38, 'sd': 0.36, 'triangles': (1.0, 0.2), 'squares': (0.0, 0.4), 'path': (3.4, 3.1), 'diameter': (8, 6.8)}
+complete 0 5 1.0 3.0 square live {'deg': 0.47, 'lcc': 4, 'R': 0.73, 'kmean': 0.37, 'flat': 0.4, 'sd': 0.31}
+complete 1 5 1.0 3.0 square live {'deg': 0.31, 'lcc': 3, 'R': 0.6, 'kmean': 0.15, 'flat': 0.7, 'sd': 0.23}
+complete 0 5 1.0 10.0 square live {'deg': 0.22, 'lcc': 2, 'R': 0.43, 'kmean': 0.0, 'flat': 1.0, 'sd': 0.0}
+complete 1 5 1.0 10.0 square live {'deg': 0.22, 'lcc': 2, 'R': 0.71, 'kmean': 0.0, 'flat': 1.0, 'sd': 0.0}
+complete 0 8 1.5 0.8 linear live {'deg': 2.09, 'lcc': 50, 'R': 1.0, 'kmean': -0.34, 'flat': 0.37, 'sd': 0.31, 'triangles': (0.0, 0.8), 'squares': (0.0, 0.8), 'path': (5.0, 5.4), 'diameter': (11, 12.0)}
+complete 1 8 1.5 0.8 linear live {'deg': 2.34, 'lcc': 54, 'R': 1.0, 'kmean': -0.43, 'flat': 0.21, 'sd': 0.29, 'triangles': (0.0, 0.4), 'squares': (0.0, 1.4), 'path': (4.7, 4.7), 'diameter': (12, 10.8)}
+complete 0 8 1.5 1.6 linear live {'deg': 2.28, 'lcc': 57, 'R': 1.0, 'kmean': -0.37, 'flat': 0.29, 'sd': 0.28, 'triangles': (0.0, 0.6), 'squares': (0.0, 0.6), 'path': (5.3, 5.9), 'diameter': (12, 14.8)}
+complete 1 8 1.5 1.6 linear live {'deg': 2.44, 'lcc': 54, 'R': 1.0, 'kmean': -0.46, 'flat': 0.23, 'sd': 0.31, 'triangles': (0.0, 1.0), 'squares': (1.0, 0.8), 'path': (4.2, 4.5), 'diameter': (9, 9.8)}
+complete 0 8 1.5 3.0 square live {'deg': 4.25, 'lcc': 15, 'R': 0.78, 'kmean': 0.74, 'flat': 0.17, 'sd': 0.36, 'triangles': (455.0, 455.0), 'squares': (4095.0, 4095.0), 'path': (1.0, 1.0), 'diameter': (1, 1.0)}
+complete 1 8 1.5 3.0 square live {'deg': 4.09, 'lcc': 16, 'R': 0.65, 'kmean': 0.58, 'flat': 0.18, 'sd': 0.3, 'triangles': (338.0, 339.4), 'squares': (2779.0, 2773.2), 'path': (1.2, 1.2), 'diameter': (2, 2.0)}
+complete 0 8 1.5 10.0 square live {'deg': 2.5, 'lcc': 17, 'R': 0.32, 'kmean': 0.18, 'flat': 0.51, 'sd': 0.17, 'triangles': (37.0, 40.6), 'squares': (170.0, 170.2), 'path': (1.7, 1.7), 'diameter': (3, 3.4)}
+complete 1 8 1.5 10.0 square live {'deg': 1.56, 'lcc': 17, 'R': 0.46, 'kmean': 0.01, 'flat': 0.66, 'sd': 0.2, 'triangles': (7.0, 5.0), 'squares': (14.0, 8.8), 'path': (2.7, 2.5), 'diameter': (6, 5.0)}
+complete 0 8 1.0 0.8 linear live {'deg': 4.28, 'lcc': 43, 'R': 0.74, 'kmean': 0.27, 'flat': 0.09, 'sd': 0.65, 'triangles': (84.0, 16.6), 'squares': (270.0, 53.6), 'path': (3.2, 2.6), 'diameter': (8, 5.6)}
+complete 1 8 1.0 0.8 linear live {'deg': 4.34, 'lcc': 12, 'R': 0.91, 'kmean': 0.73, 'flat': 0.08, 'sd': 0.31, 'triangles': (220.0, 220.0), 'squares': (1485.0, 1485.0), 'path': (1.0, 1.0), 'diameter': (1, 1.0)}
+complete 0 8 1.0 1.6 linear live {'deg': 3.0, 'lcc': 64, 'R': 1.0, 'kmean': -0.57, 'flat': 0.04, 'sd': 0.3, 'triangles': (1.0, 2.4), 'squares': (0.0, 2.2), 'path': (4.1, 4.0), 'diameter': (11, 8.2)}
+complete 1 8 1.0 1.6 linear live {'deg': 2.69, 'lcc': 56, 'R': 1.0, 'kmean': -0.6, 'flat': 0.13, 'sd': 0.3, 'triangles': (0.0, 1.4), 'squares': (0.0, 2.6), 'path': (3.8, 4.0), 'diameter': (8, 8.4)}
+complete 0 8 1.0 3.0 square live {'deg': 0.72, 'lcc': 4, 'R': 0.83, 'kmean': 0.52, 'flat': 0.22, 'sd': 0.27}
+complete 1 8 1.0 3.0 square live {'deg': 0.28, 'lcc': 3, 'R': 0.67, 'kmean': 0.17, 'flat': 0.67, 'sd': 0.24}
+complete 0 8 1.0 10.0 square live {'deg': 0.19, 'lcc': 2, 'R': 0.5, 'kmean': 0.0, 'flat': 1.0, 'sd': 0.0}
+complete 1 8 1.0 10.0 square live {'deg': 0.19, 'lcc': 2, 'R': 0.67, 'kmean': 0.0, 'flat': 1.0, 'sd': 0.0}

@@ -605,6 +605,7 @@ if __name__ == "__main__":
         ("EXP-008s", "Fresh histories after pulse withdrawal"),
         ("EXP-008t", "Partial renewal of measured information"),
         ("EXP-008u", "Saturated versus vanished couplings on new supports"),
+        ("EXP-008v", "Connected backbone from all-to-all couplings and a dimension obstruction"),
         ("EXP-008r", "Factorial intervention on exchanged drives"),
         ("EXP-008q", "Withdrawal of a one-step pulse in a selected network"),
     ]:
@@ -628,6 +629,8 @@ if __name__ == "__main__":
         ("t", "s", "Archived fresh information, states and endpoint masks"),
         ("t", "n", "Original information array"),
         ("u", "m", "Update rule, selector and support model"),
+        ("v", "u", "Conditional estimator and saturated edge definition"),
+        ("v", "m", "Selector and transport curvature"),
     ]:
         s1_edges.append({"source": "exp:EXP-008"+child, "target": "exp:EXP-008"+parent,
                          "type": "Depends on", "evidence": reason,

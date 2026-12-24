@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 32,
-    "experiments": 55,
-    "tests_passed": 153,
+    "sessions": 33,
+    "experiments": 56,
+    "tests_passed": 158,
     "verified_papers": 45,
-    "refuted_hypotheses": 36,
+    "refuted_hypotheses": 37,
     "proved_theorems": 2,
-    "role6_audits": 32,
-    "kg_nodes": 253
+    "role6_audits": 33,
+    "kg_nodes": 258
   },
   "checks": [
     {
@@ -56,8 +56,8 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 2,
       "verdict": "FRONTIER",
-      "note": "With 3,500 samples strong links persist on 12/12 new networks but form groups of at most 12 of 64.",
-      "status": "H056a to H056c passed. Saturated edges kept at least 95% of their identity while the largest saturated group had 12 of 64 vertices. H055b failed. The switch of EXP-008p to EXP-008t exchanged two couplings of weight 0.0002, so it concerns ranks only."
+      "note": "From noisy all-to-all links a stable connected network forms in 22/22 runs. It looks random, not spatial.",
+      "status": "H057a to H057c passed. With room for 16 links the saturated network kept every link and covered at least 96.9% of 64, 128 and 256 agents. H057d failed. Distances match rewired graphs, most surviving links were favored by the random start, and the network forms without measured information. Role 6 vetoed a promotion."
     },
     {
       "name": "TIME",

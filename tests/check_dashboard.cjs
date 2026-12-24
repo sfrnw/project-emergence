@@ -18,6 +18,8 @@ const document = {
 };
 document.getElementById("nodes").value = 100;
 document.getElementById("mass").value = 90;
+const defaults = {pulseCase: "0", selection: "L", pairSeed: "0", appear: "5", capArm: "A", capSeed: "0"};
+for (const [id, value] of Object.entries(defaults)) document.getElementById(id).value = value;
 const context = {document, window: {}};
 vm.runInNewContext(script, context);
 const table = document.getElementById("curves");
@@ -32,4 +34,22 @@ for (const n of [36, 64, 100, 144]) {
     if (n === 144 && level === 90) assert.ok(table.innerHTML.includes("44.83"));
   }
 }
-console.log("Dashboard smoke test passed, 20 selections.");
+const svg = document.getElementById("capLinks"), stats = document.getElementById("capStats");
+const reach = {A: [62, 64], D: [5, 11], E: [14, 15]};
+for (const [arm, [low, high]] of Object.entries(reach)) {
+  for (let seed = 0; seed < 12; seed++) {
+    document.getElementById("capArm").value = arm;
+    document.getElementById("capSeed").value = String(seed);
+    context.renderCapacity();
+    assert.equal(svg.innerHTML.split("<circle").length, 65);
+    assert.doesNotMatch(svg.innerHTML + stats.textContent, /NaN|undefined/);
+    const size = Number(stats.textContent.match(/largest group (\d+)/)[1]);
+    assert.ok(size >= low && size <= high, arm + seed + " " + size);
+  }
+}
+for (const name of ["0", "1", "2", "3", "4", "5"]) {
+  document.getElementById("pulseCase").value = name;
+  context.renderPulse();
+  assert.doesNotMatch(document.getElementById("pulseRows").innerHTML, /NaN|undefined/);
+}
+console.log("Dashboard smoke test passed, 20 mass selections, 36 capacity runs, 6 pulse cases.");

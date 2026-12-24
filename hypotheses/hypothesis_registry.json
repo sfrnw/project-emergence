@@ -1211,6 +1211,54 @@
         "RQ03",
         "RQ15"
       ]
+    },
+    {
+      "id": "H057a",
+      "title": "From noisy all-to-all couplings on 64 agents, capacity 16 gives a sparse connected backbone with at least 90% retention in 11 of 12 seeds, and capacity 4 gives fragments of at most 16.",
+      "experiment": "EXP-008v",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H057b",
+      "title": "The connected persistent backbone also appears at 128 and 256 agents.",
+      "experiment": "EXP-008v",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H057c",
+      "title": "Without the curvature factor the largest component has at most 17 vertices in 11 of 12 seeds. All were complete graphs.",
+      "experiment": "EXP-008v",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H057d",
+      "title": "The backbone shows distances no longer than rewired graphs and an obstruction index that keeps at least 85% of its value from N=64 to 256. The distance condition held in 22 of 22 seeds. The index kept 83%.",
+      "experiment": "EXP-008v",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ15"
+      ]
     }
   ]
 }

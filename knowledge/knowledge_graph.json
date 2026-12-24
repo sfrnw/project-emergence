@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24T15:51:49.030616+00:00",
-  "node_count": 253,
-  "edge_count": 120,
+  "generated_utc": "2026-12-24T16:30:15.966977+00:00",
+  "node_count": 258,
+  "edge_count": 126,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1547,6 +1547,30 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H057a",
+      "type": "Hypothesis",
+      "label": "H057a: From noisy all-to-all couplings on 64 agents, capacity 16 gives a sparse connected backbone with at least 90% retention in 11 of 12 seeds, and capacity 4 gives fragments of at most 16.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H057b",
+      "type": "Hypothesis",
+      "label": "H057b: The connected persistent backbone also appears at 128 and 256 agents.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H057c",
+      "type": "Hypothesis",
+      "label": "H057c: Without the curvature factor the largest component has at most 17 vertices in 11 of 12 seeds. All were complete graphs.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H057d",
+      "type": "Hypothesis",
+      "label": "H057d: The backbone shows distances no longer than rewired graphs and an obstruction index that keeps at least 85% of its value from N=64 to 256. The distance condition held in 22 of 22 seeds. The index kept 83%.",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1688,6 +1712,12 @@
       "id": "exp:EXP-008u",
       "type": "Experiment",
       "label": "EXP-008u Saturated versus vanished couplings on new supports",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-008v",
+      "type": "Experiment",
+      "label": "EXP-008v Connected backbone from all-to-all couplings and a dimension obstruction",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -2765,6 +2795,46 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "source": "exp:EXP-008v",
+      "target": "hyp:H057a",
+      "type": "Supports",
+      "evidence": "From noisy all-to-all couplings on 64 agents, capacity 16 gives a sparse connected backbone with at least 90% retention in 11 of 12 seeds, and capacity 4 gives fragments of at most 16.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008v/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008v",
+      "target": "hyp:H057b",
+      "type": "Supports",
+      "evidence": "The connected persistent backbone also appears at 128 and 256 agents.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008v/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008v",
+      "target": "hyp:H057c",
+      "type": "Supports",
+      "evidence": "Without the curvature factor the largest component has at most 17 vertices in 11 of 12 seeds. All were complete graphs.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008v/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008v",
+      "target": "hyp:H057d",
+      "type": "Contradicts",
+      "evidence": "The backbone shows distances no longer than rewired graphs and an obstruction index that keeps at least 85% of its value from N=64 to 256. The distance condition held in 22 of 22 seeds. The index kept 83%.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008v/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "source": "exp:EXP-008r",
       "target": "hyp:H053a",
       "type": "Supports",
@@ -2910,6 +2980,28 @@
       "evidence": "Update rule, selector and support model",
       "source_ref": "experiments/EXP-008u/SPECIFICATION.md",
       "verifier": "reports/verification/check_008u.py",
+      "confidence": 1.0,
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008v",
+      "target": "exp:EXP-008u",
+      "type": "Depends on",
+      "evidence": "Conditional estimator and saturated edge definition",
+      "source_ref": "experiments/EXP-008v/SPECIFICATION.md",
+      "verifier": "reports/verification/check_008v.py",
+      "confidence": 1.0,
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008v",
+      "target": "exp:EXP-008m",
+      "type": "Depends on",
+      "evidence": "Selector and transport curvature",
+      "source_ref": "experiments/EXP-008v/SPECIFICATION.md",
+      "verifier": "reports/verification/check_008v.py",
       "confidence": 1.0,
       "date": "2026-12-24",
       "epistemic_status": "OBSERVED"

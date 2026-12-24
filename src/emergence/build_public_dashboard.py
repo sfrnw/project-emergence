@@ -57,6 +57,33 @@ def backbone_panel():
     return runs
 
 
+def capacity_panel():
+    """Final backbones of EXP-008v with display coordinates. Layout carries no spatial data."""
+    import networkx as nx
+    import numpy as np
+
+    runs = {}
+    for arm in ("D", "E", "A"):
+        runs[arm] = []
+        for seed in range(12):
+            with np.load(ROOT / f"results/EXP-008v/{arm}_{seed}.npz") as z:
+                keep = z["W"][-1] >= z["cap"] / 2
+            i, j = np.triu_indices(64, 1)
+            g = nx.Graph()
+            g.add_nodes_from(range(64))
+            g.add_edges_from(zip(i[keep].tolist(), j[keep].tolist()))
+            pos = nx.spring_layout(g, seed=7, k=.26, iterations=120)
+            xy = np.array([pos[v] for v in range(64)])
+            xy = 146 * (xy - (xy.max(0) + xy.min(0)) / 2) / (np.ptp(xy, axis=0).max() / 2)
+            runs[arm].append(dict(e=[list(e) for e in g.edges], p=np.round(xy).astype(int).tolist()))
+    with (ROOT / "results/EXP-008v/decisions.csv").open(encoding="utf-8") as file:
+        kept = {(r["arm"], int(r["seed"])): float(r["R"]) for r in csv.DictReader(file)}
+    for arm, items in runs.items():
+        for seed, item in enumerate(items):
+            item["r"] = round(kept[arm, seed], 3)
+    return runs
+
+
 def build_dashboard() -> Path:
     progress = _load("assets/progress.json")
     hyps = _load("hypotheses/hypothesis_registry.json").get("hypotheses", [])
@@ -74,6 +101,21 @@ def build_dashboard() -> Path:
         f"<td>{r['min_mass_mean']:.1%}</td><td>{r['jaccard_mean']:.3f}</td></tr>"
         for r in validation if r["mode"] == "const_fiedler_mi"
     )
+    with (ROOT / "results/EXP-008v/decisions.csv").open(encoding="utf-8") as file:
+        sizes = {}
+        for row in csv.DictReader(file):
+            if row["arm"] in "ABC":
+                sizes.setdefault(int(row["n"]), []).append(row)
+    with (ROOT / "results/EXP-008v/controls.csv").open(encoding="utf-8") as file:
+        torus = {int(r["n"]): float(r["distance"]) for r in csv.DictReader(file) if r["name"] == "torus2"}
+    torus[128] = None
+    mid = lambda rows, key: sorted(float(r[key]) for r in rows)[len(rows) // 2] if len(rows) % 2 else sum(
+        sorted(float(r[key]) for r in rows)[len(rows) // 2 - 1:len(rows) // 2 + 1]) / 2
+    distance_rows = "".join(
+        f"<tr><td>{n}</td><td>{mid(rows, 'distance'):.2f}</td><td>{mid(rows, 'null_distance'):.2f}</td>"
+        f"<td>{format(torus[n], '.2f') if torus[n] else 'not run'}</td></tr>" for n, rows in sorted(sizes.items()))
+    space_verdict = ("In a flat space distances grow much faster with size. Here they are slightly shorter than after shuffling, "
+                     "so the network is connected and stable without being a space. Most surviving links were already favored by the random start.")
     audit = _load("reports/verification/check_008u.json")["min_median_max"]
     strong_rows = "".join(
         f"<tr><td>{name}</td><td>{m['strong_retained'][1]:.0%} ({m['strong_retained'][0]:.0%}–{m['strong_retained'][2]:.0%})</td>"
@@ -85,6 +127,7 @@ def build_dashboard() -> Path:
         "progress": progress,
         "massCurve": mass_curve(),
         "backbones": backbone_panel(),
+        "capacity": capacity_panel(),
         "fresh": _load("results/EXP-008s/summary.json")["long"],
         "pulse": _load("results/EXP-008q/paths.json"),
         "factorial": {f"{i:03b}": [row["path"] for row in _load(
@@ -327,6 +370,31 @@ def build_dashboard() -> Path:
     <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session30_technical.md">Inspect the failed prediction</a></p>
   </section>
   <section class="panel explorer">
+    <h3>EXP-008v · Sixty-four agents start fully connected. What remains?</h3>
+    <p>Every pair starts with the same weak link, up to 3% noise. After 120 updates only strong links are drawn. Change how many strong links one agent can afford, and whether the rule avoids tight triangles.</p>
+    <label>Rule <select id="capArm" onchange="renderCapacity()">
+      <option value="A">Room for 16 links, triangles discouraged</option>
+      <option value="D">Room for 4 links, triangles discouraged</option>
+      <option value="E">Room for 16 links, triangles allowed</option>
+    </select></label>
+    <label>Run <input type="range" min="0" max="11" value="0" id="capSeed" oninput="renderCapacity()">
+      <output id="capSeedValue" for="capSeed"></output></label>
+    <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+      <svg viewBox="-160 -160 320 320" style="width:min(100%,400px)" id="capLinks"
+        role="img" aria-label="Strong links after 120 updates, largest group highlighted"></svg>
+      <div style="flex:1;min-width:220px">
+        <strong id="capStats" aria-live="polite"></strong>
+        <p>Blue marks the largest group. The layout only spreads the drawing out. Positions carry no spatial information.</p>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th>Agents</th><th>Average steps between two agents</th><th>Same links, shuffled</th><th>Flat torus, same size</th></tr></thead>
+          <tbody>{distance_rows}</tbody>
+        </table></div>
+        <p>{space_verdict}
+        <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session33_technical.md">Evidence and limits</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="panel explorer">
     <h3>EXP-008u · Strong links last but form small islands</h3>
     <p>Each step measures the network and updates every link. Twelve new networks of 64 vertices. A strong link has at least half the maximum weight. Median and range over networks.</p>
     <div style="overflow-x:auto"><table>
@@ -510,6 +578,29 @@ function renderBackbone() {{
   el('linkStats').textContent = `${{edges.length}} links · largest group ${{sizes[largest]}} / 64`;
 }}
 
+function renderCapacity() {{
+  const el = id => document.getElementById(id);
+  const seed = Number(el('capSeed').value || 0);
+  const run = DATA.capacity[el('capArm').value || 'A'][seed];
+  const ids = Array.from({{length:64}}, (_,i) => i);
+  const groups = ids.slice();
+  for (const [i,j] of run.e) {{
+    const from = groups[j], to = groups[i];
+    for (const v of ids) if (groups[v] === from) groups[v] = to;
+  }}
+  const sizes = ids.map(i => groups.filter(g => g === i).length);
+  const largest = sizes.indexOf(Math.max(...sizes));
+  const color = i => groups[i] === largest ? '#55d6ff' : '#8396b7';
+  const degree = ids.map(i => run.e.filter(e => e.includes(i)).length);
+  el('capLinks').innerHTML = run.e.map(([i,j]) =>
+    `<line x1="${{run.p[i][0]}}" y1="${{run.p[i][1]}}" x2="${{run.p[j][0]}}" y2="${{run.p[j][1]}}" stroke="${{color(i)}}" stroke-width="1.5" opacity=".55"/>`
+  ).join('') + ids.map(i =>
+    `<circle cx="${{run.p[i][0]}}" cy="${{run.p[i][1]}}" r="4.5" fill="${{color(i)}}" stroke="#0f172a" stroke-width="1.5"><title>Agent ${{i}}, ${{degree[i]}} strong links, group of ${{sizes[groups[i]]}}</title></circle>`
+  ).join('');
+  el('capSeedValue').textContent = (seed + 1) + ' of 12';
+  el('capStats').textContent = `${{run.e.length}} strong links of 2,016 possible · largest group ${{sizes[largest]}} of 64 · ${{Math.round(100*run.r)}}% kept from step 80 to 120`;
+}}
+
 function renderMass() {{
   const names = {{ birkhoff_box_cap_mi_ep120: "Baseline", adaptive_fiedler_mi: "Adaptive Fiedler",
     const_fiedler_mi: "Constant Fiedler", kirchhoff_reff_mi: "Resistance",
@@ -665,6 +756,7 @@ function filterHyps(kind, btn) {{
 
 document.getElementById('freshJoint').textContent = DATA.fresh.joint;
 renderPulse();
+renderCapacity();
 renderBackbone();
 renderMass();
 renderHeader();

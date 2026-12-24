@@ -10,15 +10,17 @@ Let E be a symmetric set of candidate pairs on N vertices, d_ij = d_ji > 0 on E,
 
 If vertex i has more than K candidates, then at most K-1 of its edges satisfy T_ij = q.
 
-*Proof.* T_ij = q implies P_ij >= B/K. If s edges at i do so, then sB/K <= sum over those edges of P_ij. All P_ij are positive and sum to B. If s >= K then these edges already use at least B, so no other candidate can have a positive share. That contradicts having more than K candidates. QED.
+*Proof.* T_ij = q implies P_ij >= B/K. If s edges at i do so, then sB/K <= sum over those edges of P_ij. All P_ij are positive and sum to B. If s >= K then K of these edges already use at least B, so no other candidate can have a positive share. That contradicts having more than K candidates. QED.
 
 If the set of edges with T = q is constant from some time on, their weights converge to q and every vertex keeps at most K-1 of them.
 
 ## Proposition 2 (necessary capacity for connection)
 
-A connected graph on N >= 3 vertices whose edges all satisfy T = q needs K >= 3. With K = 3 it can only be a path or a cycle.
+Suppose every vertex has more than K candidates. A connected graph on N >= 3 vertices whose edges all satisfy T = q needs K >= 3. With K = 3 it can only be a path or a cycle.
 
 *Proof.* A connected graph has at least N-1 edges, so its mean degree is at least 2 - 2/N > 1. By Proposition 1 the maximum degree is at most K-1. K = 3 leaves maximum degree two, and a connected graph with maximum degree two is a path or a cycle. QED.
+
+The candidate condition is needed. Equal drives on a triangle with K = 2, or on four vertices with K = 3, put every edge at the cap. The first version of this note omitted the condition. The Session 33 review found the gap. All runs of EXP-008v satisfy it.
 
 Capacity is necessary, not sufficient. In EXP-008u K = 4 allowed three saturated edges per vertex and the observed mean stayed below two.
 

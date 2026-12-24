@@ -1,0 +1,242 @@
+[
+ {
+  "arm": "A",
+  "seed": 0,
+  "degree": 4.15625,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.0,
+  "triangles": 0,
+  "overlap_with_measured": 0.8503401360544217
+ },
+ {
+  "arm": "A",
+  "seed": 1,
+  "degree": 3.75,
+  "C": 0.984375,
+  "R": 1.0,
+  "clustering": 0.0,
+  "triangles": 0,
+  "overlap_with_measured": 0.6418918918918919
+ },
+ {
+  "arm": "A",
+  "seed": 2,
+  "degree": 3.75,
+  "C": 0.984375,
+  "R": 1.0,
+  "clustering": 0.0,
+  "triangles": 0,
+  "overlap_with_measured": 0.8222222222222222
+ },
+ {
+  "arm": "A",
+  "seed": 3,
+  "degree": 4.03125,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.0,
+  "triangles": 0,
+  "overlap_with_measured": 0.8263888888888888
+ },
+ {
+  "arm": "A",
+  "seed": 4,
+  "degree": 4.1875,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.016145833333333335,
+  "triangles": 3,
+  "overlap_with_measured": 0.8226950354609929
+ },
+ {
+  "arm": "A",
+  "seed": 5,
+  "degree": 3.84375,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.0,
+  "triangles": 0,
+  "overlap_with_measured": 0.8592592592592593
+ },
+ {
+  "arm": "A",
+  "seed": 6,
+  "degree": 3.65625,
+  "C": 0.984375,
+  "R": 1.0,
+  "clustering": 0.0,
+  "triangles": 0,
+  "overlap_with_measured": 0.7482517482517482
+ },
+ {
+  "arm": "A",
+  "seed": 7,
+  "degree": 3.90625,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.0,
+  "triangles": 0,
+  "overlap_with_measured": 0.7928571428571428
+ },
+ {
+  "arm": "A",
+  "seed": 8,
+  "degree": 3.9375,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.0,
+  "triangles": 0,
+  "overlap_with_measured": 0.8142857142857143
+ },
+ {
+  "arm": "A",
+  "seed": 9,
+  "degree": 4.0,
+  "C": 0.984375,
+  "R": 1.0,
+  "clustering": 0.0,
+  "triangles": 0,
+  "overlap_with_measured": 0.7702702702702703
+ },
+ {
+  "arm": "A",
+  "seed": 10,
+  "degree": 4.03125,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.0036458333333333334,
+  "triangles": 1,
+  "overlap_with_measured": 0.8581560283687943
+ },
+ {
+  "arm": "A",
+  "seed": 11,
+  "degree": 4.09375,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.0,
+  "triangles": 0,
+  "overlap_with_measured": 0.7619047619047619
+ },
+ {
+  "arm": "E",
+  "seed": 0,
+  "degree": 7.75,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.10094246031746032,
+  "triangles": 59,
+  "overlap_with_measured": 0.064
+ },
+ {
+  "arm": "E",
+  "seed": 1,
+  "degree": 7.59375,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.10102926587301587,
+  "triangles": 56,
+  "overlap_with_measured": 0.03954802259887006
+ },
+ {
+  "arm": "E",
+  "seed": 2,
+  "degree": 7.21875,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.09184027777777777,
+  "triangles": 46,
+  "overlap_with_measured": 0.06552706552706553
+ },
+ {
+  "arm": "E",
+  "seed": 3,
+  "degree": 7.375,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.08813244047619047,
+  "triangles": 47,
+  "overlap_with_measured": 0.039660056657223795
+ },
+ {
+  "arm": "E",
+  "seed": 4,
+  "degree": 7.09375,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.08474702380952381,
+  "triangles": 43,
+  "overlap_with_measured": 0.059490084985835696
+ },
+ {
+  "arm": "E",
+  "seed": 5,
+  "degree": 7.28125,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.09692460317460318,
+  "triangles": 51,
+  "overlap_with_measured": 0.05588235294117647
+ },
+ {
+  "arm": "E",
+  "seed": 6,
+  "degree": 7.9375,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.12696270743145743,
+  "triangles": 78,
+  "overlap_with_measured": 0.04891304347826087
+ },
+ {
+  "arm": "E",
+  "seed": 7,
+  "degree": 7.21875,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.10621279761904762,
+  "triangles": 53,
+  "overlap_with_measured": 0.04927536231884058
+ },
+ {
+  "arm": "E",
+  "seed": 8,
+  "degree": 7.59375,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.09744543650793651,
+  "triangles": 54,
+  "overlap_with_measured": 0.06
+ },
+ {
+  "arm": "E",
+  "seed": 9,
+  "degree": 7.5,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.09744543650793651,
+  "triangles": 47,
+  "overlap_with_measured": 0.03954802259887006
+ },
+ {
+  "arm": "E",
+  "seed": 10,
+  "degree": 7.1875,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.10086805555555556,
+  "triangles": 50,
+  "overlap_with_measured": 0.0449438202247191
+ },
+ {
+  "arm": "E",
+  "seed": 11,
+  "degree": 7.625,
+  "C": 1.0,
+  "R": 1.0,
+  "clustering": 0.10657242063492063,
+  "triangles": 60,
+  "overlap_with_measured": 0.04918032786885246
+ }
+]
