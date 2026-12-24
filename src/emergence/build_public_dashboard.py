@@ -62,6 +62,8 @@ def capacity_panel():
     import networkx as nx
     import numpy as np
 
+    from emergence.layout3d import packed, positions
+
     runs = {}
     for arm in ("D", "E", "A"):
         runs[arm] = []
@@ -72,10 +74,7 @@ def capacity_panel():
             g = nx.Graph()
             g.add_nodes_from(range(64))
             g.add_edges_from(zip(i[keep].tolist(), j[keep].tolist()))
-            pos = nx.spring_layout(g, seed=7, k=.26, iterations=120)
-            xy = np.array([pos[v] for v in range(64)])
-            xy = 146 * (xy - (xy.max(0) + xy.min(0)) / 2) / (np.ptp(xy, axis=0).max() / 2)
-            runs[arm].append(dict(e=[list(e) for e in g.edges], p=np.round(xy).astype(int).tolist()))
+            runs[arm].append(dict(e=[list(e) for e in g.edges], p=packed(positions(g))))
     with (ROOT / "results/EXP-008v/decisions.csv").open(encoding="utf-8") as file:
         kept = {(r["arm"], int(r["seed"])): float(r["R"]) for r in csv.DictReader(file)}
     for arm, items in runs.items():
@@ -89,88 +88,47 @@ def curvature_panel():
     import networkx as nx
     import numpy as np
 
-    def packed(nb):
-        g = nx.Graph((u, int(v)) for u, row in enumerate(nb) for v in row)
-        parts = sorted((g.subgraph(k) for k in nx.connected_components(g)), key=len, reverse=True)
-        side = int(np.ceil(np.sqrt(len(parts))))
-        xy = np.zeros((len(g), 2))
-        for i, h in enumerate(parts):
-            pos = nx.kamada_kawai_layout(h)
-            q = np.array([pos[v] for v in h])
-            q = (q - (q.max(0) + q.min(0)) / 2) / (np.ptp(q, axis=0).max() / 2)
-            center = np.array([(i % side + .5) / side, (i // side + .5) / side]) * 2 - 1
-            xy[list(h)] = center + q * (.94 if side == 1 else .8) / side
-        return dict(e=[list(map(int, e)) for e in g.edges], p=np.round(146 * xy).astype(int).tolist())
+    from emergence.layout3d import packed, positions
+
+    def shape(nb):
+        g = nx.empty_graph(len(nb))
+        g.add_edges_from((u, int(v)) for u, row in enumerate(nb) for v in row)
+        return dict(e=[list(map(int, e)) for e in g.edges], p=packed(positions(g)))
 
     out = {}
     with np.load(ROOT / "results/EXP-011/graphs.npz") as z:
         for name, arm, n in (("free", "U", 60), ("joined", "Uc", 60), ("even", "B", 40), ("odd", "B", 42)):
-            out[name] = [packed(z[f"{arm}_{n}_{s}"]) for s in range(1000, 1006)]
+            out[name] = [shape(z[f"{arm}_{n}_{s}"]) for s in range(1000, 1006)]
     with np.load(ROOT / "results/EXP-012/graphs.npz") as z:
         for name, arm in (("grid", "T"), ("chance", "R")):
-            out[name] = [packed(z[f"{arm}_100_{s}"]) for s in range(2000, 2006)]
+            out[name] = [shape(z[f"{arm}_100_{s}"]) for s in range(2000, 2006)]
     with (ROOT / "results/EXP-012/decisions.csv").open(encoding="utf-8") as file:
         rows = [[r["arm"], int(r["n"]), round(float(r["distance"]), 3)] for r in csv.DictReader(file) if r["arm"] in "TR"]
     return dict(graphs=out, distance=rows)
 
 
 def closing_panel():
-    """Snapshots of EXP-017 runs that ended in a perfect torus, drawn at the positions of the final torus."""
-    import sys
-
-    import networkx as nx
+    """Frames of replayed EXP-017 runs. Every frame is drawn in its own shape."""
     import numpy as np
 
-    sys.path[:0] = [str(ROOT / "experiments/EXP-015"), str(ROOT / "experiments/EXP-014")]
-    import exact_shapes as shapes
+    from emergence.layout3d import packed
 
-    def lattice(n, final):
-        g = nx.Graph((u, int(v)) for u, row in enumerate(final) for v in row)
-        tone = lambda q: np.sort(np.linalg.eigvalsh(nx.to_numpy_array(q)))
-        wanted = tone(g)
-        for a in range(2, n + 1, 2):
-            for shift in range(a if n % a == 0 else 0):
-                b = n // a
-                if (shift + b) % 2:
-                    continue
-                wrap = lambda x, y: ((x - shift * (y // b)) % a, y % b)
-                h = nx.Graph()
-                for x in range(a):
-                    for y in range(b):
-                        h.add_edge((x, y), wrap(x + 1, y))
-                        h.add_edge((x, y), wrap(x, y + 1))
-                if h.number_of_edges() != 2 * n or len(h) != n or not np.allclose(tone(h), wanted):
-                    continue
-                match = nx.isomorphism.GraphMatcher(g, h)
-                if match.is_isomorphic():
-                    return a, b, shift, match.mapping
-        raise ValueError("No torus found")
-
+    names = {(): "tangle", (2,): "one sphere", (2, 2): "two spheres", (1,): "projective plane", (1, 2): "sphere and projective plane",
+             (0,): "perfect torus", (1, 1): "two projective planes", (2, 2, 2): "three spheres"}
     out = []
-    with np.load(ROOT / "results/EXP-017/paths.npz") as z:
-        for n, seed in ((80, 6009), (80, 6001), (64, 6018)):
-            key = f"two-square_{n}_{seed}"
-            path, when = z[key].astype(int), z["when_" + key]
-            a, b, shift, place = lattice(n, path[-1])
-            u, v = np.array([a, 0]), np.array([shift, b])
-            if abs(shift - a) < shift:
-                v = np.array([shift - a, b])
-            turn = np.linalg.inv(np.array([u, v]).T)
-            frac = np.array([turn @ np.array(place[i]) for i in range(n)]) * 2 * np.pi
-            big, small = (frac[:, 0], frac[:, 1]) if a >= b else (frac[:, 1], frac[:, 0])
-            ring = 1 + .46 * np.cos(small)
-            xyz = np.c_[ring * np.cos(big), ring * np.sin(big), .46 * np.sin(small)]
-            goal = {(i, j) for i, row in enumerate(path[-1]) for j in row if i < j}
-            import fast_gas as first
-            begin = first.start(n, 4, seed)
-            level = np.array([1., .5, 0., 1.])
-            odd = first.tables(begin)[1]
-            cost = float(sum(level[odd[i, j]] for i in range(n // 2) for j in begin[i]))
-            steps = []
-            for nb, (sweep, energy) in zip([begin, *path], [(0, cost), *when]):
-                e = [(i, int(j)) for i, row in enumerate(nb) for j in row if i < j]
-                steps.append(dict(t=int(sweep), w=float(energy), e=[[i, j, int((i, j) in goal)] for i, j in e]))
-            out.append(dict(n=n, x=np.round(xyz, 3).tolist(), s=steps))
+    with np.load(ROOT / "results/EXP-017/film.npz") as z:
+        for key in ("80_6009", "80_6001", "64_6018"):
+            frames = []
+            for nb, (sweep, energy), x, kind in zip(z["g_" + key].astype(int), z["t_" + key], z["x_" + key], z["k_" + key]):
+                kind = tuple(int(c) for c in str(kind))
+                a = np.zeros((len(nb), len(nb)), int)
+                a[np.repeat(np.arange(len(nb)), 4), nb.ravel()] = 1
+                two = a @ a
+                np.fill_diagonal(two, 0)
+                squares = a * (two @ a - 3 * a)
+                frames.append(dict(t=int(sweep), w=None if energy < 0 else float(energy), k=names.get(kind, "several pieces"), x=packed(x),
+                                   e=[[i, int(j), int(squares[i, j] == 2)] for i, row in enumerate(nb) for j in row if i < j]))
+            out.append(dict(n=len(frames[0]["x"]), f=frames, trace=np.round(z["e_" + key], 1).tolist(), step=int(z["d_" + key][0])))
     return out
 
 
@@ -385,6 +343,8 @@ def build_dashboard() -> Path:
     a {{ color: var(--cyan); }}
 
     .explorer {{ margin: 22px 0; border-top: 3px solid var(--amber); }}
+    .explorer button {{ font: inherit; margin: 6px 12px 12px 4px; padding: 4px 14px; background: var(--card-hi); color: var(--text);
+      border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }}
     .explorer select {{ font: inherit; margin: 6px 12px 12px 4px; background: var(--card-hi);
       color: var(--text); padding: 6px; border: 1px solid #53688f; border-radius: 6px; }}
     .explorer table {{ min-width: 550px; font-variant-numeric: tabular-nums; }}
@@ -463,16 +423,19 @@ def build_dashboard() -> Path:
   </section>
   <section class="panel explorer">
     <h3>EXP-017 · Watch a random tangle close into a perfect surface</h3>
-    <p>Every vertex keeps four links. Links are swapped at random, and swaps that give each link exactly two small squares are favored. Nothing in the rule knows about positions. The drawing places each vertex where it ends up in the final torus, so links that are not yet in place cut across.</p>
-    <label>Run <select id="closeRun" onchange="document.getElementById('closeStep').value = 0; renderClosing()"><option value="0">80 vertices, first example</option><option value="1">80 vertices, second example</option><option value="2">64 vertices</option></select></label>
-    <label>Moment <input type="range" min="0" max="10" value="0" id="closeStep" oninput="renderClosing()"></label>
-    <label>Turn <input type="range" min="0" max="360" value="35" id="closeTurn" oninput="renderClosing()"></label>
+    <p>Every vertex keeps four links. Links are swapped at random, and swaps that give each link exactly two small squares are favored. Nothing in the rule knows about positions. Each moment is drawn in its own shape, so you see what the network is at that time.</p>
+    <label>Run <select id="closeRun" onchange="closing.at = 0; renderClosing()"><option value="0">80 vertices, first example</option><option value="1">80 vertices, second example</option><option value="2">64 vertices</option></select></label>
+    <label>Moment <input type="range" min="0" max="25" step="0.01" value="0" id="closeStep" oninput="closing.play = false; closing.at = Number(this.value); renderClosing()"></label>
+    <button type="button" id="closePlay" onclick="closing.play = !closing.play; renderClosing()">Pause</button>
     <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
-      <svg viewBox="-160 -130 320 260" style="width:min(100%,520px)" id="closeLinks" role="img" aria-label="Network drawn on the final torus"></svg>
-      <div style="flex:1;min-width:240px">
-        <strong id="closeStats" aria-live="polite"></strong>
-        <p><span style="color:#3987e5">■</span> links of the final surface <span style="color:#d95926">■</span> links that will still be swapped</p>
-        <p>Runs reached a surface without a single defect in 24 of 24 cases with 36 vertices, 23 of 24 with 48, 9 of 24 with 64 and 3 of 12 with 80. The rule asks for two squares per link, so being two-dimensional is put in by hand. What the runs find is the closing up.
+      <canvas width="1040" height="800" style="width:min(100%,520px);touch-action:pan-y;cursor:grab" id="closeLinks" role="img" aria-label="Rotating network, described in the text beside it"></canvas>
+      <div style="flex:1;min-width:260px">
+        <strong id="closeStats" aria-live="off"></strong>
+        <p id="closeKind" style="font-size:1.25em;margin:.3em 0"></p>
+        <svg viewBox="0 0 320 74" style="width:100%;max-width:420px" id="closeTrace" role="img" aria-label="Energy over time"></svg>
+        <p><span style="color:#3987e5">■</span> links in exactly two squares <span style="color:#d95926">■</span> all other links</p>
+        <p>The tangle first closes into the wrong surfaces. A sphere has eight corners and needs four long links, so it costs energy 4. A projective plane costs 2. Only a torus or a Klein bottle costs nothing.</p>
+        <p>Runs reached a surface without a single defect in 24 of 24 cases with 36 vertices, 23 of 24 with 48, 9 of 24 with 64 and 3 of 12 with 80. The rule asks for two squares per link, so being two-dimensional is put in by hand. What the runs find is the closing up. Drag to turn.
         <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session40_technical.md">Evidence and limits</a></p>
       </div>
     </div>
@@ -491,7 +454,7 @@ def build_dashboard() -> Path:
     <label>Run <input type="range" min="0" max="5" value="0" id="curvRun" oninput="renderCurvature()">
       <output id="curvRunValue" for="curvRun"></output></label>
     <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
-      <svg viewBox="-160 -160 320 320" style="width:min(100%,400px)" id="curvLinks" role="img" aria-label="Final graph"></svg>
+      <canvas width="800" height="800" style="width:min(100%,400px);touch-action:pan-y;cursor:grab" id="curvLinks" role="img" aria-label="Rotating drawing of the final graph"></canvas>
       <div style="flex:1;min-width:260px">
         <strong id="curvStats" aria-live="polite"></strong>
         <p id="curvNote"></p>
@@ -517,11 +480,10 @@ def build_dashboard() -> Path:
     <label>Run <input type="range" min="0" max="11" value="0" id="capSeed" oninput="renderCapacity()">
       <output id="capSeedValue" for="capSeed"></output></label>
     <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
-      <svg viewBox="-160 -160 320 320" style="width:min(100%,400px)" id="capLinks"
-        role="img" aria-label="Strong links after 120 updates, largest group highlighted"></svg>
+      <canvas width="800" height="800" style="width:min(100%,400px);touch-action:pan-y;cursor:grab" id="capLinks" role="img" aria-label="Rotating drawing of strong links after 120 updates, largest group highlighted"></canvas>
       <div style="flex:1;min-width:220px">
         <strong id="capStats" aria-live="polite"></strong>
-        <p>Blue marks the largest group. The layout only spreads the drawing out. Positions carry no spatial information.</p>
+        <p>Blue marks the largest group. The drawing turns so that you can see its depth. Positions carry no spatial information. Drag to turn.</p>
         <div style="overflow-x:auto"><table>
           <thead><tr><th>Agents</th><th>Average steps between two agents</th><th>Same links, shuffled</th><th>Flat torus, same size</th></tr></thead>
           <tbody>{distance_rows}</tbody>
@@ -715,23 +677,95 @@ function renderBackbone() {{
   el('linkStats').textContent = `${{edges.length}} links · largest group ${{sizes[largest]}} / 64`;
 }}
 
+// One drawing routine and one clock for all rotating networks.
+const stage = {{ turn: {{}}, shown: {{}}, draw: {{}}, calm: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) }};
+function drawNet(id, points, links) {{
+  // links: [i, j, color, opacity]. Returns how much was drawn, so that tests can count without a canvas.
+  const el = document.getElementById(id), c = el.getContext && el.getContext('2d');
+  if (!c) return {{ points: points.length, links: links.length }};
+  const W = el.width, H = el.height, a = stage.turn[id] || 0, tilt = .42, R = Math.min(W, H)*.47;
+  const ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tilt), st = Math.sin(tilt);
+  const p = points.map(([x,y,z]) => {{
+    const u = x*ca - y*sa, v = x*sa + y*ca, w = v*ct - z*st, far = 3.2/(3.2 + w);
+    return [W/2 + R*u*far, H/2 - R*(z*ct + v*st)*far, w];
+  }});
+  c.clearRect(0, 0, W, H);
+  c.lineCap = 'round';
+  for (const [i,j,color,strength,d] of links.map(q => [...q, (p[q[0]][2] + p[q[1]][2])/2]).sort((q,r) => r[4] - q[4])) {{
+    c.globalAlpha = strength*Math.max(.16, Math.min(1, .62 - .55*d));
+    c.strokeStyle = color;
+    c.lineWidth = W/250*(1 - .35*d);
+    c.beginPath(); c.moveTo(p[i][0], p[i][1]); c.lineTo(p[j][0], p[j][1]); c.stroke();
+  }}
+  c.fillStyle = '#e6eefc';
+  for (const [x,y,d] of p) {{
+    c.globalAlpha = Math.max(.25, Math.min(1, .7 - .5*d));
+    c.beginPath(); c.arc(x, y, W/190*(1 - .35*d), 0, 7); c.fill();
+  }}
+  c.globalAlpha = 1;
+  return {{ points: points.length, links: links.length }};
+}}
+function startStage() {{
+  const ids = ['closeLinks', 'capLinks', 'curvLinks'];
+  if (!window.requestAnimationFrame) return;
+  for (const id of ids) {{
+    const el = document.getElementById(id);
+    stage.shown[id] = true;
+    if (window.IntersectionObserver) new IntersectionObserver(q => {{ stage.shown[id] = q[0].isIntersecting; }}).observe(el);
+    let from = null;
+    el.addEventListener('pointerdown', q => {{ from = [q.clientX, stage.turn[id] || 0]; el.setPointerCapture(q.pointerId); }});
+    el.addEventListener('pointermove', q => {{ if (from) {{ stage.turn[id] = from[1] - (q.clientX - from[0])/110; if (stage.draw[id]) stage.draw[id](); }} }});
+    for (const name of ['pointerup', 'pointercancel']) el.addEventListener(name, () => {{ from = null; }});
+    el.dragging = () => from !== null;
+  }}
+  let last = 0;
+  const tick = now => {{
+    const dt = Math.min(.05, (now - last)/1000 || 0);
+    last = now;
+    for (const id of ids) if (stage.shown[id] && !stage.calm) {{
+      const still = document.getElementById(id).dragging();
+      if (!still) stage.turn[id] = (stage.turn[id] || 0) + .35*dt;
+      if (id === 'closeLinks' && closing.play && !still) closing.at += dt/1.15;
+      if (stage.draw[id]) stage.draw[id]();
+    }}
+    window.requestAnimationFrame(tick);
+  }};
+  window.requestAnimationFrame(tick);
+}}
+const closing = {{ at: 0, play: !stage.calm }};
 function renderClosing() {{
   const el = id => document.getElementById(id);
-  const run = DATA.closing[Number(el('closeRun').value || 0)];
-  el('closeStep').max = run.s.length - 1;
-  const step = run.s[Math.min(Number(el('closeStep').value || 0), run.s.length - 1)];
-  const a = Number(el('closeTurn').value || 0) * Math.PI / 180, tilt = 0.95;
-  const p = run.x.map(([x,y,z]) => {{
-    const u = x*Math.cos(a) - y*Math.sin(a), v = x*Math.sin(a) + y*Math.cos(a);
-    return [100*u, -100*(z*Math.sin(tilt) + v*Math.cos(tilt)), v*Math.sin(tilt) - z*Math.cos(tilt)];
-  }});
-  const shade = d => (0.95 - 0.3*(d + 1.4)).toFixed(2);
-  el('closeLinks').innerHTML = step.e.map(([i,j,ok]) => [i,j,ok,(p[i][2]+p[j][2])/2]).sort((q,r) => r[3]-q[3]).map(([i,j,ok,d]) =>
-    `<line x1="${{p[i][0].toFixed(1)}}" y1="${{p[i][1].toFixed(1)}}" x2="${{p[j][0].toFixed(1)}}" y2="${{p[j][1].toFixed(1)}}" stroke="${{ok ? '#3987e5' : '#d95926'}}" stroke-width="1.6" opacity="${{Math.max(.2, shade(d))}}"/>`
-  ).join('') + p.map((q,i) => `<circle cx="${{q[0].toFixed(1)}}" cy="${{q[1].toFixed(1)}}" r="2.6" fill="#e6eefc" opacity="${{Math.max(.3, shade(q[2]))}}"><title>Vertex ${{i}}</title></circle>`).join('');
-  const done = step.e.filter(e => e[2]).length;
-  el('closeStats').textContent = `${{step.t.toLocaleString('en-US')}} sweeps · energy ${{step.w}} · ${{done}} of ${{step.e.length}} links in place`;
+  const run = DATA.closing[Number(el('closeRun').value || 0)], top = run.f.length - 1;
+  if (closing.at > top + 4) closing.at = 0;
+  const at = Math.max(0, Math.min(top, closing.at)), k = Math.min(top, Math.floor(at)), next = Math.min(top, k + 1);
+  // Rest on each frame, then move to the next one.
+  const raw = Math.max(0, (at - k - .45)/.55), u = raw*raw*(3 - 2*raw);
+  const A = run.f[k], B = run.f[next], now = u > .5 ? B : A;
+  const points = A.x.map((q,i) => q.map((v,d) => v + (B.x[i][d] - v)*u));
+  const ink = ok => ok ? '#3987e5' : '#d95926', links = [];
+  const later = new Map(B.e.map(q => [q[0]*1000 + q[1], q[2]]));
+  for (const [i,j,ok] of A.e) {{
+    const key = i*1000 + j;
+    if (later.has(key)) {{ links.push([i, j, ink(u > .5 ? later.get(key) : ok), 1]); later.delete(key); }}
+    else if (u < 1) links.push([i, j, ink(ok), 1 - u]);
+  }}
+  if (u > 0) for (const [key,ok] of later) links.push([Math.floor(key/1000), key % 1000, ink(ok), u]);
+  const drawn = drawNet('closeLinks', points, links);
+  el('closeStep').max = top;
+  if (closing.play || el('closeStep').value === undefined) el('closeStep').value = at;
+  el('closePlay').textContent = closing.play ? 'Pause' : 'Play';
+  const good = now.e.filter(q => q[2]).length;
+  el('closeStats').textContent = `${{now.t.toLocaleString('en-US')}} sweeps · energy ${{now.w === null ? 'not yet measured' : now.w}} · ${{good}} of ${{now.e.length}} links in two squares`;
+  el('closeKind').textContent = now.k[0].toUpperCase() + now.k.slice(1);
+  const T = run.trace, high = 24, X = m => 4 + 312*m/(T.length - 1), Y = w => 62 - 54*Math.min(w, high)/high;
+  const spot = Math.max(0, Math.min(T.length - 1, now.t/run.step - 1));
+  el('closeTrace').innerHTML = [0,4].map(w => `<line x1="4" x2="316" y1="${{Y(w)}}" y2="${{Y(w)}}" stroke="#233559"/>`).join('')
+    + `<path d="${{T.map((w,m) => (m ? 'L' : 'M') + X(m).toFixed(1) + ' ' + Y(w).toFixed(1)).join('')}}" fill="none" stroke="#93a7cc" stroke-width="1"/>`
+    + `<circle cx="${{X(spot).toFixed(1)}}" cy="${{Y(now.w === null ? high : now.w).toFixed(1)}}" r="4" fill="#ffc642"/>`
+    + `<text x="4" y="73" fill="#93a7cc" font-size="9">Energy over time. Lines at 0 and 4.</text>`;
+  return {{ ...drawn, good, all: now.e.length }};
 }}
+stage.draw.closeLinks = renderClosing;
 
 function renderCurvature() {{
   const el = id => document.getElementById(id);
@@ -744,9 +778,8 @@ function renderCurvature() {{
   }}
   const pieces = new Set(groups).size;
   const ink = kind === 'chance' ? '#d95926' : '#3987e5';
-  el('curvLinks').innerHTML = g.e.map(([i,j]) =>
-    `<line x1="${{g.p[i][0]}}" y1="${{g.p[i][1]}}" x2="${{g.p[j][0]}}" y2="${{g.p[j][1]}}" stroke="${{ink}}" stroke-width="1.5" opacity=".7"/>`
-  ).join('') + g.p.map(([x,y], i) => `<circle cx="${{x}}" cy="${{y}}" r="3" fill="#e6eefc"><title>Vertex ${{i}}</title></circle>`).join('');
+  stage.draw.curvLinks = () => drawNet('curvLinks', g.p, g.e.map(([i,j]) => [i, j, ink, 1]));
+  const drawn = stage.draw.curvLinks();
   el('curvRunValue').textContent = (run + 1) + ' of 6';
   el('curvStats').textContent = `${{n}} vertices · ${{g.e.length}} links · ${{pieces}} ${{pieces === 1 ? 'piece' : 'pieces'}}`;
   el('curvNote').textContent = {{
@@ -775,6 +808,7 @@ function renderCurvature() {{
     + dots('R','#d95926','Curvature off') + dots('T','#3987e5','Curvature on')
     + label(Y(median('T',196))+16,'Curvature on') + label(Y(torus(196))-4,'Square torus') + label(Y(median('R',196))+4,'Curvature off');
   el('curvTable').innerHTML = sizes.map(m => `<tr><td>${{m}}</td><td>${{median('T',m).toFixed(2)}}</td><td>${{median('R',m).toFixed(2)}}</td><td>${{torus(m).toFixed(2)}}</td></tr>`).join('');
+  return drawn;
 }}
 
 function renderCapacity() {{
@@ -791,13 +825,11 @@ function renderCapacity() {{
   const largest = sizes.indexOf(Math.max(...sizes));
   const color = i => groups[i] === largest ? '#55d6ff' : '#8396b7';
   const degree = ids.map(i => run.e.filter(e => e.includes(i)).length);
-  el('capLinks').innerHTML = run.e.map(([i,j]) =>
-    `<line x1="${{run.p[i][0]}}" y1="${{run.p[i][1]}}" x2="${{run.p[j][0]}}" y2="${{run.p[j][1]}}" stroke="${{color(i)}}" stroke-width="1.5" opacity=".55"/>`
-  ).join('') + ids.map(i =>
-    `<circle cx="${{run.p[i][0]}}" cy="${{run.p[i][1]}}" r="4.5" fill="${{color(i)}}" stroke="#0f172a" stroke-width="1.5"><title>Agent ${{i}}, ${{degree[i]}} strong links, group of ${{sizes[groups[i]]}}</title></circle>`
-  ).join('');
+  stage.draw.capLinks = () => drawNet('capLinks', run.p, run.e.map(([i,j]) => [i, j, color(i), 1]));
+  const drawn = stage.draw.capLinks();
   el('capSeedValue').textContent = (seed + 1) + ' of 12';
   el('capStats').textContent = `${{run.e.length}} strong links of 2,016 possible · largest group ${{sizes[largest]}} of 64 · ${{Math.round(100*run.r)}}% kept from step 80 to 120`;
+  return drawn;
 }}
 
 function renderMass() {{
@@ -955,6 +987,7 @@ function filterHyps(kind, btn) {{
 
 document.getElementById('freshJoint').textContent = DATA.fresh.joint;
 renderPulse();
+startStage();
 renderClosing();
 renderCurvature();
 renderCapacity();

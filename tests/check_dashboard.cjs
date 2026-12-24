@@ -18,10 +18,11 @@ const document = {
 };
 document.getElementById("nodes").value = 100;
 document.getElementById("mass").value = 90;
-const defaults = {pulseCase: "0", selection: "L", pairSeed: "0", appear: "5", capArm: "A", capSeed: "0", curvKind: "grid", curvRun: "0", closeRun: "0", closeStep: "0", closeTurn: "35"};
+const defaults = {pulseCase: "0", selection: "L", pairSeed: "0", appear: "5", capArm: "A", capSeed: "0", curvKind: "grid", curvRun: "0", closeRun: "0", closeStep: "0"};
 for (const [id, value] of Object.entries(defaults)) document.getElementById(id).value = value;
 const context = {document, window: {}};
-vm.runInNewContext(script, context);
+vm.createContext(context);
+vm.runInContext(script, context);
 const table = document.getElementById("curves");
 assert.ok(table.innerHTML.includes("33.2%"));
 for (const n of [36, 64, 100, 144]) {
@@ -34,15 +35,14 @@ for (const n of [36, 64, 100, 144]) {
     if (n === 144 && level === 90) assert.ok(table.innerHTML.includes("44.83"));
   }
 }
-const svg = document.getElementById("capLinks"), stats = document.getElementById("capStats");
+const stats = document.getElementById("capStats");
 const reach = {A: [62, 64], D: [5, 11], E: [14, 15]};
 for (const [arm, [low, high]] of Object.entries(reach)) {
   for (let seed = 0; seed < 12; seed++) {
     document.getElementById("capArm").value = arm;
     document.getElementById("capSeed").value = String(seed);
-    context.renderCapacity();
-    assert.equal(svg.innerHTML.split("<circle").length, 65);
-    assert.doesNotMatch(svg.innerHTML + stats.textContent, /NaN|undefined/);
+    assert.equal(context.renderCapacity().points, 64);
+    assert.doesNotMatch(stats.textContent, /NaN|undefined/);
     const size = Number(stats.textContent.match(/largest group (\d+)/)[1]);
     assert.ok(size >= low && size <= high, arm + seed + " " + size);
   }
@@ -57,24 +57,58 @@ for (const [kind, size] of Object.entries(pieces)) {
   for (let run = 0; run < 6; run++) {
     document.getElementById("curvKind").value = kind;
     document.getElementById("curvRun").value = String(run);
-    context.renderCurvature();
-    assert.equal(document.getElementById("curvLinks").innerHTML.split("<circle").length, size + 1);
-    for (const id of ["curvLinks", "curvChart", "curvTable", "curvStats"]) {
+    assert.equal(context.renderCurvature().points, size);
+    for (const id of ["curvChart", "curvTable", "curvStats"]) {
       const item = document.getElementById(id);
       assert.doesNotMatch((item.innerHTML || "") + (item.textContent || ""), /NaN|undefined/);
     }
   }
 }
+const closing = vm.runInContext("closing", context);
 for (let run = 0; run < 3; run++) {
   document.getElementById("closeRun").value = String(run);
-  let last = 0;
-  for (let step = 0; step < 12; step++) {
-    document.getElementById("closeStep").value = String(step);
-    context.renderClosing();
-    assert.doesNotMatch(document.getElementById("closeLinks").innerHTML + document.getElementById("closeStats").textContent, /NaN|undefined/);
-    const [, done, all] = document.getElementById("closeStats").textContent.match(/(\d+) of (\d+) links in place/);
-    last = done / all;
+  let first = null, last = null;
+  for (let at = 0; at < 30; at += .3) {
+    closing.at = at;
+    last = context.renderClosing();
+    first = first || last;
+    assert.ok(last.links >= last.all && last.points * 2 === last.all, "Frame is incomplete");
+    for (const id of ["closeStats", "closeKind", "closeTrace"]) {
+      const item = document.getElementById(id);
+      assert.doesNotMatch((item.innerHTML || "") + (item.textContent || ""), /NaN|undefined/);
+    }
+    if (at > 24.95 && at < 25.1) break;
   }
-  assert.equal(last, 1, "The last snapshot must be the perfect surface");
+  closing.at = 24.99 + (run === 0 ? 1 : 0);
+  last = context.renderClosing();
+  assert.ok(first.good < first.all / 2, "The film must start with a tangle");
+  assert.equal(last.good, last.all, "The film must end with a perfect surface");
+  assert.equal(document.getElementById("closeKind").textContent, "Perfect torus");
+}
+// Run the animation clock by hand. Shapes must turn and the film must advance, and Pause must hold the film.
+{
+  let tick = null, now = 0;
+  const parts = new Map();
+  const view = {
+    getElementById(id) {
+      if (!parts.has(id)) parts.set(id, {appendChild() {}, addEventListener() {}, setPointerCapture() {}, value: defaults[id]});
+      return parts.get(id);
+    },
+    createElement() { return {}; }
+  };
+  view.getElementById("nodes").value = 100;
+  view.getElementById("mass").value = 90;
+  const live = {document: view, window: {requestAnimationFrame(f) { tick = f; }}};
+  vm.createContext(live);
+  vm.runInContext(script, live);
+  const film = vm.runInContext("closing", live), stage = vm.runInContext("stage", live);
+  const play = seconds => { for (let k = 0; k < seconds * 60; k++) tick(now += 1000 / 60); };
+  play(5);
+  assert.ok(film.at > 2, "The film stands still");
+  for (const id of ["closeLinks", "capLinks", "curvLinks"]) assert.ok(stage.turn[id] > .5, id + " does not turn");
+  film.play = false;
+  const at = film.at;
+  play(2);
+  assert.equal(film.at, at, "Pause does not hold the film");
 }
 console.log("Dashboard smoke test passed, 20 mass selections, 36 capacity runs, 36 curvature graphs, 6 pulse cases.");
