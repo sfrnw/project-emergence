@@ -22,7 +22,7 @@ A sphere has eight corners and costs four long links, a projective plane four co
 
 All bits were summed exactly, without any limit, for catalogs of 60 random graphs plus every exact zero-energy graph.
 
-| Odd-edge cost c / beta | Flat surface has the largest weight |
+| Odd-edge cost c / beta | Flat surface has the largest weight within our catalog |
 |---:|---:|
 | 0, no edge bits | 0 of 12 |
 | 0.3 | 10 of 12 |
