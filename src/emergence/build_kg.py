@@ -601,6 +601,7 @@ if __name__ == "__main__":
         ("EXP-008m", "Mutual selection versus two global controls"),
         ("EXP-008n", "Paired short and long histories from identical local states"),
         ("EXP-008o", "Curvature refresh with frozen information"),
+        ("EXP-008p", "Exact conditional stability and single-edge interventions"),
     ]:
         s1_nodes.append({"id": "exp:" + experiment, "type": "Experiment",
                          "label": experiment + " " + label, "epistemic_status": "OBSERVED"})
@@ -610,5 +611,5 @@ if __name__ == "__main__":
                                  "type": "Supports" if h["status"] == "accepted" else "Contradicts",
                                  "evidence": h["title"], "confidence": 1.0,
                                  "source_ref": f"results/{experiment}/summary.json",
-                                 "date": TODAY, "epistemic_status": "OBSERVED"})
+                                 "date": TODAY, "epistemic_status": "DERIVED" if h["id"] == "H051a" else "OBSERVED"})
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

@@ -1,8 +1,10 @@
-# Research state through Session 26
+# Research state through Session 27
 
-24 December 2026 | 49 suites | 133 tests passed | 26 Role 6 reviews | [Dashboard](https://sfrnw.github.io/project-emergence/)
+24 December 2026 | 50 suites | 136 tests passed | 27 Role 6 reviews | [Dashboard](https://sfrnw.github.io/project-emergence/)
 
 The [Week 1 referee report](reports/negative_results/cross_model_audit_astra_week1.md) supersedes previous scientific completion claims. Credited checks by stage are Metric 3, Space 2, Locality 2, Time 1, Objects 2, Scale 2, Reality 0 (`12/28`, with Stage 6 `SCALE` promoted `1/4 -> 2/4` in Session 20 and hard-capped at `2/4` on supplied lattices/complete graphs). The fair-bit pseudometric and the synchronous bounded-treewidth result survive with explicit scope. Formal familywise error control, a directional law, universality and asymptotic scaling claims remain scoped to verified finite-size evidence. H025 and H029 retain finite observations only.
+
+**Session 27.** [EXP-008p](reports/daily/2026-12-24_session27_technical.md) H051a is derived for six exact continuations from stored coefficients. Every initial top-six set survives simultaneous drive perturbations up to 0.01% on every step. H051b failed. Only one start responded to a single 1% drive change within 40 ticks. [Independent review](reports/negative_results/adversarial_review_session27.md). LOCALITY stays at 2/4.
 
 **Session 26.** [EXP-008o](reports/daily/2026-12-24_session26_technical.md) H050a passed. H050b failed in all six starts. Recomputing curvature changed the final network versus fixed curvature, yet none of 720 late transitions changed mutual edges. Flatness remained poor. This isolates frozen observations over a finite window. [Independent review](reports/negative_results/adversarial_review_session26.md). LOCALITY stays at 2/4.
 
