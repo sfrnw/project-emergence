@@ -4,6 +4,6 @@
 
 If the curvature rule really wants a flat sheet, giving it more time should make the sheet better. We gave it 10 and then 80 times more time.
 
-**The opposite happened.** With 400 vertices, a flat sheet has 145 others within eight steps. The networks went from 210 to 149 to 100. The middle value looks like a sheet only because the process was passing by. More vertices ended up with a tidy grid right around them, yet the whole network grew longer than a flat square of the same size. A long flat strip could give similar numbers. But almost half of the vertices still sit at some defect, so the networks are not flat strips either.
+**The opposite happened.** With 400 vertices, a flat sheet has 145 vertices within eight steps, counting the starting one. The networks went from 210 to 149 to 100. The middle value looks like a sheet only because the process was passing by. More vertices ended up with a tidy grid right around them, yet the whole network grew longer than a flat square of the same size. A long flat strip could give similar numbers. But almost half of the vertices still sit at some defect, so the networks are not flat strips either.
 
-The rule sees only what happens around each link. A sheet, a tube and a small cube all look perfect to it. Something else has to decide the overall shape. That is now the open question.
+The rule sees only what happens around each link. A square sheet and a long thin tube both look perfect to it. We do not know yet why the networks grow long. What decides the overall shape is now the open question.

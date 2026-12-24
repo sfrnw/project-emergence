@@ -2,7 +2,7 @@
 
 24 December 2026 | [Design](../../experiments/EXP-014/SPECIFICATION.md) | [Decisions](../../results/EXP-014/decisions.csv) | [Role 6](../negative_results/adversarial_review_session37.md)
 
-**H061a, H061b and H061c [OBSERVED].** No stage credit. The ball sizes of Session 35 were a stage of the annealing. As the curvature action falls, more vertices have a flat immediate neighborhood, and the graphs become longer than a square torus.
+**H061a, H061b and H061c [OBSERVED].** No stage credit. At N = 400, ball sizes near those of a square grid are a passing stage of the annealing. As the curvature action falls, more vertices have a flat immediate neighborhood. At 8,000 sweeps mean distances exceed those of a square torus.
 
 ## Design
 
@@ -24,13 +24,13 @@ Medians over six seeds. An infinite square grid has 41 vertices within radius 4 
 * **H061b.** Distances exceeded 1.1 times the torus value in 5 of 6 seeds at N = 196 and in 6 of 6 at N = 400.
 * **H061c.** At least 70% of edges lay in exactly two squares in 5, 6 and 5 of 6 seeds at N = 100, 196 and 400. The action was lower than at 100 sweeps in all six pairs.
 
-The share of vertices with a flat immediate neighborhood rose from 34% to 45% to 55% at N = 400. The largest flat region did not grow steadily. Its median was 37, 66.5 and 46 vertices, with 138 in the best run. The slope of log distance on log N over the three sizes was 0.55.
+The share of vertices with a flat immediate neighborhood rose from 34% to 45% to 55% at N = 400. The largest flat region did not grow steadily. Its median was 37, 66.5 and 46 vertices, with 138 in the best run. The slope of log distance on log N over the three sizes was 0.55, from 0.35 to 0.66 by seed. It does not indicate one-dimensional scaling.
 
 ## Reading
 
-Lower action did not bring the graphs closer to a square sheet. The action is blind to large-scale shape. Tori of any shape, tubes and closed cubes all have action zero. Before this test the reviewer of Session 35 had found the same trend at N = 196 with an independent sampler.
+Lower action did not bring the graphs closer to a square sheet. Several shapes share action zero, for example the 20 by 20 and 4 by 100 tori. The runs never reached zero, so this does not explain the trend. Its cause is unknown. Before this test the reviewer of Session 35 had found the same trend at N = 196 with an independent sampler.
 
-Together with Sessions 34 and 36 this gives a consistent picture. Total curvature under these constraints does not fix the global shape. Selecting a two-dimensional space would need a further ingredient.
+Together with Sessions 34 and 36 this gives a consistent picture. The value of the total curvature under these constraints does not fix the global shape. We conjecture that selecting a two-dimensional space needs a further ingredient.
 
 The registered gates exclude a square sheet only. Role 6 pointed out that a flat 10 by 40 torus would pass them, with 120 vertices within radius 8. The evidence against a flat surface of any shape is that 45% of the vertices are not flat. Narrow necks are present. At most 2 to 10 cut edges separate a quarter of the vertices, against 40 in a square torus. A single uniform tube is ruled out because shells keep growing up to radius 9 to 14. Whether the graphs form a network of tubes is open, since circumferences were not measured.
 
@@ -48,4 +48,4 @@ The primary run took 1,061 seconds of 2,400 allowed.
 
 ## Limits
 
-Annealing is still not equilibrium at 8,000 sweeps, since the action is not zero. Exploratory runs with seeds 0 and 1 had shown the trend before registration, so severity is moderate. Degree four, the bipartition, connection and the short-cycle condition are imposed.
+A flat 10 by 40 torus passes the thresholds at N = 400. The runner did not check that the 4 by 100 control misses the sheet value, although the archived control table shows that it does (60 against 145). Annealing is still not equilibrium at 8,000 sweeps, since the action is not zero. Exploratory runs with seeds 0 and 1 had shown the trend before registration, so severity is moderate. Degree four, the bipartition, connection and the short-cycle condition are imposed.
