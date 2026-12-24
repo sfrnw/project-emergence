@@ -131,7 +131,7 @@ def main(workers=8):
                     r = measure(hist, cap, n, cut, nulls=0)
                     cuts.append(dict(arm=arm, seed=seed, cut=cut, **{k: r[k] for k in ("degree", "component", "C", "R")}))
                 print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in rows[-1].items()}, flush=True)
-                if time.perf_counter()-start > 900:
+                if time.perf_counter()-start > 2400:
                     raise TimeoutError("Budget exceeded")
         df = pd.DataFrame(rows)
         summary = decide(df)

@@ -54,6 +54,46 @@ def correlations(w, nbr, ei, ej, burn, samples, thin, seed):
     return total/samples
 
 
+@njit(cache=True, fastmath={"reassoc", "contract", "nsz"})
+def field(row, s):
+    f = 0.
+    for j in range(len(s)):
+        f += row[j]*s[j]
+    return f
+
+
+@njit(cache=True, error_model="numpy")
+def pair_block(a, si, row, s, th, out):
+    """Conditional correlation of one spin with all later spins. Denominators stay positive
+    because every tanh is below one, so the zero-division check is dropped to allow SIMD."""
+    for j in range(len(row)):
+        u, v = row[j]*s[j], row[j]*si
+        top, low = (a-u)*(th[j]-v), (1-a*u)*(1-th[j]*v)
+        out[j] += (row[j]*low+top)/(low+row[j]*top)
+
+
+@njit(cache=True)
+def dense_correlations(w, burn, samples, thin, seed):
+    """Complete candidate lists. Contiguous loops, same generator calls as `correlations`."""
+    n = len(w)
+    np.random.seed(seed)
+    s = np.empty(n)
+    for i in range(n):
+        s[i] = 1. if np.random.random() < .5 else -1.
+    q, total, th = np.tanh(w), np.zeros((n, n)), np.empty(n)
+    for t in range(burn+samples*thin):
+        for _ in range(n):
+            i = np.random.randint(0, n)
+            s[i] = 1. if np.random.random() < 1/(1+np.exp(-2*field(w[i], s))) else -1.
+        if t < burn or (t-burn) % thin:
+            continue
+        for i in range(n):
+            th[i] = np.tanh(field(w[i], s))
+        for i in range(n-1):
+            pair_block(th[i], s[i], q[i, i+1:], s[i+1:], th[i+1:], total[i, i+1:])
+    return total/samples
+
+
 def sparse_start(n, seed, tag, degree=10):
     """Random regular support, weights uniform on [.08, .09] as in EXP-008m, scaled to the degree."""
     rng = np.random.default_rng(np.random.SeedSequence([tag, n, seed]))
@@ -80,7 +120,7 @@ def run(w, p, slots, alpha=1.5, eta=1.6, potential="linear", graph="top", live=.
     b = base()
     cap, cache = BUDGET/slots, {}
     ei, ej = np.nonzero(np.triu(p, 1))
-    nbr = x.neighbor_table(p)
+    nbr, complete = x.neighbor_table(p), len(ei) == len(p)*(len(p)-1)//2
     out = []
     for t in range(steps+1):
         if t % keep_every == 0:
@@ -97,7 +137,8 @@ def run(w, p, slots, alpha=1.5, eta=1.6, potential="linear", graph="top", live=.
                 cache[key] = b["curvature"](a) if a.any() else np.zeros_like(w)
             k = cache[key]
             k = k*k if potential == "square" else k
-        c = correlations(w, nbr, ei, ej, 50, samples, 2, stream(t))
+        c = (dense_correlations(w, 50, samples, 2, stream(t))[ei, ej] if complete
+             else correlations(w, nbr, ei, ej, 50, samples, 2, stream(t)))
         mi = np.zeros_like(w)
         mi[ei, ej] = mi[ej, ei] = x.information(c)
         d = (mi+FLOOR)**alpha*np.exp(-eta*k)*(p > 0)

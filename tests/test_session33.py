@@ -20,6 +20,7 @@ def test_fast_correlations_match_enumeration_and_reference():
     fast = g.correlations(w, g.x.neighbor_table(p), i, j, 50, 40000, 2, 5)
     slow, se = g.x.pair_correlations(w, i, j, g.x.neighbor_table(p), 50, 40000, 2, 5)
     np.testing.assert_allclose(fast, slow, atol=1e-12)
+    np.testing.assert_allclose(g.dense_correlations(w, 50, 40000, 2, 5)[i, j], slow, atol=1e-12)
     assert (abs(fast-g.x.enumerate_correlations(w)[i, j])/se).max() < 5
 
 

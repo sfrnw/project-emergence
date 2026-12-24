@@ -43,3 +43,7 @@ Budget: eight processes, single-thread BLAS, 900 seconds wall, 40 MB. Failures a
 ## What this cannot show
 
 The conditional estimator removes nearly all sampling noise. Agents that only see 3,500 binary samples may not reproduce the backbone. A positive H057a or H057b shows a sparse connected persistent graph. It does not show geometry, and H057d predicts that geometry is absent.
+
+## Amendment 1, before any result
+
+The first launch was stopped after 6.5 minutes with an empty results folder and an empty log. Other work on the machine left about two processor cores, so the 900-second limit could not be met. The pair loop was then vectorized, with a test against the original estimator to 1e-12, and the wall limit is raised to 2,400 seconds. Seeds, streams, rule, arms, hypotheses and thresholds are unchanged.
