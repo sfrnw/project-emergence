@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 23,
-    "experiments": 46,
-    "tests_passed": 123,
+    "sessions": 24,
+    "experiments": 47,
+    "tests_passed": 127,
     "verified_papers": 45,
-    "refuted_hypotheses": 29,
+    "refuted_hypotheses": 30,
     "proved_theorems": 2,
-    "role6_audits": 23,
-    "kg_nodes": 225
+    "role6_audits": 24,
+    "kg_nodes": 228
   },
   "checks": [
     {
@@ -56,8 +56,8 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 2,
       "verdict": "FRONTIER",
-      "note": "Corrected Ricci runs still miss the joint criteria at all three sizes.",
-      "status": "EXP-008k/l use global top-3N selection. After numerical correction, strong monotonic flow passes the joint run criteria in 3/6, 2/6 and 1/6 at N=36, 64 and 100. Each quadratic arm passes 0/18 under its own criteria. These finite failures leave other dynamics open."
+      "note": "All 90 snapshots connected. Local selection kept only 41 to 47 links across all five snapshots per seed.",
+      "status": "H048a passed the conditional locality checks. H048b failed in all six paired runs. The largest persistent local component contained 8 to 14 of 64 vertices. Density matching did not restore persistence."
     },
     {
       "name": "TIME",

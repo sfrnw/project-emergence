@@ -1,0 +1,17 @@
+{
+  "snapshots": 90,
+  "final_graphs": 18,
+  "max_k_error": 2.6756374893466273e-13,
+  "max_margin_error": 2.275957200481571e-15,
+  "radius_four": {
+    "vertices": 42,
+    "absolute_error": 0.0
+  },
+  "joint_counts": {
+    "L": 0,
+    "G": 0,
+    "M": 0
+  },
+  "margin_count": 0,
+  "numerical_thresholds_met": false
+}

@@ -598,6 +598,7 @@ if __name__ == "__main__":
                          "date": TODAY, "epistemic_status": "OBSERVED"})
     for experiment, label in [
         ("EXP-007l", "Collision-relative orbit persistence on five periodic lattices"),
+        ("EXP-008m", "Mutual selection versus two global controls"),
     ]:
         s1_nodes.append({"id": "exp:" + experiment, "type": "Experiment",
                          "label": experiment + " " + label, "epistemic_status": "OBSERVED"})

@@ -1,8 +1,10 @@
-# Research state through Session 23
+# Research state through Session 24
 
-24 December 2026 · 46 suites · 123 tests passed · 23 Role 6 reviews · [Dashboard](https://sfrnw.github.io/project-emergence/)
+24 December 2026 | 47 suites | 127 tests passed | 24 Role 6 reviews | [Dashboard](https://sfrnw.github.io/project-emergence/)
 
 The [Week 1 referee report](reports/negative_results/cross_model_audit_astra_week1.md) supersedes previous scientific completion claims. Credited checks by stage are Metric 3, Space 2, Locality 2, Time 1, Objects 2, Scale 2, Reality 0 (`12/28`, with Stage 6 `SCALE` promoted `1/4 -> 2/4` in Session 20 and hard-capped at `2/4` on supplied lattices/complete graphs). The fair-bit pseudometric and the synchronous bounded-treewidth result survive with explicit scope. Formal familywise error control, a directional law, universality and asymptotic scaling claims remain scoped to verified finite-size evidence. H025 and H029 retain finite observations only.
+
+**Session 24.** [EXP-008m](reports/daily/2026-12-24_session24_technical.md) H048a passed the conditional locality checks. H048b failed in all six paired runs. The largest persistent local component contained 8 to 14 of 64 vertices. Density matching did not restore persistence. [Independent review](reports/negative_results/adversarial_review_session24.md). LOCALITY stays at 2/4.
 
 **Session 23.** [EXP-007l](reports/daily/2026-12-24_session23_technical.md) H047a and H047b [OBSERVED]. [Independent replay](reports/negative_results/adversarial_review_session23.md) confirmed 900 placements, 286 contacts, 161 classes and 58 bystanders. No historical class changed its full-orbit labels. The late Life glider is detectable three ticks after the window begins. OBJECTS reaches its supplied-lattice cap of 2/4.
 

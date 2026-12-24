@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24T07:55:04.995651+00:00",
-  "node_count": 225,
-  "edge_count": 91,
+  "generated_utc": "2026-12-24T08:00:42.702250+00:00",
+  "node_count": 228,
+  "edge_count": 93,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1433,6 +1433,18 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H048a",
+      "type": "Hypothesis",
+      "label": "H048a: Mutual selection meets endpoint, budget, calibration and snapshot checks given fixed histories on a supplied graph.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H048b",
+      "type": "Hypothesis",
+      "label": "H048b: Local selection rescues joint persistence and flatness with a five-point advantage over matched global selection. Zero of six seeds met either condition.",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1532,6 +1544,12 @@
       "id": "exp:EXP-007l",
       "type": "Experiment",
       "label": "EXP-007l Collision-relative orbit persistence on five periodic lattices",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-008m",
+      "type": "Experiment",
+      "label": "EXP-008m Mutual selection versus two global controls",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -2443,6 +2461,26 @@
       "evidence": "Full-window detectors agree on 900 placements across five rules. All 161 symmetry classes preserve outcomes and pass the registered channel gates.",
       "confidence": 1.0,
       "source_ref": "results/EXP-007l/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008m",
+      "target": "hyp:H048a",
+      "type": "Supports",
+      "evidence": "Mutual selection meets endpoint, budget, calibration and snapshot checks given fixed histories on a supplied graph.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008m/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008m",
+      "target": "hyp:H048b",
+      "type": "Contradicts",
+      "evidence": "Local selection rescues joint persistence and flatness with a five-point advantage over matched global selection. Zero of six seeds met either condition.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008m/summary.json",
       "date": "2026-12-24",
       "epistemic_status": "OBSERVED"
     }

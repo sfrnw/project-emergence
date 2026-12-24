@@ -39,6 +39,24 @@ def mass_curve() -> list[dict]:
     }) for (mode, n, level), rows in groups.items()]
 
 
+def backbone_panel():
+    """Compact checkpoint membership. The vertex order is just a display convention."""
+    import numpy as np
+
+    runs = {}
+    for arm in ("L", "G", "M"):
+        runs[arm] = []
+        for seed in range(6):
+            with np.load(ROOT / f"results/EXP-008m/{arm}_{seed}.npz") as archive:
+                a = archive["selected"]
+                if a.shape != (5, 64, 64) or not np.array_equal(a, a.transpose(0, 2, 1)):
+                    raise ValueError("Invalid snapshot masks")
+                frequency = a.sum(axis=0)
+                runs[arm].append([[int(i), int(j), int(frequency[i, j])]
+                                  for i, j in zip(*np.triu(frequency, 1).nonzero())])
+    return runs
+
+
 def build_dashboard() -> Path:
     progress = _load("assets/progress.json")
     hyps = _load("hypotheses/hypothesis_registry.json").get("hypotheses", [])
@@ -59,6 +77,7 @@ def build_dashboard() -> Path:
     payload = {
         "progress": progress,
         "massCurve": mass_curve(),
+        "backbones": backbone_panel(),
         "hypotheses": hyps,
         "kg_counts": {"nodes": kg.get("node_count", 0), "edges": kg.get("edge_count", 0)},
         "exp003b": s3b.get("summary", []),
@@ -263,6 +282,29 @@ def build_dashboard() -> Path:
   </section>
 
   <section class="panel explorer">
+    <h3>EXP-008m ? Which neighbors stay together?</h3>
+    <p>All 90 individual networks were connected. Keep only links that appeared at several of the five checkpoints to see where the network breaks apart.</p>
+    <label>Selection <select id="selection" onchange="renderBackbone()">
+      <option value="L">Mutual top six</option><option value="G">Global top 192</option>
+      <option value="M">Global, matched count</option>
+    </select></label>
+    <label>Seed <select id="pairSeed" onchange="renderBackbone()">
+      <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+    </select></label>
+    <label>Minimum appearances <input type="range" min="1" max="5" value="5" id="appear" oninput="renderBackbone()">
+      <output id="appearValue" for="appear"></output></label>
+    <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+      <svg viewBox="-160 -160 320 320" style="width:min(100%,360px)" id="links"
+        role="img" aria-label="Network with one largest component highlighted"></svg>
+      <div style="flex:1;min-width:200px">
+        <strong id="linkStats" aria-live="polite" style="color:var(--cyan)"></strong>
+        <p>Blue marks one largest group. Vertex numbers set the circular layout. Positions carry no spatial information.</p>
+        <p>One appearance gives the union. Five gives the persistent links used for the test. The target was 58 of 64 vertices in one group.</p>
+        <a href="https://github.com/sfrnw/project-emergence/tree/main/results/EXP-008m">Inspect paired runs</a>
+      </div>
+    </div>
+  </section>
+  <section class="panel explorer">
     <h3>EXP-008i · The links change even when the network stays connected</h3>
     <p>For N vertices we kept at most 3N links, giving at most six neighbors on average. With constant Fiedler feedback, all 18 fresh runs connected at epochs 80 and 120. One missed the row budget. All 360 degree-preserving rewires also connected.</p>
     <div style="overflow-x:auto">
@@ -374,6 +416,29 @@ function copyPrompt() {{
   const old = b.textContent;
   b.textContent = "✅ Copied to clipboard!";
   setTimeout(() => b.textContent = old, 2200);
+}}
+
+function renderBackbone() {{
+  const el = id => document.getElementById(id);
+  const k = Number(el('appear').value);
+  const edges = DATA.backbones[el('selection').value][el('pairSeed').value].filter(e => e[2] >= k);
+  const ids = Array.from({{length:64}}, (_,i) => i);
+  const groups = ids.slice();
+  for (const [i,j] of edges) {{
+    const from = groups[j], to = groups[i];
+    for (const v of ids) if (groups[v] === from) groups[v] = to;
+  }}
+  const sizes = ids.map(i => groups.filter(g => g === i).length);
+  const largest = sizes.indexOf(Math.max(...sizes));
+  const xy = ids.map(i => [Math.cos(i*Math.PI/32)*147,Math.sin(i*Math.PI/32)*147]);
+  const color = i => groups[i] === largest ? '#55d6ff' : '#8396b7';
+  el('links').innerHTML = edges.map(([i,j]) =>
+    `<line x1="${{xy[i][0]}}" y1="${{xy[i][1]}}" x2="${{xy[j][0]}}" y2="${{xy[j][1]}}" stroke="${{color(i)}}" opacity=".55"/>`
+  ).join('') + ids.map(i =>
+    `<circle cx="${{xy[i][0]}}" cy="${{xy[i][1]}}" r="3.5" fill="${{color(i)}}"><title>Vertex ${{i}}</title></circle>`
+  ).join('');
+  el('appearValue').textContent = k + ' / 5';
+  el('linkStats').textContent = `${{edges.length}} links ? largest group ${{sizes[largest]}} / 64`;
 }}
 
 function renderMass() {{
@@ -529,6 +594,7 @@ function filterHyps(kind, btn) {{
   ).join("");
 }}
 
+renderBackbone();
 renderMass();
 renderHeader();
 renderStages();
