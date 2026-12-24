@@ -30,7 +30,7 @@ def summarize(focal, whole):
     hits = int(selected[:,1].sum())
     return dict(grid=GRID,lengths=list(s["LENGTHS"]),long_primary=hits,
                 H055b_numerical=hits<=8,ci=list(binomtest(hits,32).proportion_ci()),
-                difference_mean=diff.mean(),difference_sd=diff.std(),
+                difference_mean=float(diff.mean()),difference_sd=float(diff.std(ddof=1)),
                 focal=focal.sum(0).tolist(),whole=whole.sum(0).tolist(),
                 events=[dict(seed=i,length=length,focal=events(focal[i,j]),whole=events(whole[i,j]))
                         for i in range(32) for j,length in enumerate(s["LENGTHS"])])
