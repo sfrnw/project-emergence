@@ -1,0 +1,58 @@
+// Drive a real Chrome over its debugging protocol. Checks that the dashboard animates and can store frames.
+// Usage: node assets/film_dashboard.mjs <chrome> <page.html> <output folder> [frames]
+import { spawn } from "node:child_process";
+import { mkdirSync, writeFileSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+const [chrome, page, out, count = "0"] = process.argv.slice(2);
+mkdirSync(out, { recursive: true });
+const port = 9333 + Math.floor(Math.random() * 500);
+const child = spawn(chrome, ["--headless=new", "--hide-scrollbars", `--remote-debugging-port=${port}`,
+  `--user-data-dir=${mkdtempSync(path.join(tmpdir(), "film-"))}`, "--window-size=1200,1000", "about:blank"], { stdio: "ignore" });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let target;
+for (let k = 0; k < 60 && !target; k++) {
+  await sleep(250);
+  try { target = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t => t.type === "page"); } catch {}
+}
+const socket = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise(r => { socket.onopen = r; });
+let id = 0;
+const waiting = new Map();
+socket.onmessage = m => { const q = JSON.parse(m.data); if (waiting.has(q.id)) { waiting.get(q.id)(q.result ?? q); waiting.delete(q.id); } };
+const send = (method, params = {}) => new Promise(r => { waiting.set(++id, r); socket.send(JSON.stringify({ id, method, params })); });
+const run = async expression => {
+  const r = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
+  if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails.exception?.description ?? r.exceptionDetails));
+  return r.result.value;
+};
+await send("Page.enable");
+await send("Page.navigate", { url: pathToFileURL(page).href });
+for (let k = 0; k < 80 && !(await run("typeof closing === 'object' && document.readyState === 'complete'").catch(() => false)); k++) await sleep(250);
+await run("document.getElementById('closeLinks').scrollIntoView({block: 'center'})");
+await sleep(600);
+const a = await run("[closing.at, stage.turn.closeLinks, performance.now()]");
+await sleep(2500);
+const b = await run("[closing.at, stage.turn.closeLinks, performance.now()]");
+const hidden = await run("stage.shown.capLinks");
+await run("document.getElementById('closePlay').click()");
+const c = await run("closing.at");
+await sleep(500);
+const d = await run("[closing.at, document.getElementById('closePlay').textContent]");
+const shot = async name => writeFileSync(path.join(out, name), Buffer.from((await send("Page.captureScreenshot", { format: "png" })).data, "base64"));
+console.log(JSON.stringify({ frameAdvance: b[0] - a[0], turnAdvance: b[1] - a[1], seconds: (b[2] - a[2]) / 1000, pausedDrift: d[0] - c, button: d[1], capacityVisible: hidden }));
+if (!(b[0] > a[0] + .5 && b[1] > a[1] + .3 && Math.abs(d[0] - c) < 1e-9 && d[1] === "Play")) throw new Error("Animation check failed");
+for (const [k, at] of [[0, 0], [1, 9], [2, 18.2], [3, 25]]) { await run(`closing.at = ${at}; stage.turn.closeLinks = 1; renderClosing(); 0`); await sleep(120); await shot(`still${k}.png`); }
+const frames = Number(count);
+for (let k = 0; k < frames; k++) {
+  const share = k / (frames - 1), at = 25 * Math.min(1, share / .82);
+  const url = await run(`stage.calm = true; closing.at = ${at}; stage.turn.closeLinks = ${share * 6.2832 * 1.5}; renderClosing(); document.getElementById('closeLinks').toDataURL('image/png')`);
+  const text = await run("[document.getElementById('closeKind').textContent, document.getElementById('closeStats').textContent]");
+  writeFileSync(path.join(out, `f${String(k).padStart(4, "0")}.png`), Buffer.from(url.split(",")[1], "base64"));
+  writeFileSync(path.join(out, `f${String(k).padStart(4, "0")}.txt`), text.join("\n"));
+}
+socket.close();
+child.kill();
+process.exit(0);

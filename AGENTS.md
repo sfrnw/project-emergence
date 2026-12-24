@@ -36,6 +36,16 @@ Adapted from Anthropic's *Tools for Building a Golden Library for All of Mathema
 4. **Independent Kernel Replay & Comparator Verification**: Every non-trivial computational or mathematical claim must be checked by a decoupled verifier (`Role 6` or a standalone comparator script) that uses an independent algorithm or implementation (e.g., exact LP vs. entropic OT, full-orbit template alignment vs. connected-component tracking, true numeric-order graph rebuild under vertex reversal vs. in-place relabeling) and explicitly audits statistical/structural assumptions (e.g., global top-$3N$ selection vs. strict locality; deterministic sweeps vs. exchangeability in Fisher tests).
 5. **Immutable Provenance & Locked Scope**: Never overwrite archived primary outputs in `results/` or silently edit frozen specifications. Write post-hoc repairs and reanalyses into separate verification directories (`reports/verification/`) with explicit provisional status, and never pool exploratory follow-ups with pre-registered primary sweeps.
 
+## Show It Moving (project owner's rule, 24 Dec 2026)
+
+Motion makes structures readable that look like noise in a still picture. A sphere of 80 vertices drawn flat looked like chaos and became obvious once it turned.
+
+1. **Animate by default.** When a session produces a structure (a network, surface, cluster or field) or a process (growth, ordering, spreading, decay), add or update an animated view in `docs/index.html` in the same session. Structures turn. Processes play from start to end. Use a still chart only where motion adds nothing, for example for a table of verdicts.
+2. **Animate real data.** Replay archived runs with their original random numbers and check that the replay matches the archive. Never draw an invented or interpolated state as a measured one. State on the panel what the positions mean, since most networks here have no positions of their own.
+3. **Draw every moment in its own shape.** Compute the layout from the network at that moment (`src/emergence/layout3d.py`), not from the final one. Show the time, the energy or other measured value, and the name of the current structure next to the picture.
+4. **Reuse the shared engine.** `drawNet()`, `stage` and `startStage()` in `src/emergence/build_public_dashboard.py` give rotation, dragging, a pause outside the visible area and respect for `prefers-reduced-motion`. Processes also need a Play/Pause button and a time slider.
+5. **Test the motion.** Extend `tests/check_dashboard.cjs`, which runs the animation clock and fails when a panel stands still. Then run `node assets/film_dashboard.mjs <chrome> docs/index.html <folder>` to watch the page in a real browser and look at the stored pictures. `assets/film_gif.py` turns the frames into a GIF for the README or a report.
+
 ## Research Roles
 
 Every research cycle must explicitly engage all eight roles (using independent subagents where supported, otherwise sequentially):

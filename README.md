@@ -40,6 +40,13 @@ The [autoresearch skill](.agents/skills/autoresearch/SKILL.md) and [agent guide]
 
 The question remains open. A learned network can predict its neighbors while splitting into small disconnected groups. A reversible automaton can produce moving patterns in both time directions. Both findings limit what we can infer from a successful simulation.
 
+<p align="center">
+  <a href="https://sfrnw.github.io/project-emergence/">
+    <img src="assets/closing-torus.gif" width="560" alt="A random network of 80 vertices closes into two spheres, then one sphere, then a perfect torus." />
+  </a><br>
+  <sub>A recorded run with 80 vertices. Links are swapped at random, and links in exactly two squares are favored. The network has no positions. Each moment is laid out only for viewing. <a href="experiments/EXP-017/SPECIFICATION.md">EXP-017</a> reached a perfect surface in 3 of 12 runs of this size.</sub>
+</p>
+
 <!-- evidence:start -->
 12/28 evidence checks credited after review. The count measures evidence coverage, not scientific completion.
 
