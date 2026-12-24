@@ -49,7 +49,7 @@ The question remains open. A learned network can predict its neighbors while spl
 | SPACE | 2/4 | Fixed two-terminal substitutions exclude arbitrarily large grid minors. |
 | LOCALITY | 2/4 | Corrected Ricci runs still miss the joint criteria at all three sizes. |
 | TIME | 1/4 | One altered bit changes the echo. Entropy grows in both directions. |
-| OBJECTS | 1/4 | Role 6 verified 9/9 Critters vs 1/19 Life unique D4 classes (5/9 vs 0/19 pairs); prospective EXP-007i pending. |
+| OBJECTS | 1/4 | Reversible c4comp_1_1_0_3 gives 0/6 pairs vs Critters 5/9 & Life/HL 0/45 (58/58 bystanders). |
 | SCALE | 1/4 | The registered majority slope missed its target. |
 | REALITY | 0/4 | No single rule has demonstrated all required properties. |
 <!-- evidence:end -->

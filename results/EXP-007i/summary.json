@@ -1,0 +1,526 @@
+{
+  "experiment": "EXP-007i",
+  "elapsed_seconds": 197.48,
+  "phase1_summary": {
+    "c4_comp_rules_screened": 128,
+    "c4_comp_hit_rules": [
+      "critters",
+      "c4comp_1_0_0_3",
+      "c4comp_1_1_0_3",
+      "c4comp_2_0_0_0",
+      "c4comp_3_0_0_1",
+      "c4comp_3_1_0_1"
+    ],
+    "c4_comp_non_critters_classes": [
+      "1_0_0_3",
+      "1_1_0_3"
+    ],
+    "selected_extra_rules": [
+      "c4comp_3_0_0_1",
+      "c4comp_1_1_0_3"
+    ],
+    "held_out_confirmation": {
+      "critters": {
+        "droplet_mean_vac": 2.35,
+        "droplet_nonzero_frac": 0.95,
+        "uniform_mean_vac": 0.0,
+        "uniform_nonzero_frac": 0.0,
+        "mwu_u": 390.0,
+        "mwu_p_raw": 1.2574824387054142e-08,
+        "mwu_p_holm": 6.287412193527071e-08
+      },
+      "c4comp_3_0_0_1": {
+        "droplet_mean_vac": 0.65,
+        "droplet_nonzero_frac": 0.4,
+        "uniform_mean_vac": 0.15,
+        "uniform_nonzero_frac": 0.15,
+        "mwu_u": 254.5,
+        "mwu_p_raw": 0.030848976447598386,
+        "mwu_p_holm": 0.09254692934279515
+      },
+      "c4comp_1_1_0_3": {
+        "droplet_mean_vac": 0.1,
+        "droplet_nonzero_frac": 0.1,
+        "uniform_mean_vac": 0.1,
+        "uniform_nonzero_frac": 0.1,
+        "mwu_u": 200.0,
+        "mwu_p_raw": 0.5103796359344659,
+        "mwu_p_holm": 0.5103796359344659
+      },
+      "conway_life": {
+        "droplet_mean_vac": 1.6,
+        "droplet_nonzero_frac": 0.55,
+        "uniform_mean_vac": 0.0,
+        "uniform_nonzero_frac": 0.0,
+        "mwu_u": 310.0,
+        "mwu_p_raw": 7.837363276400642e-05,
+        "mwu_p_holm": 0.0003134945310560257
+      },
+      "highlife": {
+        "droplet_mean_vac": 0.5,
+        "droplet_nonzero_frac": 0.2,
+        "uniform_mean_vac": 0.1,
+        "uniform_nonzero_frac": 0.05,
+        "mwu_u": 230.5,
+        "mwu_p_raw": 0.07864960352514258,
+        "mwu_p_holm": 0.15729920705028516
+      }
+    },
+    "null_raw_fp_of_120": 0,
+    "null_vac_fp_of_120": 0
+  },
+  "phase2_bystander_gate_b0_plus": {
+    "pass": true,
+    "by_rule": {
+      "conway_life": {
+        "n": 23,
+        "false_contacts": 0,
+        "exact_unperturbed": 23
+      },
+      "critters": {
+        "n": 12,
+        "false_contacts": 0,
+        "exact_unperturbed": 12
+      },
+      "highlife": {
+        "n": 23,
+        "false_contacts": 0,
+        "exact_unperturbed": 23
+      }
+    }
+  },
+  "phase2_scattering_summary": {
+    "critters": {
+      "rule_id": "critters",
+      "family": "c4_comp_reversible",
+      "template_family_id": "2x4:0001010001000001",
+      "template_size": 4,
+      "template_dr_dc": [
+        2,
+        0
+      ],
+      "n_sweep_assignments": 84,
+      "n_ordered_contacts": 16,
+      "per_assignment_contact_any_rate": 0.19047619047619047,
+      "per_assignment_contact_pair_rate": 0.10714285714285714,
+      "ordered_contact_any_n": 16,
+      "ordered_contact_pair_n": 9,
+      "n_unique_d4_exchange_classes": 9,
+      "unique_any_n": 9,
+      "unique_any_rate": 1.0,
+      "unique_pair_n": 5,
+      "unique_pair_rate": 0.5555555555555556,
+      "unique_channel_counts": {
+        "single_orbit_plus_oscillator": 4,
+        "exact_full_pair": 4,
+        "exact_unperturbed_recovery": 1
+      },
+      "all_zero_truncation_ok": true,
+      "truncation_checks": [
+        {
+          "rule_id": "critters",
+          "angle_deg": 90,
+          "dl": 0,
+          "B_max": 10,
+          "n_contacts": 3,
+          "min_contact_b": -3,
+          "max_contact_b": 1,
+          "left_zero_margin": 7,
+          "right_zero_margin": 9,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "critters",
+          "angle_deg": 90,
+          "dl": 1,
+          "B_max": 10,
+          "n_contacts": 6,
+          "min_contact_b": -4,
+          "max_contact_b": 3,
+          "left_zero_margin": 6,
+          "right_zero_margin": 7,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "critters",
+          "angle_deg": 180,
+          "dl": 0,
+          "B_max": 10,
+          "n_contacts": 2,
+          "min_contact_b": -1,
+          "max_contact_b": 1,
+          "left_zero_margin": 9,
+          "right_zero_margin": 9,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "critters",
+          "angle_deg": 180,
+          "dl": 1,
+          "B_max": 10,
+          "n_contacts": 5,
+          "min_contact_b": -2,
+          "max_contact_b": 2,
+          "left_zero_margin": 8,
+          "right_zero_margin": 8,
+          "zero_truncation_ok": true
+        }
+      ],
+      "off_path_false_contacts": 0,
+      "classifier_disagreements": 0,
+      "max_mass_error": 0
+    },
+    "c4comp_3_0_0_1": {
+      "status": "no_p4_template"
+    },
+    "c4comp_1_1_0_3": {
+      "rule_id": "c4comp_1_1_0_3",
+      "family": "c4_comp_reversible",
+      "template_family_id": "1x3:010101",
+      "template_size": 3,
+      "template_dr_dc": [
+        -4,
+        0
+      ],
+      "n_sweep_assignments": 84,
+      "n_ordered_contacts": 10,
+      "per_assignment_contact_any_rate": 0.047619047619047616,
+      "per_assignment_contact_pair_rate": 0.0,
+      "ordered_contact_any_n": 4,
+      "ordered_contact_pair_n": 0,
+      "n_unique_d4_exchange_classes": 6,
+      "unique_any_n": 2,
+      "unique_any_rate": 0.3333333333333333,
+      "unique_pair_n": 0,
+      "unique_pair_rate": 0.0,
+      "unique_channel_counts": {
+        "single_orbit_plus_debris_or_recoil": 2,
+        "annihilation_or_trapping": 4
+      },
+      "all_zero_truncation_ok": true,
+      "truncation_checks": [
+        {
+          "rule_id": "c4comp_1_1_0_3",
+          "angle_deg": 90,
+          "dl": 0,
+          "B_max": 10,
+          "n_contacts": 4,
+          "min_contact_b": -2,
+          "max_contact_b": 1,
+          "left_zero_margin": 8,
+          "right_zero_margin": 9,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "c4comp_1_1_0_3",
+          "angle_deg": 90,
+          "dl": 1,
+          "B_max": 10,
+          "n_contacts": 4,
+          "min_contact_b": -2,
+          "max_contact_b": 1,
+          "left_zero_margin": 8,
+          "right_zero_margin": 9,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "c4comp_1_1_0_3",
+          "angle_deg": 180,
+          "dl": 0,
+          "B_max": 10,
+          "n_contacts": 1,
+          "min_contact_b": -2,
+          "max_contact_b": -2,
+          "left_zero_margin": 8,
+          "right_zero_margin": 12,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "c4comp_1_1_0_3",
+          "angle_deg": 180,
+          "dl": 1,
+          "B_max": 10,
+          "n_contacts": 1,
+          "min_contact_b": 1,
+          "max_contact_b": 1,
+          "left_zero_margin": 11,
+          "right_zero_margin": 9,
+          "zero_truncation_ok": true
+        }
+      ],
+      "off_path_false_contacts": 0,
+      "classifier_disagreements": 0,
+      "max_mass_error": 0
+    },
+    "conway_life": {
+      "rule_id": "conway_life",
+      "family": "dissipative_moore",
+      "template_family_id": "3x3:000001010001000101",
+      "template_size": 5,
+      "template_dr_dc": [
+        1,
+        -1
+      ],
+      "n_sweep_assignments": 168,
+      "n_ordered_contacts": 64,
+      "per_assignment_contact_any_rate": 0.005952380952380952,
+      "per_assignment_contact_pair_rate": 0.0,
+      "ordered_contact_any_n": 1,
+      "ordered_contact_pair_n": 0,
+      "n_unique_d4_exchange_classes": 45,
+      "unique_any_n": 1,
+      "unique_any_rate": 0.022222222222222223,
+      "unique_pair_n": 0,
+      "unique_pair_rate": 0.0,
+      "unique_channel_counts": {
+        "annihilation_or_trapping": 44,
+        "single_orbit_plus_debris_or_recoil": 1
+      },
+      "all_zero_truncation_ok": true,
+      "truncation_checks": [
+        {
+          "rule_id": "conway_life",
+          "angle_deg": 90,
+          "dl": 0,
+          "B_max": 10,
+          "n_contacts": 10,
+          "min_contact_b": -5,
+          "max_contact_b": 4,
+          "left_zero_margin": 5,
+          "right_zero_margin": 6,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "conway_life",
+          "angle_deg": 90,
+          "dl": 1,
+          "B_max": 10,
+          "n_contacts": 9,
+          "min_contact_b": -4,
+          "max_contact_b": 4,
+          "left_zero_margin": 6,
+          "right_zero_margin": 6,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "conway_life",
+          "angle_deg": 90,
+          "dl": 2,
+          "B_max": 10,
+          "n_contacts": 9,
+          "min_contact_b": -4,
+          "max_contact_b": 4,
+          "left_zero_margin": 6,
+          "right_zero_margin": 6,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "conway_life",
+          "angle_deg": 90,
+          "dl": 3,
+          "B_max": 10,
+          "n_contacts": 9,
+          "min_contact_b": -4,
+          "max_contact_b": 4,
+          "left_zero_margin": 6,
+          "right_zero_margin": 6,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "conway_life",
+          "angle_deg": 180,
+          "dl": 0,
+          "B_max": 10,
+          "n_contacts": 6,
+          "min_contact_b": -3,
+          "max_contact_b": 2,
+          "left_zero_margin": 7,
+          "right_zero_margin": 8,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "conway_life",
+          "angle_deg": 180,
+          "dl": 1,
+          "B_max": 10,
+          "n_contacts": 7,
+          "min_contact_b": -3,
+          "max_contact_b": 3,
+          "left_zero_margin": 7,
+          "right_zero_margin": 7,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "conway_life",
+          "angle_deg": 180,
+          "dl": 2,
+          "B_max": 10,
+          "n_contacts": 7,
+          "min_contact_b": -3,
+          "max_contact_b": 3,
+          "left_zero_margin": 7,
+          "right_zero_margin": 7,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "conway_life",
+          "angle_deg": 180,
+          "dl": 3,
+          "B_max": 10,
+          "n_contacts": 7,
+          "min_contact_b": -3,
+          "max_contact_b": 3,
+          "left_zero_margin": 7,
+          "right_zero_margin": 7,
+          "zero_truncation_ok": true
+        }
+      ],
+      "off_path_false_contacts": 0,
+      "classifier_disagreements": 3,
+      "max_mass_error": 133
+    },
+    "highlife": {
+      "rule_id": "highlife",
+      "family": "dissipative_moore",
+      "template_family_id": "3x3:000001010001000101",
+      "template_size": 5,
+      "template_dr_dc": [
+        -1,
+        -1
+      ],
+      "n_sweep_assignments": 168,
+      "n_ordered_contacts": 64,
+      "per_assignment_contact_any_rate": 0.011904761904761904,
+      "per_assignment_contact_pair_rate": 0.0,
+      "ordered_contact_any_n": 2,
+      "ordered_contact_pair_n": 0,
+      "n_unique_d4_exchange_classes": 45,
+      "unique_any_n": 1,
+      "unique_any_rate": 0.022222222222222223,
+      "unique_pair_n": 0,
+      "unique_pair_rate": 0.0,
+      "unique_channel_counts": {
+        "annihilation_or_trapping": 44,
+        "single_orbit_plus_debris_or_recoil": 1
+      },
+      "all_zero_truncation_ok": true,
+      "truncation_checks": [
+        {
+          "rule_id": "highlife",
+          "angle_deg": 90,
+          "dl": 0,
+          "B_max": 10,
+          "n_contacts": 10,
+          "min_contact_b": -5,
+          "max_contact_b": 4,
+          "left_zero_margin": 5,
+          "right_zero_margin": 6,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "highlife",
+          "angle_deg": 90,
+          "dl": 1,
+          "B_max": 10,
+          "n_contacts": 9,
+          "min_contact_b": -4,
+          "max_contact_b": 4,
+          "left_zero_margin": 6,
+          "right_zero_margin": 6,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "highlife",
+          "angle_deg": 90,
+          "dl": 2,
+          "B_max": 10,
+          "n_contacts": 9,
+          "min_contact_b": -4,
+          "max_contact_b": 4,
+          "left_zero_margin": 6,
+          "right_zero_margin": 6,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "highlife",
+          "angle_deg": 90,
+          "dl": 3,
+          "B_max": 10,
+          "n_contacts": 9,
+          "min_contact_b": -4,
+          "max_contact_b": 4,
+          "left_zero_margin": 6,
+          "right_zero_margin": 6,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "highlife",
+          "angle_deg": 180,
+          "dl": 0,
+          "B_max": 10,
+          "n_contacts": 6,
+          "min_contact_b": -3,
+          "max_contact_b": 2,
+          "left_zero_margin": 7,
+          "right_zero_margin": 8,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "highlife",
+          "angle_deg": 180,
+          "dl": 1,
+          "B_max": 10,
+          "n_contacts": 7,
+          "min_contact_b": -3,
+          "max_contact_b": 3,
+          "left_zero_margin": 7,
+          "right_zero_margin": 7,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "highlife",
+          "angle_deg": 180,
+          "dl": 2,
+          "B_max": 10,
+          "n_contacts": 7,
+          "min_contact_b": -3,
+          "max_contact_b": 3,
+          "left_zero_margin": 7,
+          "right_zero_margin": 7,
+          "zero_truncation_ok": true
+        },
+        {
+          "rule_id": "highlife",
+          "angle_deg": 180,
+          "dl": 3,
+          "B_max": 10,
+          "n_contacts": 7,
+          "min_contact_b": -3,
+          "max_contact_b": 3,
+          "left_zero_margin": 7,
+          "right_zero_margin": 7,
+          "zero_truncation_ok": true
+        }
+      ],
+      "off_path_false_contacts": 0,
+      "classifier_disagreements": 0,
+      "max_mass_error": 110
+    }
+  },
+  "hypotheses": {
+    "H042a": {
+      "pass": false,
+      "gate1_zero_null_fp": true,
+      "gate2_heldout_enrichment": false,
+      "gate3_novel_non_critters_class": true
+    },
+    "H042b": {
+      "pass": false,
+      "gate1_multirule_bystander_b0_plus": true,
+      "gate2_zero_truncation_and_offpath": true,
+      "gate3_coprimary_classifier_agreement": false,
+      "gate4_reversible_thresholds": false,
+      "gate5_dissipative_thresholds": true
+    }
+  }
+}

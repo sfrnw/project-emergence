@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24T01:35:35.390947+00:00",
-  "node_count": 207,
-  "edge_count": 79,
+  "generated_utc": "2026-12-24T02:00:00.847875+00:00",
+  "node_count": 210,
+  "edge_count": 81,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1361,6 +1361,18 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H042a",
+      "type": "Hypothesis",
+      "label": "H042a: Exhaustive 128-rule C4 complement-conserving screen achieves 0/120 independent-source null FPs, discovers novel non-Critters classes (1_0_0_3, 1_1_0_3), and clears droplet enrichment on all 3 benchmarks. Refuted on Gate 2 (HighLife uniform 0.10, p_holm=0.157); 0/120 nulls and 2 novel chiral classes verified.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H042b",
+      "type": "Hypothesis",
+      "label": "H042b: Every reversible mass-conserving soliton rule clears >=80% any-soliton and >=45% exact 2-to-2 pair survival on centered zero-truncation D4+exchange classes while dissipative benchmarks stay <=15%/5%. Refuted by reversible counterexample c4comp_1_1_0_3 (2/6 any, 0/6 pairs via open 1-cell photon radiation) vs Critters (9/9 any, 5/9 pairs) and Life/HighLife (1/45 any, 0/45 pairs; 58/58 bystander immunity).",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1424,6 +1436,12 @@
       "id": "exp:EXP-007h",
       "type": "Experiment",
       "label": "EXP-007h C4 screen and two-body scattering",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-007i",
+      "type": "Experiment",
+      "label": "EXP-007i C4-comp screen & centered D4+exchange scattering",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -2215,6 +2233,26 @@
       "evidence": "Post-hoc repaired replay audited by Role 6: 9/9 Critters (5/9 exact pairs) vs 1/19 Life (0/19 pairs) unique D4+exchange classes; held provisional pending EXP-007i.",
       "confidence": 1.0,
       "source_ref": "reports/verification/objects/corrected/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-007i",
+      "target": "hyp:H042a",
+      "type": "Contradicts",
+      "evidence": "0/120 independent-source null FPs and 6/128 C4-comp hits across 3 conjugacy classes (2 novel chiral classes), but HighLife uniform emission (0.10, p_holm=0.157) missed Gate 2.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-007i/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-007i",
+      "target": "hyp:H042b",
+      "type": "Contradicts",
+      "evidence": "58/58 multi-rule bystander immunity and zero-truncation census: Critters 9/9 (5/9 pairs) vs reversible counterexample c4comp_1_1_0_3 2/6 (0/6 pairs, open 1-cell photon radiation) and Life/HighLife 1/45 (0/45 pairs).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-007i/summary.json",
       "date": "2026-12-24",
       "epistemic_status": "OBSERVED"
     }

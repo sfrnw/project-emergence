@@ -870,6 +870,28 @@
         "RQ05",
         "RQ11"
       ]
+    },
+    {
+      "id": "H042a",
+      "title": "Exhaustive 128-rule C4 complement-conserving screen achieves 0/120 independent-source null FPs, discovers novel non-Critters classes (1_0_0_3, 1_1_0_3), and clears droplet enrichment on all 3 benchmarks. Refuted on Gate 2 (HighLife uniform 0.10, p_holm=0.157); 0/120 nulls and 2 novel chiral classes verified.",
+      "experiment": "EXP-007i",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H042b",
+      "title": "Every reversible mass-conserving soliton rule clears >=80% any-soliton and >=45% exact 2-to-2 pair survival on centered zero-truncation D4+exchange classes while dissipative benchmarks stay <=15%/5%. Refuted by reversible counterexample c4comp_1_1_0_3 (2/6 any, 0/6 pairs via open 1-cell photon radiation) vs Critters (9/9 any, 5/9 pairs) and Life/HighLife (1/45 any, 0/45 pairs; 58/58 bystander immunity).",
+      "experiment": "EXP-007i",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
     }
   ]
 }

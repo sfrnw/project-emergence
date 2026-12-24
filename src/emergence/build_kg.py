@@ -536,4 +536,16 @@ if __name__ == "__main__":
                          "evidence": evidence, "confidence": 1.0,
                          "source_ref": "reports/verification/objects/corrected/summary.json",
                          "date": TODAY, "epistemic_status": "OBSERVED"})
+    s1_nodes.append({"id": "exp:EXP-007i", "type": "Experiment",
+                     "label": "EXP-007i C4-comp screen & centered D4+exchange scattering", "epistemic_status": "OBSERVED"})
+    for source, target, relation, evidence in [
+        ("exp:EXP-007i", "hyp:H042a", "Contradicts",
+         "0/120 independent-source null FPs and 6/128 C4-comp hits across 3 conjugacy classes (2 novel chiral classes), but HighLife uniform emission (0.10, p_holm=0.157) missed Gate 2."),
+        ("exp:EXP-007i", "hyp:H042b", "Contradicts",
+         "58/58 multi-rule bystander immunity and zero-truncation census: Critters 9/9 (5/9 pairs) vs reversible counterexample c4comp_1_1_0_3 2/6 (0/6 pairs, open 1-cell photon radiation) and Life/HighLife 1/45 (0/45 pairs)."),
+    ]:
+        s1_edges.append({"source": source, "target": target, "type": relation,
+                         "evidence": evidence, "confidence": 1.0,
+                         "source_ref": "results/EXP-007i/summary.json",
+                         "date": TODAY, "epistemic_status": "OBSERVED"})
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

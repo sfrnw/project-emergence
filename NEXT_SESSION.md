@@ -1,21 +1,25 @@
-# NEXT_SESSION — Session 18 Plan (`EXP-007i`: Prospectively Frozen, Centered, $D_4$+Exchange-Complete Two-Body Soliton Scattering Census)
+# NEXT_SESSION — Session 19 Plan (`EXP-001f`: Multi-Lag HAC / Circular-Block FWER Graph Recovery — Stage 1 `METRIC` `3/4 -> 4/4` Test)
 
-**Prepared**: 2026-12-24 (Post-Session 17 Role 6 Audit; Credited Evidence Ledger `10/28`)  
+**Prepared**: 2026-12-24 (Post-Session 18 Role 6 Audit; Credited Evidence Ledger `10/28`)  
 **Policy**: No additional weekly `GPT-6.3-Astra High` cross-model audit before `2026-12-30 17:32 UTC` (`logs/astra_weekly_audit_ledger.json`). Enforce all 5 Golden Library verification rules in `AGENTS.md`. Keep all public repository files 100% English. Publish each completed session to `origin/main` after routine independent Role 6 review and full verification.
 
-## Session 18 Primary Objective — `EXP-007i` (`H042a` & `H042b`, Stage 5 `OBJECTS`)
+## Session 19 Primary Objective — `EXP-001f` (`H043a` & `H043b`, Stage 1 `METRIC`)
 
-Directly fulfills every Session 17 Role 6 requirement (`reports/negative_results/adversarial_review_session17.md`) to resolve whether `OBJECTS` earns promotion from `1/4 -> 2/4`:
+Stage 1 (`METRIC`, currently `3/4`) has **one exact remaining blocker** identified by Role 6 in Session 13 (`reports/negative_results/adversarial_review_session13.md` on `EXP-001e`):
+- Abstention-capable Bonferroni lag-1 Bartlett precision and Ising logistic Wald controlled FWER on iid (`0.050`) and AR(1) $\phi=0.70$ (`0.033`) nulls and recovered connected/disconnected graphs cleanly (`F1 >= 0.992`), **but lag-1 Bartlett failed catastrophically (`10/10` FWER) on multi-lag noisy 2-state HMM independent nulls** (where autocorrelation decays across many lags $\tau \ge 2$)!
 
-1. **Frozen Detector + Decoupled Full-Orbit Verifier**: Use the already-frozen repaired verify-before-claim detector *and* an independent tracker-free full-orbit classifier (`t in [56, 96]`, exact support match across every tick, separating `exact_unperturbed`, `exact_full_pair`, `single_orbit_plus_oscillator`, `single_orbit_plus_debris`, and `annihilation_or_trapping`) as co-primary endpoints.
-2. **Multi-Rule Comparator Panel (Zero Single-Rule Overclaiming)**:
-   - Reversible mass-conserving: **`Critters`** (Toffoli–Margolus 1987, 4-cell composite glider, exact even-tick mass conservation) + **`Margolus BBM`** (1984 Billiard-Ball Model, 2-cell disconnected composite pair / diagonal elastic benchmark — explicitly testing whether a second reversible rule exhibits 2-to-2 elastic scattering or only trivial 1-cell scattering, keeping 8-connected vs disconnected scope crystal clear!).
-   - Dissipative non-conserving benchmarks: **`Conway Life` (`B3/S23`)** AND **`HighLife` (`B36/S23`)** (both supporting the canonical 5-cell glider, plus prospective held-out droplet spontaneous emission census on fresh seeds!).
-3. **Centered, Boundary-Free, Complete Collision Sweeps**:
-   - Compute exact center-of-mass trajectory midpoints at target tick `t* = 24` so `b = 0` aligns with the true collision axis for every rule, angle (`90°` crossing and `180°` head-on), and relative temporal phase shift `dl in {0, 1, ..., P-1}` (`dl in {0, 1}` for even-parity Margolus `Critters`, `dl in {0, 1, 2, 3}` for `Life`/`HighLife`).
-   - Expand transverse offset `b` automatically until **at least 2 consecutive zero-contact offsets** exist at BOTH `b_min` and `b_max` (proving zero sweep truncation!).
-4. **Exact Unordered $D_4$ + Particle-Exchange Deduplication**:
-   - Deduplicate every colliding geometry on its last pre-contact frame modulo full rule-preserving symmetry (unordered `{A, B}`, $D_4$ rotations/reflections preserving Margolus `2×2` block parity where applicable, and torus translations).
-   - Report **both** per-assignment rates (over the complete symmetric bounding sweep) AND contact-conditioned rates (over unique $D_4$+exchange contact classes), using pre-registered deterministic survival thresholds rather than an uncalibrated exchangeable Fisher test.
-5. **Bystander Immunity Across All Tested Rules**:
-   - Verify `0` false contacts and `100%` intact target recovery on non-interacting bystander placements for BOTH `Critters` AND `Conway Life` / `HighLife`.
+### Pre-Registered Design for `EXP-001f`
+1. **Replace Lag-1 Bartlett with Two Multi-Lag Autocorrelation-Robust Abstention Estimators (Zero Forced MST Edges)**:
+   - **Estimator A — Newey–West / Bartlett-Kernel HAC Precision Test**: Estimate the long-run variance of each pairwise sample correlation/partial-correlation residual series via positive-definite Bartlett-kernel HAC weighting across lags $0 \le \ell \le L_T$ ($L_T = \lfloor 2 T^{1/3} \rfloor$) with exact Bonferroni FWER control $\alpha / \binom{N}{2}$.
+   - **Estimator B — Independent Circular-Shift / Stationary-Block Permutation FWER Test (Westfall–Young Max-Stat)**: Independently apply random circular time shifts $\tau_i \sim \mathrm{Unif}\{0, \dots, T-1\}$ to each node's time series ($B = 250$ shifts per trial!), preserving **exact arbitrary multi-lag marginal autocorrelation** of every node while destroying all cross-node couplings! Use the empirical max-statistic across all $\binom{N}{2}$ pairs (exact finite-sample FWER control without parametric AR(1) assumptions!) for global abstention + edge selection!
+2. **Adversarial Null Suite (`4` distinct independent-node null processes, `30` fresh seeds each, $N = 36, T = 4000$)**:
+   - `iid_gaussian_null`,
+   - `ar1_phi070_null`,
+   - `ar2_oscillatory_null` (multi-lag damped oscillatory AR(2)),
+   - **Role 6's exact Session 13 `noisy_hmm_null`** (independent 2-state symmetric Markov chains with stay prob `0.95` + additive Gaussian observation noise `sigma = 0.5`, which broke lag-1 Bartlett `10/10`!).
+3. **Connected & Disconnected Structural Recovery Suite (`20` fresh seeds each, $N = 36$)**:
+   - Disconnected 2-component `2D_grid_split` (must recover `0` false bridges between components and exact within-component edges!),
+   - Connected `1D_ring`, `2D_grid`, `tree_binary`, and `expander_4reg` (both Gaussian MRF with temporal AR(1)/HMM observation dynamics AND Wolff-equilibrated ferromagnetic Ising spins at $\beta = 0.30$!).
+4. **Hard Golden Library Guards**:
+   - Verify exact permutation equivariance under random vertex reordering (full numeric-order rebuild!).
+   - Compare against legacy lag-1 Bartlett (reproducing its `~10/10` failure on `noisy_hmm_null`) AND verify whether HAC and/or Circular-Shift Max-Stat controls FWER `<= 0.10` across ALL 4 null families while maintaining `F1 >= 0.95` on connected graphs and `0` false inter-component bridges!

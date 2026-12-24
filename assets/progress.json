@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 17,
-    "experiments": 40,
-    "tests_passed": 103,
+    "sessions": 18,
+    "experiments": 41,
+    "tests_passed": 106,
     "verified_papers": 45,
-    "refuted_hypotheses": 24,
+    "refuted_hypotheses": 26,
     "proved_theorems": 2,
-    "role6_audits": 17,
-    "kg_nodes": 207
+    "role6_audits": 18,
+    "kg_nodes": 210
   },
   "checks": [
     {
@@ -37,7 +37,7 @@
   "stages": [
     {
       "name": "METRIC",
-      "goal": "Build a valid distance function purely from bit correlations—no coordinates given.",
+      "goal": "Build a valid distance function purely from bit correlations\u2014no coordinates given.",
       "level": 3,
       "verdict": "SCOPED LEMMA",
       "note": "FWER passes iid and AR(1) null checks but fails a noisy HMM check.",
@@ -71,9 +71,9 @@
       "name": "OBJECTS",
       "goal": "Detect cohesive mobile gliders (0% noise) & test discrete curvature vs information flow.",
       "level": 1,
-      "verdict": "PROVISIONAL",
-      "note": "Role 6 verified 9/9 Critters vs 1/19 Life unique D4 classes (5/9 vs 0/19 pairs); prospective EXP-007i pending.",
-      "status": "EXP-007h found 0/128 8-connected C4 composites in the 4-droplet screen (H041a REFUTED; 0/120 + 0/60 null FPs; 23/23 Session-11 bystander immunity). After post-hoc Critters detector repair and Role 6 standalone replay, unordered D4+exchange classes show 9/9 Critters (5/9 exact pairs, 4/9 glider+oscillator captures) vs 1/19 Life (0/19 pairs). Held at 1/4 pending prospective centered EXP-007i confirmation."
+      "verdict": "COUNTEREXAMPLE",
+      "note": "Reversible c4comp_1_1_0_3 gives 0/6 pairs vs Critters 5/9 & Life/HL 0/45 (58/58 bystanders).",
+      "status": "EXP-007i screened all 128 C4 complement-conserving reversible rules (6/128 hits in 3 classes: Critters + 2 novel chiral classes; 0/120 independent-source null FPs) and ran a centered zero-truncation D4+exchange scattering census (58/58 bystander immunity). Reversible mass-conserving c4comp_1_1_0_3 gave 0/6 exact pairs (dissociating into 1-cell photons) vs Critters 5/9 pairs (9/9 any) and Life/HighLife 0/45 pairs (1/45 any), refuting naive reversibility sufficiency (H042a/b REFUTED); OBJECTS remains 1/4."
     },
     {
       "name": "SCALE",
