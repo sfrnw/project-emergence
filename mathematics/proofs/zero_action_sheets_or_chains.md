@@ -1,6 +1,6 @@
 # Zero curvature action in degree four: flat surfaces or thin chains
 
-Status: [DERIVED], with one lemma settled by exhaustive computer search. Not machine verified.
+Status: [DERIVED], with one lemma settled by exhaustive computer search. Not machine verified. Role 6 checked every step, filled two gaps in the text and found no counterexample.
 
 ## Setting
 
@@ -31,7 +31,7 @@ A graph of action zero with a third square on any edge is therefore one-dimensio
 
 **No Mobius bands.** Its innermost row is either a cycle that covers the core once, or a cycle in which every vertex is joined to the opposite one. The boundary length is 4 or 8 by the next step. In the first case the core has 2 or 4 vertices. Two is impossible, and a core cycle of length 4 is a square, so its edges would have s = 3 and lie on a line. In the second case opposite vertices are 2 or 4 steps apart and have the same color, so they cannot be joined.
 
-**Lengths of lines.** Along a line of length L three sides of sheets meet at every edge. The boundary circles of sheets that run along this line cover it three times in total. Each belongs to a rectangle with four right angles or to a cylinder with none. There is one right angle per line vertex, so L = 4 D with D the number of rectangles, and 1 <= D <= 3.
+**Lengths of lines.** Along a line of length L three sides of sheets meet at every edge. The boundary circles of sheets that run along this line cover it three times in total. Each belongs to a rectangle with four right angles or to a sheet without right angles, that is a cylinder or a Mobius band. There is one right angle per line vertex, so L = 4 D with D the number of rectangles, and 1 <= D <= 3.
 
 * D = 3. Every side belongs to a rectangle. The line and its three rectangles, each of perimeter 12, form the whole graph, and N <= 12 + 3 * 4 = 24.
 * D = 2, L = 8. If the rectangles cover the line three times, their perimeters are 8 and 16 and the graph has at most 8 + 1 + 9 = 18 vertices. Otherwise both have perimeter 8 and one cylinder end of length 8 is attached.
@@ -41,13 +41,21 @@ A graph of action zero with a third square on any edge is therefore one-dimensio
 
 ## Exact weights
 
-If all labelled graphs of action zero on N vertices are equally likely, a graph with symmetry group of order S has weight 1/S. The families contribute as follows for N > 24 when the shortest closed path that is not contractible has at least six steps in the surface families.
+If all labelled graphs of action zero on N vertices are equally likely, a graph with symmetry group of order S has weight 1/S. The families contribute as follows for N > 24. In case 1 the shortest closed path that is not contractible has at least six steps, because one of four steps would add a square.
 
 * **Tori.** The number of sublattices of index N inside x + y even with shortest vector of at least six steps, divided by 8N.
 * **Klein bottles.** Reflection along an axis gives one graph for each N = ab with b even, weight 1/(8a). Reflection along a diagonal gives one for each N = mt with m even, weight 1/(4m).
-* **Chains.** 5/32 + 1/N if N is divisible by 4, 1/8 if N leaves remainder 2 on division by 8, and 1/16 if it leaves 6. These values come from complete enumeration for even N from 26 to 52. They continue to all larger N, because a row of 8 vertices can be inserted into or removed from the cylinder of a capped chain, and closed chains of 4-rings exist for every multiple of 4.
+* **Chains.** 5/32 + 1/N if N is divisible by 4, 1/8 if N leaves remainder 2 on division by 8, and 1/16 if it leaves 6. Closed chains of 4-rings exist for N divisible by 4 and give 1/N in total. The rest are tubes of circumference 8 with two caps. There are three caps, with 4, 8 and 10 vertices and 16, 8 and 16 symmetries. The symmetry group of the boundary ring of 8 has 16 elements, so two different caps with groups of order S and T contribute 16/(S T) over all gluings, and two equal caps half of that. Caps 4 and 4 or 8 and 8 give N = 0 modulo 8 with weight 1/32 + 1/8. Caps 10 and 10 or 4 and 8 give N = 4 with 1/32 + 1/8. Caps 8 and 10 give N = 2 with 1/8. Caps 4 and 10 give N = 6 with 1/16. Complete enumeration for even N from 26 to 52 agrees. The gluing argument was supplied by the Session 38 review.
 
 A capped chain has a symmetry group of bounded order, while a torus has at least 2N symmetries. That is why a few chains outweigh or match all tori together.
+
+## The measure matters
+
+The weight 1/S treats every labelling of the vertices as a separate state. This is the zero-temperature limit of the Gibbs distribution on labelled graphs, which the edge-switch dynamics samples. If instead every shape gets one vote, tori win, because their number grows with N while chains have at most eight shapes. At N = 10,000 tori then hold 98.8% and chains 0.2%.
+
+## Earlier work
+
+Graphs that look locally like the square grid have been classified before ([Marquez, de Mier, Noy and Revuelta 2003](https://doi.org/10.1016/S0012-365X(02)00818-X)). Case 1 is close to that classification. Bipartite graphs in which every path of two edges lies in exactly one square are known as (0,2)-graphs. We found no earlier source for the chain case in a short search.
 
 ## Scope
 

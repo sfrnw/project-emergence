@@ -610,6 +610,8 @@ if __name__ == "__main__":
         ("EXP-012", "Distances of degree-four graphs under a curvature action"),
         ("EXP-013", "Square-counting action induced by equilibrium bits"),
         ("EXP-014", "Annealing time against large-scale shape"),
+        ("EXP-015", "Exact list and weights of zero-action graphs"),
+        ("EXP-016", "Width of random flat surfaces and annealing under a two-square rule"),
         ("EXP-008r", "Factorial intervention on exchanged drives"),
         ("EXP-008q", "Withdrawal of a one-step pulse in a selected network"),
     ]:

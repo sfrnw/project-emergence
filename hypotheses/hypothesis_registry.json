@@ -1439,6 +1439,90 @@
         "RQ08",
         "RQ15"
       ]
+    },
+    {
+      "id": "H062a",
+      "title": "Every zero-action graph visited by tempering at N=28, 32, 36 and 40 belongs to the exact list of tori, Klein bottles and chains.",
+      "experiment": "EXP-015",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H062b",
+      "title": "At N=28 sampled class frequencies agree with the exact weights within 4 ladder errors and total variation 0.08.",
+      "experiment": "EXP-015",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H062c",
+      "title": "At N=36 chains hold between 0.43 and 0.63 of sampled zero-action graphs and exceed tori.",
+      "experiment": "EXP-015",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H063a",
+      "title": "Exact torus counts follow the width law 1 - 6c^2/pi^2 within 0.015 near N=4,100 and 16,000.",
+      "experiment": "EXP-016",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H063b",
+      "title": "With a cost for third squares all zero-energy graphs visited at N=36 are closed flat surfaces and the torus share is within 0.08 of the exact value.",
+      "experiment": "EXP-016",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H063c",
+      "title": "After 8,000 sweeps the largest flat block is at most half of sqrt(N) and at most 2 of 18 runs reach energy zero. A damaged sheet passes the block gate too.",
+      "experiment": "EXP-016",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H063d",
+      "title": "The two-square rule leaves more flat vertices than the plain curvature action at N=196 and 400.",
+      "experiment": "EXP-016",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ15"
+      ]
     }
   ]
 }

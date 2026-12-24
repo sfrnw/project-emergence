@@ -167,3 +167,7 @@ Recorded in the [daily reports](reports/daily/) and summarized in [RESEARCH_STAT
 ## Sessions 35 to 37 (2026-12-24)
 
 [EXP-012](reports/daily/2026-12-24_session35_technical.md): H059a to H059d [OBSERVED], stage credit vetoed, sheet reading rejected. [EXP-013](reports/daily/2026-12-24_session36_technical.md): H060a, H060b [OBSERVED], H060c, H060d [REFUTED], square-counting limit of Ising bits [DERIVED]. [EXP-014](reports/daily/2026-12-24_session37_technical.md): H061a to H061c [OBSERVED], slower annealing moves the graphs away from a square sheet. The new engine is about 60 times faster than the first one.
+
+## Sessions 38 and 39 (2026-12-24)
+
+[EXP-015](reports/daily/2026-12-24_session38_technical.md): H062a to H062c [OBSERVED]. Complete classification of zero-action graphs of degree four, exact weights, sampling confirmed at N=28 only. [EXP-016](reports/daily/2026-12-24_session39_technical.md): H063a to H063d [OBSERVED]. Width law for random flat tori. Role 6 showed that the block-size gate is weak. Background throttling by Windows was found and switched off for the compute workers.

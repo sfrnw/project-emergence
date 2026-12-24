@@ -1,0 +1,18 @@
+{
+  "lattice_difference": 0.0,
+  "visits": {
+    "klein": 113645,
+    "torus": 88457
+  },
+  "torus_share": 0.4376849313712878,
+  "small_blocks": {
+    "100": 5,
+    "196": 5,
+    "400": 6
+  },
+  "zero_energy": 0,
+  "H063a": true,
+  "H063b": true,
+  "H063c": true,
+  "H063d": true
+}

@@ -20,12 +20,12 @@ Take all labelled flat tori on N vertices with equal weight, N even. As N grows,
 
 *Proof.* Tori correspond to sublattices L of index N in the square lattice inside the even vectors, and each has weight 1/(8N) after identifying graphs that differ by a symmetry of the square. The width is the smallest value of |x| + |y| on nonzero vectors of L. Rescaled to area one, these lattices become equidistributed in the space of all lattices of area one as N grows. By Siegel's formula the expected number of primitive vectors of a random lattice in a region of area A is A/zeta(2). The region |x| + |y| < c has area 2 c^2, so the expected number of pairs of opposite primitive vectors in it is c^2/zeta(2) = 6 c^2/pi^2. Two independent vectors in this region span an area less than c^2 <= 1, which is impossible in a lattice of area one. So there is at most one pair, and the expected number equals the probability that the width is below c sqrt(N). QED.
 
-Half of the widest possible value is therefore typical. A random flat torus has width at least sqrt(N)/2 with probability 0.848.
+A random flat torus therefore has width at least sqrt(N)/2 with probability 0.848 for large N. The widest possible torus has width sqrt(2N), reached when the shortest loops run along diagonals. Equidistribution holds along every sequence of even N. A single N near 4,000 can still deviate from the law by up to 0.05.
 
 ## Klein bottles and chains
 
-Averaged over even N the total weight of tori tends to pi^2/96 = 0.103. Klein bottles have a weight of comparable size (about 0.078 near N = 10,000), but it sits on narrow ones, because a narrow Klein bottle has few symmetries. The share of Klein bottles with width at least c sqrt(N) tends to zero.
+Averaged over even N the total weight of tori tends to pi^2/96 = 0.103. Klein bottles have a weight of comparable size (about 0.078 near N = 10,000), but it sits on narrow ones, because a narrow Klein bottle has few symmetries. Averaged over N, the weight of Klein bottles with width at least c sqrt(N) tends to zero. For special N all Klein bottles can be wide.
 
-A single extra bit removes them. Give every vertex and each of its squares a sense of rotation and ask that neighboring squares agree. A Klein bottle has no consistent choice, while every torus has two.
+A local orientation variable removes them. Give every vertex and every square a sense of rotation and ask that neighbors agree. A Klein bottle has no consistent choice, while every torus has two, so the relative weights of tori do not change. This takes one bit per vertex and per square. No run in this repository uses it.
 
-So two local ingredients are enough to make a two-dimensional sheet the typical state at energy zero. No edge may lie in three squares, and the sense of rotation must be consistent. This is a statement about counting. It does not say that a local dynamics reaches such states.
+With all constraints in place (degree four, no odd cycles, connection, at most two common neighbors, at most two squares per edge, consistent orientation) a wide torus is the usual state of energy zero in the labelled measure. The local constraints already describe a surface, so two-dimensionality is an input. Only the global shape is a result. This is a statement about counting. It does not say that a local dynamics reaches such states.

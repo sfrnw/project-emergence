@@ -1,8 +1,12 @@
-# Research state through Session 37
+# Research state through Session 39
 
-24 December 2026 | 60 suites | 181 tests passed | 37 Role 6 reviews | [Dashboard](https://sfrnw.github.io/project-emergence/)
+24 December 2026 | 62 suites | 198 tests passed | 39 Role 6 reviews | [Dashboard](https://sfrnw.github.io/project-emergence/)
 
 The [Week 1 referee report](reports/negative_results/cross_model_audit_astra_week1.md) supersedes previous scientific completion claims. Credited checks by stage are Metric 3, Space 2, Locality 2, Time 1, Objects 2, Scale 2, Reality 0 (`12/28`, with Stage 6 `SCALE` promoted `1/4 -> 2/4` in Session 20 and hard-capped at `2/4` on supplied lattices/complete graphs). The fair-bit pseudometric and the synchronous bounded-treewidth result survive with explicit scope. Formal familywise error control, a directional law, universality and asymptotic scaling claims remain scoped to verified finite-size evidence. H025 and H029 retain finite observations only.
+
+**Session 39.** [EXP-016](reports/daily/2026-12-24_session39_technical.md) H063a to H063d [OBSERVED], [width law](mathematics/proofs/flat_torus_shape_law.md) [DERIVED]. With a cost for third squares the zero-energy graphs are flat tori and Klein bottles. A random labelled flat torus has width at least c sqrt(N) with probability 1 - 6c^2/pi^2. Annealing froze with defects in 18 of 18 runs. The block-size gate does not separate a damaged sheet from other states. [Independent review](reports/negative_results/adversarial_review_session39.md).
+
+**Session 38.** [EXP-015](reports/daily/2026-12-24_session38_technical.md) H062a to H062c [OBSERVED], [classification](mathematics/proofs/zero_action_sheets_or_chains.md) [DERIVED] with one lemma by exhaustive search. A connected bipartite degree-four graph of zero curvature action with more than 24 vertices is a flat torus, a flat Klein bottle or a chain of layers with at most 10 vertices. In the labelled measure chains hold 45% on average near N=1,000 and wide surfaces 15%. With one vote per shape tori dominate. [Independent review](reports/negative_results/adversarial_review_session38.md) confirmed the proof.
 
 **Session 37.** [EXP-014](reports/daily/2026-12-24_session37_technical.md) H061a, H061b, H061c [OBSERVED]. Slower annealing lowers the curvature action and moves graphs of degree four away from a square sheet. A long flat torus would pass the same gates, but 45% of vertices are not flat. At N=400 the median number of vertices within radius 8 falls from 210 to 149 to 100 (a sheet has 145). The action leaves the global shape open. [Independent review](reports/negative_results/adversarial_review_session37.md).
 

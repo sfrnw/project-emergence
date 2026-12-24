@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24T17:28:02.564541+00:00",
-  "node_count": 277,
-  "edge_count": 141,
+  "generated_utc": "2026-12-24T19:22:35.554882+00:00",
+  "node_count": 286,
+  "edge_count": 148,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1661,6 +1661,48 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H062a",
+      "type": "Hypothesis",
+      "label": "H062a: Every zero-action graph visited by tempering at N=28, 32, 36 and 40 belongs to the exact list of tori, Klein bottles and chains.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H062b",
+      "type": "Hypothesis",
+      "label": "H062b: At N=28 sampled class frequencies agree with the exact weights within 4 ladder errors and total variation 0.08.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H062c",
+      "type": "Hypothesis",
+      "label": "H062c: At N=36 chains hold between 0.43 and 0.63 of sampled zero-action graphs and exceed tori.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H063a",
+      "type": "Hypothesis",
+      "label": "H063a: Exact torus counts follow the width law 1 - 6c^2/pi^2 within 0.015 near N=4,100 and 16,000.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H063b",
+      "type": "Hypothesis",
+      "label": "H063b: With a cost for third squares all zero-energy graphs visited at N=36 are closed flat surfaces and the torus share is within 0.08 of the exact value.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H063c",
+      "type": "Hypothesis",
+      "label": "H063c: After 8,000 sweeps the largest flat block is at most half of sqrt(N) and at most 2 of 18 runs reach energy zero. A damaged sheet passes the block gate too.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H063d",
+      "type": "Hypothesis",
+      "label": "H063d: The two-square rule leaves more flat vertices than the plain curvature action at N=196 and 400.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1832,6 +1874,18 @@
       "id": "exp:EXP-014",
       "type": "Experiment",
       "label": "EXP-014 Annealing time against large-scale shape",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-015",
+      "type": "Experiment",
+      "label": "EXP-015 Exact list and weights of zero-action graphs",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-016",
+      "type": "Experiment",
+      "label": "EXP-016 Width of random flat surfaces and annealing under a two-square rule",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3095,6 +3149,76 @@
       "evidence": "At 8,000 sweeps at least 70% of edges lie in exactly two squares while the action is lower than at 100 sweeps in every pair.",
       "confidence": 1.0,
       "source_ref": "results/EXP-014/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-015",
+      "target": "hyp:H062a",
+      "type": "Supports",
+      "evidence": "Every zero-action graph visited by tempering at N=28, 32, 36 and 40 belongs to the exact list of tori, Klein bottles and chains.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-015/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-015",
+      "target": "hyp:H062b",
+      "type": "Supports",
+      "evidence": "At N=28 sampled class frequencies agree with the exact weights within 4 ladder errors and total variation 0.08.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-015/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-015",
+      "target": "hyp:H062c",
+      "type": "Supports",
+      "evidence": "At N=36 chains hold between 0.43 and 0.63 of sampled zero-action graphs and exceed tori.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-015/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-016",
+      "target": "hyp:H063a",
+      "type": "Supports",
+      "evidence": "Exact torus counts follow the width law 1 - 6c^2/pi^2 within 0.015 near N=4,100 and 16,000.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-016/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-016",
+      "target": "hyp:H063b",
+      "type": "Supports",
+      "evidence": "With a cost for third squares all zero-energy graphs visited at N=36 are closed flat surfaces and the torus share is within 0.08 of the exact value.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-016/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-016",
+      "target": "hyp:H063c",
+      "type": "Supports",
+      "evidence": "After 8,000 sweeps the largest flat block is at most half of sqrt(N) and at most 2 of 18 runs reach energy zero. A damaged sheet passes the block gate too.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-016/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-016",
+      "target": "hyp:H063d",
+      "type": "Supports",
+      "evidence": "The two-square rule leaves more flat vertices than the plain curvature action at N=196 and 400.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-016/summary.json",
       "date": "2026-12-24",
       "epistemic_status": "OBSERVED"
     },
