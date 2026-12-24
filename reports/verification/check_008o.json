@@ -1,0 +1,133 @@
+{
+  "H050b_count": 0,
+  "exact_interval": [
+    0,
+    0.45925812643990044
+  ],
+  "paired": {
+    "distance": {
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "sd": 0.0
+    },
+    "retained": {
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "sd": 0.0
+    }
+  },
+  "transitions": {
+    "D_0": {
+      "changed": 0,
+      "robust": 0,
+      "strong_endpoint_changes": 0
+    },
+    "F_0": {
+      "changed": 0,
+      "robust": 0,
+      "strong_endpoint_changes": 0
+    },
+    "Z_0": {
+      "changed": 0,
+      "robust": 0,
+      "strong_endpoint_changes": 0
+    },
+    "D_1": {
+      "changed": 0,
+      "robust": 0,
+      "strong_endpoint_changes": 0
+    },
+    "F_1": {
+      "changed": 0,
+      "robust": 0,
+      "strong_endpoint_changes": 0
+    },
+    "Z_1": {
+      "changed": 0,
+      "robust": 0,
+      "strong_endpoint_changes": 0
+    },
+    "D_2": {
+      "changed": 0,
+      "robust": 0,
+      "strong_endpoint_changes": 0
+    },
+    "F_2": {
+      "changed": 0,
+      "robust": 0,
+      "strong_endpoint_changes": 0
+    },
+    "Z_2": {
+      "changed": 0,
+      "robust": 0,
+      "strong_endpoint_changes": 0
+    },
+    "D_3": {
+      "changed": 0,
+      "robust": 0,
+      "strong_endpoint_changes": 0
+    },
+    "F_3": {
+      "changed": 0,
+      "robust": 0,
+      "strong_endpoint_changes": 0
+    },
+    "Z_3": {
+      "changed": 0,
+      "robust": 0,
+      "strong_endpoint_changes": 0
+    },
+    "D_4": {
+      "changed": 0,
+      "robust": 0,
+      "strong_endpoint_changes": 0
+    },
+    "F_4": {
+      "changed": 0,
+      "robust": 0,
+      "strong_endpoint_changes": 0
+    },
+    "Z_4": {
+      "changed": 0,
+      "robust": 0,
+      "strong_endpoint_changes": 0
+    },
+    "D_5": {
+      "changed": 0,
+      "robust": 0,
+      "strong_endpoint_changes": 0
+    },
+    "F_5": {
+      "changed": 0,
+      "robust": 0,
+      "strong_endpoint_changes": 0
+    },
+    "Z_5": {
+      "changed": 0,
+      "robust": 0,
+      "strong_endpoint_changes": 0
+    }
+  },
+  "rank_checks": 1818,
+  "update_checks": 1800,
+  "transport_states": 30,
+  "max_k_error": 2.327027459614328e-13,
+  "max_margin_error": 1.942890293094024e-15,
+  "max_step_error": 1.1102230246251565e-16,
+  "max_closed_form_error": 2.7755575615628914e-16,
+  "max_w81_error": 0.0
+}

@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 25,
-    "experiments": 48,
-    "tests_passed": 130,
+    "sessions": 26,
+    "experiments": 49,
+    "tests_passed": 133,
     "verified_papers": 45,
-    "refuted_hypotheses": 32,
+    "refuted_hypotheses": 33,
     "proved_theorems": 2,
-    "role6_audits": 25,
-    "kg_nodes": 231
+    "role6_audits": 26,
+    "kg_nodes": 234
   },
   "checks": [
     {
@@ -56,8 +56,8 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 2,
       "verdict": "FRONTIER",
-      "note": "Tenfold histories reduced disagreement in 6/6 pairs. Persistent link share rose by only 4.33 points.",
-      "status": "H049a and H049b failed. With 3500 samples, five-checkpoint retention improved on every start but by at most 7.53 percentage points against a 15-point criterion. At most 32 of 64 vertices remained together. Changing history length also altered mean coupling strength."
+      "note": "Holding measured information fixed stopped late link changes in all 18 runs.",
+      "status": "H050a passed. H050b failed in all six starts. Recomputing curvature changed the final network versus fixed curvature, yet none of 720 late transitions changed mutual edges. Flatness remained poor. This isolates frozen observations over a finite window."
     },
     {
       "name": "TIME",

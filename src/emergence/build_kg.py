@@ -600,6 +600,7 @@ if __name__ == "__main__":
         ("EXP-007l", "Collision-relative orbit persistence on five periodic lattices"),
         ("EXP-008m", "Mutual selection versus two global controls"),
         ("EXP-008n", "Paired short and long histories from identical local states"),
+        ("EXP-008o", "Curvature refresh with frozen information"),
     ]:
         s1_nodes.append({"id": "exp:" + experiment, "type": "Experiment",
                          "label": experiment + " " + label, "epistemic_status": "OBSERVED"})

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.3",
-  "updated_utc": "2026-12-24T08:03:56+00:00",
+  "updated_utc": "2026-12-24T08:08:10+00:00",
   "hypotheses": [
     {
       "id": "H001",
@@ -1040,6 +1040,28 @@
       "id": "H049b",
       "title": "Long histories restore joint stability and near-flat geometry on at least five starts. No start passed.",
       "experiment": "EXP-008n",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03"
+      ]
+    },
+    {
+      "id": "H050a",
+      "title": "Frozen and zero curvature follow the closed-form recurrence. The dynamic and frozen arms reproduce the archived first step.",
+      "experiment": "EXP-008o",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03"
+      ]
+    },
+    {
+      "id": "H050b",
+      "title": "Curvature refresh alone sustains robust turnover with fixed information. Zero late changes occurred across all six dynamic runs.",
+      "experiment": "EXP-008o",
       "status": "rejected",
       "epistemic_tag": "REFUTED",
       "linked_rqs": [

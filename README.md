@@ -47,7 +47,7 @@ The question remains open. A learned network can predict its neighbors while spl
 |---|---|---|
 | METRIC | 3/4 | Multi-lag HAC (0/30) & circular shift (1/30) fix noisy HMM nulls; sub-c_T & T_eff bounds mapped. |
 | SPACE | 2/4 | Fixed two-terminal substitutions exclude arbitrarily large grid minors. |
-| LOCALITY | 2/4 | Tenfold histories reduced disagreement in 6/6 pairs. Persistent link share rose by only 4.33 points. |
+| LOCALITY | 2/4 | Holding measured information fixed stopped late link changes in all 18 runs. |
 | TIME | 1/4 | One altered bit changes the echo. Entropy grows in both directions. |
 | OBJECTS | 2/4 | Two detectors agree on 900 placements. Critters retained a pair in 5/9 classes, Life in 0/71. |
 | SCALE | 2/4 | EXP-006d passes 160/160 Teff>=80 & separates 3 2D-Ising rules from Mean-Field; capped at 2/4. |
