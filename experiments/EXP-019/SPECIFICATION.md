@@ -32,7 +32,7 @@ Report every ladder, round trips, two-plane states, and separate means for both 
 
 ## Controls and verification
 
-The enumeration must match A111361 for 8 to 34 squares after the stated correction. An independent verifier recounts surfaces for up to 24 vertices by growing disks of squares in a different way, recomputes symmetry orders and pairings with general graph tools for a sample, and recomputes the estimates from the stored counts.
+The enumeration must match A111361 for 8 to 34 squares after the stated correction. An independent verifier checks every listed surface at five sizes from scratch, tests that no two are isomorphic, recounts pairings by brute force, checks a sample of symmetry orders with general graph tools and recomputes the estimates from the stored counts. Completeness rests on the match with the published sequence.
 
 Budget: ten processes that opt out of power throttling, 4,800 seconds, 10 MB.
 
