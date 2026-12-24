@@ -1523,6 +1523,66 @@
         "RQ08",
         "RQ15"
       ]
+    },
+    {
+      "id": "H064a",
+      "title": "Random graphs held under a two-square rule reach a defect-free flat torus or Klein bottle in at least 22 of 24 runs at N=36 and 18 of 24 at N=48. 24 and 23 did.",
+      "experiment": "EXP-017",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ08"
+      ]
+    },
+    {
+      "id": "H064b",
+      "title": "At N=64 at least 10 of 24 runs reach a defect-free surface. 9 did.",
+      "experiment": "EXP-017",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ08"
+      ]
+    },
+    {
+      "id": "H064c",
+      "title": "The median time to a perfect surface at N=64 is at least three times that at N=48.",
+      "experiment": "EXP-017",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ08"
+      ]
+    },
+    {
+      "id": "H064d",
+      "title": "At N=64 at least 70% of the perfect surfaces have width at least 8. All nine did.",
+      "experiment": "EXP-017",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ08"
+      ]
+    },
+    {
+      "id": "H064e",
+      "title": "Under the plain curvature rule at least 25% of first zero-energy graphs at N=48 are chains. 15 of 24 were.",
+      "experiment": "EXP-017",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ08"
+      ]
     }
   ]
 }

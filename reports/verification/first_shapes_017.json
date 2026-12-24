@@ -1,0 +1,191 @@
+[
+ {
+  "rule": "two-square",
+  "n": 36,
+  "family": "klein",
+  "width": 6,
+  "exact": 0.5106,
+  "first_formed": 5,
+  "runs": 24
+ },
+ {
+  "rule": "two-square",
+  "n": 36,
+  "family": "torus",
+  "width": 6,
+  "exact": 0.4043,
+  "first_formed": 8,
+  "runs": 24
+ },
+ {
+  "rule": "two-square",
+  "n": 36,
+  "family": "torus",
+  "width": 8,
+  "exact": 0.0851,
+  "first_formed": 11,
+  "runs": 24
+ },
+ {
+  "rule": "two-square",
+  "n": 48,
+  "family": "klein",
+  "width": 6,
+  "exact": 0.36,
+  "first_formed": 2,
+  "runs": 23
+ },
+ {
+  "rule": "two-square",
+  "n": 48,
+  "family": "klein",
+  "width": 8,
+  "exact": 0.2,
+  "first_formed": 4,
+  "runs": 23
+ },
+ {
+  "rule": "two-square",
+  "n": 48,
+  "family": "torus",
+  "width": 6,
+  "exact": 0.2,
+  "first_formed": 5,
+  "runs": 23
+ },
+ {
+  "rule": "two-square",
+  "n": 48,
+  "family": "torus",
+  "width": 8,
+  "exact": 0.24,
+  "first_formed": 12,
+  "runs": 23
+ },
+ {
+  "rule": "two-square",
+  "n": 64,
+  "family": "klein",
+  "width": 8,
+  "exact": 0.4051,
+  "first_formed": 2,
+  "runs": 9
+ },
+ {
+  "rule": "two-square",
+  "n": 64,
+  "family": "torus",
+  "width": 6,
+  "exact": 0.1013,
+  "first_formed": 0,
+  "runs": 9
+ },
+ {
+  "rule": "two-square",
+  "n": 64,
+  "family": "torus",
+  "width": 8,
+  "exact": 0.3924,
+  "first_formed": 6,
+  "runs": 9
+ },
+ {
+  "rule": "two-square",
+  "n": 64,
+  "family": "torus",
+  "width": 10,
+  "exact": 0.1013,
+  "first_formed": 1,
+  "runs": 9
+ },
+ {
+  "rule": "two-square",
+  "n": 80,
+  "family": "klein",
+  "width": 6,
+  "exact": 0.0988,
+  "first_formed": 0,
+  "runs": 3
+ },
+ {
+  "rule": "two-square",
+  "n": 80,
+  "family": "klein",
+  "width": 8,
+  "exact": 0.284,
+  "first_formed": 0,
+  "runs": 3
+ },
+ {
+  "rule": "two-square",
+  "n": 80,
+  "family": "klein",
+  "width": 10,
+  "exact": 0.1605,
+  "first_formed": 0,
+  "runs": 3
+ },
+ {
+  "rule": "two-square",
+  "n": 80,
+  "family": "torus",
+  "width": 6,
+  "exact": 0.0494,
+  "first_formed": 0,
+  "runs": 3
+ },
+ {
+  "rule": "two-square",
+  "n": 80,
+  "family": "torus",
+  "width": 8,
+  "exact": 0.1975,
+  "first_formed": 2,
+  "runs": 3
+ },
+ {
+  "rule": "two-square",
+  "n": 80,
+  "family": "torus",
+  "width": 10,
+  "exact": 0.1728,
+  "first_formed": 1,
+  "runs": 3
+ },
+ {
+  "rule": "two-square",
+  "n": 80,
+  "family": "torus",
+  "width": 12,
+  "exact": 0.037,
+  "first_formed": 0,
+  "runs": 3
+ },
+ {
+  "rule": "curvature",
+  "n": 48,
+  "family": "chain",
+  "width": null,
+  "exact": 0.4048,
+  "first_formed": 15,
+  "runs": 24
+ },
+ {
+  "rule": "curvature",
+  "n": 48,
+  "family": "klein",
+  "width": null,
+  "exact": 0.3333,
+  "first_formed": 2,
+  "runs": 24
+ },
+ {
+  "rule": "curvature",
+  "n": 48,
+  "family": "torus",
+  "width": null,
+  "exact": 0.2619,
+  "first_formed": 7,
+  "runs": 24
+ }
+]

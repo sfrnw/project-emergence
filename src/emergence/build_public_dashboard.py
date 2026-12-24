@@ -114,6 +114,66 @@ def curvature_panel():
     return dict(graphs=out, distance=rows)
 
 
+def closing_panel():
+    """Snapshots of EXP-017 runs that ended in a perfect torus, drawn at the positions of the final torus."""
+    import sys
+
+    import networkx as nx
+    import numpy as np
+
+    sys.path[:0] = [str(ROOT / "experiments/EXP-015"), str(ROOT / "experiments/EXP-014")]
+    import exact_shapes as shapes
+
+    def lattice(n, final):
+        g = nx.Graph((u, int(v)) for u, row in enumerate(final) for v in row)
+        tone = lambda q: np.sort(np.linalg.eigvalsh(nx.to_numpy_array(q)))
+        wanted = tone(g)
+        for a in range(2, n + 1, 2):
+            for shift in range(a if n % a == 0 else 0):
+                b = n // a
+                if (shift + b) % 2:
+                    continue
+                wrap = lambda x, y: ((x - shift * (y // b)) % a, y % b)
+                h = nx.Graph()
+                for x in range(a):
+                    for y in range(b):
+                        h.add_edge((x, y), wrap(x + 1, y))
+                        h.add_edge((x, y), wrap(x, y + 1))
+                if h.number_of_edges() != 2 * n or len(h) != n or not np.allclose(tone(h), wanted):
+                    continue
+                match = nx.isomorphism.GraphMatcher(g, h)
+                if match.is_isomorphic():
+                    return a, b, shift, match.mapping
+        raise ValueError("No torus found")
+
+    out = []
+    with np.load(ROOT / "results/EXP-017/paths.npz") as z:
+        for n, seed in ((80, 6009), (80, 6001), (64, 6018)):
+            key = f"two-square_{n}_{seed}"
+            path, when = z[key].astype(int), z["when_" + key]
+            a, b, shift, place = lattice(n, path[-1])
+            u, v = np.array([a, 0]), np.array([shift, b])
+            if abs(shift - a) < shift:
+                v = np.array([shift - a, b])
+            turn = np.linalg.inv(np.array([u, v]).T)
+            frac = np.array([turn @ np.array(place[i]) for i in range(n)]) * 2 * np.pi
+            big, small = (frac[:, 0], frac[:, 1]) if a >= b else (frac[:, 1], frac[:, 0])
+            ring = 1 + .46 * np.cos(small)
+            xyz = np.c_[ring * np.cos(big), ring * np.sin(big), .46 * np.sin(small)]
+            goal = {(i, j) for i, row in enumerate(path[-1]) for j in row if i < j}
+            import fast_gas as first
+            begin = first.start(n, 4, seed)
+            level = np.array([1., .5, 0., 1.])
+            odd = first.tables(begin)[1]
+            cost = float(sum(level[odd[i, j]] for i in range(n // 2) for j in begin[i]))
+            steps = []
+            for nb, (sweep, energy) in zip([begin, *path], [(0, cost), *when]):
+                e = [(i, int(j)) for i, row in enumerate(nb) for j in row if i < j]
+                steps.append(dict(t=int(sweep), w=float(energy), e=[[i, j, int((i, j) in goal)] for i, j in e]))
+            out.append(dict(n=n, x=np.round(xyz, 3).tolist(), s=steps))
+    return out
+
+
 def build_dashboard() -> Path:
     progress = _load("assets/progress.json")
     hyps = _load("hypotheses/hypothesis_registry.json").get("hypotheses", [])
@@ -159,6 +219,7 @@ def build_dashboard() -> Path:
         "backbones": backbone_panel(),
         "capacity": capacity_panel(),
         "curvature": curvature_panel(),
+        "closing": closing_panel(),
         "fresh": _load("results/EXP-008s/summary.json")["long"],
         "pulse": _load("results/EXP-008q/paths.json"),
         "factorial": {f"{i:03b}": [row["path"] for row in _load(
@@ -401,6 +462,22 @@ def build_dashboard() -> Path:
     <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session30_technical.md">Inspect the failed prediction</a></p>
   </section>
   <section class="panel explorer">
+    <h3>EXP-017 · Watch a random tangle close into a perfect surface</h3>
+    <p>Every vertex keeps four links. Links are swapped at random, and swaps that give each link exactly two small squares are favored. Nothing in the rule knows about positions. The drawing places each vertex where it ends up in the final torus, so links that are not yet in place cut across.</p>
+    <label>Run <select id="closeRun" onchange="document.getElementById('closeStep').value = 0; renderClosing()"><option value="0">80 vertices, first example</option><option value="1">80 vertices, second example</option><option value="2">64 vertices</option></select></label>
+    <label>Moment <input type="range" min="0" max="10" value="0" id="closeStep" oninput="renderClosing()"></label>
+    <label>Turn <input type="range" min="0" max="360" value="35" id="closeTurn" oninput="renderClosing()"></label>
+    <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+      <svg viewBox="-160 -130 320 260" style="width:min(100%,520px)" id="closeLinks" role="img" aria-label="Network drawn on the final torus"></svg>
+      <div style="flex:1;min-width:240px">
+        <strong id="closeStats" aria-live="polite"></strong>
+        <p><span style="color:#3987e5">■</span> links of the final surface <span style="color:#d95926">■</span> links that will still be swapped</p>
+        <p>Runs reached a surface without a single defect in 24 of 24 cases with 36 vertices, 23 of 24 with 48, 9 of 24 with 64 and 3 of 12 with 80. The rule asks for two squares per link, so being two-dimensional is put in by hand. What the runs find is the closing up.
+        <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session40_technical.md">Evidence and limits</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="panel explorer">
     <h3>EXP-011 and EXP-012 · What does a curvature rule build from a random graph?</h3>
     <p>Links are swapped at random. Swaps that raise curvature are favored, and short loops may touch along one link only. No positions, no grid and no target size are given.</p>
     <label>Conditions <select id="curvKind" onchange="renderCurvature()">
@@ -638,6 +715,24 @@ function renderBackbone() {{
   el('linkStats').textContent = `${{edges.length}} links · largest group ${{sizes[largest]}} / 64`;
 }}
 
+function renderClosing() {{
+  const el = id => document.getElementById(id);
+  const run = DATA.closing[Number(el('closeRun').value || 0)];
+  el('closeStep').max = run.s.length - 1;
+  const step = run.s[Math.min(Number(el('closeStep').value || 0), run.s.length - 1)];
+  const a = Number(el('closeTurn').value || 0) * Math.PI / 180, tilt = 0.95;
+  const p = run.x.map(([x,y,z]) => {{
+    const u = x*Math.cos(a) - y*Math.sin(a), v = x*Math.sin(a) + y*Math.cos(a);
+    return [100*u, -100*(z*Math.sin(tilt) + v*Math.cos(tilt)), v*Math.sin(tilt) - z*Math.cos(tilt)];
+  }});
+  const shade = d => (0.95 - 0.3*(d + 1.4)).toFixed(2);
+  el('closeLinks').innerHTML = step.e.map(([i,j,ok]) => [i,j,ok,(p[i][2]+p[j][2])/2]).sort((q,r) => r[3]-q[3]).map(([i,j,ok,d]) =>
+    `<line x1="${{p[i][0].toFixed(1)}}" y1="${{p[i][1].toFixed(1)}}" x2="${{p[j][0].toFixed(1)}}" y2="${{p[j][1].toFixed(1)}}" stroke="${{ok ? '#3987e5' : '#d95926'}}" stroke-width="1.6" opacity="${{Math.max(.2, shade(d))}}"/>`
+  ).join('') + p.map((q,i) => `<circle cx="${{q[0].toFixed(1)}}" cy="${{q[1].toFixed(1)}}" r="2.6" fill="#e6eefc" opacity="${{Math.max(.3, shade(q[2]))}}"><title>Vertex ${{i}}</title></circle>`).join('');
+  const done = step.e.filter(e => e[2]).length;
+  el('closeStats').textContent = `${{step.t.toLocaleString('en-US')}} sweeps · energy ${{step.w}} · ${{done}} of ${{step.e.length}} links in place`;
+}}
+
 function renderCurvature() {{
   const el = id => document.getElementById(id);
   const kind = el('curvKind').value || 'grid', run = Number(el('curvRun').value || 0);
@@ -860,6 +955,7 @@ function filterHyps(kind, btn) {{
 
 document.getElementById('freshJoint').textContent = DATA.fresh.joint;
 renderPulse();
+renderClosing();
 renderCurvature();
 renderCapacity();
 renderBackbone();

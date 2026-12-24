@@ -18,7 +18,7 @@ const document = {
 };
 document.getElementById("nodes").value = 100;
 document.getElementById("mass").value = 90;
-const defaults = {pulseCase: "0", selection: "L", pairSeed: "0", appear: "5", capArm: "A", capSeed: "0", curvKind: "grid", curvRun: "0"};
+const defaults = {pulseCase: "0", selection: "L", pairSeed: "0", appear: "5", capArm: "A", capSeed: "0", curvKind: "grid", curvRun: "0", closeRun: "0", closeStep: "0", closeTurn: "35"};
 for (const [id, value] of Object.entries(defaults)) document.getElementById(id).value = value;
 const context = {document, window: {}};
 vm.runInNewContext(script, context);
@@ -64,5 +64,17 @@ for (const [kind, size] of Object.entries(pieces)) {
       assert.doesNotMatch((item.innerHTML || "") + (item.textContent || ""), /NaN|undefined/);
     }
   }
+}
+for (let run = 0; run < 3; run++) {
+  document.getElementById("closeRun").value = String(run);
+  let last = 0;
+  for (let step = 0; step < 12; step++) {
+    document.getElementById("closeStep").value = String(step);
+    context.renderClosing();
+    assert.doesNotMatch(document.getElementById("closeLinks").innerHTML + document.getElementById("closeStats").textContent, /NaN|undefined/);
+    const [, done, all] = document.getElementById("closeStats").textContent.match(/(\d+) of (\d+) links in place/);
+    last = done / all;
+  }
+  assert.equal(last, 1, "The last snapshot must be the perfect surface");
 }
 console.log("Dashboard smoke test passed, 20 mass selections, 36 capacity runs, 36 curvature graphs, 6 pulse cases.");

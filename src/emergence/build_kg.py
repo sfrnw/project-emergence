@@ -612,6 +612,7 @@ if __name__ == "__main__":
         ("EXP-014", "Annealing time against large-scale shape"),
         ("EXP-015", "Exact list and weights of zero-action graphs"),
         ("EXP-016", "Width of random flat surfaces and annealing under a two-square rule"),
+        ("EXP-017", "Crystallization of random graphs into perfect closed surfaces"),
         ("EXP-008r", "Factorial intervention on exchanged drives"),
         ("EXP-008q", "Withdrawal of a one-step pulse in a selected network"),
     ]:

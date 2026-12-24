@@ -1,0 +1,32 @@
+{
+  "graphs_rebuilt": 308,
+  "table": {
+    "curvature 48 chain 0": 15,
+    "curvature 48 klein 6": 2,
+    "curvature 48 torus 6": 7,
+    "two-square 36 klein 6": 5,
+    "two-square 36 torus 6": 8,
+    "two-square 36 torus 8": 11,
+    "two-square 48 klein 6": 2,
+    "two-square 48 klein 8": 4,
+    "two-square 48 none 0": 1,
+    "two-square 48 torus 6": 5,
+    "two-square 48 torus 8": 12,
+    "two-square 64 klein 8": 2,
+    "two-square 64 none 0": 15,
+    "two-square 64 torus 8": 6,
+    "two-square 64 torus 10": 1,
+    "two-square 80 none 0": 9,
+    "two-square 80 torus 8": 2,
+    "two-square 80 torus 10": 1
+  },
+  "median": {
+    "48": 236000.0,
+    "64": null
+  },
+  "H064a": true,
+  "H064b": false,
+  "H064c": true,
+  "H064d": true,
+  "H064e": true
+}

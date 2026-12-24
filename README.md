@@ -46,7 +46,7 @@ The question remains open. A learned network can predict its neighbors while spl
 | Stage | Checks | Finding |
 |---|---|---|
 | METRIC | 3/4 | Multi-lag HAC (0/30) & circular shift (1/30) fix noisy HMM nulls; sub-c_T & T_eff bounds mapped. |
-| SPACE | 2/4 | All perfect shapes of the curvature rule are known: flat tori, Klein bottles and thin chains. |
+| SPACE | 2/4 | Random graphs closed into defect-free flat surfaces in 24/24 runs at N=36 and 9/24 at N=64. |
 | LOCALITY | 2/4 | From noisy all-to-all links a stable connected network forms in 22/22 runs. It looks random, not spatial. |
 | TIME | 1/4 | One altered bit changes the echo. Entropy grows in both directions. |
 | OBJECTS | 2/4 | Two detectors agree on 900 placements. Critters retained a pair in 5/9 classes, Life in 0/71. |

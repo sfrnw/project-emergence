@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 39,
-    "experiments": 62,
-    "tests_passed": 198,
+    "sessions": 40,
+    "experiments": 63,
+    "tests_passed": 201,
     "verified_papers": 45,
-    "refuted_hypotheses": 39,
+    "refuted_hypotheses": 40,
     "proved_theorems": 6,
-    "role6_audits": 39,
-    "kg_nodes": 286
+    "role6_audits": 40,
+    "kg_nodes": 292
   },
   "checks": [
     {
@@ -48,8 +48,8 @@
       "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure 1D graph rewriting rules.",
       "level": 2,
       "verdict": "WIDTH BOUND",
-      "note": "All perfect shapes of the curvature rule are known: flat tori, Klein bottles and thin chains.",
-      "status": "The bounded-treewidth proposition stands. EXP-011 to EXP-016 analyzed a published curvature action. Its zero-action graphs of degree four are classified exactly. In the labelled measure chains hold about 45% near N=1,000. With a cost for third squares only flat surfaces remain and most tori are wide. Annealing freezes with defects. Degree and constraints are imposed, so no stage credit is claimed."
+      "note": "Random graphs closed into defect-free flat surfaces in 24/24 runs at N=36 and 9/24 at N=64.",
+      "status": "The bounded-treewidth proposition stands. EXP-011 to EXP-017 analyzed local square rules on degree-four graphs. Zero-action graphs are classified exactly. Under a two-square rule random graphs reached perfect flat tori and Klein bottles, up to 80 vertices. Degree, bipartition and two squares per edge are imposed, so two-dimensionality is an input and the reviewer vetoed stage credit."
     },
     {
       "name": "LOCALITY",

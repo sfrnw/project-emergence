@@ -1,8 +1,10 @@
-# Research state through Session 39
+# Research state through Session 40
 
-24 December 2026 | 62 suites | 198 tests passed | 39 Role 6 reviews | [Dashboard](https://sfrnw.github.io/project-emergence/)
+24 December 2026 | 63 suites | 201 tests passed | 40 Role 6 reviews | [Dashboard](https://sfrnw.github.io/project-emergence/)
 
 The [Week 1 referee report](reports/negative_results/cross_model_audit_astra_week1.md) supersedes previous scientific completion claims. Credited checks by stage are Metric 3, Space 2, Locality 2, Time 1, Objects 2, Scale 2, Reality 0 (`12/28`, with Stage 6 `SCALE` promoted `1/4 -> 2/4` in Session 20 and hard-capped at `2/4` on supplied lattices/complete graphs). The fair-bit pseudometric and the synchronous bounded-treewidth result survive with explicit scope. Formal familywise error control, a directional law, universality and asymptotic scaling claims remain scoped to verified finite-size evidence. H025 and H029 retain finite observations only.
+
+**Session 40.** [EXP-017](reports/daily/2026-12-24_session40_technical.md) H064a, H064c, H064d, H064e [OBSERVED], H064b [REFUTED] (9 of 24, 10 required). Random degree-four graphs held under a local two-square rule closed into defect-free flat tori and Klein bottles in 24 of 24 runs at N=36, 23 of 24 at N=48, 9 of 24 at N=64 and 3 of 12 at N=80. The first shapes do not follow the exact counts. Unfinished runs sit in spheres and projective planes. Two-dimensionality is an input. [Independent review](reports/negative_results/adversarial_review_session40.md) vetoed stage credit.
 
 **Session 39.** [EXP-016](reports/daily/2026-12-24_session39_technical.md) H063a to H063d [OBSERVED], [width law](mathematics/proofs/flat_torus_shape_law.md) [DERIVED]. With a cost for third squares the zero-energy graphs are flat tori and Klein bottles. A random labelled flat torus has width at least c sqrt(N) with probability 1 - 6c^2/pi^2. Annealing froze with defects in 18 of 18 runs. The block-size gate does not separate a damaged sheet from other states. [Independent review](reports/negative_results/adversarial_review_session39.md).
 
