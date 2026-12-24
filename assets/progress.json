@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 29,
-    "experiments": 52,
-    "tests_passed": 142,
+    "sessions": 30,
+    "experiments": 53,
+    "tests_passed": 145,
     "verified_papers": 45,
-    "refuted_hypotheses": 34,
+    "refuted_hypotheses": 35,
     "proved_theorems": 2,
-    "role6_audits": 29,
-    "kg_nodes": 243
+    "role6_audits": 30,
+    "kg_nodes": 246
   },
   "checks": [
     {
@@ -56,8 +56,8 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 2,
       "verdict": "FRONTIER",
-      "note": "Either exchanged drive alone kept one selected switch. The remaining 31 together sped up the return.",
-      "status": "H053a and H053b passed on one network under frozen information. Vertex 47 kept 41 instead of 14 if either exchanged drive was refreshed. New measurements could change the result."
+      "note": "One new observation window preserved the selected pulse contrast in just 1/32 paired trials.",
+      "status": "H054a passed all controls. H054b failed. Both lengths gave 1/32 successes on different streams. These are paired observations on a single selected network. Fixed-measurement certificates remain conditional."
     },
     {
       "name": "TIME",

@@ -78,6 +78,7 @@ def build_dashboard() -> Path:
         "progress": progress,
         "massCurve": mass_curve(),
         "backbones": backbone_panel(),
+        "fresh": _load("results/EXP-008s/summary.json")["long"],
         "pulse": _load("results/EXP-008q/paths.json"),
         "factorial": {f"{i:03b}": [row["path"] for row in _load(
             f"results/EXP-008r/arm_{i:03b}.json")] for i in range(8)},
@@ -309,6 +310,11 @@ def build_dashboard() -> Path:
     All four active pulses were selected for causing the same switch in one network.
     <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session29_technical.md">Evidence and limits</a> ·
     <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/verification/replay_switch.py">Replay six experiments</a></p>
+    <h4>What happens with fresh measurements?</h4>
+    <p>EXP-008s repeated the first pulse and its sham with 3,500 fresh observations each.
+    <strong>Only <span id="freshJoint"></span> of 32 pairs</strong> kept both expected links exclusively.
+    The proof above holds while measurements stay fixed.
+    <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session30_technical.md">Inspect the failed prediction</a></p>
   </section>
   <section class="panel explorer">
     <h3>EXP-008m · Which neighbors stay together?</h3>
@@ -637,6 +643,7 @@ function filterHyps(kind, btn) {{
   ).join("");
 }}
 
+document.getElementById('freshJoint').textContent = DATA.fresh.joint;
 renderPulse();
 renderBackbone();
 renderMass();

@@ -1,8 +1,10 @@
-# Research state through Session 29
+# Research state through Session 30
 
-24 December 2026 | 52 suites | 142 tests passed | 29 Role 6 reviews | [Dashboard](https://sfrnw.github.io/project-emergence/)
+24 December 2026 | 53 suites | 145 tests passed | 30 Role 6 reviews | [Dashboard](https://sfrnw.github.io/project-emergence/)
 
 The [Week 1 referee report](reports/negative_results/cross_model_audit_astra_week1.md) supersedes previous scientific completion claims. Credited checks by stage are Metric 3, Space 2, Locality 2, Time 1, Objects 2, Scale 2, Reality 0 (`12/28`, with Stage 6 `SCALE` promoted `1/4 -> 2/4` in Session 20 and hard-capped at `2/4` on supplied lattices/complete graphs). The fair-bit pseudometric and the synchronous bounded-treewidth result survive with explicit scope. Formal familywise error control, a directional law, universality and asymptotic scaling claims remain scoped to verified finite-size evidence. H025 and H029 retain finite observations only.
+
+**Session 30.** [EXP-008s](reports/daily/2026-12-24_session30_technical.md) H054a [OBSERVED], H054b [REFUTED]. After one fresh observation window only 1/32 long paired histories retained the selected contrast. The fixed-information certificates do not extend to new measurements. [Independent review](reports/negative_results/adversarial_review_session30.md). LOCALITY stays at 2/4.
 
 **Session 29.** [EXP-008r](reports/daily/2026-12-24_session29_technical.md) H053a and H053b [OBSERVED] under fixed information. Either exchanged drive alone kept one selected switch. Updating the other 31 alone advanced the return from step three to step two. [Independent review](reports/negative_results/adversarial_review_session29.md) and [six-suite replay](reports/verification/replay_switch.py). LOCALITY stays at 2/4.
 

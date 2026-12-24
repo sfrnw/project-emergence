@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-24T13:58:45.956090+00:00",
-  "node_count": 243,
-  "edge_count": 108,
+  "generated_utc": "2026-12-24T14:06:35.799851+00:00",
+  "node_count": 246,
+  "edge_count": 112,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1505,6 +1505,18 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H054a",
+      "type": "Hypothesis",
+      "label": "H054a: Frozen controls and rational conversion preserve both masks. Independent sampling and rank checks pass.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H054b",
+      "type": "Hypothesis",
+      "label": "H054b: At least 24 of 32 long paired histories preserve the selected pulse contrast after one update. Only one pair passed.",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -1628,6 +1640,12 @@
       "id": "exp:EXP-008p",
       "type": "Experiment",
       "label": "EXP-008p Exact conditional stability and single-edge interventions",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-008s",
+      "type": "Experiment",
+      "label": "EXP-008s Fresh histories after pulse withdrawal",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -2635,6 +2653,26 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "source": "exp:EXP-008s",
+      "target": "hyp:H054a",
+      "type": "Supports",
+      "evidence": "Frozen controls and rational conversion preserve both masks. Independent sampling and rank checks pass.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008s/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008s",
+      "target": "hyp:H054b",
+      "type": "Contradicts",
+      "evidence": "At least 24 of 32 long paired histories preserve the selected pulse contrast after one update. Only one pair passed.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-008s/summary.json",
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "source": "exp:EXP-008r",
       "target": "hyp:H053a",
       "type": "Supports",
@@ -2714,6 +2752,28 @@
       "evidence": "Selection of the four witnesses on seed 4",
       "source_ref": "experiments/EXP-008q/SPECIFICATION.md",
       "verifier": "reports/verification/check_008q.py",
+      "confidence": 1.0,
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008s",
+      "target": "exp:EXP-008q",
+      "type": "Depends on",
+      "evidence": "Exact first-step states and post-pulse curvature",
+      "source_ref": "experiments/EXP-008s/SPECIFICATION.md",
+      "verifier": "reports/verification/check_008s.py",
+      "confidence": 1.0,
+      "date": "2026-12-24",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-008s",
+      "target": "exp:EXP-008n",
+      "type": "Depends on",
+      "evidence": "Frozen control information array",
+      "source_ref": "experiments/EXP-008s/SPECIFICATION.md",
+      "verifier": "reports/verification/check_008s.py",
       "confidence": 1.0,
       "date": "2026-12-24",
       "epistemic_status": "OBSERVED"
