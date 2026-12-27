@@ -1,8 +1,8 @@
 # Exact Odd-(3,5)-Free Curvature Quantization, Sublattice Magnetization Conservation, and Exact Ricci-Flat 1D Non-Manifolds ($C_m[2K_1]$)
 
-**Status**: `[DERIVED — Proof item 3 patched after EXP-036 Role 6 audit; pending final re-audit in EXP-038]`  
+**Status**: `[DERIVED — Role 6 certified in EXP-038 (reports/negative_results/adversarial_review_exp038.md)]`  
 **Date**: 2026-12-27  
-**Linked Experiments**: `EXP-032` (forensic discovery), `EXP-034` (initial audit), `EXP-036` (2-line Proof item 3 patch), `EXP-038` (final re-audit)
+**Linked Experiments**: `EXP-032` (forensic discovery), `EXP-034` (initial audit), `EXP-036` (2-line Proof item 3 patch), `EXP-038` (final Role 6 certification)
 
 ---
 

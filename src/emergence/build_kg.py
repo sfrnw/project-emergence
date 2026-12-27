@@ -626,6 +626,7 @@ if __name__ == "__main__":
         ("EXP-032", "Single-copy (q=1) AF spin + 6x deep exact LP Ollivier-Ricci flatness & anti-tube discrete Urysohn 1-width diagnostics"),
         ("EXP-034", "Parallel Tempering + exact AF Wolff cluster flips on single-rule spin-Ricci flatness (N=36, 48): 11/12 bipartite, 94.4% flat & K_{2,3} branching traps"),
         ("EXP-036", "Single-rule 2-hop congestion + AF spin + exact LP Ricci crystallization: 12th theorem certified & first 2 exact flat 2D manifolds (T^2 + K^2) crystallized at eta=0"),
+        ("EXP-038", "Gentle 2-hop congestion (eta=0.5) + 260k-step SA-Wolff: 13th theorem certified, prospective 2/8 N=36 flat 2D manifold replication, & cyclic warm-annealing cure crystallizing 3/8 N=48 defect graphs"),
         ("EXP-008r", "Factorial intervention on exchanged drives"),
         ("EXP-008q", "Withdrawal of a one-step pulse in a selected network"),
     ]:
@@ -844,6 +845,32 @@ if __name__ == "__main__":
         "evidence": "Tests 2-hop congestion eta=4 vs eta=0 ablation; eta=0 pure 3-term AF+Ricci+soft-deg4 rule crystallized first 2 exact defect-free closed flat 2D manifolds at N=36 (twisted torus + diagonal-glide Klein bottle) while diagnosing eta=4 cn=3 transition-state blocking.",
         "confidence": 1.0,
         "source_ref": "experiments/EXP-036/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "eq:ricci_flat_quantization_and_k23_nonmanifolds",
+        "type": "Equation",
+        "label": "Exact Odd-(3,5)-Free Curvature Quantization kappa=(M-2)/4, Sublattice Magnetization Conservation |E++|-|E--|=2M, and Exact Ricci-Flat 1D Non-Manifolds C_{2L}[2K_1]",
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "eq:ricci_flat_quantization_and_k23_nonmanifolds",
+        "target": "exp:EXP-038",
+        "type": "Supports",
+        "evidence": "Formally proves odd-(3,5)-free 4-regular curvature quantization, q=1 magnetization conservation lock, and exact Ricci-flat 1D blow-up non-manifolds C_{2L}[2K_1] (bal_cut=8, sharp c=1 split-layer cut=10, lazy-walk return ~ 1/(2*sqrt(pi*t))). Role 6 certified [DERIVED] in EXP-038.",
+        "confidence": 1.0,
+        "source_ref": "mathematics/proofs/ricci_flat_quantization_and_k23_nonmanifolds.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-038",
+        "target": "exp:EXP-036",
+        "type": "Depends on",
+        "evidence": "Tests gentle eta=0.5 2-hop congestion + 260k-step SA-Wolff on fresh seeds; prospectively replicates 2/8 exact N=36 flat 2D manifolds in pure eta=0.0 (s0 K^2 + s3 new twisted torus Cay(Z_2 x Z_18)) while diagnosing premature T=0.34 freezing and demonstrating 3/8 N=48 single-rule crystallization under cyclic warm annealing.",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-038/SPECIFICATION.md",
         "date": TODAY,
         "epistemic_status": "OBSERVED",
     })

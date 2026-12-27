@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-27T21:02:51.110006+00:00",
-  "node_count": 346,
-  "edge_count": 205,
+  "generated_utc": "2026-12-27T21:52:57.529831+00:00",
+  "node_count": 350,
+  "edge_count": 209,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1949,6 +1949,18 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H079a",
+      "type": "Hypothesis",
+      "label": "H079a: Gentle 2-hop congestion (eta=0.50) + 260k-step SA-Wolff with cold polish crystallizes exact defect-free closed flat 2D manifolds at both N=36 (>=4/8) and N=48 (>=2/8). Strictly refuted (0/8 at N=36, 0/8 at N=48; rms=0.082/0.102, 2sq=0.826/0.797, gt2sq=0.113/0.092 despite 16/16 bipartition & 4-connectivity): Role 6 proved premature freezing at T=0.34 (110k dead steps, only 19% budget in T in [0.35,0.90], 50% wasted cold add/del proposals, 28/30 runs strict 1-switch local minima), and demonstrated that 2-cycle cyclic warm annealing (T=0.80->0.08 x2, 2-switch moves) under the EXACT constant eta=0.5 Hamiltonian crystallizes 3/8 archived N=48 defect graphs to exact H=-288.0 flat 2D manifolds. Proof #12 (ricci_flat_quantization_and_k23_nonmanifolds.md) formally certified [DERIVED] (proved_theorems: 12->13).",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H079b",
+      "type": "Hypothesis",
+      "label": "H079b: Non-pinched 2D spatial geometry (r3c_bip >= 1.11/1.14, d_s_loc_15 >= 1.68, rw >= 5.5) and prospective eta=0.0 crystallization replication on fresh seeds [38038, 73] (N=36, 48). Passed 16/16 4-connectivity (min_bal=12/10), growing mean_dist (2.982->3.399), N=48 d_s_loc_15=1.801 & rw=6.00 (8/8 runs at 6), AND prospective eta=0.0 replication of 2/8 exact N=36 flat 2D manifolds (s0 diagonal-glide K^2 + s3 new non-cyclic twisted torus Cay(Z_2 x Z_18, {+-(1,4),+-(0,1)})), but strictly refuted on r3c_bip (1.091/1.131 < 1.11/1.14).",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2219,6 +2231,12 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "exp:EXP-038",
+      "type": "Experiment",
+      "label": "EXP-038 Gentle 2-hop congestion (eta=0.5) + 260k-step SA-Wolff: 13th theorem certified, prospective 2/8 N=36 flat 2D manifold replication, & cyclic warm-annealing cure crystallizing 3/8 N=48 defect graphs",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008r",
       "type": "Experiment",
       "label": "EXP-008r Factorial intervention on exchanged drives",
@@ -2258,6 +2276,12 @@
       "id": "eq:cn2_ricci_flat_surface_theorem",
       "type": "Equation",
       "label": "Theorem 1: Exact Equivalence of Zero-Defect Ground States (AF Spins + Exact LP Ricci Flatness + 2-Hop Congestion, 2*lam>|J|) to Closed Flat Euclidean 2-Manifolds (T^2 / K^2)",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "eq:ricci_flat_quantization_and_k23_nonmanifolds",
+      "type": "Equation",
+      "label": "Exact Odd-(3,5)-Free Curvature Quantization kappa=(M-2)/4, Sublattice Magnetization Conservation |E++|-|E--|=2M, and Exact Ricci-Flat 1D Non-Manifolds C_{2L}[2K_1]",
       "epistemic_status": "DERIVED"
     }
   ],
@@ -3993,6 +4017,26 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "source": "exp:EXP-038",
+      "target": "hyp:H079a",
+      "type": "Contradicts",
+      "evidence": "Gentle 2-hop congestion (eta=0.50) + 260k-step SA-Wolff with cold polish crystallizes exact defect-free closed flat 2D manifolds at both N=36 (>=4/8) and N=48 (>=2/8). Strictly refuted (0/8 at N=36, 0/8 at N=48; rms=0.082/0.102, 2sq=0.826/0.797, gt2sq=0.113/0.092 despite 16/16 bipartition & 4-connectivity): Role 6 proved premature freezing at T=0.34 (110k dead steps, only 19% budget in T in [0.35,0.90], 50% wasted cold add/del proposals, 28/30 runs strict 1-switch local minima), and demonstrated that 2-cycle cyclic warm annealing (T=0.80->0.08 x2, 2-switch moves) under the EXACT constant eta=0.5 Hamiltonian crystallizes 3/8 archived N=48 defect graphs to exact H=-288.0 flat 2D manifolds. Proof #12 (ricci_flat_quantization_and_k23_nonmanifolds.md) formally certified [DERIVED] (proved_theorems: 12->13).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-038/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-038",
+      "target": "hyp:H079b",
+      "type": "Contradicts",
+      "evidence": "Non-pinched 2D spatial geometry (r3c_bip >= 1.11/1.14, d_s_loc_15 >= 1.68, rw >= 5.5) and prospective eta=0.0 crystallization replication on fresh seeds [38038, 73] (N=36, 48). Passed 16/16 4-connectivity (min_bal=12/10), growing mean_dist (2.982->3.399), N=48 d_s_loc_15=1.801 & rw=6.00 (8/8 runs at 6), AND prospective eta=0.0 replication of 2/8 exact N=36 flat 2D manifolds (s0 diagonal-glide K^2 + s3 new non-cyclic twisted torus Cay(Z_2 x Z_18, {+-(1,4),+-(0,1)})), but strictly refuted on r3c_bip (1.091/1.131 < 1.11/1.14).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-038/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "source": "exp:EXP-008r",
       "target": "hyp:H053a",
       "type": "Supports",
@@ -4321,6 +4365,26 @@
       "evidence": "Tests 2-hop congestion eta=4 vs eta=0 ablation; eta=0 pure 3-term AF+Ricci+soft-deg4 rule crystallized first 2 exact defect-free closed flat 2D manifolds at N=36 (twisted torus + diagonal-glide Klein bottle) while diagnosing eta=4 cn=3 transition-state blocking.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-036/SPECIFICATION.md",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "eq:ricci_flat_quantization_and_k23_nonmanifolds",
+      "target": "exp:EXP-038",
+      "type": "Supports",
+      "evidence": "Formally proves odd-(3,5)-free 4-regular curvature quantization, q=1 magnetization conservation lock, and exact Ricci-flat 1D blow-up non-manifolds C_{2L}[2K_1] (bal_cut=8, sharp c=1 split-layer cut=10, lazy-walk return ~ 1/(2*sqrt(pi*t))). Role 6 certified [DERIVED] in EXP-038.",
+      "confidence": 1.0,
+      "source_ref": "mathematics/proofs/ricci_flat_quantization_and_k23_nonmanifolds.md",
+      "date": "2026-12-27",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "exp:EXP-038",
+      "target": "exp:EXP-036",
+      "type": "Depends on",
+      "evidence": "Tests gentle eta=0.5 2-hop congestion + 260k-step SA-Wolff on fresh seeds; prospectively replicates 2/8 exact N=36 flat 2D manifolds in pure eta=0.0 (s0 K^2 + s3 new twisted torus Cay(Z_2 x Z_18)) while diagnosing premature T=0.34 freezing and demonstrating 3/8 N=48 single-rule crystallization under cyclic warm annealing.",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-038/SPECIFICATION.md",
       "date": "2026-12-27",
       "epistemic_status": "OBSERVED"
     }

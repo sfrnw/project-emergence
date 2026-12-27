@@ -77,6 +77,8 @@ def main() -> None:
                     va="bottom",
                     fontsize=7.8,
                     color="#0f172a",
+                    zorder=6,
+                    bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.88, "pad": 0.8},
                 )
         line_handles = []
         if ref_lines:

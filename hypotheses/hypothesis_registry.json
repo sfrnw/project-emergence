@@ -2019,6 +2019,31 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H079a",
+      "title": "Gentle 2-hop congestion (eta=0.50) + 260k-step SA-Wolff with cold polish crystallizes exact defect-free closed flat 2D manifolds at both N=36 (>=4/8) and N=48 (>=2/8). Strictly refuted (0/8 at N=36, 0/8 at N=48; rms=0.082/0.102, 2sq=0.826/0.797, gt2sq=0.113/0.092 despite 16/16 bipartition & 4-connectivity): Role 6 proved premature freezing at T=0.34 (110k dead steps, only 19% budget in T in [0.35,0.90], 50% wasted cold add/del proposals, 28/30 runs strict 1-switch local minima), and demonstrated that 2-cycle cyclic warm annealing (T=0.80->0.08 x2, 2-switch moves) under the EXACT constant eta=0.5 Hamiltonian crystallizes 3/8 archived N=48 defect graphs to exact H=-288.0 flat 2D manifolds. Proof #12 (ricci_flat_quantization_and_k23_nonmanifolds.md) formally certified [DERIVED] (proved_theorems: 12->13).",
+      "experiment": "EXP-038",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H079b",
+      "title": "Non-pinched 2D spatial geometry (r3c_bip >= 1.11/1.14, d_s_loc_15 >= 1.68, rw >= 5.5) and prospective eta=0.0 crystallization replication on fresh seeds [38038, 73] (N=36, 48). Passed 16/16 4-connectivity (min_bal=12/10), growing mean_dist (2.982->3.399), N=48 d_s_loc_15=1.801 & rw=6.00 (8/8 runs at 6), AND prospective eta=0.0 replication of 2/8 exact N=36 flat 2D manifolds (s0 diagonal-glide K^2 + s3 new non-cyclic twisted torus Cay(Z_2 x Z_18, {+-(1,4),+-(0,1)})), but strictly refuted on r3c_bip (1.091/1.131 < 1.11/1.14).",
+      "experiment": "EXP-038",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }
