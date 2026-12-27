@@ -1,6 +1,6 @@
 # Universal Clique and Biclique Fragmentation of Pure Co-Evolving Spin-Graph Hamiltonians
 
-**Status**: `[DERIVED]` (To be independently audited by Role 6 alongside `EXP-024`)  
+**Status**: `[DERIVED]` (Independently audited and certified by Role 6 in `reports/negative_results/adversarial_review_exp024.md`, 2026-12-27)  
 **Date**: 2026-12-27  
 **Linked Experiment**: `EXP-024` (`H072a`–`H072c`, Stage 3 `LOCALITY` & Stage 7 `REALITY`)  
 **Literature Context**: Extends the co-evolving spin-network statistical mechanics of Raducha, Wiliński & Gubiec (`arXiv:1707.09495v3`) and the Quantum Graphity degeneracy analysis of Spector & Schwartz (`arXiv:1808.05632v1`) with an exact asymptotic uniqueness theorem for both ferromagnetic and antiferromagnetic pairwise couplings.
@@ -22,7 +22,7 @@ Let $c(G)$ be the number of connected components of $G$, $N_\triangle(G)$ the nu
 **Proposition 1.** *Let $d_0 \ge 2$, $q \ge 1$, and suppose $(d_0 + 1) \mid N$. For $J > 0$, both the high-temperature asymptotic expansion ($\beta J \to 0^+$) and the low-temperature limit ($\beta J \to \infty$) of $W^{(q)}(G; \beta J)$ over $\mathcal{G}_{N, d_0}$ are **uniquely maximized** (up to vertex relabeling) by the disjoint union of $N / (d_0 + 1)$ complete cliques $K_{d_0 + 1}$.*
 
 **Proof.**
-1. *Low-temperature limit ($\beta J \to \infty$)*: For each spin copy $\alpha$, every edge contributes $+J$ if its endpoints agree and $-J$ if they disagree. Minimum energy $-J M$ is achieved if and only if $S^{(\alpha)}$ is constant on every connected component of $G$, yielding exact degeneracy $2^{c(G)}$ per copy and energy gap $\ge 2 J$ to all excited states. Therefore
+1. *Low-temperature limit ($\beta J \to \infty$)*: For each spin copy $\alpha$, every edge contributes $-J$ to $H^{(q)}$ if its endpoints agree and $+J$ if they disagree. Minimum energy $-J M$ is achieved if and only if $S^{(\alpha)}$ is constant on every connected component of $G$, yielding exact degeneracy $2^{c(G)}$ per copy and energy gap $\ge 2 J$ to all excited states. Therefore
    $$W^{(q)}(G; \beta J) = 2^{q c(G)} e^{q \beta J M}\big(1 + O(e^{-2\beta J})\big).$$
    In any simple $d_0$-regular graph, every connected component contains at least $d_0 + 1$ vertices (a vertex plus its $d_0$ distinct neighbors), with equality if and only if the component is isomorphic to $K_{d_0 + 1}$. Hence $c(G) \le N / (d_0 + 1)$, with unique equality iff $G \cong \frac{N}{d_0 + 1} K_{d_0 + 1}$. Thus for all sufficiently large $\beta J$, disjoint $K_{d_0 + 1}$ cliques uniquely maximize $W^{(q)}(G; \beta J)$.
 2. *High-temperature expansion ($\beta J \to 0^+$)*: By the exact Van der Waerden identity ($\exp(\beta J S_i S_j) = \cosh(\beta J)(1 + t S_i S_j)$ with $t := \tanh(\beta J) > 0$), noting that the only non-empty simple even-degree subgraphs with $|F| \le 4$ edges are triangles ($|F| = 3$) and simple 4-cycles ($|F| = 4$),
@@ -47,9 +47,9 @@ Let $c(G)$ be the number of connected components of $G$, $N_\triangle(G)$ the nu
 
 ---
 
-## 4. Scope & Physical Corollary
+## 4. Scope, Entropy Boundary & Physical Corollary
 
-Propositions 1 and 2 establish an exact structural obstruction for pure co-evolving spin-graph Hamiltonians on regular graphs:
-- **Ferromagnetic coupling ($J > 0$)** drives $K_{d_0 + 1}$ clique fragmentation in both temperature limits.
-- **Antiferromagnetic coupling ($J < 0$)** spontaneously derives exact bipartiteness (eliminating an imposed input of `EXP-017`), yet still drives $K_{d_0, d_0}$ biclique fragmentation in both temperature limits.
-- Consequently, **extended connected spatial geometry cannot emerge from pure pairwise spin-graph co-evolution alone**: a non-Ising anti-condensation mechanism (such as a local common-neighbor congestion penalty $\mathrm{cn}(i, j) \le 2$ tested in `EXP-024`, or non-equilibrium/topological constraints) is mathematically necessary to prevent clique/biclique collapse.
+Propositions 1 and 2 establish an exact structural obstruction for the **individual labelled-graph weight** $W^{(q)}(G; \beta J)$ (maximum a posteriori mode, or canonical ensemble equilibrium when $q = \Omega(\ln N)$) of pure co-evolving spin-graph Hamiltonians on regular graphs:
+- **Ferromagnetic coupling ($J > 0$)** uniquely maximizes $W^{(q)}(G; \beta J)$ on disjoint $K_{d_0 + 1}$ cliques in both temperature limits.
+- **Antiferromagnetic coupling ($J < 0$)** spontaneously derives exact bipartiteness (eliminating an imposed input of `EXP-017`), yet uniquely maximizes $W^{(q)}(G; \beta J)$ on disjoint $K_{d_0, d_0}$ bicliques in both temperature limits.
+- **Fixed-$q$ Canonical Entropy Boundary (empirically confirmed in `EXP-024`)**: In the canonical graph ensemble at fixed $q = O(1)$, the combinatorial multiplicity of connected $d_0$-regular expanders exceeds disjoint cliques/bicliques by $\Delta S = \Theta(N \ln N)$ nats (for $d_0 = 4$ at $N = 40, 64$, requiring $q^* \gtrsim 28\text{--}40$ even at $T \to 0$). Thus pure fixed-$q$ spin-graph co-evolution exhibits a double obstruction to emergent spatial geometry: at fixed $q = O(1)$ it remains trapped in random (bipartite) expanders after single-domain spin freezing, while at $q = \Omega(\ln N)$ it fragments into $O(1)$-size cliques or bicliques. Consequently, **extended connected spatial geometry cannot emerge from pure pairwise spin-graph co-evolution alone**; a non-Ising anti-condensation or spatially diverse multi-component mechanism is mathematically required.

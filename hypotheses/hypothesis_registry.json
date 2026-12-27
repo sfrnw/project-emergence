@@ -1811,6 +1811,42 @@
         "RQ06",
         "RQ15"
       ]
+    },
+    {
+      "id": "H072a",
+      "title": "Ferromagnetic co-evolving spin-graph clique collapse (q=4, J=+0.6, lam=2.5, k=0, N=40, 64). Strictly refuted (lcc=1.000, tri/N=0.144/0.102, frust=0.0000): combinatorial graph entropy (~115-217 nats, requiring q*>28-32) and single-domain spin freezing trap finite-q dynamics in connected random expanders, while exact MAP/large-q K_{d0+1} maximization theorem was independently certified [DERIVED].",
+      "experiment": "EXP-024",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H072b",
+      "title": "Antiferromagnetic spontaneous bipartition + biclique fragmentation (q=4, J=-0.6, lam=2.5, k=0, N=40, 64). Passed g2 spontaneous bipartition 100% (24/24 strictly bipartite, tri/N=0.000, frust=0.0000 with zero hard constraints), but strictly refuted on g3 biclique collapse (lcc=1.000, sq/N=0.648/0.379 matching random bipartite rewires) due to fixed-q entropy barrier (~86-172 nats, q*>35-40) and single-domain Neel blindness; exact MAP/large-q K_{d0,d0} theorem certified [DERIVED].",
+      "experiment": "EXP-024",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H072c",
+      "title": "Open discovery test of local common-neighbor congestion (cn<=2, k=1.5) inside single-rule antiferromagnetic spin-graph co-evolution (N=40, 64). Achieved 24/24 strictly bipartite connected graphs (tri/N=0.000, lcc=1.000, frust=0.0000) with suppressed cn>2 pairs (0.08/run), but strictly refuted on g4/g5 spatial extension (dist_ratio=1.024/1.030 vs unconstrained rewires and 0.989/0.994 vs matched bipartite rewires).",
+      "experiment": "EXP-024",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ15"
+      ]
     }
   ]
 }

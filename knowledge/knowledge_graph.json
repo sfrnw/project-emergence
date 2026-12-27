@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-27T13:54:47.665807+00:00",
-  "node_count": 318,
-  "edge_count": 177,
+  "generated_utc": "2026-12-27T14:15:32.314608+00:00",
+  "node_count": 323,
+  "edge_count": 182,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1847,6 +1847,24 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H072a",
+      "type": "Hypothesis",
+      "label": "H072a: Ferromagnetic co-evolving spin-graph clique collapse (q=4, J=+0.6, lam=2.5, k=0, N=40, 64). Strictly refuted (lcc=1.000, tri/N=0.144/0.102, frust=0.0000): combinatorial graph entropy (~115-217 nats, requiring q*>28-32) and single-domain spin freezing trap finite-q dynamics in connected random expanders, while exact MAP/large-q K_{d0+1} maximization theorem was independently certified [DERIVED].",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H072b",
+      "type": "Hypothesis",
+      "label": "H072b: Antiferromagnetic spontaneous bipartition + biclique fragmentation (q=4, J=-0.6, lam=2.5, k=0, N=40, 64). Passed g2 spontaneous bipartition 100% (24/24 strictly bipartite, tri/N=0.000, frust=0.0000 with zero hard constraints), but strictly refuted on g3 biclique collapse (lcc=1.000, sq/N=0.648/0.379 matching random bipartite rewires) due to fixed-q entropy barrier (~86-172 nats, q*>35-40) and single-domain Neel blindness; exact MAP/large-q K_{d0,d0} theorem certified [DERIVED].",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H072c",
+      "type": "Hypothesis",
+      "label": "H072c: Open discovery test of local common-neighbor congestion (cn<=2, k=1.5) inside single-rule antiferromagnetic spin-graph co-evolution (N=40, 64). Achieved 24/24 strictly bipartite connected graphs (tri/N=0.000, lcc=1.000, frust=0.0000) with suppressed cn>2 pairs (0.08/run), but strictly refuted on g4/g5 spatial extension (dist_ratio=1.024/1.030 vs unconstrained rewires and 0.989/0.994 vs matched bipartite rewires).",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2075,6 +2093,12 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "exp:EXP-024",
+      "type": "Experiment",
+      "label": "EXP-024 Single-rule co-evolving spin-graph Hamiltonians: spontaneous bipartition, fixed-q entropy arrest, and local cn<=2 test",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008r",
       "type": "Experiment",
       "label": "EXP-008r Factorial intervention on exchanged drives",
@@ -2090,6 +2114,12 @@
       "id": "eq:margolus_gas_line_invariants",
       "type": "Equation",
       "label": "Exact L Non-Trivial Diagonal Line Momenta & Cartesian-Envelope Invariant Theorem for Margolus Elastic Block Gas",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "eq:coevolving_spin_graph_fragmentation",
+      "type": "Equation",
+      "label": "Universal Clique (K_{d0+1}) & Biclique (K_{d0,d0}) Fragmentation Theorem for Pure Co-Evolving Spin-Graph Weights W^(q)(G; beta J)",
       "epistemic_status": "DERIVED"
     }
   ],
@@ -3655,6 +3685,36 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "source": "exp:EXP-024",
+      "target": "hyp:H072a",
+      "type": "Contradicts",
+      "evidence": "Ferromagnetic co-evolving spin-graph clique collapse (q=4, J=+0.6, lam=2.5, k=0, N=40, 64). Strictly refuted (lcc=1.000, tri/N=0.144/0.102, frust=0.0000): combinatorial graph entropy (~115-217 nats, requiring q*>28-32) and single-domain spin freezing trap finite-q dynamics in connected random expanders, while exact MAP/large-q K_{d0+1} maximization theorem was independently certified [DERIVED].",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-024/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-024",
+      "target": "hyp:H072b",
+      "type": "Contradicts",
+      "evidence": "Antiferromagnetic spontaneous bipartition + biclique fragmentation (q=4, J=-0.6, lam=2.5, k=0, N=40, 64). Passed g2 spontaneous bipartition 100% (24/24 strictly bipartite, tri/N=0.000, frust=0.0000 with zero hard constraints), but strictly refuted on g3 biclique collapse (lcc=1.000, sq/N=0.648/0.379 matching random bipartite rewires) due to fixed-q entropy barrier (~86-172 nats, q*>35-40) and single-domain Neel blindness; exact MAP/large-q K_{d0,d0} theorem certified [DERIVED].",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-024/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-024",
+      "target": "hyp:H072c",
+      "type": "Contradicts",
+      "evidence": "Open discovery test of local common-neighbor congestion (cn<=2, k=1.5) inside single-rule antiferromagnetic spin-graph co-evolution (N=40, 64). Achieved 24/24 strictly bipartite connected graphs (tri/N=0.000, lcc=1.000, frust=0.0000) with suppressed cn>2 pairs (0.08/run), but strictly refuted on g4/g5 spatial extension (dist_ratio=1.024/1.030 vs unconstrained rewires and 0.989/0.994 vs matched bipartite rewires).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-024/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "source": "exp:EXP-008r",
       "target": "hyp:H053a",
       "type": "Supports",
@@ -3873,6 +3933,26 @@
       "evidence": "Fixes un-permutation indexing bug and confirms H071b double critical crossover on fresh seeds [22023, 46].",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-022b/SPECIFICATION.md",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "eq:coevolving_spin_graph_fragmentation",
+      "target": "exp:EXP-024",
+      "type": "Supports",
+      "evidence": "Establishes exact MAP/large-q clique and biclique maximization while EXP-024 empirically maps the fixed-q=4 combinatorial entropy barrier and 100% spontaneous antiferromagnetic bipartition.",
+      "confidence": 1.0,
+      "source_ref": "mathematics/proofs/coevolving_spin_graph_fragmentation.md",
+      "date": "2026-12-27",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "exp:EXP-024",
+      "target": "exp:EXP-022b",
+      "type": "Depends on",
+      "evidence": "Replaces frozen EXP-017 substrates with one single co-evolving spin-graph Hamiltonian without hard degree-4, bipartition, or square rules.",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-024/SPECIFICATION.md",
       "date": "2026-12-27",
       "epistemic_status": "OBSERVED"
     }

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -24,12 +25,25 @@ def main() -> None:
         ("null_topo_only", "Null Topo\n(J=0, k=0)", "#64748b"),
     ]
 
-    fig, axes = plt.subplots(2, 2, figsize=(13.5, 9.5), dpi=160)
+    fig, axes = plt.subplots(2, 2, figsize=(13.8, 9.6), dpi=160)
     fig.patch.set_facecolor("#ffffff")
     x = np.arange(len(arm_order))
     w = 0.34
 
-    def _plot_bars(ax, metric: str, title: str, ylabel: str, ref_lines: list[tuple[float, str, str]] | None = None):
+    size_handles = [
+        Patch(facecolor="#94a3b8", edgecolor="#1e293b", alpha=0.92, label="N = 40"),
+        Patch(facecolor="#94a3b8", edgecolor="#1e293b", alpha=0.65, hatch="//", label="N = 64"),
+    ]
+
+    def _plot_bars(
+        ax,
+        metric: str,
+        title: str,
+        ylabel: str,
+        ref_lines: list[tuple[float, str, str]] | None = None,
+        ylim_top: float | None = None,
+    ):
+        all_tops = []
         for idx_n, (n_str, offset, alpha, hatch) in enumerate([("40", -w / 2, 0.92, ""), ("64", +w / 2, 0.65, "//")]):
             means, yerr_lo, yerr_hi, cols = [], [], [], []
             for arm_id, _, col in arm_order:
@@ -51,21 +65,24 @@ def main() -> None:
                 yerr=[yerr_lo, yerr_hi],
                 capsize=3,
                 error_kw={"elinewidth": 1.1, "ecolor": "#0f172a"},
-                label=f"N = {n_str}" if idx_n in (0, 1) else None,
             )
-            for b, m in zip(bars, means):
+            for b, m, eh in zip(bars, means, yerr_hi):
+                top_y = m + eh
+                all_tops.append(top_y)
                 ax.text(
                     b.get_x() + b.get_width() / 2,
-                    m + (max(means) * 0.045 + 0.02),
+                    top_y + 0.025 * (ylim_top if ylim_top else max(1.0, max(means))),
                     f"{m:.2f}",
                     ha="center",
                     va="bottom",
-                    fontsize=7.5,
+                    fontsize=7.6,
                     color="#0f172a",
                 )
+        line_handles = []
         if ref_lines:
             for yv, lab, lcol in ref_lines:
-                ax.axhline(yv, color=lcol, linestyle="--", linewidth=1.1, alpha=0.85, label=lab)
+                h_line = ax.axhline(yv, color=lcol, linestyle="--", linewidth=1.15, alpha=0.85, label=lab)
+                line_handles.append(h_line)
         ax.set_xticks(x)
         ax.set_xticklabels([lbl for _, lbl, _ in arm_order], fontsize=8.5)
         ax.set_title(title, fontsize=11, fontweight="bold", pad=8)
@@ -73,37 +90,45 @@ def main() -> None:
         ax.grid(axis="y", alpha=0.25)
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
-        ymin, ymax = ax.get_ylim()
-        ax.set_ylim(0, ymax * 1.18)
+        if ylim_top is not None:
+            ax.set_ylim(0, ylim_top)
+        else:
+            _, ymax = ax.get_ylim()
+            ax.set_ylim(0, ymax * 1.25)
+        return line_handles + size_handles
 
     # Panel A: Triangles per vertex + bipartite counts
     ax = axes[0, 0]
-    _plot_bars(
+    handles_a = _plot_bars(
         ax,
         "triangles_per_n",
         "A. Spontaneous Triangle Suppression & Bipartition",
         "Triangles / N (mean, 95% CI)",
         [(0.80, "H072a ferro floor (0.80)", "#dc2626")],
+        ylim_top=1.12,
     )
-    bip_txt = "Strictly bipartite (N=40 / N=64):\n" + " | ".join(
-        f"{lbl.splitlines()[0]}: {s['arms'][aid]['40']['bipartite_count']}/12, {s['arms'][aid]['64']['bipartite_count']}/12"
-        for aid, lbl, _ in arm_order
+    bip_txt = (
+        "Strictly bipartite (N=40 / N=64):\n"
+        f"Ferro: {s['arms']['ferro_soft_deg']['40']['bipartite_count']}/12, {s['arms']['ferro_soft_deg']['64']['bipartite_count']}/12  |  "
+        f"Antiferro: {s['arms']['antiferro_soft_deg']['40']['bipartite_count']}/12, {s['arms']['antiferro_soft_deg']['64']['bipartite_count']}/12\n"
+        f"Antiferro+cn<=2: {s['arms']['antiferro_cn2_soft_deg']['40']['bipartite_count']}/12, {s['arms']['antiferro_cn2_soft_deg']['64']['bipartite_count']}/12  |  "
+        f"Null: {s['arms']['null_topo_only']['40']['bipartite_count']}/12, {s['arms']['null_topo_only']['64']['bipartite_count']}/12"
     )
     ax.text(
         0.02,
-        0.96,
+        0.65,
         bip_txt,
         transform=ax.transAxes,
         va="top",
         ha="left",
-        fontsize=7.3,
-        bbox={"boxstyle": "round,pad=0.3", "facecolor": "#f8fafc", "edgecolor": "#cbd5e1"},
+        fontsize=7.6,
+        bbox={"boxstyle": "round,pad=0.35", "facecolor": "#f8fafc", "edgecolor": "#cbd5e1"},
     )
-    ax.legend(loc="upper right", fontsize=8, frameon=True)
+    ax.legend(handles=handles_a, loc="upper right", fontsize=8, frameon=True, ncol=1)
 
     # Panel B: Squares per vertex (biclique condensation vs suppression)
     ax = axes[0, 1]
-    _plot_bars(
+    handles_b = _plot_bars(
         ax,
         "squares_per_n",
         "B. 4-Cycle (Square) Condensation vs cn<=2 Regulation",
@@ -112,12 +137,13 @@ def main() -> None:
             (2.00, "H072b biclique floor (2.00)", "#d97706"),
             (1.00, "2D flat torus ref (1.00)", "#059669"),
         ],
+        ylim_top=2.55,
     )
-    ax.legend(loc="upper right", fontsize=8, frameon=True)
+    ax.legend(handles=handles_b, loc="upper right", fontsize=8, frameon=True)
 
     # Panel C: Connectivity (LCC fraction)
     ax = axes[1, 0]
-    _plot_bars(
+    handles_c = _plot_bars(
         ax,
         "lcc_frac",
         "C. Global Connectivity (Largest Connected Component)",
@@ -126,13 +152,13 @@ def main() -> None:
             (0.90, "H072c connected floor (0.90)", "#059669"),
             (0.45, "H072a ferro collapse ceiling (0.45)", "#dc2626"),
         ],
+        ylim_top=1.22,
     )
-    ax.set_ylim(0, 1.24)
-    ax.legend(loc="lower right", fontsize=8, frameon=True)
+    ax.legend(handles=handles_c, loc="lower right", fontsize=8, frameon=True)
 
     # Panel D: Emergent Spatial Distance Ratio vs Degree-Matched Rewires
     ax = axes[1, 1]
-    _plot_bars(
+    handles_d = _plot_bars(
         ax,
         "dist_ratio_vs_rewired",
         "D. Emergent Spatial Extension vs Degree-Matched Rewires",
@@ -141,8 +167,9 @@ def main() -> None:
             (1.15, "H072c spatial extension floor (1.15)", "#059669"),
             (1.00, "Random expander baseline (1.00)", "#475569"),
         ],
+        ylim_top=1.52,
     )
-    ax.legend(loc="upper right", fontsize=8, frameon=True)
+    ax.legend(handles=handles_d, loc="upper right", fontsize=8, frameon=True, ncol=2)
 
     h = s["hypotheses"]
     fig.suptitle(
