@@ -1,0 +1,1275 @@
+"""EXP-030: Single-Rule Co-Evolving Antiferromagnetic Spins + Exact LP Ollivier-Ricci Flatness.
+
+Combines spontaneous antiferromagnetic bipartition (EXP-024) with exact integer-MCF
+1-Wasserstein Ollivier-Ricci flatness (EXP-028) inside ONE coordinate-free soft-degree
+Hamiltonian on connected simple graphs (ZERO hard degree-4, ZERO hard bipartition,
+ZERO explicit square counting, ZERO coordinates):
+
+    H(S, G) = -J sum_{alpha=1}^4 sum_{i<j} A_ij S_i^(alpha) S_j^(alpha)
+              + gamma sum_{e in E} kappa_OR(e)^2
+              + lam sum_i (d_i - 4)^2
+
+Uses exact incremental local Ollivier-Ricci updates (touching only edges incident to
+the closed 1-neighborhood of toggled vertices, mathematically bit-exact) inside a
+pointwise-detailed-balance connected Metropolis-Hastings + spin heat-bath Numba engine.
+
+Pre-registered in experiments/EXP-030/SPECIFICATION.md (commit 0012d57).
+Fresh disjoint seed stream: np.random.SeedSequence([30030, 59]).
+"""
+
+from __future__ import annotations
+
+from concurrent.futures import ProcessPoolExecutor
+import json
+import math
+import os
+import sys
+import time
+from pathlib import Path
+
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("NUMEXPR_NUM_THREADS", "1")
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+
+import networkx as nx
+import numpy as np
+import pandas as pd
+from numba import njit
+
+from emergence.compute import full_speed
+from emergence.layout3d import packed, positions
+
+OUT_DIR = ROOT / "results" / "EXP-030"
+
+Q_SPINS = 4
+N_LIST = (48, 64)
+N_SEEDS = 8
+N_STAGES = 12
+STEPS_PER_STAGE = 1000
+T_START = 2.50
+T_END = 0.08
+BOOT_REPS = 2000
+
+ARMS: list[tuple[str, float, float, float]] = [
+    ("af_ricci_flat", -0.60, 24.0, 6.0),
+    ("pure_ricci_flat", 0.00, 24.0, 6.0),
+    ("af_only_null", -0.60, 0.0, 6.0),
+    ("deg4_null", 0.00, 0.0, 6.0),
+]
+
+
+@njit(cache=False)
+def _rng_next(state: np.uint64) -> tuple[np.uint64, np.uint64]:
+    state ^= state >> np.uint64(12)
+    state ^= state << np.uint64(25)
+    state ^= state >> np.uint64(27)
+    r = state * np.uint64(2685821657736338717)
+    return state, r
+
+
+@njit(cache=False)
+def _rng_u01(state: np.uint64) -> tuple[np.uint64, float]:
+    state, r = _rng_next(state)
+    u = float(r >> np.uint64(11)) * (1.0 / 9007199254740992.0)
+    return state, u
+
+
+@njit(cache=False)
+def _is_connected_numba(A: np.ndarray) -> bool:
+    n = A.shape[0]
+    visited = np.zeros(n, dtype=np.int8)
+    queue = np.empty(n, dtype=np.int32)
+    visited[0] = 1
+    queue[0] = 0
+    head = 0
+    tail = 1
+    while head < tail:
+        u = queue[head]
+        head += 1
+        for v in range(n):
+            if A[u, v] != 0 and visited[v] == 0:
+                visited[v] = 1
+                queue[tail] = v
+                tail += 1
+    return tail == n
+
+
+@njit(cache=False)
+def _list_non_bridges_numba(A: np.ndarray) -> tuple[np.ndarray, np.ndarray, int]:
+    n = A.shape[0]
+    max_e = n * (n - 1) // 2
+    nb_u = np.empty(max_e, dtype=np.int32)
+    nb_v = np.empty(max_e, dtype=np.int32)
+
+    disc = np.full(n, -1, dtype=np.int32)
+    low = np.zeros(n, dtype=np.int32)
+    parent = np.full(n, -1, dtype=np.int32)
+    is_bridge = np.zeros((n, n), dtype=np.int8)
+
+    stk_node = np.empty(n + 2, dtype=np.int32)
+    stk_next = np.empty(n + 2, dtype=np.int32)
+    timer = 0
+
+    for root in range(n):
+        if disc[root] != -1:
+            continue
+        top = 0
+        stk_node[0] = root
+        stk_next[0] = 0
+        disc[root] = timer
+        low[root] = timer
+        timer += 1
+
+        while top >= 0:
+            u = stk_node[top]
+            v = stk_next[top]
+            found = False
+            while v < n:
+                if A[u, v] != 0:
+                    stk_next[top] = v + 1
+                    if disc[v] == -1:
+                        parent[v] = u
+                        disc[v] = timer
+                        low[v] = timer
+                        timer += 1
+                        top += 1
+                        stk_node[top] = v
+                        stk_next[top] = 0
+                        found = True
+                        break
+                    elif v != parent[u]:
+                        if disc[v] < low[u]:
+                            low[u] = disc[v]
+                v += 1
+            if not found:
+                top -= 1
+                p = parent[u]
+                if p != -1:
+                    if low[u] < low[p]:
+                        low[p] = low[u]
+                    if low[u] > disc[p]:
+                        is_bridge[p, u] = 1
+                        is_bridge[u, p] = 1
+
+    cnt = 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            if A[i, j] != 0 and is_bridge[i, j] == 0:
+                nb_u[cnt] = i
+                nb_v[cnt] = j
+                cnt += 1
+    return nb_u, nb_v, cnt
+
+
+@njit(cache=False)
+def _exact_orc_edge_int_mcf(
+    A: np.ndarray, A2: np.ndarray, deg: np.ndarray, u: int, v: int
+) -> float:
+    """Exact 1-Wasserstein Ollivier-Ricci curvature (alpha_ORC = 0.5) via integer min-cost flow."""
+    n = A.shape[0]
+    du = int(deg[u])
+    dv = int(deg[v])
+    scale = 2 * du * dv
+
+    L_nodes = np.empty(du + 1, dtype=np.int32)
+    L_sup = np.empty(du + 1, dtype=np.int64)
+    R_nodes = np.empty(dv + 1, dtype=np.int32)
+    R_dem = np.empty(dv + 1, dtype=np.int64)
+    nl = 0
+    nr = 0
+
+    for w in range(n):
+        mu_u = 0
+        if w == u:
+            mu_u = du * dv
+        elif A[u, w] != 0:
+            mu_u = dv
+
+        mu_v = 0
+        if w == v:
+            mu_v = du * dv
+        elif A[v, w] != 0:
+            mu_v = du
+
+        net = mu_u - mu_v
+        if net > 0:
+            L_nodes[nl] = w
+            L_sup[nl] = net
+            nl += 1
+        elif net < 0:
+            R_nodes[nr] = w
+            R_dem[nr] = -net
+            nr += 1
+
+    if nl == 0 or nr == 0:
+        return 1.0
+
+    if nl == 1 and nr == 1:
+        x = L_nodes[0]
+        y = R_nodes[0]
+        c = 1 if A[x, y] != 0 else (2 if A2[x, y] > 0 else 3)
+        return 1.0 - float(L_sup[0] * c) / float(scale)
+
+    V = nl + nr + 2
+    SRC = 0
+    SNK = V - 1
+    cap = np.zeros((V, V), dtype=np.int64)
+    cost = np.zeros((V, V), dtype=np.int32)
+
+    for a in range(nl):
+        ia = 1 + a
+        cap[SRC, ia] = L_sup[a]
+        xa = L_nodes[a]
+        for b in range(nr):
+            ib = 1 + nl + b
+            yb = R_nodes[b]
+            c = 1 if A[xa, yb] != 0 else (2 if A2[xa, yb] > 0 else 3)
+            cap[ia, ib] = L_sup[a] if L_sup[a] < R_dem[b] else R_dem[b]
+            cost[ia, ib] = c
+            cost[ib, ia] = -c
+
+    for b in range(nr):
+        cap[1 + nl + b, SNK] = R_dem[b]
+
+    INF = np.int32(1000000000)
+    dist = np.empty(V, dtype=np.int32)
+    prev = np.empty(V, dtype=np.int32)
+    inq = np.empty(V, dtype=np.int8)
+    q_size = V * V + 16
+    queue = np.empty(q_size, dtype=np.int32)
+
+    total_cost = np.int64(0)
+    while True:
+        for i in range(V):
+            dist[i] = INF
+            prev[i] = -1
+            inq[i] = 0
+        dist[SRC] = 0
+        inq[SRC] = 1
+        head = 0
+        tail = 1
+        queue[0] = SRC
+
+        while head != tail:
+            curr = queue[head]
+            head += 1
+            if head == q_size:
+                head = 0
+            inq[curr] = 0
+            dc = dist[curr]
+            for nxt in range(V):
+                if cap[curr, nxt] > 0:
+                    nd = dc + cost[curr, nxt]
+                    if nd < dist[nxt]:
+                        dist[nxt] = nd
+                        prev[nxt] = curr
+                        if inq[nxt] == 0:
+                            inq[nxt] = 1
+                            queue[tail] = nxt
+                            tail += 1
+                            if tail == q_size:
+                                tail = 0
+
+        if dist[SNK] == INF:
+            break
+
+        flow = np.int64(1000000000000000)
+        cur = SNK
+        while cur != SRC:
+            p = prev[cur]
+            if cap[p, cur] < flow:
+                flow = cap[p, cur]
+            cur = p
+
+        cur = SNK
+        while cur != SRC:
+            p = prev[cur]
+            cap[p, cur] -= flow
+            cap[cur, p] += flow
+            cur = p
+
+        total_cost += flow * np.int64(dist[SNK])
+
+    return 1.0 - float(total_cost) / float(scale)
+
+
+@njit(cache=False)
+def _compute_full_orc_state(A: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, float]:
+    n = A.shape[0]
+    A_i = A.astype(np.int32)
+    A2 = np.zeros((n, n), dtype=np.int32)
+    deg = np.zeros(n, dtype=np.int32)
+    for i in range(n):
+        s = 0
+        for k in range(n):
+            if A_i[i, k] != 0:
+                s += 1
+                for j in range(n):
+                    if A_i[k, j] != 0:
+                        A2[i, j] += 1
+        deg[i] = s
+    kmat = np.zeros((n, n), dtype=np.float64)
+    sum_k2 = 0.0
+    for i in range(n):
+        for j in range(i + 1, n):
+            if A_i[i, j] != 0:
+                k = _exact_orc_edge_int_mcf(A_i, A2, deg, i, j)
+                kmat[i, j] = k
+                kmat[j, i] = k
+                sum_k2 += k * k
+    return A2, deg, kmat, sum_k2
+
+
+@njit(cache=False)
+def _toggle_edge_A2_deg(A: np.ndarray, A2: np.ndarray, deg: np.ndarray, u: int, v: int, delta: int) -> None:
+    """Incrementally update A, A2, and deg when toggling edge (u, v) by delta in {-1, +1}."""
+    n = A.shape[0]
+    new_val = 1 if delta == 1 else 0
+    A[u, v] = new_val
+    A[v, u] = new_val
+    deg[u] += delta
+    deg[v] += delta
+    A2[u, u] += delta
+    A2[v, v] += delta
+    for w in range(n):
+        if w == u or w == v:
+            continue
+        if A[v, w] != 0:
+            A2[u, w] += delta
+            A2[w, u] += delta
+        if A[u, w] != 0:
+            A2[v, w] += delta
+            A2[w, v] += delta
+
+
+@njit(cache=False)
+def _eval_local_orc_delta(
+    A: np.ndarray,
+    A2: np.ndarray,
+    deg: np.ndarray,
+    kmat: np.ndarray,
+    in_U: np.ndarray,
+    removed_u: np.ndarray,
+    removed_v: np.ndarray,
+    n_rem: int,
+) -> tuple[float, np.ndarray, np.ndarray, np.ndarray, int]:
+    """Compute exact delta sum_k2 for edges affected by modifying vertices whose closed
+    1-neighborhood union is marked in in_U[0..n-1].
+
+    Returns (delta_sum_k2, aff_u, aff_v, aff_new_k, n_aff) so acceptance can write kmat
+    in O(n_aff) and rejection leaves kmat untouched!
+    """
+    n = A.shape[0]
+    max_aff = n * n // 2
+    aff_u = np.empty(max_aff, dtype=np.int32)
+    aff_v = np.empty(max_aff, dtype=np.int32)
+    aff_k = np.empty(max_aff, dtype=np.float64)
+    n_aff = 0
+    d_sum_k2 = 0.0
+
+    # Subtract old k^2 of removed edges
+    for r in range(n_rem):
+        ru = removed_u[r]
+        rv = removed_v[r]
+        old_k = kmat[ru, rv]
+        d_sum_k2 -= old_k * old_k
+
+    # Recompute all currently present edges with at least one endpoint in U
+    for a in range(n):
+        ua = in_U[a]
+        for b in range(a + 1, n):
+            if A[a, b] != 0 and (ua != 0 or in_U[b] != 0):
+                old_k = kmat[a, b]  # 0.0 for newly added edges!
+                new_k = _exact_orc_edge_int_mcf(A, A2, deg, a, b)
+                d_sum_k2 += new_k * new_k - old_k * old_k
+                aff_u[n_aff] = a
+                aff_v[n_aff] = b
+                aff_k[n_aff] = new_k
+                n_aff += 1
+
+    return d_sum_k2, aff_u, aff_v, aff_k, n_aff
+
+
+@njit(cache=False)
+def _run_stage_numba(
+    S: np.ndarray,
+    A: np.ndarray,
+    A2: np.ndarray,
+    deg: np.ndarray,
+    kmat: np.ndarray,
+    sum_k2: float,
+    J: float,
+    gamma: float,
+    lam: float,
+    T: float,
+    n_steps: int,
+    seed_u64: np.uint64,
+) -> tuple[float, int, int, np.uint64]:
+    """Run n_steps of exact detailed-balance coupled spin heat-bath + connected MH graph updates."""
+    q = S.shape[0]
+    n = A.shape[0]
+    m_max = n * (n - 1) // 2
+    inv_T = 1.0 / T
+    state = seed_u64
+    if state == np.uint64(0):
+        state = np.uint64(0x9E3779B97F4A7C15)
+
+    in_U = np.zeros(n, dtype=np.int8)
+    rem_u = np.empty(2, dtype=np.int32)
+    rem_v = np.empty(2, dtype=np.int32)
+    cand_u = np.empty(m_max, dtype=np.int32)
+    cand_v = np.empty(m_max, dtype=np.int32)
+
+    acc_count = 0
+    prop_count = 0
+
+    for _ in range(n_steps):
+        # 1. 4 single-spin heat-bath updates (across all q copies -> 4*q spin updates per step)
+        if J != 0.0:
+            for _sp in range(4):
+                state, r_v = _rng_next(state)
+                vi = int(np.int64(r_v % np.uint64(n)))
+                for alpha in range(q):
+                    h = 0
+                    for k in range(n):
+                        if A[vi, k] != 0:
+                            h += S[alpha, k]
+                    x = 2.0 * J * float(h) * inv_T
+                    if x >= 0.0:
+                        p_plus = 1.0 / (1.0 + math.exp(-x))
+                    else:
+                        ex = math.exp(x)
+                        p_plus = ex / (1.0 + ex)
+                    state, u01 = _rng_u01(state)
+                    S[alpha, vi] = 1 if u01 < p_plus else -1
+
+        # 2. Graph move: 50/50 exact-Hastings connected add/del vs symmetric connected 2-edge switch
+        state, u_move = _rng_u01(state)
+        if u_move < 0.5:
+            # Connected single-edge add/del with exact Hastings ratio
+            m = 0
+            a_cnt = 0
+            for i in range(n):
+                for j in range(i + 1, n):
+                    if A[i, j] != 0:
+                        m += 1
+                    else:
+                        cand_u[a_cnt] = i
+                        cand_v[a_cnt] = j
+                        a_cnt += 1
+            nb_u, nb_v, b_cur = _list_non_bridges_numba(A)
+
+            if b_cur == 0:
+                p_add_cur = 1.0
+                do_add = True
+            elif a_cnt == 0:
+                p_add_cur = 0.0
+                do_add = False
+            else:
+                p_add_cur = 0.5
+                state, u_ad = _rng_u01(state)
+                do_add = u_ad < 0.5
+            p_del_cur = 1.0 - p_add_cur
+
+            prop_count += 1
+            if do_add:
+                state, r_p = _rng_next(state)
+                pk = int(np.int64(r_p % np.uint64(a_cnt)))
+                u = cand_u[pk]
+                v = cand_v[pk]
+
+                # Mark U = N[u] union N[v] before toggle
+                for idx in range(n):
+                    in_U[idx] = 0
+                in_U[u] = 1
+                in_U[v] = 1
+                for w in range(n):
+                    if A[u, w] != 0 or A[v, w] != 0:
+                        in_U[w] = 1
+
+                # Spin & degree deltas
+                dot = 0
+                if J != 0.0:
+                    for alpha in range(q):
+                        dot += S[alpha, u] * S[alpha, v]
+                d_spin = -J * float(dot)
+                du0 = deg[u]
+                dv0 = deg[v]
+                d_deg = lam * float(
+                    (du0 + 1 - 4) * (du0 + 1 - 4) - (du0 - 4) * (du0 - 4)
+                    + (dv0 + 1 - 4) * (dv0 + 1 - 4) - (dv0 - 4) * (dv0 - 4)
+                )
+
+                _toggle_edge_A2_deg(A, A2, deg, u, v, 1)
+                if gamma != 0.0:
+                    d_k2, aff_u, aff_v, aff_k, n_aff = _eval_local_orc_delta(
+                        A, A2, deg, kmat, in_U, rem_u, rem_v, 0
+                    )
+                else:
+                    d_k2 = 0.0
+                    n_aff = 0
+                    aff_u = rem_u
+                    aff_v = rem_v
+                    aff_k = np.empty(0, dtype=np.float64)
+
+                _, _, b_new = _list_non_bridges_numba(A)
+                a_new = a_cnt - 1
+                p_del_new = 1.0 if a_new == 0 else 0.5
+                log_hast = math.log((p_del_new * float(a_cnt)) / (p_add_cur * float(b_new)))
+                dH = d_spin + gamma * d_k2 + d_deg
+                log_acc = log_hast - dH * inv_T
+
+                accept = False
+                if log_acc >= 0.0:
+                    accept = True
+                else:
+                    state, u01 = _rng_u01(state)
+                    if u01 < math.exp(log_acc):
+                        accept = True
+
+                if accept:
+                    if gamma != 0.0:
+                        sum_k2 += d_k2
+                        for idx in range(n_aff):
+                            a_i = aff_u[idx]
+                            b_i = aff_v[idx]
+                            k_i = aff_k[idx]
+                            kmat[a_i, b_i] = k_i
+                            kmat[b_i, a_i] = k_i
+                    acc_count += 1
+                else:
+                    _toggle_edge_A2_deg(A, A2, deg, u, v, -1)
+            else:
+                state, r_p = _rng_next(state)
+                pk = int(np.int64(r_p % np.uint64(b_cur)))
+                u = nb_u[pk]
+                v = nb_v[pk]
+
+                for idx in range(n):
+                    in_U[idx] = 0
+                in_U[u] = 1
+                in_U[v] = 1
+                for w in range(n):
+                    if A[u, w] != 0 or A[v, w] != 0:
+                        in_U[w] = 1
+
+                dot = 0
+                if J != 0.0:
+                    for alpha in range(q):
+                        dot += S[alpha, u] * S[alpha, v]
+                d_spin = +J * float(dot)
+                du0 = deg[u]
+                dv0 = deg[v]
+                d_deg = lam * float(
+                    (du0 - 1 - 4) * (du0 - 1 - 4) - (du0 - 4) * (du0 - 4)
+                    + (dv0 - 1 - 4) * (dv0 - 1 - 4) - (dv0 - 4) * (dv0 - 4)
+                )
+
+                _toggle_edge_A2_deg(A, A2, deg, u, v, -1)
+                rem_u[0] = u
+                rem_v[0] = v
+                if gamma != 0.0:
+                    d_k2, aff_u, aff_v, aff_k, n_aff = _eval_local_orc_delta(
+                        A, A2, deg, kmat, in_U, rem_u, rem_v, 1
+                    )
+                else:
+                    d_k2 = 0.0
+                    n_aff = 0
+                    aff_u = rem_u
+                    aff_v = rem_v
+                    aff_k = np.empty(0, dtype=np.float64)
+
+                _, _, b_new = _list_non_bridges_numba(A)
+                a_new = a_cnt + 1
+                p_add_new = 1.0 if b_new == 0 else 0.5
+                log_hast = math.log((p_add_new * float(b_cur)) / (p_del_cur * float(a_new)))
+                dH = d_spin + gamma * d_k2 + d_deg
+                log_acc = log_hast - dH * inv_T
+
+                accept = False
+                if log_acc >= 0.0:
+                    accept = True
+                else:
+                    state, u01 = _rng_u01(state)
+                    if u01 < math.exp(log_acc):
+                        accept = True
+
+                if accept:
+                    if gamma != 0.0:
+                        sum_k2 += d_k2
+                        kmat[u, v] = 0.0
+                        kmat[v, u] = 0.0
+                        for idx in range(n_aff):
+                            a_i = aff_u[idx]
+                            b_i = aff_v[idx]
+                            k_i = aff_k[idx]
+                            kmat[a_i, b_i] = k_i
+                            kmat[b_i, a_i] = k_i
+                    acc_count += 1
+                else:
+                    _toggle_edge_A2_deg(A, A2, deg, u, v, 1)
+        else:
+            # Symmetric connected 2-edge switch: (u,v),(x,y) -> (u,x),(v,y)
+            m = 0
+            for i in range(n):
+                for j in range(i + 1, n):
+                    if A[i, j] != 0:
+                        cand_u[m] = i
+                        cand_v[m] = j
+                        m += 1
+            if m < 2:
+                continue
+            state, r1 = _rng_next(state)
+            i1 = int(np.int64(r1 % np.uint64(m)))
+            state, r2 = _rng_next(state)
+            i2 = int(np.int64(r2 % np.uint64(m - 1)))
+            if i2 >= i1:
+                i2 += 1
+            u = cand_u[i1]
+            v = cand_v[i1]
+            x = cand_u[i2]
+            y = cand_v[i2]
+            state, r3 = _rng_next(state)
+            if (r3 & np.uint64(1)) != np.uint64(0):
+                tmp = x
+                x = y
+                y = tmp
+            if u == x or u == y or v == x or v == y:
+                continue
+            if A[u, x] != 0 or A[v, y] != 0:
+                continue
+
+            prop_count += 1
+            # Mark U = N[u] union N[v] union N[x] union N[y]
+            for idx in range(n):
+                in_U[idx] = 0
+            in_U[u] = 1
+            in_U[v] = 1
+            in_U[x] = 1
+            in_U[y] = 1
+            for w in range(n):
+                if A[u, w] != 0 or A[v, w] != 0 or A[x, w] != 0 or A[y, w] != 0:
+                    in_U[w] = 1
+
+            _toggle_edge_A2_deg(A, A2, deg, u, v, -1)
+            _toggle_edge_A2_deg(A, A2, deg, x, y, -1)
+            _toggle_edge_A2_deg(A, A2, deg, u, x, 1)
+            _toggle_edge_A2_deg(A, A2, deg, v, y, 1)
+
+            if not _is_connected_numba(A):
+                _toggle_edge_A2_deg(A, A2, deg, v, y, -1)
+                _toggle_edge_A2_deg(A, A2, deg, u, x, -1)
+                _toggle_edge_A2_deg(A, A2, deg, x, y, 1)
+                _toggle_edge_A2_deg(A, A2, deg, u, v, 1)
+                continue
+
+            dot_diff = 0
+            if J != 0.0:
+                for alpha in range(q):
+                    dot_diff += (
+                        S[alpha, u] * S[alpha, x]
+                        + S[alpha, v] * S[alpha, y]
+                        - S[alpha, u] * S[alpha, v]
+                        - S[alpha, x] * S[alpha, y]
+                    )
+            d_spin = -J * float(dot_diff)
+
+            rem_u[0] = u
+            rem_v[0] = v
+            rem_u[1] = x
+            rem_v[1] = y
+            if gamma != 0.0:
+                d_k2, aff_u, aff_v, aff_k, n_aff = _eval_local_orc_delta(
+                    A, A2, deg, kmat, in_U, rem_u, rem_v, 2
+                )
+            else:
+                d_k2 = 0.0
+                n_aff = 0
+                aff_u = rem_u
+                aff_v = rem_v
+                aff_k = np.empty(0, dtype=np.float64)
+
+            dH = d_spin + gamma * d_k2
+            accept = False
+            if dH <= 0.0:
+                accept = True
+            else:
+                state, u01 = _rng_u01(state)
+                if u01 < math.exp(-dH * inv_T):
+                    accept = True
+
+            if accept:
+                if gamma != 0.0:
+                    sum_k2 += d_k2
+                    kmat[u, v] = 0.0
+                    kmat[v, u] = 0.0
+                    kmat[x, y] = 0.0
+                    kmat[y, x] = 0.0
+                    for idx in range(n_aff):
+                        a_i = aff_u[idx]
+                        b_i = aff_v[idx]
+                        k_i = aff_k[idx]
+                        kmat[a_i, b_i] = k_i
+                        kmat[b_i, a_i] = k_i
+                acc_count += 1
+            else:
+                _toggle_edge_A2_deg(A, A2, deg, v, y, -1)
+                _toggle_edge_A2_deg(A, A2, deg, u, x, -1)
+                _toggle_edge_A2_deg(A, A2, deg, x, y, 1)
+                _toggle_edge_A2_deg(A, A2, deg, u, v, 1)
+
+    return sum_k2, prop_count, acc_count, state
+
+
+@njit(cache=False)
+def count_pentagons_numba(A: np.ndarray) -> int:
+    """Exact count of simple 5-cycles in an undirected simple graph."""
+    n = A.shape[0]
+    total = 0
+    for v0 in range(n):
+        for v1 in range(v0 + 1, n):
+            if A[v0, v1] == 0:
+                continue
+            for v2 in range(v0 + 1, n):
+                if v2 == v1 or A[v1, v2] == 0:
+                    continue
+                for v3 in range(v0 + 1, n):
+                    if v3 == v1 or v3 == v2 or A[v2, v3] == 0:
+                        continue
+                    for v4 in range(v0 + 1, n):
+                        if v4 == v1 or v4 == v2 or v4 == v3:
+                            continue
+                        if A[v3, v4] != 0 and A[v4, v0] != 0:
+                            total += 1
+    return total // 2
+
+
+def count_triangles_and_squares(A: np.ndarray) -> tuple[int, int]:
+    A_i = A.astype(np.int64)
+    A2 = A_i @ A_i
+    n_tri = int(np.sum(A_i * A2)) // 6
+    cn = A2.copy()
+    np.fill_diagonal(cn, 0)
+    n_sq = int(np.sum(cn * (cn - 1) // 2)) // 4
+    return n_tri, n_sq
+
+
+def exact_local_spectral_dims(A: np.ndarray) -> dict[str, float]:
+    """Exact instantaneous local lazy-walk spectral dimension d_s_loc(t) at t=4, 6, 8
+    plus saturation diagnostic P(6) / (1/N)."""
+    n = A.shape[0]
+    deg = A.sum(axis=1).astype(np.float64)
+    inv_sqrt = 1.0 / np.sqrt(deg)
+    M = 0.5 * (np.eye(n) + (inv_sqrt[:, None] * A.astype(np.float64)) * inv_sqrt[None, :])
+    evals = np.clip(np.linalg.eigvalsh(M), 0.0, 1.0)
+    P = {t: float(np.mean(evals ** t)) for t in range(3, 10)}
+    out = {}
+    for t in (4, 6, 8):
+        out[f"d_s_loc_{t}"] = -2.0 * (math.log(P[t + 1]) - math.log(P[t - 1])) / (math.log(t + 1) - math.log(t - 1))
+    out["p6_over_inv_n"] = P[6] * float(n)
+    return out
+
+
+def rewire_connected_degree_preserving(
+    G: nx.Graph, rng: np.random.Generator, n_rewires: int = 5, bipartite_only: bool = False
+) -> float:
+    n = G.number_of_nodes()
+    m = G.number_of_edges()
+    if n <= 3 or m <= n - 1:
+        return float(nx.average_shortest_path_length(G))
+    base = nx.convert_node_labels_to_integers(G)
+    color = nx.bipartite.color(base) if bipartite_only else None
+    vals: list[float] = []
+    for _ in range(n_rewires):
+        H = base.copy()
+        edges = [(u, v) if color[u] == 0 else (v, u) for u, v in H.edges()] if (bipartite_only and color is not None) else list(H.edges())
+        n_tries = 12 * m
+        for _t in range(n_tries):
+            i1 = int(rng.integers(0, m))
+            i2 = int(rng.integers(0, m - 1))
+            if i2 >= i1:
+                i2 += 1
+            u, v = edges[i1]
+            x, y = edges[i2]
+            if bipartite_only:
+                if u == x or v == y or H.has_edge(u, y) or H.has_edge(x, v):
+                    continue
+                H.remove_edge(u, v)
+                H.remove_edge(x, y)
+                H.add_edge(u, y)
+                H.add_edge(x, v)
+                if nx.is_connected(H):
+                    edges[i1] = (u, y)
+                    edges[i2] = (x, v)
+                else:
+                    H.remove_edge(u, y)
+                    H.remove_edge(x, v)
+                    H.add_edge(u, v)
+                    H.add_edge(x, y)
+            else:
+                if rng.random() < 0.5:
+                    x, y = y, x
+                if u == x or v == y or u == y or v == x or H.has_edge(u, x) or H.has_edge(v, y):
+                    continue
+                H.remove_edge(u, v)
+                H.remove_edge(x, y)
+                H.add_edge(u, x)
+                H.add_edge(v, y)
+                if nx.is_connected(H):
+                    edges[i1] = (u, x)
+                    edges[i2] = (v, y)
+                else:
+                    H.remove_edge(u, x)
+                    H.remove_edge(v, y)
+                    H.add_edge(u, v)
+                    H.add_edge(x, y)
+        vals.append(float(nx.average_shortest_path_length(H)))
+    return float(np.mean(vals))
+
+
+def make_initial_connected_er(n: int, rng: np.random.Generator) -> np.ndarray:
+    p = 4.0 / float(n - 1)
+    for _ in range(1000):
+        upper = np.triu(rng.random((n, n)) < p, k=1)
+        A = (upper | upper.T).astype(np.int8)
+        if nx.is_connected(nx.from_numpy_array(A)):
+            return A
+    G = nx.from_numpy_array(A)
+    comps = [list(c) for c in nx.connected_components(G)]
+    for k in range(len(comps) - 1):
+        u = int(comps[k][int(rng.integers(0, len(comps[k])))])
+        v = int(comps[k + 1][int(rng.integers(0, len(comps[k + 1])))])
+        A[u, v] = A[v, u] = 1
+    return A
+
+
+def _run_single_job(
+    job: tuple[int, str, float, float, float, int, np.random.SeedSequence]
+) -> tuple[dict, str, np.ndarray, np.ndarray, tuple[str, dict] | None]:
+    full_speed()
+    n, arm_name, J, gamma, lam, seed_idx, child_ss = job
+    rng = np.random.default_rng(child_ss)
+
+    A = make_initial_connected_er(n, rng)
+    S = rng.choice(np.array([-1, 1], dtype=np.int8), size=(Q_SPINS, n))
+    A2, deg, kmat, sum_k2 = _compute_full_orc_state(A)
+
+    record_movie = (
+        n == 48
+        and seed_idx == 0
+        and arm_name in ("af_only_null", "pure_ricci_flat", "af_ricci_flat")
+    )
+    frames: list[dict] = []
+    prev_pos: np.ndarray | None = None
+
+    def _snap(stage_label: str, step_num: int, T_val: float) -> None:
+        nonlocal prev_pos
+        G_s = nx.from_numpy_array(A)
+        pos = positions(G_s, before=prev_pos, rounds=180)
+        prev_pos = pos
+        _, _, km_s, sk2_s = _compute_full_orc_state(A)
+        iu, iv = np.triu_indices(n, k=1)
+        mask = A[iu, iv] != 0
+        eu, ev = iu[mask], iv[mask]
+        m_s = len(eu)
+        edges_list = [[int(u), int(v)] for u, v in zip(eu, ev)]
+        edge_flat = [1 if abs(km_s[u, v]) < 1e-9 else 0 for u, v in zip(eu, ev)]
+        frames.append(
+            {
+                "stage": stage_label,
+                "step": int(step_num),
+                "T": round(float(T_val), 3),
+                "positions": packed(pos),
+                "edges": edges_list,
+                "edge_flat": edge_flat,
+                "spin0": [int(x) for x in S[0]],
+                "rms_kappa": round(math.sqrt(sk2_s / float(m_s)), 3) if m_s > 0 else 0.0,
+                "frac_flat": round(float(np.mean(edge_flat)), 3) if m_s > 0 else 0.0,
+                "is_bipartite": bool(nx.is_bipartite(G_s)),
+                "mean_dist": round(float(nx.average_shortest_path_length(G_s)), 2),
+            }
+        )
+
+    if record_movie:
+        _snap("init", 0, T_START)
+
+    temps = np.geomspace(T_START, T_END, N_STAGES)
+    state_u64 = np.uint64(int(rng.integers(1, 2**63 - 1)))
+    tot_props = 0
+    tot_acc = 0
+    snap_stages = {0, 2, 4, 6, 8, 9, 10, 11}
+
+    for st_idx, T in enumerate(temps):
+        sum_k2, pr, ac, state_u64 = _run_stage_numba(
+            S, A, A2, deg, kmat, sum_k2, J, gamma, lam, float(T), STEPS_PER_STAGE, np.uint64(state_u64)
+        )
+        tot_props += pr
+        tot_acc += ac
+        if record_movie and st_idx in snap_stages:
+            _snap(f"s{st_idx+1}", (st_idx + 1) * STEPS_PER_STAGE, float(T))
+
+    # Full exact verification of incremental invariants
+    A2_ex, deg_ex, kmat_ex, sum_k2_ex = _compute_full_orc_state(A)
+    assert np.array_equal(A2, A2_ex), "A2 incremental drift!"
+    assert np.array_equal(deg, deg_ex), "deg incremental drift!"
+    if gamma != 0.0:
+        assert abs(sum_k2 - sum_k2_ex) < 1e-10, f"sum_k2 incremental drift: {sum_k2} vs {sum_k2_ex}"
+        assert np.max(np.abs(kmat - kmat_ex)) < 1e-12, "kmat incremental drift!"
+    assert _is_connected_numba(A), "Connectivity lost!"
+
+    # Measure all Role-6-hardened observables using exact full state
+    G = nx.from_numpy_array(A)
+    m = G.number_of_edges()
+    iu, iv = np.triu_indices(n, k=1)
+    mask = A[iu, iv] != 0
+    eu, ev = iu[mask], iv[mask]
+    kappas = np.array([kmat_ex[u, v] for u, v in zip(eu, ev)], dtype=np.float64)
+    mean_kappa = float(np.mean(kappas)) if m > 0 else 0.0
+    rms_kappa = math.sqrt(float(np.mean(kappas ** 2))) if m > 0 else 0.0
+    frac_flat_edges = float(np.mean(np.abs(kappas) < 1e-9)) if m > 0 else 0.0
+
+    all_flat_v = 0
+    for i in range(n):
+        ok_v = True
+        for j in range(n):
+            if A[i, j] != 0 and abs(kmat_ex[i, j]) >= 1e-9:
+                ok_v = False
+                break
+        if ok_v and deg_ex[i] > 0:
+            all_flat_v += 1
+    frac_all_flat_verts = all_flat_v / float(n)
+
+    n_tri, n_sq = count_triangles_and_squares(A)
+    n_pent = int(count_pentagons_numba(A))
+    is_bip = bool(nx.is_bipartite(G))
+
+    if m > 0:
+        prods = S[:, eu] * S[:, ev]
+        frust = float(np.mean(prods > 0)) if J < 0.0 else float(np.mean(prods < 0))
+    else:
+        frust = 0.0
+
+    node_conn = int(nx.node_connectivity(G))
+    L_mat = np.diag(deg_ex.astype(np.float64)) - A.astype(np.float64)
+    lam2 = float(np.linalg.eigvalsh(L_mat)[1])
+
+    mean_dist = float(nx.average_shortest_path_length(G))
+    diam = int(nx.diameter(G))
+    rew_dist = rewire_connected_degree_preserving(G, rng, n_rewires=5, bipartite_only=False)
+    dist_ratio = mean_dist / rew_dist if rew_dist > 0.0 else 1.0
+    if is_bip:
+        rew_bip = rewire_connected_degree_preserving(G, rng, n_rewires=5, bipartite_only=True)
+        dist_ratio_bip = mean_dist / rew_bip if rew_bip > 0.0 else 1.0
+    else:
+        dist_ratio_bip = float("nan")
+
+    spec = exact_local_spectral_dims(A)
+    mean_deg = float(np.mean(deg_ex))
+    frac_deg4 = float(np.mean(deg_ex == 4))
+    perfect_flat = bool(is_bip and frac_deg4 == 1.0 and rms_kappa < 1e-9 and node_conn >= 3)
+
+    # Exact total Hamiltonian energy
+    e_spin = -0.5 * J * float(np.sum((S.astype(np.float64) @ A.astype(np.float64)) * S.astype(np.float64)))
+    e_deg = lam * float(np.sum((deg_ex - 4) ** 2))
+    final_H = e_spin + gamma * sum_k2_ex + e_deg
+
+    row = {
+        "arm": arm_name,
+        "n": int(n),
+        "seed": int(seed_idx),
+        "J": float(J),
+        "gamma": float(gamma),
+        "lam": float(lam),
+        "n_edges": int(m),
+        "mean_deg": mean_deg,
+        "frac_deg4": frac_deg4,
+        "final_energy": final_H,
+        "mean_kappa": mean_kappa,
+        "rms_kappa": rms_kappa,
+        "frac_flat_edges": frac_flat_edges,
+        "frac_all_flat_verts": frac_all_flat_verts,
+        "triangles": int(n_tri),
+        "triangles_per_n": n_tri / float(n),
+        "squares": int(n_sq),
+        "squares_per_n": n_sq / float(n),
+        "pentagons": int(n_pent),
+        "pentagons_per_n": n_pent / float(n),
+        "odd_cycle_free": is_bip,
+        "frustrated_edge_frac": frust,
+        "node_connectivity": node_conn,
+        "is_3connected": bool(node_conn >= 3),
+        "lambda_2": lam2,
+        "mean_dist": mean_dist,
+        "diam": diam,
+        "rewired_mean_dist": rew_dist,
+        "dist_ratio_vs_rewired": dist_ratio,
+        "dist_ratio_vs_bipartite_rewired": dist_ratio_bip,
+        "perfect_flat_surface": perfect_flat,
+        "acc_rate": tot_acc / float(tot_props) if tot_props > 0 else 0.0,
+        **spec,
+    }
+    key = f"{arm_name}_N{n}_s{seed_idx}"
+    movie_payload = (arm_name, {"frames": frames}) if record_movie else None
+    return row, key, A.astype(np.uint8), S.astype(np.int8), movie_payload
+
+
+def bootstrap_ci(vals: np.ndarray, rng: np.random.Generator, reps: int = BOOT_REPS) -> tuple[float, float, float]:
+    arr = np.asarray(vals, dtype=np.float64)
+    arr = arr[~np.isnan(arr)]
+    if len(arr) == 0:
+        return float("nan"), float("nan"), float("nan")
+    mean = float(np.mean(arr))
+    idx = rng.integers(0, len(arr), size=(reps, len(arr)))
+    means = np.mean(arr[idx], axis=1)
+    lo, hi = np.percentile(means, [2.5, 97.5])
+    return mean, float(lo), float(hi)
+
+
+def main() -> None:
+    full_speed()
+    t0 = time.perf_counter()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    master_ss = np.random.SeedSequence([30030, 59])
+    total_runs = len(N_LIST) * len(ARMS) * N_SEEDS
+    child_streams = master_ss.spawn(total_runs + 2)
+    boot_rng = np.random.default_rng(child_streams[-1])
+
+    jobs = []
+    s_idx = 0
+    for n in N_LIST:
+        for arm_name, J, gamma, lam in ARMS:
+            for seed_idx in range(N_SEEDS):
+                jobs.append((n, arm_name, J, gamma, lam, seed_idx, child_streams[s_idx]))
+                s_idx += 1
+
+    n_workers = min(8, os.cpu_count() or 4)
+    print(f"Running {len(jobs)} EXP-030 jobs across {n_workers} worker processes...", flush=True)
+
+    rows: list[dict] = []
+    saved_arrays: dict[str, np.ndarray] = {}
+    movie_data: dict[str, dict] = {
+        "meta": {
+            "experiment": "EXP-030",
+            "n": 48,
+            "seed": 0,
+            "note": "3D vertex coordinates computed solely from graph shortest-path distances via stress majorization (for drawing only; zero coordinates enter H(S, G)).",
+        },
+        "arms": {},
+    }
+
+    with ProcessPoolExecutor(max_workers=n_workers) as pool:
+        for done_idx, (row, key, A_u8, S_i8, movie_payload) in enumerate(pool.map(_run_single_job, jobs), start=1):
+            rows.append(row)
+            saved_arrays[f"A_{key}"] = A_u8
+            saved_arrays[f"S_{key}"] = S_i8
+            if movie_payload is not None:
+                movie_data["arms"][movie_payload[0]] = movie_payload[1]
+            if done_idx % 16 == 0 or done_idx == len(jobs):
+                print(f"  Completed {done_idx}/{len(jobs)} jobs ({time.perf_counter() - t0:.1f}s)", flush=True)
+
+    df = pd.DataFrame(rows)
+    df.to_csv(OUT_DIR / "runs.csv", index=False)
+    np.savez_compressed(OUT_DIR / "final_graphs.npz", **saved_arrays)
+    with open(OUT_DIR / "af_ricci_movie_data.json", "w", encoding="utf-8") as f:
+        json.dump(movie_data, f, separators=(",", ":"))
+
+    agg: dict[str, dict[str, dict]] = {}
+    ci_cols = [
+        "mean_deg",
+        "frac_deg4",
+        "mean_kappa",
+        "rms_kappa",
+        "frac_flat_edges",
+        "frac_all_flat_verts",
+        "triangles_per_n",
+        "squares_per_n",
+        "pentagons_per_n",
+        "frustrated_edge_frac",
+        "node_connectivity",
+        "lambda_2",
+        "mean_dist",
+        "diam",
+        "dist_ratio_vs_rewired",
+        "dist_ratio_vs_bipartite_rewired",
+        "d_s_loc_4",
+        "d_s_loc_6",
+        "d_s_loc_8",
+        "p6_over_inv_n",
+    ]
+    for arm_name, _, _, _ in ARMS:
+        agg[arm_name] = {}
+        for n in N_LIST:
+            sub = df[(df["arm"] == arm_name) & (df["n"] == n)]
+            sub_3c = sub[sub["is_3connected"]]
+            sub_3c_bip = sub[sub["is_3connected"] & sub["odd_cycle_free"]]
+            cell: dict[str, object] = {
+                "n_runs": int(len(sub)),
+                "bipartite_count": int(sub["odd_cycle_free"].sum()),
+                "n_3connected": int(sub["is_3connected"].sum()),
+                "n_3connected_bipartite": int(len(sub_3c_bip)),
+                "perfect_flat_surface_count": int(sub["perfect_flat_surface"].sum()),
+            }
+            for col in ci_cols:
+                m, lo, hi = bootstrap_ci(sub[col].to_numpy(), boot_rng)
+                cell[col] = {
+                    "mean": None if math.isnan(m) else m,
+                    "ci_lo": None if math.isnan(lo) else lo,
+                    "ci_hi": None if math.isnan(hi) else hi,
+                }
+            # Non-pinched (node_connectivity >= 3) conditional CIs!
+            m3, lo3, hi3 = bootstrap_ci(sub_3c["dist_ratio_vs_rewired"].to_numpy(), boot_rng)
+            cell["dist_ratio_3c"] = {
+                "mean": None if math.isnan(m3) else m3,
+                "ci_lo": None if math.isnan(lo3) else lo3,
+                "ci_hi": None if math.isnan(hi3) else hi3,
+            }
+            m3b, lo3b, hi3b = bootstrap_ci(sub_3c_bip["dist_ratio_vs_bipartite_rewired"].to_numpy(), boot_rng)
+            cell["dist_ratio_bip_3c"] = {
+                "mean": None if math.isnan(m3b) else m3b,
+                "ci_lo": None if math.isnan(lo3b) else lo3b,
+                "ci_hi": None if math.isnan(hi3b) else hi3b,
+            }
+            agg[arm_name][str(n)] = cell
+
+    # Evaluate pre-registered gates verbatim from SPECIFICATION.md
+    gates: dict[str, dict] = {}
+
+    # H075a_g1_spontaneous_bipartition_and_flatness
+    g1_ok = True
+    g1_det = {}
+    for n_str in ("48", "64"):
+        af = agg["af_ricci_flat"][n_str]
+        pu = agg["pure_ricci_flat"][n_str]
+        an = agg["af_only_null"][n_str]
+        c_bip = (
+            af["bipartite_count"] >= 6
+            and af["triangles_per_n"]["mean"] <= 0.02
+            and af["triangles_per_n"]["ci_hi"] < pu["triangles_per_n"]["ci_lo"]
+        )
+        c_flat = (
+            af["rms_kappa"]["mean"] <= 0.090
+            and af["frac_flat_edges"]["mean"] >= 0.55
+            and af["rms_kappa"]["ci_hi"] < pu["rms_kappa"]["ci_lo"]
+            and af["rms_kappa"]["ci_hi"] < an["rms_kappa"]["ci_lo"]
+        )
+        c_deg = 3.85 <= af["mean_deg"]["mean"] <= 4.15
+        ok_n = bool(c_bip and c_flat and c_deg)
+        g1_ok = g1_ok and ok_n
+        g1_det[f"N{n_str}"] = {
+            "pass": ok_n,
+            "bip_ok": bool(c_bip),
+            "flat_ok": bool(c_flat),
+            "deg_ok": bool(c_deg),
+            "af_bip": af["bipartite_count"],
+            "af_tri": af["triangles_per_n"]["mean"],
+            "af_rms": af["rms_kappa"]["mean"],
+            "pure_rms": pu["rms_kappa"]["mean"],
+            "af_frac_flat": af["frac_flat_edges"]["mean"],
+            "af_deg": af["mean_deg"]["mean"],
+        }
+    gates["H075a_g1_spontaneous_bipartition_and_flatness"] = {"pass": g1_ok, "details": g1_det}
+
+    # H075b_g2_non_pinched_spatial_extension
+    g2_ok = True
+    g2_det = {}
+    for n_str in ("48", "64"):
+        af = agg["af_ricci_flat"][n_str]
+        an = agg["af_only_null"][n_str]
+        dn = agg["deg4_null"][n_str]
+        c_3c = af["n_3connected"] >= 6
+        r3 = af["dist_ratio_3c"]
+        r3b = af["dist_ratio_bip_3c"]
+        c_rew = (
+            r3["mean"] is not None
+            and r3["mean"] >= 1.20
+            and r3["ci_lo"] > 1.15
+            and r3["ci_lo"] > an["dist_ratio_vs_rewired"]["ci_hi"]
+            and r3["ci_lo"] > dn["dist_ratio_vs_rewired"]["ci_hi"]
+        )
+        c_bip_rew = (
+            r3b["mean"] is not None
+            and r3b["mean"] >= 1.15
+            and r3b["ci_lo"] > 1.10
+            and (an["dist_ratio_vs_bipartite_rewired"]["ci_hi"] is None or r3b["ci_lo"] > an["dist_ratio_vs_bipartite_rewired"]["ci_hi"])
+        )
+        ok_n = bool(c_3c and c_rew and c_bip_rew)
+        g2_ok = g2_ok and ok_n
+        g2_det[f"N{n_str}"] = {
+            "pass": ok_n,
+            "c_3c": bool(c_3c),
+            "c_rew": bool(c_rew),
+            "c_bip_rew": bool(c_bip_rew),
+            "n_3c": af["n_3connected"],
+            "dist_ratio_3c": r3["mean"],
+            "dist_ratio_3c_lo": r3["ci_lo"],
+            "dist_ratio_bip_3c": r3b["mean"],
+            "dist_ratio_bip_3c_lo": r3b["ci_lo"],
+        }
+    # Growth & non-saturated local spectral dimension at N=64
+    af48 = agg["af_ricci_flat"]["48"]
+    af64 = agg["af_ricci_flat"]["64"]
+    c_grow = af64["mean_dist"]["ci_lo"] > af48["mean_dist"]["ci_hi"]
+    c_ds = af64["d_s_loc_6"]["mean"] >= 1.40 and af64["p6_over_inv_n"]["mean"] >= 2.0
+    g2_ok = bool(g2_ok and c_grow and c_ds)
+    g2_det["scaling_and_ds"] = {
+        "c_grow": bool(c_grow),
+        "c_ds": bool(c_ds),
+        "dist_48": af48["mean_dist"]["mean"],
+        "dist_64": af64["mean_dist"]["mean"],
+        "d_s_loc_6_N64": af64["d_s_loc_6"]["mean"],
+        "p6_over_inv_n_N64": af64["p6_over_inv_n"]["mean"],
+    }
+    gates["H075b_g2_non_pinched_spatial_extension"] = {"pass": g2_ok, "details": g2_det}
+
+    hypotheses = {
+        "H075a": "OBSERVED" if g1_ok else "REFUTED",
+        "H075b": "OBSERVED" if g2_ok else "REFUTED",
+    }
+
+    elapsed = time.perf_counter() - t0
+    summary = {
+        "experiment": "EXP-030",
+        "seed_stream": [30030, 59],
+        "runtime_seconds": round(elapsed, 2),
+        "config": {
+            "q_spins": Q_SPINS,
+            "n_list": list(N_LIST),
+            "n_seeds": N_SEEDS,
+            "n_stages": N_STAGES,
+            "steps_per_stage": STEPS_PER_STAGE,
+            "t_start": T_START,
+            "t_end": T_END,
+            "boot_reps": BOOT_REPS,
+        },
+        "arms": agg,
+        "gates": gates,
+        "gates_passed": int(sum(1 for g in gates.values() if g["pass"])),
+        "gates_total": int(len(gates)),
+        "hypotheses": hypotheses,
+    }
+    with open(OUT_DIR / "summary.json", "w", encoding="utf-8") as f:
+        json.dump(summary, f, indent=2)
+
+    print(f"EXP-030 complete in {elapsed:.2f}s | Gates: {summary['gates_passed']}/{summary['gates_total']}")
+    print("Hypotheses:", json.dumps(hypotheses))
+    for arm_name, _, _, _ in ARMS:
+        for n_str in ("48", "64"):
+            c = agg[arm_name][n_str]
+            r3b = c["dist_ratio_bip_3c"]["mean"]
+            r3b_s = f"{r3b:.3f}" if r3b is not None else "  nan"
+            print(
+                f"  {arm_name:16s} N={n_str} | bip={c['bipartite_count']}/8 3c={c['n_3connected']}/8 "
+                f"perf={c['perfect_flat_surface_count']}/8 deg={c['mean_deg']['mean']:.2f} "
+                f"rms_k={c['rms_kappa']['mean']:.3f} flatE={c['frac_flat_edges']['mean']:.2f} "
+                f"dist={c['mean_dist']['mean']:.2f} r3c={c['dist_ratio_3c']['mean']:.3f} "
+                f"r3c_bip={r3b_s} ds6={c['d_s_loc_6']['mean']:.2f} p6N={c['p6_over_inv_n']['mean']:.2f}"
+            )
+
+
+if __name__ == "__main__":
+    main()
