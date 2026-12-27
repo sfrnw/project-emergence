@@ -617,6 +617,8 @@ if __name__ == "__main__":
         ("EXP-020", "Multi-class reversible light cones, butterfly velocity, T-symmetric entropy and Loschmidt echo"),
         ("EXP-020b", "Non-Cartesian disk thermalization, line-momentum invariants and L=192 asymptotic cones"),
         ("EXP-020c", "Post-relaxation [L, 2L] certification of non-Cartesian time arrow and exact L line momenta"),
+        ("EXP-022", "Staged multi-probe coordinate-free benchmark on EXP-017 surfaces (diagnostic archive)"),
+        ("EXP-022b", "Repaired un-permutation metric recovery, double critical crossover, and bijective geodesic cones on EXP-017 surfaces"),
         ("EXP-008r", "Factorial intervention on exchanged drives"),
         ("EXP-008q", "Withdrawal of a one-step pulse in a selected network"),
     ]:
@@ -681,6 +683,26 @@ if __name__ == "__main__":
         "evidence": "Evaluates post-relaxation [L, 2L] window and exact L non-trivial line momenta on fresh seeds [20203, 44].",
         "confidence": 1.0,
         "source_ref": "experiments/EXP-020c/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-022",
+        "target": "exp:EXP-017",
+        "type": "Depends on",
+        "evidence": "Runs blind metric recovery, Ising criticality, and bijective bipartite CA directly on archived EXP-017 crystallized surfaces.",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-022/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-022b",
+        "target": "exp:EXP-022",
+        "type": "Depends on",
+        "evidence": "Fixes un-permutation indexing bug and confirms H071b double critical crossover on fresh seeds [22023, 46].",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-022b/SPECIFICATION.md",
         "date": TODAY,
         "epistemic_status": "OBSERVED",
     })

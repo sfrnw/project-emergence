@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-27T13:32:15.149575+00:00",
-  "node_count": 310,
-  "edge_count": 169,
+  "generated_utc": "2026-12-27T13:54:47.665807+00:00",
+  "node_count": 318,
+  "edge_count": 177,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1811,6 +1811,42 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H070a",
+      "type": "Hypothesis",
+      "label": "H070a: Blind spin-correlation metric recovery on 59 archived EXP-017 crystallized surfaces vs matched RRG-4 and chains. Refuted on g1 via an un-permutation index bug (inv_perm instead of perm; label-invariant d_hat passed g2 cleanly); archived intact.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H070b",
+      "type": "Hypothesis",
+      "label": "H070b: Double critical crossover on archived EXP-017 crystallized surfaces vs matched RRG-4 controls (236 Wolff chains, min T_eff=4647). Refuted on finite-size N=64 thresholds (RRG U4=0.636 < 0.650, chi_conn ratio 2.02x < 2.5x; reached 3.19x at N=80).",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H070c",
+      "type": "Hypothesis",
+      "label": "H070c: Coordinate-free bijective bipartite graph CA achieves 0/2128 reversal errors, 0/2128 light-cone violations, 1-bit Loschmidt echo shattering, and 3-way causal hierarchy. Refuted on early f_dmg(t=3) N=48 overlap while t_25 separated cleanly.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H071a",
+      "type": "Hypothesis",
+      "label": "H071a: Repaired un-permutation blind metric recovery on 59 archived EXP-017 surfaces achieves F1=0.9948 (0 FN across 133/133 graphs), overall rho_S=0.9739, and exact blind hierarchy (RRG < Surface < Chain, g2 PASS), but strictly refuted on g1 (surface_48 rho_S=0.9591 < 0.960) via lag-1 Bartlett autocorrelation under-correction on thin=2 Wolff chains (~60% FWER).",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H071b",
+      "type": "Hypothesis",
+      "label": "H071b: Prospectively verified finite-size (N=36..80) double critical crossover on archived EXP-017 crystallized surfaces vs matched RRG-4 (236/236 Wolff chains min T_eff=4744): at beta_c(2D)=0.4407 surfaces stay critical (U4=0.614..0.592, chi_conn growing 0.730->2.004, 3.16x above frozen RRG-4 at N=80) while at beta_c(RRG4)=0.3466 surfaces turn disordered (U4 0.414->0.269) below Bethe-critical RRG-4 (0.437->0.388). Role 6 kept SCALE/REALITY caps unchanged on frozen EXP-017 substrates.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H071c",
+      "type": "Hypothesis",
+      "label": "H071c: Coordinate-free bijective bipartite graph CA achieves 0/2128 reversal errors, 0/2128 geodesic light-cone violations, exact 0.0 vs 0.50 Loschmidt echo separation, and clean 3-way t_25 arrival hierarchy (RRG < Surface < Chain at N=48; RRG < Surface at N=64, 80 with zero overlap). Strictly refuted on g6 early f_dmg(t=3) overlap at N=64, 80.",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2024,6 +2060,18 @@
       "id": "exp:EXP-020c",
       "type": "Experiment",
       "label": "EXP-020c Post-relaxation [L, 2L] certification of non-Cartesian time arrow and exact L line momenta",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-022",
+      "type": "Experiment",
+      "label": "EXP-022 Staged multi-probe coordinate-free benchmark on EXP-017 surfaces (diagnostic archive)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-022b",
+      "type": "Experiment",
+      "label": "EXP-022b Repaired un-permutation metric recovery, double critical crossover, and bijective geodesic cones on EXP-017 surfaces",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3547,6 +3595,66 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "source": "exp:EXP-022",
+      "target": "hyp:H070a",
+      "type": "Contradicts",
+      "evidence": "Blind spin-correlation metric recovery on 59 archived EXP-017 crystallized surfaces vs matched RRG-4 and chains. Refuted on g1 via an un-permutation index bug (inv_perm instead of perm; label-invariant d_hat passed g2 cleanly); archived intact.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-022/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-022",
+      "target": "hyp:H070b",
+      "type": "Contradicts",
+      "evidence": "Double critical crossover on archived EXP-017 crystallized surfaces vs matched RRG-4 controls (236 Wolff chains, min T_eff=4647). Refuted on finite-size N=64 thresholds (RRG U4=0.636 < 0.650, chi_conn ratio 2.02x < 2.5x; reached 3.19x at N=80).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-022/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-022",
+      "target": "hyp:H070c",
+      "type": "Contradicts",
+      "evidence": "Coordinate-free bijective bipartite graph CA achieves 0/2128 reversal errors, 0/2128 light-cone violations, 1-bit Loschmidt echo shattering, and 3-way causal hierarchy. Refuted on early f_dmg(t=3) N=48 overlap while t_25 separated cleanly.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-022/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-022b",
+      "target": "hyp:H071a",
+      "type": "Contradicts",
+      "evidence": "Repaired un-permutation blind metric recovery on 59 archived EXP-017 surfaces achieves F1=0.9948 (0 FN across 133/133 graphs), overall rho_S=0.9739, and exact blind hierarchy (RRG < Surface < Chain, g2 PASS), but strictly refuted on g1 (surface_48 rho_S=0.9591 < 0.960) via lag-1 Bartlett autocorrelation under-correction on thin=2 Wolff chains (~60% FWER).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-022b/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-022b",
+      "target": "hyp:H071b",
+      "type": "Supports",
+      "evidence": "Prospectively verified finite-size (N=36..80) double critical crossover on archived EXP-017 crystallized surfaces vs matched RRG-4 (236/236 Wolff chains min T_eff=4744): at beta_c(2D)=0.4407 surfaces stay critical (U4=0.614..0.592, chi_conn growing 0.730->2.004, 3.16x above frozen RRG-4 at N=80) while at beta_c(RRG4)=0.3466 surfaces turn disordered (U4 0.414->0.269) below Bethe-critical RRG-4 (0.437->0.388). Role 6 kept SCALE/REALITY caps unchanged on frozen EXP-017 substrates.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-022b/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-022b",
+      "target": "hyp:H071c",
+      "type": "Contradicts",
+      "evidence": "Coordinate-free bijective bipartite graph CA achieves 0/2128 reversal errors, 0/2128 geodesic light-cone violations, exact 0.0 vs 0.50 Loschmidt echo separation, and clean 3-way t_25 arrival hierarchy (RRG < Surface < Chain at N=48; RRG < Surface at N=64, 80 with zero overlap). Strictly refuted on g6 early f_dmg(t=3) overlap at N=64, 80.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-022b/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "source": "exp:EXP-008r",
       "target": "hyp:H053a",
       "type": "Supports",
@@ -3745,6 +3853,26 @@
       "evidence": "Evaluates post-relaxation [L, 2L] window and exact L non-trivial line momenta on fresh seeds [20203, 44].",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-020c/SPECIFICATION.md",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-022",
+      "target": "exp:EXP-017",
+      "type": "Depends on",
+      "evidence": "Runs blind metric recovery, Ising criticality, and bijective bipartite CA directly on archived EXP-017 crystallized surfaces.",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-022/SPECIFICATION.md",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-022b",
+      "target": "exp:EXP-022",
+      "type": "Depends on",
+      "evidence": "Fixes un-permutation indexing bug and confirms H071b double critical crossover on fresh seeds [22023, 46].",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-022b/SPECIFICATION.md",
       "date": "2026-12-27",
       "epistemic_status": "OBSERVED"
     }

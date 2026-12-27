@@ -1,0 +1,22 @@
+{
+  "experiment": "EXP-022b",
+  "verifier": "reports/verification/check_022b.py (standalone pure NumPy)",
+  "max_csv_to_json_reagg_error": 0.0,
+  "standalone_ca_reversibility_and_lightcone_N80_ok": true,
+  "animation_surface_80_15_frames_bit_verified": true,
+  "overall_surface_f1": 0.9948481552692104,
+  "overall_surface_rho_s": 0.9738758746076793,
+  "verified_gates": {
+    "H071a_g1_blind_graph_and_geodesic_recovery": false,
+    "H071a_g2_blind_geometric_hierarchy": true,
+    "H071a_pass": false,
+    "H071b_g3_equilibration_certificate": true,
+    "H071b_g4_double_critical_crossover": true,
+    "H071b_pass": true,
+    "H071c_g5_exact_graph_reversibility_and_lightcone": true,
+    "H071c_g6_three_way_causal_cone_hierarchy": false,
+    "H071c_g7_coordinate_free_loschmidt_echo": true,
+    "H071c_pass": false
+  },
+  "status": "PASS"
+}

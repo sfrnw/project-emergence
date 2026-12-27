@@ -1743,6 +1743,74 @@
         "RQ06",
         "RQ11"
       ]
+    },
+    {
+      "id": "H070a",
+      "title": "Blind spin-correlation metric recovery on 59 archived EXP-017 crystallized surfaces vs matched RRG-4 and chains. Refuted on g1 via an un-permutation index bug (inv_perm instead of perm; label-invariant d_hat passed g2 cleanly); archived intact.",
+      "experiment": "EXP-022",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ01",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H070b",
+      "title": "Double critical crossover on archived EXP-017 crystallized surfaces vs matched RRG-4 controls (236 Wolff chains, min T_eff=4647). Refuted on finite-size N=64 thresholds (RRG U4=0.636 < 0.650, chi_conn ratio 2.02x < 2.5x; reached 3.19x at N=80).",
+      "experiment": "EXP-022",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ09",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H070c",
+      "title": "Coordinate-free bijective bipartite graph CA achieves 0/2128 reversal errors, 0/2128 light-cone violations, 1-bit Loschmidt echo shattering, and 3-way causal hierarchy. Refuted on early f_dmg(t=3) N=48 overlap while t_25 separated cleanly.",
+      "experiment": "EXP-022",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H071a",
+      "title": "Repaired un-permutation blind metric recovery on 59 archived EXP-017 surfaces achieves F1=0.9948 (0 FN across 133/133 graphs), overall rho_S=0.9739, and exact blind hierarchy (RRG < Surface < Chain, g2 PASS), but strictly refuted on g1 (surface_48 rho_S=0.9591 < 0.960) via lag-1 Bartlett autocorrelation under-correction on thin=2 Wolff chains (~60% FWER).",
+      "experiment": "EXP-022b",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ01",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H071b",
+      "title": "Prospectively verified finite-size (N=36..80) double critical crossover on archived EXP-017 crystallized surfaces vs matched RRG-4 (236/236 Wolff chains min T_eff=4744): at beta_c(2D)=0.4407 surfaces stay critical (U4=0.614..0.592, chi_conn growing 0.730->2.004, 3.16x above frozen RRG-4 at N=80) while at beta_c(RRG4)=0.3466 surfaces turn disordered (U4 0.414->0.269) below Bethe-critical RRG-4 (0.437->0.388). Role 6 kept SCALE/REALITY caps unchanged on frozen EXP-017 substrates.",
+      "experiment": "EXP-022b",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ09",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H071c",
+      "title": "Coordinate-free bijective bipartite graph CA achieves 0/2128 reversal errors, 0/2128 geodesic light-cone violations, exact 0.0 vs 0.50 Loschmidt echo separation, and clean 3-way t_25 arrival hierarchy (RRG < Surface < Chain at N=48; RRG < Surface at N=64, 80 with zero overlap). Strictly refuted on g6 early f_dmg(t=3) overlap at N=64, 80.",
+      "experiment": "EXP-022b",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ15"
+      ]
     }
   ]
 }
