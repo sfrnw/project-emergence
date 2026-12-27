@@ -1944,6 +1944,31 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H076a",
+      "title": "Single-copy (q=1, J=-2.40) AF spin + 6x deep-annealed (72,000 steps, T=8.00->0.08) exact LP Ricci-flatness unlocks spontaneous bipartition (>=6/8) and deeper rms_kappa (<=0.090) beating pure curvature (N=48, 64). Achieved dramatic flatness leap (frac_flat=0.635/0.533 vs pure 0.521/0.455; all_flat_v=0.313/0.213; squares/N=1.016/0.965), but strictly refuted (1/8 & 0/8 bipartite; rms_kappa=0.110/0.126 > pure 0.102/0.110): Role 6 discovered exact odd-(3,5)-free quarter-integer curvature quantization kappa=(M-2)/4 (3,508/3,508 edges) and exact q=1 magnetization lock |E++|-|E--|=2M trapping 8/15 runs at |M|=2.",
+      "experiment": "EXP-032",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H076b",
+      "title": "Single-rule q=1 AF + deep exact LP Ricci-flatness produces non-pinched, anti-tube, size-growing 2D spatial extension (N=48, 64). Passed 16/16 3-connected (15/16 4-connected), r3c=1.205->1.239, growing mean_dist (3.494->3.898), N=64 min_bal_cut=10, d_s_loc(15)=1.760 (vs 1.22 tube), p6N=6.95, and rw/diam=0.752, but strictly refuted on N=48 min_bal_cut=6 (one necked seed s5), N=64 dist_ratio_bip_3c=null (0/8 bipartite), and N=64 reeb_1width=5.875 < 6.0 (one elongated seed s4 while 7/8 hit 6).",
+      "experiment": "EXP-032",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

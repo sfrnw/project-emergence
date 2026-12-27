@@ -623,6 +623,7 @@ if __name__ == "__main__":
         ("EXP-026", "High-q paramagnetic Block-Gibbs co-evolution: dynamic K_5, K_{4,4} and Theorem 3 (0,2)-graph condensation boundary"),
         ("EXP-028", "Stress-testing December 2026 Coherence-Curvature Model (arXiv:2511.13423v3) vs exact LP Ollivier-Ricci flatness"),
         ("EXP-030", "Single-rule co-evolving AF spins + exact LP Ollivier-Ricci flatness at N=48, 64 (incremental local ORC engine)"),
+        ("EXP-032", "Single-copy (q=1) AF spin + 6x deep exact LP Ollivier-Ricci flatness & anti-tube discrete Urysohn 1-width diagnostics"),
         ("EXP-008r", "Factorial intervention on exchanged drives"),
         ("EXP-008q", "Withdrawal of a one-step pulse in a selected network"),
     ]:
@@ -795,6 +796,16 @@ if __name__ == "__main__":
         "evidence": "Couples spontaneous AF spins with exact incremental local LP Ollivier-Ricci flatness at N=48, 64 with strict 3-connectivity and non-saturated local spectral-dimension diagnostics.",
         "confidence": 1.0,
         "source_ref": "experiments/EXP-030/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-032",
+        "target": "exp:EXP-030",
+        "type": "Depends on",
+        "evidence": "Replaces q=4 spin copies with q=1 (J=-2.40) and 6x deeper paramagnetic annealing (72,000 steps, T=8.00->0.08), revealing odd-(3,5)-free quarter-integer curvature quantization and the |E++|-|E--|=2M magnetization conservation lock.",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-032/SPECIFICATION.md",
         "date": TODAY,
         "epistemic_status": "OBSERVED",
     })

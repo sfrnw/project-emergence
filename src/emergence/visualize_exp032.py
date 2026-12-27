@@ -140,8 +140,8 @@ def main() -> None:
             (1.60, "H076b anti-tube floor at N=64 (1.60)", "#059669"),
             (1.22, "1D tube C4xC16 ref (1.22)", "#dc2626"),
         ],
-        ylim_top=None,
-        loc="upper right",
+        ylim_top=3.45,
+        loc="upper left",
     )
 
     h = s["hypotheses"]

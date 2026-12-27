@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-27T19:48:32.324931+00:00",
-  "node_count": 336,
-  "edge_count": 195,
+  "generated_utc": "2026-12-27T20:09:39.098472+00:00",
+  "node_count": 339,
+  "edge_count": 198,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1913,6 +1913,18 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H076a",
+      "type": "Hypothesis",
+      "label": "H076a: Single-copy (q=1, J=-2.40) AF spin + 6x deep-annealed (72,000 steps, T=8.00->0.08) exact LP Ricci-flatness unlocks spontaneous bipartition (>=6/8) and deeper rms_kappa (<=0.090) beating pure curvature (N=48, 64). Achieved dramatic flatness leap (frac_flat=0.635/0.533 vs pure 0.521/0.455; all_flat_v=0.313/0.213; squares/N=1.016/0.965), but strictly refuted (1/8 & 0/8 bipartite; rms_kappa=0.110/0.126 > pure 0.102/0.110): Role 6 discovered exact odd-(3,5)-free quarter-integer curvature quantization kappa=(M-2)/4 (3,508/3,508 edges) and exact q=1 magnetization lock |E++|-|E--|=2M trapping 8/15 runs at |M|=2.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H076b",
+      "type": "Hypothesis",
+      "label": "H076b: Single-rule q=1 AF + deep exact LP Ricci-flatness produces non-pinched, anti-tube, size-growing 2D spatial extension (N=48, 64). Passed 16/16 3-connected (15/16 4-connected), r3c=1.205->1.239, growing mean_dist (3.494->3.898), N=64 min_bal_cut=10, d_s_loc(15)=1.760 (vs 1.22 tube), p6N=6.95, and rw/diam=0.752, but strictly refuted on N=48 min_bal_cut=6 (one necked seed s5), N=64 dist_ratio_bip_3c=null (0/8 bipartite), and N=64 reeb_1width=5.875 < 6.0 (one elongated seed s4 while 7/8 hit 6).",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2162,6 +2174,12 @@
       "id": "exp:EXP-030",
       "type": "Experiment",
       "label": "EXP-030 Single-rule co-evolving AF spins + exact LP Ollivier-Ricci flatness at N=48, 64 (incremental local ORC engine)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-032",
+      "type": "Experiment",
+      "label": "EXP-032 Single-copy (q=1) AF spin + 6x deep exact LP Ollivier-Ricci flatness & anti-tube discrete Urysohn 1-width diagnostics",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3873,6 +3891,26 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "source": "exp:EXP-032",
+      "target": "hyp:H076a",
+      "type": "Contradicts",
+      "evidence": "Single-copy (q=1, J=-2.40) AF spin + 6x deep-annealed (72,000 steps, T=8.00->0.08) exact LP Ricci-flatness unlocks spontaneous bipartition (>=6/8) and deeper rms_kappa (<=0.090) beating pure curvature (N=48, 64). Achieved dramatic flatness leap (frac_flat=0.635/0.533 vs pure 0.521/0.455; all_flat_v=0.313/0.213; squares/N=1.016/0.965), but strictly refuted (1/8 & 0/8 bipartite; rms_kappa=0.110/0.126 > pure 0.102/0.110): Role 6 discovered exact odd-(3,5)-free quarter-integer curvature quantization kappa=(M-2)/4 (3,508/3,508 edges) and exact q=1 magnetization lock |E++|-|E--|=2M trapping 8/15 runs at |M|=2.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-032/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-032",
+      "target": "hyp:H076b",
+      "type": "Contradicts",
+      "evidence": "Single-rule q=1 AF + deep exact LP Ricci-flatness produces non-pinched, anti-tube, size-growing 2D spatial extension (N=48, 64). Passed 16/16 3-connected (15/16 4-connected), r3c=1.205->1.239, growing mean_dist (3.494->3.898), N=64 min_bal_cut=10, d_s_loc(15)=1.760 (vs 1.22 tube), p6N=6.95, and rw/diam=0.752, but strictly refuted on N=48 min_bal_cut=6 (one necked seed s5), N=64 dist_ratio_bip_3c=null (0/8 bipartite), and N=64 reeb_1width=5.875 < 6.0 (one elongated seed s4 while 7/8 hit 6).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-032/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "source": "exp:EXP-008r",
       "target": "hyp:H053a",
       "type": "Supports",
@@ -4161,6 +4199,16 @@
       "evidence": "Couples spontaneous AF spins with exact incremental local LP Ollivier-Ricci flatness at N=48, 64 with strict 3-connectivity and non-saturated local spectral-dimension diagnostics.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-030/SPECIFICATION.md",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-032",
+      "target": "exp:EXP-030",
+      "type": "Depends on",
+      "evidence": "Replaces q=4 spin copies with q=1 (J=-2.40) and 6x deeper paramagnetic annealing (72,000 steps, T=8.00->0.08), revealing odd-(3,5)-free quarter-integer curvature quantization and the |E++|-|E--|=2M magnetization conservation lock.",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-032/SPECIFICATION.md",
       "date": "2026-12-27",
       "epistemic_status": "OBSERVED"
     }
