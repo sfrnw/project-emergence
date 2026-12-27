@@ -168,7 +168,13 @@ def test_numba_stage_preserves_cn_and_deg_invariants() -> None:
     deg = A.sum(axis=1).astype(np.int32)
     cn = (A.astype(np.int32) @ A.astype(np.int32)).astype(np.int32)
     np.fill_diagonal(cn, 0)
-    sp, sa, ep, ea, _ = _run_stage_numba(S, A, deg, cn, -0.6, 2.5, 1.5, 0.8, 25, np.uint64(98765))
+    sp, sa, ep, ea, st = _run_stage_numba(S, A, deg, cn, -0.6, 2.5, 1.5, 0.8, 25, np.uint64(98765))
+    # Verify chained stage call with uint64 cast works even when MSB is set
+    sp2, sa2, ep2, ea2, _ = _run_stage_numba(
+        S, A, deg, cn, -0.6, 2.5, 1.5, 1.2, 5, np.uint64(int(st) | (1 << 63))
+    )
+    assert sp2 == 5 * q * n and ep2 == 5 * n
+    assert 0 <= sa2 <= sp2 and 0 <= ea2 <= ep2
     assert sp == 25 * q * n
     assert ep == 25 * n
     assert 0 <= sa <= sp and 0 <= ea <= ep

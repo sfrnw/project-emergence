@@ -509,7 +509,7 @@ def main() -> None:
 
                 for st_idx, beta in enumerate(betas):
                     sp, sa, ep, ea, state_u64 = _run_stage_numba(
-                        S, A, deg, cn, J, lam, kappa, float(beta), SWEEPS_PER_STAGE, state_u64
+                        S, A, deg, cn, J, lam, kappa, float(beta), SWEEPS_PER_STAGE, np.uint64(state_u64)
                     )
                     total_s_props += sp
                     total_s_acc += sa
