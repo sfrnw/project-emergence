@@ -22,6 +22,7 @@ Fresh disjoint seed stream: np.random.SeedSequence([26026, 51]).
 
 from __future__ import annotations
 
+from concurrent.futures import ProcessPoolExecutor
 import json
 import math
 import os
@@ -864,6 +865,127 @@ def bootstrap_ci(vals: np.ndarray, rng: np.random.Generator, reps: int = BOOT_RE
     return mean, float(lo), float(hi)
 
 
+def _run_single_job(
+    job: tuple[int, str, float, float, float, int, np.random.SeedSequence]
+) -> tuple[dict, str, np.ndarray, np.ndarray, tuple[str, dict] | None]:
+    full_speed()
+    n, arm_name, J_target, lam, kappa, seed_idx, child_ss = job
+    sign_J = 0.0 if J_target == 0.0 else (1.0 if J_target > 0.0 else -1.0)
+    j_ramp = np.linspace(J_START, J_END, RAMP_STAGES)
+    rng = np.random.default_rng(child_ss)
+
+    A0 = make_initial_connected_er(n, rng)
+    A, deg, cn, nbr, nbr_pos, edge_u, edge_v, edge_pos, n_edges = init_graph_structs(A0)
+    S = rng.choice(np.array([-1, 1], dtype=np.int8), size=(Q_SPINS, n))
+
+    record_movie = (
+        n == 32
+        and seed_idx == 0
+        and arm_name in ("ferro_q384", "antiferro_q384", "antiferro_q384_cn2")
+    )
+    frames: list[dict] = []
+    prev_pos: np.ndarray | None = None
+
+    def _snap(stage_label: str, j_val: float, sweep_num: int) -> None:
+        nonlocal prev_pos
+        G_s = nx.from_numpy_array(A)
+        pos = positions(G_s, before=prev_pos, rounds=180)
+        prev_pos = pos
+        iu, iv = np.triu_indices(n, k=1)
+        mask = A[iu, iv] != 0
+        edges_list = [[int(u), int(v)] for u, v in zip(iu[mask], iv[mask])]
+        n_tri_s, n_sq_s = count_triangles_and_squares(A)
+        comps_s = list(nx.connected_components(G_s))
+        comp_id = [0] * n
+        for cid, comp in enumerate(sorted(comps_s, key=len, reverse=True)):
+            for v_id in comp:
+                comp_id[v_id] = cid
+        lcc_s = max(comps_s, key=len)
+        frames.append(
+            {
+                "stage": stage_label,
+                "J": round(float(j_val), 3),
+                "sweep": int(sweep_num),
+                "positions": packed(pos),
+                "edges": edges_list,
+                "comp_id": comp_id,
+                "triangles_per_n": round(n_tri_s / float(n), 3),
+                "squares_per_n": round(n_sq_s / float(n), 3),
+                "lcc_frac": round(len(lcc_s) / float(n), 3),
+                "n_components": int(len(comps_s)),
+                "is_bipartite": bool(nx.is_bipartite(G_s)),
+            }
+        )
+
+    if record_movie:
+        _snap("init", 0.0, 0)
+
+    state_u64 = np.uint64(int(rng.integers(1, 2**63 - 1)))
+    tot_ep = tot_ea = tot_sp = tot_sa = 0
+    sweeps_done = 0
+
+    for st_idx, j_mag in enumerate(j_ramp):
+        j_cur = sign_J * float(j_mag)
+        n_edges, ep, ea, sp, sa, state_u64 = _run_sweeps_numba(
+            S, A, deg, cn, nbr, nbr_pos, edge_u, edge_v, edge_pos, n_edges,
+            j_cur, lam, kappa, SWEEPS_PER_RAMP, np.uint64(state_u64)
+        )
+        tot_ep += ep
+        tot_ea += ea
+        tot_sp += sp
+        tot_sa += sa
+        sweeps_done += SWEEPS_PER_RAMP
+        if record_movie and st_idx in (1, 4, 7, 9):
+            _snap(f"ramp{st_idx+1}", j_cur, sweeps_done)
+
+    eq_chunks = [350, 350, 350, 350]
+    last_sw_acc = 0.0
+    for c_idx, n_sw in enumerate(eq_chunks):
+        n_edges, ep, ea, sp, sa, state_u64 = _run_sweeps_numba(
+            S, A, deg, cn, nbr, nbr_pos, edge_u, edge_v, edge_pos, n_edges,
+            J_target, lam, kappa, n_sw, np.uint64(state_u64)
+        )
+        tot_ep += ep
+        tot_ea += ea
+        tot_sp += sp
+        tot_sa += sa
+        sweeps_done += n_sw
+        last_sw_acc = sa / float(sp) if sp > 0 else 0.0
+        if record_movie:
+            _snap(f"eq{c_idx+1}", J_target, sweeps_done)
+
+    cn_exact = A.astype(np.int32) @ A.astype(np.int32)
+    np.fill_diagonal(cn_exact, 0)
+    assert np.array_equal(cn, cn_exact), "cn drift!"
+    assert np.array_equal(deg, A.sum(axis=1)), "deg drift!"
+    assert int(A.sum()) // 2 == n_edges, "n_edges drift!"
+
+    mu_final = Q_SPINS * math.log(math.cosh(abs(J_target))) if J_target != 0.0 else 0.0
+    energy = brute_force_energy(S, A, J_target, mu_final, lam, kappa)
+    metrics = measure_graph_state(S, A, J_target, rng)
+
+    row = {
+        "arm": arm_name,
+        "n": int(n),
+        "seed": int(seed_idx),
+        "J": float(J_target),
+        "mu": float(mu_final),
+        "lam": float(lam),
+        "kappa": float(kappa),
+        "final_energy": float(energy),
+        "edge_acc_rate": tot_ea / float(tot_ep) if tot_ep > 0 else 0.0,
+        "switch_acc_rate": tot_sa / float(tot_sp) if tot_sp > 0 else 0.0,
+        "switch_acc_rate_final": last_sw_acc,
+        **metrics,
+    }
+    key = f"{arm_name}_N{n}_s{seed_idx}"
+    movie_payload = (
+        arm_name,
+        {"J": J_target, "lam": lam, "kappa": kappa, "frames": frames},
+    ) if record_movie else None
+    return row, key, A.astype(np.uint8), S[:16].astype(np.int8), movie_payload
+
+
 def main() -> None:
     full_speed()
     t0 = time.perf_counter()
@@ -874,15 +996,16 @@ def main() -> None:
     child_streams = master_ss.spawn(total_runs + 2)
     boot_rng = np.random.default_rng(child_streams[-1])
 
-    j_ramp = np.linspace(J_START, J_END, RAMP_STAGES)
+    jobs = []
+    stream_idx = 0
+    for n in N_LIST:
+        for arm_name, J_target, lam, kappa in ARMS:
+            for seed_idx in range(N_SEEDS):
+                jobs.append((n, arm_name, J_target, lam, kappa, seed_idx, child_streams[stream_idx]))
+                stream_idx += 1
 
-    # Warm up Numba JIT
-    A_w0 = np.zeros((6, 6), dtype=np.int8)
-    A_w0[0, 1] = A_w0[1, 0] = 1
-    A_w0[2, 3] = A_w0[3, 2] = 1
-    A_w, deg_w, cn_w, nbr_w, nbrp_w, eu_w, ev_w, ep_w, ne_w = init_graph_structs(A_w0)
-    S_w = np.ones((8, 6), dtype=np.int8)
-    _run_sweeps_numba(S_w, A_w, deg_w, cn_w, nbr_w, nbrp_w, eu_w, ev_w, ep_w, ne_w, -0.25, 16.0, 6.0, 2, np.uint64(123))
+    n_workers = min(8, os.cpu_count() or 4)
+    print(f"Running {len(jobs)} EXP-026 jobs across {n_workers} worker processes...", flush=True)
 
     rows: list[dict] = []
     saved_arrays: dict[str, np.ndarray] = {}
@@ -899,135 +1022,15 @@ def main() -> None:
         "arms": {},
     }
 
-    stream_idx = 0
-    for n in N_LIST:
-        for arm_name, J_target, lam, kappa in ARMS:
-            sign_J = 0.0 if J_target == 0.0 else (1.0 if J_target > 0.0 else -1.0)
-            for seed_idx in range(N_SEEDS):
-                rng = np.random.default_rng(child_streams[stream_idx])
-                stream_idx += 1
-
-                A0 = make_initial_connected_er(n, rng)
-                A, deg, cn, nbr, nbr_pos, edge_u, edge_v, edge_pos, n_edges = init_graph_structs(A0)
-                S = rng.choice(np.array([-1, 1], dtype=np.int8), size=(Q_SPINS, n))
-
-                record_movie = (
-                    n == 32
-                    and seed_idx == 0
-                    and arm_name in ("ferro_q384", "antiferro_q384", "antiferro_q384_cn2")
-                )
-                frames: list[dict] = []
-                prev_pos: np.ndarray | None = None
-
-                def _snap(stage_label: str, j_val: float, sweep_num: int) -> None:
-                    nonlocal prev_pos
-                    G_s = nx.from_numpy_array(A)
-                    pos = positions(G_s, before=prev_pos, rounds=180)
-                    prev_pos = pos
-                    iu, iv = np.triu_indices(n, k=1)
-                    mask = A[iu, iv] != 0
-                    edges_list = [[int(u), int(v)] for u, v in zip(iu[mask], iv[mask])]
-                    n_tri_s, n_sq_s = count_triangles_and_squares(A)
-                    comps_s = list(nx.connected_components(G_s))
-                    comp_id = [0] * n
-                    for cid, comp in enumerate(sorted(comps_s, key=len, reverse=True)):
-                        for v_id in comp:
-                            comp_id[v_id] = cid
-                    lcc_s = max(comps_s, key=len)
-                    frames.append(
-                        {
-                            "stage": stage_label,
-                            "J": round(float(j_val), 3),
-                            "sweep": int(sweep_num),
-                            "positions": packed(pos),
-                            "edges": edges_list,
-                            "comp_id": comp_id,
-                            "triangles_per_n": round(n_tri_s / float(n), 3),
-                            "squares_per_n": round(n_sq_s / float(n), 3),
-                            "lcc_frac": round(len(lcc_s) / float(n), 3),
-                            "n_components": int(len(comps_s)),
-                            "is_bipartite": bool(nx.is_bipartite(G_s)),
-                        }
-                    )
-
-                if record_movie:
-                    _snap("init", 0.0, 0)
-
-                state_u64 = np.uint64(int(rng.integers(1, 2**63 - 1)))
-                tot_ep = tot_ea = tot_sp = tot_sa = 0
-                sweeps_done = 0
-
-                # Ramp stages
-                for st_idx, j_mag in enumerate(j_ramp):
-                    j_cur = sign_J * float(j_mag)
-                    n_edges, ep, ea, sp, sa, state_u64 = _run_sweeps_numba(
-                        S, A, deg, cn, nbr, nbr_pos, edge_u, edge_v, edge_pos, n_edges,
-                        j_cur, lam, kappa, SWEEPS_PER_RAMP, np.uint64(state_u64)
-                    )
-                    tot_ep += ep
-                    tot_ea += ea
-                    tot_sp += sp
-                    tot_sa += sa
-                    sweeps_done += SWEEPS_PER_RAMP
-                    if record_movie and st_idx in (1, 4, 7, 9):
-                        _snap(f"ramp{st_idx+1}", j_cur, sweeps_done)
-
-                # Equilibrium sweeps in 4 chunks (so we can record movie milestones cleanly)
-                eq_chunks = [350, 350, 350, 350]
-                last_sw_acc = 0.0
-                for c_idx, n_sw in enumerate(eq_chunks):
-                    n_edges, ep, ea, sp, sa, state_u64 = _run_sweeps_numba(
-                        S, A, deg, cn, nbr, nbr_pos, edge_u, edge_v, edge_pos, n_edges,
-                        J_target, lam, kappa, n_sw, np.uint64(state_u64)
-                    )
-                    tot_ep += ep
-                    tot_ea += ea
-                    tot_sp += sp
-                    tot_sa += sa
-                    sweeps_done += n_sw
-                    last_sw_acc = sa / float(sp) if sp > 0 else 0.0
-                    if record_movie:
-                        _snap(f"eq{c_idx+1}", J_target, sweeps_done)
-
-                # Exact structural invariant checks
-                cn_exact = A.astype(np.int32) @ A.astype(np.int32)
-                np.fill_diagonal(cn_exact, 0)
-                assert np.array_equal(cn, cn_exact), "cn drift!"
-                assert np.array_equal(deg, A.sum(axis=1)), "deg drift!"
-                assert int(A.sum()) // 2 == n_edges, "n_edges drift!"
-
-                mu_final = Q_SPINS * math.log(math.cosh(abs(J_target))) if J_target != 0.0 else 0.0
-                energy = brute_force_energy(S, A, J_target, mu_final, lam, kappa)
-                metrics = measure_graph_state(S, A, J_target, rng)
-
-                row = {
-                    "arm": arm_name,
-                    "n": int(n),
-                    "seed": int(seed_idx),
-                    "J": float(J_target),
-                    "mu": float(mu_final),
-                    "lam": float(lam),
-                    "kappa": float(kappa),
-                    "final_energy": float(energy),
-                    "edge_acc_rate": tot_ea / float(tot_ep) if tot_ep > 0 else 0.0,
-                    "switch_acc_rate": tot_sa / float(tot_sp) if tot_sp > 0 else 0.0,
-                    "switch_acc_rate_final": last_sw_acc,
-                    **metrics,
-                }
-                rows.append(row)
-
-                key = f"{arm_name}_N{n}_s{seed_idx}"
-                saved_arrays[f"A_{key}"] = A.astype(np.uint8)
-                # Save first 16 spin copies for lightweight raw spin verification + full mean_abs_mag
-                saved_arrays[f"S16_{key}"] = S[:16].astype(np.int8)
-
-                if record_movie:
-                    movie_data["arms"][arm_name] = {
-                        "J": J_target,
-                        "lam": lam,
-                        "kappa": kappa,
-                        "frames": frames,
-                    }
+    with ProcessPoolExecutor(max_workers=n_workers) as pool:
+        for done_idx, (row, key, A_u8, S16_i8, movie_payload) in enumerate(pool.map(_run_single_job, jobs), start=1):
+            rows.append(row)
+            saved_arrays[f"A_{key}"] = A_u8
+            saved_arrays[f"S16_{key}"] = S16_i8
+            if movie_payload is not None:
+                movie_data["arms"][movie_payload[0]] = movie_payload[1]
+            if done_idx % 16 == 0 or done_idx == len(jobs):
+                print(f"  Completed {done_idx}/{len(jobs)} jobs ({time.perf_counter() - t0:.1f}s)", flush=True)
 
     df = pd.DataFrame(rows)
     df.to_csv(OUT_DIR / "runs.csv", index=False)
