@@ -625,6 +625,7 @@ if __name__ == "__main__":
         ("EXP-030", "Single-rule co-evolving AF spins + exact LP Ollivier-Ricci flatness at N=48, 64 (incremental local ORC engine)"),
         ("EXP-032", "Single-copy (q=1) AF spin + 6x deep exact LP Ollivier-Ricci flatness & anti-tube discrete Urysohn 1-width diagnostics"),
         ("EXP-034", "Parallel Tempering + exact AF Wolff cluster flips on single-rule spin-Ricci flatness (N=36, 48): 11/12 bipartite, 94.4% flat & K_{2,3} branching traps"),
+        ("EXP-036", "Single-rule 2-hop congestion + AF spin + exact LP Ricci crystallization: 12th theorem certified & first 2 exact flat 2D manifolds (T^2 + K^2) crystallized at eta=0"),
         ("EXP-008r", "Factorial intervention on exchanged drives"),
         ("EXP-008q", "Withdrawal of a one-step pulse in a selected network"),
     ]:
@@ -817,6 +818,32 @@ if __name__ == "__main__":
         "evidence": "Tests R=10 Parallel Tempering + exact AF Wolff cluster flips vs matched-compute SA at N=36, 48; achieves 11/12 bipartite & 94.4% flat runs while exposing geometric PT swap bottlenecks and 19%-40% K_{2,3}-branched 3-square flat local minima.",
         "confidence": 1.0,
         "source_ref": "experiments/EXP-034/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "eq:cn2_ricci_flat_surface_theorem",
+        "type": "Equation",
+        "label": "Theorem 1: Exact Equivalence of Zero-Defect Ground States (AF Spins + Exact LP Ricci Flatness + 2-Hop Congestion, 2*lam>|J|) to Closed Flat Euclidean 2-Manifolds (T^2 / K^2)",
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "eq:cn2_ricci_flat_surface_theorem",
+        "target": "exp:EXP-036",
+        "type": "Supports",
+        "evidence": "Proves H(S,G) >= -2|J|N with equality iff the 4-cycle complex K(G) is a closed flat Euclidean 2-torus or Klein bottle (zero square counting); Role 6 certified [DERIVED] in EXP-036.",
+        "confidence": 1.0,
+        "source_ref": "mathematics/proofs/cn2_ricci_flat_surface_theorem.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-036",
+        "target": "exp:EXP-034",
+        "type": "Depends on",
+        "evidence": "Tests 2-hop congestion eta=4 vs eta=0 ablation; eta=0 pure 3-term AF+Ricci+soft-deg4 rule crystallized first 2 exact defect-free closed flat 2D manifolds at N=36 (twisted torus + diagonal-glide Klein bottle) while diagnosing eta=4 cn=3 transition-state blocking.",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-036/SPECIFICATION.md",
         "date": TODAY,
         "epistemic_status": "OBSERVED",
     })

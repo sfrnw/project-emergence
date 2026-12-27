@@ -1,8 +1,8 @@
 # Exact Topological Characterization of Zero-Energy Ground States Under Coupled Spins, Ollivier–Ricci Flatness, and 2-Hop Local Congestion
 
-**Status**: `[DERIVED]` (pending independent Role 6 audit in `EXP-036`)  
+**Status**: `[DERIVED]` (Role 6 certified in `reports/negative_results/adversarial_review_exp036.md`)  
 **Date**: 2026-12-27  
-**Linked Experiments**: `EXP-034` (discovery of $K_{2,3}$ branching traps & $C_m[2K_1]$), `EXP-036` (crystallization test & formal audit)  
+**Linked Experiments**: `EXP-034` (discovery of $K_{2,3}$ branching traps & $C_m[2K_1]$), `EXP-036` (crystallization test & formal Role 6 certification)  
 **Prerequisite**: `mathematics/proofs/ricci_flat_quantization_and_k23_nonmanifolds.md` (Proposition 1)
 
 ---

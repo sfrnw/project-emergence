@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-27T20:34:58.126785+00:00",
-  "node_count": 342,
-  "edge_count": 201,
+  "generated_utc": "2026-12-27T21:02:51.110006+00:00",
+  "node_count": 346,
+  "edge_count": 205,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1937,6 +1937,18 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H078a",
+      "type": "Hypothesis",
+      "label": "H078a: Strong 2-hop local congestion (eta=4.0) eliminates K_{2,3} non-manifold traps and deepens Ricci flatness (<=0.075) & 2-square fraction (>=0.85) across N=36, 48. Strictly refuted: eta=4.0 eliminated 100% of cn>2 pairs (0/16) and raised N=48 d_s_loc_15 to 1.81 (1.82 in PT with 1.1 round trips), but blocked 5/7 downhill defect-healing switches across cn=3 transition states (rms=0.085/0.118, N=48 flatE=0.752).",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H078b",
+      "type": "Hypothesis",
+      "label": "H078b: Single-rule coordinate-free crystallization into exact defect-free closed flat 2D manifolds (T^2 / K^2) under cn<=2 (eta=4.0) at N=36, 48. Strictly refuted on primary arm (0/16 perfect surfaces; N=36 s6 finished 1 switch away), while the eta=0.0 pure 3-term ablation (no_cn2_af_ricci_sa_wolff) achieved the lab's first coordinate-free crystallization of 2 exact defect-free flat 2D manifolds at N=36 (s1 twisted torus Cay(Z_36,{+-1,+-5}), s4 diagonal-glide Klein bottle; H=-216.0, rms_kappa=0.000, max_cn=2, 0 hard constraints). Theorem 1 (cn2_ricci_flat_surface_theorem.md) certified [DERIVED] (proved_theorems: 11->12).",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2201,6 +2213,12 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "exp:EXP-036",
+      "type": "Experiment",
+      "label": "EXP-036 Single-rule 2-hop congestion + AF spin + exact LP Ricci crystallization: 12th theorem certified & first 2 exact flat 2D manifolds (T^2 + K^2) crystallized at eta=0",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008r",
       "type": "Experiment",
       "label": "EXP-008r Factorial intervention on exchanged drives",
@@ -2234,6 +2252,12 @@
       "id": "eq:ccm_hastings_and_flat_ricci",
       "type": "Equation",
       "label": "Exact CCM Equilibrium Clique Dominance (N in [6,187]) & Lazy-Walk Ollivier-Ricci Curvature Spectrum on 4-Regular Graphs",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "eq:cn2_ricci_flat_surface_theorem",
+      "type": "Equation",
+      "label": "Theorem 1: Exact Equivalence of Zero-Defect Ground States (AF Spins + Exact LP Ricci Flatness + 2-Hop Congestion, 2*lam>|J|) to Closed Flat Euclidean 2-Manifolds (T^2 / K^2)",
       "epistemic_status": "DERIVED"
     }
   ],
@@ -3949,6 +3973,26 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "source": "exp:EXP-036",
+      "target": "hyp:H078a",
+      "type": "Contradicts",
+      "evidence": "Strong 2-hop local congestion (eta=4.0) eliminates K_{2,3} non-manifold traps and deepens Ricci flatness (<=0.075) & 2-square fraction (>=0.85) across N=36, 48. Strictly refuted: eta=4.0 eliminated 100% of cn>2 pairs (0/16) and raised N=48 d_s_loc_15 to 1.81 (1.82 in PT with 1.1 round trips), but blocked 5/7 downhill defect-healing switches across cn=3 transition states (rms=0.085/0.118, N=48 flatE=0.752).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-036/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-036",
+      "target": "hyp:H078b",
+      "type": "Contradicts",
+      "evidence": "Single-rule coordinate-free crystallization into exact defect-free closed flat 2D manifolds (T^2 / K^2) under cn<=2 (eta=4.0) at N=36, 48. Strictly refuted on primary arm (0/16 perfect surfaces; N=36 s6 finished 1 switch away), while the eta=0.0 pure 3-term ablation (no_cn2_af_ricci_sa_wolff) achieved the lab's first coordinate-free crystallization of 2 exact defect-free flat 2D manifolds at N=36 (s1 twisted torus Cay(Z_36,{+-1,+-5}), s4 diagonal-glide Klein bottle; H=-216.0, rms_kappa=0.000, max_cn=2, 0 hard constraints). Theorem 1 (cn2_ricci_flat_surface_theorem.md) certified [DERIVED] (proved_theorems: 11->12).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-036/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "source": "exp:EXP-008r",
       "target": "hyp:H053a",
       "type": "Supports",
@@ -4257,6 +4301,26 @@
       "evidence": "Tests R=10 Parallel Tempering + exact AF Wolff cluster flips vs matched-compute SA at N=36, 48; achieves 11/12 bipartite & 94.4% flat runs while exposing geometric PT swap bottlenecks and 19%-40% K_{2,3}-branched 3-square flat local minima.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-034/SPECIFICATION.md",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "eq:cn2_ricci_flat_surface_theorem",
+      "target": "exp:EXP-036",
+      "type": "Supports",
+      "evidence": "Proves H(S,G) >= -2|J|N with equality iff the 4-cycle complex K(G) is a closed flat Euclidean 2-torus or Klein bottle (zero square counting); Role 6 certified [DERIVED] in EXP-036.",
+      "confidence": 1.0,
+      "source_ref": "mathematics/proofs/cn2_ricci_flat_surface_theorem.md",
+      "date": "2026-12-27",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "exp:EXP-036",
+      "target": "exp:EXP-034",
+      "type": "Depends on",
+      "evidence": "Tests 2-hop congestion eta=4 vs eta=0 ablation; eta=0 pure 3-term AF+Ricci+soft-deg4 rule crystallized first 2 exact defect-free closed flat 2D manifolds at N=36 (twisted torus + diagonal-glide Klein bottle) while diagnosing eta=4 cn=3 transition-state blocking.",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-036/SPECIFICATION.md",
       "date": "2026-12-27",
       "epistemic_status": "OBSERVED"
     }

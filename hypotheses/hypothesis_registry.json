@@ -1994,6 +1994,31 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H078a",
+      "title": "Strong 2-hop local congestion (eta=4.0) eliminates K_{2,3} non-manifold traps and deepens Ricci flatness (<=0.075) & 2-square fraction (>=0.85) across N=36, 48. Strictly refuted: eta=4.0 eliminated 100% of cn>2 pairs (0/16) and raised N=48 d_s_loc_15 to 1.81 (1.82 in PT with 1.1 round trips), but blocked 5/7 downhill defect-healing switches across cn=3 transition states (rms=0.085/0.118, N=48 flatE=0.752).",
+      "experiment": "EXP-036",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H078b",
+      "title": "Single-rule coordinate-free crystallization into exact defect-free closed flat 2D manifolds (T^2 / K^2) under cn<=2 (eta=4.0) at N=36, 48. Strictly refuted on primary arm (0/16 perfect surfaces; N=36 s6 finished 1 switch away), while the eta=0.0 pure 3-term ablation (no_cn2_af_ricci_sa_wolff) achieved the lab's first coordinate-free crystallization of 2 exact defect-free flat 2D manifolds at N=36 (s1 twisted torus Cay(Z_36,{+-1,+-5}), s4 diagonal-glide Klein bottle; H=-216.0, rms_kappa=0.000, max_cn=2, 0 hard constraints). Theorem 1 (cn2_ricci_flat_surface_theorem.md) certified [DERIVED] (proved_theorems: 11->12).",
+      "experiment": "EXP-036",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }
