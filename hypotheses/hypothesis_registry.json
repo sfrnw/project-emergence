@@ -1847,6 +1847,42 @@
         "RQ03",
         "RQ15"
       ]
+    },
+    {
+      "id": "H073a",
+      "title": "High-q (q=384) paramagnetic ferromagnetic co-evolving spin-graph clique collapse via exact Rao-Blackwellized Block-Gibbs sampler (J=+0.25, lam=16, k=0, N=32, 48). Dynamically confirmed Proposition 1: tri/N=1.926/1.682, lcc=0.281/0.328, 0/16 bipartite, exact census 31 K_5 + 5 K_6 (N=32) and 45 K_5 (N=48), mean_deg=4.12/4.01.",
+      "experiment": "EXP-026",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H073b",
+      "title": "High-q (q=384) paramagnetic antiferromagnetic co-evolving spin-graph biclique collapse (J=-0.25, lam=16, k=0, N=32, 48). Dynamically confirmed Proposition 2: 0.000 tri/N, 16/16 strictly bipartite, sq/N=4.500 (N=32, 32/32 exact K_{4,4} across 8/8 seeds, lcc=0.250) and sq/N=4.250 (N=48, 41/46 exact K_{4,4}, lcc=0.193), deg=4.00.",
+      "experiment": "EXP-026",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H073c",
+      "title": "High-q (q=384) paramagnetic antiferromagnetic + local cn<=2 condensation test of Theorem 3 (J=-0.25, lam=16, k=6, N=32, 48). Passed N=32 cleanly (8/8 bipartite, tri/N=0, sq/N=1.320=4.83x null, lcc=0.531, cn02=0.789; exact census 4 Heawood complements + 2 Q_4 hypercubes), but strictly refuted at N=48 (lcc=1.000, sq/N=0.586, sw_acc=0.092) where Theta(ln N) graph entropy deficit (2.735 nats/v vs 1.932 fluid-to-crystal gain) places q=384 on the connected fluid side; Theorem 3 certified [DERIVED].",
+      "experiment": "EXP-026",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ15"
+      ]
     }
   ]
 }

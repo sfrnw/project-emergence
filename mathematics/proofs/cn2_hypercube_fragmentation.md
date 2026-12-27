@@ -1,9 +1,9 @@
 # Bounded-Component Collapse of Local Common-Neighbor-Regulated Paramagnetic Spin-Graph Co-Evolution
 
-**Status**: `[DERIVED]` (To be independently audited by Role 6 alongside `EXP-026`)  
+**Status**: `[DERIVED]` (Independently audited and certified by Role 6 in `reports/negative_results/adversarial_review_exp026.md`, 2026-12-27)  
 **Date**: 2026-12-27  
 **Linked Experiment**: `EXP-026` (`H073a`–`H073c`, Stage 2 `SPACE`, Stage 3 `LOCALITY` & Stage 7 `REALITY`)  
-**Relation to Prior Project Proofs**: Extends `mathematics/proofs/coevolving_spin_graph_fragmentation.md` (Propositions 1 & 2) and connects to `mathematics/proofs/bits_count_squares.md` (`EXP-013`, Session 36) by proving that adding the local common-neighbor anti-biclique bound $\mathrm{cn}(i, j) \le 2$ still traps the high-temperature antiferromagnetic spin-graph weight in $O(1)$-size $(0, 2)$-graph components of at most $16$ vertices.
+**Relation to Prior Project Proofs**: Extends `mathematics/proofs/coevolving_spin_graph_fragmentation.md` (Propositions 1 & 2) and generalizes `mathematics/proofs/bits_count_squares.md` (`EXP-013`, Session 36, which assumed hard bipartition) and Mulder (1979) on $(0, 2)$-graphs by removing the bipartition assumption and proving that adding the local common-neighbor anti-biclique bound $\mathrm{cn}(i, j) \le 2$ still traps the high-temperature antiferromagnetic spin-graph weight in $O(1)$-size $(0, 2)$-graph components of at most $16$ vertices.
 
 ---
 
@@ -56,15 +56,15 @@ Let $C$ be any connected triangle-free $4$-regular $(0, 2)$-graph, fix an arbitr
 ### Attainability and Part 3
 - The $4$-cube $Q_4$ (`16` vertices, bipartite, $4$-regular, triangle-free) has $\mathrm{cn}(u, v) = 2$ for every Hamming-distance-$2$ pair and $0$ otherwise, achieving $N_\square(Q_4) = 24 = \frac{3}{2} \cdot 16$.
 - The $14$-vertex bipartite complement of the Heawood graph ($K_{7,7} \setminus \text{Heawood}$, $4$-regular, triangle-free) has $\mathrm{cn}(u, v) = 2$ for every same-part pair and $0$ across parts, achieving $N_\square = 21 = \frac{3}{2} \cdot 14$.
-- Substituting $N_\triangle = 0$ and $N_\square \le \frac{3}{2} N$ into the $O(\tau^4)$ Van der Waerden expansion of $W^{(q)}(G; -\beta |J|)$ yields Part 3 immediately; for any $2\text{D}$ flat square torus $C_a \square C_b$ with $a, b \ge 5$, every vertex belongs to $4$ squares, giving $N_\square / N = 1.00 < 1.50$. $\square$
+- Substituting $N_\triangle = 0$ and $N_\square \le \frac{3}{2} N$ into the $O(\tau^4)$ Van der Waerden expansion of $W^{(q)}(G; -\beta |J|)$ yields Part 3 immediately; for any $2\text{D}$ flat square torus $C_a \square C_b$ with $a, b \ge 5$, every vertex belongs to $4$ squares, giving $N_\square / N = 1.00 < 1.50$.
+- **Exact $O(\tau^6)$ Tie-Breaker & Uniqueness Classification (verified by Role 6 exhaustive backtracking)**: $Q_4$ (`16` vertices) and the Heawood complement (`14` vertices) are the **sole two** connected triangle-free $4$-regular $(0, 2)$-graphs. Because both are bipartite ($N_5 = 0$) and achieve $N_\square / N = 1.50$, they tie at $O(\tau^4)$ and $O(\tau^5)$, and split strictly at $O(\tau^6)$ via $6$-cycles: the Heawood complement has $N_6 / N = 12.00$ versus $N_6 / N = 8.00$ for $Q_4$, giving it a strictly higher per-vertex free energy at every $|J| > 0$ (at $|J| = 0.25, q = 384$: `3.1829` vs `2.9079` nats/vertex, `+0.2750` nats/vertex advantage). $\square$
 
 ---
 
-## 4. Physical Meaning for Project Emergence
+## 4. Physical Meaning & Scope Boundary for Project Emergence
 
-Combined with Propositions 1 & 2 (`coevolving_spin_graph_fragmentation.md`), Proposition 3 closes a clean three-tier no-go hierarchy for pure paramagnetic pairwise spin-graph co-evolution on $4$-regular graphs:
+Combined with Propositions 1 & 2 (`coevolving_spin_graph_fragmentation.md`), Proposition 3 closes a clean three-tier no-go hierarchy for **individual labelled-graph weights** $W^{(q)}(G; \beta J)$ (MAP mode / canonical equilibrium for $q = \Omega(\ln N)$) of pure paramagnetic pairwise spin-graph co-evolution on $4$-regular graphs:
 1. **Ferromagnetic ($J > 0, \kappa = 0$)**: Collapses to $K_5$ cliques (`5` vertices, $N_\triangle / N = 2.00$).
 2. **Antiferromagnetic ($J < 0, \kappa = 0$)**: Eliminates odd cycles, yet collapses to $K_{4,4}$ bicliques (`8` vertices, $N_\square / N = 4.50$).
-3. **Antiferromagnetic + local $\mathrm{cn} \le 2$ ($\kappa > 0$)**: Eliminates triangles and $K_{4,4}$ bicliques, yet STILL collapses in the high-$q$ equilibrium limit to $\le 16$-vertex $(0, 2)$-graph islands ($Q_4$ or Heawood complement, $N_\square / N = 1.50$), strictly beating macroscopic $2\text{D}$ flat tori ($N_\square / N = 1.00$).
-
-`EXP-026` tests all three tiers dynamically in the paramagnetic high-$q$ ($q = 384$) regime using an exact Rao-Blackwellized Block-Gibbs spin-edge sampler.
+3. **Antiferromagnetic + local $\mathrm{cn} \le 2$ ($\kappa > 0$)**: Eliminates triangles and $K_{4,4}$ bicliques, yet STILL collapses in the $q = \Omega(\ln N)$ equilibrium limit to $\le 16$-vertex $(0, 2)$-graph islands (the $14$-vertex Heawood complement and $16$-vertex $Q_4$, $N_\square / N = 1.50$), strictly beating macroscopic $2\text{D}$ flat tori ($N_\square / N = 1.00$).
+4. **Canonical Fixed-$q$ vs $q = \Omega(\ln N)$ Scope Boundary**: Just as in Propositions 1 & 2, realizing condensation in the canonical graph ensemble requires $q = \Omega(\ln N)$ to overcome the $\Theta(N \ln N)$ combinatorial graph entropy of connected expanders; below $q^*(N)$, the ensemble remains a connected fluid (empirically mapped across $N = 32$ vs $N = 48$ at $q = 384$ in `EXP-026`).

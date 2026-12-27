@@ -620,6 +620,7 @@ if __name__ == "__main__":
         ("EXP-022", "Staged multi-probe coordinate-free benchmark on EXP-017 surfaces (diagnostic archive)"),
         ("EXP-022b", "Repaired un-permutation metric recovery, double critical crossover, and bijective geodesic cones on EXP-017 surfaces"),
         ("EXP-024", "Single-rule co-evolving spin-graph Hamiltonians: spontaneous bipartition, fixed-q entropy arrest, and local cn<=2 test"),
+        ("EXP-026", "High-q paramagnetic Block-Gibbs co-evolution: dynamic K_5, K_{4,4} and Theorem 3 (0,2)-graph condensation boundary"),
         ("EXP-008r", "Factorial intervention on exchanged drives"),
         ("EXP-008q", "Withdrawal of a one-step pulse in a selected network"),
     ]:
@@ -730,6 +731,32 @@ if __name__ == "__main__":
         "evidence": "Replaces frozen EXP-017 substrates with one single co-evolving spin-graph Hamiltonian without hard degree-4, bipartition, or square rules.",
         "confidence": 1.0,
         "source_ref": "experiments/EXP-024/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "eq:cn2_hypercube_fragmentation",
+        "type": "Equation",
+        "label": "Theorem 3: Sharp N_sq <= 1.5 N Bound and |V(C)| <= 16 (0,2)-Graph Component Collapse Under Local cn <= 2",
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "eq:cn2_hypercube_fragmentation",
+        "target": "exp:EXP-026",
+        "type": "Supports",
+        "evidence": "Proves that local cn<=2 paramagnetic antiferromagnetic co-evolution uniquely maximizes O(tau^4) on <=16-vertex (0,2)-graphs (Heawood complement 14 and Q_4 16), dynamically confirmed at N=32 in EXP-026.",
+        "confidence": 1.0,
+        "source_ref": "mathematics/proofs/cn2_hypercube_fragmentation.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-026",
+        "target": "exp:EXP-024",
+        "type": "Depends on",
+        "evidence": "Crosses EXP-024's q=Omega(ln N) entropy barrier inside the paramagnetic phase (q=384, |J|=0.25) via exact Rao-Blackwellized Block-Gibbs dynamics.",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-026/SPECIFICATION.md",
         "date": TODAY,
         "epistemic_status": "OBSERVED",
     })

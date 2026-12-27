@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-27T14:15:32.314608+00:00",
-  "node_count": 323,
-  "edge_count": 182,
+  "generated_utc": "2026-12-27T14:46:06.469600+00:00",
+  "node_count": 328,
+  "edge_count": 187,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1865,6 +1865,24 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H073a",
+      "type": "Hypothesis",
+      "label": "H073a: High-q (q=384) paramagnetic ferromagnetic co-evolving spin-graph clique collapse via exact Rao-Blackwellized Block-Gibbs sampler (J=+0.25, lam=16, k=0, N=32, 48). Dynamically confirmed Proposition 1: tri/N=1.926/1.682, lcc=0.281/0.328, 0/16 bipartite, exact census 31 K_5 + 5 K_6 (N=32) and 45 K_5 (N=48), mean_deg=4.12/4.01.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H073b",
+      "type": "Hypothesis",
+      "label": "H073b: High-q (q=384) paramagnetic antiferromagnetic co-evolving spin-graph biclique collapse (J=-0.25, lam=16, k=0, N=32, 48). Dynamically confirmed Proposition 2: 0.000 tri/N, 16/16 strictly bipartite, sq/N=4.500 (N=32, 32/32 exact K_{4,4} across 8/8 seeds, lcc=0.250) and sq/N=4.250 (N=48, 41/46 exact K_{4,4}, lcc=0.193), deg=4.00.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H073c",
+      "type": "Hypothesis",
+      "label": "H073c: High-q (q=384) paramagnetic antiferromagnetic + local cn<=2 condensation test of Theorem 3 (J=-0.25, lam=16, k=6, N=32, 48). Passed N=32 cleanly (8/8 bipartite, tri/N=0, sq/N=1.320=4.83x null, lcc=0.531, cn02=0.789; exact census 4 Heawood complements + 2 Q_4 hypercubes), but strictly refuted at N=48 (lcc=1.000, sq/N=0.586, sw_acc=0.092) where Theta(ln N) graph entropy deficit (2.735 nats/v vs 1.932 fluid-to-crystal gain) places q=384 on the connected fluid side; Theorem 3 certified [DERIVED].",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2099,6 +2117,12 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "exp:EXP-026",
+      "type": "Experiment",
+      "label": "EXP-026 High-q paramagnetic Block-Gibbs co-evolution: dynamic K_5, K_{4,4} and Theorem 3 (0,2)-graph condensation boundary",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008r",
       "type": "Experiment",
       "label": "EXP-008r Factorial intervention on exchanged drives",
@@ -2120,6 +2144,12 @@
       "id": "eq:coevolving_spin_graph_fragmentation",
       "type": "Equation",
       "label": "Universal Clique (K_{d0+1}) & Biclique (K_{d0,d0}) Fragmentation Theorem for Pure Co-Evolving Spin-Graph Weights W^(q)(G; beta J)",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "eq:cn2_hypercube_fragmentation",
+      "type": "Equation",
+      "label": "Theorem 3: Sharp N_sq <= 1.5 N Bound and |V(C)| <= 16 (0,2)-Graph Component Collapse Under Local cn <= 2",
       "epistemic_status": "DERIVED"
     }
   ],
@@ -3715,6 +3745,36 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "source": "exp:EXP-026",
+      "target": "hyp:H073a",
+      "type": "Supports",
+      "evidence": "High-q (q=384) paramagnetic ferromagnetic co-evolving spin-graph clique collapse via exact Rao-Blackwellized Block-Gibbs sampler (J=+0.25, lam=16, k=0, N=32, 48). Dynamically confirmed Proposition 1: tri/N=1.926/1.682, lcc=0.281/0.328, 0/16 bipartite, exact census 31 K_5 + 5 K_6 (N=32) and 45 K_5 (N=48), mean_deg=4.12/4.01.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-026/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-026",
+      "target": "hyp:H073b",
+      "type": "Supports",
+      "evidence": "High-q (q=384) paramagnetic antiferromagnetic co-evolving spin-graph biclique collapse (J=-0.25, lam=16, k=0, N=32, 48). Dynamically confirmed Proposition 2: 0.000 tri/N, 16/16 strictly bipartite, sq/N=4.500 (N=32, 32/32 exact K_{4,4} across 8/8 seeds, lcc=0.250) and sq/N=4.250 (N=48, 41/46 exact K_{4,4}, lcc=0.193), deg=4.00.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-026/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-026",
+      "target": "hyp:H073c",
+      "type": "Contradicts",
+      "evidence": "High-q (q=384) paramagnetic antiferromagnetic + local cn<=2 condensation test of Theorem 3 (J=-0.25, lam=16, k=6, N=32, 48). Passed N=32 cleanly (8/8 bipartite, tri/N=0, sq/N=1.320=4.83x null, lcc=0.531, cn02=0.789; exact census 4 Heawood complements + 2 Q_4 hypercubes), but strictly refuted at N=48 (lcc=1.000, sq/N=0.586, sw_acc=0.092) where Theta(ln N) graph entropy deficit (2.735 nats/v vs 1.932 fluid-to-crystal gain) places q=384 on the connected fluid side; Theorem 3 certified [DERIVED].",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-026/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "source": "exp:EXP-008r",
       "target": "hyp:H053a",
       "type": "Supports",
@@ -3953,6 +4013,26 @@
       "evidence": "Replaces frozen EXP-017 substrates with one single co-evolving spin-graph Hamiltonian without hard degree-4, bipartition, or square rules.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-024/SPECIFICATION.md",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "eq:cn2_hypercube_fragmentation",
+      "target": "exp:EXP-026",
+      "type": "Supports",
+      "evidence": "Proves that local cn<=2 paramagnetic antiferromagnetic co-evolution uniquely maximizes O(tau^4) on <=16-vertex (0,2)-graphs (Heawood complement 14 and Q_4 16), dynamically confirmed at N=32 in EXP-026.",
+      "confidence": 1.0,
+      "source_ref": "mathematics/proofs/cn2_hypercube_fragmentation.md",
+      "date": "2026-12-27",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "exp:EXP-026",
+      "target": "exp:EXP-024",
+      "type": "Depends on",
+      "evidence": "Crosses EXP-024's q=Omega(ln N) entropy barrier inside the paramagnetic phase (q=384, |J|=0.25) via exact Rao-Blackwellized Block-Gibbs dynamics.",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-026/SPECIFICATION.md",
       "date": "2026-12-27",
       "epistemic_status": "OBSERVED"
     }
