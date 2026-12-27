@@ -37,6 +37,10 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 from numba import njit
+from scipy.optimize import Bounds, LinearConstraint, milp
+from scipy.sparse import csc_matrix
+from scipy.stats import beta as beta_dist
+from scipy.stats import binomtest
 
 from emergence.compute import full_speed
 from emergence.layout3d import packed, positions
@@ -1078,6 +1082,176 @@ def rewire_connected_degree_preserving(
     return float(np.mean(vals))
 
 
+def exact_min_bisection_milp(
+    A: np.ndarray, threshold: int = 8, time_limit: float = 15.0, feas_limit: float = 10.0
+) -> tuple[int, int, bool]:
+    """Compute exact minimum balanced bisection cut via SciPy HiGHS MILP (x_0 = 0, sum x_i = N//2).
+    Returns (primal_cut, certified_dual_lb, is_certified).
+    If full optimality exceeds time_limit and dual_lb < threshold, solves a feasibility MILP
+    for cut <= threshold - 1; if still unresolved, returns is_certified=False (never false-passes).
+    """
+    n = A.shape[0]
+    iu, iv = np.triu_indices(n, k=1)
+    mask = A[iu, iv] != 0
+    eu, ev = iu[mask], iv[mask]
+    m = len(eu)
+    c = np.concatenate([np.zeros(n, dtype=np.float64), np.ones(m, dtype=np.float64)])
+    integrality = np.concatenate([np.ones(n, dtype=np.int8), np.zeros(m, dtype=np.int8)])
+    lb = np.zeros(n + m, dtype=np.float64)
+    ub = np.ones(n + m, dtype=np.float64)
+    ub[0] = 0.0
+
+    rows: list[int] = []
+    cols: list[int] = []
+    vals: list[float] = []
+    for i in range(n):
+        rows.append(0)
+        cols.append(i)
+        vals.append(1.0)
+    for e_idx, (u, v) in enumerate(zip(eu, ev)):
+        r1 = 1 + 2 * e_idx
+        r2 = 2 + 2 * e_idx
+        rows.extend([r1, r1, r1, r2, r2, r2])
+        cols.extend([n + e_idx, int(u), int(v), n + e_idx, int(u), int(v)])
+        vals.extend([1.0, -1.0, 1.0, 1.0, 1.0, -1.0])
+    nr = 1 + 2 * m
+    lo = np.zeros(nr, dtype=np.float64)
+    hi = np.full(nr, np.inf, dtype=np.float64)
+    lo[0] = hi[0] = float(n // 2)
+    M = csc_matrix((vals, (rows, cols)), shape=(nr, n + m))
+
+    res = milp(
+        c=c,
+        integrality=integrality,
+        bounds=Bounds(lb, ub),
+        constraints=LinearConstraint(M, lo, hi),
+        options={"time_limit": float(time_limit), "mip_rel_gap": 0.0},
+    )
+    if res.status == 0 and res.fun is not None:
+        primal = int(round(float(res.fun)))
+        dual_lb = int(math.ceil(float(res.mip_dual_bound) - 1e-7)) if res.mip_dual_bound is not None else primal
+        dual_lb = min(dual_lb, primal)
+        return primal, dual_lb, True
+
+    if res.mip_dual_bound is not None:
+        dual_lb = int(math.ceil(float(res.mip_dual_bound) - 1e-7))
+        if dual_lb >= threshold:
+            primal = int(round(float(res.fun))) if res.fun is not None else -1
+            return primal, dual_lb, True
+
+    # Fallback feasibility check: is there any bisection with cut <= threshold - 1?
+    rows_f = rows + [nr] * m
+    cols_f = cols + [n + e_idx for e_idx in range(m)]
+    vals_f = vals + [1.0] * m
+    lo_f = np.concatenate([lo, np.array([-np.inf], dtype=np.float64)])
+    hi_f = np.concatenate([hi, np.array([float(threshold - 1)], dtype=np.float64)])
+    M_f = csc_matrix((vals_f, (rows_f, cols_f)), shape=(nr + 1, n + m))
+    res_f = milp(
+        c=np.zeros(n + m, dtype=np.float64),
+        integrality=integrality,
+        bounds=Bounds(lb, ub),
+        constraints=LinearConstraint(M_f, lo_f, hi_f),
+        options={"time_limit": float(feas_limit)},
+    )
+    if res_f.status == 2:  # Proven infeasible => min bisection >= threshold
+        primal = int(round(float(res.fun))) if res.fun is not None else -1
+        return primal, threshold, True
+    if res_f.status == 0 and res_f.x is not None:
+        x_sol = np.rint(res_f.x[:n]).astype(np.int8)
+        witness_cut = int(np.sum(np.abs(x_sol[eu] - x_sol[ev])))
+        return witness_cut, 0, True
+    primal = int(round(float(res.fun))) if res.fun is not None else -1
+    dual_lb = int(math.ceil(float(res.mip_dual_bound) - 1e-7)) if res.mip_dual_bound is not None else 0
+    return primal, dual_lb, False
+
+
+def compute_systole_f2(A: np.ndarray) -> int:
+    """Compute exact shortest F_2-non-contractible cycle length (homological systole) of the
+    4-cycle 2-complex of a closed flat 2-manifold."""
+    n = A.shape[0]
+    iu, iv = np.triu_indices(n, k=1)
+    mask = A[iu, iv] != 0
+    edges = [(int(u), int(v)) for u, v in zip(iu[mask], iv[mask])]
+    edge_idx = {e: idx for idx, e in enumerate(edges)}
+    m = len(edges)
+
+    adj = [set(np.where(A[i] != 0)[0].tolist()) for i in range(n)]
+    faces_set: dict[tuple[int, int, int, int], tuple[int, int, int, int]] = {}
+    for a in range(n):
+        for b in adj[a]:
+            if b <= a:
+                continue
+            for c in adj[b]:
+                if c <= a:
+                    continue
+                for d in adj[c]:
+                    if d <= a or d == b or d not in adj[a]:
+                        continue
+                    cyc = (a, b, c, d) if b < d else (a, d, c, b)
+                    faces_set[cyc] = cyc
+    # Build F_2 row-echelon basis of face boundaries as Python bitmasks
+    basis: dict[int, int] = {}
+    for cyc in faces_set.values():
+        vec = 0
+        for k in range(4):
+            u, v = cyc[k], cyc[(k + 1) % 4]
+            if u > v:
+                u, v = v, u
+            vec ^= 1 << edge_idx[(u, v)]
+        while vec:
+            msb = vec.bit_length() - 1
+            if msb in basis:
+                vec ^= basis[msb]
+            else:
+                basis[msb] = vec
+                break
+
+    def _is_bounding(vec: int) -> bool:
+        while vec:
+            msb = vec.bit_length() - 1
+            if msb in basis:
+                vec ^= basis[msb]
+            else:
+                return False
+        return True
+
+    best = n + 1
+    adj_list = [sorted(adj[i]) for i in range(n)]
+    for root in range(n):
+        dist = [-1] * n
+        parent = [-1] * n
+        path_mask = [0] * n
+        dist[root] = 0
+        q = [root]
+        head = 0
+        while head < len(q):
+            u = q[head]
+            head += 1
+            if 2 * dist[u] + 1 >= best:
+                continue
+            for v in adj_list[u]:
+                e = (u, v) if u < v else (v, u)
+                ebit = 1 << edge_idx[e]
+                if dist[v] == -1:
+                    dist[v] = dist[u] + 1
+                    parent[v] = u
+                    path_mask[v] = path_mask[u] ^ ebit
+                    q.append(v)
+                elif parent[u] != v and parent[v] != u:
+                    cyc_len = dist[u] + dist[v] + 1
+                    if cyc_len < best:
+                        cyc_mask = path_mask[u] ^ path_mask[v] ^ ebit
+                        if not _is_bounding(cyc_mask):
+                            best = cyc_len
+    return int(best) if best <= n else 0
+
+
+def clopper_pearson_ci(k: int, n: int, alpha: float = 0.05) -> tuple[float, float]:
+    lo = 0.0 if k == 0 else float(beta_dist.ppf(alpha / 2.0, k, n - k + 1))
+    hi = 1.0 if k == n else float(beta_dist.ppf(1.0 - alpha / 2.0, k + 1, n - k))
+    return lo, hi
+
+
 def make_initial_connected_er(n: int, rng: np.random.Generator) -> np.ndarray:
     p = 4.0 / float(n - 1)
     for _ in range(1000):
@@ -1085,13 +1259,7 @@ def make_initial_connected_er(n: int, rng: np.random.Generator) -> np.ndarray:
         A = (upper | upper.T).astype(np.int8)
         if nx.is_connected(nx.from_numpy_array(A)):
             return A
-    G = nx.from_numpy_array(A)
-    comps = [list(c) for c in nx.connected_components(G)]
-    for k in range(len(comps) - 1):
-        u = int(comps[k][int(rng.integers(0, len(comps[k])))])
-        v = int(comps[k + 1][int(rng.integers(0, len(comps[k + 1])))])
-        A[u, v] = A[v, u] = 1
-    return A
+    raise RuntimeError(f"Failed to sample connected ER graph (n={n}) within 1000 rejection attempts")
 
 
 def _run_single_job(
@@ -1187,6 +1355,7 @@ def _run_single_job(
     kappas = np.array([kmat_ex[u, v] for u, v in zip(eu, ev)], dtype=np.float64)
     mean_kappa = float(np.mean(kappas)) if m > 0 else 0.0
     rms_kappa = math.sqrt(float(np.mean(kappas ** 2))) if m > 0 else 0.0
+    max_abs_kappa = float(np.max(np.abs(kappas))) if m > 0 else 0.0
     frac_flat_edges = float(np.mean(np.abs(kappas) < 1e-9)) if m > 0 else 0.0
 
     all_flat_v = 0
@@ -1219,7 +1388,8 @@ def _run_single_job(
     node_conn = int(nx.node_connectivity(G))
     L_mat = np.diag(deg_ex.astype(np.float64)) - A.astype(np.float64)
     lam2 = float(np.linalg.eigvalsh(L_mat)[1])
-    bal_cut, sweep_cut_min = compute_balanced_cuts(A)
+    bal_cut_heur, sweep_cut_min = compute_balanced_cuts(A)
+    bal_cut_exact, bal_cut_dual_lb, bal_cut_certified = exact_min_bisection_milp(A, threshold=8)
 
     mean_dist = float(nx.average_shortest_path_length(G))
     diam = int(nx.diameter(G))
@@ -1244,17 +1414,19 @@ def _run_single_job(
     final_H = e_spin + gamma * sum_k2_ex + e_deg + e_cong
     h_min_ref = -2.0 * abs(J) * float(n)
 
-    is_manif, surf_orient = (False, None)
-    if (
-        is_bip
-        and frac_deg4 == 1.0
-        and rms_kappa < 1e-9
-        and n_cn_gt2 == 0
-        and node_conn >= 3
-        and abs(final_H - h_min_ref) < 1e-9
-    ):
-        is_manif, surf_orient = classify_flat_surface_strict(A)
-    perfect_flat_surface = bool(is_manif and surf_orient is not None)
+    # Spin-blind closed flat 2-manifold check (ZERO spin, energy, or bipartition filter!)
+    sb_manif, sb_orient = (False, None)
+    if frac_deg4 == 1.0 and max_abs_kappa < 1e-9 and n_cn_gt2 == 0:
+        sb_manif, sb_orient = classify_flat_surface_strict(A)
+    spin_blind_flat_surface = bool(sb_manif and sb_orient is not None)
+
+    # Literal H080a perfect_flat_surface predicate (no extra node_connectivity>=3 inside predicate)
+    perfect_flat_surface = bool(
+        spin_blind_flat_surface and is_bip and abs(final_H - h_min_ref) < 1e-9
+    )
+    systole_f2 = compute_systole_f2(A) if spin_blind_flat_surface else 0
+    joint_bip_zmag_deg4 = bool(is_bip and abs_mag == 0 and frac_deg4 == 1.0)
+    total_mc_ticks = sum(st for _, _, st in sched)
 
     row = {
         "arm": arm_name,
@@ -1267,6 +1439,7 @@ def _run_single_job(
         "eta": float(eta),
         "abs_magnetization": abs_mag,
         "zero_mag": bool(abs_mag == 0),
+        "joint_bip_zmag_deg4": joint_bip_zmag_deg4,
         "n_edges": int(m),
         "mean_deg": mean_deg,
         "frac_deg4": frac_deg4,
@@ -1278,6 +1451,7 @@ def _run_single_job(
         "n_cn_gt2_pairs": n_cn_gt2,
         "mean_kappa": mean_kappa,
         "rms_kappa": rms_kappa,
+        "max_abs_kappa": max_abs_kappa,
         "frac_flat_edges": frac_flat_edges,
         "frac_all_flat_verts": frac_all_flat_verts,
         "triangles": int(n_tri),
@@ -1293,7 +1467,10 @@ def _run_single_job(
         "node_connectivity": node_conn,
         "is_3connected": bool(node_conn >= 3),
         "lambda_2": lam2,
-        "bal_cut": int(bal_cut),
+        "bal_cut": int(bal_cut_exact),
+        "bal_cut_dual_lb": int(bal_cut_dual_lb),
+        "bal_cut_certified": bool(bal_cut_certified),
+        "bal_cut_heuristic": int(bal_cut_heur),
         "sweep_cut_min": int(sweep_cut_min),
         "mean_dist": mean_dist,
         "diam": diam,
@@ -1302,9 +1479,13 @@ def _run_single_job(
         "rewired_mean_dist": rew_dist,
         "dist_ratio_vs_rewired": dist_ratio,
         "dist_ratio_vs_bipartite_rewired": dist_ratio_bip,
+        "spin_blind_flat_surface": spin_blind_flat_surface,
+        "spin_blind_orientable": "" if not spin_blind_flat_surface else ("torus" if sb_orient else "klein"),
         "perfect_flat_surface": perfect_flat_surface,
-        "surface_orientable": "" if not perfect_flat_surface else ("torus" if surf_orient else "klein"),
+        "surface_orientable": "" if not perfect_flat_surface else ("torus" if sb_orient else "klein"),
+        "systole_f2": int(systole_f2),
         "acc_rate": tot_ac / float(tot_pr) if tot_pr > 0 else 0.0,
+        "acc_per_tick": tot_ac / float(total_mc_ticks),
         **spec,
     }
     key = f"{arm_name}_N{n}_s{seed_idx}"
@@ -1430,16 +1611,29 @@ def main() -> None:
             sub = df[(df["arm"] == arm_name) & (df["n"] == n)]
             sub_3c = sub[sub["is_3connected"]]
             sub_3c_bip = sub[sub["is_3connected"] & sub["odd_cycle_free"]]
+            perf_cnt = int(sub["perfect_flat_surface"].sum())
+            sb_cnt = int(sub["spin_blind_flat_surface"].sum())
+            cp_perf_lo, cp_perf_hi = clopper_pearson_ci(perf_cnt, int(len(sub)))
+            cp_sb_lo, cp_sb_hi = clopper_pearson_ci(sb_cnt, int(len(sub)))
             cell: dict[str, object] = {
                 "n_runs": int(len(sub)),
                 "zero_mag_count": int(sub["zero_mag"].sum()),
                 "bipartite_count": int(sub["odd_cycle_free"].sum()),
+                "joint_bip_zmag_deg4_count": int(sub["joint_bip_zmag_deg4"].sum()),
                 "n_3connected": int(sub["is_3connected"].sum()),
                 "n_3connected_bipartite": int(len(sub_3c_bip)),
+                "all_bal_cut_certified_3c": bool(sub_3c["bal_cut_certified"].all()) if len(sub_3c) > 0 else False,
                 "min_bal_cut_3c": int(sub_3c["bal_cut"].min()) if len(sub_3c) > 0 else 0,
-                "perfect_flat_surface_count": int(sub["perfect_flat_surface"].sum()),
+                "min_bal_cut_dual_lb_3c": int(sub_3c["bal_cut_dual_lb"].min()) if len(sub_3c) > 0 else 0,
+                "perfect_flat_surface_count": perf_cnt,
+                "perfect_flat_surface_cp95": [cp_perf_lo, cp_perf_hi],
+                "spin_blind_flat_surface_count": sb_cnt,
+                "spin_blind_flat_surface_cp95": [cp_sb_lo, cp_sb_hi],
                 "torus_count": int((sub["surface_orientable"] == "torus").sum()),
                 "klein_count": int((sub["surface_orientable"] == "klein").sum()),
+                "spin_blind_torus_count": int((sub["spin_blind_orientable"] == "torus").sum()),
+                "spin_blind_klein_count": int((sub["spin_blind_orientable"] == "klein").sum()),
+                "systoles_f2_perfect": [int(x) for x in sub[sub["perfect_flat_surface"]]["systole_f2"].tolist()],
             }
             for col in ci_cols:
                 m, lo, hi = bootstrap_ci(sub[col].to_numpy(), boot_rng)
@@ -1522,9 +1716,9 @@ def main() -> None:
         },
     }
 
-    # H080b_g2_non_pinched_2d_geometry_and_eta_comparison
-    c_3c_36 = p36["n_3connected"] == 8 and p36["min_bal_cut_3c"] >= 8
-    c_3c_48 = p48["n_3connected"] == 8 and p48["min_bal_cut_3c"] >= 8
+    # H080b_g2_non_pinched_2d_geometry_and_eta_comparison (exact MILP dual_lb >= 8 certified!)
+    c_3c_36 = p36["n_3connected"] == 8 and p36["all_bal_cut_certified_3c"] and p36["min_bal_cut_dual_lb_3c"] >= 8
+    c_3c_48 = p48["n_3connected"] == 8 and p48["all_bal_cut_certified_3c"] and p48["min_bal_cut_dual_lb_3c"] >= 8
     r36 = p36["dist_ratio_bip_3c"]
     r48 = p48["dist_ratio_bip_3c"]
     c_ext_36 = r36["mean"] is not None and r36["mean"] >= 1.10
@@ -1542,12 +1736,18 @@ def main() -> None:
         "details": {
             "c_3c_36": bool(c_3c_36),
             "c_3c_48": bool(c_3c_48),
+            "cert_36": bool(p36["all_bal_cut_certified_3c"]),
+            "cert_48": bool(p48["all_bal_cut_certified_3c"]),
             "min_bal_36": p36["min_bal_cut_3c"],
-            "min_bal_48": p48["min_bal_cut_3c"],
+            "min_bal_dual_lb_36": p36["min_bal_cut_dual_lb_3c"],
+            "min_bal_48": p48["min_bal_cut_48"] if "min_bal_cut_48" in p48 else p48["min_bal_cut_3c"],
+            "min_bal_dual_lb_48": p48["min_bal_cut_dual_lb_3c"],
             "c_ext_36": bool(c_ext_36),
             "c_ext_48": bool(c_ext_48),
             "r3b_36": r36["mean"],
             "r3b_48": r48["mean"],
+            "r3b_denom_36": p36["n_3connected_bipartite"],
+            "r3b_denom_48": p48["n_3connected_bipartite"],
             "c_grow": bool(c_grow),
             "c_anti": bool(c_anti),
             "ds15_48": p48["d_s_loc_15"]["mean"],
@@ -1560,9 +1760,36 @@ def main() -> None:
         },
     }
 
+    # H080_astra_spin_blind_advantage (Amendment 1 non-circularity safeguard for SPACE 2/4 -> 3/4)
+    sb_det: dict[str, object] = {}
+    sb_ok = True
+    for n in N_LIST:
+        sub_p = df[(df["arm"] == "cyclic_warm_eta05") & (df["n"] == n)].sort_values("seed")
+        sub_0 = df[(df["arm"] == "no_spin_cyclic_null") & (df["n"] == n)].sort_values("seed")
+        vp = sub_p["spin_blind_flat_surface"].to_numpy(dtype=np.int32)
+        v0 = sub_0["spin_blind_flat_surface"].to_numpy(dtype=np.int32)
+        diff = vp - v0
+        n10 = int(np.sum(diff == 1))
+        n01 = int(np.sum(diff == -1))
+        mean_adv = float(np.mean(diff))
+        p_sign = float(binomtest(n10, n10 + n01, 0.5, alternative="greater").pvalue) if (n10 + n01) > 0 else 1.0
+        ok_n = bool(mean_adv > 0.0)
+        sb_ok = bool(sb_ok and ok_n)
+        sb_det[f"N{n}"] = {
+            "pass": ok_n,
+            "eta05_spin_blind": int(np.sum(vp)),
+            "null_spin_blind": int(np.sum(v0)),
+            "paired_mean_advantage": mean_adv,
+            "n10": n10,
+            "n01": n01,
+            "sign_test_p_one_sided": p_sign,
+        }
+    gates["H080_astra_spin_blind_advantage"] = {"pass": sb_ok, "details": sb_det}
+
     hypotheses = {
         "H080a": "OBSERVED" if g1_ok else "REFUTED",
         "H080b": "OBSERVED" if g2_ok else "REFUTED",
+        "H080_astra_spin_blind_advantage": "OBSERVED" if sb_ok else "REFUTED",
     }
 
     elapsed = time.perf_counter() - t0
