@@ -1,0 +1,5 @@
+experiment,run,n,deck,topology,family,tx,shear,ty,glide,bipartite,systole,shape,aspect,aut,reduced_mass,labelled_graphs
+EXP-036,no_cn2_af_ricci_sa_wolff_N36_s1,36,torus-36-5-1,T,torus,36,5,1,,1,6,compact,1.38675049056,72,1/72,5166573983193072464833325668761600000000
+EXP-036,no_cn2_af_ricci_sa_wolff_N36_s4,36,diagonal-6-6-0,K,diagonal,12,6,6,"(6, 0)",1,6,compact,1,24,1/24,15499721949579217394499977006284800000000
+EXP-038,pure_3term_eta00_N36_s0,36,diagonal-6-6-0,K,diagonal,12,6,6,"(6, 0)",1,6,compact,1,24,1/24,15499721949579217394499977006284800000000
+EXP-038,pure_3term_eta00_N36_s3,36,torus-18-4-2,T,torus,18,4,2,,1,6,compact,1.84390889146,72,1/72,5166573983193072464833325668761600000000
