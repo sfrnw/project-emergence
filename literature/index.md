@@ -53,6 +53,7 @@ Total verified primary references: **45** (every DOI/arXiv ID verified live agai
 | `schreiber2000measuring` | B. Information Theory | 2000 | Measuring Information Transfer | Thomas Schreiber | DOI:`10.1103/PhysRevLett.85.461` / arXiv:`nlin/0001042` | Peer-reviewed / Published | Bibliographic metadata verified via Crossref API |
 | `forman2003bochner` | D. Mathematical Structures | 2003 | Bochner's Method for Cell Complexes and Combinatorial Ricci Curvature | Robin Forman | DOI:`10.1007/s00454-002-0743-x` | Peer-reviewed / Published | Bibliographic metadata verified via Crossref API |
 | `maslov2002specificity` | E. Complex Systems | 2002 | Specificity and Stability in Topology of Protein Networks | Sergei Maslov et al. | DOI:`10.1126/science.1065103` / arXiv:`cond-mat/0205380` | Peer-reviewed / Published | Bibliographic metadata verified via Crossref API |
+| `lamas2026coherence` | C. Emergent Spacetime | 2026 | Emergent spectral geometry in the Coherence--Curvature Model | Jorge Lamas | arXiv:`2511.13423v3` | Preprint (arXiv gr-qc, Dec 2026) | Abstract, metadata & Section II equations verified via arXiv API |
 
 ## Detailed Entries
 
@@ -685,3 +686,17 @@ Total verified primary references: **45** (every DOI/arXiv ID verified live agai
 - **Methodology**: Markov chain randomization preserving exact node degrees.
 - **Limitations & Critiques**: Connectedness constraint can restrict sampling on sparse trees/near-trees.
 - **Reproduction / Experimental Opportunity**: EXP-005: Mandatory null model testing whether curvature-information correlations survive degree-preserving randomization.
+
+### `lamas2026coherence` — Emergent spectral geometry in the Coherence--Curvature Model (2026)
+- **Authors**: Jorge Lamas
+- **Domain**: C. Emergent Spacetime
+- **Venue / Status**: arXiv preprint (`gr-qc`, v3 revised 2026-12-09)
+- **Identifiers**: DOI=`N/A` | arXiv=`2511.13423v3`
+- **Source URL**: https://arxiv.org/abs/2511.13423v3
+- **Review Depth**: Full Section II equations + abstract verified live via arXiv API (2026-12-27)
+- **Main Contribution**: Studies connected simple graphs under the Coherence-Curvature Hamiltonian `H(G) = -alpha * lambda_2(G) + beta * |E| + gamma * sum_v R_O(v)` via connected simulated annealing from random labeled trees, reporting spectral dimension `d_s`, Hausdorff dimension `d_h`, and slow average-distance growth.
+- **Mathematical Assumptions**: Connected simple graphs, lazy-walk (`alpha_ORC = 0.5`) Ollivier-Ricci curvature approximated via Sinkhorn (`epsilon = 0.1`), 50/50 add/delete proposals omitting the Hastings ratio.
+- **Relevant Equations / Formalism**: `H_CCM(G) = -alpha lambda_2(G) + beta |E| + gamma sum_v R_O(v); (alpha, beta, gamma) = (1.0, 0.0091, 0.15).`
+- **Methodology**: Connected simulated annealing from Prüfer trees with finite-size scans up to `N = 1024`.
+- **Limitations & Critiques**: Omitted Hastings factor injects an undeclared `+T ln(a(G)/b(G'))` sparsity bias; true equilibrium at published couplings collapses into dense near-complete graphs for `N <= 180`; Sinkhorn `epsilon = 0.1` introduces entropic bias; lacks degree-preserving rewired nulls and zero-curvature ablations.
+- **Reproduction / Experimental Opportunity**: EXP-028: Stress-test `arXiv:2511.13423v3` with exact LP 1-Wasserstein Ollivier-Ricci curvature, exact Hastings restoration, zero-curvature ablation, and an open exact-detailed-balance Ricci-flatness arm.
