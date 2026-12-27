@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 41,
-    "experiments": 64,
-    "tests_passed": 208,
+    "sessions": 42,
+    "experiments": 67,
+    "tests_passed": 223,
     "verified_papers": 45,
-    "refuted_hypotheses": 42,
-    "proved_theorems": 7,
-    "role6_audits": 41,
-    "kg_nodes": 297
+    "refuted_hypotheses": 45,
+    "proved_theorems": 8,
+    "role6_audits": 44,
+    "kg_nodes": 310
   },
   "checks": [
     {
@@ -62,10 +62,10 @@
     {
       "name": "TIME",
       "goal": "Derive macroscopic entropy growth & light cones from exact bit-reversible micro-rules.",
-      "level": 1,
-      "verdict": "ECHO OBSERVED",
-      "note": "One altered bit changes the echo. Entropy grows in both directions.",
-      "status": "Critters reversed exactly in the benchmark. Perturbing one bit gave a Hamming fraction of 0.265. Growth from a special initial state also occurs in reverse on the supplied grid."
+      "level": 2,
+      "verdict": "HELD (CAPPED)",
+      "note": "EXP-020c passed 10/10 gates: L line-momentum breaking separates echo irreversibility 12x-21x; capped at 2/4.",
+      "status": "EXP-020/b/c (H069a-c OBSERVED, Role 6 audited; Theorem 1 & 2 DERIVED) proved that Margolus elastic gas conserves L exact non-trivial diagonal line momenta and a Cartesian box invariant, causing periodic revivals and tiny echo irreversibility despite fast microscopic butterfly spreading. Breaking those L invariants (Critters, c4comp_1_1_0_3, c4comp_1_0_0_3) produces non-reviving T-symmetric thermalization on [L, 2L], L=192 ballistic cones (R^2>=0.9996, r2d=0->1 chaos multiplier replicated), and 12.2x-21.1x larger 1-bit Loschmidt echo gaps (AUROC=1.000, 0/480 rev errors, 0/120 light-cone violations). Promoted 1/4 -> 2/4, hard-capped on supplied lattices."
     },
     {
       "name": "OBJECTS",

@@ -179,3 +179,7 @@ Recorded in the [daily reports](reports/daily/) and summarized in [RESEARCH_STAT
 ## Session 41 (2026-12-24)
 
 [EXP-018](reports/daily/2026-12-24_session41_technical.md): H065c, H065d [OBSERVED], H065a, H065b [REFUTED]. Signed edge bits and a topological energy. Role 6 narrowed the theorem to surfaces without short loops, showed that the catalog behind H065a was too small and confirmed the identity on 176 further states.
+
+## Parallel TIME Track (2026-12-27 — EXP-020 / EXP-020b / EXP-020c)
+
+[EXP-020](reports/daily/2026-12-27_exp020_technical.md) (`H067a [OBSERVED]`, `H067b/c [REFUTED]`), [EXP-020b](reports/daily/2026-12-27_exp020b_technical.md) (`H068a [REFUTED]` on `t = 48` edge, `H068b/c [OBSERVED]`), and [EXP-020c](reports/daily/2026-12-27_exp020c_technical.md) (`H069a/b/c [OBSERVED]`, `10/10` gates passed, [Role 6 audit](reports/negative_results/adversarial_review_exp020c.md)) proved [exact $L$ non-trivial diagonal line-momentum & Cartesian-envelope invariants](mathematics/proofs/margolus_gas_line_invariants.md) (`[DERIVED]`) for `margolus_gas`, replicated the `r2d = 0 -> 1` single-bit chaos multiplier (`2.45×` / `1.96×`), and showed line-momentum breaking drives a `12.17×–21.11×` non-Cartesian Loschmidt-echo irreversibility separation (`AUROC = 1.000`, `0/480` reversal errors, `0/120` `L = 192` light-cone violations). Stage 4 `TIME` promoted **`1/4 -> 2/4`** (`13/28`, hard-capped on supplied lattices). 223 tests passed.

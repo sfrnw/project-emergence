@@ -1635,6 +1635,114 @@
         "RQ08",
         "RQ15"
       ]
+    },
+    {
+      "id": "H067a",
+      "title": "All 5 bijective 2x2 Margolus rules achieve 0/320 reversal errors, 0/160 superluminal light-cone violations, and T-symmetric (+T vs -T) droplet coarse-entropy growth (imbalance <=0.0043; rectangular refocusing caveat for margolus_gas noted).",
+      "experiment": "EXP-020",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H067b",
+      "title": "Classical OTOC butterfly velocity and 5x damage-mass separation of critters over margolus_gas at p=0.50, plus r2d=1 vs r2d=0 dilute chaos boost. Refuted on g5 (critters delayed-onset alpha=2.278 > 2.25 and margolus_gas reaches M(48)=2109.6 -> 1.57x < 5x); discovery sub-gate g6 (r2d=0->1 doubles dilute mass and boosts v_B +29%) observed.",
+      "experiment": "EXP-020",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H067c",
+      "title": "1-bit Loschmidt echo separates chaos from dispersion and correlates monotonically (rho_S>=0.80) with dilute butterfly mass across all 5 rules. Refuted on g9 (rho_S=0.300): margolus_gas combines fast microscopic spreading (M=1065) with exact Cartesian-envelope echo confinement (dS_echo=+0.0008, 0 exterior bits in 32/32 runs).",
+      "experiment": "EXP-020",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H068a",
+      "title": "Non-Cartesian circular disk achieves 0/480 reversal errors, 0/120 light-cone violations, exact line-momentum dichotomy, and non-reviving T-symmetric thermalization >=0.20 on [L/2, 2L]. Strictly refuted on g4 (slow-expanding critters climbs monotonically from +0.1498 at left edge t=48 to +0.2099 at t=96 and +0.2692 at t=192 with 0 revivals).",
+      "experiment": "EXP-020b",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H068b",
+      "title": "Wrap-free L=192 T=80 OTOC confirms delayed-onset 2D ballistic cone linearity sqrt(M)=s(t-t0) (R^2>=0.99925), critters alpha[40,80]=2.136, free_shift M==1, and prospective r2d=0->1 replication at both p=0.50 (2.59x mass) and p=0.20 (1.69x mass).",
+      "experiment": "EXP-020b",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H068c",
+      "title": "Across all 4 non-Cartesian disk (L,T) cells (64x80/96, 96x120/144), line-momentum-breaking thermalizers beat line-conserving margolus_gas by 12.1x-17.8x on dS_echo and 6.9x-7.9x on exterior escape f_out (AUROC=1.000), while free_shift keeps exact 1-bit echo.",
+      "experiment": "EXP-020b",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H069a",
+      "title": "Prospective [L, 2L] certification on fresh seeds [20203, 44]: 0/480 reversal errors, 0/120 light-cone violations, exact L non-trivial diagonal line-momentum dichotomy (0 vacuous parity, max|dP|=0 on 64/64 C_rules vs L1_L=3.32-3.49 on T_rules), and non-reviving T-symmetric thermalization >=0.206 vs periodic revivals in margolus_gas (+0.021) and free_shift (0.000).",
+      "experiment": "EXP-020c",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H069b",
+      "title": "Prospective L=192 T=80 OTOC replication on fresh seeds [20203, 44]: free_shift M==1 (24/24), sqrt(M) linearity R^2>=0.99961, critters alpha[40,80]=2.134, and r2d=0->1 chaos multiplier at both p=0.50 (2.45x mass, 1.54x v_B) and p=0.20 (1.96x mass, 1.18x v_B; P=1.0000).",
+      "experiment": "EXP-020c",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H069c",
+      "title": "Prospective multi-horizon non-Cartesian disk echo certification across all 4 (L,T) cells: line-momentum-breaking thermalizers beat line-conserving margolus_gas by 12.17x-21.11x on dS_echo and 6.66x-10.37x on f_out (trial-level AUROC=1.0000; exact rewind dS=0). Promoted Stage 4 TIME 1/4 -> 2/4 (hard-capped on supplied lattices).",
+      "experiment": "EXP-020c",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ11"
+      ]
     }
   ]
 }

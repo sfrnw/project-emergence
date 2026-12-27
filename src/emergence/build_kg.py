@@ -614,6 +614,9 @@ if __name__ == "__main__":
         ("EXP-016", "Width of random flat surfaces and annealing under a two-square rule"),
         ("EXP-017", "Crystallization of random graphs into perfect closed surfaces"),
         ("EXP-018", "Edge bits, closed surfaces and a topological energy"),
+        ("EXP-020", "Multi-class reversible light cones, butterfly velocity, T-symmetric entropy and Loschmidt echo"),
+        ("EXP-020b", "Non-Cartesian disk thermalization, line-momentum invariants and L=192 asymptotic cones"),
+        ("EXP-020c", "Post-relaxation [L, 2L] certification of non-Cartesian time arrow and exact L line momenta"),
         ("EXP-008r", "Factorial intervention on exchanged drives"),
         ("EXP-008q", "Withdrawal of a one-step pulse in a selected network"),
     ]:
@@ -645,4 +648,40 @@ if __name__ == "__main__":
                          "source_ref": f"experiments/EXP-008{child}/SPECIFICATION.md",
                          "verifier": f"reports/verification/check_008{child}.py",
                          "confidence": 1.0, "date": TODAY, "epistemic_status": "OBSERVED"})
+    s1_nodes.append({
+        "id": "eq:margolus_gas_line_invariants",
+        "type": "Equation",
+        "label": "Exact L Non-Trivial Diagonal Line Momenta & Cartesian-Envelope Invariant Theorem for Margolus Elastic Block Gas",
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "eq:margolus_gas_line_invariants",
+        "target": "exp:EXP-020c",
+        "type": "Supports",
+        "evidence": "Explains why margolus_gas revives periodically and suppresses macroscopic echo irreversibility 12x-21x despite fast microscopic butterfly spreading.",
+        "confidence": 1.0,
+        "source_ref": "mathematics/proofs/margolus_gas_line_invariants.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-020b",
+        "target": "exp:EXP-020",
+        "type": "Depends on",
+        "evidence": "Replaces rectangular droplet with non-Cartesian circular disk and extends OTOC to L=192 T=80.",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-020b/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-020c",
+        "target": "exp:EXP-020b",
+        "type": "Depends on",
+        "evidence": "Evaluates post-relaxation [L, 2L] window and exact L non-trivial line momenta on fresh seeds [20203, 44].",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-020c/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

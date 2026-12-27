@@ -48,14 +48,14 @@ The question remains open. A learned network can predict its neighbors while spl
 </p>
 
 <!-- evidence:start -->
-12/28 evidence checks credited after review. The count measures evidence coverage, not scientific completion.
+13/28 evidence checks credited after review. The count measures evidence coverage, not scientific completion.
 
 | Stage | Checks | Finding |
 |---|---|---|
 | METRIC | 3/4 | Multi-lag HAC (0/30) & circular shift (1/30) fix noisy HMM nulls; sub-c_T & T_eff bounds mapped. |
 | SPACE | 2/4 | Random graphs closed into defect-free flat surfaces in 24/24 runs at N=36 and 9/24 at N=64. |
 | LOCALITY | 2/4 | From noisy all-to-all links a stable connected network forms in 22/22 runs. It looks random, not spatial. |
-| TIME | 1/4 | One altered bit changes the echo. Entropy grows in both directions. |
+| TIME | 2/4 | EXP-020c passed 10/10 gates: L line-momentum breaking separates echo irreversibility 12x-21x; capped at 2/4. |
 | OBJECTS | 2/4 | Two detectors agree on 900 placements. Critters retained a pair in 5/9 classes, Life in 0/71. |
 | SCALE | 2/4 | EXP-006d passes 160/160 Teff>=80 & separates 3 2D-Ising rules from Mean-Field; capped at 2/4. |
 | REALITY | 0/4 | No single rule has demonstrated all required properties. |
