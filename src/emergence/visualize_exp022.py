@@ -34,7 +34,8 @@ def main() -> None:
     r_lo = [sa[f"rrg4_{n}"]["mean_dist_hat_mean"] - sa[f"rrg4_{n}"]["mean_dist_hat_ci95"][0] for n in sizes]
     r_hi = [sa[f"rrg4_{n}"]["mean_dist_hat_ci95"][1] - sa[f"rrg4_{n}"]["mean_dist_hat_mean"] for n in sizes]
 
-    ax.errorbar(sizes, s_d, yerr=[s_lo, s_hi], fmt="o-", lw=2.2, ms=7, capsize=4, color="#2563eb", label="Crystallized 2D Surfaces (blind F1>=0.98)")
+    f1_64 = sa["surface_64"]["f1_mean"]
+    ax.errorbar(sizes, s_d, yerr=[s_lo, s_hi], fmt="o-", lw=2.2, ms=7, capsize=4, color="#2563eb", label=f"Crystallized 2D Surfaces (F1@64={f1_64:.2f})")
     ax.errorbar(sizes, r_d, yerr=[r_lo, r_hi], fmt="s--", lw=2.0, ms=7, capsize=4, color="#dc2626", label="Matched Random 4-Regular Bipartite")
     ch48 = sa["chain_48"]
     ax.errorbar([48], [ch48["mean_dist_hat_mean"]], yerr=[[ch48["mean_dist_hat_mean"] - ch48["mean_dist_hat_ci95"][0]], [ch48["mean_dist_hat_ci95"][1] - ch48["mean_dist_hat_mean"]]], fmt="^", ms=9, capsize=4, color="#059669", label="Emergent 1D Chains (N=48)")
