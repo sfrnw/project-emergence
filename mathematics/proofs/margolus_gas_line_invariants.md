@@ -71,11 +71,11 @@ $$S(t) := \big\{ g \in \{0, 1\}^\Lambda : \forall (r,c) \text{ with } g(r,c)=1,\
    - From $r_0 \in I + t$, adding $1$ gives $r_0 + 1 \in I + (t + 1)$; from $c_0 + 1 \in J - t$, subtracting $1$ gives $c_0 \in J - (t + 1)$. Hence $(r_0 + 1, c_0) \in (I + (t + 1)) \times (J - (t + 1)) = B_{+-}(t + 1)$!
 3. Symmetrically, an anti-diagonal collision $(0, 1; 1, 0)$ satisfies $r_0 \in I + t, c_0 + 1 \in J - t, r_0 + 1 \in I - t, c_0 \in J + t$, placing its outgoing bits at $(r_0, c_0) \in B_{--}(t + 1)$ and $(r_0 + 1, c_0 + 1) \in B_{++}(t + 1)$.
 
-Because $\Phi$ is self-inverse, the exact same coordinate shift holds under backward evolution, proving $g_t \in S(t)$ for all $t \in \mathbb{Z}$ (for both even-aligned and odd-aligned rectangles). $\square$
+Because free transport bijects the allowed site sets at $t$ and $t + 1$, the finite configuration sets $S(t)$ and $S(t + 1)$ have equal cardinality; the one-step bijection of `margolus_gas` maps $S(t)$ into $S(t + 1)$ and therefore onto $S(t + 1)$, so its inverse maps $S(t + 1)$ onto $S(t)$, proving $g_t \in S(t)$ for all $t \in \mathbb{Z}$ (for both even-aligned and odd-aligned rectangles). $\square$
 
 ---
 
-## 5. Physical Consequences Verified in `EXP-020` and `EXP-020b`
+## 5. Empirical Scope Verified in `EXP-020`, `EXP-020b`, and `EXP-020c`
 
-1. **Exact Rectangular Echo Confinement (`EXP-020`)**: For $B_0 = [L/4, 3L/4)^2$, `100%` of echo-damaged bits in `margolus_gas` (`263.6` at `L=64`, `650.1` at `L=96`, `0` exterior bits across `32/32` runs) are forced back inside $B_0$ ($\Delta S_{\mathrm{echo}} = +0.0008$ bits/site).
-2. **Non-Cartesian Circular Disk (`EXP-020b`)**: Replacing $B_0$ with a circular disk breaks Proposition 2 (`f_out = 0.0696` vs `0.0000`), yet Proposition 1's $L$ non-trivial diagonal line momenta (`max|dP| == 0` across `64/64` runs) still drive repeated periodic revivals down to `+0.022` at $t = L/2, L, 3L/2, 2L$ and keep macroscopic echo irreversibility `12.1×–17.8×` below the three line-momentum-breaking scramblers (`critters`, `c4comp_1_1_0_3`, `c4comp_1_0_0_3`).
+1. **Exact Rectangular Echo Confinement (`EXP-020`)**: For $B_0 = [L/4, 3L/4)^2$, provided the perturbed midpoint configuration remains inside $S(T)$, `100%` of echo-damaged bits in `margolus_gas` (`263.6` at `L=64`, `650.1` at `L=96`, `0` exterior bits across `32/32` runs) return inside $B_0$ ($\Delta S_{\mathrm{echo}} = +0.0008$ bits/site).
+2. **Non-Cartesian Circular Disk (`EXP-020b`, `EXP-020c`)**: Replacing $B_0$ with a circular disk leaves the rectangle hypothesis of Proposition 2 (`f_out = 0.0696` vs `0.0000`), while Proposition 1's $L$ non-trivial diagonal line momenta remain exact (`max|dP| == 0` across `64/64` runs). Empirically, `margolus_gas` exhibits periodic revivals and `12.17×–21.11×` smaller disk echo entropy gaps than the three tested line-momentum-breaking rules (`critters`, `c4comp_1_1_0_3`, `c4comp_1_0_0_3`), though line conservation alone does not mathematically prove the revival period or sole causation of the echo gap.

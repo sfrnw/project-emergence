@@ -10,8 +10,8 @@
     "tests_passed": 253,
     "verified_papers": 46,
     "refuted_hypotheses": 67,
-    "proved_theorems": 13,
-    "role6_audits": 53,
+    "proved_theorems": 11,
+    "role6_audits": 54,
     "kg_nodes": 350
   },
   "checks": [

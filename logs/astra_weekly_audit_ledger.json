@@ -20,6 +20,28 @@
       "total_before": "19/28",
       "total_after": "10/28",
       "remediation_status": "verdicts_and_ledger_corrected_in_session8_followup_tests_open"
+    },
+    {
+      "week_index": 2,
+      "trigger": "explicit_user_request",
+      "timestamp_utc": "2026-12-27T22:06:09Z",
+      "completed_utc": "2026-12-27T22:22:48Z",
+      "next_eligible_utc": "2027-01-03T22:06:09Z",
+      "provider": "codex",
+      "model": "gpt-6.3-astra",
+      "reasoning_level": "high",
+      "thread_id": "thr_dfrxhdp8sj",
+      "scope": "Parallel Neon track EXP-020..EXP-038, Proofs #8-#13, TIME 2/4 promotion, 4 crystallized N=36 flat 2D manifolds, integer MCF ORC permutation equivariance, and pre-run audit of frozen EXP-040",
+      "report_path": "reports/negative_results/cross_model_audit_astra_exp020_038.md",
+      "status": "completed",
+      "verdict": "KEEP_13_OF_28_REVISE_PROOFS_11_AND_13_HOLD_EXP040_BEFORE_DATA",
+      "stage_ledger_before": [3, 2, 2, 2, 2, 2, 0],
+      "stage_ledger_after": [3, 2, 2, 2, 2, 2, 0],
+      "total_before": "13/28",
+      "total_after": "13/28",
+      "proved_theorems_before": 13,
+      "proved_theorems_after": 11,
+      "remediation_status": "proofs_8_to_13_patched_ledger_set_to_11_exp040_amended_before_data"
     }
   ]
 }

@@ -779,18 +779,18 @@ if __name__ == "__main__":
     s1_nodes.append({
         "id": "eq:ccm_hastings_and_flat_ricci",
         "type": "Equation",
-        "label": "Exact CCM Equilibrium Clique Dominance (N in [6,187]) & Lazy-Walk Ollivier-Ricci Curvature Spectrum on 4-Regular Graphs",
-        "epistemic_status": "DERIVED",
+        "label": "Pairwise CCM K_N vs 4-Regular Energy Comparison, Omitted-Hastings Transition Odds & 4-Regular Ricci Examples (Revised pending Astra re-audit)",
+        "epistemic_status": "UNKNOWN",
     })
     s1_edges.append({
         "source": "eq:ccm_hastings_and_flat_ricci",
         "target": "exp:EXP-028",
         "type": "Supports",
-        "evidence": "Proves exact K_N clique dominance in Lamas (2026) CCM equilibrium and exact 4-regular alpha_ORC=0.5 curvature spectrum (-1/2, 0 on C_a x C_b a,b>=6, +1/4 on Q4/Heawood/K44, +5/8 on K5). Role 6 certified [DERIVED] in EXP-030 re-audit.",
+        "evidence": "Proves pairwise K_N < G_4 energy dominance across N in [10,187], exact 4-regular curvature examples, and repaired Proposition 1(3) local transition-odds suppression r/h (path non-independent); held from certified count pending Astra cross-model re-audit.",
         "confidence": 1.0,
         "source_ref": "mathematics/proofs/ccm_hastings_and_flat_ricci.md",
         "date": TODAY,
-        "epistemic_status": "DERIVED",
+        "epistemic_status": "UNKNOWN",
     })
     s1_edges.append({
         "source": "exp:EXP-030",
@@ -851,18 +851,18 @@ if __name__ == "__main__":
     s1_nodes.append({
         "id": "eq:ricci_flat_quantization_and_k23_nonmanifolds",
         "type": "Equation",
-        "label": "Exact Odd-(3,5)-Free Curvature Quantization kappa=(M-2)/4, Sublattice Magnetization Conservation |E++|-|E--|=2M, and Exact Ricci-Flat 1D Non-Manifolds C_{2L}[2K_1]",
-        "epistemic_status": "DERIVED",
+        "label": "Odd-(3,5)-Free Curvature Quantization kappa=(M-2)/4, Magnetization Lock |E++|-|E--|=2M, and Exact Ricci-Flat 1D Non-Manifolds C_{2L}[2K_1] (2*lam>|J| repaired, pending Astra re-audit)",
+        "epistemic_status": "UNKNOWN",
     })
     s1_edges.append({
         "source": "eq:ricci_flat_quantization_and_k23_nonmanifolds",
         "target": "exp:EXP-038",
         "type": "Supports",
-        "evidence": "Formally proves odd-(3,5)-free 4-regular curvature quantization, q=1 magnetization conservation lock, and exact Ricci-flat 1D blow-up non-manifolds C_{2L}[2K_1] (bal_cut=8, sharp c=1 split-layer cut=10, lazy-walk return ~ 1/(2*sqrt(pi*t))). Role 6 certified [DERIVED] in EXP-038.",
+        "evidence": "Repaired Proposition 3(3) global minimum domain to 2*lam>|J| (or 4-regular graphs) after Astra Audit #2 K_{18,18} lambda=0 counterexample (-323<-72); held from certified count pending cross-model re-audit.",
         "confidence": 1.0,
         "source_ref": "mathematics/proofs/ricci_flat_quantization_and_k23_nonmanifolds.md",
         "date": TODAY,
-        "epistemic_status": "DERIVED",
+        "epistemic_status": "UNKNOWN",
     })
     s1_edges.append({
         "source": "exp:EXP-038",
