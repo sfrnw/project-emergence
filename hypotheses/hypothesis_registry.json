@@ -1883,6 +1883,42 @@
         "RQ03",
         "RQ15"
       ]
+    },
+    {
+      "id": "H074a",
+      "title": "Exact equilibrium dense-clique collapse of Lamas's Coherence-Curvature Model (arXiv:2511.13423v3) upon restoring the exact Hastings factor (N=32, 48). Passed N=48 decisively (exact_mh <d>=25.56 vs no_hastings 4.74, H_ccm=-11.11 vs -1.24), but strictly refuted at N=32 where even no_hastings collapsed dense (<d>=11.67 > 7.0 vs exact_mh 18.73), confirming the N-dependent missing-Hastings bias.",
+      "experiment": "EXP-028",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05"
+      ]
+    },
+    {
+      "id": "H074b",
+      "title": "Small-world expander critique of Lamas's no-Hastings CCM protocol (arXiv:2511.13423v3). Confirmed zero spatial extension beyond degree-matched rewires (dist_ratio=0.998 at N=32, 0.988 at N=48, 8/8 < 1.000) and exposed fixed-window d_s[2..16] saturation artifacts (K_48 yields d_s=2.40; dense cliques yield 2.46), but strictly refuted on N=32 mean_kappa (+0.179) and N=48 zero-curvature distance gap (11.4% > 10%).",
+      "experiment": "EXP-028",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05"
+      ]
+    },
+    {
+      "id": "H074c",
+      "title": "Open discovery test of exact LP Ollivier-Ricci flatness (sum kappa^2 + soft degree-4) without hard degree, bipartition, or square rules (N=32, 48). Achieved <d>=4.01, rms_kappa=0.108 (N=32) / 0.135 (N=48), and N=48 dist_ratio=1.185 (CI [1.124, 1.283]), but strictly refuted on N=32 dist_ratio (1.035 < 1.15) and N=48 rms_kappa (0.135 > 0.120); Role 6 found N=48 outlier s2 (1.509) is a pinched 1-vertex dumbbell while the 7 non-pinched quasi-flat seeds average dist_ratio=1.139.",
+      "experiment": "EXP-028",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

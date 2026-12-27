@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-27T14:46:06.469600+00:00",
-  "node_count": 328,
-  "edge_count": 187,
+  "generated_utc": "2026-12-27T15:11:03.599848+00:00",
+  "node_count": 332,
+  "edge_count": 191,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1883,6 +1883,24 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H074a",
+      "type": "Hypothesis",
+      "label": "H074a: Exact equilibrium dense-clique collapse of Lamas's Coherence-Curvature Model (arXiv:2511.13423v3) upon restoring the exact Hastings factor (N=32, 48). Passed N=48 decisively (exact_mh <d>=25.56 vs no_hastings 4.74, H_ccm=-11.11 vs -1.24), but strictly refuted at N=32 where even no_hastings collapsed dense (<d>=11.67 > 7.0 vs exact_mh 18.73), confirming the N-dependent missing-Hastings bias.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H074b",
+      "type": "Hypothesis",
+      "label": "H074b: Small-world expander critique of Lamas's no-Hastings CCM protocol (arXiv:2511.13423v3). Confirmed zero spatial extension beyond degree-matched rewires (dist_ratio=0.998 at N=32, 0.988 at N=48, 8/8 < 1.000) and exposed fixed-window d_s[2..16] saturation artifacts (K_48 yields d_s=2.40; dense cliques yield 2.46), but strictly refuted on N=32 mean_kappa (+0.179) and N=48 zero-curvature distance gap (11.4% > 10%).",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H074c",
+      "type": "Hypothesis",
+      "label": "H074c: Open discovery test of exact LP Ollivier-Ricci flatness (sum kappa^2 + soft degree-4) without hard degree, bipartition, or square rules (N=32, 48). Achieved <d>=4.01, rms_kappa=0.108 (N=32) / 0.135 (N=48), and N=48 dist_ratio=1.185 (CI [1.124, 1.283]), but strictly refuted on N=32 dist_ratio (1.035 < 1.15) and N=48 rms_kappa (0.135 > 0.120); Role 6 found N=48 outlier s2 (1.509) is a pinched 1-vertex dumbbell while the 7 non-pinched quasi-flat seeds average dist_ratio=1.139.",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2120,6 +2138,12 @@
       "id": "exp:EXP-026",
       "type": "Experiment",
       "label": "EXP-026 High-q paramagnetic Block-Gibbs co-evolution: dynamic K_5, K_{4,4} and Theorem 3 (0,2)-graph condensation boundary",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-028",
+      "type": "Experiment",
+      "label": "EXP-028 Stress-testing December 2026 Coherence-Curvature Model (arXiv:2511.13423v3) vs exact LP Ollivier-Ricci flatness",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3775,6 +3799,36 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "source": "exp:EXP-028",
+      "target": "hyp:H074a",
+      "type": "Contradicts",
+      "evidence": "Exact equilibrium dense-clique collapse of Lamas's Coherence-Curvature Model (arXiv:2511.13423v3) upon restoring the exact Hastings factor (N=32, 48). Passed N=48 decisively (exact_mh <d>=25.56 vs no_hastings 4.74, H_ccm=-11.11 vs -1.24), but strictly refuted at N=32 where even no_hastings collapsed dense (<d>=11.67 > 7.0 vs exact_mh 18.73), confirming the N-dependent missing-Hastings bias.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-028/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-028",
+      "target": "hyp:H074b",
+      "type": "Contradicts",
+      "evidence": "Small-world expander critique of Lamas's no-Hastings CCM protocol (arXiv:2511.13423v3). Confirmed zero spatial extension beyond degree-matched rewires (dist_ratio=0.998 at N=32, 0.988 at N=48, 8/8 < 1.000) and exposed fixed-window d_s[2..16] saturation artifacts (K_48 yields d_s=2.40; dense cliques yield 2.46), but strictly refuted on N=32 mean_kappa (+0.179) and N=48 zero-curvature distance gap (11.4% > 10%).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-028/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-028",
+      "target": "hyp:H074c",
+      "type": "Contradicts",
+      "evidence": "Open discovery test of exact LP Ollivier-Ricci flatness (sum kappa^2 + soft degree-4) without hard degree, bipartition, or square rules (N=32, 48). Achieved <d>=4.01, rms_kappa=0.108 (N=32) / 0.135 (N=48), and N=48 dist_ratio=1.185 (CI [1.124, 1.283]), but strictly refuted on N=32 dist_ratio (1.035 < 1.15) and N=48 rms_kappa (0.135 > 0.120); Role 6 found N=48 outlier s2 (1.509) is a pinched 1-vertex dumbbell while the 7 non-pinched quasi-flat seeds average dist_ratio=1.139.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-028/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "source": "exp:EXP-008r",
       "target": "hyp:H053a",
       "type": "Supports",
@@ -4033,6 +4087,16 @@
       "evidence": "Crosses EXP-024's q=Omega(ln N) entropy barrier inside the paramagnetic phase (q=384, |J|=0.25) via exact Rao-Blackwellized Block-Gibbs dynamics.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-026/SPECIFICATION.md",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-028",
+      "target": "exp:EXP-026",
+      "type": "Depends on",
+      "evidence": "Moves beyond pairwise spin-graph island collapse to stress-test Lamas (2026) Coherence-Curvature Model and exact LP Ollivier-Ricci flatness.",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-028/SPECIFICATION.md",
       "date": "2026-12-27",
       "epistemic_status": "OBSERVED"
     }

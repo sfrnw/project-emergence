@@ -621,6 +621,7 @@ if __name__ == "__main__":
         ("EXP-022b", "Repaired un-permutation metric recovery, double critical crossover, and bijective geodesic cones on EXP-017 surfaces"),
         ("EXP-024", "Single-rule co-evolving spin-graph Hamiltonians: spontaneous bipartition, fixed-q entropy arrest, and local cn<=2 test"),
         ("EXP-026", "High-q paramagnetic Block-Gibbs co-evolution: dynamic K_5, K_{4,4} and Theorem 3 (0,2)-graph condensation boundary"),
+        ("EXP-028", "Stress-testing December 2026 Coherence-Curvature Model (arXiv:2511.13423v3) vs exact LP Ollivier-Ricci flatness"),
         ("EXP-008r", "Factorial intervention on exchanged drives"),
         ("EXP-008q", "Withdrawal of a one-step pulse in a selected network"),
     ]:
@@ -757,6 +758,16 @@ if __name__ == "__main__":
         "evidence": "Crosses EXP-024's q=Omega(ln N) entropy barrier inside the paramagnetic phase (q=384, |J|=0.25) via exact Rao-Blackwellized Block-Gibbs dynamics.",
         "confidence": 1.0,
         "source_ref": "experiments/EXP-026/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-028",
+        "target": "exp:EXP-026",
+        "type": "Depends on",
+        "evidence": "Moves beyond pairwise spin-graph island collapse to stress-test Lamas (2026) Coherence-Curvature Model and exact LP Ollivier-Ricci flatness.",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-028/SPECIFICATION.md",
         "date": TODAY,
         "epistemic_status": "OBSERVED",
     })

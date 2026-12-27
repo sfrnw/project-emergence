@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 45,
-    "experiments": 71,
-    "tests_passed": 234,
-    "verified_papers": 45,
-    "refuted_hypotheses": 54,
+    "sessions": 46,
+    "experiments": 72,
+    "tests_passed": 237,
+    "verified_papers": 46,
+    "refuted_hypotheses": 57,
     "proved_theorems": 10,
-    "role6_audits": 47,
-    "kg_nodes": 328
+    "role6_audits": 48,
+    "kg_nodes": 332
   },
   "checks": [
     {
@@ -37,7 +37,7 @@
   "stages": [
     {
       "name": "METRIC",
-      "goal": "Build a valid distance function purely from bit correlations—no coordinates given.",
+      "goal": "Build a valid distance function purely from bit correlations\u2014no coordinates given.",
       "level": 3,
       "verdict": "SCOPED LEMMA",
       "note": "Multi-lag HAC (0/30) & circular shift (1/30) fix noisy HMM nulls; sub-c_T & T_eff bounds mapped.",
