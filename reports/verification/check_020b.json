@@ -1,0 +1,30 @@
+{
+  "experiment": "EXP-020b",
+  "verifier": "reports/verification/check_020b.py (standalone pure NumPy)",
+  "max_csv_to_json_reagg_error": 0.0,
+  "disk_seed0_L64_all5_rules_exact_match": true,
+  "max_replay_entropy_error": 4.996003610813204e-16,
+  "critters_L96_diagnostic": {
+    "argmin_t_in_48_192": 48,
+    "mean_dS_at_t48": 0.14982413303497252,
+    "mean_dS_at_t96": 0.20987297482771491,
+    "mean_dS_at_t192": 0.2692197181717189,
+    "min_mean_dS_in_96_192": 0.20987297482771491
+  },
+  "verified_gates": {
+    "H068a_g1_exact_reversibility": true,
+    "H068a_g2_strict_light_cone": true,
+    "H068a_g3_line_momentum_dichotomy": true,
+    "H068a_g4_non_reviving_t_symmetric_thermalization": false,
+    "H068a_pass": false,
+    "H068b_g5_free_shift_zero_chaos": true,
+    "H068b_g6_asymptotic_2d_ballistic_cones": true,
+    "H068b_g7_r2d_multiplier_replicated": true,
+    "H068b_pass": true,
+    "H068c_g8_free_shift_exact_zero_echo": true,
+    "H068c_g9_thermalizers_dominate_line_conserving_gas": true,
+    "H068c_g10_line_breaking_predicts_echo_separation": true,
+    "H068c_pass": true
+  },
+  "status": "PASS"
+}

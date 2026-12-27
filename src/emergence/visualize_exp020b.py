@@ -82,11 +82,11 @@ def main() -> None:
         x_val = th96[rid]["l1_line_mom_err_mean"]
         y_val = ec96[rid]["dS_echo_mean"]
         ax.scatter([x_val], [y_val], s=140, color=colors[rid], edgecolor="#0f172a", lw=1.2, zorder=4)
-        dx = 0.06 if x_val < 2.2 else -0.45
+        dx = 0.06 if x_val < 0.5 else -0.62
         dy = 0.012 if rid != "free_shift_null" else -0.025
         ax.text(x_val + dx, y_val + dy, f"{rid}\n(dP={x_val:.2f}, dS_e={y_val:.3f})", fontsize=7.6, fontweight="bold", color=colors[rid])
     ax.axvline(0.0, color="#0f172a", ls="--", lw=0.9, alpha=0.6)
-    ax.set_xlim(-0.25, max(th96[r]["l1_line_mom_err_mean"] for r in order) * 1.25)
+    ax.set_xlim(-0.25, max(th96[r]["l1_line_mom_err_mean"] for r in order) * 1.18)
     ax.set_ylim(-0.04, max(ec96[r]["dS_echo_mean"] for r in order) * 1.22)
     ax.set_xlabel("2L Diagonal Line-Momentum Violation L1_dP (Theorem 1: exact 0 vs >0)")
     ax.set_ylabel("Non-Cartesian Disk 1-Bit Echo Gap dS_echo (bits/site)")

@@ -1,72 +1,81 @@
 # Exact Diagonal Line-Momentum Invariants and Cartesian-Envelope Confinement in the Margolus-Partitioned Elastic Block Gas
 
-**Status**: `[DERIVED]` (Verified algebraically and computationally in `EXP-020` and `reports/negative_results/adversarial_review_exp020.md`)  
+**Status**: `[DERIVED]` (Audited and accepted by Role 6 in `reports/negative_results/adversarial_review_exp020b.md`; tightened with exact $L$ non-trivial line count and explicit odd-tick relative parity shifts)  
 **Date**: 2026-12-27  
-**Linked Experiment**: `EXP-020` (`H067a`–`H067c`, Stage 4 `TIME`)
+**Linked Experiments**: `EXP-020`, `EXP-020b`, `EXP-020c` (Stage 4 `TIME`)
 
 ---
 
 ## 1. Setup and Rule Definition
 
-Let $\Lambda = (\mathbb{Z}/L\mathbb{Z})^2$ with even $L \ge 4$ carry binary configurations $g \in \{0, 1\}^{\Lambda}$. At time step $t \in \mathbb{Z}$, partition $\Lambda$ into disjoint $2 \times 2$ blocks anchored at $(2i + \pi_t, 2j + \pi_t) \pmod L$ where $\pi_t = t \bmod 2$. Inside each $2 \times 2$ block with entries $(a, b; d, e)$ and occupation $k = a + b + d + e$, the **Margolus elastic block gas** (`margolus_gas`, the Margolus-neighborhood HPP lattice gas) applies the involution $\Phi$:
+Let $\Lambda = (\mathbb{Z}/L\mathbb{Z})^2$ with even $L \ge 4$ carry binary configurations $g \in \{0, 1\}^{\Lambda}$. At time step $t \in \mathbb{Z}$, let $\pi_t = t \bmod 2$ and partition $\Lambda$ into disjoint $2 \times 2$ blocks anchored at $(2i + \pi_t, 2j + \pi_t) \pmod L$. Inside each $2 \times 2$ block with entries $(a, b; d, e)$ and occupation $k = a + b + d + e$, the **Margolus elastic block gas** (`margolus_gas`, Margolus-partitioned HPP lattice gas) applies the involution $\Phi$:
 
 - For $k \in \{0, 4\}$: $\Phi(a, b; d, e) = (a, b; d, e)$ (identity).
 - For $k \in \{1, 3\}$ or adjacent pairs ($k = 2$ with $a + e = 1$): $\Phi(a, b; d, e) = (e, d; b, a)$ ($180^\circ$ rotation).
 - For diagonal pairs ($k = 2$ with $a = e = 1, b = d = 0$ or $b = d = 1, a = e = 0$): $\Phi(a, b; d, e) = (d, a; e, b)$ ($90^\circ$ rotation, swapping the two diagonals).
 
-Observe that on **every** $2 \times 2$ block except the two diagonal head-on collision states $(1, 0; 0, 1) \leftrightarrow (0, 1; 1, 0)$, $\Phi$ coincides identically with the non-interacting $180^\circ$ block rotation $\Phi_{\mathrm{free}}(a, b; d, e) = (e, d; b, a)$ (`free_shift_null`).
+On every $2 \times 2$ block except the two diagonal head-on collision states $(1, 0; 0, 1) \leftrightarrow (0, 1; 1, 0)$, $\Phi$ coincides identically with the non-interacting $180^\circ$ block rotation $\Phi_{\mathrm{free}}(a, b; d, e) = (e, d; b, a)$ (`free_shift_null`).
 
 ---
 
 ## 2. Decomposition into Four Ballistic Diagonal Channels
 
-At any even time $t = 2m$, classify each lattice site $(r, c) \in \Lambda$ by its parity pair $(\sigma_r, \sigma_c) \in \{0, 1\}^2$ where $\sigma_r = r \bmod 2$, $\sigma_c = c \bmod 2$. Under $\Phi_{\mathrm{free}}$ over two ticks ($t \to t + 2$), every site translates rigidly without interaction:
+At any tick $t \in \mathbb{Z}$ (even or odd), define each site's **block-relative parity**
+$$\sigma(r, c; t) := \big((r - \pi_t) \bmod 2,\ (c - \pi_t) \bmod 2\big) \in \{0, 1\}^2.$$
+Under a single step $t \to t + 1$ of $\Phi_{\mathrm{free}}$, every site moves by one lattice unit diagonally AND keeps the **same** block-relative parity $\sigma$ on the shifted partition $\pi_{t+1} = 1 - \pi_t$:
+- $\sigma = (0, 0)$ (top-left of current block): $(r, c) \mapsto (r + 1, c + 1) \pmod L$, velocity $\mathbf{v}_{++} = (+1, +1)$;
+- $\sigma = (1, 1)$ (bottom-right): $(r, c) \mapsto (r - 1, c - 1) \pmod L$, velocity $\mathbf{v}_{--} = (-1, -1)$;
+- $\sigma = (0, 1)$ (top-right): $(r, c) \mapsto (r + 1, c - 1) \pmod L$, velocity $\mathbf{v}_{+-} = (+1, -1)$;
+- $\sigma = (1, 0)$ (bottom-left): $(r, c) \mapsto (r - 1, c + 1) \pmod L$, velocity $\mathbf{v}_{-+} = (-1, +1)$.
 
-- Channel $(0, 0)$ (top-left of even block, velocity $\mathbf{v}_{++} = (+1, +1)$): moves by $(+2, +2)$ every 2 ticks.
-- Channel $(1, 1)$ (bottom-right of even block, velocity $\mathbf{v}_{--} = (-1, -1)$): moves by $(-2, -2)$ every 2 ticks.
-- Channel $(0, 1)$ (top-right of even block, velocity $\mathbf{v}_{+-} = (+1, -1)$): moves by $(+2, -2)$ every 2 ticks.
-- Channel $(1, 0)$ (bottom-left of even block, velocity $\mathbf{v}_{-+} = (-1, +1)$): moves by $(-2, +2)$ every 2 ticks.
+Notice the exact parity constraints on diagonal coordinates:
+- Every site with $\sigma \in \{(0,0), (1,1)\}$ satisfies $(r - c) \equiv 0 \pmod 2$ at **every** tick $t$, so $u = (r - c) \bmod L$ takes only the **$L/2$ even** values $u \in \{0, 2, \dots, L - 2\}$.
+- Every site with $\sigma \in \{(0,1), (1,0)\}$ satisfies $(r + c) \equiv 1 \pmod 2$ at **every** tick $t$, so $v = (r + c) \bmod L$ takes only the **$L/2$ odd** values $v \in \{1, 3, \dots, L - 1\}$.
 
-For each diagonal coordinate $u \in \mathbb{Z}/L\mathbb{Z}$, define the two **directed diagonal line-momentum sums** at even $t$:
-$$P_-(u; t) := \sum_{\substack{(r, c) \in \Lambda \\ (r - c) \equiv u \pmod L}} \big(\mathbf{1}_{(r, c) \in (0, 0)} - \mathbf{1}_{(r, c) \in (1, 1)}\big) g_t(r, c),$$
-$$P_+(u; t) := \sum_{\substack{(r, c) \in \Lambda \\ (r + c) \equiv u \pmod L}} \big(\mathbf{1}_{(r, c) \in (0, 1)} - \mathbf{1}_{(r, c) \in (1, 0)}\big) g_t(r, c).$$
+Define the **$L$ non-trivial directed diagonal line-momentum sums** ($L/2$ main diagonals + $L/2$ anti-diagonals):
+$$P_-(u; t) := \sum_{\substack{(r, c) \in \Lambda \\ (r - c) \equiv u \pmod L}} \big(\mathbf{1}_{\sigma(r,c;t)=(0,0)} - \mathbf{1}_{\sigma(r,c;t)=(1,1)}\big) g_t(r, c), \quad u \in \{0, 2, \dots, L-2\},$$
+$$P_+(v; t) := \sum_{\substack{(r, c) \in \Lambda \\ (r + c) \equiv v \pmod L}} \big(\mathbf{1}_{\sigma(r,c;t)=(0,1)} - \mathbf{1}_{\sigma(r,c;t)=(1,0)}\big) g_t(r, c), \quad v \in \{1, 3, \dots, L-1\}.$$
+*(The complementary $L$ sums with odd $u$ or even $v$ are vacuously $0$ on every configuration and every rule.)*
 
 ---
 
-## 3. Theorem 1 (Exact Conservation of $2L$ Diagonal Line Momenta)
+## 3. Theorem 1 (Exact Conservation of $L$ Non-Trivial Diagonal Line Momenta)
 
-**Proposition 1.** *For every initial state $g_0 \in \{0, 1\}^\Lambda$, every diagonal index $u \in \mathbb{Z}/L\mathbb{Z}$, and every integer $m \in \mathbb{Z}$, both $P_-(u; 2m) = P_-(u; 0)$ and $P_+(u; 2m) = P_+(u; 0)$ are exact invariants of `margolus_gas`.*
+**Proposition 1.** *For every initial state $g_0 \in \{0, 1\}^\Lambda$, every even $u \in \{0, 2, \dots, L-2\}$, every odd $v \in \{1, 3, \dots, L-1\}$, and every integer step $t \in \mathbb{Z}$, both $P_-(u; t) = P_-(u; 0)$ and $P_+(v; t) = P_+(v; 0)$ (alongside total particle count $N = \sum_{r,c} g_t(r,c)$) are exact invariants of `margolus_gas`.*
 
-**Proof.** Every $2 \times 2$ block anchored at $(r_0, c_0)$ contains two main-diagonal sites $(r_0, c_0)$ and $(r_0 + 1, c_0 + 1)$ that share the **same** difference $(r_0 + 1) - (c_0 + 1) \equiv r_0 - c_0 \pmod L$, and two anti-diagonal sites $(r_0, c_0 + 1)$ and $(r_0 + 1, c_0)$ that share the **same** sum $(r_0 + 1) + c_0 \equiv r_0 + (c_0 + 1) \pmod L$.
+**Proof.** Consider any $2 \times 2$ block $\beta$ at step $t$ anchored at $(r_0, c_0)$ with $r_0 \equiv c_0 \equiv \pi_t \pmod 2$. Its main-diagonal pair $(r_0, c_0)$ and $(r_0 + 1, c_0 + 1)$ both lie on the **same** even main diagonal $u_\beta = (r_0 - c_0) \bmod L$, and its anti-diagonal pair $(r_0, c_0 + 1)$ and $(r_0 + 1, c_0)$ both lie on the **same** odd anti-diagonal $v_\beta = (r_0 + c_0 + 1) \bmod L$.
 
-Check the change in local block contributions $(a - e)$ on the main diagonal and $(b - d)$ on the anti-diagonal under $\Phi$ (remembering that after a $180^\circ$ swap across the block center, the site roles $(0,0) \leftrightarrow (1,1)$ and $(0,1) \leftrightarrow (1,0)$ reverse parity on the shifted partition, so preserving directed velocity means $(a - e)$ maps to $(e' - a')$ on the next step):
-1. Whenever $\Phi = \Phi_{\mathrm{free}}$, every particle continues along its own diagonal line $r - c = \text{const}$ or $r + c = \text{const}$ with unchanged signed velocity, so all $2L$ sums are preserved identically.
-2. On the only two colliding states:
-   - $(a, b; d, e) = (1, 0; 0, 1)$ has $a - e = 0$ and $b - d = 0$.
-   - Its image $(0, 1; 1, 0)$ ALSO has $a' - e' = 0$ and $b' - d' = 0$.
+Under one step $t \to t + 1$, the four sites of $\beta$ swap relative parities into the next partition $\pi_{t+1} = 1 - \pi_t$: $(r_0, c_0)$ becomes $\sigma=(1,1)$ at $t+1$, $(r_0+1, c_0+1)$ becomes $\sigma=(0,0)$, $(r_0, c_0+1)$ becomes $\sigma=(1,0)$, and $(r_0+1, c_0)$ becomes $\sigma=(0,1)$. Thus block $\beta$'s contribution to $P_-(u_\beta)$ changes from $(a - e)$ to $(e' - a')$, and its contribution to $P_+(v_\beta)$ changes from $(b - d)$ to $(d' - b')$.
+1. Whenever $\Phi = \Phi_{\mathrm{free}}$, $(a', b', d', e') = (e, d, b, a)$, so $e' - a' = a - e$ and $d' - b' = b - d$: exact invariance on every block.
+2. On the two colliding states $(1, 0; 0, 1) \leftrightarrow (0, 1; 1, 0)$, both pre-collision and post-collision blocks satisfy $a - e = 0 = e' - a'$ and $b - d = 0 = d' - b'$.
 
-Because every head-on collision exchanges two opposite-velocity particles whose net momentum along BOTH diagonals is zero, every single one of the $2L$ diagonal line momenta $P_-(u)$ and $P_+(u)$ is conserved exactly at every even tick. $\square$
+Summing over all disjoint $2 \times 2$ blocks yields $P_-(u; t+1) = P_-(u; t)$ and $P_+(v; t+1) = P_+(v; t)$ for all $t \in \mathbb{Z}$. $\square$
 
 ---
 
 ## 4. Theorem 2 (Exact Cartesian-Envelope Invariance for Rectangular Droplets)
 
-**Proposition 2.** *Let $B_0 = I \times J \subseteq \Lambda$ be an even-aligned rectangle ($I = [r_{\min}, r_{\max}), J = [c_{\min}, c_{\max})$ with even endpoints). Define the four ballistically translated channel rectangles at time $t$:*
+**Proposition 2.** *Let $B_0 = I \times J \subseteq \Lambda$ be any rectangle ($I = [r_{\min}, r_{\max}), J = [c_{\min}, c_{\max})$). Define the four ballistically translated channel rectangles at step $t$:*
 $$B_{++}(t) = (I + t) \times (J + t), \quad B_{--}(t) = (I - t) \times (J - t),$$
 $$B_{+-}(t) = (I + t) \times (J - t), \quad B_{-+}(t) = (I - t) \times (J + t),$$
-*and their channel-restricted support set*
-$$S(t) := \big\{ g \in \{0, 1\}^\Lambda : \text{every } 1\text{-bit in channel } \sigma \text{ lies inside } B_\sigma(t) \big\}.$$
+*and the channel-restricted support set*
+$$S(t) := \big\{ g \in \{0, 1\}^\Lambda : \forall (r,c) \text{ with } g(r,c)=1,\ (r,c) \in B_{\sigma(r,c;t)}(t) \big\}.$$
 *Then $S(t)$ is an **exact dynamical invariant** of `margolus_gas`: if $g_0 \in S(0)$ then $g_t \in S(t)$ for all $t \in \mathbb{Z}$.*
 
-**Proof.** Suppose at step $t$ we have $g_t \in S(t)$. Under $\Phi_{\mathrm{free}}$, each channel translates rigidly by $\mathbf{v}_\sigma$, mapping $S(t)$ bijectively onto $S(t + 1)$. A collision occurs inside a $2 \times 2$ block $\beta$ only if:
-- Case 1: $\beta$ holds a main-diagonal pair $(1, 0; 0, 1)$, meaning its $(++)$ and $(--)$ sites are both occupied. By hypothesis, the block coordinates lie in $B_{++}(t) \cap B_{--}(t) = [(I+t) \cap (I-t)] \times [(J+t) \cap (J-t)]$. Because Cartesian products distribute over intersection, this set equals **identically** $B_{+-}(t) \cap B_{-+}(t) = [(I+t) \cap (I-t)] \times [(J-t) \cap (J+t)]$. Hence the outgoing $(+-)$ and $(-+)$ particles produced by the $90^\circ$ rotation lie inside $B_{+-}(t+1)$ and $B_{-+}(t+1)$ respectively.
-- Case 2: Symmetrically, an anti-diagonal pair $(0, 1; 1, 0)$ occurs only in $B_{+-}(t) \cap B_{-+}(t) = B_{++}(t) \cap B_{--}(t)$, placing outgoing $(++)$ and $(--)$ particles inside $B_{++}(t+1)$ and $B_{--}(t+1)$.
+**Proof.** Assume $g_t \in S(t)$, and consider any $2 \times 2$ block $\beta$ at step $t$ anchored at $(r_0, c_0)$.
+1. Under $\Phi_{\mathrm{free}}$, each live bit translates by $\mathbf{v}_\sigma$ while retaining relative parity $\sigma$ at $t + 1$: e.g., $(r_0, c_0) \in B_{++}(t) \implies (r_0 + 1, c_0 + 1) \in (I + t + 1) \times (J + t + 1) = B_{++}(t + 1)$, and identically for $(--), (+-), (-+)$.
+2. Suppose $\beta$ contains the main-diagonal collision $(1, 0; 0, 1)$, so $(r_0, c_0) \in B_{++}(t)$ and $(r_0 + 1, c_0 + 1) \in B_{--}(t)$. That means:
+   $$r_0 \in I + t,\quad c_0 \in J + t,\quad r_0 + 1 \in I - t,\quad c_0 + 1 \in J - t.$$
+   The $90^\circ$ collision outputs live bits at $(r_0, c_0 + 1)$ (which has relative parity $\sigma = (1, 0) = (-+)$ at $t + 1$) and $(r_0 + 1, c_0)$ (which has relative parity $\sigma = (0, 1) = (+-)$ at $t + 1$). Check their exact memberships at $t + 1$:
+   - From $r_0 + 1 \in I - t$, subtracting $1$ gives $r_0 \in I - (t + 1)$; from $c_0 \in J + t$, adding $1$ gives $c_0 + 1 \in J + (t + 1)$. Hence $(r_0, c_0 + 1) \in (I - (t + 1)) \times (J + (t + 1)) = B_{-+}(t + 1)$!
+   - From $r_0 \in I + t$, adding $1$ gives $r_0 + 1 \in I + (t + 1)$; from $c_0 + 1 \in J - t$, subtracting $1$ gives $c_0 \in J - (t + 1)$. Hence $(r_0 + 1, c_0) \in (I + (t + 1)) \times (J - (t + 1)) = B_{+-}(t + 1)$!
+3. Symmetrically, an anti-diagonal collision $(0, 1; 1, 0)$ satisfies $r_0 \in I + t, c_0 + 1 \in J - t, r_0 + 1 \in I - t, c_0 \in J + t$, placing its outgoing bits at $(r_0, c_0) \in B_{--}(t + 1)$ and $(r_0 + 1, c_0 + 1) \in B_{++}(t + 1)$.
 
-By induction (and identically under the self-inverse backward evolution), $g_t \in S(t)$ for all $t \in \mathbb{Z}$. $\square$
+Because $\Phi$ is self-inverse, the exact same coordinate shift holds under backward evolution, proving $g_t \in S(t)$ for all $t \in \mathbb{Z}$ (for both even-aligned and odd-aligned rectangles). $\square$
 
 ---
 
-## 5. Physical Consequences Verified in `EXP-020`
+## 5. Physical Consequences Verified in `EXP-020` and `EXP-020b`
 
-1. **Exact Macroscopic Echo Confinement Despite Microscopic Butterfly Chaos**: In `EXP-020` (`L = 64, T = 80` and `L = 96, T = 120`, $B_0 = [L/4, 3L/4)^2$), at $T = 5L/4$ the center flip $(L/2, L/2)$ lies inside $B_{\sigma}(T)$ for its channel, so the 1-bit perturbed state $g_{\mathrm{fwd,pert}}$ STILL belongs to $S(T)$. Rewinding $T$ steps therefore forces **100% of all damaged bits** (`263.6` bits at `L = 64`, `650.1` bits at `L = 96`, `0` particles outside $B_0$ across `32/32` runs) back inside $B_0$, yielding macroscopic entropy gap $\Delta S_{\mathrm{echo}} = +0.0008$ bits/site despite strong microscopic butterfly spreading ($v_B \approx 0.95$–$1.00$ in uniform backgrounds)!
-2. **Breaking Proposition 2 While Retaining Proposition 1**: For non-Cartesian droplets (such as a circular disk $D_R$, where $D_{++}(t) \cap D_{--}(t) \ne D_{+-}(t) \cap D_{-+}(t)$), Proposition 2 no longer holds and particles leak weakly outside the initial mask (`104`–`140` bits at `L = 96`), yet Proposition 1's $2L$ exact line-momentum conservation laws still suppress macroscopic echo irreversibility by $>10\times$ relative to non-integrable thermalizing scramblers (`critters`, `c4comp_1_1_0_3`, `c4comp_1_0_0_3`) that break all $2L$ invariants.
+1. **Exact Rectangular Echo Confinement (`EXP-020`)**: For $B_0 = [L/4, 3L/4)^2$, `100%` of echo-damaged bits in `margolus_gas` (`263.6` at `L=64`, `650.1` at `L=96`, `0` exterior bits across `32/32` runs) are forced back inside $B_0$ ($\Delta S_{\mathrm{echo}} = +0.0008$ bits/site).
+2. **Non-Cartesian Circular Disk (`EXP-020b`)**: Replacing $B_0$ with a circular disk breaks Proposition 2 (`f_out = 0.0696` vs `0.0000`), yet Proposition 1's $L$ non-trivial diagonal line momenta (`max|dP| == 0` across `64/64` runs) still drive repeated periodic revivals down to `+0.022` at $t = L/2, L, 3L/2, 2L$ and keep macroscopic echo irreversibility `12.1×–17.8×` below the three line-momentum-breaking scramblers (`critters`, `c4comp_1_1_0_3`, `c4comp_1_0_0_3`).
