@@ -19,6 +19,7 @@ from run_exp024 import (  # noqa: E402
     _apply_edge_toggle,
     _delta_edge,
     _delta_spin,
+    _run_stage_numba,
     brute_force_energy,
     count_triangles_and_squares,
 )
@@ -155,3 +156,25 @@ def test_propositions_1_and_2_exact_partition_functions() -> None:
     A_prism = nx.to_numpy_array(G_prism, dtype=np.int8)
     for bJ in (-0.05, -0.20, -1.50, -3.00):
         assert _exact_ising_Z(A_k33, bJ) > _exact_ising_Z(A_prism, bJ)
+
+
+def test_numba_stage_preserves_cn_and_deg_invariants() -> None:
+    """Verify _run_stage_numba compiles cleanly and preserves exact A symmetry, deg, and cn."""
+    rng = np.random.default_rng(777)
+    n, q = 12, 4
+    upper = np.triu(rng.random((n, n)) < 0.3, k=1)
+    A = (upper | upper.T).astype(np.int8)
+    S = rng.choice(np.array([-1, 1], dtype=np.int8), size=(q, n))
+    deg = A.sum(axis=1).astype(np.int32)
+    cn = (A.astype(np.int32) @ A.astype(np.int32)).astype(np.int32)
+    np.fill_diagonal(cn, 0)
+    sp, sa, ep, ea, _ = _run_stage_numba(S, A, deg, cn, -0.6, 2.5, 1.5, 0.8, 25, np.uint64(98765))
+    assert sp == 25 * q * n
+    assert ep == 25 * n
+    assert 0 <= sa <= sp and 0 <= ea <= ep
+    assert np.array_equal(A, A.T) and np.all(np.diag(A) == 0)
+    assert np.array_equal(deg, A.sum(axis=1))
+    cn_exact = A.astype(np.int32) @ A.astype(np.int32)
+    np.fill_diagonal(cn_exact, 0)
+    assert np.array_equal(cn, cn_exact)
+

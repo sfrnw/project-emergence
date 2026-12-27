@@ -198,7 +198,7 @@ def _run_stage_numba(
                 state ^= state << np.uint64(25)
                 state ^= state >> np.uint64(27)
                 r1 = state * np.uint64(2685821657736338717)
-                i = int(r1 % np.uint64(n))
+                i = np.int64(r1 % np.uint64(n))
 
                 dH = _delta_spin(S, A, J, alpha, i)
                 spin_props += 1
@@ -221,13 +221,13 @@ def _run_stage_numba(
             state ^= state << np.uint64(25)
             state ^= state >> np.uint64(27)
             r1 = state * np.uint64(2685821657736338717)
-            i = int(r1 % np.uint64(n))
+            i = np.int64(r1 % np.uint64(n))
 
             state ^= state >> np.uint64(12)
             state ^= state << np.uint64(25)
             state ^= state >> np.uint64(27)
             r2 = state * np.uint64(2685821657736338717)
-            j = int(r2 % np.uint64(n - 1))
+            j = np.int64(r2 % np.uint64(n - 1))
             if j >= i:
                 j += 1
             if i > j:
