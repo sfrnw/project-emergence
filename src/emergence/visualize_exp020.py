@@ -51,6 +51,7 @@ def main() -> None:
     ax.bar(x, dbwd, width=w, color="#7c3aed", edgecolor="#1e293b", lw=0.6, label="Backward -T (dS-)")
     ax.bar(x + w, deq, width=w, color="#94a3b8", edgecolor="#1e293b", lw=0.6, label="Equilibrium Control")
     ax.axhline(0.0, color="#0f172a", lw=0.8)
+    ax.set_ylim(-0.03, 0.56)
     ax.set_xticks(x)
     ax.set_xticklabels([short[r] for r in order], fontsize=8.0)
     ax.set_ylabel("Coarse Boltzmann Entropy Change dS_B4 (bits/site)")
