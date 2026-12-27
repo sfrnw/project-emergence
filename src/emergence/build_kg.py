@@ -624,6 +624,7 @@ if __name__ == "__main__":
         ("EXP-028", "Stress-testing December 2026 Coherence-Curvature Model (arXiv:2511.13423v3) vs exact LP Ollivier-Ricci flatness"),
         ("EXP-030", "Single-rule co-evolving AF spins + exact LP Ollivier-Ricci flatness at N=48, 64 (incremental local ORC engine)"),
         ("EXP-032", "Single-copy (q=1) AF spin + 6x deep exact LP Ollivier-Ricci flatness & anti-tube discrete Urysohn 1-width diagnostics"),
+        ("EXP-034", "Parallel Tempering + exact AF Wolff cluster flips on single-rule spin-Ricci flatness (N=36, 48): 11/12 bipartite, 94.4% flat & K_{2,3} branching traps"),
         ("EXP-008r", "Factorial intervention on exchanged drives"),
         ("EXP-008q", "Withdrawal of a one-step pulse in a selected network"),
     ]:
@@ -806,6 +807,16 @@ if __name__ == "__main__":
         "evidence": "Replaces q=4 spin copies with q=1 (J=-2.40) and 6x deeper paramagnetic annealing (72,000 steps, T=8.00->0.08), revealing odd-(3,5)-free quarter-integer curvature quantization and the |E++|-|E--|=2M magnetization conservation lock.",
         "confidence": 1.0,
         "source_ref": "experiments/EXP-032/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-034",
+        "target": "exp:EXP-032",
+        "type": "Depends on",
+        "evidence": "Tests R=10 Parallel Tempering + exact AF Wolff cluster flips vs matched-compute SA at N=36, 48; achieves 11/12 bipartite & 94.4% flat runs while exposing geometric PT swap bottlenecks and 19%-40% K_{2,3}-branched 3-square flat local minima.",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-034/SPECIFICATION.md",
         "date": TODAY,
         "epistemic_status": "OBSERVED",
     })

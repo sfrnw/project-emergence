@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-27T20:09:39.098472+00:00",
-  "node_count": 339,
-  "edge_count": 198,
+  "generated_utc": "2026-12-27T20:34:58.126785+00:00",
+  "node_count": 342,
+  "edge_count": 201,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1925,6 +1925,18 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H077a",
+      "type": "Hypothesis",
+      "label": "H077a: Matched-Hamiltonian causal test of R=10 geometric Parallel Tempering + exact AF Wolff cluster flips vs matched-compute SA (180,000 steps, J=-2.4, gamma=24, lam=6, N=36, 48). Strictly refuted: SA beat geometric PT-Wolff (bip 5/6 & 1/6 vs 1/6 & 0/6; H=-156.4/-186.0 vs -146.9/-180.4) because geometric spacing yielded 0 Hot->Cold round trips (upper swap bottlenecks 1.0%-3.7% across T in [1.19, 7.50]) while giving each replica 10x fewer steps.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H077b",
+      "type": "Hypothesis",
+      "label": "H077b: Balanced-ratio (J=-3.0, gamma=12, lam=7.5) PT + AF Wolff achieves high-rate spontaneous bipartition (>=5/6) and non-pinched, anti-1D 2D spatial extension (N=36, 48). Passed 11/12 bipartite (6/6 & 5/6), 12/12 |M|=0, 12/12 4-connected (min_bal_cut=10), flatE=0.836/0.690, growing mean_dist (3.015->3.394), and anti-1D d_s_loc(15)=1.72 & rw=5.67 (vs C24[2K1] 0.99 & 4), but strictly refuted on rms_kappa (0.107/0.136 > 0.090) and r3c_bip (1.099/1.129 < 1.15; ideal C6xC6 is 1.120) due to 19%-23% K_{2,3}-branched 3-square flat traps.",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2180,6 +2192,12 @@
       "id": "exp:EXP-032",
       "type": "Experiment",
       "label": "EXP-032 Single-copy (q=1) AF spin + 6x deep exact LP Ollivier-Ricci flatness & anti-tube discrete Urysohn 1-width diagnostics",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-034",
+      "type": "Experiment",
+      "label": "EXP-034 Parallel Tempering + exact AF Wolff cluster flips on single-rule spin-Ricci flatness (N=36, 48): 11/12 bipartite, 94.4% flat & K_{2,3} branching traps",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3911,6 +3929,26 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "source": "exp:EXP-034",
+      "target": "hyp:H077a",
+      "type": "Contradicts",
+      "evidence": "Matched-Hamiltonian causal test of R=10 geometric Parallel Tempering + exact AF Wolff cluster flips vs matched-compute SA (180,000 steps, J=-2.4, gamma=24, lam=6, N=36, 48). Strictly refuted: SA beat geometric PT-Wolff (bip 5/6 & 1/6 vs 1/6 & 0/6; H=-156.4/-186.0 vs -146.9/-180.4) because geometric spacing yielded 0 Hot->Cold round trips (upper swap bottlenecks 1.0%-3.7% across T in [1.19, 7.50]) while giving each replica 10x fewer steps.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-034/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-034",
+      "target": "hyp:H077b",
+      "type": "Contradicts",
+      "evidence": "Balanced-ratio (J=-3.0, gamma=12, lam=7.5) PT + AF Wolff achieves high-rate spontaneous bipartition (>=5/6) and non-pinched, anti-1D 2D spatial extension (N=36, 48). Passed 11/12 bipartite (6/6 & 5/6), 12/12 |M|=0, 12/12 4-connected (min_bal_cut=10), flatE=0.836/0.690, growing mean_dist (3.015->3.394), and anti-1D d_s_loc(15)=1.72 & rw=5.67 (vs C24[2K1] 0.99 & 4), but strictly refuted on rms_kappa (0.107/0.136 > 0.090) and r3c_bip (1.099/1.129 < 1.15; ideal C6xC6 is 1.120) due to 19%-23% K_{2,3}-branched 3-square flat traps.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-034/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "source": "exp:EXP-008r",
       "target": "hyp:H053a",
       "type": "Supports",
@@ -4209,6 +4247,16 @@
       "evidence": "Replaces q=4 spin copies with q=1 (J=-2.40) and 6x deeper paramagnetic annealing (72,000 steps, T=8.00->0.08), revealing odd-(3,5)-free quarter-integer curvature quantization and the |E++|-|E--|=2M magnetization conservation lock.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-032/SPECIFICATION.md",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-034",
+      "target": "exp:EXP-032",
+      "type": "Depends on",
+      "evidence": "Tests R=10 Parallel Tempering + exact AF Wolff cluster flips vs matched-compute SA at N=36, 48; achieves 11/12 bipartite & 94.4% flat runs while exposing geometric PT swap bottlenecks and 19%-40% K_{2,3}-branched 3-square flat local minima.",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-034/SPECIFICATION.md",
       "date": "2026-12-27",
       "epistemic_status": "OBSERVED"
     }

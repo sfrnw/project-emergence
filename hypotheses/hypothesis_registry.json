@@ -1969,6 +1969,31 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H077a",
+      "title": "Matched-Hamiltonian causal test of R=10 geometric Parallel Tempering + exact AF Wolff cluster flips vs matched-compute SA (180,000 steps, J=-2.4, gamma=24, lam=6, N=36, 48). Strictly refuted: SA beat geometric PT-Wolff (bip 5/6 & 1/6 vs 1/6 & 0/6; H=-156.4/-186.0 vs -146.9/-180.4) because geometric spacing yielded 0 Hot->Cold round trips (upper swap bottlenecks 1.0%-3.7% across T in [1.19, 7.50]) while giving each replica 10x fewer steps.",
+      "experiment": "EXP-034",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H077b",
+      "title": "Balanced-ratio (J=-3.0, gamma=12, lam=7.5) PT + AF Wolff achieves high-rate spontaneous bipartition (>=5/6) and non-pinched, anti-1D 2D spatial extension (N=36, 48). Passed 11/12 bipartite (6/6 & 5/6), 12/12 |M|=0, 12/12 4-connected (min_bal_cut=10), flatE=0.836/0.690, growing mean_dist (3.015->3.394), and anti-1D d_s_loc(15)=1.72 & rw=5.67 (vs C24[2K1] 0.99 & 4), but strictly refuted on rms_kappa (0.107/0.136 > 0.090) and r3c_bip (1.099/1.129 < 1.15; ideal C6xC6 is 1.120) due to 19%-23% K_{2,3}-branched 3-square flat traps.",
+      "experiment": "EXP-034",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }
