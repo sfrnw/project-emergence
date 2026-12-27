@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-27T15:11:03.599848+00:00",
-  "node_count": 332,
-  "edge_count": 191,
+  "generated_utc": "2026-12-27T19:48:32.324931+00:00",
+  "node_count": 336,
+  "edge_count": 195,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -1901,6 +1901,18 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H075a",
+      "type": "Hypothesis",
+      "label": "H075a: Spontaneous antiferromagnetic bipartition (q=4, J=-0.60) coupled to exact LP Ollivier-Ricci flatness (gamma=24, lam=6) in 12,000 single MC steps (N=48, 64). Strictly refuted (0/16 bipartite, rms_kappa=0.141/0.149 worse than pure_ricci_flat 0.121/0.136): Role 6 diagnosed kinetic arrest plus q=4 inter-copy spin-glass domain misalignment (|S_a.S_b|/N=0.728) pinning curvature relaxation.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H075b",
+      "type": "Hypothesis",
+      "label": "H075b: Non-pinched 3-connected emergent spatial extension from single-rule AF + exact LP Ricci-flatness (N=48, 64). Achieved 32/32 strictly 3-connected runs (zero dumbbells, min bal_cut=10), growing spatial extension r3c=1.125->1.205 (pure 1.130->1.183 vs deg4_null 1.001->1.002) and non-saturated 2D-like d_s_loc(6)=2.11 (d_s_loc(15)=1.78/1.83 vs 1.22 tube), but strictly refuted on 0/16 bipartition and N=48 r3c=1.125 < 1.20.",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2147,6 +2159,12 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "exp:EXP-030",
+      "type": "Experiment",
+      "label": "EXP-030 Single-rule co-evolving AF spins + exact LP Ollivier-Ricci flatness at N=48, 64 (incremental local ORC engine)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008r",
       "type": "Experiment",
       "label": "EXP-008r Factorial intervention on exchanged drives",
@@ -2174,6 +2192,12 @@
       "id": "eq:cn2_hypercube_fragmentation",
       "type": "Equation",
       "label": "Theorem 3: Sharp N_sq <= 1.5 N Bound and |V(C)| <= 16 (0,2)-Graph Component Collapse Under Local cn <= 2",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "eq:ccm_hastings_and_flat_ricci",
+      "type": "Equation",
+      "label": "Exact CCM Equilibrium Clique Dominance (N in [6,187]) & Lazy-Walk Ollivier-Ricci Curvature Spectrum on 4-Regular Graphs",
       "epistemic_status": "DERIVED"
     }
   ],
@@ -3829,6 +3853,26 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "source": "exp:EXP-030",
+      "target": "hyp:H075a",
+      "type": "Contradicts",
+      "evidence": "Spontaneous antiferromagnetic bipartition (q=4, J=-0.60) coupled to exact LP Ollivier-Ricci flatness (gamma=24, lam=6) in 12,000 single MC steps (N=48, 64). Strictly refuted (0/16 bipartite, rms_kappa=0.141/0.149 worse than pure_ricci_flat 0.121/0.136): Role 6 diagnosed kinetic arrest plus q=4 inter-copy spin-glass domain misalignment (|S_a.S_b|/N=0.728) pinning curvature relaxation.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-030/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-030",
+      "target": "hyp:H075b",
+      "type": "Contradicts",
+      "evidence": "Non-pinched 3-connected emergent spatial extension from single-rule AF + exact LP Ricci-flatness (N=48, 64). Achieved 32/32 strictly 3-connected runs (zero dumbbells, min bal_cut=10), growing spatial extension r3c=1.125->1.205 (pure 1.130->1.183 vs deg4_null 1.001->1.002) and non-saturated 2D-like d_s_loc(6)=2.11 (d_s_loc(15)=1.78/1.83 vs 1.22 tube), but strictly refuted on 0/16 bipartition and N=48 r3c=1.125 < 1.20.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-030/summary.json",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "source": "exp:EXP-008r",
       "target": "hyp:H053a",
       "type": "Supports",
@@ -4097,6 +4141,26 @@
       "evidence": "Moves beyond pairwise spin-graph island collapse to stress-test Lamas (2026) Coherence-Curvature Model and exact LP Ollivier-Ricci flatness.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-028/SPECIFICATION.md",
+      "date": "2026-12-27",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "eq:ccm_hastings_and_flat_ricci",
+      "target": "exp:EXP-028",
+      "type": "Supports",
+      "evidence": "Proves exact K_N clique dominance in Lamas (2026) CCM equilibrium and exact 4-regular alpha_ORC=0.5 curvature spectrum (-1/2, 0 on C_a x C_b a,b>=6, +1/4 on Q4/Heawood/K44, +5/8 on K5). Role 6 certified [DERIVED] in EXP-030 re-audit.",
+      "confidence": 1.0,
+      "source_ref": "mathematics/proofs/ccm_hastings_and_flat_ricci.md",
+      "date": "2026-12-27",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "exp:EXP-030",
+      "target": "exp:EXP-028",
+      "type": "Depends on",
+      "evidence": "Couples spontaneous AF spins with exact incremental local LP Ollivier-Ricci flatness at N=48, 64 with strict 3-connectivity and non-saturated local spectral-dimension diagnostics.",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-030/SPECIFICATION.md",
       "date": "2026-12-27",
       "epistemic_status": "OBSERVED"
     }

@@ -1919,6 +1919,31 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H075a",
+      "title": "Spontaneous antiferromagnetic bipartition (q=4, J=-0.60) coupled to exact LP Ollivier-Ricci flatness (gamma=24, lam=6) in 12,000 single MC steps (N=48, 64). Strictly refuted (0/16 bipartite, rms_kappa=0.141/0.149 worse than pure_ricci_flat 0.121/0.136): Role 6 diagnosed kinetic arrest plus q=4 inter-copy spin-glass domain misalignment (|S_a.S_b|/N=0.728) pinning curvature relaxation.",
+      "experiment": "EXP-030",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H075b",
+      "title": "Non-pinched 3-connected emergent spatial extension from single-rule AF + exact LP Ricci-flatness (N=48, 64). Achieved 32/32 strictly 3-connected runs (zero dumbbells, min bal_cut=10), growing spatial extension r3c=1.125->1.205 (pure 1.130->1.183 vs deg4_null 1.001->1.002) and non-saturated 2D-like d_s_loc(6)=2.11 (d_s_loc(15)=1.78/1.83 vs 1.22 tube), but strictly refuted on 0/16 bipartition and N=48 r3c=1.125 < 1.20.",
+      "experiment": "EXP-030",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

@@ -622,6 +622,7 @@ if __name__ == "__main__":
         ("EXP-024", "Single-rule co-evolving spin-graph Hamiltonians: spontaneous bipartition, fixed-q entropy arrest, and local cn<=2 test"),
         ("EXP-026", "High-q paramagnetic Block-Gibbs co-evolution: dynamic K_5, K_{4,4} and Theorem 3 (0,2)-graph condensation boundary"),
         ("EXP-028", "Stress-testing December 2026 Coherence-Curvature Model (arXiv:2511.13423v3) vs exact LP Ollivier-Ricci flatness"),
+        ("EXP-030", "Single-rule co-evolving AF spins + exact LP Ollivier-Ricci flatness at N=48, 64 (incremental local ORC engine)"),
         ("EXP-008r", "Factorial intervention on exchanged drives"),
         ("EXP-008q", "Withdrawal of a one-step pulse in a selected network"),
     ]:
@@ -768,6 +769,32 @@ if __name__ == "__main__":
         "evidence": "Moves beyond pairwise spin-graph island collapse to stress-test Lamas (2026) Coherence-Curvature Model and exact LP Ollivier-Ricci flatness.",
         "confidence": 1.0,
         "source_ref": "experiments/EXP-028/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "eq:ccm_hastings_and_flat_ricci",
+        "type": "Equation",
+        "label": "Exact CCM Equilibrium Clique Dominance (N in [6,187]) & Lazy-Walk Ollivier-Ricci Curvature Spectrum on 4-Regular Graphs",
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "eq:ccm_hastings_and_flat_ricci",
+        "target": "exp:EXP-028",
+        "type": "Supports",
+        "evidence": "Proves exact K_N clique dominance in Lamas (2026) CCM equilibrium and exact 4-regular alpha_ORC=0.5 curvature spectrum (-1/2, 0 on C_a x C_b a,b>=6, +1/4 on Q4/Heawood/K44, +5/8 on K5). Role 6 certified [DERIVED] in EXP-030 re-audit.",
+        "confidence": 1.0,
+        "source_ref": "mathematics/proofs/ccm_hastings_and_flat_ricci.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-030",
+        "target": "exp:EXP-028",
+        "type": "Depends on",
+        "evidence": "Couples spontaneous AF spins with exact incremental local LP Ollivier-Ricci flatness at N=48, 64 with strict 3-connectivity and non-saturated local spectral-dimension diagnostics.",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-030/SPECIFICATION.md",
         "date": TODAY,
         "epistemic_status": "OBSERVED",
     })
