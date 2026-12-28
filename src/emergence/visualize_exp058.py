@@ -82,7 +82,7 @@ def main() -> None:
         ax.plot(t_axis, em_c * 100.0, "-o", color=palette[nv], lw=2.2, ms=4.2, label=f"Emergent 2D (N={nv})")
         ax.plot(t_axis, ct_c * 100.0, "--x", color=palette[nv], lw=1.4, ms=4.2, alpha=0.65, label=f"Shuffled ctrl (N={nv})")
     ax.axvline(4, color="#C83E2B", ls=":", lw=1.2, alpha=0.8)
-    ax.text(4.15, 4.0, "t = 4 gate\n(0 LC viol.)", fontsize=7.8, color="#C83E2B")
+    ax.text(3.82, 46.0, "t = 4 gate\n(0 LC viol.)", ha="right", va="top", fontsize=7.8, color="#C83E2B", fontweight="bold")
     ax.set_xlabel("CF-Q2R Causal Evolution Half-Steps (t)")
     ax.set_ylabel("Damaged Vertices (%)")
     ax.set_xlim(0, 10)
@@ -111,7 +111,7 @@ def main() -> None:
         ax.text(xm[i] + wm / 2, ct_v[i] + 2.0, f"{ct_v[i]:.1f}%", ha="center", va="bottom", fontsize=8.0, color="#C83E2B")
     ax.set_xticks(xm)
     ax.set_xticklabels([m[0] for m in metrics], fontsize=8.3)
-    ax.set_ylim(0, 118)
+    ax.set_ylim(0, 128)
     ax.set_ylabel("Coherence / Survival (%)")
     ax.set_title("C. Particles: Dispersionless Solitons & Breathers (47/47 vs 0/47)", fontweight="bold", loc="left")
     ax.grid(axis="y", alpha=0.22)
@@ -150,8 +150,8 @@ def main() -> None:
 
     g_str = " | ".join(f"{k.split('_')[0]}: {'PASS' if v['passed'] else 'FAIL'}" for k, v in summary["gates"].items())
     fig.suptitle(
-        f"EXP-058: Unified Coordinate-Free Reality Probe (Space + Locality + Time + Particles) on 47 Self-Grown 2D Surfaces ({g_str})",
-        fontsize=11.0, fontweight="bold", y=0.985,
+        f"EXP-058: Unified Coordinate-Free Reality Probe on 47 Self-Grown 2D Surfaces ({g_str})",
+        fontsize=10.8, fontweight="bold", y=0.985,
     )
     plt.tight_layout(rect=[0, 0, 1, 0.96])
     OUT_PNG.parent.mkdir(parents=True, exist_ok=True)
