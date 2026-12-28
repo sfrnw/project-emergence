@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time and reversibility | When does a gas remember?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1c1a17;background:#faf7f0;font:16px/1.5 system-ui,sans-serif}
+main{width:min(97%,960px);margin:18px auto;padding:0 10px}
+nav,.controls{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+nav{border-bottom:2px solid #1c1a17;padding-bottom:10px;font-size:14px}a{color:#1b4d89;text-underline-offset:3px}
+nav strong{font:italic bold 20px Georgia,serif}nav strong a{color:inherit;text-decoration:none}
+.controls{margin:12px 0;font-size:14px}select,button{padding:5px 8px;font:inherit;background:inherit;color:inherit;border:1px solid #a69e8c}
+button{color:white;background:#1b4d89;min-width:76px;cursor:pointer}input{flex:1;min-width:90px;accent-color:#c83e2b}
+canvas{width:100%;display:block;touch-action:pan-y;cursor:grab}output{font:14px monospace}
+h2{font:600 24px Georgia,serif;margin:20px 0 4px}p{margin:6px 0 12px;max-width:85ch}
+@media(max-width:580px){main{margin:8px auto;padding:0 3px}.controls,nav{gap:4px 8px;font-size:13px}select{max-width:100%}output{font-size:12px}}
+</style>
+<main>
+<nav><strong><a href="https://sfrnw.github.io/project-emergence/">Project Emergence</a></strong>
+<a href="https://sfrnw.github.io/project-emergence/transport/split.html">Error growth</a>
+<b aria-current="page">Time and reversibility</b>
+<a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/A05/REPORT.md">Read report</a></nav>
+<div class="controls">
+<label>Surface <select id="graph"></select></label>
+<label>Start <select id="start"><option value="D">Disk</option><option value="S">Shuffled</option></select></label>
+<label>Forward ticks <select id="h"><option>6</option><option selected>12</option><option>18</option></select></label>
+<label>Prepared with <select id="map"><option value="I">Intrinsic</option><option value="R">Random</option></select></label>
+</div>
+<div class="controls"><button id="play">Play</button><input id="time" type="range" min="0" max="24" value="0" aria-label="Rewind ticks"><output id="out"></output></div>
+<canvas id="figure" width="1800" height="1260" aria-label="Two rotating graphs of error spread above a plot of average recovery and protection. Drag horizontally to turn both."></canvas>
+<h2>How to read the replay</h2>
+<p>Each panel rewinds two copies of the same gas. They start three bits apart. Colored dots mark where the copies differ. Numbers count differing bits. Drag to turn the fixed graph. Positions approximate graph distances for display.</p>
+<p>The chart averages all surfaces at the selected size, both preparation maps and 256 trials per surface. Blue measures extra occupied bits recovered by reusing the preparation routes. It excludes sites protected by distance or parity. Red measures how much less damage the same routes leave. The dotted line marks the preparation time. Only even ticks enter peak comparisons.</p>
+<p><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/A05/SPECIFICATION.md">Protocol</a> &nbsp; / &nbsp;
+<a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/A05/series.csv">Chart data</a></p>
+</main>
+<script>
+const data=__DATA__;
+const get=id=>document.getElementById(id), canvas=get('figure'), c=canvas.getContext('2d');
+const graphs=get('graph'), slider=get('time'), blue='#1b4d89',red='#c83e2b',ink='#1c1a17',muted='#625c53';
+data.graphs.forEach(g=>graphs.add(new Option(g.n+' vertices / seed '+g.seed)));
+graphs.selectedIndex=data.graphs.findIndex(g=>g.n===48);
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,yaw=.22,last=0,stamp=0,drag=null;
+const label=(s,x,y,color,font='16px system-ui',align='left')=>{
+ c.fillStyle=color;c.font=font;c.textAlign=align;c.fillText(s,x,y)
+};
+function line(x,y,a,b,color,width=1){
+ c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.stroke()
+}
+function paint(){
+ const g=data.graphs[graphs.selectedIndex], t=+slider.value, h=+get('h').value;
+ const tag=get('start').value+h, prep=get('map').value, arms=g.runs[tag+prep], series=data.means[g.n+tag];
+ c.setTransform(2,0,0,2,0,0);c.fillStyle='#faf7f0';c.fillRect(0,0,900,630);
+ label('TIME AND REVERSIBILITY   /   '+g.n+' VERTICES   /   SEED '+g.seed+'   /   RUN 0',18,24,red,'bold 14px monospace');
+ label('When does a gas remember?',17,63,ink,'bold 34px Georgia');
+ label('Rewind  '+t+' / 24',881,61,ink,'bold 20px monospace','right');
+ label((tag[0]==='D'?'Disk':'Shuffled')+' start, prepared for '+h+' ticks on '+(prep==='I'?'intrinsic':'random')+' routes',18,91,muted);
+ label(g.deck,882,91,muted,'15px monospace','right');
+ const pts=g.xyz.map(([x,y,z])=>{
+   const u=x*Math.cos(yaw)-z*Math.sin(yaw),v=x*Math.sin(yaw)+z*Math.cos(yaw);
+   return [153*u,124*(y*.96-v*.28),v*.96+y*.28]
+ });
+ const totals=[];
+ for(let a=0;a<2;a++){
+   const x=18+445*a, color=a?red:blue, bits=Array.from(arms[a][t],Number), d=bits.reduce((x,y)=>x+y,0);
+   totals.push(d);
+   line(x,107,x+419,107,color,2);
+   label(a?'Random routes':'Intrinsic routes',x,135,color,'bold 22px Georgia');
+   label(d+(d===1?' bit':' bits'),x+419,135,ink,'bold 19px monospace','right');
+   c.save();c.translate(x+209,268);
+   for(const [u,v] of g.edges)line(pts[u][0],pts[u][1],pts[v][0],pts[v][1],'#aaa397',1.2);
+   for(const i of pts.map((_,i)=>i).sort((a,b)=>bits[a]-bits[b]||pts[a][2]-pts[b][2])){
+     const [u,v,z]=pts[i], k=bits[i];c.beginPath();c.arc(u,v,k?10+k:3.3+z,0,2*Math.PI);
+     c.fillStyle=k?color:'#6e685c';c.fill();
+     if(k)label(k,u,v+5,'#fff','bold 14px system-ui','center')
+   }
+   c.restore()
+ }
+ line(18,407,882,407,ink,1.3);
+ label('Mean advantage of reusing the preparation routes',18,434,ink,'bold 20px Georgia');
+ label('Recovery  '+series[t][0].toFixed(2),18,462,blue,'bold 16px monospace');
+ label('Damage reduction  '+series[t][1].toFixed(2),245,462,red,'bold 16px monospace');
+ label('Preparation time  '+h,882,462,muted,'15px monospace','right');
+ const X=i=>60+33.5*i, Y=v=>572-15*v;
+ for(const v of [0,3,6]){line(58,Y(v),865,Y(v),'#cdc6b9');label(v,40,Y(v)+5,muted,'14px monospace','right')}
+ c.setLineDash([4,4]);line(X(h),474,X(h),591,muted,2);c.setLineDash([]);
+ for(let k=0;k<2;k++){
+   const color=k?red:blue;
+   for(let i=1;i<=24;i++)line(X(i-1),Y(series[i-1][k]),X(i),Y(series[i][k]),color,2);
+   c.beginPath();c.arc(X(t),Y(series[t][k]),5.5,0,2*Math.PI);c.fillStyle=color;c.fill()
+ }
+ for(let i=0;i<=24;i+=3)label(i,X(i),612,muted,'15px monospace','center');
+ get('out').textContent='Tick '+t+' / 24   |   '+totals.join(' vs ')+' bits';
+ get('play').textContent=playing?'Pause':'Play'
+}
+function reset(){slider.value=0;stamp=performance.now();paint()}
+for(const id of ['graph','h','start','map'])get(id).onchange=reset;
+slider.oninput=()=>{playing=false;paint()};
+get('play').onclick=()=>{playing=!playing;if(playing&&+slider.value===24)reset();stamp=performance.now();paint()};
+canvas.onpointerdown=e=>{drag=e.clientX;canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(drag!==null){yaw+=(e.clientX-drag)*.012;drag=e.clientX;paint()}};
+canvas.onlostpointercapture=()=>drag=null;
+function frame(now){
+ if(playing&&!document.hidden&&drag===null){
+   yaw+=Math.min(50,now-last)*.00022;
+   if(now-stamp>490){slider.value=(+slider.value+1)%25;stamp=now}
+   paint()
+ }
+ last=now;requestAnimationFrame(frame)
+}
+reset();requestAnimationFrame(frame)
+</script></html>
