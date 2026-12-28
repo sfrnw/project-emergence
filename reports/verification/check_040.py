@@ -68,7 +68,13 @@ def indep_orc_edge_lp_certified(A_i: np.ndarray, dist_mat: np.ndarray, deg: np.n
     x_int = np.rint(res.x).astype(np.int64)
     assert np.all(x_int >= 0) and np.all(np.abs(res.x - x_int) < 1e-6)
     assert np.array_equal(A_eq.astype(np.int64) @ x_int, b_eq.astype(np.int64))
-    y_int = np.rint(-res.eqlin.marginals).astype(np.int64)
+    y_raw = res.eqlin.marginals.astype(np.float64)
+    shift = float(y_raw[0])
+    y_shifted = y_raw.copy()
+    y_shifted[:lu] -= shift
+    y_shifted[lu:] += shift
+    y_int = np.rint(y_shifted).astype(np.int64)
+    assert np.all(np.abs(y_shifted - y_int) < 1e-6)
     assert np.all(A_eq.T.astype(np.int64) @ y_int <= C.ravel().astype(np.int64))
     primal_cost = int(C.ravel().astype(np.int64) @ x_int)
     dual_cost = int(b_eq.astype(np.int64) @ y_int)
@@ -109,7 +115,7 @@ def indep_exact_bisection_milp(A_i: np.ndarray, threshold: int = 8) -> tuple[int
         integrality=integrality,
         bounds=Bounds(lb, ub),
         constraints=LinearConstraint(M, lo, hi),
-        options={"time_limit": 15.0, "mip_rel_gap": 0.0},
+        options={"time_limit": 60.0, "mip_rel_gap": 0.0},
     )
     if res.status == 0 and res.fun is not None:
         primal = int(round(float(res.fun)))
@@ -385,7 +391,7 @@ def main() -> int:
 
     max_diff = 0.0
     recs: list[dict] = []
-    n_workers = min(8, os.cpu_count() or 4)
+    n_workers = min(4, os.cpu_count() or 4)
     with ProcessPoolExecutor(max_workers=n_workers) as pool:
         for _, md_i, errs, rec in pool.map(_verify_one_row, jobs):
             max_diff = max(max_diff, md_i)

@@ -451,7 +451,7 @@ if __name__ == "__main__":
     root = Path(__file__).resolve().parents[2]
     registry = json.loads((root / "hypotheses/hypothesis_registry.json").read_text(encoding="utf-8"))
     for h in registry["hypotheses"]:
-        if int(h["id"][1:4]) >= 15:
+        if (not h["id"].startswith("H")) or int(h["id"][1:4]) >= 15:
             s1_nodes.append({"id": "hyp:" + h["id"], "type": "Hypothesis",
                              "label": h["id"] + ": " + h["title"], "epistemic_status": h["epistemic_tag"]})
     for experiment, hypothesis, finding, source in [
@@ -627,6 +627,10 @@ if __name__ == "__main__":
         ("EXP-034", "Parallel Tempering + exact AF Wolff cluster flips on single-rule spin-Ricci flatness (N=36, 48): 11/12 bipartite, 94.4% flat & K_{2,3} branching traps"),
         ("EXP-036", "Single-rule 2-hop congestion + AF spin + exact LP Ricci crystallization: 12th theorem certified & first 2 exact flat 2D manifolds (T^2 + K^2) crystallized at eta=0"),
         ("EXP-038", "Gentle 2-hop congestion (eta=0.5) + 260k-step SA-Wolff: 13th theorem certified, prospective 2/8 N=36 flat 2D manifold replication, & cyclic warm-annealing cure crystallizing 3/8 N=48 defect graphs"),
+        ("EXP-040", "Constant single-rule 80/20 switch-weighted damped 3-wave cyclic warm annealing (Amendment 1, exact HiGHS MILP bisection): 10/16 (62.5%) N=36 single-rule flat 2D manifolds across 5 A01 classes, N=48 Phase 0 cure"),
+        ("A01", "Astra intrinsic all-square flat-surface classifier & exact-sector census (1,048 classes, 526 bipartite, N=36..480) + Theorem #14 (1/3 Klein thin share along N=6r)"),
+        ("A02", "Astra coordinate-free reversible radius-one transport across 526 flat surfaces (12,624 trials, 57/57 tests): localized (-71%) vs shuffled (+67%) echo reversal"),
+        ("A03", "Astra balanced-circuit reversible transport control (15/15 gates, 71/71 tests) + Theorem #15 (exact unique-shortest-path survival P=[1-p(1-p)]^k)"),
         ("EXP-008r", "Factorial intervention on exchanged drives"),
         ("EXP-008q", "Withdrawal of a one-step pulse in a selected network"),
     ]:
@@ -779,18 +783,18 @@ if __name__ == "__main__":
     s1_nodes.append({
         "id": "eq:ccm_hastings_and_flat_ricci",
         "type": "Equation",
-        "label": "Pairwise CCM K_N vs 4-Regular Energy Comparison, Omitted-Hastings Transition Odds & 4-Regular Ricci Examples (Revised pending Astra re-audit)",
-        "epistemic_status": "UNKNOWN",
+        "label": "Pairwise CCM K_N vs 4-Regular Energy Comparison, Omitted-Hastings Local Transition Odds & 4-Regular Ricci Examples",
+        "epistemic_status": "DERIVED",
     })
     s1_edges.append({
         "source": "eq:ccm_hastings_and_flat_ricci",
         "target": "exp:EXP-028",
         "type": "Supports",
-        "evidence": "Proves pairwise K_N < G_4 energy dominance across N in [10,187], exact 4-regular curvature examples, and repaired Proposition 1(3) local transition-odds suppression r/h (path non-independent); held from certified count pending Astra cross-model re-audit.",
+        "evidence": "Proves pairwise K_N < G_4 energy dominance across N in [10,187], exact 4-regular curvature examples, and repaired Proposition 1(3) local transition-odds suppression r/h (path non-independent); re-certified [DERIVED] by Astra High in research/astra/A01/proof_reaudit_ff09fd3.md.",
         "confidence": 1.0,
         "source_ref": "mathematics/proofs/ccm_hastings_and_flat_ricci.md",
         "date": TODAY,
-        "epistemic_status": "UNKNOWN",
+        "epistemic_status": "DERIVED",
     })
     s1_edges.append({
         "source": "exp:EXP-030",
@@ -851,18 +855,18 @@ if __name__ == "__main__":
     s1_nodes.append({
         "id": "eq:ricci_flat_quantization_and_k23_nonmanifolds",
         "type": "Equation",
-        "label": "Odd-(3,5)-Free Curvature Quantization kappa=(M-2)/4, Magnetization Lock |E++|-|E--|=2M, and Exact Ricci-Flat 1D Non-Manifolds C_{2L}[2K_1] (2*lam>|J| repaired, pending Astra re-audit)",
-        "epistemic_status": "UNKNOWN",
+        "label": "Exact Odd-(3,5)-Free Curvature Quantization kappa=(M-2)/4, Magnetization Lock |E++|-|E--|=2M, and Exact Ricci-Flat 1D Non-Manifolds C_{2L}[2K_1] (2*lam>|J|)",
+        "epistemic_status": "DERIVED",
     })
     s1_edges.append({
         "source": "eq:ricci_flat_quantization_and_k23_nonmanifolds",
         "target": "exp:EXP-038",
         "type": "Supports",
-        "evidence": "Repaired Proposition 3(3) global minimum domain to 2*lam>|J| (or 4-regular graphs) after Astra Audit #2 K_{18,18} lambda=0 counterexample (-323<-72); held from certified count pending cross-model re-audit.",
+        "evidence": "Repaired Proposition 3(3) global minimum domain to 2*lam>|J| (or 4-regular graphs) after Astra Audit #2 K_{18,18} counterexample; formally re-certified [DERIVED] by Astra High in research/astra/A01/proof_reaudit_ff09fd3.md.",
         "confidence": 1.0,
         "source_ref": "mathematics/proofs/ricci_flat_quantization_and_k23_nonmanifolds.md",
         "date": TODAY,
-        "epistemic_status": "UNKNOWN",
+        "epistemic_status": "DERIVED",
     })
     s1_edges.append({
         "source": "exp:EXP-038",
@@ -871,6 +875,78 @@ if __name__ == "__main__":
         "evidence": "Tests gentle eta=0.5 2-hop congestion + 260k-step SA-Wolff on fresh seeds; prospectively replicates 2/8 exact N=36 flat 2D manifolds in pure eta=0.0 (s0 K^2 + s3 new twisted torus Cay(Z_2 x Z_18)) while diagnosing premature T=0.34 freezing and demonstrating 3/8 N=48 single-rule crystallization under cyclic warm annealing.",
         "confidence": 1.0,
         "source_ref": "experiments/EXP-038/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-040",
+        "target": "exp:EXP-038",
+        "type": "Depends on",
+        "evidence": "Tests constant single-rule 80/20 switch-weighted damped 3-wave cyclic warm annealing (Amendment 1, exact HiGHS MILP bisection, spin-blind null gate): hits 10/16 (62.5%) exact N=36 flat 2D manifolds across 5 A01 classes (p=0.03125 vs 0/8 null) while diagnosing Phase 0 add/del starvation at N=48 and proving 6/32 fresh N=48 crystallization cure for EXP-042.",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-040/AMENDMENT_1.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "eq:a01_klein_thin_limit",
+        "type": "Equation",
+        "label": "Theorem 14 (Astra A01): Asymptotic 1/3 Bounded-Systole (L=6) Klein-Bottle Labelled-Mass Limit Along N=6r (Prime r>=5)",
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "eq:a01_klein_thin_limit",
+        "target": "exp:A01",
+        "type": "Supports",
+        "evidence": "Proves exact bipartite torus mass (r-1)/(12r) vs three L=6 Klein classes (r+6)/(3r+4) -> 1/3 along N=6r for prime r>=5, ruling out universal suppression of thin surfaces by labelling alone; independently verified [DERIVED] by Role 6 in adversarial_review_exp040.md.",
+        "confidence": 1.0,
+        "source_ref": "research/astra/A01/REPORT.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "exp:A01",
+        "target": "exp:EXP-038",
+        "type": "Depends on",
+        "evidence": "Builds independent intrinsic all-square quotient classifier validated on EXP-036/038 crystals and enumerates all 1,048 flat square surfaces (526 bipartite) across N=36..480.",
+        "confidence": 1.0,
+        "source_ref": "research/astra/A01/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:A02",
+        "target": "exp:A01",
+        "type": "Depends on",
+        "evidence": "Tests coordinate-free radius-one reversible transport across all 526 A01 bipartite flat surfaces (12,624 matched trials, 57/57 tests), exposing localized (-71%) vs shuffled (+67%) echo reversal.",
+        "confidence": 1.0,
+        "source_ref": "research/astra/A02/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "eq:a03_unique_path_survival",
+        "type": "Equation",
+        "label": "Theorem 15 (Astra A03): Exact Unique-Shortest-Path Non-Branching Survival Probability P_survival(k) = [1 - p(1-p)]^k and Fixed-Mass Generating Function",
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "eq:a03_unique_path_survival",
+        "target": "exp:A03",
+        "type": "Supports",
+        "evidence": "Proves exact non-branching survival probability [1-p(1-p)]^k along a unique shortest path plus fixed-mass generating function and sharp distinguished-port counterexample; independently verified [DERIVED] by Role 6 in adversarial_review_exp040.md.",
+        "confidence": 1.0,
+        "source_ref": "research/astra/A03/SURVIVAL.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "exp:A03",
+        "target": "exp:A02",
+        "type": "Depends on",
+        "evidence": "Isolates intrinsic flat-surface geometry under balanced-circuit controls matching both conserved-current count and circuit lengths (15/15 gates, 71/71 tests; -70% localized vs +62% shuffled damage at N=480).",
+        "confidence": 1.0,
+        "source_ref": "research/astra/A03/SPECIFICATION.md",
         "date": TODAY,
         "epistemic_status": "OBSERVED",
     })

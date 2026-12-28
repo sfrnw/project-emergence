@@ -1,6 +1,6 @@
 # Exact Odd-(3,5)-Free Curvature Quantization, Sublattice Magnetization Conservation, and Exact Ricci-Flat 1D Non-Manifolds ($C_m[2K_1]$)
 
-**Status**: `[REVISED — Proposition 3(3) domain restriction 2*lam > |J| repaired after Astra Cross-Model Audit #2 (cross_model_audit_astra_exp020_038.md); awaiting cross-model re-audit]`  
+**Status**: `[DERIVED — Proposition 3(3) domain restriction 2*lam > |J| repaired after Astra Cross-Model Audit #2 and formally re-certified by GPT-6.3-Astra High in research/astra/A01/proof_reaudit_ff09fd3.md]`  
 **Date**: 2026-12-27  
 **Linked Experiments**: `EXP-032` (forensic discovery), `EXP-034` (initial audit), `EXP-036` (2-line Proof item 3 patch), `EXP-038` (Role 6 check), `Astra Audit #2` (global-minimum domain repair)
 
