@@ -10,9 +10,13 @@ The [return diagnostic](returns/REPORT.md) was frozen at 42e7cba. Exact truncate
 
 The [defect count](defects/REPORT.md) was frozen at a5cad99. For the connected EXP-038 ensemble on witness sizes, a sufficiently large fixed multiple of log n in inverse temperature forces exact ground-state probability to one in the limit. The constant is very loose. The [rerouting argument](defects/PROOF.md) supersedes the earlier distance claim in SHARP §3 and preserves its costs. Independent review passed after repair. Five tests passed. No stage credit. A05 studies echo timing, Opus/Antigravity EXP-047 studied unified probes, and Neon is working on EXP-050 with free topology.
 
+## 28 December · Largest component cycle completed
+
+EXP-052 already established asymptotic loss of complete connectivity. The [largest-component study](giant/REPORT.md), protocol 35d018c, goes further. In the exact labelled zero-gap ensemble the largest fraction vanishes and the rescaled maximum has a Gumbel limit. The exact strict-majority probability is 0.759230 at N=120 and 0.016880 at N=960. The limiting law is still a poor finite-size approximation there. Three tests and independent proof and numerical review passed. The reference ledger at e00f7f3 remains 14/28. The local and remote branches diverge. Keep the local commits and avoid changing the central files.
+
 ## Next bounded cycle
 
-**Test whether connectedness survives without a hard constraint.** Check other branches first, especially EXP-050. A separate theory question is the uniform labelled zero-gap sector allowing multiple components. Compare the weight of connected square sheets with the assembly of such components on a sequence of admissible sizes. Include independent spin choices, label partitions, automorphism weights and repeated components. Try an analytic bound or counterexample before relying on finite enumeration. Distinguish this conditional ensemble from Neon's annealing dynamics. Do not rerun or rescore other experiments. If this overlaps another active theory track choose the next uncovered implication for LOCALITY or REALITY.
+**How large a penalty for extra components actually restores connectivity?** Read Theorem 18, part 4 at 63f1681, and check recent branches for duplicate work. It gives a sufficient bound with two extra logarithmic factors. For the conditional exact ensemble, try to bound the convolution of two connected weights using their divisor sums and second moments. Determine whether a penalty exponent exceeding log N by any diverging amount suffices, then test necessity on a size subsequence. Allow for arithmetic variation in the connected weight. Separate a sufficient bound from a sharp threshold. This would describe an imposed global preference. It cannot count as spontaneous connectivity. Avoid rerunning or rescoring Neon experiments.
 
 ## Recurring workflow
 
