@@ -1,6 +1,6 @@
-# Proposed Theorem: Barrier-Free Local Odd-Cycle Annihilation and Exact Bipartite Magnetization-Defect Lower Bound Under Strictly Local Wedge-Ricci Dynamics
+# Theorem 24: Barrier-Free Local Odd-Cycle Annihilation and Exact Bipartite Magnetization-Defect Lower Bound Under Strictly Local Wedge-Ricci Dynamics
 
-**Status**: `PROPOSED (LEAN 4 KERNEL-VERIFIED CORE; PENDING INDEPENDENT EXP-064 AUDIT)`  
+**Status**: `CERTIFIED [DERIVED]` (`[FORMALLY VERIFIED]` in Lean 4.37.1 for Parts 1–2; independently audited in [adversarial_review_exp064.md](../../reports/negative_results/adversarial_review_exp064.md); both mandatory Role 6 patches applied)  
 **Date**: 2026-12-28  
 **Lean 4 Formalization**: [`EmergenceProofs/WedgeRicciQuantization.lean`](../lean/EmergenceProofs/WedgeRicciQuantization.lean), [`EmergenceProofs/BipartiteMagnetizationBound.lean`](../lean/EmergenceProofs/BipartiteMagnetizationBound.lean)  
 **Companion Experiment**: [`experiments/EXP-064/SPECIFICATION.md`](../../experiments/EXP-064/SPECIFICATION.md)  
@@ -27,7 +27,7 @@ Consider deleting a frustrated edge $e = \{u, v\} \in E(G)$ with $S_u S_v = +1$ 
    which is strictly **positive** (an energetic barrier trapping triangles locally) whenever $|J| < 2\lambda$ (e.g., $+12.0$ at $\lambda = 7.5, J = -3.0$).
 2. **Pure 1-Hop Wedge Cost ($\alpha\binom{d}{2}$)**: For **every** $\alpha > 0$, $|J| > 0$, and **all** degrees $d_u, d_v \ge 2$, deleting any frustrated edge $e$ changes the spin-plus-wedge energy by
    $$\Delta (H_{\mathrm{spin}} + H_{\mathrm{wedge}}) = -|J| - \alpha(d_u + d_v - 2) \le -|J| - 2\alpha < 0.$$
-   Thus removing the hardcoded target degree `4` makes local frustrated-edge deletion strictly downhill across all degrees $d_u, d_v \ge 2$ (machine-verified in Lean 4: `wedge_frustrated_edge_deletion_barrier_free`).
+   Thus removing the hardcoded target degree `4` makes the **spin-plus-wedge channel** of local frustrated-edge deletion strictly downhill across all degrees $d_u, d_v \ge 2$ (and deleting an edge always satisfies $\Delta\mathrm{sc} \le 0$ on congestion; machine-verified in Lean 4: `wedge_frustrated_edge_deletion_barrier_free`). *(Curvature-channel scope note: in the full Hamiltonian $H_{\mathrm{uni}}$ with $\gamma > 0$, deleting a frustrated edge can still raise $\gamma \Delta(\sum \kappa^2) > 0$ on special topologies — e.g., on the 6-vertex net graph deleting the frustrated triangle edge gives $\Delta(\sum \kappa^2) = +1/4$, making full $\Delta H_{\mathrm{uni}} > 0$ if $\gamma > 4(|J| + 4\alpha)$ — so unconditional full-Hamiltonian negativity holds whenever $\gamma$ is bounded relative to $|J| + \alpha(d_u + d_v - 2)$.)*
 
 ### Part 2 — Exact Bipartite Magnetization-Defect Lower Bound (`[FORMALLY VERIFIED]` in Lean 4)
 Let $G = (V_+ \sqcup V_-, E)$ be **any** finite bipartite graph (in particular, any zero-frustration spin-ordered state with $V_+ = \{v : S_v = +1\}$, $V_- = \{v : S_v = -1\}$, and magnetization $M = |V_+| - |V_-|$). Then for **every** integer valence $k \ge 1$:
@@ -40,8 +40,8 @@ In particular, at $k = 4$:
 
 ### Part 3 — Exact Connected Single-Universe Equilibrium on $\mathcal{C}_N$
 By Theorem 20 (Parts 1–3) applied to $H_{\mathrm{uni}}(S, G)$, starting from any connected graph $G_0 \in \mathcal{C}_N$ ($N \ge 3$, $p_2 > 0$, $T > 0$), $\mathcal{K}_{\mathrm{loc}}$ is irreducible, aperiodic, and exact-Boltzmann ergodic on $\{-1, +1\}^N \times \mathcal{C}_N$ with zero Tarjan/BFS checks and zero global $|E|$ Hastings factors. Combined with Theorem 19:
-- For $r = |J|/\alpha \in (2, 4)$ on even $N \ge 4$, the unique connected minimum-energy ground state of $H_{\mathrm{uni}}$ on $\mathcal{C}_N$ is the single Hamiltonian cycle $C_N$ (eliminating `EXP-054`'s multi-cycle fission).
-- For $r = |J|/\alpha \in (6, 8)$ on even $N \ge 36$, the exact ground states on $\mathcal{C}_N$ are precisely the connected bipartite flat 2D square-tiled surfaces (zero target `4`, zero equilibrium fission).
+- For $r = |J|/\alpha \in (2, 4)$ on even $N \ge 6$, the unique connected minimum-energy ground state of $H_{\mathrm{uni}}$ on $\mathcal{C}_N$ is the single Hamiltonian cycle $C_N$ (eliminating `EXP-054`'s multi-cycle fission; note $N = 4$ is excluded because $C_4$ has $\kappa_{\mathrm{OR}}^{(1/2)} = +1/2 \neq 0$, allowing $P_4$ or $K_{1,3}$ to beat $C_4$ at large $\gamma$).
+- For $r = |J|/\alpha \in (6, 8)$ on even $N \ge 18$, the exact ground states on $\mathcal{C}_N$ are precisely the connected bipartite flat 2D square-tiled surfaces (zero target `4`, zero equilibrium fission; flat $\{2, 4\}$-mixed diagonal-boundary strips strictly lose on vertex energy $f(2) - f(4) = \alpha(r - 5) > \alpha > 0$).
 
 ---
 

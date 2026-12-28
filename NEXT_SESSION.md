@@ -1,11 +1,14 @@
-# Next Session Plan — Project Emergence (Post-EXP-058 & Theorem #21, Ledger = 14/28, 21 Certified Theorems)
+# Next Session Plan — Project Emergence (Post-EXP-060/062/064, Ledger = 14/28, 24 Certified Theorems, 24 Lean 4 Verified Core Proofs)
 
-**Current Audited Ledger**: **`14/28`** (`METRIC 3, SPACE 3, LOCALITY 2, TIME 2, OBJECTS 2, SCALE 2, REALITY 0`; **`21`** certified theorems, **`70`** independent audits)
+**Current Audited Ledger**: **`14/28`** (`METRIC 3, SPACE 3, LOCALITY 2, TIME 2, OBJECTS 2, SCALE 2, REALITY 0`; **`24`** certified theorems, **`24`** Lean 4 kernel-verified core proofs, **`73`** independent audits)
 
 ## Active Scientific Frontiers
 
-### 1. Emergent Spatial 2D Locality from Noisy All-to-All Continuous Weights (`EXP-060`, Attacking `LOCALITY: 2/4 -> 3/4`)
-Break `EXP-008v`'s expander/shortcut trap by driving continuous noisy all-to-all weights $W_{ij}(0)$ into sparse spatial 2D manifolds using antiferromagnetic information-sharing cost + Ricci/congestion sparsification, strictly separating emergent graphs from degree-matched shuffled random webs on diameter, exact HiGHS MILP min-bisection ($O(\sqrt{N})$ vs $\Theta(N)$), spectral dimension, and Reeb 1-width.
+### 1. Curing Cap Metastability & Polaron Self-Trapping for `REALITY: 0/4 -> 1/4` (`EXP-062b` — In Progress)
+Apply Role 6's exact forensic blueprint from `adversarial_review_exp062.md` (`g/gamma ~ 1.05..1.10` so single-mass caps are true ground states below the flat torus + warm equilibrium / strictly local 4-replica Parallel Tempering to cure $N=36$ polaron self-trapping) to achieve clean `3/3` primary gate passage on bidirectional matter–curvature back-reaction and two-body curvature-mediated gravity under ONE strictly local coordinate-free law.
 
-### 2. Bidirectional Matter-Geometry Back-Reaction in One Coordinate-Free Law (`EXP-062`, Attacking `REALITY: 0/4 -> 1/4`)
-`EXP-058` + Theorem #21 proved that coordinate-free reversible waves, Lieb–Robinson light cones, dispersionless 2-particle solitons, 6-half-step breathers, and exact topological holonomy run cleanly on all `47` self-grown flat 2D surfaces, yet Role 6 rightly held `REALITY` at `0/4` because graphs stayed static. The next decisive breakthrough for `REALITY: 0/4 -> 1/4` is a **single** coordinate-free law jointly co-evolving matter excitations and graph topology with measurable bidirectional back-reaction (localized matter curving/rewiring space AND emergent curvature deflecting/trapping matter).
+### 2. True Continuous / Strictly-Local All-to-All Self-Wiring (`LOCALITY: 2/4 -> 3/4`)
+Address Role 6's `EXP-060` forensic findings: achieve genuine spatial 2D locality directly in continuous Phase 1 or via strictly local Phase 2 rewiring that retains Phase 1 edge structure (no global-move erasure), verified with symmetric exact full-optimality HiGHS MILP at $N = 48, 64$ against both general and bipartite-matched shuffled webs.
+
+### 3. Expanding Lean 4 Machine Verification (`mathematics/lean/`)
+Continue formalizing core algebraic, topological, and dynamical lemmas for every flagship theorem in pure Lean 4 (`pytest -v tests/test_lean_proofs.py`).

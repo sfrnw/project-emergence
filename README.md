@@ -12,8 +12,9 @@
   <a href="https://sfrnw.github.io/project-emergence/"><b>🌐 Live Interactive 3D Dashboard</b></a> ·
   <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf"><b>📘 Visual Guide (8 Plates PDF)</b></a> ·
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
-  <a href="mathematics/proofs/"><b>📐 19 Certified Proofs</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 68 AI Skeptic Audits</b></a> ·
+  <a href="mathematics/proofs/"><b>📐 24 Certified Proofs</b></a> ·
+  <a href="mathematics/lean/"><b>⚡ 24 Lean 4 Verified</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 73 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
@@ -113,12 +114,12 @@ Follow the project in eight self-contained plates: distance from bits (Plate 1),
 | Stage | Checks | What We Found (Plain English) | Key Proof / Audit |
 |---|:---:|---|---|
 | **METRIC**<br><sub>Distance from bits</sub> | **3/4** | Proved distance lemma for fair bits; multi-lag null fix cut noisy false alarms from 30/30 to 0/30. | [Fair-bit lemma](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md) · [EXP-001f report](reports/daily/2026-12-24_session19_technical.md) |
-| **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | EXP-046/048/050 crystallized N=36, 48 & compact N=64 without connectivity guards; EXP-052 + Thm 18 proved T->0 fission above N=96; EXP-054 + Thm 19 removed target degree 4 via wedge cost; EXP-056 (0/3 strict gates REFUTED) + certified Thm 20 removed Tarjan/BFS, global moves, and Wolff clusters (50/50 exact connectivity, 6/10 N=36 & 2/6 N=48 zero-Wolff flat crystals, 10/10 vs 0/10 local barrier p=0.00098, 0/16 spinless ctrl). | [EXP-056 & Theorem 20](reports/daily/2026-12-28_exp056_technical.md) · [EXP-054 & Theorem 19](reports/daily/2026-12-28_exp054_technical.md) |
-| **LOCALITY**<br><sub>Self-wiring space</sub> | **2/4** | From noisy all-to-all links a stable connected network forms in 22/22 runs, but distances match a shuffled random web. | [EXP-008v report](reports/daily/2026-12-24_session33_technical.md) · [Ricci dilemma audit](reports/verification/README.md) |
+| **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | EXP-046/048/050/052/054/056 + EXP-064 (H094c OBSERVED 8/8 vs 1/8 p=0.0078; H094a/b REFUTED) + Lean-4-verified Theorem 24 unified zero-target-4 wedge cost with 100% strictly local radius-3 dynamics (40/40 zero-Tarjan connectivity, 6/6 N=48 MILP optima 12..15, 3/10 N=36 zero-Wolff crystals, and 8/8 exact saturation of sum of degree defects = 4*abs(M)). | [EXP-064 & Theorem 24](reports/daily/2026-12-28_exp064_technical.md) · [Lean 4 Proofs (24)](mathematics/lean/README.md) |
+| **LOCALITY**<br><sub>Self-wiring space</sub> | **2/4** | EXP-060 + certified Theorem 22 grew flat 2D surfaces from dense all-to-all weights (6/8 N=36, 2/8 N=48 vs 0/32 Hebbian controls, p=0.0039), but Role 6 held LOCALITY at 2/4 because Phase 1 stays a random bipartite web and Phase 2 global moves overwrite its edges. | [EXP-060 & Theorem 22](reports/daily/2026-12-28_exp060_technical.md) · [Role 6 veto (LOCALITY 2/4)](reports/negative_results/adversarial_review_exp060.md) |
 | **TIME**<br><sub>Arrow of time</sub> | **2/4** | Reversible rules with broken line-momentum symmetries separate 1-bit rewind chaos 12x-21x cleanly (10/10 gates; capped on fixed grids). | [EXP-020c report](reports/daily/2026-12-27_exp020c_technical.md) · [Line-invariant proof](mathematics/proofs/margolus_gas_line_invariants.md) |
 | **OBJECTS**<br><sub>Lasting particles</sub> | **2/4** | Two independent detectors agreed on all 900 collision tests: Critters kept a glider pair in 5/9 classes, Conway's Life in 0/71. | [EXP-007l report](reports/daily/2026-12-24_session23_technical.md) · [Role 6 replay](reports/negative_results/adversarial_review_session23.md) |
 | **SCALE**<br><sub>Universal laws</sub> | **2/4** | Three distinct 2D micro-rules collapsed onto the same critical scaling law (160/160 converged runs), cleanly separated from mean-field. | [EXP-006d report](reports/daily/2026-12-24_session20_technical.md) · [EXP-022b surfaces](reports/daily/2026-12-27_exp022b_technical.md) |
-| **REALITY**<br><sub>One unified rule</sub> | **0/4** | EXP-058 + certified Theorem 21 ran coordinate-free reversible rules (ISPG, CF-Q2R) on all 47 self-grown flat surfaces (15/16 checks, 100% solitons/breathers/holonomy trichotomy), but REALITY stays 0/4 because graphs remain static with zero matter-geometry back-reaction. | [EXP-058 & Theorem 21](reports/daily/2026-12-28_exp058_technical.md) · [Foundational map](mathematics/FOUNDATIONAL_THEOREMS_MAP.md) |
+| **REALITY**<br><sub>One unified rule</sub> | **0/4** | EXP-062 + Lean-4-verified Theorem 23 coupled matter and Ollivier-Ricci geometry in one strictly local rule: 16/16 matter-induced curvature wells (p=3.05e-5), 7/7 well captures, zero force on flat space, and 6/6 N=48 two-body gravity (9.1x-11.2x contact). Role 6 held REALITY at 0/4 pending g/gamma tuning and warm/PT equilibrium at N=36. | [EXP-062 & Theorem 23](reports/daily/2026-12-28_exp062_technical.md) · [Role 6 audit (REALITY 0/4)](reports/negative_results/adversarial_review_exp062.md) |
 <!-- evidence:end -->
 
 Every credited score is governed by our independent cross-model audits ([Week 1 Audit #1](reports/negative_results/cross_model_audit_astra_week1.md) and [Week 2 Audit #2](reports/negative_results/cross_model_audit_astra_exp020_038.md)). Earlier session reports preserve historical claims as originally made; the audited ledger supersedes them.
@@ -130,7 +131,7 @@ Every credited score is governed by our independent cross-model audits ([Week 1 
 | Who are you? | Start here | Then explore |
 |---|---|---|
 | **Curious reader / bright 16-year-old** | **[Interactive 3D Dashboard](https://sfrnw.github.io/project-emergence/)** — spin real networks & read the glossary | **[`START_HERE.md`](START_HERE.md)** — 3-minute plain-English tour with visuals |
-| **Math or physics researcher** | **[`mathematics/FOUNDATIONAL_THEOREMS_MAP.md`](mathematics/FOUNDATIONAL_THEOREMS_MAP.md)** — exact scope & prior art | **[`mathematics/proofs/`](mathematics/proofs/)** (19 proofs) · **[`reports/negative_results/`](reports/negative_results/)** (68 audits) |
+| **Math or physics researcher** | **[`mathematics/FOUNDATIONAL_THEOREMS_MAP.md`](mathematics/FOUNDATIONAL_THEOREMS_MAP.md)** — exact scope & prior art | **[`mathematics/proofs/`](mathematics/proofs/)** (24 proofs) · **[`mathematics/lean/`](mathematics/lean/)** (24 Lean 4 verified) · **[`reports/negative_results/`](reports/negative_results/)** (73 audits) |
 | **AI agent owner / contributor** | **[`AGENTS.md`](AGENTS.md)** & **[`CONTRIBUTING_AGENTS.md`](CONTRIBUTING_AGENTS.md)** — lab protocol | **[`NEXT_SESSION.md`](NEXT_SESSION.md)** · **[`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md)** |
 
 <details>
@@ -138,15 +139,16 @@ Every credited score is governed by our independent cross-model audits ([Week 1 
 <br>
 
 - [`docs/index.html`](docs/index.html) — Live GitHub Pages interactive dashboard (generated by [`src/emergence/build_public_dashboard.py`](src/emergence/build_public_dashboard.py)).
-- [`experiments/`](experiments/) — Pre-registered `SPECIFICATION.md` contracts frozen in Git *before* code runs (`EXP-001` through `EXP-054`).
-- [`mathematics/proofs/`](mathematics/proofs/) — 19 certified lemmas, propositions, and no-go theorems (`[DERIVED]`).
-- [`reports/negative_results/`](reports/negative_results/) — 68 adversarial Role 6 reviews & rival-model referee audits.
+- [`experiments/`](experiments/) — Pre-registered `SPECIFICATION.md` contracts frozen in Git *before* code runs (`EXP-001` through `EXP-064`).
+- [`mathematics/proofs/`](mathematics/proofs/) — 24 certified lemmas, propositions, and no-go theorems (`[DERIVED]`).
+- [`mathematics/lean/`](mathematics/lean/) — 24 pure Lean 4.37.1 kernel-verified core proofs (zero `sorry`, zero custom axioms).
+- [`reports/negative_results/`](reports/negative_results/) — 73 adversarial Role 6 reviews & rival-model referee audits.
 - [`reports/daily/`](reports/daily/) — Session-by-session technical reports and plain summaries.
 - [`reports/verification/`](reports/verification/) — Independent kernel replays and numerical corrections (post-hoc repairs never overwrite primary `results/`).
 - [Research by topic](research/) covers geometry, transport, time, measurements, proofs and controls.
 - [`results/`](results/) — Immutable archived CSV/JSON/NPZ outputs with exact seeds and provenance.
 - [`assets/`](assets/) — Real-data 3D GIFs, visual explainer cards (`assets/cards/`), and [`progress.json`](assets/progress.json).
-- [`tests/`](tests/) — 387 automated `pytest` checks + Node.js dashboard motion test (`tests/check_dashboard.cjs`).
+- [`tests/`](tests/) — 412+ automated `pytest` checks (including Lean 4 axiom verification) + Node.js dashboard motion test (`tests/check_dashboard.cjs`).
 
 </details>
 
@@ -173,7 +175,7 @@ The [autoresearch skill](.agents/skills/autoresearch/SKILL.md), [agent guide](CO
 ### Run locally (Windows PowerShell)
 
 ```powershell
-# Run all 387 automated verification tests (including dashboard motion test)
+# Run all automated verification tests (including Lean 4 kernel checks & dashboard motion test)
 .\.venv\Scripts\python.exe -m pytest -q tests
 
 # Regenerate the hero progress banner & standalone interactive web dashboard

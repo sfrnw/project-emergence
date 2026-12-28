@@ -1351,4 +1351,93 @@ if __name__ == "__main__":
             "date": TODAY,
             "epistemic_status": "OBSERVED",
         })
+    s1_nodes.append({
+        "id": "eq:all_to_all_emergent_locality_theorem",
+        "type": "Equation",
+        "label": "Theorem 22: Continuous-to-Discrete Hypercube Collapse & Universal Expander vs 2D Spatial Locality Separation (b(G_N)<=2*sqrt(2N)+2 vs Theta(N))",
+        "epistemic_status": "DERIVED",
+    })
+    s1_nodes.append({
+        "id": "exp:EXP-060",
+        "type": "Experiment",
+        "label": "EXP-060: Dense All-to-All Continuous-to-Discrete Self-Wiring (H092a/c OBSERVED, H092b strict REFUTED; LOCALITY held 2/4 on Phase-2 erasure & exact MILP p=0.059)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "eq:discrete_einstein_hilbert_backreaction_theorem",
+        "type": "Equation",
+        "label": "Theorem 23: Strictly Local Discrete Einstein-Hilbert Dynamics (Kawasaki Symmetry, Quadratic-Completion Gravity, Sharp R_v<=1 Triangle-Free Cap & Non-Collapse Stability; Lean 4 Core Verified)",
+        "epistemic_status": "DERIVED",
+    })
+    s1_nodes.append({
+        "id": "exp:EXP-062",
+        "type": "Experiment",
+        "label": "EXP-062: Bidirectional Matter-Curvature Back-Reaction & Curvature-Mediated Gravity (16/16 Dir-1 wells, 7/7 curved captures, N=48 6/6 80.6% binding; H093a/b/c strict REFUTED on cap metastability & polaron self-trapping; REALITY held 0/4)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "eq:barrier_free_wedge_local_dynamics_theorem",
+        "type": "Equation",
+        "label": "Theorem 24: Barrier-Free Wedge Frustrated-Edge Annihilation & Exact Bipartite Magnetization-Defect Lower Bound sum|d_v-k|>=k|M| (Lean 4 Kernel-Verified)",
+        "epistemic_status": "DERIVED",
+    })
+    s1_nodes.append({
+        "id": "exp:EXP-064",
+        "type": "Experiment",
+        "label": "EXP-064: Unified Zero-Target-4 + 100% Strictly Local Dynamics (H094c OBSERVED 8/8 vs 1/8 p=0.0078; 40/40 zero-Tarjan conn; 8/8 exact Lean 4 bound saturation; H094a/b strict REFUTED)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.extend([
+        {
+            "source": "eq:all_to_all_emergent_locality_theorem",
+            "target": "exp:EXP-060",
+            "type": "Supports",
+            "evidence": "Verified across 526/526 bipartite A01 surfaces, 189/189 even-N in [18,64], and 8/8 odd-q axial Klein bottles (0 counterexamples); certified [DERIVED] (proved_theorems=22).",
+            "confidence": 1.0,
+            "source_ref": "mathematics/proofs/all_to_all_emergent_locality_theorem.md",
+            "date": TODAY,
+            "epistemic_status": "DERIVED",
+        },
+        {
+            "source": "eq:discrete_einstein_hilbert_backreaction_theorem",
+            "target": "exp:EXP-062",
+            "type": "Supports",
+            "evidence": "Sharp ORC upper bounds verified via SciPy HiGHS LP across 1,772 graphs / 22,845 edges (0 violations); core algebraic identities verified in Lean 4 DiscreteEinsteinHilbert.lean; certified [DERIVED] (proved_theorems=23).",
+            "confidence": 1.0,
+            "source_ref": "mathematics/proofs/discrete_einstein_hilbert_backreaction_theorem.md",
+            "date": TODAY,
+            "epistemic_status": "DERIVED",
+        },
+        {
+            "source": "eq:barrier_free_wedge_local_dynamics_theorem",
+            "target": "exp:EXP-064",
+            "type": "Supports",
+            "evidence": "Parts 1-2 machine-verified in Lean 4.37.1 (zero sorry, zero custom axioms); 8/8 imbalanced EXP-064 runs saturated sum|d_v-4|=4|M| with exact equality; certified [DERIVED] (proved_theorems=24).",
+            "confidence": 1.0,
+            "source_ref": "mathematics/proofs/barrier_free_wedge_local_dynamics_theorem.md",
+            "date": TODAY,
+            "epistemic_status": "DERIVED",
+        },
+    ])
+    for exp_id, h_id, rel, src in [
+        ("exp:EXP-060", "H092a", "Supports", "results/EXP-060/summary.json"),
+        ("exp:EXP-060", "H092b", "Contradicts", "results/EXP-060/summary.json"),
+        ("exp:EXP-060", "H092c", "Supports", "results/EXP-060/summary.json"),
+        ("exp:EXP-062", "H093a", "Contradicts", "results/EXP-062/summary.json"),
+        ("exp:EXP-062", "H093b", "Contradicts", "results/EXP-062/summary.json"),
+        ("exp:EXP-062", "H093c", "Contradicts", "results/EXP-062/summary.json"),
+        ("exp:EXP-064", "H094a", "Contradicts", "results/EXP-064/summary.json"),
+        ("exp:EXP-064", "H094b", "Contradicts", "results/EXP-064/summary.json"),
+        ("exp:EXP-064", "H094c", "Supports", "results/EXP-064/summary.json"),
+    ]:
+        s1_edges.append({
+            "source": exp_id,
+            "target": "hyp:" + h_id,
+            "type": rel,
+            "evidence": f"{exp_id} pre-registered gate {h_id}: {'OBSERVED' if rel == 'Supports' else 'strictly REFUTED (zero goalpost moving)'}.",
+            "confidence": 1.0,
+            "source_ref": src,
+            "date": TODAY,
+            "epistemic_status": "OBSERVED",
+        })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

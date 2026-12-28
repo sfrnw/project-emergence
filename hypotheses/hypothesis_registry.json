@@ -2477,6 +2477,119 @@
         "RQ08",
         "RQ14"
       ]
+    },
+    {
+      "id": "H092a",
+      "title": "Continuous-to-discrete all-to-all AF information-cost + Ricci self-wiring from dense W(0)~U(0.4,0.6) collapses 16/16 runs to exact binary connected bipartite 4-regular graphs and crystallizes 6/8 (N=36) & 2/8 (N=48) A01 closed flat 2D manifolds. OBSERVED (9/9 checks passed; Role 6 notes Phase 1 alone yields random bipartite graphs and Phase 2 global discrete MCMC drives the crystallization).",
+      "experiment": "EXP-060",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H092b",
+      "title": "Emergent sparse graphs from dense all-to-all W(0) strictly beat paired degree-matched shuffled random webs on diameter (16/16), mean distance (16/16), and exact MILP min-bisection while staying non-pinched. REFUTED (6/9 archived, 7/9 under exact full-optimality MILP; zero goalpost moving): passed 16/16 mean_dist > shuf (1.135->1.191), d_s_loc_15=1.761, reeb=5.75, and 16/16 true cut>=12; missed diam on N48_s6 (5 vs 5.1) and exact symmetric MILP cut_lt_shuf (11/16 wins, p=0.0592 >= 0.05); LOCALITY held at 2/4.",
+      "experiment": "EXP-060",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ04",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H092c",
+      "title": "Causal necessity of antiferromagnetic information-cost coupling vs Hebbian-positive (J>0) all-to-all controls (with and without Ricci curvature). OBSERVED (5/5 checks passed): hebb_pos_ricci gave 0/16 flat 2D manifolds (p=0.00391), 0/16 bipartite, 16/16 triangles, and 4/8 pinched necks at N=48; hebb_pos_pure reproduced EXP-008v expander collapse (dist_ratio 0.993-0.998).",
+      "experiment": "EXP-060",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H093a",
+      "title": "Single strictly local discrete Einstein-Hilbert rule (zero Tarjan/Wolff/global-|E|/direct-phi1*phi2) maintains near-flat 2D vacuum bulk while creating local positive Ricci curvature wells around conserved matter (Direction 1 M->G). REFUTED (3/4 sub-checks, zero goalpost moving): passed 42/42 connectivity/conservation, near-flat 4-regular bulk (deg_matter=4.000, d4=96-97%), and 16/16 paired Direction-1 well wins (p=3.05e-5, R_matter=+0.63..+0.64 vs -0.08..-0.15); missed only single-mass R_r0=+0.498 vs >=0.55 due to g/gamma=0.65 cap metastability on 2/10 seeds.",
+      "experiment": "EXP-062",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ07",
+        "RQ14"
+      ]
+    },
+    {
+      "id": "H093b",
+      "title": "Direction 2 (G->M) probe capture in dynamic curvature wells paired with exact zero-force null on frozen flat space (g=6.5 ON, R_v=0). REFUTED (1/2 sub-checks, zero goalpost moving): frozen-flat zero-force control passed cleanly at both sizes (d12=3.00 vs 3.09, 3.57 vs 3.57) and 7/7 genuinely curved graphs captured the probe (d_well=0.33, R_probe=+0.651), but 3/10 flat-relaxed single-mass graphs lowered overall R_probe to +0.455 < 0.50 (7/10 wins).",
+      "experiment": "EXP-062",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ07",
+        "RQ14"
+      ]
+    },
+    {
+      "id": "H093c",
+      "title": "Curvature-mediated two-body gravitational attraction between two non-directly-interacting conserved particles (zero phi1*phi2 in H) under strictly local joint dynamics. REFUTED (1/3 sub-checks, zero goalpost moving): at N=48 passed 6/6 wins vs both controls (d12=1.45 vs 3.32/3.57, contact P(1)=80.6% = 9.1x/11.2x controls) with disjoint pooled bootstrap CIs, but 4/10 cold N=36 runs experienced gravitational polaron self-trapping in separated R=+0.5..+1.0 pockets (pooled 12/16 wins p=0.0768); REALITY held strictly at 0/4.",
+      "experiment": "EXP-062",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ07",
+        "RQ08",
+        "RQ14"
+      ]
+    },
+    {
+      "id": "H094a",
+      "title": "Unified zero-target-4 pure wedge cost + 100% strictly local radius-3 dynamics (zero Tarjan/BFS, zero Wolff, zero global moves) conserves connectivity 40/40 and crystallizes 2D manifolds at N=36 and N=48 while obeying Lean 4 magnetization-defect bound. REFUTED (zero goalpost moving): passed H094a.1 (40/40 connected) and all 6 N=48 criteria in H094a.3 (6/6 bip, d4=0.854, rms=0.0937, ds=1.726, reeb=6.00, 6/6 exact MILP optima 12..15), plus 10/10 N=36 bip and 8/8 exact Lean 4 bound saturation; missed only N=36 crystals (3/10 vs >=5/10) because 4/10 zero-Wolff runs froze at |M|=2.",
+      "experiment": "EXP-064",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H094b",
+      "title": "Causal necessity of AF spins under unified zero-target-4 strictly local dynamics vs spinless edge-reward wedge control. REFUTED (zero goalpost moving): control yielded 0/16 crystals and 0/16 bipartite graphs (pooled bip 16 vs 0, p=1.526e-5 < 0.001), missing only N=36 crystal p=0.125 (3 vs 0).",
+      "experiment": "EXP-064",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H094c",
+      "title": "Direct paired head-to-head confirmation of Lean-4-proved wedge frustrated-edge barrier elimination vs target-4 (d-4)^2 local barrier under strictly local dynamics. OBSERVED: 8/8 (100%) bip=1, frust=0.00 under wedge vs 1/8 (mean frust=1.75) under target-4 (7 vs 0 wins, p=0.0078125 < 0.01; noting |J|=28 vs 3 scale difference alongside EXP-056's fixed-target-4 control).",
+      "experiment": "EXP-064",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

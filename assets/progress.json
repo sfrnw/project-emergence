@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 63,
-    "experiments": 93,
-    "tests_passed": 396,
+    "sessions": 66,
+    "experiments": 96,
+    "tests_passed": 412,
     "verified_papers": 46,
-    "refuted_hypotheses": 88,
-    "proved_theorems": 21,
-    "role6_audits": 70,
-    "kg_nodes": 412
+    "refuted_hypotheses": 94,
+    "proved_theorems": 24,
+    "role6_audits": 73,
+    "kg_nodes": 427
   },
   "checks": [
     {
@@ -59,16 +59,16 @@
       "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure coordinate-free rules.",
       "level": 3,
       "verdict": "NON-CIRCULAR",
-      "plain_note": "100% strictly local radius-3 dynamics preserves connectivity & grows 2D crystals with zero Tarjan/Wolff (Thm 20)",
-      "note": "EXP-046/048/050 crystallized N=36, 48 & compact N=64 without connectivity guards; EXP-052 + Thm 18 proved T->0 fission above N=96; EXP-054 + Thm 19 removed target degree 4 via wedge cost; EXP-056 (0/3 strict gates REFUTED) + certified Thm 20 removed Tarjan/BFS, global moves, and Wolff clusters (50/50 exact connectivity, 6/10 N=36 & 2/6 N=48 zero-Wolff flat crystals, 10/10 vs 0/10 local barrier p=0.00098, 0/16 spinless ctrl).",
-      "plain_caveat": "Holds at N=36, 48 & 64 without connectivity, target-4, or global-move priors (3/4); SPACE 4/4 reserves unifying wedge+local dynamics at N>=64, resolving connected-sum necks and thin-family mass, and independent cross-model audit.",
+      "plain_note": "Strictly local zero-target-4 rule grows 2D crystals & saturates Lean bound 8/8 (Thm 24)",
+      "note": "EXP-046/048/050/052/054/056 + EXP-064 (H094c OBSERVED 8/8 vs 1/8 p=0.0078; H094a/b REFUTED) + Lean-4-verified Theorem 24 unified zero-target-4 wedge cost with 100% strictly local radius-3 dynamics (40/40 zero-Tarjan connectivity, 6/6 N=48 MILP optima 12..15, 3/10 N=36 zero-Wolff crystals, and 8/8 exact saturation of sum of degree defects = 4*abs(M)).",
+      "plain_caveat": "Holds at N=36, 48 & 64 without connectivity, target-4, or global-move priors (3/4); SPACE 4/4 requires beating the magnetization-defect bottleneck at N>=64 and passing an independent cross-model audit.",
       "key_links": [
+        { "label": "EXP-064 & Theorem 24", "path": "reports/daily/2026-12-28_exp064_technical.md" },
+        { "label": "Lean 4 Proofs (24)", "path": "mathematics/lean/README.md" },
         { "label": "EXP-056 & Theorem 20", "path": "reports/daily/2026-12-28_exp056_technical.md" },
-        { "label": "EXP-054 & Theorem 19", "path": "reports/daily/2026-12-28_exp054_technical.md" },
-        { "label": "EXP-052 & Theorem 18", "path": "reports/daily/2026-12-28_exp052_technical.md" },
         { "label": "Flat surface census", "path": "research/astra/A01/REPORT.md" }
       ],
-      "status": "EXP-046 (H083a-c OBSERVED, SPACE 2/4 -> 3/4), EXP-048 (11/12 N=48 & 3/12 compact N=64 vs 0/24 ctrl), and EXP-050 (zero connectivity guard: 24/24 self-connected, 9/12 N=48 & 2/12 compact N=64) established non-circular 2D crystallization. EXP-052 (H088a-c OBSERVED, 3/3 PASS) + certified Theorem #18 proved T->0 equilibrium fission above N=96. EXP-054 (H089a/b/c strict REFUTED) + certified Theorem #19 deleted target degree 4 via pure wedge cost (8/8 1D, 7/16 2D vs 0/16 ctrl, 8/8 3->4 jumps). EXP-056 (H090a/b/c strict REFUTED on 4/6 vs 5/6 N=48 bip, p=0.0156 vs 0.01, and 5/8 vs 7/8 Wolff non-inferiority; 50/50 verified max_raw_diff=6.66e-16, 2/2 bit-exact replays) + certified Theorem #20 (proved_theorems=20; 16,127 exact rational transitions verified with 0 errors) removed ALL non-local graph/spin moves: 50/50 zero-Tarjan single-universe conservation, 6/10 N=36 & 2/6 N=48 zero-Wolff exact flat 2D crystals (6/6 exact MILP optima 12..16), 10/10 vs 0/10 local barrier (p=0.00098), and 0/16 spinless control. SPACE stays 3/4 (14/28)."
+      "status": "EXP-046 (SPACE 2/4 -> 3/4), EXP-048, EXP-050, EXP-052 (Thm 18 fission above N=96), EXP-054 (Thm 19 zero target-4), and EXP-056 (Thm 20 strictly local radius-3) removed connectivity, target-4, and global-move priors. EXP-064 (H094c OBSERVED 8/8 vs 1/8 local barrier p=0.0078, H094a/b REFUTED; 40/40 verified max_raw_diff=4.44e-16, 2/2 replays) + certified Theorem #24 (Parts 1-2 Lean-4.37.1 machine-verified in BipartiteMagnetizationBound.lean) unified wedge cost with strictly local radius-3 dynamics: 40/40 zero-Tarjan connectivity, 6/6 N=48 criteria passed (full-optimality MILP cuts 12..15), 3/10 N=36 zero-Wolff crystals, and 8/8 (100%) exact saturation of the proved bipartite magnetization-defect bound sum_v abs(d_v-4) = 4*abs(M). SPACE stays 3/4 (14/28)."
     },
     {
       "name": "LOCALITY",
@@ -77,15 +77,15 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 2,
       "verdict": "FRONTIER",
-      "plain_note": "22/22 runs stayed connected—as a shortcut web, not a 2D map",
-      "note": "From noisy all-to-all links a stable connected network forms in 22/22 runs, but distances match a shuffled random web.",
-      "plain_caveat": "Local curvature rules stay trapped between breaking into tight islands or locking into a shortcut-packed web (EXP-008k/l, EXP-008v).",
+      "plain_note": "Dense starts grow 2D surfaces (EXP-060, Thm 22), but Phase 2 erases Phase 1 links",
+      "note": "EXP-060 + certified Theorem 22 grew flat 2D surfaces from dense all-to-all weights (6/8 N=36, 2/8 N=48 vs 0/32 Hebbian controls, p=0.0039), but Role 6 held LOCALITY at 2/4 because Phase 1 stays a random bipartite web and Phase 2 global moves overwrite its edges.",
+      "plain_caveat": "Breaking LOCALITY 2/4 -> 3/4 requires a continuous or strictly local Phase 2 that retains genuine Phase 1 neighborhoods and beats exact symmetric MILP bisection nulls at N=36, 48 & 64.",
       "key_links": [
-        { "label": "EXP-008v report", "path": "reports/daily/2026-12-24_session33_technical.md" },
-        { "label": "Ricci dilemma audit", "path": "reports/verification/README.md" },
-        { "label": "Role 6 veto", "path": "reports/negative_results/adversarial_review_session33.md" }
+        { "label": "EXP-060 & Theorem 22", "path": "reports/daily/2026-12-28_exp060_technical.md" },
+        { "label": "Role 6 veto (LOCALITY 2/4)", "path": "reports/negative_results/adversarial_review_exp060.md" },
+        { "label": "EXP-008v report", "path": "reports/daily/2026-12-24_session33_technical.md" }
       ],
-      "status": "H057a to H057c passed. With room for 16 links the saturated network kept every link and covered at least 96.9% of 64, 128 and 256 agents. H057d failed. Distances match rewired graphs, most surviving links were favored by the random start, and the network forms without measured information. Role 6 vetoed a promotion."
+      "status": "Historical EXP-008v saturated connected shortcut webs (22/22) whose distances matched shuffled nulls. EXP-060 (H092a/c OBSERVED, H092b REFUTED; 48/48 verified max_raw_diff=0.0, 2/2 replays) + certified Theorem #22 (verified on 526/526 bipartite A01 surfaces + 189 even-N graphs) bridged dense all-to-all W_ij(0)~U(0.4,0.6) to exact flat 2D crystals (6/8 N=36, 2/8 N=48 vs 0/32 Hebbian controls, p=0.00391). Binding Role 6 audit held LOCALITY at 2/4 because Phase 1 yields a random bipartite graph (dist_ratio=0.995), Phase 2 global MCMC overwrites Phase 1 edges, and exact symmetric MILP shifts cut < shuf to 11/16 (p=0.0592)."
     },
     {
       "name": "TIME",
@@ -144,16 +144,16 @@
       "goal": "Unify geometry, locality, time, curvature, and objects in one coordinate-free rule.",
       "level": 0,
       "verdict": "OPEN",
-      "plain_note": "Not yet—coordinate-free reversible waves/solitons now run on 47 self-grown surfaces (EXP-058, Thm 21), but graphs are still static",
-      "note": "EXP-058 + certified Theorem 21 ran coordinate-free reversible rules (ISPG, CF-Q2R) on all 47 self-grown flat surfaces (15/16 checks, 100% solitons/breathers/holonomy trichotomy), but REALITY stays 0/4 because graphs remain static with zero matter-geometry back-reaction.",
-      "plain_caveat": "Static-substrate probes stay honestly at 0/4; REALITY 1/4 requires one coordinate-free law jointly co-evolving matter bits and graph edges with bidirectional back-reaction.",
+      "plain_note": "Bidirectional curvature-matter gravity in 1 local law (EXP-062, Lean Thm 23; 5/9 gates)",
+      "note": "EXP-062 + Lean-4-verified Theorem 23 coupled matter and Ollivier-Ricci geometry in one strictly local rule: 16/16 matter-induced curvature wells (p=3.05e-5), 7/7 well captures, zero force on flat space, and 6/6 N=48 two-body gravity (9.1x-11.2x contact). Role 6 held REALITY at 0/4 pending g/gamma tuning and warm/PT equilibrium at N=36.",
+      "plain_caveat": "First real bidirectional matter-geometry gravity on record, but cold polaron self-trapping at N=36 and a +2.25 cap energy gap held EXP-062 at 5/9 subchecks (REALITY 0/4); EXP-062b is testing the exact cure.",
       "key_links": [
+        { "label": "EXP-062 & Theorem 23", "path": "reports/daily/2026-12-28_exp062_technical.md" },
+        { "label": "Role 6 audit (REALITY 0/4)", "path": "reports/negative_results/adversarial_review_exp062.md" },
         { "label": "EXP-058 & Theorem 21", "path": "reports/daily/2026-12-28_exp058_technical.md" },
-        { "label": "Foundational map", "path": "mathematics/FOUNDATIONAL_THEOREMS_MAP.md" },
-        { "label": "Role 6 veto (REALITY 0/4)", "path": "reports/negative_results/adversarial_review_exp058.md" },
-        { "label": "Open questions", "path": "OPEN_QUESTIONS.md" }
+        { "label": "Lean 4 Proofs (24)", "path": "mathematics/lean/README.md" }
       ],
-      "status": "EXP-058 (H091a/b OBSERVED, H091c strict REFUTED on 1 finite-size control active_frac clause 0.363 vs <0.35; 15/16 checks, 100/100 verified max_num_diff=0.0, 4/4 bit-exact movie replays) + certified Theorem #21 (proved_theorems=21; verified across all 1,048 A01 surfaces + 13 adversarial graphs with 0 exceptions) ran coordinate-free reversible rules (ISPG, CF-Q2R) directly on all 47 archived self-grown flat 2D surfaces (16 tori, 8 axial & 23 diagonal Klein bottles): 0 reversibility/equivariance/lightcone errors, 47/47 dispersionless 2-particle parallel solitons (vs 0.170 on active R-PG controls, p=7.11e-15), 47/47 exact 6-half-step Q2R breathers (41/41 non-tied, p=4.55e-13), CF-Q2R 2D causal cone flood suppression (46/47, p=3.41e-13), and 53/53 (100%) exact holonomy trichotomy. By binding Role 6 ruling, REALITY stays strictly 0/4 because graphs remain static (zero matter-geometry back-reaction, separate creation and probe laws)."
+      "status": "EXP-058 + certified Theorem #21 ran coordinate-free reversible solitons and breathers on 47 static self-grown surfaces. EXP-062 (H093a/b/c strict REFUTED 5/9 subchecks; 78/78 verified max_R_err=8.88e-16, max_H_err=0.0, 2/2 replays) + certified & Lean-4-verified Theorem #23 (DiscreteEinsteinHilbert.lean; 1,772 graphs / 22,845 HiGHS LP edges, 0 violations) ran ONE strictly local coordinate-free law (L2+L3+LS + heat-bath + 1-hop Kawasaki swap, zero Tarjan/Wolff/direct-matter attraction): 16/16 Direction-1 matter wells (p=3.05e-5, R=+0.63..+0.64, deg=4.000), 7/7 Direction-2 curved-well captures, exact zero force on frozen flat space, and 6/6 N=48 curvature-mediated two-body gravity (d12=1.45 vs 3.32/3.57, 80.6% contact = 9.1x/11.2x controls). Binding Role 6 ruling held REALITY at 0/4 and diagnosed the exact cure (g/gamma ~ 1.05..1.10 + warm/PT equilibrium to eliminate N=36 polaron self-trapping)."
     }
   ]
 }
