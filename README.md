@@ -10,9 +10,10 @@
 
 <p align="center">
   <a href="https://sfrnw.github.io/project-emergence/"><b>🌐 Live Interactive 3D Dashboard</b></a> ·
+  <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf"><b>📘 Visual Guide (8 Plates PDF)</b></a> ·
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/proofs/"><b>📐 17 Certified Proofs</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 65 AI Skeptic Audits</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 66 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
@@ -57,6 +58,25 @@ Imagine a universe with **no grid, no (x, y) coordinates, and no ruler**—just 
   </tr>
 </table>
 
+### Visual guide in eight plates
+
+[**How flat 2D space crystallizes from random bits (PDF)**](https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf) · Eight plates built directly from archived data
+
+Follow the project in eight self-contained plates: distance from bits (Plate 1), why naive local rules collapse (Plate 2), Theorem 1's coordinate-free energy (Plate 3), prospective crystallization at `N = 36, 48, 64` vs `-3|E|` control (Plate 4), removing the connectivity guard in `EXP-050` and its connected-sum dumbbell traps (Plate 5), local flatness vs global shape (Plate 6), reversible signal spread and single-snapshot timing (Plate 7), and the honest `14/28` frontier (Plate 8).
+
+[![Cover: How flat 2D space crystallizes from random bits — 64 random bits in 3 disconnected pieces folding into an exact Ricci-flat 2D surface](visual_guide/pages/page-1.png)](https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf)
+
+<p>
+<a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=2"><img src="visual_guide/pages/page-2.png" width="104" alt="Plate 1: Distance from flipping bits"></a>
+<a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=3"><img src="visual_guide/pages/page-3.png" width="104" alt="Plate 2: Why naive local rules collapse"></a>
+<a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=4"><img src="visual_guide/pages/page-4.png" width="104" alt="Plate 3: Theorem 1 coordinate-free energy"></a>
+<a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=5"><img src="visual_guide/pages/page-5.png" width="104" alt="Plate 4: Crystallizing flat 2D space"></a>
+<a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=6"><img src="visual_guide/pages/page-6.png" width="104" alt="Plate 5: Removing hard global connectivity"></a>
+<a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=7"><img src="visual_guide/pages/page-7.png" width="104" alt="Plate 6: Local flatness vs global shape"></a>
+<a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=8"><img src="visual_guide/pages/page-8.png" width="104" alt="Plate 7: Signals, reversibility and time"></a>
+<a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=9"><img src="visual_guide/pages/page-9.png" width="104" alt="Plate 8: The honest 14/28 frontier"></a>
+</p>
+
 ### How does a disturbance travel? Can we tell how long it has travelled?
 
 | [Transport and locality](research/transport/) | [Time and reversibility](research/time/) |
@@ -93,7 +113,7 @@ Imagine a universe with **no grid, no (x, y) coordinates, and no ruler**—just 
 | Stage | Checks | What We Found (Plain English) | Key Proof / Audit |
 |---|:---:|---|---|
 | **METRIC**<br><sub>Distance from bits</sub> | **3/4** | Proved distance lemma for fair bits; multi-lag null fix cut noisy false alarms from 30/30 to 0/30. | [Fair-bit lemma](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md) · [EXP-001f report](reports/daily/2026-12-24_session19_technical.md) |
-| **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | EXP-046 (SPACE 2/4->3/4, 3/3 gates) crystallized 8/12 N=36 & 7/12 N=48 vs 0/24 null; EXP-048 scaled the same constant rule to 11/12 (91.7%) N=48 & first prospective 3/12 compact L=8 N=64 surfaces vs 0/24 matched J=0 -3|E| edge-reward control (p=6.10e-5; H084a/c OBSERVED, H084b REFUTED on Reeb metric bug). | [EXP-048 (N=64 & -3|E|)](reports/daily/2026-12-28_exp048_technical.md) · [EXP-048 Role 6 audit](reports/negative_results/adversarial_review_exp048.md) |
+| **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | EXP-046 (SPACE 2/4->3/4) crystallized 8/12 N=36 & 7/12 N=48; EXP-048 scaled to 11/12 N=48 & 3/12 compact N=64 vs 0/24 -3|E| ctrl; EXP-050 removed hard global connectivity completely (24/24 self-connected from 15/24 disconnected starts, 9/12 N=48 & 2/12 compact N=64 vs 0/24 ctrl, p=4.88e-4; H086c OBSERVED, H086a/b REFUTED on N=64 2/12 yield & two connected-sum necks). | [EXP-050 (free topology)](reports/daily/2026-12-28_exp050_technical.md) · [EXP-048 (N=64 & -3|E|)](reports/daily/2026-12-28_exp048_technical.md) |
 | **LOCALITY**<br><sub>Self-wiring space</sub> | **2/4** | From noisy all-to-all links a stable connected network forms in 22/22 runs, but distances match a shuffled random web. | [EXP-008v report](reports/daily/2026-12-24_session33_technical.md) · [Ricci dilemma audit](reports/verification/README.md) |
 | **TIME**<br><sub>Arrow of time</sub> | **2/4** | Reversible rules with broken line-momentum symmetries separate 1-bit rewind chaos 12x-21x cleanly (10/10 gates; capped on fixed grids). | [EXP-020c report](reports/daily/2026-12-27_exp020c_technical.md) · [Line-invariant proof](mathematics/proofs/margolus_gas_line_invariants.md) |
 | **OBJECTS**<br><sub>Lasting particles</sub> | **2/4** | Two independent detectors agreed on all 900 collision tests: Critters kept a glider pair in 5/9 classes, Conway's Life in 0/71. | [EXP-007l report](reports/daily/2026-12-24_session23_technical.md) · [Role 6 replay](reports/negative_results/adversarial_review_session23.md) |

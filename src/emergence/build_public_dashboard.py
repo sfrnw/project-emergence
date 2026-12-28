@@ -686,6 +686,7 @@ def build_dashboard() -> Path:
       <a href="#watch-space">§ 1 Space</a>
       <a href="#scoreboard">§ 2 Scoreboard ({count})</a>
       <a href="#visual-stories">§ 3 Stories</a>
+      <a href="visual_guide/emergence_visual_guide.pdf" target="_blank">8-Plate PDF</a>
       <a href="#topics">Replays</a>
       <a href="#interactive-lab">§ 4 Lab</a>
       <a href="#glossary">Glossary</a>
@@ -874,7 +875,7 @@ def build_dashboard() -> Path:
   <!-- § 3 · THREE VISUAL STORIES & SIMULATION FILMSTRIP -->
   <h2 id="visual-stories"><span class="sec-num">§ 3</span> Three Big Surprises — Explained Visually</h2>
   <p class="sec-lead">
-    Each 10-second editorial diagram summarizes a sharp counterexample or cross-model audit. Click any plate to open full size.
+    Each 10-second editorial diagram summarizes a sharp counterexample or independent audit. Click any plate to open full size, or read the complete <a href="visual_guide/emergence_visual_guide.pdf" target="_blank"><b>Visual Guide in Eight Plates (PDF) ↗</b></a>.
   </p>
 
   <div class="plates-3">
