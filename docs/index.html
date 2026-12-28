@@ -1035,30 +1035,130 @@ function renderBackbone() {
   el('linkStats').textContent = `${edges.length} links · largest group ${sizes[largest]} / 64`;
 }
 
-// Shared 3D ink drawing routine and single animation clock for all rotating networks.
+// Shared volumetric 3D ink drawing routine and single animation clock for all rotating networks.
 const stage = { turn: {}, shown: {}, draw: {}, calm: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) };
+const _quadCache = new Map();
+function _getQuads(n, links) {
+  if (n > 120 || links.length > 360) return [];
+  const sig = n + ':' + links.length + ':' + (links.length ? links[0][0] + ',' + links[0][1] + ',' + links[links.length-1][0] + ',' + links[links.length-1][1] : '');
+  const hit = _quadCache.get(sig);
+  if (hit && hit.len === links.length) return hit.quads;
+  const adj = Array.from({length: n}, () => new Set());
+  const colMap = new Map();
+  for (const [i, j, col, str] of links) {
+    if (str < 0.45) continue;
+    adj[i].add(j); adj[j].add(i);
+    colMap.set(Math.min(i, j)*1000 + Math.max(i, j), col);
+  }
+  const seen = new Set(), quads = [];
+  for (let u = 0; u < n; u++) {
+    const nu = [...adj[u]].sort((a, b) => a - b);
+    for (let i = 0; i < nu.length; i++) {
+      const a = nu[i]; if (a <= u) continue;
+      for (let j = i + 1; j < nu.length; j++) {
+        const c = nu[j]; if (c <= u || adj[a].has(c)) continue;
+        for (const w of adj[a]) {
+          if (w <= u || !adj[c].has(w) || adj[u].has(w)) continue;
+          const key = [u, a, w, c].sort((p, q) => p - q).join(',');
+          if (seen.has(key)) continue;
+          seen.add(key);
+          const blueCount = [
+            colMap.get(Math.min(u,a)*1000+Math.max(u,a)),
+            colMap.get(Math.min(a,w)*1000+Math.max(a,w)),
+            colMap.get(Math.min(w,c)*1000+Math.max(w,c)),
+            colMap.get(Math.min(c,u)*1000+Math.max(c,u)),
+          ].filter(k => k === '#1B4D89').length;
+          quads.push([u, a, w, c, blueCount >= 3]);
+        }
+      }
+    }
+  }
+  if (_quadCache.size > 48) _quadCache.clear();
+  _quadCache.set(sig, { len: links.length, quads });
+  return quads;
+}
+
 function drawNet(id, points, links, nodeColors) {
   const el = document.getElementById(id), c = el && el.getContext && el.getContext('2d');
   if (!c) return { points: points.length, links: links.length };
-  const W = el.width, H = el.height, a = stage.turn[id] || 0, tilt = .42, R = Math.min(W, H)*.46;
+  const W = el.width, H = el.height, a = stage.turn[id] || 0, tilt = .42, R = Math.min(W, H)*.43;
   const ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tilt), st = Math.sin(tilt);
   const p = points.map(([x,y,z]) => {
-    const u = x*ca - y*sa, v = x*sa + y*ca, w = v*ct - z*st, far = 3.2/(3.2 + w);
-    return [W/2 + R*u*far, H/2 - R*(z*ct + v*st)*far, w];
+    const u = x*ca - y*sa, v = x*sa + y*ca, w = v*ct - z*st, yRot = z*ct + v*st, far = 3.2/(3.2 + w);
+    return [W/2 + R*u*far, H*.47 - R*yRot*far, w, u, yRot];
   });
   c.clearRect(0, 0, W, H);
+
+  // Subtle floating ground shadow ellipse on the warm paper for sculptural 3D volume
+  if (c.createRadialGradient) {
+    const shY = H * .90, shR = W * .29;
+    const sh = c.createRadialGradient(W/2, shY, W*.02, W/2, shY, shR);
+    sh.addColorStop(0, 'rgba(110, 100, 82, 0.16)');
+    sh.addColorStop(0.65, 'rgba(110, 100, 82, 0.06)');
+    sh.addColorStop(1, 'rgba(110, 100, 82, 0)');
+    c.save(); c.translate(W/2, shY); c.scale(1, .21);
+    c.fillStyle = sh; c.beginPath(); c.arc(0, 0, shR, 0, 7); c.fill(); c.restore();
+  }
+
+  let wMin = Infinity, wMax = -Infinity;
+  for (const pt of p) { if (pt[2] < wMin) wMin = pt[2]; if (pt[2] > wMax) wMax = pt[2]; }
+  const wSpan = Math.max(.01, wMax - wMin);
+
+  // Translucent Lambert-lit 4-cycle plaquettes (turns flat wireframe into a sculpted 3D shell)
+  const quads = _getQuads(points.length, links);
+  if (quads.length) {
+    const faces = quads.map(([a0, b0, c0, d0, isBlue]) => {
+      const wm = .25*(p[a0][2] + p[b0][2] + p[c0][2] + p[d0][2]);
+      const ux = p[b0][3]-p[a0][3], uy = p[b0][4]-p[a0][4], uz = p[b0][2]-p[a0][2];
+      const vx = p[d0][3]-p[a0][3], vy = p[d0][4]-p[a0][4], vz = p[d0][2]-p[a0][2];
+      const nx = uy*vz - uz*vy, ny = uz*vx - ux*vz, nz = ux*vy - uy*vx;
+      const lamb = Math.abs((-.42*nx + .56*ny - .71*nz) / (Math.hypot(nx, ny, nz) + 1e-9));
+      return [wm, a0, b0, c0, d0, isBlue, lamb];
+    }).sort((q, r) => r[0] - q[0]);
+    for (const [wm, a0, b0, c0, d0, isBlue, lamb] of faces) {
+      const front = 1 - (wm - wMin)/wSpan;
+      const alpha = (.04 + .13*lamb) * (.42 + .65*front);
+      c.fillStyle = isBlue ? `rgba(27,77,137,${alpha.toFixed(3)})` : `rgba(200,62,43,${(alpha*.82).toFixed(3)})`;
+      c.beginPath();
+      c.moveTo(p[a0][0], p[a0][1]); c.lineTo(p[b0][0], p[b0][1]);
+      c.lineTo(p[c0][0], p[c0][1]); c.lineTo(p[d0][0], p[d0][1]);
+      c.closePath(); c.fill();
+    }
+  }
+
+  // Depth-cued edges sorted back-to-front (smaller w is closer to camera)
   c.lineCap = 'round';
   for (const [i,j,color,strength,d] of links.map(q => [...q, (p[q[0]][2] + p[q[1]][2])/2]).sort((q,r) => r[4] - q[4])) {
-    c.globalAlpha = strength*Math.max(.2, Math.min(.96, .72 - .52*d));
+    const front = 1 - (d - wMin)/wSpan;
+    c.globalAlpha = strength*(.18 + .80*front);
     c.strokeStyle = color;
-    c.lineWidth = W/255*(1 - .32*d);
+    c.lineWidth = (W/320)*(.62 + 1.05*front);
     c.beginPath(); c.moveTo(p[i][0], p[i][1]); c.lineTo(p[j][0], p[j][1]); c.stroke();
   }
-  p.forEach(([x,y,d], idx) => {
-    c.fillStyle = nodeColors ? nodeColors[idx] : '#1C1A17';
-    c.globalAlpha = Math.max(.32, Math.min(1, .84 - .44*d));
-    c.beginPath(); c.arc(x, y, W/185*(1 - .3*d), 0, 7); c.fill();
-  });
+
+  // Volumetric depth-shaded 3D nodes with warm paper halo and specular highlight
+  const order = p.map((_, idx) => idx).sort((a0, b0) => p[b0][2] - p[a0][2]);
+  for (const idx of order) {
+    const [x, y, d] = p[idx];
+    const front = 1 - (d - wMin)/wSpan;
+    const rad = (W/215)*(.72 + .62*front);
+    const col = nodeColors ? nodeColors[idx] : '#1C1A17';
+    c.globalAlpha = 1;
+    c.fillStyle = '#FAF7F0';
+    c.beginPath(); c.arc(x, y, rad + W/520, 0, 7); c.fill();
+    c.globalAlpha = .46 + .54*front;
+    if (c.createRadialGradient) {
+      const hi = col === '#1B4D89' ? '#79AEE2' : (col === '#C83E2B' ? '#F09482' : '#7D766B');
+      const g = c.createRadialGradient(x - rad*.32, y - rad*.32, rad*.1, x, y, rad);
+      g.addColorStop(0, hi);
+      g.addColorStop(0.58, col);
+      g.addColorStop(1, col === '#1B4D89' ? '#103159' : (col === '#C83E2B' ? '#8C2719' : '#12100E'));
+      c.fillStyle = g;
+    } else {
+      c.fillStyle = col;
+    }
+    c.beginPath(); c.arc(x, y, rad, 0, 7); c.fill();
+  }
   c.globalAlpha = 1;
   return { points: points.length, links: links.length };
 }

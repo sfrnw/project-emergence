@@ -3,40 +3,61 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EXP-048 N=64 Scaling vs Matched -3|E| Edge-Reward Control (3D Interactive)</title>
+<title>EXP-048 · N = 64 Scaling vs Matched −3|E| Edge-Reward Control (Volumetric 3D)</title>
 <style>
-  body { margin:0; padding:20px; background:#0f172a; color:#f1f5f9; font-family:system-ui,-apple-system,sans-serif; }
-  h1 { font-size:1.25rem; margin:0 0 6px; }
-  .sub { color:#94a3b8; font-size:0.88rem; margin-bottom:14px; max-width:960px; line-height:1.45; }
-  .controls { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }
-  button { background:#1e293b; color:#f8fafc; border:1px solid #334155; border-radius:6px; padding:6px 12px; cursor:pointer; font-size:0.85rem; }
-  button:hover { background:#334155; }
-  input[type=range] { width:260px; accent-color:#38bdf8; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:16px; max-width:960px; }
-  .card { background:#1e293b; border:1px solid #334155; border-radius:10px; padding:12px; }
-  .card h2 { margin:0 0 4px; font-size:0.98rem; }
-  .meta { color:#94a3b8; font-size:0.78rem; margin-bottom:8px; font-family:ui-monospace,monospace; }
-  canvas { width:100%; height:340px; background:#0b1120; border-radius:6px; display:block; }
+  :root {
+    --paper:#FAF7F0; --tint:#F3EEE1; --plate:#F6F2E8; --rule:#DCD4C2;
+    --ink:#1C1A17; --soft:#4A453D; --muted:#6E685C;
+    --blue:#1B4D89; --red:#C83E2B; --ochre:#C48418;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; background:var(--paper); color:var(--ink); font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif; }
+  .wrap { max-width:1040px; margin:0 auto; }
+  header { border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:14px; box-shadow:0 3px 0 0 var(--paper), 0 4px 0 0 var(--red); }
+  h1 { font-family:Georgia,"Newsreader",serif; font-size:1.5rem; margin:0 0 4px; letter-spacing:-0.01em; }
+  .sub { color:var(--soft); font-size:0.9rem; line-height:1.45; margin:0; }
+  .controls { display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin:16px 0 14px; padding:10px 14px; background:var(--tint); border:1px solid var(--rule); }
+  button { background:var(--paper); color:var(--ink); border:1px solid var(--ink); padding:5px 14px; cursor:pointer; font-size:0.84rem; font-weight:600; }
+  button:hover { background:var(--ink); color:var(--paper); }
+  input[type=range] { width:260px; accent-color:var(--red); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(420px, 1fr)); gap:18px; }
+  .panel { border-top:1.5px solid var(--ink); border-bottom:1px solid var(--rule); padding:10px 0 6px; }
+  .panel h2 { margin:0 0 4px; font-size:0.98rem; font-weight:700; }
+  .meta { color:var(--muted); font-size:0.78rem; margin-bottom:6px; font-family:"IBM Plex Mono",Consolas,monospace; }
+  canvas { width:100%; height:370px; background:var(--paper); display:block; cursor:grab; }
+  canvas:active { cursor:grabbing; }
+  .telemetry { display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:16px; margin-top:14px; }
+  .tbox { background:var(--plate); border:1px solid var(--rule); padding:8px 10px; }
+  .tbox h3 { margin:0 0 4px; font-size:0.76rem; letter-spacing:0.05em; text-transform:uppercase; color:var(--ink); }
+  svg { width:100%; height:110px; display:block; }
 </style>
 </head>
 <body>
-<h1>EXP-048: Single-Rule N = 64 Crystallization vs Matched -3|E| Edge-Reward Control</h1>
-<div class="sub">Real archived trajectories (N=64, seed=0, 2,016,000 exact detailed-balance MC steps). Drag to orbit in 3D; emerald links have exact Ollivier-Ricci curvature 0. Zero coordinates enter the Hamiltonian.</div>
-<div class="controls">
-  <button id="playBtn">Pause</button>
-  <label>Stage: <input id="stageSlider" type="range" min="0" max="10" value="0"></label>
-  <span id="stageLabel" style="font-family:ui-monospace,monospace;font-size:0.85rem;color:#38bdf8"></span>
-</div>
-<div class="grid">
-  <div class="card">
-    <h2 style="color:#fbbf24">Matched -3|E| Control (J=0, mu=3)</h2>
-    <div id="meta0" class="meta"></div>
-    <canvas id="cv0" width="460" height="340"></canvas>
+<div class="wrap">
+  <header>
+    <h1>EXP-048 · Scaling Flat 2D Surfaces to N = 64 vs Matched −3|E| Control</h1>
+    <p class="sub">Real archived trajectories (seed 0, 2,016,000 exact detailed-balance MC steps). Drag either 3D surface to orbit. Translucent square plaquettes highlight emergent 2D patches; cobalt links have exact Ollivier–Ricci curvature 0.</p>
+  </header>
+  <div class="controls">
+    <button id="playBtn">Pause</button>
+    <label style="font-size:0.85rem">Stage: <input id="stageSlider" type="range" min="0" max="10" value="0"></label>
+    <span id="stageLabel" style="font-family:Consolas,monospace;font-size:0.84rem;color:var(--blue);font-weight:600"></span>
   </div>
-  <div class="card">
-    <h2 style="color:#34d399">Single-Rule AF-Spin Burgers-8w (J=-3, mu=0)</h2>
-    <div id="meta1" class="meta"></div>
-    <canvas id="cv1" width="460" height="340"></canvas>
+  <div class="grid">
+    <div class="panel">
+      <h2 style="color:var(--ochre)">A · Matched −3|E| Control (spins off: J = 0, μ = 3)</h2>
+      <div id="meta0" class="meta"></div>
+      <canvas id="cv0" width="920" height="740"></canvas>
+    </div>
+    <div class="panel">
+      <h2 style="color:var(--blue)">B · Single-Rule AF-Spin Burgers-8w (J = −3, μ = 0)</h2>
+      <div id="meta1" class="meta"></div>
+      <canvas id="cv1" width="920" height="740"></canvas>
+    </div>
+  </div>
+  <div class="telemetry">
+    <div class="tbox"><h3>01 · Flat 2D Links (%) — Cobalt = AF-Spin, Ochre = Control</h3><svg id="svgFlat" viewBox="0 0 440 110"></svg></div>
+    <div class="tbox"><h3>02 · Curvature Error (RMS κ → 0)</h3><svg id="svgRms" viewBox="0 0 440 110"></svg></div>
   </div>
 </div>
 <script>
@@ -45,7 +66,38 @@ const ARMS = ["edge_reward_j0_ctrl", "local_zsw_b8w_eta20"];
 const nFrames = DATA.arms[ARMS[1]].frames.length;
 const slider = document.getElementById("stageSlider");
 slider.max = String(nFrames - 1);
-let playing = true, angY = 0.35, angX = 0.32, dragging = false, lx = 0, ly = 0, lastStep = 0;
+let playing = true, angY = 0.42, angX = 0.34, dragging = false, lx = 0, ly = 0, lastStep = 0;
+
+function find4Cycles(n, edges, edgeFlat) {
+  const adj = Array.from({length: n}, () => new Set());
+  const fm = new Map();
+  edges.forEach(([u, v], i) => { adj[u].add(v); adj[v].add(u); fm.set(Math.min(u,v)*1000+Math.max(u,v), !!edgeFlat[i]); });
+  const seen = new Set(), out = [];
+  for (let u = 0; u < n; u++) {
+    const nu = [...adj[u]].sort((a,b) => a - b);
+    for (let i = 0; i < nu.length; i++) {
+      const a = nu[i]; if (a <= u) continue;
+      for (let j = i + 1; j < nu.length; j++) {
+        const c = nu[j]; if (c <= u || adj[a].has(c)) continue;
+        for (const w of adj[a]) {
+          if (w <= u || !adj[c].has(w) || adj[u].has(w)) continue;
+          const k = [u, a, w, c].sort((p,q) => p - q).join(",");
+          if (seen.has(k)) continue;
+          seen.add(k);
+          const fl = fm.get(Math.min(u,a)*1000+Math.max(u,a)) && fm.get(Math.min(a,w)*1000+Math.max(a,w)) &&
+                     fm.get(Math.min(w,c)*1000+Math.max(w,c)) && fm.get(Math.min(c,u)*1000+Math.max(c,u));
+          out.push([u, a, w, c, fl]);
+        }
+      }
+    }
+  }
+  return out;
+}
+
+const QUADS = {};
+for (const ak of ARMS) {
+  QUADS[ak] = DATA.arms[ak].frames.map(fr => find4Cycles(fr.positions.length, fr.edges, fr.edge_flat));
+}
 
 document.getElementById("playBtn").onclick = () => {
   playing = !playing;
@@ -69,13 +121,35 @@ function proj(pt, cx, cy, sc) {
   const x1 = x * cyv + z * syv, z1 = -x * syv + z * cyv;
   const cxv = Math.cos(angX), sxv = Math.sin(angX);
   const y2 = y * cxv - z1 * sxv, z2 = y * sxv + z1 * cxv;
-  const p = 3.0 / (3.5 - z2);
-  return [cx + x1 * sc * p, cy - y2 * sc * p, z2];
+  const p = 3.15 / (3.65 - z2);
+  return [cx + x1 * sc * p, cy - y2 * sc * p, z2, x1, y2];
 }
+
+function renderSpark(svgId, cVals, aVals, si, yMin, yMax, fmt) {
+  const x0 = 36, x1 = 428, y0 = 10, y1 = 92;
+  const X = i => x0 + (i / (aVals.length - 1)) * (x1 - x0);
+  const Y = v => y1 - Math.max(0, Math.min(1, (v - yMin) / (yMax - yMin))) * (y1 - y0);
+  const path = arr => arr.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join("");
+  document.getElementById(svgId).innerHTML =
+    `<line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#DCD4C2"/>` +
+    `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="#E6DEC8"/>` +
+    `<text x="4" y="${y0+6}" fill="#6E685C" font-size="10" font-family="monospace">${fmt(yMax)}</text>` +
+    `<text x="4" y="${y1+2}" fill="#6E685C" font-size="10" font-family="monospace">${fmt(yMin)}</text>` +
+    `<path d="${path(cVals)}" fill="none" stroke="#C48418" stroke-width="2" stroke-dasharray="5 3"/>` +
+    `<path d="${path(aVals)}" fill="none" stroke="#1B4D89" stroke-width="2.4"/>` +
+    `<line x1="${X(si).toFixed(1)}" y1="${y0-3}" x2="${X(si).toFixed(1)}" y2="${y1+3}" stroke="#C83E2B" stroke-width="1.6"/>` +
+    `<circle cx="${X(si).toFixed(1)}" cy="${Y(cVals[si]).toFixed(1)}" r="3.6" fill="#C48418" stroke="#FAF7F0"/>` +
+    `<circle cx="${X(si).toFixed(1)}" cy="${Y(aVals[si]).toFixed(1)}" r="4" fill="#C83E2B" stroke="#FAF7F0"/>`;
+}
+
+const cFlat = DATA.arms[ARMS[0]].frames.map(f => 100 * f.frac_flat);
+const aFlat = DATA.arms[ARMS[1]].frames.map(f => 100 * f.frac_flat);
+const cRms = DATA.arms[ARMS[0]].frames.map(f => f.rms_kappa);
+const aRms = DATA.arms[ARMS[1]].frames.map(f => f.rms_kappa);
 
 function draw(now) {
   if (playing) {
-    angY += 0.012;
+    angY += 0.01;
     if (now - lastStep > 1400) {
       slider.value = String((Number(slider.value) + 1) % nFrames);
       lastStep = now;
@@ -83,27 +157,80 @@ function draw(now) {
   }
   const si = Number(slider.value);
   const frRef = DATA.arms[ARMS[1]].frames[si];
-  document.getElementById("stageLabel").textContent = `${frRef.stage} (T=${frRef.T.toFixed(2)}, step=${frRef.step.toLocaleString()})`;
+  document.getElementById("stageLabel").textContent = `${frRef.stage} · T = ${frRef.T.toFixed(2)} · step ${frRef.step.toLocaleString()}`;
+  renderSpark("svgFlat", cFlat, aFlat, si, 0, 100, v => `${v.toFixed(0)}%`);
+  renderSpark("svgRms", cRms, aRms, si, 0, 0.36, v => v.toFixed(2));
+
   ARMS.forEach((ak, idx) => {
     const fr = DATA.arms[ak].frames[si];
     document.getElementById("meta" + idx).textContent =
-      `rms=${fr.rms_kappa.toFixed(3)} flat=${(100*fr.frac_flat).toFixed(0)}% <d>=${fr.mean_dist.toFixed(2)} c>2:${fr.sum_cong} ${fr.is_bipartite ? "BIP" : "non-bip"}`;
+      `Flat ${(100*fr.frac_flat).toFixed(0)}% · RMS κ ${fr.rms_kappa.toFixed(3)} · ⟨d⟩ ${fr.mean_dist.toFixed(2)} · ${fr.is_bipartite ? "Bipartite" : "Non-bipartite"}`;
     const cv = document.getElementById("cv" + idx);
     const ctx = cv.getContext("2d");
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    const pts = fr.positions.map(p => proj(p, cv.width / 2, cv.height / 2, 128));
-    const edges = fr.edges.map((e, ei) => [0.5 * (pts[e[0]][2] + pts[e[1]][2]), e[0], e[1], fr.edge_flat[ei]]);
-    edges.sort((a, b) => a[0] - b[0]);
-    for (const [, u, v, fl] of edges) {
-      ctx.strokeStyle = fl ? "#34d399" : "#475569";
-      ctx.lineWidth = fl ? 2.0 : 1.0;
+    const W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+
+    // Ground shadow ellipse
+    const sh = ctx.createRadialGradient(W/2, H*0.86, 12, W/2, H*0.86, W*0.26);
+    sh.addColorStop(0, "rgba(110,100,82,0.16)");
+    sh.addColorStop(1, "rgba(110,100,82,0)");
+    ctx.save(); ctx.translate(W/2, H*0.86); ctx.scale(1, 0.22);
+    ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(0, 0, W*0.26, 0, 7); ctx.fill(); ctx.restore();
+
+    const pts = fr.positions.map(p => proj(p, W/2, H*0.47, 250));
+    let zMin = Infinity, zMax = -Infinity;
+    for (const p of pts) { if (p[2] < zMin) zMin = p[2]; if (p[2] > zMax) zMax = p[2]; }
+    const zSpan = Math.max(0.01, zMax - zMin);
+
+    // Translucent 4-cycle surface plaquettes
+    const faces = QUADS[ak][si].map(([a, b, c, d, fl]) => {
+      const zm = 0.25 * (pts[a][2] + pts[b][2] + pts[c][2] + pts[d][2]);
+      const ux = pts[b][3]-pts[a][3], uy = pts[b][4]-pts[a][4], uz = pts[b][2]-pts[a][2];
+      const vx = pts[d][3]-pts[a][3], vy = pts[d][4]-pts[a][4], vz = pts[d][2]-pts[a][2];
+      const nx = uy*vz - uz*vy, ny = uz*vx - ux*vz, nz = ux*vy - uy*vx;
+      const lamb = Math.abs((-0.42*nx + 0.58*ny + 0.70*nz) / (Math.hypot(nx, ny, nz) + 1e-9));
+      return [zm, a, b, c, d, fl, lamb];
+    }).sort((p, q) => p[0] - q[0]);
+    for (const [zm, a, b, c, d, fl, lamb] of faces) {
+      const dt = (zm - zMin) / zSpan;
+      const alpha = (0.05 + 0.14 * lamb) * (0.45 + 0.65 * dt);
+      ctx.fillStyle = fl ? `rgba(27,77,137,${alpha.toFixed(3)})` : `rgba(196,132,24,${alpha.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.moveTo(pts[a][0], pts[a][1]); ctx.lineTo(pts[b][0], pts[b][1]);
+      ctx.lineTo(pts[c][0], pts[c][1]); ctx.lineTo(pts[d][0], pts[d][1]);
+      ctx.closePath(); ctx.fill();
+    }
+
+    // Depth-cued edges
+    const edges = fr.edges.map((e, ei) => [0.5*(pts[e[0]][2]+pts[e[1]][2]), e[0], e[1], fr.edge_flat[ei]]).sort((a,b) => a[0] - b[0]);
+    ctx.lineCap = "round";
+    for (const [zm, u, v, fl] of edges) {
+      const dt = (zm - zMin) / zSpan;
+      ctx.globalAlpha = fl ? (0.24 + 0.74 * dt) : (0.14 + 0.42 * dt);
+      ctx.strokeStyle = fl ? "#1B4D89" : "#9E9585";
+      ctx.lineWidth = fl ? (1.8 + 2.4 * dt) : (1.1 + 1.1 * dt);
       ctx.beginPath(); ctx.moveTo(pts[u][0], pts[u][1]); ctx.lineTo(pts[v][0], pts[v][1]); ctx.stroke();
     }
+    ctx.globalAlpha = 1;
+
+    // Volumetric 3D shaded nodes
     const order = pts.map((_, i) => i).sort((a, b) => pts[a][2] - pts[b][2]);
     for (const u of order) {
-      ctx.fillStyle = fr.spin0[u] > 0 ? "#38bdf8" : "#f472b6";
-      ctx.beginPath(); ctx.arc(pts[u][0], pts[u][1], 4.2, 0, 2 * Math.PI); ctx.fill();
+      const [px, py, pz] = pts[u];
+      const dt = (pz - zMin) / zSpan;
+      const r = 4.5 + 3.8 * dt;
+      const isPos = fr.spin0[u] > 0;
+      ctx.fillStyle = "#FAF7F0";
+      ctx.beginPath(); ctx.arc(px, py, r + 1.6, 0, 7); ctx.fill();
+      const grad = ctx.createRadialGradient(px - r*0.32, py - r*0.32, r*0.1, px, py, r);
+      grad.addColorStop(0, isPos ? "#74A9DF" : "#EE8B79");
+      grad.addColorStop(0.55, isPos ? "#1B4D89" : "#C83E2B");
+      grad.addColorStop(1, isPos ? "#12345E" : "#8F291C");
+      ctx.globalAlpha = 0.48 + 0.52 * dt;
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.fill();
     }
+    ctx.globalAlpha = 1;
   });
   requestAnimationFrame(draw);
 }
