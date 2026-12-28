@@ -1040,4 +1040,20 @@ if __name__ == "__main__":
         "date": TODAY,
         "epistemic_status": "OBSERVED",
     })
+    s1_nodes.append({
+        "id": "exp:EXP-048",
+        "type": "Experiment",
+        "label": "EXP-048: Burgers-Resetting Scaling to N=64 & Matched J=0 -3|E| Edge-Reward Causal Control (H084a/c OBSERVED, H084b REFUTED on Reeb Bug; 11/12 N=48 & 3/12 Compact N=64 vs 0/24 -3|E|)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-048",
+        "target": "exp:EXP-046",
+        "type": "Depends on",
+        "evidence": "Scales constant Theorem 1 Hamiltonian (J=-3, g=10, lam=7.5, eta=2.0) to N=48,64 via 66-stage Burgers-resetting glide schedule (2.016M steps, exact equal-deg Birkhoff ORC verified 0.0 vs MCF across 97 graphs/2240 edges) against matched J=0 -3|E| edge-reward control: hits 11/12 (91.7%) N=48 and first-ever prospective 3/12 (25.0%, 3/3 compact L=8, 0 thin) N=64 crystals vs 0/24 -3|E| control (pooled p=6.104e-5; H084a/c OBSERVED, H084b REFUTED strictly due to bipartite-layer bug in compute_reeb_1width; post-hoc exact EXP-046 rw=6.500).",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-048/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

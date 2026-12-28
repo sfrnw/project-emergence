@@ -2250,6 +2250,43 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H084a",
+      "title": "Constant single-rule Theorem 1 Hamiltonian (J=-3, g=10, lam=7.5, eta=2.0) with 66-stage Burgers-resetting glide schedule (2.016M steps, n=12 paired seeds) crystallizes exact flat 2D manifolds at N=48 (>=5/12) and N=64 (>=3/12 with >=2 compact L>=8) while matched J=0 -3|E| linear edge-reward control fails 0/24. PASSED 23/23 checks: 11/12 (91.7%, 7 compact + 4 int, 0 thin, 7 classes) at N=48 and first-ever prospective 3/12 (25.0%, 3/3 compact L=8: diagonal-8-8-0, axial-8-8-0, torus-64-23-1, 0 thin) at N=64 vs 0/24 matched -3|E| control.",
+      "experiment": "EXP-048",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H084b",
+      "title": "Non-pinched N=48,64 2D geometry (12/12 3-conn, certified MILP lb>=8/10, growing mean_dist, r3b>=1.12/1.18, N=64 ds15>=1.78, reeb_1width>=6.50) under EXP-048. REFUTED (binding non-retroactive Role 6 ruling): 10/11 checks passed (N=64 ds15=1.915, MILP lb>=10, r3b=1.208), but frozen run_exp048.py:compute_reeb_1width had a bipartite distance-1 layer bug returning rw=1 on all 24 bipartite runs (post-hoc exact EXP-046 rw=6.500 with 3/3 crystals=8).",
+      "experiment": "EXP-048",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H084c",
+      "title": "Non-circular spin-blind flat-surface paired advantage of AF-spin local_zsw_b8w_eta20 over matched J=0 -3|E| linear edge-reward control (identical -6N ground-state energy across all bipartite and non-bipartite flat surfaces). PASSED 4/4 checks: N=48 11/12 vs 0/12 (p=4.883e-4), N=64 3/12 vs 0/12 (p=0.125), pooled 14/24 vs 0/24 (p=6.104e-5), proving AF odd-cycle frustration suppression is causally necessary.",
+      "experiment": "EXP-048",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

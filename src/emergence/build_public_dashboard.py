@@ -754,7 +754,7 @@ def build_dashboard() -> Path:
         <span class="mnum">1.</span> <strong>Why only {count}?</strong> Independent cross-model audits actively downgrade overclaimed results. In <a href="{GH}/blob/main/reports/negative_results/cross_model_audit_astra_week1.md" target="_blank">Week 1 Audit #1</a>, a rival model cut our score from 19 to 10 after catching hidden shortcuts.
       </div>
       <div class="mnote" id="mn2">
-        <span class="mnum">2.</span> <strong>Latest milestone (EXP-046 · SPACE 3/4):</strong> The single local rule crystallized <strong>8/12 (66.7%) at N = 36</strong> and <strong>7/12 (58.3%) at N = 48</strong> (including 3 compact L=8 surfaces, 0/15 thin) vs <strong>0/24</strong> spin-blind nulls (p = 3.05×10⁻⁵). Role 6 promoted Space from 2/4 to <strong>3/4</strong> (<a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp046.md" target="_blank">audit</a>).
+        <span class="mnum">2.</span> <strong>Latest milestone (EXP-046 → EXP-048 · SPACE 3/4):</strong> Our single local rule earned <strong>Space 3/4</strong> in EXP-046 (8/12 N=36 &amp; 7/12 N=48 vs 0/24 null) and scaled in <strong>EXP-048</strong> to <strong>11/12 (91.7%) at N = 48</strong> and our <strong>first prospective 3/12 compact L = 8 surfaces at N = 64</strong> vs <strong>0/24</strong> matched <code>−3|E|</code> edge-reward controls (p = 6.10×10⁻⁵; <a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp048.md" target="_blank">audit</a>).
       </div>
     </aside>
   </div>
@@ -935,14 +935,15 @@ def build_dashboard() -> Path:
     </article>
 
     <article class="plate-item">
-      <a href="{GH}/blob/main/assets/exp046-8wave-local-zswitch.gif" target="_blank" style="border:none">
-        <img src="{RAW}/assets/exp046-8wave-local-zswitch.gif" onerror="this.onerror=null;this.src='../assets/exp046-8wave-local-zswitch.gif'" alt="Eight-wave local z-switch annealing crystallizing compact N=48 flat surfaces in EXP-046" loading="lazy" />
+      <a href="{GH}/blob/main/assets/exp048-n64-burgers-scaling.gif" target="_blank" style="border:none">
+        <img src="{RAW}/assets/exp048-n64-burgers-scaling.gif" onerror="this.onerror=null;this.src='../assets/exp048-n64-burgers-scaling.gif'" alt="Single-rule Burgers-resetting annealing scaling to N=64 vs matched -3|E| control in EXP-048" loading="lazy" />
       </a>
-      <h4>Plate C · Eight warm waves &amp; local moves break N = 48 (EXP-046 · SPACE 3/4)</h4>
-      <p>Exact-symmetric local z-bridged swaps plus eight damped warm waves crystallize <strong>8/12 N = 36</strong> and <strong>7/12 N = 48</strong> exact flat T²/K² surfaces (3 compact L = 8, 0/15 thin) vs <strong>0/24</strong> spin-blind nulls.</p>
+      <h4>Plate C · Scaling to N = 64 &amp; refuting the −3|E| edge-reward confound (EXP-048)</h4>
+      <p>The same constant single rule crystallizes <strong>11/12 (91.7%) at N = 48</strong> and our <strong>first prospective 3/12 compact L = 8 surfaces at N = 64</strong> (0/14 thin) vs <strong>0/24</strong> when spins are replaced by an exact matched <code>−3|E|</code> edge reward (p = 6.10×10⁻⁵).</p>
       <div class="source-links">
-        <a href="{GH}/blob/main/reports/daily/2026-12-28_exp046_technical.md" target="_blank">EXP-046 Report ↗</a>
-        <a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp046.md" target="_blank">Role 6 Audit (3/4) ↗</a>
+        <a href="{GH}/blob/main/reports/daily/2026-12-28_exp048_technical.md" target="_blank">EXP-048 Report ↗</a>
+        <a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp048.md" target="_blank">Role 6 Audit ↗</a>
+        <a href="{GH}/blob/main/reports/daily/2026-12-28_exp046_technical.md" target="_blank">EXP-046 (SPACE 3/4) ↗</a>
       </div>
     </article>
 
