@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-28T18:39:56.356460+00:00",
-  "node_count": 391,
-  "edge_count": 238,
+  "generated_utc": "2026-12-28T19:34:52.024000+00:00",
+  "node_count": 396,
+  "edge_count": 243,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2099,6 +2099,24 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H088a",
+      "type": "Hypothesis",
+      "label": "H088a: Exact T->0 Boltzmann equilibrium topological fission under Theorem 18 (EGF over complete bipartite flat-surface census N=18..120): P_eq(conn)=100% at N<=32, 85.34% at N=48, 62.14% at N=64, crossing below 50% at N=96 (36.08%) and 24.50% at N=120; universal a_N <= (5/2) sigma_1(N)/N bound and diagonal-6-q-0 |Aut|=24 hold across all sizes. PASSED 6/6 checks; Theorem 18 independently audited and certified [DERIVED] (proved_theorems: 17 -> 18).",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H088b",
+      "type": "Hypothesis",
+      "label": "H088b: Unconstrained-topology R=12 Parallel Tempering (T in [0.28, 1.35], zero connectivity guards, all-1024-graph N=5 PT Boltzmann verified) spontaneously fuses balanced two-lobe ER starts (G_{N/2} U G_{N/2}) into a single 4-connected 2D sheet in 12/12 runs (cold_conn=1.000, t052_conn=1.000, round_trips=4.0/5.5), converges with pt_from_er, crystallizes 9/12 combined N=48 flat surfaces (5/6 ER + 4/6 two-lobe), and clears N=64 MILP lb>=10 & anti-1D geometry (d_s_loc_15=1.827, rw=5.67). PASSED 14/14 checks.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H088c",
+      "type": "Hypothesis",
+      "label": "H088c: First-order crystal-fluid two-universe hysteresis on the identical unconstrained R=12 PT ladder: starting from two disjoint exact flat tori (T_{N/2} U T_{N/2}, init_gap=0.0) stays locked in 2 components in 12/12 runs (cold_conn=0.000, gap=0.000) with round trips collapsing 12x at N=48 (0.33 vs 4.0) and to 0.0 at N=64 (0.0 vs 5.5); exact paired sign test vs pt_from_two_lobe_er 12/12 (p=2.441e-4 < 0.001). PASSED 9/9 checks; 36/36 + EGF verified max_raw_diff=0.0, 2/2 bit-exact replays.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2528,6 +2546,18 @@
       "id": "cex:free_topology_connected_sum_dumbbell",
       "type": "Counterexample",
       "label": "Unconstrained-Topology N=64 Connected-Sum Dumbbell Traps (30+34 4-Edge Collar & 28+36 6-Edge Collar With 90-100% Defects On Collar)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "eq:unconstrained_flat_surface_fission_theorem",
+      "type": "Equation",
+      "label": "Theorem 18: Asymptotic Equilibrium Topological Fission of Unconstrained Flat 2-Manifolds (P_eq(conn) -> 0 as exp(-Omega(sqrt(N))); Sub-Extensive Component-Penalty Cure)",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "exp:EXP-052",
+      "type": "Experiment",
+      "label": "EXP-052: Unconstrained-Topology PT Macro-Fusion, Two-Universe Hysteresis & Theorem 18 Equilibrium Fission (3/3 Gates PASS: H088a/b/c OBSERVED)",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -4921,6 +4951,56 @@
       "evidence": "EXP-050 pre-registered gate H086c outcome independently verified on 48/48 graphs (max_raw_diff=0.0) and audited.",
       "confidence": 1.0,
       "source_ref": "results/EXP-050/summary.json",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "eq:unconstrained_flat_surface_fission_theorem",
+      "target": "exp:EXP-052",
+      "type": "Supports",
+      "evidence": "Proves universal single-component upper bound a_N <= (5/2) sigma_1(N)/N, explicit exp(sqrt(N)/(3 sqrt(2))) multi-component growth via diagonal-6-q-0 (|Aut|=24), asymptotic fission P_eq(conn)->0 (crossing <50% at N=96: 36.08%, N=120: 24.50%), and sub-extensive cure beta*alpha(N) >= ln N + 2 ln(1+ln N) + omega(1); independently audited & certified [DERIVED] (proved_theorems=18).",
+      "confidence": 1.0,
+      "source_ref": "mathematics/proofs/unconstrained_flat_surface_fission_theorem.md",
+      "date": "2026-12-28",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "exp:EXP-052",
+      "target": "exp:EXP-050",
+      "type": "Depends on",
+      "evidence": "Unconstrained R=12 PT (T in [0.28, 1.35], zero connectivity guards, all-1024-graph N=5 PT Boltzmann verified) fuses 12/12 balanced two-lobe ER starts (9/12 combined N=48 flat crystals) while exact two-tori starts lock 12/12 in 2 components (paired p=2.441e-4, round trips 0.33/0.0 vs 4.0/5.5); 36/36 + EGF verified max_raw_diff=0.0, 2/2 bit-exact replays.",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-052/SPECIFICATION.md",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-052",
+      "target": "hyp:H088a",
+      "type": "Supports",
+      "evidence": "EXP-052 pre-registered gate H088a PASSED and independently audited (36/36 + EGF max_raw_diff=0.0, 2/2 bit-exact replays).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-052/summary.json",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-052",
+      "target": "hyp:H088b",
+      "type": "Supports",
+      "evidence": "EXP-052 pre-registered gate H088b PASSED and independently audited (36/36 + EGF max_raw_diff=0.0, 2/2 bit-exact replays).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-052/summary.json",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-052",
+      "target": "hyp:H088c",
+      "type": "Supports",
+      "evidence": "EXP-052 pre-registered gate H088c PASSED and independently audited (36/36 + EGF max_raw_diff=0.0, 2/2 bit-exact replays).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-052/summary.json",
       "date": "2026-12-28",
       "epistemic_status": "OBSERVED"
     }

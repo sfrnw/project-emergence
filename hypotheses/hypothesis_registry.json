@@ -2324,6 +2324,45 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H088a",
+      "title": "Exact T->0 Boltzmann equilibrium topological fission under Theorem 18 (EGF over complete bipartite flat-surface census N=18..120): P_eq(conn)=100% at N<=32, 85.34% at N=48, 62.14% at N=64, crossing below 50% at N=96 (36.08%) and 24.50% at N=120; universal a_N <= (5/2) sigma_1(N)/N bound and diagonal-6-q-0 |Aut|=24 hold across all sizes. PASSED 6/6 checks; Theorem 18 independently audited and certified [DERIVED] (proved_theorems: 17 -> 18).",
+      "experiment": "EXP-052",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H088b",
+      "title": "Unconstrained-topology R=12 Parallel Tempering (T in [0.28, 1.35], zero connectivity guards, all-1024-graph N=5 PT Boltzmann verified) spontaneously fuses balanced two-lobe ER starts (G_{N/2} U G_{N/2}) into a single 4-connected 2D sheet in 12/12 runs (cold_conn=1.000, t052_conn=1.000, round_trips=4.0/5.5), converges with pt_from_er, crystallizes 9/12 combined N=48 flat surfaces (5/6 ER + 4/6 two-lobe), and clears N=64 MILP lb>=10 & anti-1D geometry (d_s_loc_15=1.827, rw=5.67). PASSED 14/14 checks.",
+      "experiment": "EXP-052",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H088c",
+      "title": "First-order crystal-fluid two-universe hysteresis on the identical unconstrained R=12 PT ladder: starting from two disjoint exact flat tori (T_{N/2} U T_{N/2}, init_gap=0.0) stays locked in 2 components in 12/12 runs (cold_conn=0.000, gap=0.000) with round trips collapsing 12x at N=48 (0.33 vs 4.0) and to 0.0 at N=64 (0.0 vs 5.5); exact paired sign test vs pt_from_two_lobe_er 12/12 (p=2.441e-4 < 0.001). PASSED 9/9 checks; 36/36 + EGF verified max_raw_diff=0.0, 2/2 bit-exact replays.",
+      "experiment": "EXP-052",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

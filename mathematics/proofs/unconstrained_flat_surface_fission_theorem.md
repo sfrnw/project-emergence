@@ -1,7 +1,8 @@
 # Theorem 18: Asymptotic Equilibrium Topological Fission of Unconstrained Flat 2-Manifolds Under Extensive Local Hamiltonians
 
-**Status**: `PROPOSED (PENDING INDEPENDENT SKEPTICAL AUDIT)`  
+**Status**: `DERIVED (CERTIFIED — Role 6 Audited 2026-12-28)`  
 **Date**: 2026-12-28  
+**Audit**: [adversarial_review_exp052.md](../../reports/negative_results/adversarial_review_exp052.md)  
 **Related Proofs**: [Theorem 1 (`cn2_ricci_flat_surface_theorem.md`)](cn2_ricci_flat_surface_theorem.md), [Theorem 14 (`research/astra/A01/REPORT.md`)](../../research/astra/A01/REPORT.md), [Theorem 17 (`flat_sheets_need_growing_beta.md`)](flat_sheets_need_growing_beta.md)  
 **Companion Experiment**: [EXP-052](../../experiments/EXP-052/SPECIFICATION.md)
 
@@ -37,9 +38,9 @@ $$P_{\mathrm{eq}}\big(\text{connected} \mid H = -cN\big) := \frac{a_N}{z_N}.$$
 3. **(Universal asymptotic topological fission)** Along every even integer $N \to \infty$,
    $$P_{\mathrm{eq}}\big(\text{connected} \mid H = -cN\big) = \frac{a_N}{z_N} = O\!\Big((1 + \ln N)\,e^{-\sqrt{N}/(3\sqrt{2}) + O(\ln N)}\Big) \;\longrightarrow\; 0.$$
    In particular, no purely local additive Hamiltonian satisfying (1)–(2) can select a single connected flat 2-manifold in $T \to 0$ Boltzmann equilibrium as $N \to \infty$; exact equilibrium shatters into a disconnected multi-component gas.
-4. **(Proposition — Sub-extensive topological selection cure)** Suppose a non-additive component-count penalty $+\alpha(N)\,(c(G) - 1)$ is added to $H(S, G)$, where $c(G)$ is the number of connected components of $G$. Writing $\varepsilon_N := e^{-\beta \alpha(N)}$ for the fugacity per extra component, whenever $N \ge 18$ is even with $a_N \ge c_{\min} > 0$ (e.g., all multiples of $6$ where $a_N \ge 1/12$), any schedule satisfying
+4. **(Proposition — Sub-extensive topological selection cure)** Suppose a non-additive component-count penalty $+\alpha(N)\,(c(G) - 1)$ is added to the unperturbed Hamiltonian $H_0(S, G)$, yielding $H_\alpha(S, G) = H_0(S, G) + \alpha(N)(c(G) - 1)$, where $c(G)$ is the number of connected components of $G$. Writing $\varepsilon_N := e^{-\beta \alpha(N)}$ for the fugacity per extra component, whenever $N \ge 18$ is even with $a_N \ge c_{\min} > 0$ (e.g., all multiples of $6$ where $a_N \ge 1/12$), any schedule satisfying
    $$\beta\,\alpha(N) \ge \ln N + 2\ln(1 + \ln N) + \omega(1)$$
-   forces $P_{\mathrm{eq},\alpha}(\text{connected} \mid H = -cN) \to 1$ as $N \to \infty$.
+   forces $P_{\mathrm{eq},\alpha}(\text{connected} \mid H_0 = -cN) \to 1$ as $N \to \infty$.
 
 ---
 
@@ -58,7 +59,7 @@ Thus $\langle \mathbb{Z}^2/\Gamma, \iota \rangle \le \mathrm{Aut}(G)$ has order 
 $$m_1^{\mathrm{torus}}(N) := \sum_{\text{torus } [G] \in \mathcal{S}_N^{\mathrm{bip}}} \frac{1}{|\mathrm{Aut}(G)|} \le \frac{\sigma_1(N)}{2N} = \frac{1}{2}\sum_{d \mid N} \frac{1}{d}.$$
 
 ### Case 1B: Non-orientable quotients (Flat Klein Bottles)
-Here $\Gamma$ contains a glide reflection $\gamma$ with $\gamma^2 \in \Lambda := \Gamma \cap \mathbb{Z}^2$, and $[\Gamma : \Lambda] = 2$ with $|\mathbb{Z}^2 / \Lambda| = 2N$. Up to conjugation in $D_4 = \mathrm{Aut}(\mathbb{Z}^2, 0)$ (which preserves graph isomorphism), the reflection axis of $\gamma$ is either axial (along a coordinate axis) or diagonal (along $y = x$):
+Here $\Gamma$ contains a glide reflection $\gamma$ with $\gamma^2 \in \Lambda := \Gamma \cap \mathbb{Z}^2$, and $[\Gamma : \Lambda] = 2$ with $|\mathbb{Z}^2 / \Lambda| = 2N$. Up to conjugation in $D_4 = \mathrm{Aut}(\mathbb{Z}^2, 0)$ (which preserves graph isomorphism), the reflection axis of $\gamma$ is either axial (along a coordinate axis) or diagonal (along $y = x$). Note that a centered-rectangular (rhombic) translation lattice $\Lambda$ cannot arise in a torsion-free Bieberbach quotient: if $(a, b) \in \Lambda$ with $a$ an odd multiple of $p$ (axial) or $u$-shift an odd multiple of $p$ (diagonal), composing the glide with that translation produces a pure reflection fixing a line (or swapping adjacent edges), violating free action on $\mathbb{Z}^2$ / $4$-regularity. Hence $\Lambda$ is strictly rectangular in the reflection-adapted coordinates:
 
 1. **Axial Klein bottles `axial(p, q, k)`**: $\Lambda = \langle (2p, 0), (0, q) \rangle$, $\gamma(x, y) = (x + p, -y + k)$ with $pq = N$ and $k \in \{0, 1\}$ (at most $2$ classes per divisor $p \mid N$).
    - The $2p$ horizontal translations $T_s(x, y) = (x + s, y)$ ($0 \le s < 2p$) satisfy $T_s \gamma = \gamma T_s$ and preserve $\Lambda$, descending to $2p$ distinct graph automorphisms: if $T_s(x, y) \equiv (x, y) \pmod\Gamma$ for all $(x, y)$, then either $(s, 0) \in \Lambda$ (forcing $2p \mid s$) or $(s - p, 2y - k) \in \Lambda$ for all $y$ (impossible since $q \ge 3$ on any simple graph of degree $4$, as $(0, q) \in \Lambda$ with $q \le 2$ creates loops or parallel edges).
@@ -67,7 +68,7 @@ Here $\Gamma$ contains a glide reflection $\gamma$ with $\gamma^2 \in \Lambda :=
 2. **Diagonal Klein bottles `diagonal(p, q, 0)`**: $\Lambda = \langle (p, p), (q, -q) \rangle$, $\gamma(x, y) = (y + p, x)$ with $pq = N$ (unique representative up to origin shift $(j, -j)$ and $D_4$ conjugacy; $1$ class per even divisor $p \mid N$).
    Switch to parity-locked diagonal coordinates $u = x + y$, $v = x - y$ (with $u \equiv v \pmod 2$). Neighbors of $(u, v)$ in $\mathbb{Z}^2$ are $(u \pm 1, v \pm 1)$, so every affine map $\phi_{\epsilon_1, \epsilon_2, c_1, c_2}(u, v) = (\epsilon_1 u + c_1, \epsilon_2 v + c_2)$ with $\epsilon_1, \epsilon_2 \in \{+1, -1\}$ and $c_1 \equiv c_2 \pmod 2$ is an isometry of $\mathbb{Z}^2$. In $(u, v)$ coordinates:
    $$\Lambda = \langle (2p, 0),\, (0, 2q) \rangle, \qquad \gamma(u, v) = (u + p, -v + p),$$
-   and bipartiteness forces $p$ to be even (since $\gamma(0, 0) = (p, 0)$ must preserve $u \bmod 2$). Conjugating $\gamma$ by $\phi_{\epsilon_1, \epsilon_2, c_1, c_2}$ gives
+   and bipartiteness forces $p$ to be even (since $\gamma(0, 0) = (p, 0)$ in $(x, y)$ coordinates, i.e., $(p, p)$ in $(u, v)$ coordinates, must preserve $u \bmod 2$). Conjugating $\gamma$ by $\phi_{\epsilon_1, \epsilon_2, c_1, c_2}$ gives
    $$\phi\big(\gamma(u, v)\big) = \big((\epsilon_1 u + c_1) + \epsilon_1 p,\; -(\epsilon_2 v + c_2) + 2c_2 + \epsilon_2 p\big),$$
    which equals $\gamma^{\epsilon_1}(\phi(u, v)) \pmod{\Lambda}$ if and only if
    $$2c_2 + (\epsilon_2 - 1)p \equiv 0 \pmod{2q}.$$
@@ -118,8 +119,8 @@ Then $N - r_0 = 6M$ with $M \ge 48$. Writing $F(x) = \sum_{k \ge 18} a_k x^k$, w
 $$\exp(F(x)) = \exp(a_{r_0} x^{r_0}) \exp\!\big(F(x) - a_{r_0} x^{r_0}\big) \ge a_{r_0} x^{r_0} \exp\!\big(F(x) - a_{r_0} x^{r_0}\big)$$
 coefficient-wise (since every $a_k \ge 0$), and because $r_0 \in \{20, 22\}$ is not divisible by $6$, $F(x) - a_{r_0} x^{r_0}$ still retains all terms $\sum_{q \ge 3} a_{6q} x^{6q} \ge c_0 \sum_{q \ge 3} x^{6q}$. Hence for every even $N \ge 310$ (including $r_0 = 0$, where $1 > 1/40$), we obtain rigorously:
 $$z_N \ge \frac{1}{40}\, \frac{e^{-9/2}}{N/6}\, \exp\!\left(\frac{\sqrt{N - 22}}{3\sqrt{2}}\right).$$
-Combining this with Part 1 ($a_N \le \frac{5}{2}(1 + \ln N)$) immediately gives Part 3:
-$$P_{\mathrm{eq}}\big(\text{connected} \mid H = -cN\big) = \frac{a_N}{z_N} \le 100\,e^{9/2}\, N(1 + \ln N)\,\exp\!\left(-\frac{\sqrt{N - 22}}{3\sqrt{2}}\right) \;\xrightarrow{\;N \to \infty\;}\; 0. \qquad \square$$
+Combining this with Part 1 ($a_N \le \frac{5}{2}(1 + \ln N)$) immediately gives Part 3 (for every even $N \ge 310$; and for $36 \le N \le 308$ even, $z_N \ge \min(a_{18}, a_{20}, a_{22}) > 0$ via the same $r_0 \in \{0, 20, 22\}$ decomposition, establishing Part 2 for all even $N \ge 36$ up to an explicit finite constant $\kappa_0 > 0$):
+$$P_{\mathrm{eq}}\big(\text{connected} \mid H = -cN\big) = \frac{a_N}{z_N} \le \frac{50}{3}\,e^{9/2}\, N(1 + \ln N)\,\exp\!\left(-\frac{\sqrt{N - 22}}{3\sqrt{2}}\right) \;\xrightarrow{\;N \to \infty\;}\; 0. \qquad \square$$
 
 ---
 

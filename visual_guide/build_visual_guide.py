@@ -171,10 +171,12 @@ def _make_cover() -> plt.Figure:
         linespacing=1.42,
         fontfamily="sans-serif",
     )
+    prog_cov = json.loads((ROOT / "assets" / "progress.json").read_text(encoding="utf-8"))
+    st_cov = prog_cov["stats"]
     fig.text(
         0.055,
         0.28,
-        "Audited evidence ledger: 14 / 28 checks\n17 certified theorems · 66 skeptical audits\nEvery plate built directly from archived data",
+        f"Audited evidence ledger: 14 / 28 checks\n{st_cov['proved_theorems']} certified theorems · {st_cov['role6_audits']} skeptical audits\nEvery plate built directly from archived data",
         fontsize=9.6,
         color=MUTED,
         linespacing=1.55,
@@ -795,7 +797,7 @@ def _make_plate8() -> plt.Figure:
     ax1.set_xlabel("Audited Evidence Checks (max 4 per stage)", fontfamily="sans-serif", fontsize=9.0)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
-    ax1.set_title("Audited 7-stage ledger (14/28 total · 17 proofs)", fontsize=10.2, weight="bold", loc="left")
+    ax1.set_title(f"Audited 7-stage ledger (14/28 total · {prog['stats']['proved_theorems']} proofs)", fontsize=10.2, weight="bold", loc="left")
 
     # Right card: 4 open obstructions standing between 14/28 and REALITY
     ax2 = fig.add_axes([0.60, 0.22, 0.34, 0.50])
@@ -806,7 +808,7 @@ def _make_plate8() -> plt.Figure:
         sp.set_edgecolor(RULE)
     ax2.text(0.07, 0.89, "FOUR OPEN OBSTRUCTIONS", fontsize=9.0, fontfamily="monospace", color=VERMILION, weight="bold")
     items = [
-        ("1. Equilibrium vs annealing", "Free-topology parallel tempering to escape\nN=64 connected-sum necks & test macro fusion."),
+        ("1. Equilibrium fission (Thm 18)", "Exact T->0 equilibrium splits at N>=96;\nfirst-order barrier locks two-tori (EXP-052)."),
         ("2. Removing the valence prior", "Can bounded degree-4 emerge dynamically\nwithout an explicit (d_i - 4)^2 penalty?"),
         ("3. Strictly local dynamics", "Eliminating global 2-switches and cluster\nflips while still escaping |M| != 0 locks."),
         ("4. Unified REALITY (0/4)", "Co-evolving space, arrow of time, and lasting\nparticles inside one coordinate-free rule."),

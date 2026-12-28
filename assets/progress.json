@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 59,
-    "experiments": 89,
-    "tests_passed": 378,
+    "sessions": 60,
+    "experiments": 90,
+    "tests_passed": 382,
     "verified_papers": 46,
     "refuted_hypotheses": 81,
-    "proved_theorems": 17,
-    "role6_audits": 66,
-    "kg_nodes": 391
+    "proved_theorems": 18,
+    "role6_audits": 67,
+    "kg_nodes": 396
   },
   "checks": [
     {
@@ -59,16 +59,16 @@
       "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure coordinate-free rules.",
       "level": 3,
       "verdict": "NON-CIRCULAR",
-      "plain_note": "Single rule crystallized N=36, 48 & compact N=64 even with zero connectivity guard (vs 0/48 ctrl)",
-      "note": "EXP-046 (SPACE 2/4->3/4) crystallized 8/12 N=36 & 7/12 N=48; EXP-048 scaled to 11/12 N=48 & 3/12 compact N=64 vs 0/24 -3|E| ctrl; EXP-050 removed hard global connectivity completely (24/24 self-connected from 15/24 disconnected starts, 9/12 N=48 & 2/12 compact N=64 vs 0/24 ctrl, p=4.88e-4; H086c OBSERVED, H086a/b REFUTED on N=64 2/12 yield & two connected-sum necks).",
-      "plain_caveat": "Holds at N=36, 48 & 64 even without a connectivity guard (3/4); SPACE 4/4 reserves equilibrium vs finite-time annealing (escaping N=64 connected-sum necks), removing the soft valence prior, asymptotic thin-family mass, and independent cross-model audit.",
+      "plain_note": "Single rule crystallizes N=36..64 without connectivity guard; Thm 18 proves T->0 fission at N>=96",
+      "note": "EXP-046 (SPACE 2/4->3/4) & EXP-048 scaled to 11/12 N=48 & 3/12 compact N=64 vs 0/24 -3|E| ctrl; EXP-050 removed hard global connectivity (24/24 self-connected, 9/12 N=48 & 2/12 compact N=64, p=4.88e-4); EXP-052 (3/3 PASS) + certified Theorem 18 proved unconstrained PT fuses 12/12 two-lobe ER starts (9/12 N=48 crystals) while exact two-tori lock 12/12 via first-order hysteresis (p=2.44e-4) and exact T->0 equilibrium shatters above N=96 (36.1% connected).",
+      "plain_caveat": "Holds at N=36, 48 & 64 without a connectivity guard (3/4); SPACE 4/4 reserves curing Theorem 18 equilibrium fission at large N, escaping N=64 connected-sum necks, removing the soft valence prior, thin-family mass, and independent cross-model audit.",
       "key_links": [
+        { "label": "EXP-052 & Theorem 18", "path": "reports/daily/2026-12-28_exp052_technical.md" },
         { "label": "EXP-050 (free topology)", "path": "reports/daily/2026-12-28_exp050_technical.md" },
         { "label": "EXP-048 (N=64 & -3|E|)", "path": "reports/daily/2026-12-28_exp048_technical.md" },
-        { "label": "EXP-046 (SPACE 3/4)", "path": "reports/daily/2026-12-28_exp046_technical.md" },
         { "label": "Flat surface census", "path": "research/astra/A01/REPORT.md" }
       ],
-      "status": "EXP-046 (H083a-c OBSERVED, SPACE 2/4 -> 3/4) passed 3/3 gates with 8/12 N=36 & 7/12 N=48 exact flat surfaces vs 0/24 null. EXP-048 (H084a/c OBSERVED, H084b REFUTED on Reeb bug) scaled to 11/12 N=48 & 3/12 compact L=8 N=64 vs 0/24 matched -3|E| control (p=6.104e-5). EXP-050 (H086c OBSERVED, H086a/b REFUTED on N=64 yield 2/12<3/12 & two connected-sum 30+34/28+36 dumbbell necks; 48/48 verified max_raw_diff=0.0, 4/4 bit-exact replays) eliminated hard global connectivity completely (0 Tarjan/BFS checks, all-1024-graph N=5 Boltzmann verified): 24/24 self-connected from 15/24 disconnected starts, 24/24 exact deg=4, 9/12 N=48 & 2/12 compact L=8 N=64 (exact Reeb rw=6.00/6.33) vs 0/24 ctrl (pooled p=4.883e-4). SPACE stays 3/4 (14/28)."
+      "status": "EXP-046 (H083a-c OBSERVED, SPACE 2/4 -> 3/4) passed 3/3 gates with 8/12 N=36 & 7/12 N=48 exact flat surfaces vs 0/24 null. EXP-048 (H084a/c OBSERVED, H084b REFUTED on Reeb bug) scaled to 11/12 N=48 & 3/12 compact L=8 N=64 vs 0/24 matched -3|E| control (p=6.104e-5). EXP-050 (H086c OBSERVED, H086a/b REFUTED on N=64 yield 2/12<3/12 & connected-sum necks) eliminated hard global connectivity completely (24/24 self-connected, 9/12 N=48 & 2/12 compact L=8 N=64 vs 0/24 ctrl, p=4.883e-4). EXP-052 (H088a-c OBSERVED, 3/3 PASS; 36/36 + EGF max_raw_diff=0.0, 2/2 bit-exact replays) + certified Theorem #18 (proved_theorems=18) proved exact T->0 equilibrium flips to majority disconnected at N=96 (36.08%) and vanishes as exp(-Omega(sqrt(N))), while unconstrained R=12 PT fuses 12/12 two-lobe ER starts (9/12 combined N=48 crystals) yet locks 12/12 exact two-tori starts by a first-order crystal-fluid barrier (paired p=2.441e-4, round trips 0.33/0.0 vs 4.0/5.5). SPACE stays 3/4 (14/28)."
     },
     {
       "name": "LOCALITY",

@@ -12,8 +12,8 @@
   <a href="https://sfrnw.github.io/project-emergence/"><b>🌐 Live Interactive 3D Dashboard</b></a> ·
   <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf"><b>📘 Visual Guide (8 Plates PDF)</b></a> ·
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
-  <a href="mathematics/proofs/"><b>📐 17 Certified Proofs</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 66 AI Skeptic Audits</b></a> ·
+  <a href="mathematics/proofs/"><b>📐 18 Certified Proofs</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 67 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
@@ -113,7 +113,7 @@ Follow the project in eight self-contained plates: distance from bits (Plate 1),
 | Stage | Checks | What We Found (Plain English) | Key Proof / Audit |
 |---|:---:|---|---|
 | **METRIC**<br><sub>Distance from bits</sub> | **3/4** | Proved distance lemma for fair bits; multi-lag null fix cut noisy false alarms from 30/30 to 0/30. | [Fair-bit lemma](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md) · [EXP-001f report](reports/daily/2026-12-24_session19_technical.md) |
-| **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | EXP-046 (SPACE 2/4->3/4) crystallized 8/12 N=36 & 7/12 N=48; EXP-048 scaled to 11/12 N=48 & 3/12 compact N=64 vs 0/24 -3|E| ctrl; EXP-050 removed hard global connectivity completely (24/24 self-connected from 15/24 disconnected starts, 9/12 N=48 & 2/12 compact N=64 vs 0/24 ctrl, p=4.88e-4; H086c OBSERVED, H086a/b REFUTED on N=64 2/12 yield & two connected-sum necks). | [EXP-050 (free topology)](reports/daily/2026-12-28_exp050_technical.md) · [EXP-048 (N=64 & -3|E|)](reports/daily/2026-12-28_exp048_technical.md) |
+| **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | EXP-046 (SPACE 2/4->3/4) & EXP-048 scaled to 11/12 N=48 & 3/12 compact N=64 vs 0/24 -3|E| ctrl; EXP-050 removed hard global connectivity (24/24 self-connected, 9/12 N=48 & 2/12 compact N=64, p=4.88e-4); EXP-052 (3/3 PASS) + certified Theorem 18 proved unconstrained PT fuses 12/12 two-lobe ER starts (9/12 N=48 crystals) while exact two-tori lock 12/12 via first-order hysteresis (p=2.44e-4) and exact T->0 equilibrium shatters above N=96 (36.1% connected). | [EXP-052 & Theorem 18](reports/daily/2026-12-28_exp052_technical.md) · [EXP-050 (free topology)](reports/daily/2026-12-28_exp050_technical.md) |
 | **LOCALITY**<br><sub>Self-wiring space</sub> | **2/4** | From noisy all-to-all links a stable connected network forms in 22/22 runs, but distances match a shuffled random web. | [EXP-008v report](reports/daily/2026-12-24_session33_technical.md) · [Ricci dilemma audit](reports/verification/README.md) |
 | **TIME**<br><sub>Arrow of time</sub> | **2/4** | Reversible rules with broken line-momentum symmetries separate 1-bit rewind chaos 12x-21x cleanly (10/10 gates; capped on fixed grids). | [EXP-020c report](reports/daily/2026-12-27_exp020c_technical.md) · [Line-invariant proof](mathematics/proofs/margolus_gas_line_invariants.md) |
 | **OBJECTS**<br><sub>Lasting particles</sub> | **2/4** | Two independent detectors agreed on all 900 collision tests: Critters kept a glider pair in 5/9 classes, Conway's Life in 0/71. | [EXP-007l report](reports/daily/2026-12-24_session23_technical.md) · [Role 6 replay](reports/negative_results/adversarial_review_session23.md) |

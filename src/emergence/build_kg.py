@@ -1163,4 +1163,47 @@ if __name__ == "__main__":
             "date": TODAY,
             "epistemic_status": "OBSERVED",
         })
+    s1_nodes.append({
+        "id": "eq:unconstrained_flat_surface_fission_theorem",
+        "type": "Equation",
+        "label": "Theorem 18: Asymptotic Equilibrium Topological Fission of Unconstrained Flat 2-Manifolds (P_eq(conn) -> 0 as exp(-Omega(sqrt(N))); Sub-Extensive Component-Penalty Cure)",
+        "epistemic_status": "DERIVED",
+    })
+    s1_nodes.append({
+        "id": "exp:EXP-052",
+        "type": "Experiment",
+        "label": "EXP-052: Unconstrained-Topology PT Macro-Fusion, Two-Universe Hysteresis & Theorem 18 Equilibrium Fission (3/3 Gates PASS: H088a/b/c OBSERVED)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "eq:unconstrained_flat_surface_fission_theorem",
+        "target": "exp:EXP-052",
+        "type": "Supports",
+        "evidence": "Proves universal single-component upper bound a_N <= (5/2) sigma_1(N)/N, explicit exp(sqrt(N)/(3 sqrt(2))) multi-component growth via diagonal-6-q-0 (|Aut|=24), asymptotic fission P_eq(conn)->0 (crossing <50% at N=96: 36.08%, N=120: 24.50%), and sub-extensive cure beta*alpha(N) >= ln N + 2 ln(1+ln N) + omega(1); independently audited & certified [DERIVED] (proved_theorems=18).",
+        "confidence": 1.0,
+        "source_ref": "mathematics/proofs/unconstrained_flat_surface_fission_theorem.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-052",
+        "target": "exp:EXP-050",
+        "type": "Depends on",
+        "evidence": "Unconstrained R=12 PT (T in [0.28, 1.35], zero connectivity guards, all-1024-graph N=5 PT Boltzmann verified) fuses 12/12 balanced two-lobe ER starts (9/12 combined N=48 flat crystals) while exact two-tori starts lock 12/12 in 2 components (paired p=2.441e-4, round trips 0.33/0.0 vs 4.0/5.5); 36/36 + EGF verified max_raw_diff=0.0, 2/2 bit-exact replays.",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-052/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    for h_id in ("H088a", "H088b", "H088c"):
+        s1_edges.append({
+            "source": "exp:EXP-052",
+            "target": "hyp:" + h_id,
+            "type": "Supports",
+            "evidence": f"EXP-052 pre-registered gate {h_id} PASSED and independently audited (36/36 + EGF max_raw_diff=0.0, 2/2 bit-exact replays).",
+            "confidence": 1.0,
+            "source_ref": "results/EXP-052/summary.json",
+            "date": TODAY,
+            "epistemic_status": "OBSERVED",
+        })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

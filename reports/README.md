@@ -85,3 +85,4 @@ Read the summary for the finding and the technical report for the controls. Earl
 ## Recent reports
 
 - exp050 | [technical](daily/2026-12-28_exp050_technical.md)
+- exp052 | [technical](daily/2026-12-28_exp052_technical.md)
