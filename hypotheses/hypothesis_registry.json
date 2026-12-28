@@ -2127,6 +2127,55 @@
         "RQ06",
         "RQ11"
       ]
+    },
+    {
+      "id": "H081a",
+      "title": "Constant single-rule Theorem 1 Hamiltonian (eta=0.50, 34-stage two-regime Phase-0 80k@50% + damped 3-wave 260k@90/10, n=12 seeds) crystallizes exact defect-free flat 2D manifolds at both N=36 (>=5/12) and N=48 (>=3/12). Passed 100% of N=36 thresholds (5/12 perfect: 3 T^2 + 2 K^2 incl. first-ever C_6 x C_6 torus-6-0-6, rms=0.049, flat=94.2%, 2sq=93.5%, gt2=2.3%, null=0/12) and 12/12 bipartition at N=48, but strictly refuted at N=48 (0/12 perfect, rms=0.086, gt2=9.2%) due to Phase-0 crossover mismatch (T>=1.30), K_{2,3} trapping at eta=0.50 (10/12), and ~96% global 2-switch wormhole waste.",
+      "experiment": "EXP-042",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H081b",
+      "title": "Exact HiGHS MILP min-bisection (>=8), size-growing A01-calibrated 2D extension (r3b >= 1.08 / 1.12), and anti-1D geometry (ds15 >= 1.72, rw >= 5.50) at N=36, 48 under EXP-042. Passed 12/12 3-connectivity, certified MILP min_bal=12 at N=36, r3b_48=1.159, mean_dist growth, and rw_48=5.83, but strictly refuted on N=48 s3 pinched 6-waist cylinder (min_bal=6 < 8), r3b_36=1.0769 < 1.08, and ds15_48=1.7173 < 1.72.",
+      "experiment": "EXP-042",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H081c",
+      "title": "Astra Audit #2 non-circular spin-blind flat-surface paired advantage of phase0_cyclic_eta05 over J=0 null at each size (N=36, 48). Passed at N=36 (5/12 vs 0/12, paired advantage +0.4167, exact one-sided sign-test p=0.03125), strictly refuted at N=48 (0/12 vs 0/12, p=1.0).",
+      "experiment": "EXP-042",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "A04-H1",
+      "title": "Under an identical forced 3-port split across 109 bipartite two-circuit A03 classes at N=480 (167,424 paired trajectories, 8/8 preregistered comparisons passed, 86/86 tests A01-A04), preferred damage-limiting routing reverses by background preparation: intrinsic I beats balanced B on intrinsic backgrounds (32.60 vs 67.77 bits) while B beats I on control (69.19 vs 94.69) and shuffled (73.26 vs 112.53) backgrounds, bounded by signed-current Theorem #16.",
+      "experiment": "A04",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ11"
+      ]
     }
   ]
 }

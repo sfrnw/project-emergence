@@ -950,4 +950,62 @@ if __name__ == "__main__":
         "date": TODAY,
         "epistemic_status": "OBSERVED",
     })
+    s1_nodes.append({
+        "id": "exp:EXP-042",
+        "type": "Experiment",
+        "label": "EXP-042: Two-Regime Phase-0 (80k@50%) + Damped 3-Wave (260k@90/10) Single-Rule Crystallization (N=36, 48; n=12)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-042",
+        "target": "exp:EXP-040",
+        "type": "Depends on",
+        "evidence": "Tests 34-stage two-regime Phase-0 + 3-wave schedule (n=12 paired seeds, 48/48 integer-LP + MILP verified): hits 5/12 N=36 exact flat 2D manifolds incl. first-ever C_6 x C_6 (torus-6-0-6, p=0.03125 vs null) while diagnosing Phase-0 T>=1.30 crossover, eta=0.50 K_{2,3} trap, and ~96% global 2-switch waste at N=48; Role 6 exact local z-switch benchmark hits 5/12 (41.7%) fresh N=48 crystals across 5 distinct A01 classes.",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-042/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "exp:A04",
+        "type": "Experiment",
+        "label": "Astra A04: Forced 3-Port Split Preparation-Dependent Damage Reversal & Frozen EXP-040 48/48 Transfer",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "eq:a04_signed_current_bound",
+        "type": "Equation",
+        "label": "Theorem 16 (Astra A04): Exact Signed-Current & Mass Hamming-Distance Lower Bound d_H(x_t,y_t) >= max(|Delta M|, ||Delta J||_1) on Reversible 4-Valent Port Gases",
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "eq:a04_signed_current_bound",
+        "target": "exp:A04",
+        "type": "Supports",
+        "evidence": "Proves conservation of signed circuit currents J(x) and mass M(x) under free ticks and head-on collisions, yielding exact Hamming-distance lower bound with 0 violations across 167,424 trajectories and ruling out 12,167 mass-1 returns independently.",
+        "confidence": 1.0,
+        "source_ref": "research/astra/A04/CURRENTS.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "exp:A04",
+        "target": "exp:A03",
+        "type": "Depends on",
+        "evidence": "Intervenes directly with an identical forced 3-port split across 109 A03 classes (8/8 preregistered comparisons passed, 86/86 tests A01-A04) and independently verifies all 48/48 EXP-040 terminal graphs (10 exact surfaces across 5 A01 classes).",
+        "confidence": 1.0,
+        "source_ref": "research/astra/A04/REPORT.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:A04",
+        "target": "exp:EXP-040",
+        "type": "Is reproduced by",
+        "evidence": "Frozen A02 transfer on all 48 EXP-040 terminal graphs (research/astra/A04/TRANSFER_040.md) independently confirms all 10 exact surfaces across 5 A01 classes and identifies 3 E=1 false positives.",
+        "confidence": 1.0,
+        "source_ref": "research/astra/A04/TRANSFER_040.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

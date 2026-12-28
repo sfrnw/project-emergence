@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-28T10:17:02.700523+00:00",
-  "node_count": 363,
-  "edge_count": 222,
+  "generated_utc": "2026-12-28T11:07:33.704269+00:00",
+  "node_count": 370,
+  "edge_count": 226,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2003,6 +2003,30 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H081a",
+      "type": "Hypothesis",
+      "label": "H081a: Constant single-rule Theorem 1 Hamiltonian (eta=0.50, 34-stage two-regime Phase-0 80k@50% + damped 3-wave 260k@90/10, n=12 seeds) crystallizes exact defect-free flat 2D manifolds at both N=36 (>=5/12) and N=48 (>=3/12). Passed 100% of N=36 thresholds (5/12 perfect: 3 T^2 + 2 K^2 incl. first-ever C_6 x C_6 torus-6-0-6, rms=0.049, flat=94.2%, 2sq=93.5%, gt2=2.3%, null=0/12) and 12/12 bipartition at N=48, but strictly refuted at N=48 (0/12 perfect, rms=0.086, gt2=9.2%) due to Phase-0 crossover mismatch (T>=1.30), K_{2,3} trapping at eta=0.50 (10/12), and ~96% global 2-switch wormhole waste.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H081b",
+      "type": "Hypothesis",
+      "label": "H081b: Exact HiGHS MILP min-bisection (>=8), size-growing A01-calibrated 2D extension (r3b >= 1.08 / 1.12), and anti-1D geometry (ds15 >= 1.72, rw >= 5.50) at N=36, 48 under EXP-042. Passed 12/12 3-connectivity, certified MILP min_bal=12 at N=36, r3b_48=1.159, mean_dist growth, and rw_48=5.83, but strictly refuted on N=48 s3 pinched 6-waist cylinder (min_bal=6 < 8), r3b_36=1.0769 < 1.08, and ds15_48=1.7173 < 1.72.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H081c",
+      "type": "Hypothesis",
+      "label": "H081c: Astra Audit #2 non-circular spin-blind flat-surface paired advantage of phase0_cyclic_eta05 over J=0 null at each size (N=36, 48). Passed at N=36 (5/12 vs 0/12, paired advantage +0.4167, exact one-sided sign-test p=0.03125), strictly refuted at N=48 (0/12 vs 0/12, p=1.0).",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:A04-H1",
+      "type": "Hypothesis",
+      "label": "A04-H1: Under an identical forced 3-port split across 109 bipartite two-circuit A03 classes at N=480 (167,424 paired trajectories, 8/8 preregistered comparisons passed, 86/86 tests A01-A04), preferred damage-limiting routing reverses by background preparation: intrinsic I beats balanced B on intrinsic backgrounds (32.60 vs 67.77 bits) while B beats I on control (69.19 vs 94.69) and shuffled (73.26 vs 112.53) backgrounds, bounded by signed-current Theorem #16.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2360,6 +2384,24 @@
       "id": "eq:a03_unique_path_survival",
       "type": "Equation",
       "label": "Theorem 15 (Astra A03): Exact Unique-Shortest-Path Non-Branching Survival Probability P_survival(k) = [1 - p(1-p)]^k and Fixed-Mass Generating Function",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "exp:EXP-042",
+      "type": "Experiment",
+      "label": "EXP-042: Two-Regime Phase-0 (80k@50%) + Damped 3-Wave (260k@90/10) Single-Rule Crystallization (N=36, 48; n=12)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:A04",
+      "type": "Experiment",
+      "label": "Astra A04: Forced 3-Port Split Preparation-Dependent Damage Reversal & Frozen EXP-040 48/48 Transfer",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "eq:a04_signed_current_bound",
+      "type": "Equation",
+      "label": "Theorem 16 (Astra A04): Exact Signed-Current & Mass Hamming-Distance Lower Bound d_H(x_t,y_t) >= max(|Delta M|, ||Delta J||_1) on Reversible 4-Valent Port Gases",
       "epistemic_status": "DERIVED"
     }
   ],
@@ -4593,6 +4635,46 @@
       "evidence": "Isolates intrinsic flat-surface geometry under balanced-circuit controls matching both conserved-current count and circuit lengths (15/15 gates, 71/71 tests; -70% localized vs +62% shuffled damage at N=480).",
       "confidence": 1.0,
       "source_ref": "research/astra/A03/SPECIFICATION.md",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-042",
+      "target": "exp:EXP-040",
+      "type": "Depends on",
+      "evidence": "Tests 34-stage two-regime Phase-0 + 3-wave schedule (n=12 paired seeds, 48/48 integer-LP + MILP verified): hits 5/12 N=36 exact flat 2D manifolds incl. first-ever C_6 x C_6 (torus-6-0-6, p=0.03125 vs null) while diagnosing Phase-0 T>=1.30 crossover, eta=0.50 K_{2,3} trap, and ~96% global 2-switch waste at N=48; Role 6 exact local z-switch benchmark hits 5/12 (41.7%) fresh N=48 crystals across 5 distinct A01 classes.",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-042/SPECIFICATION.md",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "eq:a04_signed_current_bound",
+      "target": "exp:A04",
+      "type": "Supports",
+      "evidence": "Proves conservation of signed circuit currents J(x) and mass M(x) under free ticks and head-on collisions, yielding exact Hamming-distance lower bound with 0 violations across 167,424 trajectories and ruling out 12,167 mass-1 returns independently.",
+      "confidence": 1.0,
+      "source_ref": "research/astra/A04/CURRENTS.md",
+      "date": "2026-12-28",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "exp:A04",
+      "target": "exp:A03",
+      "type": "Depends on",
+      "evidence": "Intervenes directly with an identical forced 3-port split across 109 A03 classes (8/8 preregistered comparisons passed, 86/86 tests A01-A04) and independently verifies all 48/48 EXP-040 terminal graphs (10 exact surfaces across 5 A01 classes).",
+      "confidence": 1.0,
+      "source_ref": "research/astra/A04/REPORT.md",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:A04",
+      "target": "exp:EXP-040",
+      "type": "Is reproduced by",
+      "evidence": "Frozen A02 transfer on all 48 EXP-040 terminal graphs (research/astra/A04/TRANSFER_040.md) independently confirms all 10 exact surfaces across 5 A01 classes and identifies 3 E=1 false positives.",
+      "confidence": 1.0,
+      "source_ref": "research/astra/A04/TRANSFER_040.md",
       "date": "2026-12-28",
       "epistemic_status": "OBSERVED"
     }
