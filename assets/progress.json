@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 54,
-    "experiments": 84,
-    "tests_passed": 349,
+    "sessions": 55,
+    "experiments": 85,
+    "tests_passed": 356,
     "verified_papers": 46,
     "refuted_hypotheses": 76,
     "proved_theorems": 16,
-    "role6_audits": 61,
-    "kg_nodes": 374
+    "role6_audits": 62,
+    "kg_nodes": 378
   },
   "checks": [
     {
@@ -57,18 +57,18 @@
       "plain_title": "Flat 2D surfaces",
       "plain_question": "Can random links fold into a smooth 2D surface with no grid given?",
       "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure coordinate-free rules.",
-      "level": 2,
-      "verdict": "WIDTH BOUND",
-      "plain_note": "Single rule crystallized N=36 (7/12) & FIRST N=48 (2/12) flat surfaces",
-      "note": "EXP-044 passed H082b & H082c with 7/12 N=36 and first prospective 2/12 N=48 exact flat 2D surfaces (0/24 spin-blind null, 100% deg-4/bip/sc0, MILP bal>=10); H082a missed by 1 crystal (2/12<3/12). Role 6 8-wave cure hit 11/16 (68.8%) at N=48 for EXP-046.",
-      "plain_caveat": "EXP-044 passed 2/3 gates and eliminated all N=48 traps, missing the 3/12 N=48 bar by 1 surface; EXP-046 (8-wave local z-switch, 68.8% benchmark) is next for 3/3. A01 also proved skinny Klein tubes take 63.8% of mass at N=480.",
+      "level": 3,
+      "verdict": "NON-CIRCULAR",
+      "plain_note": "Single rule crystallized 8/12 N=36 & 7/12 N=48 exact flat surfaces (0/24 null)",
+      "note": "EXP-046 passed 3/3 pre-registered gates (H083a/b/c OBSERVED, 33/33 checks): single coordinate-free rule crystallized 8/12 (66.7%) N=36 and 7/12 (58.3%) N=48 exact flat T^2/K^2 surfaces (3 compact L=8 + 4 intermediate L=6, 0/15 thin) vs 0/24 zero-spin null (p=3.05e-5). Role 6 promoted SPACE 2/4 -> 3/4.",
+      "plain_caveat": "Holds at N=36 & N=48 (3/4); SPACE 4/4 reserves N>=64 scaling, matched J=0 edge-reward -3|E| causal isolation, equilibrium vs finite-time annealing, and removing the soft valence prior & hard connectivity guard.",
       "key_links": [
+        { "label": "EXP-046 report", "path": "reports/daily/2026-12-28_exp046_technical.md" },
+        { "label": "Role 6 audit (3/4)", "path": "reports/negative_results/adversarial_review_exp046.md" },
         { "label": "EXP-044 report", "path": "reports/daily/2026-12-28_exp044_technical.md" },
-        { "label": "EXP-040 report", "path": "reports/daily/2026-12-28_exp040_technical.md" },
-        { "label": "A01 surface census", "path": "research/astra/A01/REPORT.md" },
-        { "label": "Role 6 audit", "path": "reports/negative_results/adversarial_review_exp044.md" }
+        { "label": "A01 surface census", "path": "research/astra/A01/REPORT.md" }
       ],
-      "status": "The bounded-treewidth proposition stands. EXP-011 to EXP-017 analyzed local square rules on degree-four graphs (reaching perfect flat tori and Klein bottles up to N=80, with 2D imposed by hand). EXP-036..040 removed hard degree-4, bipartition, and square counting: single-rule cyclic warm annealing crystallized 10/16 (62.5%) exact flat tori and Klein bottles at N=36 vs 0/8 spin-blind controls, while freezing at N=48 (0/16). Astra A01 enumerated all 1,048 flat square surfaces up to N=480 and proved thin Klein-bottle mass stays >= 1/3. Stage credit stays 2/4 pending prospective N=48 crystallization."
+      "status": "EXP-046 (H083a-c OBSERVED, 48/48 exact integer-LP + HiGHS MILP verified, max_raw_diff=0.0, Role 6 bit-exact replayed and promoted 2/4 -> 3/4) passed all 3/3 pre-registered gates under a single constant coordinate-free Theorem 1 Hamiltonian (J=-3, gamma=10, lam=7.5, eta=2.0) with exact-symmetric local z-bridged 2-switches and 8 damped warm waves: 8/12 (66.7%, 6 compact A01 classes, p=0.00391) at N=36 and 7/12 (58.3%, 3 compact L=8 + 4 intermediate L=6, 0/15 thin, MILP bal>=12, p=0.00781) at N=48 vs 0/24 zero-spin null (pooled 15/24 vs 0/24, p=3.05e-5). SPACE 4/4 explicitly reserves N>=64 scaling, matched J=0 -3|E| edge-reward isolation, equilibrium selection, and valence-prior/connectivity removal."
     },
     {
       "name": "LOCALITY",

@@ -1024,4 +1024,20 @@ if __name__ == "__main__":
         "date": TODAY,
         "epistemic_status": "OBSERVED",
     })
+    s1_nodes.append({
+        "id": "exp:EXP-046",
+        "type": "Experiment",
+        "label": "EXP-046: 8-Wave High-Local z-Switch Multi-Size Crystallization (3/3 Gates PASSED: 8/12 N=36 & 7/12 N=48, SPACE 2/4 -> 3/4)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-046",
+        "target": "exp:EXP-044",
+        "type": "Depends on",
+        "evidence": "Applies 63-stage 8-wave high-local (0.01,0.94,0.05) schedule (518k steps, eta=2.0, unweakened thresholds) and passes 3/3 pre-registered gates (H083a/b/c OBSERVED, 48/48 standalone verified max_raw_diff=0.0, bit-exact replay & Role 6 audited): 8/12 (66.7%, 6 compact classes, p=0.0039) at N=36 and 7/12 (58.3%, 3 compact L=8 + 4 intermediate L=6, 0 thin, p=0.0078) at N=48 vs 0/24 null (pooled p=3.05e-5; 24/24 MILP bal>=12), advancing Stage 2 SPACE 2/4 -> 3/4 (14/28).",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-046/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

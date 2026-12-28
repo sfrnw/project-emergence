@@ -751,10 +751,10 @@ def build_dashboard() -> Path:
       </div>
 
       <div class="mnote" id="mn1">
-        <span class="mnum">1.</span> <strong>Why only 13/28?</strong> Independent cross-model audits actively downgrade overclaimed results. In <a href="{GH}/blob/main/reports/negative_results/cross_model_audit_astra_week1.md" target="_blank">Week 1 Audit #1</a>, a rival model cut our score from 19 to 10 after catching hidden shortcuts.
+        <span class="mnum">1.</span> <strong>Why only {count}?</strong> Independent cross-model audits actively downgrade overclaimed results. In <a href="{GH}/blob/main/reports/negative_results/cross_model_audit_astra_week1.md" target="_blank">Week 1 Audit #1</a>, a rival model cut our score from 19 to 10 after catching hidden shortcuts.
       </div>
       <div class="mnote" id="mn2">
-        <span class="mnum">2.</span> <strong>Latest milestone (EXP-044):</strong> The single local rule crystallized <strong>7/12</strong> exact flat surfaces at N = 36 and our <strong>first prospective 2/12 at N = 48</strong> (vs 0/24 with spins off)—just 1 crystal short of the 3/12 gate, so Space stays at 2/4 (<a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp044.md" target="_blank">audit</a>).
+        <span class="mnum">2.</span> <strong>Latest milestone (EXP-046 · SPACE 3/4):</strong> The single local rule crystallized <strong>8/12 (66.7%) at N = 36</strong> and <strong>7/12 (58.3%) at N = 48</strong> (including 3 compact L=8 surfaces, 0/15 thin) vs <strong>0/24</strong> spin-blind nulls (p = 3.05×10⁻⁵). Role 6 promoted Space from 2/4 to <strong>3/4</strong> (<a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp046.md" target="_blank">audit</a>).
       </div>
     </aside>
   </div>
@@ -804,9 +804,9 @@ def build_dashboard() -> Path:
     <div class="fig-cap"><b>Fig. 1.</b> Real recorded run from EXP-017. Each moment is laid out purely from shortest-path hop distances at that sweep—no coordinates exist inside the simulation.</div>
   </section>
 
-  <!-- FIGURE 2: EXP-040 SINGLE-RULE CRYSTALS -->
+  <!-- FIGURE 2: EXP-040..046 SINGLE-RULE CRYSTALS -->
   <section class="figure">
-    <div class="fig-kicker">Figure 2 · Removing the 2D Crutches (EXP-040 &amp; EXP-044)</div>
+    <div class="fig-kicker">Figure 2 · Removing the 2D Crutches (EXP-040 → EXP-046 · SPACE 3/4)</div>
     <h3 style="margin-top:0">No square counting, no fixed degree—and flat tori &amp; Klein bottles still crystallize</h3>
     <p class="sec-lead" style="margin-bottom:8px">
       Here we kept only <strong>one local energy</strong>: neighboring dots prefer opposite spins (<code>+1</code> vs <code>−1</code>) and locally flat links. Switch between real archived <strong>EXP-040</strong> crystals and the spin-blind control below.
@@ -834,17 +834,18 @@ def build_dashboard() -> Path:
           <span><i class="line-sw" style="background:#C98A1E"></i>curved defect</span>
         </div>
         <details class="dig">
-          <summary>Read what happened next at N = 48 (EXP-044) &amp; why Space stays at 2/4</summary>
+          <summary>Read how EXP-046 broke through at N = 48 &amp; earned Space 3/4</summary>
           <div class="dig-body">
             In <strong>EXP-040</strong>, N = 36 jumped to <strong>10/16 (62.5%)</strong> exact flat surfaces while N = 48 froze (0/16).
-            In follow-up <strong>EXP-044</strong> (local z-switch moves), our single rule crystallized <strong>7/12 at N = 36</strong> and achieved our <strong>first prospective 2/12 exact flat 2D surfaces at N = 48</strong> (vs 0/24 spin-blind nulls)—missing the strict 3/12 gate by just one crystal. Meanwhile, Astra's <a href="{GH}/blob/main/research/astra/A01/REPORT.md" target="_blank">A01 census</a> proved skinny Klein-bottle tubes hold 63.8% of labeled mass at N = 480.
+            In <strong>EXP-044</strong> (exact-symmetric local z-switch moves), N = 48 reached <strong>2/12</strong>, eliminating all K₂,₃ and pinched-cut traps.
+            In <strong>EXP-046</strong> (8 damped warm waves, identical single constant rule, zero ramping), crystallization jumped to <strong>8/12 (66.7%) at N = 36</strong> and <strong>7/12 (58.3%) at N = 48</strong> (3 compact L = 8 + 4 intermediate L = 6, 0/15 thin) vs <strong>0/24</strong> spin-blind nulls (pooled 15/24 vs 0/24, p = 3.05×10⁻⁵)—passing all 3/3 gates and earning Role 6 promotion to <strong>SPACE 3/4</strong>. Next up for 4/4: scaling to N = 64 and isolating matched J = 0 edge-reward controls alongside Astra's <a href="{GH}/blob/main/research/astra/A01/REPORT.md" target="_blank">A01 census</a>.
           </div>
         </details>
         <div class="source-links">
-          <a href="{GH}/blob/main/reports/daily/2026-12-28_exp044_technical.md" target="_blank">EXP-044 Report ↗</a>
+          <a href="{GH}/blob/main/reports/daily/2026-12-28_exp046_technical.md" target="_blank">EXP-046 Report ↗</a>
+          <a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp046.md" target="_blank">Role 6 Audit (3/4) ↗</a>
+          <a href="{GH}/blob/main/assets/exp046-8wave-local-zswitch.gif" target="_blank">N=48 3D Crystal GIF ↗</a>
           <a href="{GH}/blob/main/reports/daily/2026-12-28_exp040_technical.md" target="_blank">EXP-040 Report ↗</a>
-          <a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp044.md" target="_blank">Role 6 Audit ↗</a>
-          <a href="{GH}/blob/main/assets/exp040-cyclic-warm-crystallization.gif" target="_blank">3D Cooling GIF ↗</a>
         </div>
       </div>
     </div>
@@ -934,14 +935,14 @@ def build_dashboard() -> Path:
     </article>
 
     <article class="plate-item">
-      <a href="{GH}/blob/main/assets/exp040-cyclic-warm-crystallization.gif" target="_blank" style="border:none">
-        <img src="{RAW}/assets/exp040-cyclic-warm-crystallization.gif" onerror="this.onerror=null;this.src='../assets/exp040-cyclic-warm-crystallization.gif'" alt="Cyclic warm annealing crystallizing flat surfaces in EXP-040" loading="lazy" />
+      <a href="{GH}/blob/main/assets/exp046-8wave-local-zswitch.gif" target="_blank" style="border:none">
+        <img src="{RAW}/assets/exp046-8wave-local-zswitch.gif" onerror="this.onerror=null;this.src='../assets/exp046-8wave-local-zswitch.gif'" alt="Eight-wave local z-switch annealing crystallizing compact N=48 flat surfaces in EXP-046" loading="lazy" />
       </a>
-      <h4>Plate C · Three warm-up waves melt frozen defects (EXP-040)</h4>
-      <p>Simple cooling gets trapped in defective tangles. Three damped warm-up waves shake defects loose without melting the sheet, lifting N = 36 crystallization from 0/8 to 10/16.</p>
+      <h4>Plate C · Eight warm waves &amp; local moves break N = 48 (EXP-046 · SPACE 3/4)</h4>
+      <p>Exact-symmetric local z-bridged swaps plus eight damped warm waves crystallize <strong>8/12 N = 36</strong> and <strong>7/12 N = 48</strong> exact flat T²/K² surfaces (3 compact L = 8, 0/15 thin) vs <strong>0/24</strong> spin-blind nulls.</p>
       <div class="source-links">
-        <a href="{GH}/blob/main/reports/daily/2026-12-28_exp040_technical.md" target="_blank">EXP-040 Report ↗</a>
-        <a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp040.md" target="_blank">Role 6 Audit ↗</a>
+        <a href="{GH}/blob/main/reports/daily/2026-12-28_exp046_technical.md" target="_blank">EXP-046 Report ↗</a>
+        <a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp046.md" target="_blank">Role 6 Audit (3/4) ↗</a>
       </div>
     </article>
 

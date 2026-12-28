@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-28T12:09:05.979693+00:00",
-  "node_count": 374,
-  "edge_count": 227,
+  "generated_utc": "2026-12-28T13:13:58.210988+00:00",
+  "node_count": 378,
+  "edge_count": 228,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2045,6 +2045,24 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H083a",
+      "type": "Hypothesis",
+      "label": "H083a: Constant single-rule Theorem 1 Hamiltonian (J=-3, g=10, lam=7.5, eta=2.0) with 63-stage 8-wave high-local z-switch kernel (518k steps, n=12 paired seeds) crystallizes exact defect-free flat 2D manifolds at both N=36 (>=5/12) and N=48 (>=3/12). PASSED 100% of conditions: 8/12 (66.7%, 6 compact A01 classes, rms=0.025, flat=97.7%, 2sq=97.7%) at N=36 and 7/12 (58.3%, 3 compact L=8 + 4 intermediate L=6, 0 thin, rms=0.032, flat=96.0%, 2sq=96.0%) at N=48 vs 0/24 zero-spin null; 24/24 deg4/bip/zmag/sc0.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H083b",
+      "type": "Hypothesis",
+      "label": "H083b: Exact HiGHS MILP min-bisection (>=8), size-growing A01-calibrated 2D spatial extension (r3b >= 1.06 / 1.12), and anti-1D geometry (ds15 >= 1.72, rw >= 5.50) under EXP-046. PASSED 100% of conditions: 24/24 4-connected, 100% certified MILP min_bal=12 at both sizes, r3b=1.105/1.178, strict mean_dist growth (min48 > max36), N=48 ds15=1.735 & rw=6.00 (12/12); 48/48 standalone verified max_raw_diff=0.0.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H083c",
+      "type": "Hypothesis",
+      "label": "H083c: Astra Audit #2 non-circular spin-blind flat-surface paired advantage of local_zsw_8w_eta20 over J=0 null at each size (N=36, 48). PASSED strongly at BOTH sizes independently (N=36: 8/12 vs 0/12, p=0.00391; N=48: 7/12 vs 0/12, p=0.00781; pooled 15/24 vs 0/24, p=3.05e-5), certifying Stage 2 SPACE promotion 2/4 -> 3/4 (14/28).",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2426,6 +2444,12 @@
       "id": "exp:EXP-044",
       "type": "Experiment",
       "label": "EXP-044: Exact-Symmetric Local z-Switch 3-Move Kernel Multi-Size Crystallization (N=36, 48; 2/3 Gates: H082b/c OBSERVED, First Prospective N=48 Crystals)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-046",
+      "type": "Experiment",
+      "label": "EXP-046: 8-Wave High-Local z-Switch Multi-Size Crystallization (3/3 Gates PASSED: 8/12 N=36 & 7/12 N=48, SPACE 2/4 -> 3/4)",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -4709,6 +4733,16 @@
       "evidence": "Eliminates 100% of |E|=97, K_{2,3}, and pinched-cut defects across 24/24 primary runs (48/48 standalone verified max_raw_diff=0.0): hits 7/12 (58.3%) N=36 compact crystals and first-ever prospective 2/12 N=48 crystals (torus-6-2-8 & diagonal-6-8-0, 0 thin), passing H082b & H082c cleanly while missing H082a by 1 crystal (2/12 < 3/12); Role 6 8-wave high-local benchmark jumps N=48 to 11/16 (68.8%) for EXP-046.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-044/SPECIFICATION.md",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-046",
+      "target": "exp:EXP-044",
+      "type": "Depends on",
+      "evidence": "Applies 63-stage 8-wave high-local (0.01,0.94,0.05) schedule (518k steps, eta=2.0, unweakened thresholds) and passes 3/3 pre-registered gates (H083a/b/c OBSERVED, 48/48 standalone verified max_raw_diff=0.0, bit-exact replay & Role 6 audited): 8/12 (66.7%, 6 compact classes, p=0.0039) at N=36 and 7/12 (58.3%, 3 compact L=8 + 4 intermediate L=6, 0 thin, p=0.0078) at N=48 vs 0/24 null (pooled p=3.05e-5; 24/24 MILP bal>=12), advancing Stage 2 SPACE 2/4 -> 3/4 (14/28).",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-046/SPECIFICATION.md",
       "date": "2026-12-28",
       "epistemic_status": "OBSERVED"
     }
