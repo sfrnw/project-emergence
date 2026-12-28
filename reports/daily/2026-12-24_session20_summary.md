@@ -21,3 +21,16 @@
    - `EXP-006c`'s historical susceptibility miss (`1.9514 > 1.95`, `5/30` low-`T_eff` chains) remains preserved alongside `EXP-006d`.
    - De Oliveira's $q_c = 0.0750$ is a *numerical* critical estimate slightly on the ordered side of refined $q_c \approx 0.0751\text{–}0.0752$, explaining the mild upward $U_4(L)$ slope (`+0.000369/L`) in `majority_2d_noisy`.
    - Stage 6 `SCALE` advances **`1/4 -> 2/4`** (`found` + `held`) and is **hard-capped at `2/4`** on supplied periodic lattices and complete graphs (`Check 3 non-circular` requires coordinate-free emergent geometry).
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

@@ -17,8 +17,11 @@ across the graph and the comparison reverses to **81.17 versus 48.48**.
 This rules out unconditional protection in this panel. The dynamics still
 need a supplied clock, a static graph and a specially prepared start.
 
-[Offline replay](replay.html) shows both comparisons. Open the downloaded
-HTML in a browser. The display starts with replicate 0 of the first
+![A02 animated replay. One flipped bit moves on both graphs for 14 rewind steps.](preview.gif)
+
+[Play A02 in your browser](https://sfrnw.github.io/project-emergence/astra/a02.html) | [Download the offline viewer](replay.html?raw=1) | [All animations](../README.md)
+
+The preview shows one 48-vertex run. The player starts with replicate 0 of the first
 48-vertex primary class. Both copies differ by just one bit throughout
 that example. All replicates of the first class of each sample are selectable.
 Select the same replicate in both equal-current views to change the start
@@ -276,3 +279,14 @@ control before interpreting a residual advantage. Neon retains even EXP
 IDs, simulation and central integration. Opus retains odd IDs. Astra can
 apply the frozen transfer to the first complete EXP-040 archive separately.
 No change to the 13/28 ledger or theorem count follows from A02.
+
+## Related animation from A04
+
+How does a change travel on a surface from the census? In this later
+experiment both panels start with the same three differences. The graph
+stays fixed while the camera rotates. This example uses 48 vertices.
+
+![A04 rewind with intrinsic and balanced routes](../A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../A04/REPORT.md) | [All animations](../README.md)

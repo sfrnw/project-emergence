@@ -9,3 +9,16 @@ In one network, a brief pulse made vertex 47 replace neighbor 14 with 41. When w
 All four active pulses were chosen because they produced this same switch in one network. The calculation held the measurements fixed throughout. Whether the effect survives a new measurement is open.
 
 The [dashboard](https://sfrnw.github.io/project-emergence/) lets you select each of the three groups separately. The evidence ledger remains at 12/28.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

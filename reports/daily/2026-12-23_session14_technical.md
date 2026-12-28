@@ -20,3 +20,16 @@
 4. **Surviving signal:** Wishart-debiased half-system boundary compression $\eta_{\mathrm{area}}(N/2)$ cleanly separates the four matched-$\rho_{\mathrm{nn}}$ ferromagnetic topologies at both `N = 64` (`0.038 < 0.067 < 0.334 < 0.442`) and exploratory `N = 144` (`ring 0.032 < tree 0.136 < torus 0.228 < expander 0.475`).
 
 Run with single-threaded BLAS: `.\.venv\Scripts\python.exe experiments\EXP-010\run_exp010.py`, `.\.venv\Scripts\python.exe -m pytest -q tests`, and `node tests\check_dashboard.cjs`. All 90 Python tests and 20 dashboard selector checks passed.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

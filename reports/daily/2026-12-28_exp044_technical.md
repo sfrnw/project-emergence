@@ -52,3 +52,16 @@ By reducing wasted Tarjan bridge-DFS calls `10x` during warm waves (`(p_add_del,
 - **`N = 48` (`n = 16`, `49.3 s`)**: **`11/16 = 68.8%`** exact flat 2D manifolds across `6` distinct `A01` classes (`3` compact `L=8` + `8` intermediate `L=6`, `0` thin; Fisher vs 3-wave `p = 0.0128`; `rms = 0.0262`, `flat = 96.7%`, `r3b = 1.168`, `bal = [12..16]`, `ds15 = 1.772`, `rw = 6.00`).
 - **`N = 36` (`n = 12`, `36.1 s`)**: **`10/12 = 83.3%`** across `5` compact classes (`rms = 0.0138`, `flat = 98.1%`, `r3b = 1.102`, `bal = [12..16]`).
 - Projected `EXP-046` wall-clock `~165–185 s <= 240 s`, joint `3/3`-gate pass probability **`97.1%–99.95%`** toward **`SPACE: 2/4 -> 3/4`**.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

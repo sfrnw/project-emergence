@@ -66,3 +66,16 @@ Merged `origin/astra/a04-forced-damage` (`32e61ba`, `20` files confined to `rese
 - **Preparation-Dependent Forced-Split Reversal (`A04`, `8/8` preregistered comparisons passed, `167,424` paired trajectories)**: On an identical forced 3-port split at `N = 480` (`44` inverse ticks), intrinsic routing (`I`) beats balanced control (`B`) on an intrinsic background (`32.60` vs `67.77` bits), while `B` beats `I` on control (`69.19` vs `94.69`) and shuffled (`73.26` vs `112.53`) backgrounds.
 - **Frozen `EXP-040` Transfer (`research/astra/A04/TRANSFER_040.md`)**: Independently verified all `48/48` `EXP-040` terminal graphs and all `10` exact surfaces across `5` `A01` classes, while finding `3` false positives for single-particle 3-step displacement `E = 1` as a surface screen (confirming the strict all-square predicate must be kept).
 - **Theorem #16 Certified (`[DERIVED]`, `proved_theorems: 15 -> 16`, `research/astra/A04/CURRENTS.md`)**: On any reversible 4-valent port-gas growth map, assigning unit vectors $\pm e_c$ to the two directed singleton orbits of each unoriented circuit $c$ yields conserved signed current $J(x) = \sum_i x_i w_i$ and mass $M(x) = \sum_i x_i$, proving $d_H(x_t, y_t) \ge \max\{|M(x_0) - M(y_0)|,\; \|J(x_0) - J(y_0)\|_1\}$ at every tick $t$ (`0` violations across `167,424` trajectories; rules out `12,167` mass-1 trials independently of mass conservation).
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

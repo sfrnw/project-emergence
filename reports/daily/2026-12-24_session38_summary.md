@@ -9,3 +9,16 @@ There are only two kinds. **Either the network is a flat sheet closed up like a 
 Then we counted. If every possible numbering of the vertices counts as one network, as it does in our simulations, thin chains make up almost half of all perfect networks with about a thousand vertices. Wide sheets make up only 15%. If each shape counted once, tori would win easily.
 
 So a perfect score does not mean a sheet. That explains part of our trouble. It is not the whole story, because our simulated networks never reached a perfect score at larger sizes.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

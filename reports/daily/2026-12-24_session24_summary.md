@@ -9,3 +9,16 @@ The distinction matters because a network can keep changing its routes while sti
 We also tested whether this rule brought the network closer to zero curvature, a measure of local geometry. Compared with a global ranking that kept the same number of links, the local rule scored slightly better in four trials. **None reached the required five percentage point advantage.**
 
 The local update passed its checks when the input histories were held fixed (H048a [OBSERVED]). The proposed combination of stable connections and near-zero curvature failed (H048b [REFUTED]). This pilot supplied each vertex with ten possible neighbors in advance. It leaves open how such a network might arise. LOCALITY stays at 2/4 and the total at 12/28.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

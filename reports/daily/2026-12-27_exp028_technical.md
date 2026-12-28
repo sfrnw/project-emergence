@@ -43,3 +43,16 @@
    - Graphs are defect-rich quasi-flat sparse networks (`31.6%` exact flat edges `|k|<1e-9`, `52.1%` negative, `29.3%` edges in 2 squares, `3–9` triangles and `31–54` pentagons per graph), NOT defect-free 2D sheets.
    - Outlier `s2` (`dist_ratio = 1.509`) is a 1-vertex pinched dumbbell (articulation vertex `35` splits it into `27` and `20`, `bal_cut = 2`, `lambda_2 = 0.0537`); the other 7 non-pinched 3–4-connected seeds average `dist_ratio = 1.139` (`< 1.15`).
 3. **Proof Revision (`ccm_hastings_and_flat_ricci.md`)**: All 4 Role 6 counterexamples/fixes ($a,b \ge 6$ since $C_5 \square C_5$ has $\kappa = +1/8$; no $3$-, $4$-, or $5$-cycles for $\kappa = -1/2$; Fiedler vertex-connectivity bound $\lambda_2 \le 4$ on $N \in [10, 187]$; $b(G') \le |E|+1$) have been patched; `proved_theorems` stays **`10`** pending independent re-audit in the next session.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

@@ -17,3 +17,16 @@
 3. **Direct theoretical consequence:** Monotonic $\exp(-\gamma\kappa)$ cannot uniquely stabilize flat $\kappa = 0$ geometry because it strictly prefers $\kappa \to -\infty$ hyperbolic shortcuts. Session 16 (`EXP-008l`) tests the **symmetric quadratic flat-curvature potential** $\exp(-\gamma \kappa^2)$ that penalizes both positive cliques and negative shortcuts.
 
 Run with single-threaded BLAS: `.\.venv\Scripts\python.exe experiments\EXP-008k\run_exp008k.py`, `.\.venv\Scripts\python.exe -m pytest -q tests`, and `node tests\check_dashboard.cjs`. All 93 Python tests and 20 dashboard selector checks passed.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

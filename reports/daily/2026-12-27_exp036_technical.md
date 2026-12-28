@@ -63,3 +63,16 @@ Four arms were tested:
 - **Tests & Verifier**: `tests/test_exp036.py` (`3/3` PASS), `reports/verification/check_036.py` (`max_raw_diff = 2.842e-14`, `mismatches = 0`), Role 6 100% HiGHS LP verification across all `64/64` graphs (`5,382` edges) and bit-exact movie check.
 - **Visualizations**: `visualizations/figures/exp036_cn2_ricci_crystallization.png`, `assets/exp036-cn2-ricci-crystallization.gif`, `visualizations/interactive/exp036_cn2_ricci_live.html`.
 - **Next Experiment (`EXP-038`)**: Prospectively test **gentle congestion `eta in {0.0, 0.5, 1.0}`** with deeper SA-Wolff (`320,000` steps + cold polish) across `N = 36, 48` to achieve high-rate single-rule crystallization of defect-free closed flat 2D surfaces at BOTH sizes (path toward **`SPACE: 2/4 -> 3/4`**) + final Role 6 certification of Proof #13 (`ricci_flat_quantization_and_k23_nonmanifolds.md`).
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

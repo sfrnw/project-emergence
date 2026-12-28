@@ -20,3 +20,16 @@
      2. **Half-Lattice Diagonal Sweep Parity (`g7`, Life `37` vs HighLife `45`)**: Stepping `b * (±1, ±1)` shifts `r + c` only by even increments, skipping half of diagonal collisions; sweeping both `(r + c)` parities gives the exact phase-invariant count **`71` classes (`38` `90°` + `33` `180°`)**!
      3. **Genuine `r2d = 0` Head-On Transparency (`g6`, `c4comp_1_0_0_3 = 4` vs `c4comp_1_1_0_3 = 6`)**: In `c4comp_1_0_0_3`, `LUT[6] = 6` (`r2d = 0`) makes every `180°` head-on crossing exact zero-interaction pass-through (`0` head-on contacts vs `2` in `r2d = 1` `c4comp_1_1_0_3`).
    - **Stage 5 `OBJECTS` held at `1/4` (`11/28` total)** pending the clean `H = 192` + full-checkerboard-parity confirmation in Session 22 (`EXP-007k`).
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

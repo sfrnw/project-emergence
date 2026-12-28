@@ -21,3 +21,16 @@
 
 4. **Weekly Cross-Model Verification Protocol Added (`GPT-6.3-Astra High`, <= 1x / 7 days)**:
    - Codified in `AGENTS.md` + `logs\astra_weekly_audit_ledger.json`; Week 1 cross-model audit (`@thread:thr_d42gpg3u2w`) is currently running independently on all core proofs and results from Sessions 1–7.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

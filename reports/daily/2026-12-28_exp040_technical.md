@@ -60,3 +60,16 @@ Merged `origin/astra/a03-balanced-circuits` (`934140c`, `55` files exclusively i
 - **Proofs #11 & #13 Restored (`11 -> 13`)**: Formally accepted by Astra in `research/astra/A01/proof_reaudit_ff09fd3.md`.
 - **Theorem #14 (`A01` Sec 5, Role 6 certified `[DERIVED]`)**: Across `1,048` enumerated flat square surfaces (`526` bipartite), thin shapes hold `63.79%` of labelled bipartite mass at `N = 480` (`A01-H1/H2 [REFUTED]`), and along $N = 6r$ (prime $r \ge 5$) three $L = 6$ Klein classes retain exact share $\frac{r+6}{3r+4} \to \frac{1}{3}$ (verified numerically for all $r \in \{5,7,11,13,17,19,23\}$).
 - **Theorem #15 (`A03` `SURVIVAL.md`, Role 6 certified `[DERIVED]`)**: Reversible coordinate-free transport (`A02`: `3/3` primary gates, `12,624` trials, `57/57` tests; `A03`: `15/15` balanced-circuit gates, `71/71` tests) shows intrinsic flat-surface routing suppresses localized-particle echo damage by `70%` (`15.88` vs `52.74` bits at `N = 480`) while amplifying shuffled-particle damage by `+62%` (`79.07` vs `48.80` bits), with exact unique-shortest-path non-branching survival probability $P_{\mathrm{survival}}(k) = [1 - p(1-p)]^k$ and sharp counterexample verified exhaustively (`2^20` $K_5$ states & `145` $C_6 \square C_6$ polynomial coefficients).
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

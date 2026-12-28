@@ -42,3 +42,16 @@ All `236/236` Wolff chains cleared first-zero Sokal $T_{\mathrm{eff}}(|m|) \ge 1
 ## 2. Binding Conservative Rulings & Next Frontier (`EXP-024`)
 
 Per Role 6 (`reports/negative_results/adversarial_review_exp022b.md`), Stage 7 `REALITY` remains **`0/4`** and Stages `SCALE`/`TIME` remain hard-capped at **`2/4`** (`13/28` overall) because `EXP-022/b` tests separate dynamical probes on frozen `EXP-017` graphs whose local two-square/degree-4/bipartition constraints were imposed inputs. The next highest-information-gain frontier (**`EXP-024`**) directly attacks **single-rule co-evolving spin-graph dynamics** without imposed degree-4, bipartition, or two-square constraints.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

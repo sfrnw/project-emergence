@@ -58,3 +58,16 @@ All three arms used an identical `260,000`-step Metropolis + exact AF Wolff anne
 - **Tests & Verifier**: `tests/test_exp038.py` (`2/2` PASS), `reports/verification/check_038.py` (`48/48` graphs, `max_raw_diff = 1.388e-17`, `mismatches = 0`), Role 6 100% zero-import HiGHS LP verification across all `48/48` graphs (`4,035` edges, `max_diff = 2.776e-17`, `0/576` integer/boolean mismatches) + `45/45` pixel-exact GIF frame verification.
 - **Visualizations**: `visualizations/figures/exp038_gentle_cn2_crystallization.png`, `assets/exp038-gentle-cn2-crystallization.gif`, `visualizations/interactive/exp038_gentle_cn2_live.html`.
 - **Next Experiment (`EXP-040`)**: Prospectively test the **exact constant single-rule Theorem 1 Hamiltonian (`eta = 0.5`, zero parameter ramping, zero hard constraints)** with an **exact detailed-balance 80% 2-edge switch / 20% add-delete proposal kernel** and **3-cycle cyclic warm annealing concentrating >70% of a `320,000`-step budget in $T \in [0.32, 0.80]$** from scratch on fresh Erdős–Rényi graphs at `N = 36` and `N = 48` (plus `eta = 1.0` comparison & `J = 0` null), directly targeting prospective multi-size single-rule flat 2D manifold crystallization (**`SPACE: 2/4 -> 3/4`**).
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

@@ -56,3 +56,16 @@ Four equal-compute (`180,000` MC steps/job) arms were run:
 - **Unit Tests & Verifier**: `tests/test_exp034.py` (`4/4` PASS), `reports/verification/check_034.py` (`max_raw_diff = 2.842e-14`, `mismatches = 0`), Role 6 100% HiGHS LP verification across all `48/48` graphs (`4,041` edges) and bit-exact movie check.
 - **Visualizations**: `visualizations/figures/exp034_pt_wolff_ricci_flat.png`, `assets/exp034-pt-wolff-ricci-flat.gif`, `visualizations/interactive/exp034_pt_wolff_live.html`.
 - **Next Experiment (`EXP-036`)**: Prove the **Exact Local 2-Hop Congestion Equivalence Theorem** ($\mathrm{cn}(i, j) \le 2$ + $\kappa_{\mathrm{OR}}(e) = 0 \iff$ strictly `2` squares per edge, zero $K_{2,3}$ branches, zero $C_m[2K_1]$ blow-ups!) and add the purely 2-hop local penalty $\eta \sum_{u<v, A_{uv}=0} \max(0, (A^2)_{uv} - 2)^2$ (zero square counting, reuses incremental `A2`) + Role 6 re-audit of patched `ricci_flat_quantization_and_k23_nonmanifolds.md`.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

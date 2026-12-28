@@ -9,3 +9,16 @@ In [Session 26](2026-12-24_session26_summary.md), no network changed its selecte
 A separate test applied a much larger change of 1% to one link at a time. We checked both signs on every candidate link. Only one of the six networks changed a mutually accepted link within 40 steps. Four interventions changed that network, all on the first step. In another network, individual preferences changed while every mutually accepted link stayed the same.
 
 H051a is [DERIVED] for the stored inputs. H051b is [REFUTED] because it required changes in at least five networks. The proof starts with numbers already calculated and stored. Fresh measurements, different starting networks and future floating-point calculations fall outside its scope. The ledger remains 12/28.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

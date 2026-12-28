@@ -69,3 +69,16 @@ The primary run took 117 seconds of 600 allowed.
 Severity was low for H058a, H058b and H058d. Pilot runs on the same ensembles had already shown the outcomes, and the type in the bipartite arm is fixed by parity. H058c is the most informative test. The wording of H058a in the specification, "the low-action states are not circles", is wrong for connected graphs, because the ring of tiles is a circle at large scale.
 
 Annealing gives low-action states and says little about equilibrium. At fixed beta and growing N random graphs outnumber ladders in every arm. Role 6 estimates the crossover near beta = 1.3 at N = 60 and 2.8 at N = 1,000. With triangles allowed, truncated cubic graphs also have zero action and at N = 60 have about 2e7 times as many labelled copies as ladders, so ladders cannot dominate that space at any beta.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

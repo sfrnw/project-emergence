@@ -9,3 +9,16 @@ Some of these are wide sheets and some are long narrow tubes. No rule that looks
 Simulations are another matter. Slow cooling got more vertices into flat surroundings than before, and still froze with many small defects. None of 18 runs reached a perfect surface.
 
 One of our tests was weaker than we thought. We measured the largest perfect square patch in each network. Our reviewer showed that a true sheet with the same number of scratches would also score low. The networks are damaged. Whether they are damaged sheets is not settled by that number.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

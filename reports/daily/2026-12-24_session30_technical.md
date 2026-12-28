@@ -33,3 +33,16 @@ python -m pytest -q tests/test_session30.py
 ~~~
 
 For a fresh primary replay, set PYTHONPATH to src and both OPENBLAS_NUM_THREADS and MKL_NUM_THREADS to 1. Load experiments/EXP-008s/run_exp008s.py with runpy.run_path and set the returned main function's globals entry OUT to a new absent directory inside reports/verification before calling it. Compare decisions, stored arrays and numerical summaries separately from timing.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

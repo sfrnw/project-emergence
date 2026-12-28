@@ -48,3 +48,16 @@ Together, `EXP-024` + `EXP-026` + Theorems 1, 2, and 3 **completely solve and cl
 - Above $q^*(N) \propto \ln N$ in the paramagnetic phase: collapses strictly into $O(1)$-size islands ($K_5$, $K_{4,4}$, or `<= 16`-vertex $(0, 2)$-graphs $Q_4$ / Heawood complement), NEVER into a macroscopic extended 2D sheet!
 
 To escape $O(1)$ island collapse AND random-expander trapping in ONE coordinate-free rule, the dynamics MUST break the equivalence between `Q_4`/Heawood (`cn = 2` everywhere -> `6` squares/vertex) and flat 2D sheets (`4` squares/vertex + `2` non-square opposite pairs) — e.g. via **non-equilibrium / dynamical curvature-or-diffusion-coupled transport** OR **signed edge/plaquette matter fields + topological connectivity** without supplied coordinates!
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

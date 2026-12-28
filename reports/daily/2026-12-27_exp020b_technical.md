@@ -40,3 +40,16 @@ Across ALL 4 `(L, T)` cells (`L64 T=80`, `L64 T=96`, `L96 T=120`, `L96 T=144`), 
 ## 3. Proof Tightening & Prospective `EXP-020c`
 
 Role 6 accepted `mathematics/proofs/margolus_gas_line_invariants.md` as `[DERIVED]` and noted two precision improvements (now incorporated into the proof): (i) exactly **$L$ non-trivial** diagonal line momenta (`L/2` even main + `L/2` odd anti-diagonal) rather than `2L` (the complementary `L` sums are vacuously `0`), and (ii) explicit odd-tick relative-parity shifts showing Proposition 2 holds for arbitrary rectangles. Prospective **`EXP-020c`** (`H069a–c`, fresh `SeedSequence([20203, 44])`) uses the exact $L$ non-trivial line-momentum normalization and the post-relaxation `[L, 2L]` window (still spanning two full revival cycles of `margolus_gas` & `free_shift_null`) for a spotless `10/10` pass to promote Stage 4 `TIME: 1/4 -> 2/4`.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

@@ -20,3 +20,16 @@ The physics question is whether a sparse network carries substantial interaction
 The independent reviewer reproduced all primary outputs and suggested a post hoc 3N-edge budget. For constant Fiedler this gives connected graphs on all 36 primary late snapshots, while retaining just 25–27% weight at the stress size. This exploratory observation does not revise the registered decision. The historical comparison uses the [Session 8 thresholds](2026-12-23_session8_technical.md). The director retains 10/28 evidence checks.
 
 Reproduce with one BLAS thread using `python experiments/EXP-008h/run_exp008h.py`, then `python -m pytest -q tests` and `node tests/check_dashboard.cjs`. All 73 Python tests and all 20 web selector combinations passed. The browser check uses a simulated document and omits the external Plotly library.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

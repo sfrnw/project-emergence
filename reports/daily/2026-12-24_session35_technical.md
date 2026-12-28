@@ -68,3 +68,16 @@ The primary run took 380 seconds of 1,500 allowed.
 ## Limits
 
 Annealing had not converged. The action per vertex rises from 0.07 at N = 36 to 0.17 at N = 196, and four of the six largest runs were still improving at the last temperature. Equilibrium behavior and sizes above 196 are unknown from this experiment. The torus index ratio quoted in the specification (0.43) should read 0.46.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

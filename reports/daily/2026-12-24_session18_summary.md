@@ -22,3 +22,16 @@
    - **Physical Mechanism Uncovered**: Microscopic reversibility + exact 2-step mass conservation are **necessary** for `max_mass_error == 0`, but **NOT sufficient** for elastic 2-to-2 composite soliton survival. When the 1-cell ballistic radiation channel is open (`c4comp_1_1_0_3`, `c4comp_1_0_0_3`), colliding composites evaporate into free 1-cell photons; when it is kinematically closed (`Critters`), two-body collisions are forced into elastic pairs (`5/9`) or clean bound oscillators (`4/9`).
    - **Decoupled Comparator Catch**: The `3` Conway Life disagreements (`2` unique classes) revealed expanding methuselah clouds (`mass -> 81–101`) genuinely emitting late secondary gliders at `t0 = 60, 64` (absent at `t = 56`), validating Golden Library Rule #4.
    - **`OBJECTS` remains `1/4` (`10/28` total)** per Role 6's conservative audit.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)
