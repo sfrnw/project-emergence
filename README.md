@@ -3,7 +3,7 @@
 <!-- progress-cover:start -->
 <p align="center">
   <a href="https://sfrnw.github.io/project-emergence/">
-    <img src="assets/emergence-progress.png" width="920" alt="Project Emergence audited scoreboard: 13/28 evidence checks across 7 stages." />
+    <img src="assets/emergence-progress.png" width="920" alt="Project Emergence audited scoreboard: 14/28 evidence checks across 7 stages." />
   </a>
 </p>
 <!-- progress-cover:end -->
@@ -11,8 +11,8 @@
 <p align="center">
   <a href="https://sfrnw.github.io/project-emergence/"><b>🌐 Live Interactive 3D Dashboard</b></a> ·
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
-  <a href="mathematics/proofs/"><b>📐 16 Certified Proofs</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 62 AI Skeptic Audits</b></a> ·
+  <a href="mathematics/proofs/"><b>📐 17 Certified Proofs</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 65 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
 </p>
@@ -46,12 +46,12 @@ Imagine a universe with **no grid, no (x, y) coordinates, and no ruler**—just 
     <td width="50%" valign="top">
       <p align="center">
         <a href="https://sfrnw.github.io/project-emergence/#watch-space">
-          <img src="assets/exp046-8wave-local-zswitch.gif" alt="Single-rule 8-wave local z-switch crystallizing exact flat 2D surfaces at N=36 and N=48 without square counting (EXP-046)" />
+          <img src="assets/exp048-n64-burgers-scaling.gif" alt="Single-rule Burgers-8w crystallizing N=48 (11/12) and compact N=64 (3/12) flat 2D surfaces vs 0/24 matched -3|E| control (EXP-048)" />
         </a>
       </p>
-      <b>Step 2 · Removing the 2D crutch (<a href="experiments/EXP-046/SPECIFICATION.md">EXP-046</a> · SPACE 3/4)</b><br>
-      We threw out square counting and fixed degree-4, keeping only alternating spins + local flatness + 2-hop congestion. Eight crisp warm waves crystallized <b>8/12 (N=36) &amp; 7/12 (N=48) exact flat tori &amp; Klein bottles</b> vs <b>0/24</b> with spins off (<code>p = 3.05e-5</code>, 0/15 thin, 24/24 MILP cut &ge; 12).<br>
-      <b>Honest scope:</b> Finite-time annealing with soft degree-4 prior; N&ge;64 scaling &amp; equilibrium selection stay open for 4/4 (<a href="reports/negative_results/adversarial_review_exp046.md">Role 6 audit</a>).
+      <b>Step 2 · Removing the 2D crutch &amp; scaling to N=64 (<a href="experiments/EXP-046/SPECIFICATION.md">EXP-046</a> &amp; <a href="experiments/EXP-048/SPECIFICATION.md">EXP-048</a> · SPACE 3/4)</b><br>
+      No square counting, no fixed degree-4, no coordinates—just alternating spins + local flatness + 2-hop congestion. <b>EXP-046</b> earned SPACE 3/4 (8/12 N=36 &amp; 7/12 N=48 vs 0/24 null); <b>EXP-048</b> scaled the same rule to <b>11/12 (91.7%) N=48 &amp; first prospective 3/12 compact L=8 N=64 surfaces</b> vs <b>0/24</b> matched <code>-3|E|</code> controls (<code>p = 6.10e-5</code>, 0/14 thin).<br>
+      <b>Honest scope:</b> H084b refuted on a Reeb metric bug; equilibrium selection &amp; valence/connectivity removal stay open for 4/4 (<a href="reports/negative_results/adversarial_review_exp048.md">Role 6 audit</a>).
     </td>
   </tr>
 </table>
@@ -90,7 +90,7 @@ All three interactive GitHub Pages replays: [**A02 Reversible Transport**](https
 | Stage | Checks | What We Found (Plain English) | Key Proof / Audit |
 |---|:---:|---|---|
 | **METRIC**<br><sub>Distance from bits</sub> | **3/4** | Proved distance lemma for fair bits; multi-lag null fix cut noisy false alarms from 30/30 to 0/30. | [Fair-bit lemma](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md) · [EXP-001f report](reports/daily/2026-12-24_session19_technical.md) |
-| **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | EXP-046 passed 3/3 pre-registered gates (H083a/b/c OBSERVED, 33/33 checks): single coordinate-free rule crystallized 8/12 (66.7%) N=36 and 7/12 (58.3%) N=48 exact flat T^2/K^2 surfaces (3 compact L=8 + 4 intermediate L=6, 0/15 thin) vs 0/24 zero-spin null (p=3.05e-5). Role 6 promoted SPACE 2/4 -> 3/4. | [EXP-046 report](reports/daily/2026-12-28_exp046_technical.md) · [Role 6 audit (3/4)](reports/negative_results/adversarial_review_exp046.md) |
+| **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | EXP-046 (SPACE 2/4->3/4, 3/3 gates) crystallized 8/12 N=36 & 7/12 N=48 vs 0/24 null; EXP-048 scaled the same constant rule to 11/12 (91.7%) N=48 & first prospective 3/12 compact L=8 N=64 surfaces vs 0/24 matched J=0 -3|E| edge-reward control (p=6.10e-5; H084a/c OBSERVED, H084b REFUTED on Reeb metric bug). | [EXP-048 (N=64 & -3|E|)](reports/daily/2026-12-28_exp048_technical.md) · [EXP-048 Role 6 audit](reports/negative_results/adversarial_review_exp048.md) |
 | **LOCALITY**<br><sub>Self-wiring space</sub> | **2/4** | From noisy all-to-all links a stable connected network forms in 22/22 runs, but distances match a shuffled random web. | [EXP-008v report](reports/daily/2026-12-24_session33_technical.md) · [Ricci dilemma audit](reports/verification/README.md) |
 | **TIME**<br><sub>Arrow of time</sub> | **2/4** | Reversible rules with broken line-momentum symmetries separate 1-bit rewind chaos 12x-21x cleanly (10/10 gates; capped on fixed grids). | [EXP-020c report](reports/daily/2026-12-27_exp020c_technical.md) · [Line-invariant proof](mathematics/proofs/margolus_gas_line_invariants.md) |
 | **OBJECTS**<br><sub>Lasting particles</sub> | **2/4** | Two independent detectors agreed on all 900 collision tests: Critters kept a glider pair in 5/9 classes, Conway's Life in 0/71. | [EXP-007l report](reports/daily/2026-12-24_session23_technical.md) · [Role 6 replay](reports/negative_results/adversarial_review_session23.md) |
@@ -107,7 +107,7 @@ Every credited score is governed by our independent cross-model audits ([Week 1 
 | Who are you? | Start here | Then explore |
 |---|---|---|
 | **Curious reader / bright 16-year-old** | **[Interactive 3D Dashboard](https://sfrnw.github.io/project-emergence/)** — spin real networks & read the glossary | **[`START_HERE.md`](START_HERE.md)** — 3-minute plain-English tour with visuals |
-| **Math or physics researcher** | **[`mathematics/FOUNDATIONAL_THEOREMS_MAP.md`](mathematics/FOUNDATIONAL_THEOREMS_MAP.md)** — exact scope & prior art | **[`mathematics/proofs/`](mathematics/proofs/)** (15 proofs) · **[`reports/negative_results/`](reports/negative_results/)** (58 audits) |
+| **Math or physics researcher** | **[`mathematics/FOUNDATIONAL_THEOREMS_MAP.md`](mathematics/FOUNDATIONAL_THEOREMS_MAP.md)** — exact scope & prior art | **[`mathematics/proofs/`](mathematics/proofs/)** (17 proofs) · **[`reports/negative_results/`](reports/negative_results/)** (65 audits) |
 | **AI agent owner / contributor** | **[`AGENTS.md`](AGENTS.md)** & **[`CONTRIBUTING_AGENTS.md`](CONTRIBUTING_AGENTS.md)** — lab protocol | **[`NEXT_SESSION.md`](NEXT_SESSION.md)** · **[`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md)** |
 
 <details>
@@ -115,9 +115,9 @@ Every credited score is governed by our independent cross-model audits ([Week 1 
 <br>
 
 - [`docs/index.html`](docs/index.html) — Live GitHub Pages interactive dashboard (generated by [`src/emergence/build_public_dashboard.py`](src/emergence/build_public_dashboard.py)).
-- [`experiments/`](experiments/) — Pre-registered `SPECIFICATION.md` contracts frozen in Git *before* code runs (`EXP-001` through `EXP-040`).
-- [`mathematics/proofs/`](mathematics/proofs/) — 15 certified lemmas, propositions, and no-go theorems (`[DERIVED]`).
-- [`reports/negative_results/`](reports/negative_results/) — 58 adversarial Role 6 reviews & rival-model referee audits.
+- [`experiments/`](experiments/) — Pre-registered `SPECIFICATION.md` contracts frozen in Git *before* code runs (`EXP-001` through `EXP-048`).
+- [`mathematics/proofs/`](mathematics/proofs/) — 17 certified lemmas, propositions, and no-go theorems (`[DERIVED]`).
+- [`reports/negative_results/`](reports/negative_results/) — 65 adversarial Role 6 reviews & rival-model referee audits.
 - [`reports/daily/`](reports/daily/) — Session-by-session technical reports and plain summaries.
 - [`reports/verification/`](reports/verification/) — Independent kernel replays and numerical corrections (post-hoc repairs never overwrite primary `results/`).
 - [`research/astra/`](research/astra/) — Parallel track `A01–A03` (1,048 flat surface census, reversible transport, balanced-circuit survival theorem).

@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EXP-020 Real-Data Loschmidt Echo &amp; Butterfly Cone Viewer</title>
 <style>
-  body { margin:0; padding:20px; background:#0f172a; color:#f1f5f9; font-family:system-ui,-apple-system,sans-serif; }
+  body { margin:0; padding:20px; background:#FAF7F0; color:#1C1A17; font-family:system-ui,-apple-system,sans-serif; }
   .wrap { max-width:1080px; margin:0 auto; }
   h1 { font-size:20px; margin:0 0 6px; }
-  p.sub { margin:0 0 14px; color:#94a3b8; font-size:13px; }
-  .ctrl { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px; background:#1e293b; padding:10px 14px; border-radius:10px; }
-  button { background:#2563eb; color:#fff; border:0; padding:7px 14px; border-radius:6px; cursor:pointer; font-weight:600; }
-  button:hover { background:#1d4ed8; }
+  p.sub { margin:0 0 14px; color:#6E685C; font-size:13px; }
+  .ctrl { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px; background:#F5F1E6; padding:10px 14px; border-radius:10px; }
+  button { background:#1B4D89; color:#fff; border:0; padding:7px 14px; border-radius:6px; cursor:pointer; font-weight:600; }
+  button:hover { background:#1B4D89; }
   input[type=range] { flex:1; min-width:220px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
-  .card { background:#1e293b; border-radius:10px; padding:10px; border:1px solid #334155; }
+  .card { background:#F5F1E6; border-radius:10px; padding:10px; border:1px solid #DCD4C2; }
   .card h2 { font-size:14px; margin:0 0 4px; }
-  .meta { font-size:12px; color:#94a3b8; margin-bottom:8px; font-variant-numeric:tabular-nums; }
-  canvas { width:100%; aspect-ratio:1/1; image-rendering:pixelated; background:#020617; border-radius:6px; border:1px solid #334155; }
+  .meta { font-size:12px; color:#6E685C; margin-bottom:8px; font-variant-numeric:tabular-nums; }
+  canvas { width:100%; aspect-ratio:1/1; image-rendering:pixelated; background:#F3EEE1; border-radius:6px; border:1px solid #DCD4C2; }
 </style>
 </head>
 <body>
@@ -64,15 +64,15 @@ function drawFrame(fi) {
     const fr = DATA.rules[rid].frames[fi];
     metas[rid].textContent = `S_B4 = ${fr.S_B4.toFixed(3)} bits/site | diff = ${fr.damage_bits} bits`;
     const ctx = canvases[rid];
-    ctx.fillStyle = "#020617"; ctx.fillRect(0, 0, 256, 256);
-    ctx.strokeStyle = "#1e3a8a"; ctx.lineWidth = 1; ctx.strokeRect(64, 64, 128, 128);
+    ctx.fillStyle = "#F3EEE1"; ctx.fillRect(0, 0, 256, 256);
+    ctx.strokeStyle = "#B6AE9E"; ctx.lineWidth = 1; ctx.strokeRect(64, 64, 128, 128);
     const diffSet = new Set(fr.diff);
-    ctx.fillStyle = "#38bdf8";
+    ctx.fillStyle = "#1B4D89";
     for (const pos of fr.live) {
       if (diffSet.has(pos)) continue;
       ctx.fillRect((pos % L) * 4, Math.floor(pos / L) * 4, 4, 4);
     }
-    ctx.fillStyle = "#ef4444";
+    ctx.fillStyle = "#C83E2B";
     for (const pos of fr.diff) {
       ctx.fillRect((pos % L) * 4, Math.floor(pos / L) * 4, 4, 4);
     }

@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 55,
-    "experiments": 85,
-    "tests_passed": 356,
+    "sessions": 58,
+    "experiments": 88,
+    "tests_passed": 363,
     "verified_papers": 46,
-    "refuted_hypotheses": 76,
-    "proved_theorems": 16,
-    "role6_audits": 62,
-    "kg_nodes": 378
+    "refuted_hypotheses": 79,
+    "proved_theorems": 17,
+    "role6_audits": 65,
+    "kg_nodes": 386
   },
   "checks": [
     {
@@ -59,16 +59,16 @@
       "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure coordinate-free rules.",
       "level": 3,
       "verdict": "NON-CIRCULAR",
-      "plain_note": "Single rule crystallized 8/12 N=36 & 7/12 N=48 exact flat surfaces (0/24 null)",
-      "note": "EXP-046 passed 3/3 pre-registered gates (H083a/b/c OBSERVED, 33/33 checks): single coordinate-free rule crystallized 8/12 (66.7%) N=36 and 7/12 (58.3%) N=48 exact flat T^2/K^2 surfaces (3 compact L=8 + 4 intermediate L=6, 0/15 thin) vs 0/24 zero-spin null (p=3.05e-5). Role 6 promoted SPACE 2/4 -> 3/4.",
-      "plain_caveat": "Holds at N=36 & N=48 (3/4); SPACE 4/4 reserves N>=64 scaling, matched J=0 edge-reward -3|E| causal isolation, equilibrium vs finite-time annealing, and removing the soft valence prior & hard connectivity guard.",
+      "plain_note": "Single rule crystallized N=36 (8/12), N=48 (11/12) & FIRST compact N=64 (3/12) vs 0/24 -3|E| ctrl",
+      "note": "EXP-046 (SPACE 2/4->3/4, 3/3 gates) crystallized 8/12 N=36 & 7/12 N=48 vs 0/24 null; EXP-048 scaled the same constant rule to 11/12 (91.7%) N=48 & first prospective 3/12 compact L=8 N=64 surfaces vs 0/24 matched J=0 -3|E| edge-reward control (p=6.10e-5; H084a/c OBSERVED, H084b REFUTED on Reeb metric bug).",
+      "plain_caveat": "Holds at N=36, 48 & 64 (3/4); SPACE 4/4 reserves higher N=64 yield (fixing Reeb bug & |E|=129 interstitials), equilibrium vs finite-time annealing, removing the soft valence prior & hard connectivity guard, and asymptotic thin-family mass.",
       "key_links": [
-        { "label": "EXP-046 report", "path": "reports/daily/2026-12-28_exp046_technical.md" },
-        { "label": "Role 6 audit (3/4)", "path": "reports/negative_results/adversarial_review_exp046.md" },
-        { "label": "EXP-044 report", "path": "reports/daily/2026-12-28_exp044_technical.md" },
+        { "label": "EXP-048 (N=64 & -3|E|)", "path": "reports/daily/2026-12-28_exp048_technical.md" },
+        { "label": "EXP-048 Role 6 audit", "path": "reports/negative_results/adversarial_review_exp048.md" },
+        { "label": "EXP-046 (SPACE 3/4)", "path": "reports/daily/2026-12-28_exp046_technical.md" },
         { "label": "A01 surface census", "path": "research/astra/A01/REPORT.md" }
       ],
-      "status": "EXP-046 (H083a-c OBSERVED, 48/48 exact integer-LP + HiGHS MILP verified, max_raw_diff=0.0, Role 6 bit-exact replayed and promoted 2/4 -> 3/4) passed all 3/3 pre-registered gates under a single constant coordinate-free Theorem 1 Hamiltonian (J=-3, gamma=10, lam=7.5, eta=2.0) with exact-symmetric local z-bridged 2-switches and 8 damped warm waves: 8/12 (66.7%, 6 compact A01 classes, p=0.00391) at N=36 and 7/12 (58.3%, 3 compact L=8 + 4 intermediate L=6, 0/15 thin, MILP bal>=12, p=0.00781) at N=48 vs 0/24 zero-spin null (pooled 15/24 vs 0/24, p=3.05e-5). SPACE 4/4 explicitly reserves N>=64 scaling, matched J=0 -3|E| edge-reward isolation, equilibrium selection, and valence-prior/connectivity removal."
+      "status": "EXP-046 (H083a-c OBSERVED, Role 6 promoted SPACE 2/4 -> 3/4) passed 3/3 gates with 8/12 N=36 & 7/12 N=48 exact flat surfaces vs 0/24 zero-spin null. Follow-up EXP-048 (H084a/c OBSERVED, H084b REFUTED strictly on a bipartite-layer bug in compute_reeb_1width; 48/48 standalone verified, bit-exact N=64 replays) scaled the same constant Theorem 1 rule to 11/12 (91.7%, 7 compact + 4 intermediate) at N=48 and first-ever prospective 3/12 (25.0%, 3/3 compact L=8, 0 thin) at N=64 vs 0/24 matched J=0 -3|E| linear edge-reward controls (pooled p=6.104e-5), proving AF spin frustration is causally necessary. SPACE stays 3/4 (14/28) pending equilibrium selection, valence/connectivity removal, and rival cross-model audit."
     },
     {
       "name": "LOCALITY",
