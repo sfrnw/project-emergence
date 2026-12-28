@@ -1,0 +1,46 @@
+{
+  "experiment": "EXP-064",
+  "seed_stream": [
+    64064,
+    137
+  ],
+  "n_runs": 40,
+  "n_workers": 6,
+  "wall_time_s": 1223.2343952999217,
+  "gates": {
+    "H094a": {
+      "pass": false,
+      "all_connected_40_40": true,
+      "n36_bip_frust0": 10,
+      "n36_non_thin_crystals": 3,
+      "n36_mag0_on_crystals": true,
+      "all_mag_defect_bounds_ok": true,
+      "gate_2_pass": false,
+      "n48_bip_frust0": 6,
+      "n48_mean_frac_d4": 0.8541666666666666,
+      "n48_mean_rms_kappa": 0.09367592789996437,
+      "n48_mean_d_s_loc_15": 1.7264763088578876,
+      "n48_mean_reeb_1width": 6.0,
+      "n48_milp_ge_10": 6,
+      "gate_3_pass": true
+    },
+    "H094b": {
+      "pass": false,
+      "ctrl_crystals_of_16": 0,
+      "ctrl_bipartite_of_16": 0,
+      "pooled_bip_wins": 16,
+      "pooled_bip_p": 1.52587890625e-05,
+      "n36_cryst_wins": 3,
+      "n36_cryst_p": 0.125
+    },
+    "H094c": {
+      "pass": true,
+      "paired8_bip_wins": 7,
+      "paired8_bip_losses": 0,
+      "paired8_bip_p": 0.0078125,
+      "wedge_mean_frust": 0.0,
+      "target4_mean_frust": 1.75,
+      "target4_crystals": 1
+    }
+  }
+}
