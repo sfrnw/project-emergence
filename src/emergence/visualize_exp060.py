@@ -94,8 +94,14 @@ def main() -> None:
     for _, r in af48.iterrows():
         ax.plot([2.2, 3.05], [float(r["bal_cut_primal_ub"]), float(r["bal_cut_shuf_ub"])], color="#1A1D24", alpha=0.35, lw=1.0, zorder=4)
         ax.scatter([2.2, 3.05], [float(r["bal_cut_primal_ub"]), float(r["bal_cut_shuf_ub"])], color="#1A1D24", s=20, zorder=5)
-    for xi, mv in zip(xpos, means_b):
-        ax.text(xi, mv + 0.5, f"{mv:.1f}", ha="center", va="bottom", fontsize=8.4, fontweight="bold")
+    col_maxes = [
+        float(af36["bal_cut_primal_ub"].astype(float).max()),
+        float(af36["bal_cut_shuf_ub"].astype(float).max()),
+        float(af48["bal_cut_primal_ub"].astype(float).max()),
+        float(af48["bal_cut_shuf_ub"].astype(float).max()),
+    ]
+    for xi, mv, mxv in zip(xpos, means_b, col_maxes):
+        ax.text(xi, max(mv, mxv) + 0.8, f"mean {mv:.1f}", ha="center", va="bottom", fontsize=8.0, fontweight="bold")
     ax.axhline(8.0, color="#C83E2B", ls=":", lw=1.1, label="1D tube C_{N/2}[2K1] cut = 8")
     ax.set_xticks(xpos)
     ax.set_xticklabels(["AF Emergent\nN=36", "Shuffled Web\nN=36", "AF Emergent\nN=48", "Shuffled Web\nN=48"], fontsize=8.2)
