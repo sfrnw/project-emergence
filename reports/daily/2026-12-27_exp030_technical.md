@@ -39,3 +39,16 @@
 2. **Genuine Growing Non-Pinched 2D-Like Geometry Without Any Imposed 2D Constraints**:
    - All `32/32` Ricci-flat runs were strictly 3-connected (`min node_connectivity = 3`, `min bal_cut = 10`, ZERO pinched dumbbells), with `r3c` growing monotonically from `N = 48` (`1.125 / 1.130`) to `N = 64` (`1.205 / 1.183`) and late-time `d_s_loc(t=15) = 1.78 / 1.83` (clearly separated from a `4 × 16` 1D tube `1.22`!).
 3. **Surgical Next Step (`EXP-032`)**: Replace `q = 4` with **$q = 1$ single antiferromagnetic spin field** (`J = -2.40` — identical per-edge energy, ZERO inter-copy spin-glass misalignment!), run **`60,000`–`80,000` MC steps** (still only `~80–100 s` thanks to our `19.75 s` incremental Numba engine!), and add **explicit discrete Urysohn 1-width / balanced-cut-width diagnostics** (inspired by `github.com/openai/math` Family 336!) to test whether `q = 1` AF + exact LP Ricci-flatness achieves true defect-free or near-flat (`rms_kappa < 0.06`, `flatE > 60%`) 3-connected 2D emergent geometry!
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

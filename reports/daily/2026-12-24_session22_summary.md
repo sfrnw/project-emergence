@@ -27,3 +27,16 @@ Out of **`844`** ordered sweep placements across all 5 rules (`0/161` disagreeme
 Independent Role 6 pure-NumPy forensic replay proved the exact cause: `(90, 3, 1)` (`first_contact_tick = 15`) and its $D_4$-isomorphic partner `(90, 1, 0)` (`first_contact_tick = 16`) produce a Conway Life methuselah that detaches a newborn glider **43 ticks after contact** — at `t_birth = 58` vs `t_birth = 59`. Classifier 1's phase window `56 <= t0 < 56 + P` (intended solely for `Critters` gliders whose `t = 56` phase splits into `[1, 1, 2]`) accepted the newborn `t = 58` methuselah glider without verifying that its vacuum-backpropagated precursor actually existed at `t = 56`. Under Golden Library discipline, `H046b` is recorded strictly as **`[REFUTED]`** and Stage 5 `OBJECTS` remains **`1/4`** (`11/28`) pending prospective `EXP-007l` with the exact `t = t_start` vacuum precursor guard and collision-relative windowing.
 
 ![EXP-007k Complete Radiation Law](../../visualizations/figures/exp007k_complete_radiation_law.png)
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

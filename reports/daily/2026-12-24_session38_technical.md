@@ -73,3 +73,16 @@ python -m pytest -q tests/test_session38.py
 ## Limits
 
 The theorem covers connected bipartite graphs at action exactly zero. It says nothing about positive action, disconnected graphs or what a given dynamics reaches. Graphs of case 1 are close to a [known classification](https://doi.org/10.1016/S0012-365X(02)00818-X) of locally grid graphs. We found no earlier source for the chains.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

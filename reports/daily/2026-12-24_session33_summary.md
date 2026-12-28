@@ -7,3 +7,16 @@ We started 64 agents with every pair weakly linked, small random differences bet
 Then we asked whether the result looks like a space. In a flat grid, distances grow quickly as the grid gets larger. Here they are slightly shorter than in a random network with the same number of links. So it is a stable network without geometry.
 
 Three results went against us. Most surviving links were already slightly favored by the random start, so the rule amplifies chance. We had predicted how a certain measure of dimension would behave as the network grows, and it fell a little too far, so that prediction failed. We also found that the measured information does almost nothing here. Replace it with the strength of the link itself and nearly the same network appears. Competition for a limited budget does the work.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

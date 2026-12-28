@@ -49,3 +49,16 @@ Independent Role 6 re-aggregation of all `630` rows in `results/EXP-001f/trials.
 - **`H043a`**: **`[OBSERVED]`** (scoped to stationary global nulls above $c_T$ for `flattop_pw` and global nulls for `circular_shift`).
 - **`H043b`**: **`[REFUTED]`** (logged honestly with causal explanations for both failures).
 - **Stage 1 `METRIC`**: Held at **`3/4`** (`10/28` total credited evidence ledger).
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

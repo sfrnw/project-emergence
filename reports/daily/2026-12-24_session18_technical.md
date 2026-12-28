@@ -45,3 +45,16 @@
 - **Role 6 Classifier Disagreement Forensics (`3` Conway Life placements = `2` unique classes)**:
   - `(90, 1, 0)` and mirror pair `(180, 1, 2)/(180, 3, -2)` form expanding methuselah clouds (`mass -> 81–101`) emitting genuine secondary gliders at `t0 = 60` and `t0 = 64` (captured by `L_min = 32` tracker on `[56, 96]`, absent at `t = 56` in the `[56, 96]` full-orbit verifier). On those exact 3 ICs, `HighLife` diverges via `B6` at `t = 20, 24, 25` and emits no glider in `[56, 64]`.
 - **Stage Ledger Decision**: Both `H042a` and `H042b` are recorded **`[REFUTED]`**; **`OBJECTS` stays `1/4`** (`10/28` total) pending detector cleanup (`intermediate-frame claiming` + minimal-period enforcement).
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

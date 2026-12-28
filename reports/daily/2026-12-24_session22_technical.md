@@ -61,3 +61,16 @@ Standalone pure-NumPy replay by Role 6 (`adversarial_review_session22.md`) prove
 - **`H046a`**: **`[OBSERVED]`** (`3/3` gates passed and independently reproduced).
 - **`H046b`**: **`[REFUTED]`** strictly on `g4` (`1/844` ordered placements); zero goalpost moving.
 - **Stage 5 `OBJECTS`**: Held conservatively at **`1/4`** (`11/28` total), matching the exact `EXP-006c -> EXP-006d` precedent prior to prospective `EXP-007l`.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

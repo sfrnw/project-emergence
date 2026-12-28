@@ -9,3 +9,16 @@ We start with a random tangle in which every vertex has four links. Links are sw
 We had asked for 10 successes at 64 vertices and got 9, so that prediction failed.
 
 Two cautions. The rule already asks for two squares per link, which is what a surface looks like up close. So being two-dimensional is put in by hand, and only the closing up is found. And larger networks take much longer. The runs that did not finish were not in disorder. They had closed into the wrong surface, a sphere or a projective plane. The next session looks at those.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

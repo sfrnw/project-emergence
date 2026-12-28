@@ -72,3 +72,16 @@ python -m pytest -q tests/test_session41.py
 ## Limits
 
 Degree four, bipartition, connection and the limit on common neighbors are imposed. Edge bits carry signs, so bits and graph together are not a classical statistical model. The sum over edge bits is the step used in [Wegner's duality (1971)](https://doi.org/10.1063/1.1665530), and weights that depend on the Euler characteristic are standard for random surfaces. Largest weight does not mean most probable. The number of ways to split a graph into pieces can outweigh the cost, which Session 42 examines.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

@@ -18,7 +18,11 @@ nor a difference in first-split time explains the reversal here. Changing
 the background can reverse the preferred growth map. The model still
 supplies a static graph and a clock.
 
-[Open the offline replay](replay.html) in a browser to switch the background
+![A04 animated replay. Three starting differences become three on intrinsic routes and five on balanced routes.](preview.gif)
+
+[Play A04 in your browser](https://sfrnw.github.io/project-emergence/astra/a04.html) | [Download the offline viewer](replay.html?raw=1) | [All animations](../README.md)
+
+The preview shows one 48-vertex run. In the player, switch the background
 while keeping the graph, two maps and probe fixed. The first 48-vertex
 class, first probe and all 32 blocks are available. Each panel shows the
 distance between two copies evolved with its indicated map. Coordinates

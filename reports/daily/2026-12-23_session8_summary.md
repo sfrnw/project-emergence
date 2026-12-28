@@ -9,3 +9,16 @@ A separate tracker found a moving pattern in pure noise even after we required 2
 The independent referee reviewed earlier claims. We retained a result about distances between fair bits and narrowed the graph proof to a bound on treewidth. The evidence ledger now credits 10 checks across seven questions. No question has cleared all four checks.
 
 [Technical report](2026-12-23_session8_technical.md) · [Review](../negative_results/adversarial_review_session8.md) · [Weekly audit](../negative_results/cross_model_audit_astra_week1.md)
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

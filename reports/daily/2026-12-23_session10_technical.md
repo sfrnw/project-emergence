@@ -20,3 +20,16 @@ All 360 degree-preserving rewires across both arms were connected, so coverage i
 The physics and mathematical reviews distinguish imposed priors and budgeted extraction. Computational and information checks cover independent stream assignment, threshold ties and full-process prediction. Complex systems analysis separates edge turnover from topology. The historical comparison with [Session 9](2026-12-23_session9_technical.md) retains H033's miss. The director accepts the narrow replication and keeps the ledger unchanged.
 
 Run with single-threaded BLAS using `python experiments/EXP-008i/simulate.py`, then `python experiments/EXP-008i/analyze.py`, `python -m pytest -q tests` and `node tests/check_dashboard.cjs`. All 78 Python tests and 20 selector combinations passed.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

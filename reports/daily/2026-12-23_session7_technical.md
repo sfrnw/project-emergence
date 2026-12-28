@@ -34,3 +34,16 @@ Session 7 tested three high-information-gain hypotheses (`H028`, `H029`, `H030`)
 - Figures: `visualizations\figures\exp008f_plaquette_vs_scaleinv_birkhoff.png`, `exp009c_true_kesten_stigum_bp.png`, `exp007e_objects_settled_survival.png` (+ interactive Plotly HTMLs).
 - Knowledge Graph: `180` nodes, `61` edges (`knowledge\knowledge_graph.json`).
 - Session 8 targets: `EXP-008g` (coordinate-free global Fiedler gradient $\nabla_W \lambda_2(L_W)$ vs $K_5$-clique detachment at `ep=120`), `EXP-007f` (deduplicated active `period >= 2` oscillators + causal-cone two-body scattering), and full ingestion of Week 1 `GPT-6.3-Astra High` cross-model audit (`@thread:thr_d42gpg3u2w`).
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

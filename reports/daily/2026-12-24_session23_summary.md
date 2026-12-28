@@ -14,3 +14,16 @@ In [Session 22](2026-12-24_session22_summary.md), a glider in Conway's Life appe
 | Life and HighLife retained an intact pair | 0 of 71 in each |
 
 The second detector's outcomes stayed the same in all 161 cases. The gain is a more reliable measurement of persistence. A matching pattern after impact does not establish that it is the very same object. These results concern five rules on supplied grids. The moving cells sometimes called "photons" here are simulation patterns.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

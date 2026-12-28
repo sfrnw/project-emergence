@@ -7,3 +7,16 @@ Last session a new measurement erased the difference between two networks in 31 
 Then we checked something we should have checked earlier. How strong are the two links that were trading places? Each has a weight of 0.0002. Strong links in the same network have 0.2125, a thousand times more. For five sessions we had been watching the order of two links that had almost vanished.
 
 The earlier calculations are right as far as they go. They describe a ranking. They do not describe a change in who influences whom. The next experiment separates strong links from vanished ones on networks we have never used.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

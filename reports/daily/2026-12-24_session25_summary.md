@@ -9,3 +9,16 @@ The harder question was how many links would survive through five checkpoints as
 Both predictions failed under the [registered criteria](../../experiments/EXP-008n/SPECIFICATION.md). H049a required both better repeatability and a large gain in persistence. H049b also required a connected, nearly flat structure. Longer observations changed the average strength of the measured relationships as well as their variability, so the experiment cannot tell us how much of the remaining turnover comes from sampling noise.
 
 Both H049a and H049b are [REFUTED] for this test. LOCALITY stays at 2/4 and the total at 12/28.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)
