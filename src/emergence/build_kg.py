@@ -1040,4 +1040,36 @@ if __name__ == "__main__":
         "date": TODAY,
         "epistemic_status": "OBSERVED",
     })
+    s1_nodes.append({
+        "id": "exp:EXP-019",
+        "type": "Experiment",
+        "label": "EXP-019: Exact Counts of Flat Sheets, Projective Planes & Spheres vs Parallel Tempering (H066a/b/c OBSERVED, Theorem #17 DERIVED)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "eq:flat_sheets_growing_beta",
+        "type": "Equation",
+        "label": "Theorem 17 (EXP-019 Prop 1): Flat Sheets Lose to Cube Foams at Every Fixed Beta (Requires beta(N) > (3/4) ln N - C along N=8K)",
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "eq:flat_sheets_growing_beta",
+        "target": "exp:EXP-019",
+        "type": "Supports",
+        "evidence": "Proves N=8K cube-foam weight exceeds all flat surfaces combined for fixed beta and beta(N) <= (3/4) ln N - C via Poisson limit E[B1]=4, E[B2]->4.5, P->exp(-8.5); Role 6 audited and certified as Theorem #17 (proved_theorems=17).",
+        "confidence": 1.0,
+        "source_ref": "mathematics/proofs/flat_sheets_need_growing_beta.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-019",
+        "target": "concept:emergent_geometry",
+        "type": "Is experimentally tested by",
+        "evidence": "Exact enumeration matches OEIS A111361 across n=8..34 squares (1,074 surfaces independently verified by check_019.py); 6-ladder tempering passes H066a/b/c (1.034-1.169x within 1.35x; 6/6 warm sphere vs 6/6 cold flat at N=36), while Role 6 exposes T(34,1,9) narrow-doorway flat deficit (0 visits in 5k replay), N=36 start split (1.220 vs 0.876), and two_projective non-ergodicity (0/6 at N=36).",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-019/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

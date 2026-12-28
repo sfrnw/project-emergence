@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-28T13:13:58.210988+00:00",
-  "node_count": 378,
-  "edge_count": 228,
+  "generated_utc": "2026-12-28T14:01:14.279732+00:00",
+  "node_count": 380,
+  "edge_count": 230,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2451,6 +2451,18 @@
       "type": "Experiment",
       "label": "EXP-046: 8-Wave High-Local z-Switch Multi-Size Crystallization (3/3 Gates PASSED: 8/12 N=36 & 7/12 N=48, SPACE 2/4 -> 3/4)",
       "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-019",
+      "type": "Experiment",
+      "label": "EXP-019: Exact Counts of Flat Sheets, Projective Planes & Spheres vs Parallel Tempering (H066a/b/c OBSERVED, Theorem #17 DERIVED)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "eq:flat_sheets_growing_beta",
+      "type": "Equation",
+      "label": "Theorem 17 (EXP-019 Prop 1): Flat Sheets Lose to Cube Foams at Every Fixed Beta (Requires beta(N) > (3/4) ln N - C along N=8K)",
+      "epistemic_status": "DERIVED"
     }
   ],
   "edges": [
@@ -4743,6 +4755,26 @@
       "evidence": "Applies 63-stage 8-wave high-local (0.01,0.94,0.05) schedule (518k steps, eta=2.0, unweakened thresholds) and passes 3/3 pre-registered gates (H083a/b/c OBSERVED, 48/48 standalone verified max_raw_diff=0.0, bit-exact replay & Role 6 audited): 8/12 (66.7%, 6 compact classes, p=0.0039) at N=36 and 7/12 (58.3%, 3 compact L=8 + 4 intermediate L=6, 0 thin, p=0.0078) at N=48 vs 0/24 null (pooled p=3.05e-5; 24/24 MILP bal>=12), advancing Stage 2 SPACE 2/4 -> 3/4 (14/28).",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-046/SPECIFICATION.md",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "eq:flat_sheets_growing_beta",
+      "target": "exp:EXP-019",
+      "type": "Supports",
+      "evidence": "Proves N=8K cube-foam weight exceeds all flat surfaces combined for fixed beta and beta(N) <= (3/4) ln N - C via Poisson limit E[B1]=4, E[B2]->4.5, P->exp(-8.5); Role 6 audited and certified as Theorem #17 (proved_theorems=17).",
+      "confidence": 1.0,
+      "source_ref": "mathematics/proofs/flat_sheets_need_growing_beta.md",
+      "date": "2026-12-28",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "exp:EXP-019",
+      "target": "concept:emergent_geometry",
+      "type": "Is experimentally tested by",
+      "evidence": "Exact enumeration matches OEIS A111361 across n=8..34 squares (1,074 surfaces independently verified by check_019.py); 6-ladder tempering passes H066a/b/c (1.034-1.169x within 1.35x; 6/6 warm sphere vs 6/6 cold flat at N=36), while Role 6 exposes T(34,1,9) narrow-doorway flat deficit (0 visits in 5k replay), N=36 start split (1.220 vs 0.876), and two_projective non-ergodicity (0/6 at N=36).",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-019/SPECIFICATION.md",
       "date": "2026-12-28",
       "epistemic_status": "OBSERVED"
     }

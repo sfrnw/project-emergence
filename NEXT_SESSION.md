@@ -1,15 +1,13 @@
-# Next Session Plan — Project Emergence (Post-EXP-046, Stage 2 SPACE = 3/4, Ledger = 14/28)
+# Next Session Plan — Project Emergence (Post-EXP-019 Certification, Ledger = 14/28, 17 Certified Theorems)
 
-**Active Branch**: `neon/exp048-n64-scaling-and-edge-reward-ablation` (off `origin/main` after `EXP-046` `SPACE: 3/4` push)  
-**Current Audited Ledger**: **`14/28`** (`METRIC 3, SPACE 3, LOCALITY 2, TIME 2, OBJECTS 2, SCALE 2, REALITY 0`; `16` certified theorems)
+**Current Audited Ledger**: **`14/28`** (`METRIC 3, SPACE 3, LOCALITY 2, TIME 2, OBJECTS 2, SCALE 2, REALITY 0`; **`17`** certified theorems)
 
-## Immediate Execution: `EXP-048` (`N = 64` Scaling + Matched `J = 0` Edge-Reward `-3|E|` Causal Control + Intrinsic `A01` Shape Metrics)
+## Immediate Execution (`EXP-047`, Odd Track): Emergent-Substrate Unification Probe (`METRIC + SCALE + REVERSIBLE CAUSALITY`) on Single-Rule Self-Crystallized `EXP-046` Flat 2D Manifolds
 
-Directly addressing every remaining Stage 2 reservation flagged by Astra Cross-Model Audit #2 Section 3.3 and Role 6's `EXP-046` audit (`reports/negative_results/adversarial_review_exp046.md`):
-1. **Frozen `EXP-046` Single-Rule Constant Theorem 1 Hamiltonian at `N = 64` (Zero Re-Tuning!)**:
-   - Primary arm (`local_zsw_8w_eta20`): `J = -3.00, gamma = 10.0, lam = 7.5, eta = 2.00` (exact same frozen rule & 8-wave high-local `(0.01, 0.94, 0.05)` 3-move kernel at `N = 64`!).
-   - **Matched Edge-Reward Control (`edge_reward_j0_ctrl`)**: `J = 0.00` + explicit linear edge reward `-3|E|` (`-3.0 * m`, matching the exact `-|J||E|` ground-state energy slope of aligned AF spins WITHOUT any spin field or bipartition!) + same `gamma = 10.0, lam = 7.5, eta = 2.00` and identical 8-wave schedule — directly isolating whether AF spin bipartition (not merely `-3|E|` density pressure!) is causally necessary for flat 2D manifold crystallization!
-   - **Pure Zero-Spin Null (`no_spin_8w_null`)**: `J = 0.00` (no edge reward, baseline reference).
-2. **Intrinsic `A01` Geometry & Non-Pinched Metrics (Replacing Fixed-`t` `d_s_loc_15`)**:
-   - Exact `A01` Deck classification (`surface.py`), exact homological systole ratio $L_{\mathrm{sys}} / \sqrt{N}$ (compact `>= 1.0`, intermediate `[0.75, 1.0)`, thin `< 0.75`), exact HiGHS MILP min-bisection (`>= 10` at `N = 64`), and size-rescaled return curve `d_s_loc(t = round(0.40 * N))` alongside `reeb_1width` and `r3b`.
-3. **Full Golden Library Provenance**: Freeze `SPECIFICATION.md` before code, commit `tests/test_exp048.py` before primary data, verify `100%` of terminal graphs with `check_048.py`, render 4-panel PNG + 3D rotating GIF (`N = 64`!) + HTML5 viewer, run independent Role 6 audit, run `research/astra/link_daily.py`, and push to `origin/main`!
+Directly addresses Astra Cross-Model Audit #2 Section 2.5 ("Do not transfer the `EXP-022b` result to single-rule substrates without testing them") and probes the Stage 7 `REALITY` (`0/4`) / `LOCALITY` / `SCALE` / `TIME` substrate-unification barrier without duplicating `EXP-048` (`N = 64` & `-3|E|` control in Neon) or `A05`/`valence` (Astra):
+1. Take all `15` certified single-rule coordinate-free `EXP-046` closed flat 2D manifolds (`8` at `N = 36` + `7` at `N = 48`, zero hard degree-4 / bipartition / square counting / coordinates) alongside paired `EXP-046` non-crystallized defect runs (`9`), paired `no_spin_8w_null` (`J = 0`, `24` graphs), and fresh matched bipartite 4-regular random graphs (RRG-4, `24` graphs).
+2. Test **three coordinate-free physical laws ON THE SAME SINGLE-RULE SUBSTRATE** with fresh disjoint seeds:
+   - **Part A (`METRIC`)**: Blind adjacency & geodesic metric recovery purely from antiferromagnetic spin trajectories (the exact spin sign that crystallized the substrate!) with corrected multi-lag autocorrelation threshold.
+   - **Part B (`SCALE`)**: Double critical Ising crossover ($\beta_c^{2D} = 0.4407$ vs $\beta_c^{\text{Bethe}} = 0.3466$) with certified Sokal $T_{\mathrm{eff}} \ge 100$ separating `EXP-046` crystals from `J = 0` null graphs and matched bipartite RRG-4.
+   - **Part C (`TIME` & `LOCALITY`)**: Coordinate-free bijective bipartite graph cellular automaton (`0` reversal errors, `0` geodesic superluminal violations, causal arrival separation `t_25`, and 1-bit Loschmidt echo) + real-data 3D rotating causal wave animation on an `EXP-046` `N = 48` crystal.
+3. Follow full Golden Library provenance: freeze `SPECIFICATION.md` before code, commit unit tests + zero-import verifier before primary data, run independent Role 6 audit, update visuals/KG/dashboard, and push to `origin/main`.
