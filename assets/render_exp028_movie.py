@@ -14,6 +14,16 @@ import math
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _editorial_font(size: int = 12):
+    for p in ("C:/Windows/Fonts/segoeui.ttf", "segoeui.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
+        try:
+            return ImageFont.truetype(p, size)
+        except OSError:
+            continue
+    return ImageFont.load_default()
+
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "results" / "EXP-028" / "ccm_movie_data.json"
 OUT_GIF = ROOT / "assets" / "exp028-ccm-vs-ricci-flat.gif"
@@ -36,11 +46,11 @@ def project(
 
 def render_gif(data: dict) -> None:
     W_img, H_img = 1080, 440
-    font = ImageFont.load_default()
+    font = _editorial_font(12)
     arm_specs = [
-        ("ccm_lamas_no_hastings", "CCM Lamas (no Hastings)", (251, 191, 36), (251, 191, 36)),
-        ("ccm_lamas_exact_mh", "CCM Exact MH (+ Hastings)", (248, 113, 113), (248, 113, 113)),
-        ("ricci_flat_exact_mh", "Exact Ricci-Flat MH (sum k^2)", (52, 211, 153), (52, 211, 153)),
+        ("ccm_lamas_no_hastings", "CCM Lamas (no Hastings)", (196, 132, 24), (196, 132, 24)),
+        ("ccm_lamas_exact_mh", "CCM Exact MH (+ Hastings)", (200, 62, 43), (200, 62, 43)),
+        ("ricci_flat_exact_mh", "Exact Ricci-Flat MH (sum k^2)", (27, 77, 137), (27, 77, 137)),
     ]
     n_stages = len(data["arms"]["ccm_lamas_no_hastings"]["frames"])
     sub_steps = 5
@@ -50,14 +60,14 @@ def render_gif(data: dict) -> None:
         si = fi // sub_steps
         ang_y = 0.35 + 2.0 * math.pi * (fi / float(n_stages * sub_steps))
         ang_x = 0.32
-        img = Image.new("RGB", (W_img, H_img), (15, 23, 42))
+        img = Image.new("RGB", (W_img, H_img), (250, 247, 240))
         draw = ImageDraw.Draw(img)
 
         draw.text(
             (16, 10),
             f"EXP-028 Coherence-Curvature Model (arXiv:2511.13423v3) vs Exact LP Ollivier-Ricci Flatness (N=32, seed=0) | "
             f"Frame {si+1}/{n_stages} | 3D layout from path lengths only",
-            fill=(226, 232, 240),
+            fill=(28, 26, 23),
             font=font,
         )
 
@@ -70,26 +80,26 @@ def render_gif(data: dict) -> None:
                 (20 + idx * 360, 50),
                 f"<d>={fr['mean_deg']:.1f} | k={fr['mean_kappa']:+.2f} rms={fr['rms_kappa']:.2f} | "
                 f"<dist>={fr['mean_dist']:.2f} ds={fr['d_s']:.2f}",
-                fill=(148, 163, 184),
+                fill=(110, 104, 92),
                 font=font,
             )
 
             pts = [project(p, ang_y, ang_x, cx, cy, 118.0) for p in fr["positions"]]
             edge_items = [(0.5 * (pts[u][2] + pts[v][2]), u, v) for u, v in fr["edges"]]
             edge_items.sort(key=lambda e: e[0])
-            edge_col = (120, 53, 53) if arm_key == "ccm_lamas_exact_mh" else (100, 116, 139)
+            edge_col = (214, 168, 156) if arm_key == "ccm_lamas_exact_mh" else (182, 174, 158)
             for _, u, v in edge_items:
                 draw.line([pts[u][0], pts[u][1], pts[v][0], pts[v][1]], fill=edge_col, width=1)
 
             verts = sorted(range(len(pts)), key=lambda u: pts[u][2])
             for u in verts:
                 px, py, _ = pts[u]
-                draw.ellipse([px - 4, py - 4, px + 4, py + 4], fill=node_col, outline=(15, 23, 42))
+                draw.ellipse([px - 4, py - 4, px + 4, py + 4], fill=node_col, outline=(250, 247, 240))
 
         draw.text(
             (16, H_img - 22),
             "All runs start from Prufer trees (zero coordinates, zero hard degree-4, zero bipartition, zero explicit square counting)",
-            fill=(148, 163, 184),
+            fill=(110, 104, 92),
             font=font,
         )
         pil_frames.append(img.convert("P", palette=Image.ADAPTIVE, colors=64))
@@ -118,18 +128,18 @@ def render_html(data: dict) -> None:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EXP-028 Coherence-Curvature Model vs Exact LP Ricci Flatness (3D Interactive)</title>
 <style>
-  body {{ margin:0; padding:20px; background:#0f172a; color:#f1f5f9; font-family:system-ui,-apple-system,sans-serif; }}
+  body {{ margin:0; padding:20px; background:#FAF7F0; color:#1C1A17; font-family:system-ui,-apple-system,sans-serif; }}
   h1 {{ font-size:1.25rem; margin:0 0 6px; }}
-  .sub {{ color:#94a3b8; font-size:0.88rem; margin-bottom:14px; max-width:1040px; line-height:1.45; }}
+  .sub {{ color:#6E685C; font-size:0.88rem; margin-bottom:14px; max-width:1040px; line-height:1.45; }}
   .controls {{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }}
-  button {{ background:#1e293b; color:#f8fafc; border:1px solid #334155; border-radius:6px; padding:6px 12px; cursor:pointer; font-size:0.85rem; }}
-  button:hover {{ background:#334155; }}
-  input[type=range] {{ width:240px; accent-color:#38bdf8; }}
+  button {{ background:#F5F1E6; color:#f8fafc; border:1px solid #DCD4C2; border-radius:6px; padding:6px 12px; cursor:pointer; font-size:0.85rem; }}
+  button:hover {{ background:#DCD4C2; }}
+  input[type=range] {{ width:240px; accent-color:#1B4D89; }}
   .grid {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:14px; max-width:1160px; }}
-  .card {{ background:#1e293b; border:1px solid #334155; border-radius:10px; padding:12px; }}
+  .card {{ background:#F5F1E6; border:1px solid #DCD4C2; border-radius:10px; padding:12px; }}
   .card h2 {{ margin:0 0 4px; font-size:0.98rem; }}
-  .meta {{ color:#94a3b8; font-size:0.78rem; margin-bottom:8px; font-family:ui-monospace,monospace; }}
-  canvas {{ width:100%; height:300px; background:#0b1120; border-radius:6px; display:block; }}
+  .meta {{ color:#6E685C; font-size:0.78rem; margin-bottom:8px; font-family:ui-monospace,monospace; }}
+  canvas {{ width:100%; height:300px; background:#FAF7F0; border-radius:6px; display:block; }}
 </style>
 </head>
 <body>
@@ -145,7 +155,7 @@ def render_html(data: dict) -> None:
 </div>
 <div class="grid">
   <div class="card">
-    <h2 style="color:#fbbf24">CCM Lamas (no Hastings)</h2>
+    <h2 style="color:#C98A1E">CCM Lamas (no Hastings)</h2>
     <div id="m_ccm_lamas_no_hastings" class="meta"></div>
     <canvas id="c_ccm_lamas_no_hastings" width="360" height="300"></canvas>
   </div>
@@ -155,7 +165,7 @@ def render_html(data: dict) -> None:
     <canvas id="c_ccm_lamas_exact_mh" width="360" height="300"></canvas>
   </div>
   <div class="card">
-    <h2 style="color:#34d399">Exact Ricci-Flat MH (sum k^2)</h2>
+    <h2 style="color:#1B4D89">Exact Ricci-Flat MH (sum k^2)</h2>
     <div id="m_ricci_flat_exact_mh" class="meta"></div>
     <canvas id="c_ricci_flat_exact_mh" width="360" height="300"></canvas>
   </div>
@@ -163,9 +173,9 @@ def render_html(data: dict) -> None:
 <script>
 const DATA = {payload};
 const ARMS = [
-  ["ccm_lamas_no_hastings", "#fbbf24", "#64748b"],
+  ["ccm_lamas_no_hastings", "#C98A1E", "#64748b"],
   ["ccm_lamas_exact_mh", "#f87171", "#7f1d1d"],
-  ["ricci_flat_exact_mh", "#34d399", "#64748b"],
+  ["ricci_flat_exact_mh", "#1B4D89", "#64748b"],
 ];
 const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let playing = !reducedMotion;
@@ -223,7 +233,7 @@ function drawArm(armKey, nodeCol, edgeCol) {{
     ctx.arc(pts[u][0], pts[u][1], 4.6, 0, Math.PI * 2);
     ctx.fillStyle = nodeCol;
     ctx.fill();
-    ctx.strokeStyle = "#0f172a";
+    ctx.strokeStyle = "#FAF7F0";
     ctx.lineWidth = 1;
     ctx.stroke();
   }}

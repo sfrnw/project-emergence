@@ -2044,6 +2044,212 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H080a",
+      "title": "Constant single-rule Theorem 1 Hamiltonian (eta=0.50, 80/20 switch-weighted kernel, damped 3-wave cyclic warm annealing, 280k steps) crystallizes exact defect-free flat 2D manifolds at both N=36 (>=4/8) and N=48 (>=2/8). Passed 100% of N=36 sub-gates (5/8 perfect: 3 T^2 + 2 K^2, rms=0.028, flat=97%, 2sq=94%, gt2=4.7%, null=0/8; plus 5/8 in eta=1.00 incl. two maximally compact L_sys=8 tori), but strictly refuted at N=48 (0/8 perfect, 5/8 bip) due to Phase 0 add/del starvation (6k vs 55k draws locking 7/16 N=48 runs at |E|=97).",
+      "experiment": "EXP-040",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H080b",
+      "title": "Exact HiGHS MILP min-bisection (>=8), size-growing 2D geometry, anti-1D dimension/width at N=48, and single-quantum eta=1.0 robustness under EXP-040 Amendment 1. Passed 16/16 certified MILP bisection (min_bal_dual_lb=12/8), r3b_36=1.112, mean_dist growth, N=48 ds15=1.724 & rw=5.75, and eta=1.0 5/8 N=36 crystals, but strictly refuted on r3b_48 (1.128 < 1.14) and eta10_gt2sq_48 (0.0506 > 0.05).",
+      "experiment": "EXP-040",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H080c",
+      "title": "Astra Amendment 1 non-circular spin-blind flat-surface paired advantage of cyclic_warm_eta05 over J=0 null at each size (N=36, 48). Passed at N=36 (5/8 vs 0/8, paired advantage +0.625, exact one-sided sign-test p=0.03125), strictly refuted at N=48 (0/8 vs 0/8).",
+      "experiment": "EXP-040",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "A01-H1",
+      "title": "Exact-sector uniform labelled mass of compact flat square surfaces (L^2>=N) exceeds thin surfaces (16L^2<=9N) at all eight admissible sizes N=36..480 (1,048 intrinsic classes, 526 bipartite). Strictly refuted at N=72, 144, 240, 480 (at N=480 thin=63.79% vs compact=22.62%); analytic Theorem #14 proves 3 bounded-systole L=6 Klein classes hold exact share (r+6)/(3r+4) -> 1/3 along N=6r for prime r>=5.",
+      "experiment": "A01",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08"
+      ]
+    },
+    {
+      "id": "A01-H2",
+      "title": "Labelled orbit weighting (1/|Aut|) increases compact flat-surface share relative to unweighted class counts across N=36..480. Strictly refuted at six sizes (N=48, 72, 96, 144, 240, 480) because low-symmetry Klein bottles (|Aut|=4p) dominate labelled weight.",
+      "experiment": "A01",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ08"
+      ]
+    },
+    {
+      "id": "A02-H1",
+      "title": "Coordinate-free radius-one reversible transport on 526 bipartite A01 flat surfaces (12,624 matched trials, 57/57 tests) achieves exact reversibility, strict light-cone bounds, and localized-particle echo suppression vs matched degree-4 controls, while follow-up revealed initial-condition reversal at N=480 (-71% localized vs +67% shuffled).",
+      "experiment": "A02",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "A03-H1",
+      "title": "Under balanced-circuit controls matching both conserved-current count and circuit lengths at N=480 (15/15 gates, 71/71 tests), intrinsic flat-surface routing suppresses localized-particle echo damage by 70% (15.88 vs 52.74 bits) and amplifies shuffled-particle damage by +62% (79.07 vs 48.80 bits), explained by exact unique-shortest-path survival Theorem #15 P_survival(k)=[1-p(1-p)]^k.",
+      "experiment": "A03",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H081a",
+      "title": "Constant single-rule Theorem 1 Hamiltonian (eta=0.50, 34-stage two-regime Phase-0 80k@50% + damped 3-wave 260k@90/10, n=12 seeds) crystallizes exact defect-free flat 2D manifolds at both N=36 (>=5/12) and N=48 (>=3/12). Passed 100% of N=36 thresholds (5/12 perfect: 3 T^2 + 2 K^2 incl. first-ever C_6 x C_6 torus-6-0-6, rms=0.049, flat=94.2%, 2sq=93.5%, gt2=2.3%, null=0/12) and 12/12 bipartition at N=48, but strictly refuted at N=48 (0/12 perfect, rms=0.086, gt2=9.2%) due to Phase-0 crossover mismatch (T>=1.30), K_{2,3} trapping at eta=0.50 (10/12), and ~96% global 2-switch wormhole waste.",
+      "experiment": "EXP-042",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H081b",
+      "title": "Exact HiGHS MILP min-bisection (>=8), size-growing A01-calibrated 2D extension (r3b >= 1.08 / 1.12), and anti-1D geometry (ds15 >= 1.72, rw >= 5.50) at N=36, 48 under EXP-042. Passed 12/12 3-connectivity, certified MILP min_bal=12 at N=36, r3b_48=1.159, mean_dist growth, and rw_48=5.83, but strictly refuted on N=48 s3 pinched 6-waist cylinder (min_bal=6 < 8), r3b_36=1.0769 < 1.08, and ds15_48=1.7173 < 1.72.",
+      "experiment": "EXP-042",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H081c",
+      "title": "Astra Audit #2 non-circular spin-blind flat-surface paired advantage of phase0_cyclic_eta05 over J=0 null at each size (N=36, 48). Passed at N=36 (5/12 vs 0/12, paired advantage +0.4167, exact one-sided sign-test p=0.03125), strictly refuted at N=48 (0/12 vs 0/12, p=1.0).",
+      "experiment": "EXP-042",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "A04-H1",
+      "title": "Under an identical forced 3-port split across 109 bipartite two-circuit A03 classes at N=480 (167,424 paired trajectories, 8/8 preregistered comparisons passed, 86/86 tests A01-A04), preferred damage-limiting routing reverses by background preparation: intrinsic I beats balanced B on intrinsic backgrounds (32.60 vs 67.77 bits) while B beats I on control (69.19 vs 94.69) and shuffled (73.26 vs 112.53) backgrounds, bounded by signed-current Theorem #16.",
+      "experiment": "A04",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H082a",
+      "title": "Constant single-rule Theorem 1 Hamiltonian (J=-3, g=10, lam=7.5, eta=3.0) with exact-symmetric local z-bridged 2-switch 3-move kernel and focused Phase 0 (340k steps, n=12 seeds) crystallizes exact flat 2D manifolds at both N=36 (>=5/12) and N=48 (>=3/12). Passed 19/20 atomic checks (N=36: 7/12=58.3% across 4 compact A01 classes, rms=0.037, flat=95.3%, 2sq=95.1%; N=48: FIRST prospective 2/12 single-rule N=48 crystals torus-6-2-8 & diagonal-6-8-0, 12/12 bip/deg4/sc0, rms=0.075, flat=89.6%, 2sq=89.5%, gt2=2.1%, null=0/24), strictly refuted by 1 crystal on perf_48 (2/12 < 3/12).",
+      "experiment": "EXP-044",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H082b",
+      "title": "Exact HiGHS MILP min-bisection (>=8), size-growing A01-calibrated 2D spatial extension (r3b >= 1.06 / 1.12), and anti-1D geometry (ds15 >= 1.72, rw >= 5.50) under EXP-044. PASSED 100% of sub-gates at both N=36 and N=48 (24/24 4-connected, 100% certified MILP min_bal=12/10 >= 8, r3b=1.095/1.139, strict mean_dist CI growth, N=48 ds15=1.800, rw=5.83; 48/48 standalone verified max_raw_diff=0.0).",
+      "experiment": "EXP-044",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H082c",
+      "title": "Astra Audit #2 non-circular spin-blind flat-surface paired advantage of local_zsw_eta30 over J=0 null at each size (N=36, 48). PASSED at BOTH sizes prospectively for the first time (N=36: 7/12 vs 0/12, p=0.0078125; N=48: 2/12 vs 0/12, p=0.25; pooled 9/24 vs 0/24, p=0.00195).",
+      "experiment": "EXP-044",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H083a",
+      "title": "Constant single-rule Theorem 1 Hamiltonian (J=-3, g=10, lam=7.5, eta=2.0) with 63-stage 8-wave high-local z-switch kernel (518k steps, n=12 paired seeds) crystallizes exact defect-free flat 2D manifolds at both N=36 (>=5/12) and N=48 (>=3/12). PASSED 100% of conditions: 8/12 (66.7%, 6 compact A01 classes, rms=0.025, flat=97.7%, 2sq=97.7%) at N=36 and 7/12 (58.3%, 3 compact L=8 + 4 intermediate L=6, 0 thin, rms=0.032, flat=96.0%, 2sq=96.0%) at N=48 vs 0/24 zero-spin null; 24/24 deg4/bip/zmag/sc0.",
+      "experiment": "EXP-046",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H083b",
+      "title": "Exact HiGHS MILP min-bisection (>=8), size-growing A01-calibrated 2D spatial extension (r3b >= 1.06 / 1.12), and anti-1D geometry (ds15 >= 1.72, rw >= 5.50) under EXP-046. PASSED 100% of conditions: 24/24 4-connected, 100% certified MILP min_bal=12 at both sizes, r3b=1.105/1.178, strict mean_dist growth (min48 > max36), N=48 ds15=1.735 & rw=6.00 (12/12); 48/48 standalone verified max_raw_diff=0.0.",
+      "experiment": "EXP-046",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H083c",
+      "title": "Astra Audit #2 non-circular spin-blind flat-surface paired advantage of local_zsw_8w_eta20 over J=0 null at each size (N=36, 48). PASSED strongly at BOTH sizes independently (N=36: 8/12 vs 0/12, p=0.00391; N=48: 7/12 vs 0/12, p=0.00781; pooled 15/24 vs 0/24, p=3.05e-5), certifying Stage 2 SPACE promotion 2/4 -> 3/4 (14/28).",
+      "experiment": "EXP-046",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

@@ -1,13 +1,12 @@
-"""Render the crisp retro-sci-fi hero progress banner (assets/emergence-progress.png) from assets/progress.json.
+"""Render the editorial print-magazine progress banner (assets/emergence-progress.png) from assets/progress.json.
 
-Inspired by DenisSergeevitch/whales2human's single-glance visual progress bar, tailored to Project Emergence's
-7-stage emergent spacetime research program with pixel-art relational graph -> spacetime lattice & glider motif.
+Warm uncoated book paper (#FAF7F0), ink-black serif typography, two-ink vermilion (#C83E2B) &
+cobalt (#1B4D89) accents, booktabs rules, zero neon boxes, and strict zero-truncation pixel checks.
 """
 
 from __future__ import annotations
 
 import json
-import math
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -15,23 +14,46 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 
+PAPER = (250, 247, 240)
+PAPER_ALT = (244, 239, 227)
+INK = (28, 26, 23)
+INK_SOFT = (78, 72, 62)
+MUTED = (118, 111, 98)
+RULE = (224, 217, 200)
+VERMILION = (200, 62, 43)
+COBALT = (27, 77, 137)
+OCHRE = (212, 148, 42)
+OFF_SQ = (226, 219, 202)
 
-def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    candidates = (
-        [
-            "C:/Windows/Fonts/consolab.ttf",
-            "C:/Windows/Fonts/seguisb.ttf",
-            "C:/Windows/Fonts/arialbd.ttf",
-            "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
-        ]
-        if bold
-        else [
-            "C:/Windows/Fonts/consola.ttf",
-            "C:/Windows/Fonts/segoeui.ttf",
-            "C:/Windows/Fonts/arial.ttf",
-            "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
-        ]
-    )
+
+def _load_font(
+    size: int,
+    *,
+    serif: bool = False,
+    bold: bool = False,
+    italic: bool = False,
+    mono: bool = False,
+) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    if mono:
+        candidates = (
+            ["C:/Windows/Fonts/consolab.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"]
+            if bold
+            else ["C:/Windows/Fonts/consola.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"]
+        )
+    elif serif:
+        if bold and italic:
+            candidates = ["C:/Windows/Fonts/georgiaz.ttf", "C:/Windows/Fonts/georgiab.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-BoldItalic.ttf"]
+        elif bold:
+            candidates = ["C:/Windows/Fonts/georgiab.ttf", "C:/Windows/Fonts/timesbd.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"]
+        elif italic:
+            candidates = ["C:/Windows/Fonts/georgiai.ttf", "C:/Windows/Fonts/timesi.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf"]
+        else:
+            candidates = ["C:/Windows/Fonts/georgia.ttf", "C:/Windows/Fonts/times.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"]
+    else:
+        if bold:
+            candidates = ["C:/Windows/Fonts/segoeuib.ttf", "C:/Windows/Fonts/seguisb.ttf", "C:/Windows/Fonts/arialbd.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
+        else:
+            candidates = ["C:/Windows/Fonts/segoeui.ttf", "C:/Windows/Fonts/arial.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
     for path in candidates:
         if Path(path).exists():
             try:
@@ -41,48 +63,63 @@ def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageF
     return ImageFont.load_default()
 
 
-def _draw_pixel_artwork(draw: ImageDraw.ImageDraw, x0: int, y0: int, w: int, h: int) -> None:
-    """Draw a clean retro pixel-art visual: abstract bit-network -> 2D lattice + Conway glider + light cone."""
-    # Subtle starry pixel grid background inside artwork panel
-    draw.rounded_rectangle([x0, y0, x0 + w, y0 + h], radius=12, fill=(13, 21, 38), outline=(45, 72, 118), width=2)
+def _fit_text(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    max_width: float,
+    font: ImageFont.FreeTypeFont | ImageFont.ImageFont,
+) -> str:
+    """Ensure text fits strictly inside max_width without silent visual clipping."""
+    if draw.textlength(text, font=font) <= max_width:
+        return text
+    ellipsis = "..."
+    lo, hi = 0, len(text)
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if draw.textlength(text[:mid].rstrip() + ellipsis, font=font) <= max_width:
+            lo = mid
+        else:
+            hi = mid - 1
+    return text[:lo].rstrip() + ellipsis
 
-    # Left side: unordered relational bits (random graph nodes)
+
+def _draw_ink_motif(draw: ImageDraw.ImageDraw, x0: int, y0: int) -> None:
+    """Draw a minimal offset-print ink diagram directly on paper: tangle -> flat grid + glider."""
     pts_left = [
-        (x0 + 28, y0 + 28), (x0 + 62, y0 + 20), (x0 + 44, y0 + 56),
-        (x0 + 82, y0 + 48), (x0 + 24, y0 + 82), (x0 + 68, y0 + 86),
+        (x0 + 18, y0 + 22), (x0 + 54, y0 + 12), (x0 + 36, y0 + 50),
+        (x0 + 74, y0 + 42), (x0 + 14, y0 + 74), (x0 + 60, y0 + 78),
     ]
     for i in range(len(pts_left)):
         for j in range(i + 1, len(pts_left)):
             if (i + j) % 2 == 0 or j == i + 1:
-                draw.line([pts_left[i], pts_left[j]], fill=(55, 90, 145), width=2)
-    for px, py in pts_left:
-        draw.rectangle([px - 4, py - 4, px + 4, py + 4], fill=(94, 210, 255))
+                draw.line([pts_left[i], pts_left[j]], fill=(160, 150, 134), width=2)
+    for k, (px, py) in enumerate(pts_left):
+        col = VERMILION if k % 2 == 0 else COBALT
+        draw.ellipse([px - 4, py - 4, px + 4, py + 4], fill=col)
 
-    # Arrow from bits -> spacetime
-    ax = x0 + 102
-    ay = y0 + h // 2
-    draw.line([(ax, ay), (ax + 24, ay)], fill=(255, 204, 77), width=3)
-    draw.polygon([(ax + 24, ay - 6), (ax + 34, ay), (ax + 24, ay + 6)], fill=(255, 204, 77))
+    # Ink arrow
+    ax, ay = x0 + 92, y0 + 46
+    draw.line([(ax, ay), (ax + 24, ay)], fill=VERMILION, width=2)
+    draw.polygon([(ax + 24, ay - 5), (ax + 33, ay), (ax + 24, ay + 5)], fill=VERMILION)
 
-    # Right side: emergent 2D spacetime grid + glowing pixel Conway glider!
-    gx0, gy0 = x0 + 150, y0 + 18
+    # Flat 2D lattice + ochre glider
+    gx0, gy0 = x0 + 146, y0 + 14
     step = 18
     cols, rows = 6, 4
     for r in range(rows):
         for c in range(cols):
             cx, cy = gx0 + c * step, gy0 + r * step
             if c + 1 < cols:
-                draw.line([(cx, cy), (cx + step, cy)], fill=(36, 98, 128), width=2)
+                draw.line([(cx, cy), (cx + step, cy)], fill=COBALT, width=2)
             if r + 1 < rows:
-                draw.line([(cx, cy), (cx, cy + step)], fill=(36, 98, 128), width=2)
-            draw.rectangle([cx - 2, cy - 2, cx + 2, cy + 2], fill=(72, 235, 190))
+                draw.line([(cx, cy), (cx, cy + step)], fill=COBALT, width=2)
+            draw.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], fill=COBALT)
 
-    # Highlight a canonical pixel Conway glider on the grid (top-right cells)
     glider = [(0, 1), (1, 2), (2, 0), (2, 1), (2, 2)]
     for gr, gc in glider:
         px = gx0 + (gc + 2) * step
-        py = gy0 + (gr + 0) * step
-        draw.rectangle([px - 5, py - 5, px + 5, py + 5], fill=(255, 198, 66), outline=(255, 245, 190), width=1)
+        py = gy0 + gr * step
+        draw.rectangle([px - 4, py - 4, px + 4, py + 4], fill=OCHRE, outline=INK, width=1)
 
 
 def render_banner() -> Path:
@@ -90,129 +127,144 @@ def render_banner() -> Path:
     stages = data["stages"]
     total_checks = len(stages) * 4
     passed_checks = sum(int(s["level"]) for s in stages)
+    stats = data["stats"]
 
-    W, H = 1280, 680
-    img = Image.new("RGB", (W, H), (9, 14, 26))
+    W, H = 1280, 700
+    img = Image.new("RGB", (W, H), PAPER)
     draw = ImageDraw.Draw(img)
 
-    # Subtle dot-matrix grid background
-    for x in range(20, W, 32):
-        for y in range(20, H, 32):
-            draw.point((x, y), fill=(24, 38, 66))
+    # Subtle outer print frame
+    draw.rectangle([0, 0, W - 1, H - 1], outline=RULE, width=2)
 
-    # Outer frame
-    draw.rounded_rectangle([14, 14, W - 14, H - 14], radius=16, outline=(48, 82, 138), width=2)
+    f_mast_it = _load_font(42, serif=True, bold=True, italic=True)
+    f_mast_bd = _load_font(42, serif=True, bold=True)
+    f_deck = _load_font(18, serif=True, italic=True)
+    f_kicker = _load_font(13, bold=True)
+    f_big = _load_font(48, serif=True, bold=True)
+    f_stage = _load_font(17, serif=True, bold=True)
+    f_sub = _load_font(13)
+    f_th = _load_font(12, bold=True)
+    f_status = _load_font(13, serif=True, italic=True)
+    f_note = _load_font(15)
+    f_mono = _load_font(13, bold=True, mono=True)
+    f_foot = _load_font(13)
 
-    f_title = _load_font(36, bold=True)
-    f_sub = _load_font(17, bold=True)
-    f_big = _load_font(54, bold=True)
-    f_stage = _load_font(16, bold=True)
-    f_note = _load_font(13, bold=False)
-    f_small = _load_font(12, bold=True)
+    M = 48  # clean page margin
 
-    # Header Left: Title + Subtitle + Goal
-    draw.text((40, 32), data["title"], fill=(242, 248, 255), font=f_title)
-    draw.text((40, 76), data["subtitle"], fill=(94, 210, 255), font=f_sub)
-    draw.text((40, 102), data["goal"], fill=(154, 174, 206), font=f_note)
-
-    # Header Center-Right: Pixel-art artwork
-    _draw_pixel_artwork(draw, 695, 28, 280, 106)
-
-    # Header Far-Right: Evidence count
-    draw.rounded_rectangle([995, 28, W - 36, 134], radius=12, fill=(16, 29, 52), outline=(72, 235, 190), width=2)
-    draw.text((1036, 36), f"{passed_checks}/{total_checks}", fill=(72, 235, 190), font=f_big)
-    draw.text((1008, 104), "EVIDENCE CHECKS", fill=(210, 226, 248), font=f_small)
-
-    # Master segmented progress bar across top
-    bx0, by0, bx1, by1 = 40, 152, W - 36, 178
-    draw.rounded_rectangle([bx0, by0, bx1, by1], radius=8, fill=(18, 28, 48), outline=(45, 72, 118), width=1)
-    seg_w = (bx1 - bx0 - 12) / total_checks
-    for i in range(total_checks):
-        sx0 = int(bx0 + 6 + i * seg_w) + 2
-        sx1 = int(bx0 + 6 + (i + 1) * seg_w) - 2
-        if i < passed_checks:
-            # Cyan-to-emerald gradient
-            t = i / max(total_checks - 1, 1)
-            col = (int(52 + 20 * t), int(205 + 30 * t), int(255 - 65 * t))
-        else:
-            col = (30, 44, 72)
-        draw.rounded_rectangle([sx0, by0 + 5, sx1, by1 - 5], radius=3, fill=col)
-
-    # Legend for 4 checks
+    # Masthead left
+    draw.text((M, 28), "Project ", fill=INK, font=f_mast_it)
+    pw = draw.textlength("Project ", font=f_mast_it)
+    draw.text((M + pw, 28), "Emergence", fill=VERMILION, font=f_mast_bd)
     draw.text(
-        (40, 188),
-        "EVIDENCE LEVELS     [1] FOUND     [2] HELD OR PROVED     [3] NON-CIRCULAR     [4] SETTLED AFTER REVIEW",
-        fill=(140, 162, 198),
-        font=f_small,
+        (M, 82),
+        "Can space, time, and particles grow out of simple bits?",
+        fill=INK_SOFT,
+        font=f_deck,
     )
 
+    # Ink diagram center-right (directly on paper, zero box!)
+    _draw_ink_motif(draw, 774, 22)
+
+    # Editorial score right (clean vertical ink rule separator, zero neon box!)
+    draw.line([(1040, 28), (1040, 112)], fill=RULE, width=2)
+    score_txt = f"{passed_checks} / {total_checks}"
+    sw = draw.textlength(score_txt, font=f_big)
+    draw.text((1040 + (W - M - 1040 - sw) / 2, 26), score_txt, fill=VERMILION, font=f_big)
+    lbl = "audited checks"
+    lw = draw.textlength(lbl, font=f_sub)
+    draw.text((1040 + (W - M - 1040 - lw) / 2, 86), lbl, fill=MUTED, font=f_sub)
+
+    # Classic double magazine masthead rule (2px ink + 1px vermilion)
+    draw.line([(M, 124), (W - M, 124)], fill=INK, width=2)
+    draw.line([(M, 129), (W - M, 129)], fill=VERMILION, width=1)
+
+    # Thin quiet legend line
+    draw.text(
+        (M, 140),
+        "Four checks per chapter:  1. Found   ·   2. Held or proved   ·   3. No hidden shortcuts   ·   4. Survived rival AI skeptic",
+        fill=MUTED,
+        font=f_sub,
+    )
+
+    # Booktabs table header
+    ty = 172
+    draw.line([(M, ty), (W - M, ty)], fill=INK, width=2)
+    col_stage = M
+    col_checks = 264
+    col_status = 428
+    col_note = 568
+    note_max_w = (W - M) - col_note
+
+    draw.text((col_stage, ty + 8), "CHAPTER", fill=MUTED, font=f_th)
+    draw.text((col_checks, ty + 8), "CHECKS", fill=MUTED, font=f_th)
+    draw.text((col_status, ty + 8), "STATUS", fill=MUTED, font=f_th)
+    draw.text((col_note, ty + 8), "WHAT WE ACTUALLY FOUND", fill=MUTED, font=f_th)
+    draw.line([(M, ty + 30), (W - M, ty + 30)], fill=INK, width=1)
+
     # 7 Stage Rows
-    y_start = 216
-    row_h = 56
+    y_start = ty + 32
+    row_h = 62
     frontier_name = data.get("frontier", "")
+
     for idx, st in enumerate(stages):
         ry = y_start + idx * row_h
         is_frontier = st["name"] == frontier_name
-        bg = (22, 34, 62) if is_frontier else (14, 22, 40)
-        border = (255, 198, 66) if is_frontier else (35, 54, 88)
-        draw.rounded_rectangle([40, ry, W - 36, ry + row_h - 8], radius=10, fill=bg, outline=border, width=2 if is_frontier else 1)
+        if is_frontier:
+            draw.rectangle([M, ry, W - M, ry + row_h - 1], fill=PAPER_ALT)
+            draw.line([(M, ry), (M, ry + row_h - 1)], fill=VERMILION, width=3)
 
-        # Stage Number & Name
-        label = f"{idx + 1} · {st['name']}"
-        lbl_col = (255, 208, 86) if is_frontier else (232, 242, 255)
-        draw.text((56, ry + 13), label, fill=lbl_col, font=f_stage)
+        # Stage name + plain subtitle
+        stage_title = f"{idx + 1}. {st['name'].title()}"
+        draw.text((col_stage + (10 if is_frontier else 0), ry + 9), stage_title, fill=VERMILION if is_frontier else INK, font=f_stage)
+        plain_sub = st.get("plain_title", "")
+        if plain_sub:
+            draw.text((col_stage + (10 if is_frontier else 0), ry + 33), plain_sub, fill=MUTED, font=f_sub)
 
-        # 4 Check Pips
+        # 4 geometric ink squares
         lvl = int(st["level"])
-        px0 = 225
         for c in range(4):
-            cx0 = px0 + c * 32
+            sx = col_checks + c * 22
+            sy = ry + 22
             if c < lvl:
-                pip_col = (72, 235, 190) if lvl == 4 else (94, 210, 255)
-                if is_frontier:
-                    pip_col = (255, 198, 66)
+                sq_col = VERMILION if is_frontier else COBALT
             else:
-                pip_col = (36, 50, 78)
-            draw.rounded_rectangle([cx0, ry + 13, cx0 + 24, ry + 34], radius=4, fill=pip_col)
+                sq_col = OFF_SQ
+            draw.rectangle([sx, sy, sx + 14, sy + 14], fill=sq_col)
+        draw.text((col_checks + 96, ry + 21), f"{lvl}/4", fill=INK_SOFT, font=f_mono)
 
-        draw.text((362, ry + 15), f"{lvl}/4", fill=(215, 230, 250), font=f_small)
+        # Quiet italic status label (no pill bubble!)
+        verdict = st.get("verdict", "").lower().capitalize()
+        v_col = VERMILION if is_frontier else (COBALT if lvl >= 2 else MUTED)
+        draw.text((col_status, ry + 21), verdict, fill=v_col, font=f_status)
 
-        # Verdict Pill
-        verdict = st.get("verdict", "")
-        if "SETTLED" in verdict:
-            v_bg, v_fg = (22, 82, 68), (110, 255, 212)
-        elif "NO-GO" in verdict:
-            v_bg, v_fg = (76, 42, 92), (222, 165, 255)
-        elif "FRONTIER" in verdict:
-            v_bg, v_fg = (96, 62, 16), (255, 216, 102)
-        elif "HELD" in verdict:
-            v_bg, v_fg = (24, 62, 96), (130, 218, 255)
+        # Plain-English finding (strict zero truncation!)
+        raw_note = st.get("plain_note") or st["note"]
+        fitted = _fit_text(draw, raw_note, note_max_w, f_note)
+        if fitted.endswith("...") and not raw_note.endswith("..."):
+            raise ValueError(f"Banner plain_note for {st['name']} overflowed ({raw_note!r}); shorten it so zero text clips.")
+        draw.text((col_note, ry + 20), fitted, fill=INK, font=f_note)
+
+        # Row hairline (or heavy bottom booktabs rule on final row)
+        if idx < len(stages) - 1:
+            draw.line([(M, ry + row_h - 1), (W - M, ry + row_h - 1)], fill=RULE, width=1)
         else:
-            v_bg, v_fg = (36, 46, 68), (156, 174, 204)
-        draw.rounded_rectangle([404, ry + 10, 586, ry + 37], radius=6, fill=v_bg)
-        draw.text((414, ry + 16), verdict[:22], fill=v_fg, font=f_small)
+            draw.line([(M, ry + row_h), (W - M, ry + row_h)], fill=INK, width=2)
 
-        # Concise Live Status Note
-        note_txt = st["note"]
-        if len(note_txt) > 74:
-            note_txt = note_txt[:71] + "..."
-        draw.text((602, ry + 16), note_txt, fill=(210, 224, 245) if not is_frontier else (255, 234, 175), font=f_note)
-
-    # Footer Bar: Live Stats + Frontier Callout
-    stats = data["stats"]
-    fy = H - 62
-    draw.rounded_rectangle([40, fy, W - 36, H - 24], radius=8, fill=(16, 26, 48), outline=(45, 72, 118), width=1)
+    # Clean colophon footer
+    fy = H - 44
     footer_left = (
-        f"SESSIONS: {stats['sessions']}  |  EXPERIMENTS: {stats['experiments']}  |  "
-        f"DERIVED PROPS: {stats['proved_theorems']}  |  REFUTED: {stats['refuted_hypotheses']}  |  "
-        f"ROLE 6 AUDITS: {stats['role6_audits']}  |  TESTS: {stats['tests_passed']}/{stats['tests_passed']} PASS"
+        f"Notebook {stats['sessions']}  ·  {stats['experiments']} suites  ·  "
+        f"{stats['proved_theorems']} certified proofs  ·  {stats['refuted_hypotheses']} refutations  ·  "
+        f"{stats['role6_audits']} AI skeptic audits  ·  {stats['tests_passed']}/{stats['tests_passed']} tests passing"
     )
-    draw.text((56, fy + 11), footer_left, fill=(148, 198, 255), font=f_small)
-    draw.text((W - 315, fy + 11), data["repo"], fill=(72, 235, 190), font=f_small)
+    draw.text((M, fy), footer_left, fill=MUTED, font=f_foot)
+    url_txt = "sfrnw.github.io/project-emergence"
+    uw = draw.textlength(url_txt, font=f_kicker)
+    draw.text((W - M - uw, fy), url_txt, fill=COBALT, font=f_kicker)
 
     out_path = ASSETS / "emergence-progress.png"
     img.save(out_path, format="PNG", optimize=True)
-    print(f"Rendered hero progress banner ({W}x{H}, {passed_checks}/{total_checks}) -> {out_path}")
+    print(f"Rendered editorial print progress banner ({W}x{H}, {passed_checks}/{total_checks}) -> {out_path}")
     return out_path
 
 

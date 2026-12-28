@@ -46,3 +46,16 @@
 ## 3. Derived Mechanism & Prospective `EXP-020b` Blueprint
 
 Our exact proof ([mathematics/proofs/margolus_gas_line_invariants.md](../../mathematics/proofs/margolus_gas_line_invariants.md)) establishes that `margolus_gas` conserves **$2L$ exact diagonal line momenta** AND an **exact Cartesian-envelope invariant** for even-aligned rectangular droplets (forcing `100%` of echo-damaged bits back into $B_0$ with `0` exterior particles across `32/32` runs). Prospective **`EXP-020b`** (`H068a–c`) directly resolves every confound via: (1) a non-Cartesian circular disk droplet breaking Proposition 2, (2) multi-time sampling over `[0, 2L]` separating periodic revivals from true thermalization, (3) delayed-onset $\sqrt{M(t)} = s(t - t_0)$ + `L = 192, T = 80` asymptotic OTOC fitting, and (4) testing whether **breaking the $2L$ diagonal line-momentum invariants** cleanly separates true macroscopic Loschmidt irreversibility from integrable/semi-integrable butterfly spreading.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

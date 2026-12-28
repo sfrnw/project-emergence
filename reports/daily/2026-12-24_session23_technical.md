@@ -58,3 +58,16 @@ main()
 ```
 
 Compare the four CSV tables, template metadata and gate flags against the archive. Five targeted tests passed. They cover a split Critters glider, a synthetic newborn Life glider, odd-window tracking, halo and trailing damage, and the historical comparison with placement coverage and symmetry checks.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

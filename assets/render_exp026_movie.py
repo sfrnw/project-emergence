@@ -14,22 +14,32 @@ import math
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _editorial_font(size: int = 12):
+    for p in ("C:/Windows/Fonts/segoeui.ttf", "segoeui.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
+        try:
+            return ImageFont.truetype(p, size)
+        except OSError:
+            continue
+    return ImageFont.load_default()
+
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "results" / "EXP-026" / "coevolving_movie_data.json"
 OUT_GIF = ROOT / "assets" / "exp026-highq-fragmentation.gif"
 OUT_HTML = ROOT / "visualizations" / "interactive" / "exp026_highq_live.html"
 
 COMP_COLORS_RGB = [
-    (56, 189, 248),   # sky
-    (244, 114, 182),  # pink
-    (52, 211, 153),   # emerald
-    (251, 191, 36),   # amber
-    (167, 139, 250),  # violet
-    (248, 113, 113),  # red
+    (27, 77, 137),   # sky
+    (200, 62, 43),  # pink
+    (27, 77, 137),   # emerald
+    (196, 132, 24),   # amber
+    (31, 107, 82),  # violet
+    (200, 62, 43),  # red
     (45, 212, 191),   # teal
-    (251, 146, 60),   # orange
+    (196, 132, 24),   # orange
 ]
-COMP_COLORS_HEX = ["#38bdf8", "#f472b6", "#34d399", "#fbbf24", "#a78bfa", "#f87171", "#2dd4bf", "#fb923c"]
+COMP_COLORS_HEX = ["#1B4D89", "#C83E2B", "#1B4D89", "#C98A1E", "#1F6B52", "#f87171", "#1F6B52", "#fb923c"]
 
 
 def project(
@@ -48,11 +58,11 @@ def project(
 
 def render_gif(data: dict) -> None:
     W_img, H_img = 1080, 440
-    font = ImageFont.load_default()
+    font = _editorial_font(12)
     arm_specs = [
-        ("ferro_q384", "Ferro q=384 (J=+0.25, k=0)", (248, 113, 113)),
-        ("antiferro_q384", "Antiferro q=384 (J=-0.25, k=0)", (251, 191, 36)),
-        ("antiferro_q384_cn2", "AF q=384 + cn<=2 (J=-0.25, k=6)", (52, 211, 153)),
+        ("ferro_q384", "Ferro q=384 (J=+0.25, k=0)", (200, 62, 43)),
+        ("antiferro_q384", "Antiferro q=384 (J=-0.25, k=0)", (196, 132, 24)),
+        ("antiferro_q384_cn2", "AF q=384 + cn<=2 (J=-0.25, k=6)", (27, 77, 137)),
     ]
     n_stages = len(data["arms"]["ferro_q384"]["frames"])
     sub_steps = 5
@@ -62,7 +72,7 @@ def render_gif(data: dict) -> None:
         si = fi // sub_steps
         ang_y = 0.35 + 2.0 * math.pi * (fi / float(n_stages * sub_steps))
         ang_x = 0.32
-        img = Image.new("RGB", (W_img, H_img), (15, 23, 42))
+        img = Image.new("RGB", (W_img, H_img), (250, 247, 240))
         draw = ImageDraw.Draw(img)
 
         fr0 = data["arms"]["ferro_q384"]["frames"][si]
@@ -71,7 +81,7 @@ def render_gif(data: dict) -> None:
             f"EXP-026 High-q (q=384) Paramagnetic Co-Evolution (N=32, seed=0) | "
             f"Stage: {fr0['stage']} (|J|={abs(fr0['J']):.2f}, sweep={fr0['sweep']}) | "
             f"3D layout from graph path lengths only",
-            fill=(226, 232, 240),
+            fill=(28, 26, 23),
             font=font,
         )
 
@@ -85,7 +95,7 @@ def render_gif(data: dict) -> None:
                 (20 + idx * 360, 50),
                 f"LCC={fr['lcc_frac']:.2f} ({fr['n_components']} comp) | "
                 f"tri/N={fr['triangles_per_n']:.2f} sq/N={fr['squares_per_n']:.2f} | {bip_str}",
-                fill=(148, 163, 184),
+                fill=(110, 104, 92),
                 font=font,
             )
 
@@ -107,12 +117,12 @@ def render_gif(data: dict) -> None:
             for u in verts:
                 px, py, _ = pts[u]
                 col = COMP_COLORS_RGB[cids[u] % len(COMP_COLORS_RGB)]
-                draw.ellipse([px - 4, py - 4, px + 4, py + 4], fill=col, outline=(15, 23, 42))
+                draw.ellipse([px - 4, py - 4, px + 4, py + 4], fill=col, outline=(250, 247, 240))
 
         draw.text(
             (16, H_img - 22),
             "Vertices & edges colored by connected component ID (largest -> smallest) | Zero coordinates in Hamiltonian",
-            fill=(148, 163, 184),
+            fill=(110, 104, 92),
             font=font,
         )
         pil_frames.append(img.convert("P", palette=Image.ADAPTIVE, colors=64))
@@ -142,18 +152,18 @@ def render_html(data: dict) -> None:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EXP-026 High-q Paramagnetic Co-Evolution (3D Interactive)</title>
 <style>
-  body {{ margin:0; padding:20px; background:#0f172a; color:#f1f5f9; font-family:system-ui,-apple-system,sans-serif; }}
+  body {{ margin:0; padding:20px; background:#FAF7F0; color:#1C1A17; font-family:system-ui,-apple-system,sans-serif; }}
   h1 {{ font-size:1.25rem; margin:0 0 6px; }}
-  .sub {{ color:#94a3b8; font-size:0.88rem; margin-bottom:14px; max-width:1040px; line-height:1.45; }}
+  .sub {{ color:#6E685C; font-size:0.88rem; margin-bottom:14px; max-width:1040px; line-height:1.45; }}
   .controls {{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }}
-  button {{ background:#1e293b; color:#f8fafc; border:1px solid #334155; border-radius:6px; padding:6px 12px; cursor:pointer; font-size:0.85rem; }}
-  button:hover {{ background:#334155; }}
-  input[type=range] {{ width:240px; accent-color:#38bdf8; }}
+  button {{ background:#F5F1E6; color:#f8fafc; border:1px solid #DCD4C2; border-radius:6px; padding:6px 12px; cursor:pointer; font-size:0.85rem; }}
+  button:hover {{ background:#DCD4C2; }}
+  input[type=range] {{ width:240px; accent-color:#1B4D89; }}
   .grid {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:14px; max-width:1160px; }}
-  .card {{ background:#1e293b; border:1px solid #334155; border-radius:10px; padding:12px; }}
+  .card {{ background:#F5F1E6; border:1px solid #DCD4C2; border-radius:10px; padding:12px; }}
   .card h2 {{ margin:0 0 4px; font-size:0.98rem; }}
-  .meta {{ color:#94a3b8; font-size:0.78rem; margin-bottom:8px; font-family:ui-monospace,monospace; }}
-  canvas {{ width:100%; height:300px; background:#0b1120; border-radius:6px; display:block; }}
+  .meta {{ color:#6E685C; font-size:0.78rem; margin-bottom:8px; font-family:ui-monospace,monospace; }}
+  canvas {{ width:100%; height:300px; background:#FAF7F0; border-radius:6px; display:block; }}
 </style>
 </head>
 <body>
@@ -175,12 +185,12 @@ def render_html(data: dict) -> None:
     <canvas id="c_ferro_q384" width="360" height="300"></canvas>
   </div>
   <div class="card">
-    <h2 style="color:#fbbf24">Antiferro q=384 (J=-0.25, k=0)</h2>
+    <h2 style="color:#C98A1E">Antiferro q=384 (J=-0.25, k=0)</h2>
     <div id="m_antiferro_q384" class="meta"></div>
     <canvas id="c_antiferro_q384" width="360" height="300"></canvas>
   </div>
   <div class="card">
-    <h2 style="color:#34d399">AF q=384 + cn&lt;=2 (J=-0.25, k=6)</h2>
+    <h2 style="color:#1B4D89">AF q=384 + cn&lt;=2 (J=-0.25, k=6)</h2>
     <div id="m_antiferro_q384_cn2" class="meta"></div>
     <canvas id="c_antiferro_q384_cn2" width="360" height="300"></canvas>
   </div>
@@ -248,7 +258,7 @@ function drawArm(armKey) {{
     ctx.arc(pts[u][0], pts[u][1], 4.8, 0, Math.PI * 2);
     ctx.fillStyle = COLS[cids[u] % COLS.length];
     ctx.fill();
-    ctx.strokeStyle = "#0f172a";
+    ctx.strokeStyle = "#FAF7F0";
     ctx.lineWidth = 1;
     ctx.stroke();
   }}

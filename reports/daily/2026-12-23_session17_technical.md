@@ -53,3 +53,16 @@
 
 - Codified Anthropic & David Jordan's (Dec 2026) 5-point **Golden Library Mathematical & Verification Discipline** in `AGENTS.md`.
 - **Session 18 (`EXP-007i`)**: Prospectively frozen, centered, boundary-free, $D_4$+exchange-deduplicated complete deterministic two-body scattering census with decoupled full-orbit verification across reversible (`Critters`) vs multiple dissipative (`Conway Life`, `HighLife`) benchmarks and complete phase enumeration.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

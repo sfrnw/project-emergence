@@ -16,3 +16,16 @@
 2. **Negative-curvature quasi-expander lock-in (`ricci_mono_mid`):** Cleared `lcc_cap >= 0.90` (`0.954, 1.000, 0.992`) and `CE >= 0.015` (`0.0233, 0.0177, 0.0165`) across sizes, yet stayed far from a flat 2D manifold (`flat = 18.6%`, `kap_std = 0.498`, `52.8%` edges `< -0.25`, `5.0` embedded $K_5$ cliques, `Q = 0.558`, $\alpha_{\mathrm{diam}} = 0.292$, normalized $d_{\mathrm{eff}}(t) = [2.47, 2.73, 2.52, 1.61]$).
 
 Run with single-threaded BLAS: `.\.venv\Scripts\python.exe experiments\EXP-008l\run_exp008l.py`, `.\.venv\Scripts\python.exe -m pytest -q tests`, and `node tests\check_dashboard.cjs`. All 96 Python tests and 20 dashboard selector checks passed.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

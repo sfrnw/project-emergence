@@ -23,3 +23,16 @@
 
 4. **Lab Protocol Upgrade (`AGENTS.md`)**:
    - Codified the 5-point **Golden Library Mathematical & Verification Discipline** adapted from Anthropic & David Jordan (Dec 2026): spec-vs-implementation separation, definition-fidelity/anti-vacuity guards, hard numerical convergence certificates (zero-`sorry` rule), independent kernel/comparator replay, and immutable provenance separation.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

@@ -42,3 +42,16 @@
 ## 3. Verdicts & Next Action
 - **`H045a`**: **`[OBSERVED]`**; **`H045b`**: **`[REFUTED]`**; Stage 5 **`OBJECTS` held at `1/4`** (`11/28` total).
 - **Session 22 (`EXP-007k`)**: Execute Role 6's exact blueprint (`H = 192` `2c`-wrap-free torus, full checkerboard parity sweep for diagonal Moore gliders recovering all `71` phase-invariant classes, and pre-registered `r2d = 0` transparency vs `r2d = 1` dissociation) to settle Stage 5 `OBJECTS` (`1/4 -> 2/4`, hard-capped at `2/4` on supplied lattices).
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

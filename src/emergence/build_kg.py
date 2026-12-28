@@ -451,7 +451,7 @@ if __name__ == "__main__":
     root = Path(__file__).resolve().parents[2]
     registry = json.loads((root / "hypotheses/hypothesis_registry.json").read_text(encoding="utf-8"))
     for h in registry["hypotheses"]:
-        if int(h["id"][1:4]) >= 15:
+        if (not h["id"].startswith("H")) or int(h["id"][1:4]) >= 15:
             s1_nodes.append({"id": "hyp:" + h["id"], "type": "Hypothesis",
                              "label": h["id"] + ": " + h["title"], "epistemic_status": h["epistemic_tag"]})
     for experiment, hypothesis, finding, source in [
@@ -627,6 +627,10 @@ if __name__ == "__main__":
         ("EXP-034", "Parallel Tempering + exact AF Wolff cluster flips on single-rule spin-Ricci flatness (N=36, 48): 11/12 bipartite, 94.4% flat & K_{2,3} branching traps"),
         ("EXP-036", "Single-rule 2-hop congestion + AF spin + exact LP Ricci crystallization: 12th theorem certified & first 2 exact flat 2D manifolds (T^2 + K^2) crystallized at eta=0"),
         ("EXP-038", "Gentle 2-hop congestion (eta=0.5) + 260k-step SA-Wolff: 13th theorem certified, prospective 2/8 N=36 flat 2D manifold replication, & cyclic warm-annealing cure crystallizing 3/8 N=48 defect graphs"),
+        ("EXP-040", "Constant single-rule 80/20 switch-weighted damped 3-wave cyclic warm annealing (Amendment 1, exact HiGHS MILP bisection): 10/16 (62.5%) N=36 single-rule flat 2D manifolds across 5 A01 classes, N=48 Phase 0 cure"),
+        ("A01", "Astra intrinsic all-square flat-surface classifier & exact-sector census (1,048 classes, 526 bipartite, N=36..480) + Theorem #14 (1/3 Klein thin share along N=6r)"),
+        ("A02", "Astra coordinate-free reversible radius-one transport across 526 flat surfaces (12,624 trials, 57/57 tests): localized (-71%) vs shuffled (+67%) echo reversal"),
+        ("A03", "Astra balanced-circuit reversible transport control (15/15 gates, 71/71 tests) + Theorem #15 (exact unique-shortest-path survival P=[1-p(1-p)]^k)"),
         ("EXP-008r", "Factorial intervention on exchanged drives"),
         ("EXP-008q", "Withdrawal of a one-step pulse in a selected network"),
     ]:
@@ -779,18 +783,18 @@ if __name__ == "__main__":
     s1_nodes.append({
         "id": "eq:ccm_hastings_and_flat_ricci",
         "type": "Equation",
-        "label": "Pairwise CCM K_N vs 4-Regular Energy Comparison, Omitted-Hastings Transition Odds & 4-Regular Ricci Examples (Revised pending Astra re-audit)",
-        "epistemic_status": "UNKNOWN",
+        "label": "Pairwise CCM K_N vs 4-Regular Energy Comparison, Omitted-Hastings Local Transition Odds & 4-Regular Ricci Examples",
+        "epistemic_status": "DERIVED",
     })
     s1_edges.append({
         "source": "eq:ccm_hastings_and_flat_ricci",
         "target": "exp:EXP-028",
         "type": "Supports",
-        "evidence": "Proves pairwise K_N < G_4 energy dominance across N in [10,187], exact 4-regular curvature examples, and repaired Proposition 1(3) local transition-odds suppression r/h (path non-independent); held from certified count pending Astra cross-model re-audit.",
+        "evidence": "Proves pairwise K_N < G_4 energy dominance across N in [10,187], exact 4-regular curvature examples, and repaired Proposition 1(3) local transition-odds suppression r/h (path non-independent); re-certified [DERIVED] by Astra High in research/astra/A01/proof_reaudit_ff09fd3.md.",
         "confidence": 1.0,
         "source_ref": "mathematics/proofs/ccm_hastings_and_flat_ricci.md",
         "date": TODAY,
-        "epistemic_status": "UNKNOWN",
+        "epistemic_status": "DERIVED",
     })
     s1_edges.append({
         "source": "exp:EXP-030",
@@ -851,18 +855,18 @@ if __name__ == "__main__":
     s1_nodes.append({
         "id": "eq:ricci_flat_quantization_and_k23_nonmanifolds",
         "type": "Equation",
-        "label": "Odd-(3,5)-Free Curvature Quantization kappa=(M-2)/4, Magnetization Lock |E++|-|E--|=2M, and Exact Ricci-Flat 1D Non-Manifolds C_{2L}[2K_1] (2*lam>|J| repaired, pending Astra re-audit)",
-        "epistemic_status": "UNKNOWN",
+        "label": "Exact Odd-(3,5)-Free Curvature Quantization kappa=(M-2)/4, Magnetization Lock |E++|-|E--|=2M, and Exact Ricci-Flat 1D Non-Manifolds C_{2L}[2K_1] (2*lam>|J|)",
+        "epistemic_status": "DERIVED",
     })
     s1_edges.append({
         "source": "eq:ricci_flat_quantization_and_k23_nonmanifolds",
         "target": "exp:EXP-038",
         "type": "Supports",
-        "evidence": "Repaired Proposition 3(3) global minimum domain to 2*lam>|J| (or 4-regular graphs) after Astra Audit #2 K_{18,18} lambda=0 counterexample (-323<-72); held from certified count pending cross-model re-audit.",
+        "evidence": "Repaired Proposition 3(3) global minimum domain to 2*lam>|J| (or 4-regular graphs) after Astra Audit #2 K_{18,18} counterexample; formally re-certified [DERIVED] by Astra High in research/astra/A01/proof_reaudit_ff09fd3.md.",
         "confidence": 1.0,
         "source_ref": "mathematics/proofs/ricci_flat_quantization_and_k23_nonmanifolds.md",
         "date": TODAY,
-        "epistemic_status": "UNKNOWN",
+        "epistemic_status": "DERIVED",
     })
     s1_edges.append({
         "source": "exp:EXP-038",
@@ -871,6 +875,232 @@ if __name__ == "__main__":
         "evidence": "Tests gentle eta=0.5 2-hop congestion + 260k-step SA-Wolff on fresh seeds; prospectively replicates 2/8 exact N=36 flat 2D manifolds in pure eta=0.0 (s0 K^2 + s3 new twisted torus Cay(Z_2 x Z_18)) while diagnosing premature T=0.34 freezing and demonstrating 3/8 N=48 single-rule crystallization under cyclic warm annealing.",
         "confidence": 1.0,
         "source_ref": "experiments/EXP-038/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-040",
+        "target": "exp:EXP-038",
+        "type": "Depends on",
+        "evidence": "Tests constant single-rule 80/20 switch-weighted damped 3-wave cyclic warm annealing (Amendment 1, exact HiGHS MILP bisection, spin-blind null gate): hits 10/16 (62.5%) exact N=36 flat 2D manifolds across 5 A01 classes (p=0.03125 vs 0/8 null) while diagnosing Phase 0 add/del starvation at N=48 and proving 6/32 fresh N=48 crystallization cure for EXP-042.",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-040/AMENDMENT_1.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "eq:a01_klein_thin_limit",
+        "type": "Equation",
+        "label": "Theorem 14 (Astra A01): Asymptotic 1/3 Bounded-Systole (L=6) Klein-Bottle Labelled-Mass Limit Along N=6r (Prime r>=5)",
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "eq:a01_klein_thin_limit",
+        "target": "exp:A01",
+        "type": "Supports",
+        "evidence": "Proves exact bipartite torus mass (r-1)/(12r) vs three L=6 Klein classes (r+6)/(3r+4) -> 1/3 along N=6r for prime r>=5, ruling out universal suppression of thin surfaces by labelling alone; independently verified [DERIVED] by Role 6 in adversarial_review_exp040.md.",
+        "confidence": 1.0,
+        "source_ref": "research/astra/A01/REPORT.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "exp:A01",
+        "target": "exp:EXP-038",
+        "type": "Depends on",
+        "evidence": "Builds independent intrinsic all-square quotient classifier validated on EXP-036/038 crystals and enumerates all 1,048 flat square surfaces (526 bipartite) across N=36..480.",
+        "confidence": 1.0,
+        "source_ref": "research/astra/A01/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:A02",
+        "target": "exp:A01",
+        "type": "Depends on",
+        "evidence": "Tests coordinate-free radius-one reversible transport across all 526 A01 bipartite flat surfaces (12,624 matched trials, 57/57 tests), exposing localized (-71%) vs shuffled (+67%) echo reversal.",
+        "confidence": 1.0,
+        "source_ref": "research/astra/A02/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "eq:a03_unique_path_survival",
+        "type": "Equation",
+        "label": "Theorem 15 (Astra A03): Exact Unique-Shortest-Path Non-Branching Survival Probability P_survival(k) = [1 - p(1-p)]^k and Fixed-Mass Generating Function",
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "eq:a03_unique_path_survival",
+        "target": "exp:A03",
+        "type": "Supports",
+        "evidence": "Proves exact non-branching survival probability [1-p(1-p)]^k along a unique shortest path plus fixed-mass generating function and sharp distinguished-port counterexample; independently verified [DERIVED] by Role 6 in adversarial_review_exp040.md.",
+        "confidence": 1.0,
+        "source_ref": "research/astra/A03/SURVIVAL.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "exp:A03",
+        "target": "exp:A02",
+        "type": "Depends on",
+        "evidence": "Isolates intrinsic flat-surface geometry under balanced-circuit controls matching both conserved-current count and circuit lengths (15/15 gates, 71/71 tests; -70% localized vs +62% shuffled damage at N=480).",
+        "confidence": 1.0,
+        "source_ref": "research/astra/A03/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "exp:EXP-042",
+        "type": "Experiment",
+        "label": "EXP-042: Two-Regime Phase-0 (80k@50%) + Damped 3-Wave (260k@90/10) Single-Rule Crystallization (N=36, 48; n=12)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-042",
+        "target": "exp:EXP-040",
+        "type": "Depends on",
+        "evidence": "Tests 34-stage two-regime Phase-0 + 3-wave schedule (n=12 paired seeds, 48/48 integer-LP + MILP verified): hits 5/12 N=36 exact flat 2D manifolds incl. first-ever C_6 x C_6 (torus-6-0-6, p=0.03125 vs null) while diagnosing Phase-0 T>=1.30 crossover, eta=0.50 K_{2,3} trap, and ~96% global 2-switch waste at N=48; Role 6 exact local z-switch benchmark hits 5/12 (41.7%) fresh N=48 crystals across 5 distinct A01 classes.",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-042/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "exp:A04",
+        "type": "Experiment",
+        "label": "Astra A04: Forced 3-Port Split Preparation-Dependent Damage Reversal & Frozen EXP-040 48/48 Transfer",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "eq:a04_signed_current_bound",
+        "type": "Equation",
+        "label": "Theorem 16 (Astra A04): Exact Signed-Current & Mass Hamming-Distance Lower Bound d_H(x_t,y_t) >= max(|Delta M|, ||Delta J||_1) on Reversible 4-Valent Port Gases",
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "eq:a04_signed_current_bound",
+        "target": "exp:A04",
+        "type": "Supports",
+        "evidence": "Proves conservation of signed circuit currents J(x) and mass M(x) under free ticks and head-on collisions, yielding exact Hamming-distance lower bound with 0 violations across 167,424 trajectories and ruling out 12,167 mass-1 returns independently.",
+        "confidence": 1.0,
+        "source_ref": "research/astra/A04/CURRENTS.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "exp:A04",
+        "target": "exp:A03",
+        "type": "Depends on",
+        "evidence": "Intervenes directly with an identical forced 3-port split across 109 A03 classes (8/8 preregistered comparisons passed, 86/86 tests A01-A04) and independently verifies all 48/48 EXP-040 terminal graphs (10 exact surfaces across 5 A01 classes).",
+        "confidence": 1.0,
+        "source_ref": "research/astra/A04/REPORT.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:A04",
+        "target": "exp:EXP-040",
+        "type": "Is reproduced by",
+        "evidence": "Frozen A02 transfer on all 48 EXP-040 terminal graphs (research/astra/A04/TRANSFER_040.md) independently confirms all 10 exact surfaces across 5 A01 classes and identifies 3 E=1 false positives.",
+        "confidence": 1.0,
+        "source_ref": "research/astra/A04/TRANSFER_040.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "exp:EXP-044",
+        "type": "Experiment",
+        "label": "EXP-044: Exact-Symmetric Local z-Switch 3-Move Kernel Multi-Size Crystallization (N=36, 48; 2/3 Gates: H082b/c OBSERVED, First Prospective N=48 Crystals)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-044",
+        "target": "exp:EXP-042",
+        "type": "Depends on",
+        "evidence": "Eliminates 100% of |E|=97, K_{2,3}, and pinched-cut defects across 24/24 primary runs (48/48 standalone verified max_raw_diff=0.0): hits 7/12 (58.3%) N=36 compact crystals and first-ever prospective 2/12 N=48 crystals (torus-6-2-8 & diagonal-6-8-0, 0 thin), passing H082b & H082c cleanly while missing H082a by 1 crystal (2/12 < 3/12); Role 6 8-wave high-local benchmark jumps N=48 to 11/16 (68.8%) for EXP-046.",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-044/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "exp:EXP-046",
+        "type": "Experiment",
+        "label": "EXP-046: 8-Wave High-Local z-Switch Multi-Size Crystallization (3/3 Gates PASSED: 8/12 N=36 & 7/12 N=48, SPACE 2/4 -> 3/4)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-046",
+        "target": "exp:EXP-044",
+        "type": "Depends on",
+        "evidence": "Applies 63-stage 8-wave high-local (0.01,0.94,0.05) schedule (518k steps, eta=2.0, unweakened thresholds) and passes 3/3 pre-registered gates (H083a/b/c OBSERVED, 48/48 standalone verified max_raw_diff=0.0, bit-exact replay & Role 6 audited): 8/12 (66.7%, 6 compact classes, p=0.0039) at N=36 and 7/12 (58.3%, 3 compact L=8 + 4 intermediate L=6, 0 thin, p=0.0078) at N=48 vs 0/24 null (pooled p=3.05e-5; 24/24 MILP bal>=12), advancing Stage 2 SPACE 2/4 -> 3/4 (14/28).",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-046/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "exp:EXP-019",
+        "type": "Experiment",
+        "label": "EXP-019: Exact Counts of Flat Sheets, Projective Planes & Spheres vs Parallel Tempering (H066a/b/c OBSERVED, Theorem #17 DERIVED)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "eq:flat_sheets_growing_beta",
+        "type": "Equation",
+        "label": "Theorem 17 (EXP-019 Prop 1): Flat Sheets Lose to Cube Foams at Every Fixed Beta (Requires beta(N) > (3/4) ln N - C along N=8K)",
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "eq:flat_sheets_growing_beta",
+        "target": "exp:EXP-019",
+        "type": "Supports",
+        "evidence": "Proves N=8K cube-foam weight exceeds all flat surfaces combined for fixed beta and beta(N) <= (3/4) ln N - C via Poisson limit E[B1]=4, E[B2]->4.5, P->exp(-8.5); Role 6 audited and certified as Theorem #17 (proved_theorems=17).",
+        "confidence": 1.0,
+        "source_ref": "mathematics/proofs/flat_sheets_need_growing_beta.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-019",
+        "target": "concept:emergent_geometry",
+        "type": "Is experimentally tested by",
+        "evidence": "Exact enumeration matches OEIS A111361 across n=8..34 squares (1,074 surfaces independently verified by check_019.py); 6-ladder tempering passes H066a/b/c (1.034-1.169x within 1.35x; 6/6 warm sphere vs 6/6 cold flat at N=36), while Role 6 exposes T(34,1,9) narrow-doorway flat deficit (0 visits in 5k replay), N=36 start split (1.220 vs 0.876), and two_projective non-ergodicity (0/6 at N=36).",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-019/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "exp:EXP-047",
+        "type": "Experiment",
+        "label": "EXP-047: Unified METRIC + SCALE + Reversible Causality Probes on Single-Rule EXP-046 Flat 2D Crystals (H084c OBSERVED, H084a/b REFUTED via Null Dumbbells)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "cex:null_dumbbell_chi_spoof",
+        "type": "Counterexample",
+        "label": "2-Edge Pinched 4-Regular Null Dumbbells Spoof Mean Distance (4.14) & Susceptibility (2.61) While Collapsing Binder U4 (0.46)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-047",
+        "target": "exp:EXP-046",
+        "type": "Depends on",
+        "evidence": "Tests blind local AF heat-bath recovery (F1=0.9987, recall=1.0000, rho_S=0.9941), 144-chain Wolff double crossover (min T_eff=6236, chi48=1.80x RRG-4), and 768-run bijective bipartite CA (0 rev/lc errors, H084c PASS) on all 48 EXP-046 graphs + 24 RRG-4 controls: 13/13 crystal-vs-RRG-4 checks pass while H084a/b fail strictly vs J=0 null dumbbells (72/72 verified, Role 6 audited).",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-047/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "cex:null_dumbbell_chi_spoof",
+        "target": "exp:EXP-047",
+        "type": "Supports",
+        "evidence": "Role 6 proved 5/12 N=48 no_spin_8w_null 4-regular graphs pinch into 2-edge-cut dumbbells (node_conn=1-2, Fiedler~0.06), driving bimodal lobe decoupling (p=0.63 -> U4=0.462, chi_conn=2.611, r(U4,node_conn)=+0.9805 p=4.9e-17).",
+        "confidence": 1.0,
+        "source_ref": "reports/negative_results/adversarial_review_exp047.md",
         "date": TODAY,
         "epistemic_status": "OBSERVED",
     })

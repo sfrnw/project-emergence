@@ -8,6 +8,16 @@ import json
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _editorial_font(size: int = 12):
+    for p in ("C:/Windows/Fonts/segoeui.ttf", "segoeui.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
+        try:
+            return ImageFont.truetype(p, size)
+        except OSError:
+            continue
+    return ImageFont.load_default()
+
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "results" / "EXP-020b" / "disk_echo_animation_data.json"
 OUT_GIF = ROOT / "assets" / "exp020b-disk-echo.gif"
@@ -34,25 +44,25 @@ def render_gif(data: dict) -> None:
 
     n_frames = len(data["rules"]["critters"]["frames"])
     pil_frames: list[Image.Image] = []
-    font = ImageFont.load_default()
+    font = _editorial_font(12)
     ctr = (L / 2.0 - 0.5) * scale + scale / 2.0
     r_px = R * scale
 
     for fi in range(n_frames):
-        img = Image.new("RGB", (W_img, H_img), (15, 23, 42))
+        img = Image.new("RGB", (W_img, H_img), (250, 247, 240))
         draw = ImageDraw.Draw(img)
         f0 = data["rules"]["critters"]["frames"][fi]
         t_disp = int(f0["t_display"])
         phase = f0["phase"]
         if t_disp == T_fwd:
             banner = f"EXP-020b Non-Cartesian Disk (L=64) | t = {t_disp} | 1-BIT FLIP AT (32, 32) -> REWIND"
-            bcol = (248, 113, 113)
+            bcol = (200, 62, 43)
         elif phase == "forward":
             banner = f"EXP-020b Non-Cartesian Disk (L=64) | Forward t = {t_disp:3d} / {T_fwd} (disk expanding)"
-            bcol = (147, 197, 253)
+            bcol = (27, 77, 137)
         else:
             banner = f"EXP-020b Non-Cartesian Disk (L=64) | Rewind t = {t_disp:3d} / {2*T_fwd} (red = 1-bit damage)"
-            bcol = (253, 186, 116)
+            bcol = (180, 100, 24)
         draw.text((pad, 14), banner, fill=bcol, font=font)
 
         for idx, (rid, title) in enumerate(order):
@@ -60,25 +70,25 @@ def render_gif(data: dict) -> None:
             x0 = pad + col * (tile + pad)
             y0 = top_bar + row * (tile + label_h + pad)
             fr = data["rules"][rid]["frames"][fi]
-            draw.text((x0, y0), title, fill=(241, 245, 249), font=font)
-            draw.text((x0, y0 + 14), f"S_B4={fr['S_B4']:.3f}  diff={fr['damage_bits']} bits", fill=(148, 163, 184), font=font)
+            draw.text((x0, y0), title, fill=(28, 26, 23), font=font)
+            draw.text((x0, y0 + 14), f"S_B4={fr['S_B4']:.3f}  diff={fr['damage_bits']} bits", fill=(110, 104, 92), font=font)
             gy0 = y0 + label_h
-            draw.rectangle([x0 - 1, gy0 - 1, x0 + tile, gy0 + tile], fill=(2, 6, 23), outline=(51, 65, 85))
-            draw.ellipse([x0 + ctr - r_px, gy0 + ctr - r_px, x0 + ctr + r_px, gy0 + ctr + r_px], outline=(30, 58, 138))
+            draw.rectangle([x0 - 1, gy0 - 1, x0 + tile, gy0 + tile], fill=(243, 238, 225), outline=(198, 190, 174))
+            draw.ellipse([x0 + ctr - r_px, gy0 + ctr - r_px, x0 + ctr + r_px, gy0 + ctr + r_px], outline=(182, 174, 158))
 
             diff_set = set(fr["diff"])
             for pos in fr["live"]:
                 if pos in diff_set:
                     continue
                 r, c = divmod(pos, L)
-                draw.rectangle([x0 + c * scale, gy0 + r * scale, x0 + c * scale + scale - 1, gy0 + r * scale + scale - 1], fill=(56, 189, 248))
+                draw.rectangle([x0 + c * scale, gy0 + r * scale, x0 + c * scale + scale - 1, gy0 + r * scale + scale - 1], fill=(27, 77, 137))
             for pos in fr["diff"]:
                 r, c = divmod(pos, L)
-                draw.rectangle([x0 + c * scale, gy0 + r * scale, x0 + c * scale + scale - 1, gy0 + r * scale + scale - 1], fill=(239, 68, 68))
+                draw.rectangle([x0 + c * scale, gy0 + r * scale, x0 + c * scale + scale - 1, gy0 + r * scale + scale - 1], fill=(200, 62, 43))
             if t_disp == T_fwd:
                 fx = x0 + (L // 2) * scale
                 fy = gy0 + (L // 2) * scale
-                draw.rectangle([fx - 3, fy - 3, fx + scale + 2, fy + scale + 2], outline=(250, 204, 21), width=2)
+                draw.rectangle([fx - 3, fy - 3, fx + scale + 2, fy + scale + 2], outline=(196, 132, 24), width=2)
 
         pil_frames.append(img.convert("P", palette=Image.ADAPTIVE, colors=64))
 
@@ -100,18 +110,18 @@ def render_html(data: dict) -> None:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EXP-020b Non-Cartesian Disk Loschmidt Echo Viewer</title>
 <style>
-  body {{ margin:0; padding:20px; background:#0f172a; color:#f1f5f9; font-family:system-ui,-apple-system,sans-serif; }}
+  body {{ margin:0; padding:20px; background:#FAF7F0; color:#1C1A17; font-family:system-ui,-apple-system,sans-serif; }}
   .wrap {{ max-width:1080px; margin:0 auto; }}
   h1 {{ font-size:20px; margin:0 0 6px; }}
-  p.sub {{ margin:0 0 14px; color:#94a3b8; font-size:13px; }}
-  .ctrl {{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px; background:#1e293b; padding:10px 14px; border-radius:10px; }}
-  button {{ background:#2563eb; color:#fff; border:0; padding:7px 14px; border-radius:6px; cursor:pointer; font-weight:600; }}
+  p.sub {{ margin:0 0 14px; color:#6E685C; font-size:13px; }}
+  .ctrl {{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px; background:#F5F1E6; padding:10px 14px; border-radius:10px; }}
+  button {{ background:#1B4D89; color:#fff; border:0; padding:7px 14px; border-radius:6px; cursor:pointer; font-weight:600; }}
   input[type=range] {{ flex:1; min-width:220px; }}
   .grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }}
-  .card {{ background:#1e293b; border-radius:10px; padding:10px; border:1px solid #334155; }}
+  .card {{ background:#F5F1E6; border-radius:10px; padding:10px; border:1px solid #DCD4C2; }}
   .card h2 {{ font-size:14px; margin:0 0 4px; }}
-  .meta {{ font-size:12px; color:#94a3b8; margin-bottom:8px; font-variant-numeric:tabular-nums; }}
-  canvas {{ width:100%; aspect-ratio:1/1; image-rendering:pixelated; background:#020617; border-radius:6px; border:1px solid #334155; }}
+  .meta {{ font-size:12px; color:#6E685C; margin-bottom:8px; font-variant-numeric:tabular-nums; }}
+  canvas {{ width:100%; aspect-ratio:1/1; image-rendering:pixelated; background:#F3EEE1; border-radius:6px; border:1px solid #DCD4C2; }}
 </style>
 </head>
 <body>
@@ -158,16 +168,16 @@ function drawFrame(fi) {{
     const fr = DATA.rules[rid].frames[fi];
     metas[rid].textContent = `S_B4 = ${{fr.S_B4.toFixed(3)}} bits/site | diff = ${{fr.damage_bits}} bits`;
     const ctx = canvases[rid];
-    ctx.fillStyle = "#020617"; ctx.fillRect(0, 0, 256, 256);
-    ctx.strokeStyle = "#1e3a8a"; ctx.lineWidth = 1;
+    ctx.fillStyle = "#F3EEE1"; ctx.fillRect(0, 0, 256, 256);
+    ctx.strokeStyle = "#B6AE9E"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.arc(128, 128, R * 4, 0, Math.PI * 2); ctx.stroke();
     const diffSet = new Set(fr.diff);
-    ctx.fillStyle = "#38bdf8";
+    ctx.fillStyle = "#1B4D89";
     for (const pos of fr.live) {{
       if (diffSet.has(pos)) continue;
       ctx.fillRect((pos % L) * 4, Math.floor(pos / L) * 4, 4, 4);
     }}
-    ctx.fillStyle = "#ef4444";
+    ctx.fillStyle = "#C83E2B";
     for (const pos of fr.diff) {{
       ctx.fillRect((pos % L) * 4, Math.floor(pos / L) * 4, 4, 4);
     }}

@@ -18,7 +18,7 @@ const document = {
 };
 document.getElementById("nodes").value = 100;
 document.getElementById("mass").value = 90;
-const defaults = {pulseCase: "0", selection: "L", pairSeed: "0", appear: "5", capArm: "A", capSeed: "0", curvKind: "grid", curvRun: "0", closeRun: "0", closeStep: "0"};
+const defaults = {pulseCase: "0", selection: "L", pairSeed: "0", appear: "5", capArm: "A", capSeed: "0", curvKind: "grid", curvRun: "0", closeRun: "0", closeStep: "0", crystalArm: "torus_compact"};
 for (const [id, value] of Object.entries(defaults)) document.getElementById(id).value = value;
 const context = {document, window: {}};
 vm.createContext(context);
@@ -85,6 +85,14 @@ for (let run = 0; run < 3; run++) {
   assert.equal(last.good, last.all, "The film must end with a perfect surface");
   assert.equal(document.getElementById("closeKind").textContent, "Perfect torus");
 }
+for (const slug of ["torus_compact", "klein_bottle", "torus_std", "control_nospin"]) {
+  document.getElementById("crystalArm").value = slug;
+  const drawn = context.renderCrystal();
+  assert.equal(drawn.points, 36);
+  for (const id of ["crystalTitle", "crystalStats", "crystalCaption"]) {
+    assert.doesNotMatch(document.getElementById(id).textContent || "", /NaN|undefined/);
+  }
+}
 // Run the animation clock by hand. Shapes must turn and the film must advance, and Pause must hold the film.
 {
   let tick = null, now = 0;
@@ -105,7 +113,7 @@ for (let run = 0; run < 3; run++) {
   const play = seconds => { for (let k = 0; k < seconds * 60; k++) tick(now += 1000 / 60); };
   play(5);
   assert.ok(film.at > 2, "The film stands still");
-  for (const id of ["closeLinks", "capLinks", "curvLinks"]) assert.ok(stage.turn[id] > .5, id + " does not turn");
+  for (const id of ["closeLinks", "crystalLinks", "capLinks", "curvLinks"]) assert.ok(stage.turn[id] > .5, id + " does not turn");
   film.play = false;
   const at = film.at;
   play(2);

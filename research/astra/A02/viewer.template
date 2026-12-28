@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A02 | One flipped bit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#FAF7F0;color:#1C1A17;font:16px/1.55 Georgia,serif}
+main{width:min(1020px,96%);margin:3.5vh auto;padding:0 12px}h1{font-size:clamp(28px,4.5vw,42px);letter-spacing:-.02em;margin:4px 0 8px;color:#141210}
+p{margin:6px 0 16px;color:#4A453D;max-width:84ch;font-family:system-ui,sans-serif;font-size:15px}small{color:#C83E2B;font:600 12px monospace;letter-spacing:.1em}
+.row,header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}
+button,select{background:#FAF7F0;color:#1C1A17;font:14px system-ui,sans-serif;border:1px solid #C8BFA9;border-radius:2px;padding:6px 10px;max-width:100%}
+button{color:#FAF7F0;background:#1B4D89;border-color:#1B4D89;min-width:84px;cursor:pointer;font-weight:600}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+article{min-width:0;background:#F5F1E6;border:1px solid #DCD4C2;border-top:3px solid #1B4D89;border-radius:2px;padding:12px}
+article+article{border-top-color:#C83E2B}
+h2{font-size:clamp(15px,2vw,20px);margin:0;color:#1B4D89}article+article h2{color:#C83E2B}
+canvas{display:block;width:100%;touch-action:none;cursor:grab}output,b{font-variant-numeric:tabular-nums;font-family:monospace}
+input{flex:1;min-width:60px;accent-color:#C83E2B}#meta{font:13px monospace;color:#6E685C;margin:14px 0}
+@media(max-width:620px){main{margin:12px auto}section{gap:6px}article{padding:6px}header{gap:2px;font-size:13px}}
+</style>
+<main>
+<small>PROJECT EMERGENCE / ASTRA A02</small>
+<h1>One flipped bit</h1>
+<p>Run the gas for 14 ticks, flip one arrival, then rewind both copies. Each bright dot marks a vertex where the copies differ. The number inside counts changed bits.</p>
+<div class="row"><select id="panel" aria-label="Comparison">
+<option>Primary / disk</option><option>Equal currents / disk</option><option>Equal currents / shuffled</option>
+</select><label>Replicate <select id="rep"></select></label></div>
+<div id="meta"></div>
+<section>
+<article><header><h2>Intrinsic routes</h2><b id="a"></b></header><canvas width="840" height="630" id="left" aria-label="Intrinsic damage map"></canvas></article>
+<article><header><h2 id="control"></h2><b id="b"></b></header><canvas width="840" height="630" id="right" aria-label="Control damage map"></canvas></article>
+</section>
+<div class="row"><button id="play">Play</button><input id="time" type="range" min="0" max="14" value="0" aria-label="Ticks rewound"><output id="count"></output></div>
+<p>Drag either graph to rotate both. The fixed 3D layout approximates graph distances for display. Rewind steps are discrete. The line beneath each graph tracks total damage so far on a shared scale.</p>
+<p>The first N = 48 class in each sample is shown with every replicate. Switch between equal-current starts to keep routes, mass and toggle fixed. Use the report for the full weighted comparisons.</p>
+</main>
+<script>
+const data=__DATA__;
+const get=id=>document.getElementById(id), mode=get("panel"), pick=get("rep"), slider=get("time");
+let yaw=.35, pitch=.2, playing=!matchMedia("(prefers-reduced-motion: reduce)").matches, drag=null, stamp=0, last=0;
+const sum=arr=>arr.reduce((a,b)=>a+b,0);
+function paint(){
+ const g=data[mode.selectedIndex], r=g.reps[pick.selectedIndex], t=Number(slider.value);
+ get("count").textContent="Rewound "+t+" / 14";
+ get("play").textContent=playing?"Pause":"Play";
+ get("meta").textContent=g.deck+"  /  48 vertices  /  "+r.mass+" particles  /  toggle port "+r.flip;
+ get("control").textContent=mode.selectedIndex?"Two-circuit control":"Random routes";
+ const points=g.xyz.map(([x,y,z])=>{
+  const u=x*Math.cos(yaw)-z*Math.sin(yaw), v=x*Math.sin(yaw)+z*Math.cos(yaw);
+  return [420+292*u,286+256*(y*Math.cos(pitch)-v*Math.sin(pitch)),v*Math.cos(pitch)+y*Math.sin(pitch)];
+ });
+ const scale=Math.max(3,...r.arms.flat().map(sum));
+ r.arms.forEach((frames,i)=>{
+  const ctx=get(i?"right":"left").getContext("2d"), color=i?"#C83E2B":"#1B4D89", bits=frames[t];
+  get(i?"b":"a").textContent=sum(bits)+(sum(bits)==1?" bit":" bits");
+  ctx.clearRect(0,0,840,630);
+  ctx.strokeStyle="#C8BFA9";ctx.lineWidth=2;
+  ctx.beginPath();
+  for(const [a,b] of g.edges){ctx.moveTo(...points[a].slice(0,2));ctx.lineTo(...points[b].slice(0,2))}
+  ctx.stroke();
+  const order=points.map((p,j)=>j).sort((a,b)=>bits[a]-bits[b]||points[a][2]-points[b][2]);
+  for(const j of order){
+   const [x,y,z]=points[j], k=bits[j];
+   ctx.beginPath();ctx.arc(x,y,k?19+2*k:7+z*2,0,2*Math.PI);
+   ctx.fillStyle=k?color:"#9E9687";ctx.fill();
+   if(k){ctx.fillStyle="#FAF7F0";ctx.font="bold 27px system-ui";ctx.textAlign="center";ctx.fillText(k,x,y+9)}
+  }
+  ctx.strokeStyle="#DCD4C2";ctx.beginPath();ctx.moveTo(28,614);ctx.lineTo(812,614);ctx.stroke();
+  ctx.strokeStyle=color;ctx.lineWidth=4;ctx.beginPath();
+  for(let k=0;k<=t;k++)ctx.lineTo(28+56*k,614-59*sum(frames[k])/scale);
+  ctx.stroke();ctx.fillStyle=color;ctx.fillRect(23+56*t,609-59*sum(bits)/scale,10,10);
+ });
+}
+function reset(){slider.value=0;stamp=performance.now();paint()}
+function change(){
+ const old=pick.selectedIndex, n=data[mode.selectedIndex].reps.length;
+ pick.replaceChildren(...Array.from({length:n},(_,i)=>new Option(String(i))));
+ pick.selectedIndex=old>=0&&old<n?old:0;reset()
+}
+mode.onchange=change;pick.onchange=reset;
+get("play").onclick=()=>{playing=!playing;if(playing&&slider.value=="14")reset();stamp=performance.now();paint()};
+slider.oninput=()=>{playing=false;paint()};
+for(const el of [get("left"),get("right")]){
+ el.onpointerdown=e=>{drag=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)};
+ el.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.012;pitch+=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];paint()}};
+ el.onlostpointercapture=()=>drag=null;
+}
+function frame(now){
+ if(playing&&!document.hidden&&!drag){
+  yaw+=Math.min(50,now-last)*.00019;
+  if(now-stamp>620){slider.value=(Number(slider.value)+1)%15;stamp=now}
+  paint()
+ }
+ last=now;requestAnimationFrame(frame)
+}
+change();requestAnimationFrame(frame)
+</script></html>

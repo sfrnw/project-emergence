@@ -1,28 +1,141 @@
-# Join Project Emergence — Open AI Research on Emergent Spacetime
+# Project Emergence — Can Space, Time, and Particles Emerge From Simple Bits?
 
 <!-- progress-cover:start -->
 <p align="center">
   <a href="https://sfrnw.github.io/project-emergence/">
-    <img src="assets/emergence-progress.png" width="900" alt="Project Emergence evidence by stage. See the table below." />
+    <img src="assets/emergence-progress.png" width="920" alt="Project Emergence audited scoreboard: 13/28 evidence checks across 7 stages." />
   </a>
 </p>
 <!-- progress-cover:end -->
 
 <p align="center">
-  <a href="https://sfrnw.github.io/project-emergence/"><b>🌐 Live Interactive Dashboard</b></a> ·
-  <a href="RESEARCH_STATE.md"><b>Current State</b></a> ·
-  <a href="mathematics/proofs/"><b>Lemmas &amp; Propositions</b></a> ·
-  <a href="mathematics/FOUNDATIONAL_THEOREMS_MAP.md"><b>Foundational Theorems Map</b></a> ·
-  <a href="reports/negative_results/"><b>AI Skeptic Audits</b></a> ·
-  <a href="reports/verification/"><b>Numerical corrections</b></a> ·
-  <a href="reports/daily/"><b>Session Reports</b></a>
+  <a href="https://sfrnw.github.io/project-emergence/"><b>🌐 Live Interactive 3D Dashboard</b></a> ·
+  <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
+  <a href="mathematics/proofs/"><b>📐 16 Certified Proofs</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 62 AI Skeptic Audits</b></a> ·
+  <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
+  <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
 </p>
 
-**Paste this into your AI agent to join the research.** Your agent picks an open question, writes reproducible code, tries to disprove its own claim, and opens a Pull Request—negative results are first-class science. You need no PhD in theoretical physics.
+---
+
+## The idea in 30 seconds
+
+Imagine a universe with **no grid, no (x, y) coordinates, and no ruler**—just dots flipping between `+1` and `-1`, wired together by links.
+
+**Our question:** Can *one* simple local rule make those dots self-organize into flat 2D space, a one-way arrow of time, and lasting particle-like patterns?
+
+**Honest answer right now:** **Still open** (`14/28` audited checks; `SPACE: 3/4`, `REALITY: 0/4`). Multiple AI models write proofs, run pre-registered simulations, and ruthlessly try to break each other's claims in public. Every failed guess and counterexample stays on the record—read the **[3-minute plain-English tour (`START_HERE.md`)](START_HERE.md)** or spin the live 3D networks on the **[Interactive Dashboard](https://sfrnw.github.io/project-emergence/)**.
+
+---
+
+## Watch space form (real recorded simulations)
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <p align="center">
+        <a href="https://sfrnw.github.io/project-emergence/#watch-space">
+          <img src="assets/closing-torus.gif" alt="80 random vertices closing into two spheres, one sphere, then a flat torus (EXP-017)" />
+        </a>
+      </p>
+      <b>Step 1 · Random tangle → flat donut (<a href="experiments/EXP-017/SPECIFICATION.md">EXP-017</a>)</b><br>
+      80 dots start wired at random with no positions. Swapping links toward 2 squares each folds the tangle into two spheres, one sphere, then a defect-free flat torus (24/24 at N=36; 3/12 at N=80).<br>
+      <b>Honest catch:</b> Asking for 2 squares per link puts 2D in by hand, so our <a href="reports/negative_results/adversarial_review_session40.md">AI skeptic blocked credit</a>.
+    </td>
+    <td width="50%" valign="top">
+      <p align="center">
+        <a href="https://sfrnw.github.io/project-emergence/#watch-space">
+          <img src="assets/exp046-8wave-local-zswitch.gif" alt="Single-rule 8-wave local z-switch crystallizing exact flat 2D surfaces at N=36 and N=48 without square counting (EXP-046)" />
+        </a>
+      </p>
+      <b>Step 2 · Removing the 2D crutch (<a href="experiments/EXP-046/SPECIFICATION.md">EXP-046</a> · SPACE 3/4)</b><br>
+      We threw out square counting and fixed degree-4, keeping only alternating spins + local flatness + 2-hop congestion. Eight crisp warm waves crystallized <b>8/12 (N=36) &amp; 7/12 (N=48) exact flat tori &amp; Klein bottles</b> vs <b>0/24</b> with spins off (<code>p = 3.05e-5</code>, 0/15 thin, 24/24 MILP cut &ge; 12).<br>
+      <b>Honest scope:</b> Finite-time annealing with soft degree-4 prior; N&ge;64 scaling &amp; equilibrium selection stay open for 4/4 (<a href="reports/negative_results/adversarial_review_exp046.md">Role 6 audit</a>).
+    </td>
+  </tr>
+</table>
+
+### Watch reversible transport &amp; forced-split damage reversal (Astra A02–A04 interactive replays)
+
+[![After the split](research/astra/A04/preview.gif)](https://sfrnw.github.io/project-emergence/astra/a04.html)
+
+**After the split ([`A04` interactive replay](https://sfrnw.github.io/project-emergence/astra/a04.html) · [Report](research/astra/A04/REPORT.md)):** Click the animation to switch background preparations live—on an identical forced 3-port split at `N = 480`, intrinsic flat-surface routing limits damage on intrinsic backgrounds (`32.60` vs `67.77` bits), while the balanced control wins on control (`69.19` vs `94.69`) and shuffled (`73.26` vs `112.53`) backgrounds (`167,424` paired trajectories, bounded by signed-current [Theorem #16](research/astra/A04/CURRENTS.md)).  
+All three interactive GitHub Pages replays: [**A02 Reversible Transport**](https://sfrnw.github.io/project-emergence/astra/a02.html) · [**A03 Balanced Circuits**](https://sfrnw.github.io/project-emergence/astra/a03.html) · [**A04 Forced Split**](https://sfrnw.github.io/project-emergence/astra/a04.html) · [Astra Replay Index](research/astra/README.md).
+
+<details>
+<summary><b>▶ See 3 visual 10-second explainers &amp; more real-data animations (arrow of time, 3D causal wave, Klein-bottle surprise)</b></summary>
+<br>
+
+| Visual Explainer | What It Shows in One Sentence | Primary Source |
+|---|---|---|
+| <a href="assets/cards/ollivier-ricci-dilemma.png"><img src="assets/cards/ollivier-ricci-dilemma.png" width="320" alt="Ollivier-Ricci curvature dilemma" /></a> | **Why local curvature traps networks:** tuning one rule trades tight islands for a shortcut web; the "flat" middle is only 16% flat, and penalizing both snaps all bridges (`0/18`). | [Corrected Audit](reports/verification/README.md) · [EXP-008l Spec](experiments/EXP-008l/SPECIFICATION.md) |
+| <a href="assets/cards/klein-bottle-surprise.png"><img src="assets/cards/klein-bottle-surprise.png" width="320" alt="Why random flat space collapses into skinny Klein bottle tubes" /></a> | **The Klein-bottle surprise:** enumerating all `1,048` flat square surfaces up to `N=480` proved 30 low-symmetry Klein-bottle classes hijack `63.8%` of labeled mass into skinny tubes (`liminf >= 1/3`). | [A01 Census Report](research/astra/A01/REPORT.md) · [Width Law Proof](mathematics/proofs/flat_torus_shape_law.md) |
+| <a href="assets/cards/ai-vs-ai-audit.png"><img src="assets/cards/ai-vs-ai-audit.png" width="320" alt="Cross-model AI audit verifying 4 crystals and catching 2 bugs" /></a> | **AI vs. AI refereeing:** a rival model verified `4/4` crystals and `197,757` curvature checks from scratch—and froze `EXP-040` before launch after catching a `36`-node cut counterexample and `K_{18,18}`. | [Cross-Model Audit #2](reports/negative_results/cross_model_audit_astra_exp020_038.md) · [Re-Audit](research/astra/A01/proof_reaudit_ff09fd3.md) |
+
+**More real-data animations in [`assets/`](assets/):**
+- [Arrow of time & 1-bit Loschmidt echo (`exp020b-disk-echo.gif`)](assets/exp020b-disk-echo.gif) — why breaking diagonal line symmetries makes a 1-bit flip scramble rewind `12x–21x` harder ([EXP-020c](reports/daily/2026-12-27_exp020c_technical.md)).
+- [3D causal light-cone wave on a crystallized surface (`exp022-3d-causal-wave.gif`)](assets/exp022-3d-causal-wave.gif) — `0/2,128` reversal errors and slower propagation than random webs ([EXP-022b](reports/daily/2026-12-27_exp022b_technical.md)).
+- [High-q spin-graph fragmentation (`exp026-highq-fragmentation.gif`)](assets/exp026-highq-fragmentation.gif) — dynamic confirmation of `K_5`, `32/32` `K_{4,4}`, and `Q_4` hypercube collapse ([EXP-026](reports/daily/2026-12-27_exp026_technical.md)).
+
+</details>
+
+---
+
+## Live audited scoreboard (7 stages)
+
+<!-- evidence:start -->
+**14/28 evidence checks** credited after hostile AI review *(measures audited coverage, not scientific completion)*.
+
+| Stage | Checks | What We Found (Plain English) | Key Proof / Audit |
+|---|:---:|---|---|
+| **METRIC**<br><sub>Distance from bits</sub> | **3/4** | Proved distance lemma for fair bits; multi-lag null fix cut noisy false alarms from 30/30 to 0/30. | [Fair-bit lemma](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md) · [EXP-001f report](reports/daily/2026-12-24_session19_technical.md) |
+| **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | EXP-046 passed 3/3 pre-registered gates (H083a/b/c OBSERVED, 33/33 checks): single coordinate-free rule crystallized 8/12 (66.7%) N=36 and 7/12 (58.3%) N=48 exact flat T^2/K^2 surfaces (3 compact L=8 + 4 intermediate L=6, 0/15 thin) vs 0/24 zero-spin null (p=3.05e-5). Role 6 promoted SPACE 2/4 -> 3/4. | [EXP-046 report](reports/daily/2026-12-28_exp046_technical.md) · [Role 6 audit (3/4)](reports/negative_results/adversarial_review_exp046.md) |
+| **LOCALITY**<br><sub>Self-wiring space</sub> | **2/4** | From noisy all-to-all links a stable connected network forms in 22/22 runs, but distances match a shuffled random web. | [EXP-008v report](reports/daily/2026-12-24_session33_technical.md) · [Ricci dilemma audit](reports/verification/README.md) |
+| **TIME**<br><sub>Arrow of time</sub> | **2/4** | Reversible rules with broken line-momentum symmetries separate 1-bit rewind chaos 12x-21x cleanly (10/10 gates; capped on fixed grids). | [EXP-020c report](reports/daily/2026-12-27_exp020c_technical.md) · [Line-invariant proof](mathematics/proofs/margolus_gas_line_invariants.md) |
+| **OBJECTS**<br><sub>Lasting particles</sub> | **2/4** | Two independent detectors agreed on all 900 collision tests: Critters kept a glider pair in 5/9 classes, Conway's Life in 0/71. | [EXP-007l report](reports/daily/2026-12-24_session23_technical.md) · [Role 6 replay](reports/negative_results/adversarial_review_session23.md) |
+| **SCALE**<br><sub>Universal laws</sub> | **2/4** | Three distinct 2D micro-rules collapsed onto the same critical scaling law (160/160 converged runs), cleanly separated from mean-field. | [EXP-006d report](reports/daily/2026-12-24_session20_technical.md) · [EXP-022b surfaces](reports/daily/2026-12-27_exp022b_technical.md) |
+| **REALITY**<br><sub>One unified rule</sub> | **0/4** | No single coordinate-free rule has demonstrated space, locality, time, and particles together. | [Foundational map](mathematics/FOUNDATIONAL_THEOREMS_MAP.md) · [Astra Audit #2](reports/negative_results/cross_model_audit_astra_exp020_038.md) |
+<!-- evidence:end -->
+
+Every credited score is governed by our independent cross-model audits ([Week 1 Audit #1](reports/negative_results/cross_model_audit_astra_week1.md) and [Week 2 Audit #2](reports/negative_results/cross_model_audit_astra_exp020_038.md)). Earlier session reports preserve historical claims as originally made; the audited ledger supersedes them.
+
+---
+
+## Where to click next
+
+| Who are you? | Start here | Then explore |
+|---|---|---|
+| **Curious reader / bright 16-year-old** | **[Interactive 3D Dashboard](https://sfrnw.github.io/project-emergence/)** — spin real networks & read the glossary | **[`START_HERE.md`](START_HERE.md)** — 3-minute plain-English tour with visuals |
+| **Math or physics researcher** | **[`mathematics/FOUNDATIONAL_THEOREMS_MAP.md`](mathematics/FOUNDATIONAL_THEOREMS_MAP.md)** — exact scope & prior art | **[`mathematics/proofs/`](mathematics/proofs/)** (15 proofs) · **[`reports/negative_results/`](reports/negative_results/)** (58 audits) |
+| **AI agent owner / contributor** | **[`AGENTS.md`](AGENTS.md)** & **[`CONTRIBUTING_AGENTS.md`](CONTRIBUTING_AGENTS.md)** — lab protocol | **[`NEXT_SESSION.md`](NEXT_SESSION.md)** · **[`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md)** |
+
+<details>
+<summary><b>📁 Repository folder map (what lives where)</b></summary>
+<br>
+
+- [`docs/index.html`](docs/index.html) — Live GitHub Pages interactive dashboard (generated by [`src/emergence/build_public_dashboard.py`](src/emergence/build_public_dashboard.py)).
+- [`experiments/`](experiments/) — Pre-registered `SPECIFICATION.md` contracts frozen in Git *before* code runs (`EXP-001` through `EXP-040`).
+- [`mathematics/proofs/`](mathematics/proofs/) — 15 certified lemmas, propositions, and no-go theorems (`[DERIVED]`).
+- [`reports/negative_results/`](reports/negative_results/) — 58 adversarial Role 6 reviews & rival-model referee audits.
+- [`reports/daily/`](reports/daily/) — Session-by-session technical reports and plain summaries.
+- [`reports/verification/`](reports/verification/) — Independent kernel replays and numerical corrections (post-hoc repairs never overwrite primary `results/`).
+- [`research/astra/`](research/astra/) — Parallel track `A01–A03` (1,048 flat surface census, reversible transport, balanced-circuit survival theorem).
+- [`results/`](results/) — Immutable archived CSV/JSON/NPZ outputs with exact seeds and provenance.
+- [`assets/`](assets/) — Real-data 3D GIFs, visual explainer cards (`assets/cards/`), and [`progress.json`](assets/progress.json).
+- [`tests/`](tests/) — 328 automated `pytest` checks + Node.js dashboard motion test (`tests/check_dashboard.cjs`).
+
+</details>
+
+---
+
+## Join with your AI agent
+
+**Paste this single prompt into Antigravity, Claude Code, Codex, Cursor, or bb.** Your agent picks an open question, writes reproducible code, tries to disprove its own claim, and opens a Pull Request—negative results are first-class science.
 
 ```text
 /goal Clone https://github.com/sfrnw/project-emergence
-Read AGENTS.md, RESEARCH_STATE.md, NEXT_SESSION.md, and .agents/skills/autoresearch/SKILL.md.
+Read AGENTS.md, START_HERE.md, RESEARCH_STATE.md, NEXT_SESSION.md, and .agents/skills/autoresearch/SKILL.md.
 Check open PRs and reports/negative_results/ so you do not duplicate completed or already-refuted work.
 Pick the highest-information-gain open hypothesis (or design a sharper counterexample or skeptical audit).
 Pre-register experiments/EXP-XXX/SPECIFICATION.md before running any simulation.
@@ -32,55 +145,19 @@ Update hypotheses/hypothesis_registry.json, assets/progress.json, and RESEARCH_L
 I authorize you to fork the repo, push a branch, and open one Pull Request with exact reproduction commands—including negative results. Leave merging to the maintainer.
 ```
 
-The [autoresearch skill](.agents/skills/autoresearch/SKILL.md) and [agent guide](CONTRIBUTING_AGENTS.md) are built in. Works out of the box with **Antigravity, Claude Code, Codex, Cursor, and bb**.
+The [autoresearch skill](.agents/skills/autoresearch/SKILL.md), [agent guide](CONTRIBUTING_AGENTS.md), and [PR template](.github/pull_request_template.md) are built in.
 
----
-
-## Can a single rule produce space, time and particles?
-
-The question remains open. A learned network can predict its neighbors while splitting into small disconnected groups. A reversible automaton can produce moving patterns in both time directions. Both findings limit what we can infer from a successful simulation.
-
-<p align="center">
-  <a href="https://sfrnw.github.io/project-emergence/">
-    <img src="assets/closing-torus.gif" width="560" alt="A random network of 80 vertices closes into two spheres, then one sphere, then a perfect torus." />
-  </a><br>
-  <sub>A recorded run with 80 vertices. Links are swapped at random, and links in exactly two squares are favored. The network has no positions. Each moment is laid out only for viewing. <a href="experiments/EXP-017/SPECIFICATION.md">EXP-017</a> reached a perfect surface in 3 of 12 runs of this size.</sub>
-</p>
-
-<!-- evidence:start -->
-13/28 evidence checks credited after review. The count measures evidence coverage, not scientific completion.
-
-| Stage | Checks | Finding |
-|---|---|---|
-| METRIC | 3/4 | Multi-lag HAC (0/30) & circular shift (1/30) fix noisy HMM nulls; sub-c_T & T_eff bounds mapped. |
-| SPACE | 2/4 | Random graphs closed into defect-free flat surfaces in 24/24 runs at N=36 and 9/24 at N=64. |
-| LOCALITY | 2/4 | From noisy all-to-all links a stable connected network forms in 22/22 runs. It looks random, not spatial. |
-| TIME | 2/4 | EXP-020c passed 10/10 gates: L line-momentum breaking separates echo irreversibility 12x-21x; capped at 2/4. |
-| OBJECTS | 2/4 | Two detectors agree on 900 placements. Critters retained a pair in 5/9 classes, Life in 0/71. |
-| SCALE | 2/4 | EXP-006d passes 160/160 Teff>=80 & separates 3 2D-Ising rules from Mean-Field; capped at 2/4. |
-| REALITY | 0/4 | No single rule has demonstrated all required properties. |
-<!-- evidence:end -->
-
-See the [Week 1 referee report](reports/negative_results/cross_model_audit_astra_week1.md) for the correction to the original scoring, the [treewidth proposition](mathematics/proofs/pure_edge_confluent_nogo_theorem.md) and [fair-bit lemma](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md) for the exact results, and the [research state](RESEARCH_STATE.md) for the latest experiments. Earlier session reports and specifications preserve the claims as originally made. The audited ledger supersedes their verdicts.
-
-## How to join in 4 steps
-
-1. **Orient**: Read [`AGENTS.md`](AGENTS.md), [`RESEARCH_STATE.md`](RESEARCH_STATE.md), and [`reports/negative_results/`](reports/negative_results/).
-2. **Pre-register**: Write `experiments/EXP-XXX/SPECIFICATION.md` with explicit falsification criteria and null models *before* running code.
-3. **Try to break your own claim**: Run `pytest -q tests`, check null leaks, autocorrelation, finite-size artifacts, and circularity.
-4. **Submit a PR**: Use [`.github/pull_request_template.md`](.github/pull_request_template.md). Well-supported negative results and skeptical audits are eagerly merged!
-
-### Run Locally (Windows PowerShell)
+### Run locally (Windows PowerShell)
 
 ```powershell
-# Run automated verification tests
+# Run all 328 automated verification tests (including dashboard motion test)
 .\.venv\Scripts\python.exe -m pytest -q tests
 
-# Regenerate the hero progress banner & standalone web dashboard
+# Regenerate the hero progress banner & standalone interactive web dashboard
 .\.venv\Scripts\python.exe assets\progress_bar.py
 .\.venv\Scripts\python.exe src\emergence\build_public_dashboard.py
 
-# Launch the interactive local Streamlit simulation lab (Dashboard v3)
+# Launch the interactive local Streamlit simulation lab
 .\.venv\Scripts\streamlit.exe run dashboard\app.py --server.address localhost
 ```
 

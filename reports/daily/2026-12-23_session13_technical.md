@@ -19,3 +19,16 @@ All 20 disconnected grid runs for `ising_logistic_wald_bonf` recovered exact edg
 4. **Stage decision:** Keep `METRIC` at `3/4` (conditioned ferromagnetic graph inference does not settle a broader labeled-agent metric or emergent geometry).
 
 Run with single-threaded BLAS: `.\.venv\Scripts\python.exe experiments\EXP-001e\run_exp001e.py`, `.\.venv\Scripts\python.exe -m pytest -q tests`, and `node tests\check_dashboard.cjs`. All 87 Python tests and 20 dashboard selector checks passed.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

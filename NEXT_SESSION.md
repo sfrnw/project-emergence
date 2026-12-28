@@ -1,20 +1,12 @@
-# Session 40 | Can a random graph crystallize into a perfect sheet?
+# Next Session Plan — Project Emergence (Post-EXP-047 & EXP-019, Ledger = 14/28, 17 Certified Theorems)
 
-**Policy**: No additional weekly `GPT-6.3-Astra High` cross-model audit before `2026-12-30 17:32 UTC` (`logs/astra_weekly_audit_ledger.json`). Enforce all 5 Golden Library verification rules in `AGENTS.md`. Keep all public repository files 100% English. Publish each completed session to `origin/main` after routine independent Role 6 review and full verification.
+**Current Audited Ledger**: **`14/28`** (`METRIC 3, SPACE 3, LOCALITY 2, TIME 2, OBJECTS 2, SCALE 2, REALITY 0`; **`17`** certified theorems)
 
-Sessions 31 to 39 are complete. The ledger remains 12/28. Read the reports and reviews of Sessions 37 to 39 first.
+## Immediate Execution (`EXP-049`, Odd Track): Strictly Local Single-Rule Crystallization (Removing Nonlocal Wolff & Global 2-Edge Switches)
 
-What is settled for now:
-
-1. Zero curvature action in degree four means a flat torus, a flat Klein bottle or a thin chain. Exact weights are known.
-2. With a cost for third squares only flat surfaces remain. Most random flat tori are wide in the labelled measure.
-3. Annealing with evenly spaced log beta freezes with defects at N = 100 to 400.
-
-Next: hold random graphs at one temperature just below melting. Exploratory runs in experiments/EXP-017/pilot_hold.py formed a perfect torus at N = 64 and beta 3.2 within a million sweeps. Measure how often and how fast this happens, how the time grows with N, and how wide the resulting surfaces are compared with the exact counting law. Score damaged tori as a control for every gate.
-
-Practical notes:
-
-* Call `emergence.compute.full_speed()` in every worker. Windows otherwise throttles background processes to about 0.2 cores.
-* The fast engine is experiments/EXP-014/fast_gas.py. Surface recognition is in experiments/EXP-015/tempering.py, exact lists in exact_shapes.py, the flat-block score in experiments/EXP-016/patch.py.
-* Round trips do not prove mixing. Compare class frequencies with exact weights.
-* Search prior work before each experiment. State which measure "typical" refers to.
+Directly attacks the nonlocality reservation flagged by Astra Cross-Model Audit #2 Section 2.4 and `EXP-046` Role 6 Audit Section 8 (targeting Stage 3 `LOCALITY` & Stage 2 `SPACE 4/4` / Stage 7 `REALITY` groundwork without duplicating Neon's `EXP-048` `N = 64` / `-3|E|` control or Astra's `A05`/`valence`):
+1. Under the exact same frozen constant Theorem 1 Hamiltonian (`J = -3.0, gamma = 10.0, lam = 7.5, eta = 2.0`), ablate the two nonlocal components of `EXP-046`'s dynamics:
+   - **`strict_local_only`**: `0%` global 2-edge switches (`p_global_sw = 0.0`, using ONLY exact-symmetric 2-hop local $z$-bridged switches + local/connected add-del) AND `0%` nonlocal Wolff clusters (strictly local single-site heat-bath spins only!).
+   - **`local_graph_with_wolff`**: `p_global_sw = 0.0` (strictly local graph moves) + AF Wolff spins (isolating whether nonlocal spin updates or nonlocal graph switches are needed to overcome the sublattice magnetization lock $|E_{++}| - |E_{--}| = 2M$).
+   - **`exp046_baseline`**: matched `EXP-046` reference (`p_global_sw = 0.05` + AF Wolff).
+2. Pre-register falsifiable crystallization, bipartition, $|M| = 0$ lock-escape, and certified MILP `bal_cut` gates on fresh disjoint seeds (`N = 36, 48`), freeze `SPECIFICATION.md` before code, commit unit tests + standalone verifier before primary data, animate real-data 3D evolution, run independent Role 6 audit, and push to `origin/main`.

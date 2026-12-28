@@ -1,0 +1,1491 @@
+{
+  "experiment": "EXP-040",
+  "seed_stream": [
+    40040,
+    79
+  ],
+  "runtime_seconds": 208.28,
+  "config": {
+    "q_spins": 1,
+    "n_list": [
+      36,
+      48
+    ],
+    "n_seeds": 8,
+    "p_add_del": 0.2,
+    "p_switch": 0.8,
+    "schedule": [
+      {
+        "stage": "p0_1",
+        "T": 6.5,
+        "steps": 5000
+      },
+      {
+        "stage": "p0_2",
+        "T": 4.327274748900219,
+        "steps": 5000
+      },
+      {
+        "stage": "p0_3",
+        "T": 2.880816423456838,
+        "steps": 5000
+      },
+      {
+        "stage": "p0_4",
+        "T": 1.917859102375664,
+        "steps": 5000
+      },
+      {
+        "stage": "p0_5",
+        "T": 1.276785117793638,
+        "steps": 5000
+      },
+      {
+        "stage": "p0_6",
+        "T": 0.85,
+        "steps": 5000
+      },
+      {
+        "stage": "w1_1",
+        "T": 0.8,
+        "steps": 10000
+      },
+      {
+        "stage": "w1_2",
+        "T": 0.72,
+        "steps": 10000
+      },
+      {
+        "stage": "w1_3",
+        "T": 0.64,
+        "steps": 10000
+      },
+      {
+        "stage": "w1_4",
+        "T": 0.56,
+        "steps": 10000
+      },
+      {
+        "stage": "w1_5",
+        "T": 0.48,
+        "steps": 10000
+      },
+      {
+        "stage": "w1_6",
+        "T": 0.4,
+        "steps": 10000
+      },
+      {
+        "stage": "w1_7",
+        "T": 0.32,
+        "steps": 10000
+      },
+      {
+        "stage": "w1_8",
+        "T": 0.14,
+        "steps": 10000
+      },
+      {
+        "stage": "w2_1",
+        "T": 0.66,
+        "steps": 10000
+      },
+      {
+        "stage": "w2_2",
+        "T": 0.58,
+        "steps": 10000
+      },
+      {
+        "stage": "w2_3",
+        "T": 0.5,
+        "steps": 10000
+      },
+      {
+        "stage": "w2_4",
+        "T": 0.44,
+        "steps": 10000
+      },
+      {
+        "stage": "w2_5",
+        "T": 0.38,
+        "steps": 10000
+      },
+      {
+        "stage": "w2_6",
+        "T": 0.32,
+        "steps": 10000
+      },
+      {
+        "stage": "w2_7",
+        "T": 0.24,
+        "steps": 10000
+      },
+      {
+        "stage": "w2_8",
+        "T": 0.1,
+        "steps": 10000
+      },
+      {
+        "stage": "w3_1",
+        "T": 0.54,
+        "steps": 10000
+      },
+      {
+        "stage": "w3_2",
+        "T": 0.48,
+        "steps": 10000
+      },
+      {
+        "stage": "w3_3",
+        "T": 0.42,
+        "steps": 10000
+      },
+      {
+        "stage": "w3_4",
+        "T": 0.37,
+        "steps": 10000
+      },
+      {
+        "stage": "w3_5",
+        "T": 0.32,
+        "steps": 10000
+      },
+      {
+        "stage": "w3_6",
+        "T": 0.26,
+        "steps": 10000
+      },
+      {
+        "stage": "w3_7",
+        "T": 0.18,
+        "steps": 10000
+      },
+      {
+        "stage": "w3_8",
+        "T": 0.1,
+        "steps": 10000
+      },
+      {
+        "stage": "w3_9",
+        "T": 0.04,
+        "steps": 10000
+      }
+    ],
+    "total_steps": 280000,
+    "spin_picks_per_step": 4,
+    "wolff_every": 10,
+    "boot_reps": 2000
+  },
+  "arms": {
+    "cyclic_warm_eta05": {
+      "36": {
+        "n_runs": 8,
+        "zero_mag_count": 8,
+        "bipartite_count": 8,
+        "joint_bip_zmag_deg4_count": 8,
+        "n_3connected": 8,
+        "n_3connected_bipartite": 8,
+        "all_bal_cut_certified_3c": true,
+        "min_bal_cut_3c": 12,
+        "min_bal_cut_dual_lb_3c": 12,
+        "perfect_flat_surface_count": 5,
+        "perfect_flat_surface_cp95": [
+          0.2448632163665516,
+          0.9147665858627465
+        ],
+        "spin_blind_flat_surface_count": 5,
+        "spin_blind_flat_surface_cp95": [
+          0.2448632163665516,
+          0.9147665858627465
+        ],
+        "torus_count": 3,
+        "klein_count": 2,
+        "spin_blind_torus_count": 3,
+        "spin_blind_klein_count": 2,
+        "systoles_f2_perfect": [
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "abs_magnetization": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "final_energy": {
+          "mean": -213.125,
+          "ci_lo": -215.25,
+          "ci_hi": -210.25
+        },
+        "energy_gap_to_min": {
+          "mean": 2.875,
+          "ci_lo": 0.0,
+          "ci_hi": 5.75
+        },
+        "e_cong": {
+          "mean": 0.375,
+          "ci_lo": 0.0,
+          "ci_hi": 0.875
+        },
+        "n_cn_gt2_pairs": {
+          "mean": 0.75,
+          "ci_lo": 0.0,
+          "ci_hi": 2.0
+        },
+        "mean_deg": {
+          "mean": 4.0,
+          "ci_lo": 4.0,
+          "ci_hi": 4.0
+        },
+        "frac_deg4": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0
+        },
+        "mean_kappa": {
+          "mean": 0.0,
+          "ci_lo": -0.005208333333333333,
+          "ci_hi": 0.005208333333333333
+        },
+        "rms_kappa": {
+          "mean": 0.028032980976259177,
+          "ci_lo": 0.007181553246425883,
+          "ci_hi": 0.05560584748733352
+        },
+        "frac_flat_edges": {
+          "mean": 0.9704861111111112,
+          "ci_lo": 0.9427083333333333,
+          "ci_hi": 0.9930555555555556
+        },
+        "frac_all_flat_verts": {
+          "mean": 0.9166666666666667,
+          "ci_lo": 0.8402777777777778,
+          "ci_hi": 0.9791666666666667
+        },
+        "triangles_per_n": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "squares_per_n": {
+          "mean": 1.0208333333333335,
+          "ci_lo": 0.9930555555555556,
+          "ci_hi": 1.0590277777777777
+        },
+        "pentagons_per_n": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "frac_edges_in_2sq": {
+          "mean": 0.9392361111111112,
+          "ci_lo": 0.8715277777777778,
+          "ci_hi": 0.9895833333333333
+        },
+        "frac_edges_in_gt2_sq": {
+          "mean": 0.046875,
+          "ci_lo": 0.001736111111111111,
+          "ci_hi": 0.10243055555555555
+        },
+        "frustrated_edge_frac": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "node_connectivity": {
+          "mean": 4.0,
+          "ci_lo": 4.0,
+          "ci_hi": 4.0
+        },
+        "lambda_2": {
+          "mean": 0.7158350987788582,
+          "ci_lo": 0.6270493034376727,
+          "ci_hi": 0.8106450244368366
+        },
+        "bal_cut": {
+          "mean": 12.25,
+          "ci_lo": 12.0,
+          "ci_hi": 12.75
+        },
+        "sweep_cut_min": {
+          "mean": 11.5,
+          "ci_lo": 10.75,
+          "ci_hi": 12.0
+        },
+        "mean_dist": {
+          "mean": 3.0559523809523808,
+          "ci_lo": 3.009126984126984,
+          "ci_hi": 3.102380952380952
+        },
+        "diam": {
+          "mean": 5.75,
+          "ci_lo": 5.375,
+          "ci_hi": 6.0
+        },
+        "reeb_1width": {
+          "mean": 5.25,
+          "ci_lo": 4.5,
+          "ci_hi": 5.75
+        },
+        "reeb_1width_over_diam": {
+          "mean": 0.9083333333333333,
+          "ci_lo": 0.825,
+          "ci_hi": 0.9756249999999965
+        },
+        "dist_ratio_vs_rewired": {
+          "mean": 1.1532550625083084,
+          "ci_lo": 1.1352719550744996,
+          "ci_hi": 1.1731151807629834
+        },
+        "dist_ratio_vs_bipartite_rewired": {
+          "mean": 1.1121693305489242,
+          "ci_lo": 1.0964157103217749,
+          "ci_hi": 1.12778709378004
+        },
+        "d_s_loc_4": {
+          "mean": 1.9940635280980545,
+          "ci_lo": 1.9885171592303512,
+          "ci_hi": 1.9980992348014577
+        },
+        "d_s_loc_6": {
+          "mean": 2.0566553500235236,
+          "ci_lo": 2.0399499321924996,
+          "ci_hi": 2.0704159636943293
+        },
+        "d_s_loc_8": {
+          "mean": 1.995406283791059,
+          "ci_lo": 1.9691970729318322,
+          "ci_hi": 2.021462134707125
+        },
+        "d_s_loc_12": {
+          "mean": 1.7726528806827089,
+          "ci_lo": 1.7247240050615305,
+          "ci_hi": 1.826664290097404
+        },
+        "d_s_loc_15": {
+          "mean": 1.5706010546451092,
+          "ci_lo": 1.5158438066592024,
+          "ci_hi": 1.6274623851464223
+        },
+        "p6_over_inv_n": {
+          "mean": 3.920923233032225,
+          "ci_lo": 3.913009643554684,
+          "ci_hi": 3.9319725036621103
+        },
+        "dist_ratio_3c": {
+          "mean": 1.1532550625083084,
+          "ci_lo": 1.135905874628255,
+          "ci_hi": 1.1722614927790669
+        },
+        "dist_ratio_bip_3c": {
+          "mean": 1.1121693305489242,
+          "ci_lo": 1.0959969963558607,
+          "ci_hi": 1.1278523185633709
+        }
+      },
+      "48": {
+        "n_runs": 8,
+        "zero_mag_count": 8,
+        "bipartite_count": 5,
+        "joint_bip_zmag_deg4_count": 4,
+        "n_3connected": 8,
+        "n_3connected_bipartite": 5,
+        "all_bal_cut_certified_3c": true,
+        "min_bal_cut_3c": 8,
+        "min_bal_cut_dual_lb_3c": 8,
+        "perfect_flat_surface_count": 0,
+        "perfect_flat_surface_cp95": [
+          0.0,
+          0.36941664755281917
+        ],
+        "spin_blind_flat_surface_count": 0,
+        "spin_blind_flat_surface_cp95": [
+          0.0,
+          0.36941664755281917
+        ],
+        "torus_count": 0,
+        "klein_count": 0,
+        "spin_blind_torus_count": 0,
+        "spin_blind_klein_count": 0,
+        "systoles_f2_perfect": [],
+        "abs_magnetization": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "final_energy": {
+          "mean": -267.7875,
+          "ci_lo": -273.79575,
+          "ci_hi": -261.275
+        },
+        "energy_gap_to_min": {
+          "mean": 20.2125,
+          "ci_lo": 14.412500000000001,
+          "ci_hi": 26.627687499999997
+        },
+        "e_cong": {
+          "mean": 0.8125,
+          "ci_lo": 0.375,
+          "ci_hi": 1.3765624999999915
+        },
+        "n_cn_gt2_pairs": {
+          "mean": 1.625,
+          "ci_lo": 0.7468750000000002,
+          "ci_hi": 2.75
+        },
+        "mean_deg": {
+          "mean": 4.020833333333334,
+          "ci_lo": 4.005208333333334,
+          "ci_hi": 4.036458333333334
+        },
+        "frac_deg4": {
+          "mean": 0.9791666666666667,
+          "ci_lo": 0.9635416666666667,
+          "ci_hi": 0.9947916666666667
+        },
+        "mean_kappa": {
+          "mean": -0.017419727233676973,
+          "ci_lo": -0.02281515114905498,
+          "ci_hi": -0.011033813896048109
+        },
+        "rms_kappa": {
+          "mean": 0.08398811252006086,
+          "ci_lo": 0.07488467471333937,
+          "ci_hi": 0.09252491348932766
+        },
+        "frac_flat_edges": {
+          "mean": 0.8254939862542955,
+          "ci_lo": 0.7615509557560138,
+          "ci_hi": 0.8846260201890034
+        },
+        "frac_all_flat_verts": {
+          "mean": 0.6614583333333334,
+          "ci_lo": 0.5677083333333333,
+          "ci_hi": 0.7526041666666667
+        },
+        "triangles_per_n": {
+          "mean": 0.005208333333333333,
+          "ci_lo": 0.0,
+          "ci_hi": 0.013020833333333332
+        },
+        "squares_per_n": {
+          "mean": 1.0104166666666667,
+          "ci_lo": 0.9817708333333333,
+          "ci_hi": 1.0364583333333335
+        },
+        "pentagons_per_n": {
+          "mean": 0.03125,
+          "ci_lo": 0.005208333333333333,
+          "ci_hi": 0.0703125
+        },
+        "frac_edges_in_2sq": {
+          "mean": 0.8189164518900343,
+          "ci_lo": 0.7588326890034364,
+          "ci_hi": 0.864867576782646
+        },
+        "frac_edges_in_gt2_sq": {
+          "mean": 0.09303855240549828,
+          "ci_lo": 0.05415357871563574,
+          "ci_hi": 0.1395148732817868
+        },
+        "frustrated_edge_frac": {
+          "mean": 0.003865979381443299,
+          "ci_lo": 0.001288659793814433,
+          "ci_hi": 0.007731958762886598
+        },
+        "node_connectivity": {
+          "mean": 3.875,
+          "ci_lo": 3.625,
+          "ci_hi": 4.0
+        },
+        "lambda_2": {
+          "mean": 0.4568937578634521,
+          "ci_lo": 0.3435817157481682,
+          "ci_hi": 0.5458704697937488
+        },
+        "bal_cut": {
+          "mean": 13.125,
+          "ci_lo": 11.375,
+          "ci_hi": 14.5
+        },
+        "sweep_cut_min": {
+          "mean": 11.0,
+          "ci_lo": 9.0,
+          "ci_hi": 12.0
+        },
+        "mean_dist": {
+          "mean": 3.4788342198581557,
+          "ci_lo": 3.3902925531914896,
+          "ci_hi": 3.6002881205673756
+        },
+        "diam": {
+          "mean": 6.75,
+          "ci_lo": 6.375,
+          "ci_hi": 7.25
+        },
+        "reeb_1width": {
+          "mean": 5.75,
+          "ci_lo": 5.25,
+          "ci_hi": 6.0
+        },
+        "reeb_1width_over_diam": {
+          "mean": 0.8660714285714286,
+          "ci_lo": 0.7410714285714286,
+          "ci_hi": 0.9464285714285714
+        },
+        "dist_ratio_vs_rewired": {
+          "mean": 1.1979290880381295,
+          "ci_lo": 1.1665748820948183,
+          "ci_hi": 1.2391206174068083
+        },
+        "dist_ratio_vs_bipartite_rewired": {
+          "mean": 1.127863255488203,
+          "ci_lo": 1.1153066017012696,
+          "ci_hi": 1.1439387511574286
+        },
+        "d_s_loc_4": {
+          "mean": 2.0035583958664094,
+          "ci_lo": 1.9978238537042046,
+          "ci_hi": 2.009703663958293
+        },
+        "d_s_loc_6": {
+          "mean": 2.0773266135582356,
+          "ci_lo": 2.0622708346602137,
+          "ci_hi": 2.0906485405162223
+        },
+        "d_s_loc_8": {
+          "mean": 2.0337850963109894,
+          "ci_lo": 1.9990267820576815,
+          "ci_hi": 2.0613958715712064
+        },
+        "d_s_loc_12": {
+          "mean": 1.8686856194781503,
+          "ci_lo": 1.7758483815560562,
+          "ci_hi": 1.938217927816603
+        },
+        "d_s_loc_15": {
+          "mean": 1.7235918187553327,
+          "ci_lo": 1.595377863757883,
+          "ci_hi": 1.8179947421443932
+        },
+        "p6_over_inv_n": {
+          "mean": 5.196811141967774,
+          "ci_lo": 5.1784528684616085,
+          "ci_hi": 5.213352003097537
+        },
+        "dist_ratio_3c": {
+          "mean": 1.1979290880381295,
+          "ci_lo": 1.1659693923905856,
+          "ci_hi": 1.2406552614136286
+        },
+        "dist_ratio_bip_3c": {
+          "mean": 1.127863255488203,
+          "ci_lo": 1.1151597117223002,
+          "ci_hi": 1.1432393154469025
+        }
+      }
+    },
+    "cyclic_warm_eta10": {
+      "36": {
+        "n_runs": 8,
+        "zero_mag_count": 8,
+        "bipartite_count": 8,
+        "joint_bip_zmag_deg4_count": 8,
+        "n_3connected": 8,
+        "n_3connected_bipartite": 8,
+        "all_bal_cut_certified_3c": true,
+        "min_bal_cut_3c": 12,
+        "min_bal_cut_dual_lb_3c": 12,
+        "perfect_flat_surface_count": 5,
+        "perfect_flat_surface_cp95": [
+          0.2448632163665516,
+          0.9147665858627465
+        ],
+        "spin_blind_flat_surface_count": 5,
+        "spin_blind_flat_surface_cp95": [
+          0.2448632163665516,
+          0.9147665858627465
+        ],
+        "torus_count": 3,
+        "klein_count": 2,
+        "spin_blind_torus_count": 3,
+        "spin_blind_klein_count": 2,
+        "systoles_f2_perfect": [
+          8,
+          6,
+          6,
+          6,
+          8
+        ],
+        "abs_magnetization": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "final_energy": {
+          "mean": -212.75,
+          "ci_lo": -216.0,
+          "ci_hi": -209.5
+        },
+        "energy_gap_to_min": {
+          "mean": 3.25,
+          "ci_lo": 0.0,
+          "ci_hi": 6.506249999999966
+        },
+        "e_cong": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "n_cn_gt2_pairs": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "mean_deg": {
+          "mean": 4.0,
+          "ci_lo": 4.0,
+          "ci_hi": 4.0
+        },
+        "frac_deg4": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0
+        },
+        "mean_kappa": {
+          "mean": -0.003472222222222222,
+          "ci_lo": -0.006944444444444444,
+          "ci_hi": 0.0
+        },
+        "rms_kappa": {
+          "mean": 0.03219552369975029,
+          "ci_lo": 0.009021097956087902,
+          "ci_hi": 0.06344552369975029
+        },
+        "frac_flat_edges": {
+          "mean": 0.9548611111111112,
+          "ci_lo": 0.9131944444444444,
+          "ci_hi": 0.9895833333333333
+        },
+        "frac_all_flat_verts": {
+          "mean": 0.9097222222222222,
+          "ci_lo": 0.8263888888888888,
+          "ci_hi": 0.9791666666666667
+        },
+        "triangles_per_n": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "squares_per_n": {
+          "mean": 0.9930555555555556,
+          "ci_lo": 0.9861111111111112,
+          "ci_hi": 1.0
+        },
+        "pentagons_per_n": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "frac_edges_in_2sq": {
+          "mean": 0.9548611111111112,
+          "ci_lo": 0.9097222222222222,
+          "ci_hi": 0.9895833333333333
+        },
+        "frac_edges_in_gt2_sq": {
+          "mean": 0.015625,
+          "ci_lo": 0.0,
+          "ci_hi": 0.03125
+        },
+        "frustrated_edge_frac": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "node_connectivity": {
+          "mean": 4.0,
+          "ci_lo": 4.0,
+          "ci_hi": 4.0
+        },
+        "lambda_2": {
+          "mean": 0.8641729870009591,
+          "ci_lo": 0.7618302150991612,
+          "ci_hi": 0.9587603794875438
+        },
+        "bal_cut": {
+          "mean": 13.25,
+          "ci_lo": 12.25,
+          "ci_hi": 14.5
+        },
+        "sweep_cut_min": {
+          "mean": 13.25,
+          "ci_lo": 11.75,
+          "ci_hi": 14.75
+        },
+        "mean_dist": {
+          "mean": 2.988095238095238,
+          "ci_lo": 2.9460317460317462,
+          "ci_hi": 3.033333333333333
+        },
+        "diam": {
+          "mean": 5.625,
+          "ci_lo": 5.25,
+          "ci_hi": 5.875
+        },
+        "reeb_1width": {
+          "mean": 5.25,
+          "ci_lo": 4.5,
+          "ci_hi": 5.75
+        },
+        "reeb_1width_over_diam": {
+          "mean": 0.925,
+          "ci_lo": 0.8500000000000001,
+          "ci_hi": 0.975
+        },
+        "dist_ratio_vs_rewired": {
+          "mean": 1.1238680616852843,
+          "ci_lo": 1.1067014585075172,
+          "ci_hi": 1.1411641754241568
+        },
+        "dist_ratio_vs_bipartite_rewired": {
+          "mean": 1.086597136293456,
+          "ci_lo": 1.0705603347458315,
+          "ci_hi": 1.102814715808884
+        },
+        "d_s_loc_4": {
+          "mean": 1.9980992348014568,
+          "ci_lo": 1.9970879653711924,
+          "ci_hi": 1.999110504231722
+        },
+        "d_s_loc_6": {
+          "mean": 2.074050665967061,
+          "ci_lo": 2.068458049205076,
+          "ci_hi": 2.0788579491560313
+        },
+        "d_s_loc_8": {
+          "mean": 2.0365517164105356,
+          "ci_lo": 2.0161573555652668,
+          "ci_hi": 2.0519522448922887
+        },
+        "d_s_loc_12": {
+          "mean": 1.8546996133610376,
+          "ci_lo": 1.8007403525526686,
+          "ci_hi": 1.8991437888504659
+        },
+        "d_s_loc_15": {
+          "mean": 1.6499302191243719,
+          "ci_lo": 1.5944990238596979,
+          "ci_hi": 1.6992477157587773
+        },
+        "p6_over_inv_n": {
+          "mean": 3.912248611450196,
+          "ci_lo": 3.909478855133059,
+          "ci_hi": 3.914405822753907
+        },
+        "dist_ratio_3c": {
+          "mean": 1.1238680616852843,
+          "ci_lo": 1.1074220722312176,
+          "ci_hi": 1.1410197469493304
+        },
+        "dist_ratio_bip_3c": {
+          "mean": 1.086597136293456,
+          "ci_lo": 1.0708650794325345,
+          "ci_hi": 1.1028128675309685
+        }
+      },
+      "48": {
+        "n_runs": 8,
+        "zero_mag_count": 8,
+        "bipartite_count": 8,
+        "joint_bip_zmag_deg4_count": 5,
+        "n_3connected": 8,
+        "n_3connected_bipartite": 8,
+        "all_bal_cut_certified_3c": true,
+        "min_bal_cut_3c": 9,
+        "min_bal_cut_dual_lb_3c": 9,
+        "perfect_flat_surface_count": 0,
+        "perfect_flat_surface_cp95": [
+          0.0,
+          0.36941664755281917
+        ],
+        "spin_blind_flat_surface_count": 0,
+        "spin_blind_flat_surface_cp95": [
+          0.0,
+          0.36941664755281917
+        ],
+        "torus_count": 0,
+        "klein_count": 0,
+        "spin_blind_torus_count": 0,
+        "spin_blind_klein_count": 0,
+        "systoles_f2_perfect": [],
+        "abs_magnetization": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "final_energy": {
+          "mean": -271.185,
+          "ci_lo": -277.125375,
+          "ci_hi": -264.78499999999997
+        },
+        "energy_gap_to_min": {
+          "mean": 16.814999999999998,
+          "ci_lo": 10.872875,
+          "ci_hi": 23.162374999999983
+        },
+        "e_cong": {
+          "mean": 0.375,
+          "ci_lo": 0.0,
+          "ci_hi": 0.875
+        },
+        "n_cn_gt2_pairs": {
+          "mean": 0.375,
+          "ci_lo": 0.0,
+          "ci_hi": 0.875
+        },
+        "mean_deg": {
+          "mean": 4.015625,
+          "ci_lo": 4.005208333333334,
+          "ci_hi": 4.03125
+        },
+        "frac_deg4": {
+          "mean": 0.984375,
+          "ci_lo": 0.96875,
+          "ci_hi": 0.9949218749999994
+        },
+        "mean_kappa": {
+          "mean": -0.01798620060137457,
+          "ci_lo": -0.026724958387027486,
+          "ci_hi": -0.011149591924398622
+        },
+        "rms_kappa": {
+          "mean": 0.08644905183121986,
+          "ci_lo": 0.07596582149322778,
+          "ci_hi": 0.097835702618671
+        },
+        "frac_flat_edges": {
+          "mean": 0.8537371134020619,
+          "ci_lo": 0.8037740281357388,
+          "ci_hi": 0.8999409364261168
+        },
+        "frac_all_flat_verts": {
+          "mean": 0.7057291666666666,
+          "ci_lo": 0.6119791666666666,
+          "ci_hi": 0.7864583333333333
+        },
+        "triangles_per_n": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "squares_per_n": {
+          "mean": 0.9895833333333333,
+          "ci_lo": 0.9765625,
+          "ci_hi": 1.0052083333333333
+        },
+        "pentagons_per_n": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "frac_edges_in_2sq": {
+          "mean": 0.8690936426116839,
+          "ci_lo": 0.837145618556701,
+          "ci_hi": 0.897497852233677
+        },
+        "frac_edges_in_gt2_sq": {
+          "mean": 0.050566473367697595,
+          "ci_lo": 0.03377362542955326,
+          "ci_hi": 0.06629584138745692
+        },
+        "frustrated_edge_frac": {
+          "mean": 0.0,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0
+        },
+        "node_connectivity": {
+          "mean": 4.0,
+          "ci_lo": 4.0,
+          "ci_hi": 4.0
+        },
+        "lambda_2": {
+          "mean": 0.5080730747902562,
+          "ci_lo": 0.4475159576728163,
+          "ci_hi": 0.5572934698066713
+        },
+        "bal_cut": {
+          "mean": 13.625,
+          "ci_lo": 12.125,
+          "ci_hi": 14.875
+        },
+        "sweep_cut_min": {
+          "mean": 11.875,
+          "ci_lo": 10.5,
+          "ci_hi": 13.125
+        },
+        "mean_dist": {
+          "mean": 3.40270390070922,
+          "ci_lo": 3.3718971631205674,
+          "ci_hi": 3.4324024822695036
+        },
+        "diam": {
+          "mean": 6.75,
+          "ci_lo": 6.375,
+          "ci_hi": 7.0
+        },
+        "reeb_1width": {
+          "mean": 5.75,
+          "ci_lo": 5.25,
+          "ci_hi": 6.0
+        },
+        "reeb_1width_over_diam": {
+          "mean": 0.8571428571428571,
+          "ci_lo": 0.7678571428571428,
+          "ci_hi": 0.9285714285714286
+        },
+        "dist_ratio_vs_rewired": {
+          "mean": 1.1802730086299236,
+          "ci_lo": 1.1713636495565507,
+          "ci_hi": 1.1904150402341154
+        },
+        "dist_ratio_vs_bipartite_rewired": {
+          "mean": 1.1339575649079363,
+          "ci_lo": 1.1229028229498819,
+          "ci_hi": 1.1422689010424407
+        },
+        "d_s_loc_4": {
+          "mean": 2.007494947234367,
+          "ci_lo": 1.9993630276864827,
+          "ci_hi": 2.0161469482120036
+        },
+        "d_s_loc_6": {
+          "mean": 2.092164297102541,
+          "ci_lo": 2.078193502074782,
+          "ci_hi": 2.107786885596684
+        },
+        "d_s_loc_8": {
+          "mean": 2.0657181792916197,
+          "ci_lo": 2.048709563630016,
+          "ci_hi": 2.0849718893997875
+        },
+        "d_s_loc_12": {
+          "mean": 1.9358694685471174,
+          "ci_lo": 1.9143503411683738,
+          "ci_hi": 1.958864936948446
+        },
+        "d_s_loc_15": {
+          "mean": 1.8045548984065158,
+          "ci_lo": 1.7621342955731962,
+          "ci_hi": 1.8375191287700798
+        },
+        "p6_over_inv_n": {
+          "mean": 5.1876559066772465,
+          "ci_lo": 5.160696945190427,
+          "ci_hi": 5.213385057449341
+        },
+        "dist_ratio_3c": {
+          "mean": 1.1802730086299236,
+          "ci_lo": 1.1713598757653558,
+          "ci_hi": 1.1900865925922812
+        },
+        "dist_ratio_bip_3c": {
+          "mean": 1.1339575649079363,
+          "ci_lo": 1.1227110469848984,
+          "ci_hi": 1.1422403776063217
+        }
+      }
+    },
+    "no_spin_cyclic_null": {
+      "36": {
+        "n_runs": 8,
+        "zero_mag_count": 3,
+        "bipartite_count": 0,
+        "joint_bip_zmag_deg4_count": 0,
+        "n_3connected": 8,
+        "n_3connected_bipartite": 0,
+        "all_bal_cut_certified_3c": true,
+        "min_bal_cut_3c": 8,
+        "min_bal_cut_dual_lb_3c": 8,
+        "perfect_flat_surface_count": 0,
+        "perfect_flat_surface_cp95": [
+          0.0,
+          0.36941664755281917
+        ],
+        "spin_blind_flat_surface_count": 0,
+        "spin_blind_flat_surface_cp95": [
+          0.0,
+          0.36941664755281917
+        ],
+        "torus_count": 0,
+        "klein_count": 0,
+        "spin_blind_torus_count": 0,
+        "spin_blind_klein_count": 0,
+        "systoles_f2_perfect": [],
+        "abs_magnetization": {
+          "mean": 4.0,
+          "ci_lo": 1.5,
+          "ci_hi": 6.75
+        },
+        "final_energy": {
+          "mean": 6.34375,
+          "ci_lo": 5.0,
+          "ci_hi": 7.8125
+        },
+        "energy_gap_to_min": {
+          "mean": 6.34375,
+          "ci_lo": 4.9375,
+          "ci_hi": 7.75
+        },
+        "e_cong": {
+          "mean": 0.125,
+          "ci_lo": 0.0,
+          "ci_hi": 0.3125
+        },
+        "n_cn_gt2_pairs": {
+          "mean": 0.25,
+          "ci_lo": 0.0,
+          "ci_hi": 0.625
+        },
+        "mean_deg": {
+          "mean": 4.0,
+          "ci_lo": 4.0,
+          "ci_hi": 4.0
+        },
+        "frac_deg4": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0
+        },
+        "mean_kappa": {
+          "mean": -0.008463541666666666,
+          "ci_lo": -0.020833333333333332,
+          "ci_hi": 0.0006510416666666665
+        },
+        "rms_kappa": {
+          "mean": 0.07254749510431943,
+          "ci_lo": 0.06452523053620852,
+          "ci_hi": 0.0806419648749779
+        },
+        "frac_flat_edges": {
+          "mean": 0.6701388888888888,
+          "ci_lo": 0.6111111111111112,
+          "ci_hi": 0.7291666666666667
+        },
+        "frac_all_flat_verts": {
+          "mean": 0.34374999999999994,
+          "ci_lo": 0.23958333333333331,
+          "ci_hi": 0.45833333333333326
+        },
+        "triangles_per_n": {
+          "mean": 0.1388888888888889,
+          "ci_lo": 0.08333333333333334,
+          "ci_hi": 0.19444444444444445
+        },
+        "squares_per_n": {
+          "mean": 0.71875,
+          "ci_lo": 0.6493055555555556,
+          "ci_hi": 0.7882812499999995
+        },
+        "pentagons_per_n": {
+          "mean": 0.5451388888888888,
+          "ci_lo": 0.38880208333333327,
+          "ci_hi": 0.7083333333333333
+        },
+        "frac_edges_in_2sq": {
+          "mean": 0.5451388888888888,
+          "ci_lo": 0.45138888888888884,
+          "ci_hi": 0.647612847222222
+        },
+        "frac_edges_in_gt2_sq": {
+          "mean": 0.003472222222222222,
+          "ci_lo": 0.0,
+          "ci_hi": 0.008680555555555556
+        },
+        "frustrated_edge_frac": {
+          "mean": 0.4895833333333333,
+          "ci_lo": 0.4513888888888889,
+          "ci_hi": 0.5277777777777778
+        },
+        "node_connectivity": {
+          "mean": 4.0,
+          "ci_lo": 4.0,
+          "ci_hi": 4.0
+        },
+        "lambda_2": {
+          "mean": 0.6288186813207901,
+          "ci_lo": 0.529421974309372,
+          "ci_hi": 0.7208549180899914
+        },
+        "bal_cut": {
+          "mean": 12.25,
+          "ci_lo": 10.75,
+          "ci_hi": 13.75
+        },
+        "sweep_cut_min": {
+          "mean": 11.0,
+          "ci_lo": 10.0,
+          "ci_hi": 12.0
+        },
+        "mean_dist": {
+          "mean": 2.958531746031746,
+          "ci_lo": 2.8948363095238094,
+          "ci_hi": 3.0180555555555557
+        },
+        "diam": {
+          "mean": 5.375,
+          "ci_lo": 5.0,
+          "ci_hi": 5.75
+        },
+        "reeb_1width": {
+          "mean": 4.625,
+          "ci_lo": 4.125,
+          "ci_hi": 5.125
+        },
+        "reeb_1width_over_diam": {
+          "mean": 0.8666666666666667,
+          "ci_lo": 0.7666666666666666,
+          "ci_hi": 0.9583333333333333
+        },
+        "dist_ratio_vs_rewired": {
+          "mean": 1.1173194475855173,
+          "ci_lo": 1.090518625295498,
+          "ci_hi": 1.1414176458941223
+        },
+        "dist_ratio_vs_bipartite_rewired": {
+          "mean": null,
+          "ci_lo": null,
+          "ci_hi": null
+        },
+        "d_s_loc_4": {
+          "mean": 1.9311149125443763,
+          "ci_lo": 1.897217194826914,
+          "ci_hi": 1.9666920887503319
+        },
+        "d_s_loc_6": {
+          "mean": 1.9938245673204127,
+          "ci_lo": 1.9511522027116417,
+          "ci_hi": 2.0397383351349663
+        },
+        "d_s_loc_8": {
+          "mean": 1.9471489414176202,
+          "ci_lo": 1.902108923348577,
+          "ci_hi": 1.996370659660284
+        },
+        "d_s_loc_12": {
+          "mean": 1.7562403051906856,
+          "ci_lo": 1.6983639936523238,
+          "ci_hi": 1.8144996096160178
+        },
+        "d_s_loc_15": {
+          "mean": 1.5790664129629122,
+          "ci_lo": 1.517310576743811,
+          "ci_hi": 1.6412271397438083
+        },
+        "p6_over_inv_n": {
+          "mean": 4.039186477661129,
+          "ci_lo": 3.9751183748245222,
+          "ci_hi": 4.102387189865107
+        },
+        "dist_ratio_3c": {
+          "mean": 1.1173194475855173,
+          "ci_lo": 1.0910389070769257,
+          "ci_hi": 1.1398513281305203
+        },
+        "dist_ratio_bip_3c": {
+          "mean": null,
+          "ci_lo": null,
+          "ci_hi": null
+        }
+      },
+      "48": {
+        "n_runs": 8,
+        "zero_mag_count": 0,
+        "bipartite_count": 0,
+        "joint_bip_zmag_deg4_count": 0,
+        "n_3connected": 8,
+        "n_3connected_bipartite": 0,
+        "all_bal_cut_certified_3c": true,
+        "min_bal_cut_3c": 10,
+        "min_bal_cut_dual_lb_3c": 10,
+        "perfect_flat_surface_count": 0,
+        "perfect_flat_surface_cp95": [
+          0.0,
+          0.36941664755281917
+        ],
+        "spin_blind_flat_surface_count": 0,
+        "spin_blind_flat_surface_cp95": [
+          0.0,
+          0.36941664755281917
+        ],
+        "torus_count": 0,
+        "klein_count": 0,
+        "spin_blind_torus_count": 0,
+        "spin_blind_klein_count": 0,
+        "systoles_f2_perfect": [],
+        "abs_magnetization": {
+          "mean": 6.5,
+          "ci_lo": 3.75,
+          "ci_hi": 10.0
+        },
+        "final_energy": {
+          "mean": 11.1875,
+          "ci_lo": 9.84296875,
+          "ci_hi": 12.4375
+        },
+        "energy_gap_to_min": {
+          "mean": 11.1875,
+          "ci_lo": 9.90625,
+          "ci_hi": 12.40625
+        },
+        "e_cong": {
+          "mean": 0.0625,
+          "ci_lo": 0.0,
+          "ci_hi": 0.1875
+        },
+        "n_cn_gt2_pairs": {
+          "mean": 0.125,
+          "ci_lo": 0.0,
+          "ci_hi": 0.375
+        },
+        "mean_deg": {
+          "mean": 4.0,
+          "ci_lo": 4.0,
+          "ci_hi": 4.0
+        },
+        "frac_deg4": {
+          "mean": 1.0,
+          "ci_lo": 1.0,
+          "ci_hi": 1.0
+        },
+        "mean_kappa": {
+          "mean": -0.021484375,
+          "ci_lo": -0.02783203125,
+          "ci_hi": -0.0146484375
+        },
+        "rms_kappa": {
+          "mean": 0.08478545703645143,
+          "ci_lo": 0.07930253503186135,
+          "ci_hi": 0.08947010761701898
+        },
+        "frac_flat_edges": {
+          "mean": 0.6067708333333333,
+          "ci_lo": 0.56767578125,
+          "ci_hi": 0.64453125
+        },
+        "frac_all_flat_verts": {
+          "mean": 0.265625,
+          "ci_lo": 0.20572916666666666,
+          "ci_hi": 0.328125
+        },
+        "triangles_per_n": {
+          "mean": 0.15104166666666666,
+          "ci_lo": 0.109375,
+          "ci_hi": 0.19270833333333334
+        },
+        "squares_per_n": {
+          "mean": 0.6484375,
+          "ci_lo": 0.5832682291666667,
+          "ci_hi": 0.703125
+        },
+        "pentagons_per_n": {
+          "mean": 0.5911458333333334,
+          "ci_lo": 0.515625,
+          "ci_hi": 0.6666666666666667
+        },
+        "frac_edges_in_2sq": {
+          "mean": 0.44921875,
+          "ci_lo": 0.36197916666666663,
+          "ci_hi": 0.5182291666666667
+        },
+        "frac_edges_in_gt2_sq": {
+          "mean": 0.0026041666666666665,
+          "ci_lo": 0.0,
+          "ci_hi": 0.0078125
+        },
+        "frustrated_edge_frac": {
+          "mean": 0.49739583333333337,
+          "ci_lo": 0.45833333333333337,
+          "ci_hi": 0.5338541666666667
+        },
+        "node_connectivity": {
+          "mean": 4.0,
+          "ci_lo": 4.0,
+          "ci_hi": 4.0
+        },
+        "lambda_2": {
+          "mean": 0.4524818967933188,
+          "ci_lo": 0.39006706837436744,
+          "ci_hi": 0.512859316121369
+        },
+        "bal_cut": {
+          "mean": 13.5,
+          "ci_lo": 12.25,
+          "ci_hi": 14.5
+        },
+        "sweep_cut_min": {
+          "mean": 11.0,
+          "ci_lo": 10.0,
+          "ci_hi": 12.0
+        },
+        "mean_dist": {
+          "mean": 3.389516843971631,
+          "ci_lo": 3.342855164007092,
+          "ci_hi": 3.431294326241135
+        },
+        "diam": {
+          "mean": 6.125,
+          "ci_lo": 6.0,
+          "ci_hi": 6.375
+        },
+        "reeb_1width": {
+          "mean": 5.375,
+          "ci_lo": 5.125,
+          "ci_hi": 5.75
+        },
+        "reeb_1width_over_diam": {
+          "mean": 0.8779761904761905,
+          "ci_lo": 0.8363095238095238,
+          "ci_hi": 0.9375
+        },
+        "dist_ratio_vs_rewired": {
+          "mean": 1.1663350523037734,
+          "ci_lo": 1.1499941871157695,
+          "ci_hi": 1.1805491210323558
+        },
+        "dist_ratio_vs_bipartite_rewired": {
+          "mean": null,
+          "ci_lo": null,
+          "ci_hi": null
+        },
+        "d_s_loc_4": {
+          "mean": 1.9316560305482766,
+          "ci_lo": 1.9078120768632991,
+          "ci_hi": 1.9556715453889761
+        },
+        "d_s_loc_6": {
+          "mean": 2.0088341523123194,
+          "ci_lo": 1.9785665649354103,
+          "ci_hi": 2.0381021738517244
+        },
+        "d_s_loc_8": {
+          "mean": 1.982815321554663,
+          "ci_lo": 1.9584262607235612,
+          "ci_hi": 2.0068962223777636
+        },
+        "d_s_loc_12": {
+          "mean": 1.8534162270606491,
+          "ci_lo": 1.8194919571682784,
+          "ci_hi": 1.8844435666407384
+        },
+        "d_s_loc_15": {
+          "mean": 1.7387898300930336,
+          "ci_lo": 1.6854293446964212,
+          "ci_hi": 1.7858789633380523
+        },
+        "p6_over_inv_n": {
+          "mean": 5.382287979125978,
+          "ci_lo": 5.322734570503236,
+          "ci_hi": 5.4410471677780174
+        },
+        "dist_ratio_3c": {
+          "mean": 1.1663350523037734,
+          "ci_lo": 1.1498114474701686,
+          "ci_hi": 1.1811957977308731
+        },
+        "dist_ratio_bip_3c": {
+          "mean": null,
+          "ci_lo": null,
+          "ci_hi": null
+        }
+      }
+    }
+  },
+  "gates": {
+    "H080a_g1_single_rule_multi_size_crystallization": {
+      "pass": false,
+      "details": {
+        "c_crys_36": true,
+        "c_crys_48": false,
+        "perf_36": 5,
+        "perf_48": 0,
+        "torus_36": 3,
+        "klein_36": 2,
+        "torus_48": 0,
+        "klein_48": 0,
+        "c_bip_36": true,
+        "c_bip_48": false,
+        "c_flat_36": true,
+        "c_flat_48": false,
+        "c_null": true,
+        "rms_36": 0.028032980976259177,
+        "rms_48": 0.08398811252006086,
+        "flatE_36": 0.9704861111111112,
+        "flatE_48": 0.8254939862542955,
+        "f2sq_36": 0.9392361111111112,
+        "f2sq_48": 0.8189164518900343,
+        "gt2sq_36": 0.046875,
+        "gt2sq_48": 0.09303855240549828
+      }
+    },
+    "H080b_g2_non_pinched_2d_geometry_and_eta_comparison": {
+      "pass": false,
+      "details": {
+        "c_3c_36": true,
+        "c_3c_48": true,
+        "cert_36": true,
+        "cert_48": true,
+        "min_bal_36": 12,
+        "min_bal_dual_lb_36": 12,
+        "min_bal_48": 8,
+        "min_bal_dual_lb_48": 8,
+        "c_ext_36": true,
+        "c_ext_48": false,
+        "r3b_36": 1.1121693305489242,
+        "r3b_48": 1.127863255488203,
+        "r3b_denom_36": 8,
+        "r3b_denom_48": 5,
+        "c_grow": true,
+        "c_anti": true,
+        "ds15_48": 1.7235918187553327,
+        "rw_48": 5.75,
+        "c_eta10": false,
+        "eta10_perf_36": 5,
+        "eta10_perf_48": 0,
+        "eta10_gt2sq_36": 0.015625,
+        "eta10_gt2sq_48": 0.050566473367697595
+      }
+    },
+    "H080_astra_spin_blind_advantage": {
+      "pass": false,
+      "details": {
+        "N36": {
+          "pass": true,
+          "eta05_spin_blind": 5,
+          "null_spin_blind": 0,
+          "paired_mean_advantage": 0.625,
+          "n10": 5,
+          "n01": 0,
+          "sign_test_p_one_sided": 0.03125
+        },
+        "N48": {
+          "pass": false,
+          "eta05_spin_blind": 0,
+          "null_spin_blind": 0,
+          "paired_mean_advantage": 0.0,
+          "n10": 0,
+          "n01": 0,
+          "sign_test_p_one_sided": 1.0
+        }
+      }
+    }
+  },
+  "gates_passed": 0,
+  "gates_total": 3,
+  "hypotheses": {
+    "H080a": "REFUTED",
+    "H080b": "REFUTED",
+    "H080_astra_spin_blind_advantage": "REFUTED"
+  }
+}

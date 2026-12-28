@@ -11,3 +11,16 @@ Both pre-registered joint hypotheses (`H039a` and `H039b`) failed, yet the exper
 The credited evidence ledger stays at `10/28` (Locality `2/4`), pointing directly to a **quadratic flat-curvature potential** $\exp(-\gamma\kappa^2)$ in Session 16 (`EXP-008l`) that penalizes *both* positively curved cliques and negatively curved hyperbolic shortcuts.
 
 [Technical report](2026-12-23_session15_technical.md) · [Review](../negative_results/adversarial_review_session15.md)
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

@@ -38,3 +38,16 @@ Across all 4 `(L, T)` cells `(64,80), (64,96), (96,120), (96,144)`, all 3 therma
 ## 3. Scope, Hard Cap & Epistemic Sign-Off
 
 Per binding Role 6 ruling (`reports/negative_results/adversarial_review_exp020c.md`), Stage 4 **`TIME`** advances **`1/4 -> 2/4`** (`13/28` overall) and is **hard-capped at `2/4`** because all five rules operate on supplied periodic 2D Margolus lattices rather than emergent coordinate-free graphs (matching Session 20's `SCALE -> 2/4` and Session 23's `OBJECTS -> 2/4` rubric boundaries). Breaking the `2/4` cap requires demonstrating emergent causal cones and thermodynamic irreversibility on a coordinate-free emergent graph substrate (`EXP-022`).
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

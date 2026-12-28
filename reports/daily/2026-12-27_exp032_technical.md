@@ -57,3 +57,16 @@ Anti-tube macroscopic 2D diagnostics added per `SPECIFICATION.md`: `bal_cut` (si
 - **Standalone & Role 6 Verification**: `reports/verification/check_032.py` (`max_raw_diff = 2.842e-14`, `max_reagg = 0.0`, `mismatches = 0`) + Role 6 100% HiGHS LP audit across all `64/64` graphs (`7,180` edges) and bit-exact movie check.
 - **Visualizations**: `visualizations/figures/exp032_q1_deep_ricci_flat.png`, `assets/exp032-q1-deep-ricci-flat.gif`, `visualizations/interactive/exp032_q1_deep_ricci_live.html`.
 - **Next Step (`EXP-034`)**: Formally prove the **Curvature Quantization Theorem & $K_{2,3}$-Branched Flat Non-Manifold Classification**, and deploy **Parallel Tempering (Replica Exchange) + Exact Antiferromagnetic Wolff Cluster Flips** on the exact same single-rule Hamiltonian to overcome the $|M| = 2$ conservation lock and resolve true equilibrium crystallization.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

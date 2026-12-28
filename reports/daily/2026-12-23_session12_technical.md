@@ -18,3 +18,16 @@ All 36 runs in both arms vastly exceeded the probability-matched ER and degree-p
 **Weight-magnitude confound identified by Role 6 ([independent review](../negative_results/adversarial_review_session12.md)):** Because `eval_subset_prediction` samples Glauber dynamics from `W120` alone, and persistent edges carry much higher `W120` weights (`2.9×–12.4×` in Fiedler; `4.6×–52.7×` in baseline) and full vertex coverage (`100%` vs `57%–85%`), a purely static `W120` weight-rank split (zero temporal information) achieves an even larger MI and CE gap at every `(mode, N)`. On 1-to-1 weight-matched edge pairs (`<= 10%` relative weight difference), `MI_pers - MI_trans` turns slightly negative at `N = 64` (`-0.0033` Fiedler) and `N = 100` (`-0.0025` Fiedler, `-0.0036` baseline). Thus temporal edge persistence does not add predictive power beyond final-epoch weight magnitude on `W120`.
 
 Run with single-threaded BLAS (`OPENBLAS_NUM_THREADS=1`, `MKL_NUM_THREADS=1`): `.\.venv\Scripts\python.exe experiments\EXP-008j\run_exp008j.py`, `.\.venv\Scripts\python.exe -m pytest -q tests`, and `node tests\check_dashboard.cjs`. All 84 Python tests and 20 dashboard selector checks passed.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

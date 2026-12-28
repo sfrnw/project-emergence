@@ -1,8 +1,9 @@
 """Build the zero-install public interactive web dashboard (docs/index.html) for GitHub Pages.
 
-Reads live data directly from assets/progress.json, hypotheses/hypothesis_registry.json,
-knowledge/knowledge_graph.json, and results/EXP-*/summary.json so the public dashboard is
-generated from a shared evidence ledger.
+Designed as a living print science magazine: warm uncoated book paper (#FAF7F0), editorial serif
+typography (Newsreader + IBM Plex Sans/Mono), two-ink offset print accents (vermilion #C83E2B &
+cobalt #1B4D89 + pencil ochre #C98A1E), clickable inline glossary terms, numbered margin sidenotes,
+open-air interactive 3D figures, quiet expandable technical drawers, and LaTeX booktabs tables.
 """
 
 from __future__ import annotations
@@ -15,6 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
 DOCS.mkdir(parents=True, exist_ok=True)
+GH = "https://github.com/sfrnw/project-emergence"
+RAW = "https://raw.githubusercontent.com/sfrnw/project-emergence/main"
 
 
 def _load(rel: str) -> dict:
@@ -132,6 +135,68 @@ def closing_panel():
     return out
 
 
+def crystal_panel():
+    """Real archived EXP-040 N=36 single-rule crystallized surfaces & spin-blind control."""
+    import networkx as nx
+    import numpy as np
+
+    from emergence.layout3d import packed, positions
+
+    runs_path = ROOT / "results/EXP-040/runs.csv"
+    npz_path = ROOT / "results/EXP-040/final_graphs.npz"
+    if not (runs_path.exists() and npz_path.exists()):
+        return {}
+
+    meta = {}
+    with runs_path.open(encoding="utf-8") as file:
+        for r in csv.DictReader(file):
+            meta[(r["arm"], int(r["n"]), int(r["seed"]))] = r
+
+    picks = [
+        ("torus_compact", "cyclic_warm_eta10", 36, 0, "Exact Compact Flat Torus",
+         "Started as a random tangle of 36 dots. No 2D grid, no square counting, no fixed degree—only alternating spins and local flatness. Closed into a compact donut (100% flat links, min bisection cut 16)."),
+        ("klein_bottle", "cyclic_warm_eta05", 36, 2, "Exact Flat Klein Bottle",
+         "The exact same local rule spontaneously formed a non-orientable Klein bottle (a donut with a half-twisted seam). 100% flat links, zero defects, exact checkerboard spins."),
+        ("torus_std", "cyclic_warm_eta05", 36, 0, "Exact Flat Torus (Standard)",
+         "Another fresh random start under gentle local congestion (eta = 0.5). Closed into a defect-free flat 2D torus with 72 of 72 flat links and 100% alternating spins."),
+        ("control_nospin", "no_spin_cyclic_null", 36, 1, "Control: Spins Turned Off (Fails)",
+         "Same cooling schedule, same local flatness rule, but the alternating spins are switched off (J = 0). Result: 0 of 8 runs formed a flat surface—only 59.7% flat links and stuck defects."),
+    ]
+    out = {}
+    with np.load(npz_path) as z:
+        for slug, arm, n, seed, label, caption in picks:
+            key_a = f"A_{arm}_N{n}_s{seed}"
+            key_s = f"S_{arm}_N{n}_s{seed}"
+            a = z[key_a].astype(int)
+            s = z[key_s].astype(int).reshape(-1)[:n].tolist()
+            if len(s) < n:
+                s = [1] * n
+            g = nx.from_numpy_array(a)
+            deg = a.sum(axis=1)
+            edges = []
+            for i, j in g.edges():
+                n_i = set(g.neighbors(i)) - {j}
+                n_j = set(g.neighbors(j)) - {i}
+                sq = sum(1 for u in n_i for v in n_j if u != v and a[u, v] == 1)
+                is_flat = int(sq == 2 and deg[i] == 4 and deg[j] == 4 and (s[i] != s[j] if arm != "no_spin_cyclic_null" else True))
+                edges.append([int(i), int(j), is_flat])
+            row = meta[(arm, n, seed)]
+            out[slug] = dict(
+                label=label,
+                caption=caption,
+                n=n,
+                perfect=row["perfect_flat_surface"].lower() == "true",
+                flat_pct=round(100 * float(row["frac_flat_edges"]), 1),
+                bal_cut=int(float(row["bal_cut"])),
+                systole=int(float(row["systole_f2"])),
+                mean_dist=round(float(row["mean_dist"]), 2),
+                p=packed(positions(g)),
+                e=edges,
+                s=s,
+            )
+    return out
+
+
 def build_dashboard() -> Path:
     progress = _load("assets/progress.json")
     hyps = _load("hypotheses/hypothesis_registry.json").get("hypotheses", [])
@@ -162,8 +227,10 @@ def build_dashboard() -> Path:
     distance_rows = "".join(
         f"<tr><td>{n}</td><td>{mid(rows, 'distance'):.2f}</td><td>{mid(rows, 'null_distance'):.2f}</td>"
         f"<td>{format(torus[n], '.2f') if torus[n] else 'not run'}</td></tr>" for n, rows in sorted(sizes.items()))
-    space_verdict = ("In a flat space distances grow much faster with size. Here they are slightly shorter than after shuffling, "
-                     "so the network is connected and stable without being a space. Most surviving links were already favored by the random start.")
+    space_verdict = (
+        "On a true 2D sheet, average trip length grows quickly as you add dots. Here it stays slightly shorter than a randomly shuffled network—"
+        "so the web stays connected and stable, but it is a shortcut web rather than space."
+    )
     audit = _load("reports/verification/check_008u.json")["min_median_max"]
     strong_rows = "".join(
         f"<tr><td>{name}</td><td>{m['strong_retained'][1]:.0%} ({m['strong_retained'][0]:.0%}–{m['strong_retained'][2]:.0%})</td>"
@@ -173,6 +240,7 @@ def build_dashboard() -> Path:
                         ("3,500, pair averaged exactly", audit["E"])))
     payload = {
         "progress": progress,
+        "crystals": crystal_panel(),
         "massCurve": mass_curve(),
         "backbones": backbone_panel(),
         "capacity": capacity_panel(),
@@ -192,451 +260,1030 @@ def build_dashboard() -> Path:
     }
     payload_json = json.dumps(payload, ensure_ascii=False, allow_nan=False).replace("</", "<\\/")
     stages = progress["stages"]
+    stats = progress["stats"]
     count = f"{sum(s['level'] for s in stages)}/{4 * len(stages)}"
-    description = f"{count} evidence checks credited after review. The count measures evidence coverage, not scientific completion."
-    fallback = "".join(f"<p><b>{s['name']} {s['level']}/4</b> {escape(s['note'])}</p>" for s in stages)
+    description = f"{count} evidence checks credited after independent review. The score tracks audited evidence, not scientific completion."
+    fallback = "".join(f"<p><b>{s['name']} {s['level']}/4</b> {escape(s.get('plain_note') or s['note'])}</p>" for s in stages)
+
+    # Sync the plain-English clickable evidence table in README.md
     readme = ROOT / "README.md"
-    before, remainder = readme.read_text(encoding="utf-8").split("<!-- evidence:start -->")
-    _, after = remainder.split("<!-- evidence:end -->")
-    table = [description, "", "| Stage | Checks | Finding |", "|---|---|---|"]
-    table.extend(f"| {s['name']} | {s['level']}/4 | {s['note']} |" for s in stages)
-    readme.write_text(before + "<!-- evidence:start -->\n" + "\n".join(table)
-                      + "\n<!-- evidence:end -->" + after, encoding="utf-8")
+    readme_text = readme.read_text(encoding="utf-8")
+    if "<!-- evidence:start -->" in readme_text and "<!-- evidence:end -->" in readme_text:
+        before, remainder = readme_text.split("<!-- evidence:start -->")
+        _, after = remainder.split("<!-- evidence:end -->")
+        table = [
+            f"**{count} evidence checks** credited after hostile AI review *(measures audited coverage, not scientific completion)*.",
+            "",
+            "| Stage | Checks | What We Found (Plain English) | Key Proof / Audit |",
+            "|---|:---:|---|---|",
+        ]
+        for s in stages:
+            plain_title = s.get("plain_title", "")
+            stage_cell = f"**{s['name']}**<br><sub>{plain_title}</sub>" if plain_title else f"**{s['name']}**"
+            links = s.get("key_links", [])
+            link_cell = " · ".join(f"[{lk['label']}]({lk['path']})" for lk in links[:2]) if links else "[State](RESEARCH_STATE.md)"
+            table.append(f"| {stage_cell} | **{s['level']}/4** | {s['note']} | {link_cell} |")
+        readme.write_text(
+            before + "<!-- evidence:start -->\n" + "\n".join(table) + "\n<!-- evidence:end -->" + after,
+            encoding="utf-8",
+        )
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project Emergence — Can Spacetime Emerge From Bits?</title>
-  <meta name="description" content="Open autonomous AI computational research lab testing whether space, dimension, locality, time, and particles can emerge from discrete bits — and where the hypothesis breaks." />
+  <title>Project Emergence — Can Space, Time, and Particles Grow Out of Simple Bits?</title>
+  <meta name="description" content="A living computational physics notebook testing whether flat 2D space, an arrow of time, and lasting particles can emerge from simple bits—with interactive 3D models, 16 proofs, and 61 skeptic audits." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <style>
     :root {{
-      --bg: #080d1a;
-      --card: #0f172a;
-      --card-hi: #15223d;
-      --border: #233559;
-      --text: #e6eefc;
-      --muted: #93a7cc;
-      --cyan: #5ed2ff;
-      --emerald: #48ebbd;
-      --amber: #ffc642;
-      --rose: #ff6b81;
-      --purple: #c58cff;
+      --paper: #FAF7F0;
+      --paper-tint: #F3EEE1;
+      --paper-plate: #F5F1E6;
+      --ink: #1C1A17;
+      --ink-soft: #4A453D;
+      --muted: #6E685C;
+      --rule: #DCD4C2;
+      --rule-light: #E8E1D1;
+      --red: #C83E2B;
+      --blue: #1B4D89;
+      --ochre: #C98A1E;
+      --serif: "Newsreader", Georgia, "Palatino Linotype", serif;
+      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "IBM Plex Mono", Consolas, Menlo, monospace;
     }}
     * {{ box-sizing: border-box; }}
+    html {{ scroll-behavior: smooth; }}
     body {{
       margin: 0; padding: 0;
-      background: radial-gradient(circle at 20% 0%, #111f3f 0%, var(--bg) 52%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.55;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
     }}
-    .wrap {{ max-width: 1180px; margin: 0 auto; padding: 24px 18px 64px; }}
-    .topbar {{
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
-      margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    a {{
+      color: var(--blue);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(27, 77, 137, 0.32);
+      transition: border-color 0.15s;
     }}
-    .brand {{ font-size: 1.25rem; font-weight: 800; letter-spacing: 0.04em; color: #fff; }}
-    .brand span {{ color: var(--emerald); }}
-    .nav-actions {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }}
-    .btn {{
+    a:hover {{ border-bottom-color: var(--blue); }}
+
+    /* Quiet sticky print masthead */
+    .mast-wrap {{
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(250, 247, 240, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--ink);
+    }}
+    .mast-wrap::after {{
+      content: ""; display: block; height: 1px; background: var(--red); margin-top: 2px;
+    }}
+    .mast {{
+      max-width: 1060px; margin: 0 auto; padding: 11px 24px 9px;
+      display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: baseline; justify-content: space-between;
+    }}
+    .brand {{
+      font-family: var(--serif); font-size: 1.24rem; font-weight: 700; font-style: italic;
+      color: var(--ink); border-bottom: none; letter-spacing: -0.01em;
+    }}
+    .brand span {{ color: var(--red); font-style: normal; }}
+    .nav-links {{
+      display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline;
+      font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
+    }}
+    .nav-links a {{ color: var(--ink-soft); border-bottom: 1px solid transparent; }}
+    .nav-links a:hover {{ color: var(--red); border-bottom-color: var(--red); }}
+
+    .page {{ max-width: 1060px; margin: 0 auto; padding: 34px 24px 80px; }}
+
+    /* Two-column print magazine spread: prose + right marginalia */
+    .spread {{
+      display: grid;
+      grid-template-columns: minmax(0, 680px) minmax(210px, 270px);
+      gap: 48px;
+      align-items: start;
+    }}
+    @media (max-width: 880px) {{
+      .spread {{ grid-template-columns: 1fr; gap: 22px; }}
+      .page {{ padding: 24px 18px 64px; }}
+    }}
+
+    /* Editorial typography */
+    .rubric {{
+      font-family: var(--sans); font-size: 0.82rem; font-weight: 600;
+      color: var(--red); margin-bottom: 8px;
+    }}
+    h1 {{
+      font-family: var(--serif); font-size: clamp(2rem, 4.1vw, 2.75rem);
+      font-weight: 700; line-height: 1.09; letter-spacing: -0.02em;
+      margin: 0 0 14px; color: #141210;
+    }}
+    .deck {{
+      font-family: var(--serif); font-size: 1.2rem; font-style: italic; line-height: 1.48;
+      color: var(--ink-soft); margin: 0 0 24px;
+    }}
+    p {{ margin: 0 0 16px; color: #22201C; }}
+    p.opening::first-letter {{
+      float: left; font-size: 3.7rem; line-height: 0.84;
+      padding: 6px 11px 2px 0; font-weight: 700; color: var(--red);
+    }}
+
+    h2 {{
+      font-family: var(--serif); font-size: 1.65rem; font-weight: 700;
+      line-height: 1.2; margin: 46px 0 10px; color: #141210;
+      scroll-margin-top: 74px;
+    }}
+    h2 .sec-num {{ color: var(--red); font-style: italic; margin-right: 8px; font-weight: 600; }}
+    h3 {{
+      font-family: var(--serif); font-size: 1.26rem; font-weight: 700;
+      line-height: 1.25; margin: 26px 0 8px; color: #141210;
+    }}
+    .sec-lead {{
+      font-family: var(--sans); font-size: 0.93rem; color: var(--ink-soft);
+      margin: 0 0 18px; line-height: 1.58;
+    }}
+
+    /* Clickable inline glossary terms & footnote markers */
+    button.term {{
+      all: unset; cursor: pointer; color: var(--blue);
+      border-bottom: 1.5px dotted var(--blue);
+      transition: background 0.15s;
+    }}
+    button.term:hover, button.term.active {{ background: rgba(27, 77, 137, 0.09); }}
+    button.fn {{
+      all: unset; cursor: pointer;
+      font-family: var(--sans); font-size: 0.72rem; font-weight: 700;
+      color: var(--red); vertical-align: super; padding: 0 2px;
+    }}
+    button.fn:hover {{ text-decoration: underline; }}
+
+    .inline-pop {{
+      display: none; margin: -6px 0 18px; padding: 11px 15px;
+      border-left: 2px solid var(--red); background: var(--paper-tint);
+      font-family: var(--sans); font-size: 0.86rem; line-height: 1.58; color: #343029;
+    }}
+    .inline-pop.open {{ display: block; }}
+    .inline-pop strong {{ color: var(--ink); }}
+
+    /* Quiet right-margin column (sidenotes, colophon, ink doodle) */
+    .margin {{
+      font-family: var(--sans); font-size: 0.82rem; line-height: 1.58; color: var(--muted);
+      display: flex; flex-direction: column; gap: 22px;
+    }}
+    .margin.offset-top {{ padding-top: 84px; }}
+    @media (max-width: 880px) {{ .margin.offset-top {{ padding-top: 0; }} }}
+    .mnote {{
+      padding-left: 12px; border-left: 1.5px solid var(--rule);
+      transition: border-color 0.2s, background 0.2s;
+    }}
+    .mnote.hi {{ border-left-color: var(--red); background: var(--paper-tint); padding: 9px 11px 9px 12px; }}
+    .mnote .mnum {{ color: var(--red); font-weight: 700; margin-right: 4px; }}
+    .mnote strong {{ color: var(--ink); }}
+
+    .score-colophon {{
+      padding: 12px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule);
+    }}
+    .score-big {{
+      font-family: var(--serif); font-size: 2.3rem; font-weight: 700; line-height: 1;
+      color: var(--red);
+    }}
+    .score-cap {{ font-size: 0.78rem; color: var(--ink-soft); margin: 4px 0 8px; font-weight: 600; }}
+    .seg-bar {{ display: grid; grid-template-columns: repeat(28, 1fr); gap: 2px; margin: 8px 0 10px; }}
+    .seg {{ height: 6px; background: #E4DCCB; }}
+    .seg.on {{ background: var(--blue); }}
+    .frontier-line {{ font-size: 0.78rem; color: var(--red); font-weight: 600; line-height: 1.45; }}
+
+    .colophon-list {{
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px;
+      padding-top: 10px; border-top: 1px solid var(--rule-light); margin-top: 10px;
+    }}
+    .stat-item {{
+      display: block; border-bottom: none; color: var(--ink-soft); line-height: 1.3;
+    }}
+    .stat-item:hover {{ color: var(--blue); border-bottom: none; }}
+    .stat-val {{ font-family: var(--mono); font-size: 0.9rem; font-weight: 600; color: var(--ink); display: block; }}
+    .stat-lbl {{ font-size: 0.72rem; color: var(--muted); }}
+
+    .doodle {{
+      padding: 12px 0; border-top: 1px dashed var(--rule); border-bottom: 1px dashed var(--rule);
+    }}
+    .doodle-cap {{
+      font-family: var(--serif); font-style: italic; font-size: 0.85rem; color: var(--ink-soft); margin-top: 6px;
+    }}
+
+    /* Open-air interactive magazine figures (ZERO heavy grey SaaS boxes!) */
+    .figure {{
+      margin: 26px 0 28px;
+      padding: 18px 0 16px;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+    }}
+    .fig-kicker {{
+      font-family: var(--sans); font-size: 0.78rem; font-weight: 600; color: var(--red); margin-bottom: 4px;
+    }}
+    .fig-stage {{
+      display: flex; align-items: center; gap: 26px; flex-wrap: wrap; margin-top: 10px;
+    }}
+    .fig-canvas {{
+      touch-action: pan-y; cursor: grab; display: block; background: transparent;
+    }}
+    .fig-aside {{ flex: 1; min-width: 240px; }}
+    .fig-cap {{
+      margin-top: 12px; font-family: var(--sans); font-size: 0.81rem; color: var(--muted); line-height: 1.55;
+    }}
+    .fig-cap b {{ color: var(--red); }}
+
+    .controls {{
+      display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center;
+      margin: 10px 0 12px; padding: 8px 0;
+      border-top: 1px solid var(--rule-light); border-bottom: 1px solid var(--rule-light);
+      font-family: var(--sans); font-size: 0.83rem; color: var(--ink-soft);
+    }}
+    .controls select, .search-input {{
+      font-family: var(--sans); font-size: 0.83rem;
+      background: var(--paper); color: var(--ink);
+      border: 1px solid #C8BFA9; border-radius: 2px; padding: 4px 8px;
+    }}
+    .controls button, .plain-btn {{
+      font-family: var(--sans); font-size: 0.82rem; font-weight: 600;
+      background: var(--paper-tint); color: var(--ink);
+      border: 1px solid #BDB39C; border-radius: 2px; padding: 4px 12px; cursor: pointer;
+    }}
+    .controls button:hover, .plain-btn:hover {{ border-color: var(--red); color: var(--red); }}
+    input[type="range"] {{ accent-color: var(--red); vertical-align: middle; }}
+
+    .legend-inline {{
+      font-family: var(--sans); font-size: 0.8rem; color: var(--muted);
+      display: flex; flex-wrap: wrap; gap: 14px; margin: 8px 0;
+    }}
+    .dot-sw {{ display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }}
+    .line-sw {{ display: inline-block; width: 14px; height: 2.5px; margin-right: 5px; vertical-align: middle; }}
+
+    .source-links {{
+      font-family: var(--sans); font-size: 0.82rem; color: var(--muted);
+      margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 14px;
+    }}
+
+    /* Quiet expandable details ("Dig deeper" — no alert boxes!) */
+    details.dig {{
+      margin: 12px 0 20px;
+      font-family: var(--sans); font-size: 0.88rem; color: var(--ink-soft);
+    }}
+    details.dig > summary {{
+      cursor: pointer; color: var(--blue); font-weight: 600; list-style: none;
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 14px; border-radius: 8px; font-size: 0.86rem; font-weight: 600;
-      text-decoration: none; cursor: pointer; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); transition: 0.15s ease;
     }}
-    .btn:hover {{ border-color: var(--cyan); background: var(--card-hi); }}
-    .btn-primary {{ background: linear-gradient(135deg, #1b8a7a, #1d5d9b); border-color: var(--emerald); color: #fff; }}
-    .btn-amber {{ border-color: var(--amber); color: var(--amber); }}
+    details.dig > summary::-webkit-details-marker {{ display: none; }}
+    details.dig > summary::before {{ content: "▸"; color: var(--red); font-size: 0.9rem; }}
+    details.dig[open] > summary::before {{ content: "▾"; }}
+    details.dig > .dig-body {{
+      margin-top: 10px; padding: 10px 0 6px 16px;
+      border-left: 2px solid var(--rule); line-height: 1.62;
+    }}
 
-    .hero {{
-      background: linear-gradient(160deg, #101c36 0%, #0b1326 100%);
-      border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin-bottom: 24px;
-      box-shadow: 0 18px 42px rgba(0,0,0,0.35);
+    .catch-line {{
+      margin: 12px 0; padding: 9px 13px;
+      border-left: 2.5px solid var(--red); background: var(--paper-tint);
+      font-family: var(--sans); font-size: 0.85rem; line-height: 1.55; color: #362E28;
     }}
-    .hero-grid {{ display: grid; grid-template-columns: 1.45fr 0.75fr; gap: 24px; align-items: center; }}
-    @media (max-width: 820px) {{ .hero-grid {{ grid-template-columns: 1fr; }} }}
-    h1 {{ margin: 0 0 10px; font-size: 2.05rem; line-height: 1.18; }}
-    .lead {{ color: var(--muted); font-size: 1.03rem; margin: 0 0 16px; }}
-    .pct-box {{
-      background: #0b1429; border: 2px solid var(--emerald); border-radius: 14px;
-      padding: 20px; text-align: center;
-    }}
-    .pct-num {{ font-size: 3.3rem; font-weight: 900; color: var(--emerald); line-height: 1.0; }}
-    .pct-sub {{ font-size: 0.85rem; color: var(--muted); margin-top: 6px; font-weight: 600; letter-spacing: 0.04em; }}
-    .seg-bar {{ display: grid; grid-template-columns: repeat(28, 1fr); gap: 3px; margin: 18px 0 8px; }}
-    .seg {{ height: 14px; border-radius: 3px; background: #1d2c4a; }}
-    .seg.on {{ background: linear-gradient(90deg, var(--cyan), var(--emerald)); }}
+    .catch-line strong {{ color: var(--red); }}
 
-    .stats-row {{
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-top: 18px;
+    /* LaTeX Booktabs tables & expandable chapter ledger */
+    table {{
+      width: 100%; border-collapse: collapse;
+      font-family: var(--sans); font-size: 0.84rem; font-variant-numeric: tabular-nums;
     }}
-    .stat {{
-      background: #0b1326; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
-    }}
-    .stat-val {{ font-size: 1.45rem; font-weight: 800; color: #fff; }}
-    .stat-lbl {{ font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }}
+    thead tr {{ border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--ink); }}
+    th {{ text-align: left; padding: 7px 10px 7px 0; font-size: 0.76rem; font-weight: 600; color: var(--muted); }}
+    td {{ padding: 8px 10px 8px 0; border-bottom: 1px solid var(--rule-light); vertical-align: top; color: var(--ink); }}
+    tbody tr:last-child td {{ border-bottom: 1.5px solid var(--ink); }}
 
-    .section-title {{
-      font-size: 1.32rem; font-weight: 800; margin: 30px 0 12px; display: flex; align-items: center; gap: 10px;
+    .stages {{ border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }}
+    .stage-row {{
+      border-bottom: 1px solid var(--rule-light); padding: 13px 6px; cursor: pointer;
+      transition: background 0.15s;
     }}
-    .section-title::before {{ content: ""; width: 5px; height: 22px; border-radius: 4px; background: var(--cyan); }}
-
-    .stages {{ display: grid; gap: 10px; }}
-    .stage-card {{
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px;
-      cursor: pointer; transition: 0.15s ease;
+    .stage-row:last-child {{ border-bottom: none; }}
+    .stage-row:hover {{ background: rgba(243, 238, 225, 0.55); }}
+    .stage-row.frontier {{ background: var(--paper-tint); border-left: 3px solid var(--red); padding-left: 12px; }}
+    .stage-head {{
+      display: grid; grid-template-columns: 185px 115px 125px 1fr 20px;
+      gap: 10px; align-items: baseline;
     }}
-    .stage-card.frontier {{ border-color: var(--amber); background: #161f38; }}
-    .stage-card:hover {{ border-color: var(--cyan); }}
-    .stage-head {{ display: grid; grid-template-columns: 205px 120px 175px 1fr; gap: 12px; align-items: center; }}
-    @media (max-width: 820px) {{ .stage-head {{ grid-template-columns: 1fr; gap: 6px; }} }}
-    .stage-name {{ font-weight: 800; font-size: 0.98rem; }}
-    .pips {{ display: flex; gap: 5px; align-items: center; }}
-    .pip {{ width: 20px; height: 14px; border-radius: 3px; background: #223254; }}
-    .pip.on {{ background: var(--cyan); }}
-    .pip.full {{ background: var(--emerald); }}
-    .pip.front {{ background: var(--amber); }}
-    .pill {{
-      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
-      letter-spacing: 0.03em; text-align: center;
-    }}
-    .pill-settled {{ background: rgba(72,235,189,0.16); color: var(--emerald); }}
-    .pill-nogo {{ background: rgba(197,140,255,0.16); color: var(--purple); }}
-    .pill-frontier {{ background: rgba(255,198,66,0.18); color: var(--amber); }}
-    .pill-held {{ background: rgba(94,210,255,0.16); color: var(--cyan); }}
-    .pill-open {{ background: rgba(147,167,204,0.16); color: var(--muted); }}
-    .pill-refuted {{ background: rgba(255,107,129,0.18); color: var(--rose); }}
+    @media (max-width: 820px) {{ .stage-head {{ grid-template-columns: 1fr; gap: 4px; }} }}
+    .st-title {{ font-family: var(--serif); font-size: 1.05rem; font-weight: 700; color: var(--ink); }}
+    .stage-row.frontier .st-title {{ color: var(--red); }}
+    .st-sub {{ display: block; font-family: var(--sans); font-size: 0.76rem; color: var(--muted); }}
+    .pips {{ display: inline-flex; gap: 4px; align-items: center; font-family: var(--mono); font-size: 0.78rem; color: var(--ink-soft); }}
+    .pip {{ width: 9px; height: 9px; display: inline-block; background: #DFD7C4; }}
+    .pip.on {{ background: var(--blue); }}
+    .pip.front {{ background: var(--red); }}
+    .st-verdict {{ font-family: var(--serif); font-style: italic; font-size: 0.88rem; color: var(--blue); }}
+    .stage-row.frontier .st-verdict {{ color: var(--red); }}
+    .st-q {{ font-family: var(--sans); font-size: 0.87rem; color: var(--ink); }}
+    .st-chev {{ font-family: var(--sans); font-size: 0.82rem; color: var(--muted); text-align: right; }}
+    .stage-row.open .st-chev {{ color: var(--red); }}
     .stage-detail {{
-      display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
-      color: #c5d4ef; font-size: 0.92rem;
+      display: none; margin-top: 12px; padding: 10px 0 2px 14px;
+      border-left: 1.5px solid var(--rule); font-family: var(--sans); font-size: 0.86rem; line-height: 1.58;
     }}
-    .stage-card.open .stage-detail {{ display: block; }}
+    .stage-row.open .stage-detail {{ display: block; }}
 
-    .cards-2 {{ display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }}
-    @media (max-width: 860px) {{ .cards-2 {{ grid-template-columns: 1fr; }} }}
-    .panel {{
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    /* Visual stories & filmstrip plates */
+    .plates-3 {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 18px 0 28px; }}
+    .plates-2 {{ display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 16px 0 24px; }}
+    @media (max-width: 860px) {{ .plates-3, .plates-2 {{ grid-template-columns: 1fr; }} }}
+    .plate-item img {{
+      width: 100%; height: auto; display: block;
+      border: 1px solid var(--rule); background: #fff;
     }}
-    .panel h3 {{ margin: 0 0 8px; font-size: 1.04rem; }}
-    .panel p {{ margin: 0 0 10px; color: var(--muted); font-size: 0.9rem; }}
-    .plot-box {{ width: 100%; height: 340px; }}
+    .plate-item h4 {{
+      font-family: var(--serif); font-size: 1.05rem; font-weight: 700;
+      margin: 10px 0 5px; color: var(--ink); line-height: 1.28;
+    }}
+    .plate-item p {{
+      font-family: var(--sans); font-size: 0.83rem; color: var(--ink-soft);
+      margin: 0 0 8px; line-height: 1.52;
+    }}
+
+    /* Explorer tables & meters */
+    .num-table td:not(:first-child), .num-table th:not(:first-child) {{ text-align: right; }}
+    .meter {{
+      display: inline-block; vertical-align: middle; width: 42%; height: 6px;
+      background: #E4DCCB; margin-right: 8px; overflow: hidden;
+    }}
+    .meter i {{ display: block; height: 100%; background: var(--blue); }}
+
+    .plot-box {{ width: 100%; height: 300px; }}
+
+    /* Printed glossary */
+    .gloss-list {{
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px 36px;
+      border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink);
+      padding: 18px 0; margin-top: 12px;
+    }}
+    @media (max-width: 740px) {{ .gloss-list {{ grid-template-columns: 1fr; }} }}
+    .gloss-item {{ font-family: var(--sans); font-size: 0.85rem; line-height: 1.55; color: var(--ink-soft); }}
+    .gloss-item b {{
+      font-family: var(--serif); font-size: 0.98rem; color: var(--ink);
+      display: block; margin-bottom: 2px;
+    }}
+
+    /* Filter tabs (underlined print tabs, zero pills!) */
+    .filter-bar {{
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+      border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 12px;
+      font-family: var(--sans); font-size: 0.84rem;
+    }}
+    .fbtn {{
+      all: unset; cursor: pointer; color: var(--muted); font-weight: 500;
+      padding-bottom: 4px; border-bottom: 2px solid transparent;
+    }}
+    .fbtn:hover {{ color: var(--ink); }}
+    .fbtn.active {{ color: var(--red); border-bottom-color: var(--red); font-weight: 700; }}
+
+    .tag-txt {{ font-family: var(--mono); font-size: 0.76rem; font-weight: 600; }}
+    .tag-derived {{ color: var(--blue); }}
+    .tag-obs {{ color: #1F6B52; }}
+    .tag-refuted {{ color: var(--red); }}
+    .tag-open {{ color: var(--muted); }}
 
     .prompt-box {{
-      background: #060a14; border: 1px solid #2b4474; border-radius: 10px; padding: 14px;
-      font-family: Consolas, Menlo, monospace; font-size: 0.83rem; color: #bfe2ff;
-      white-space: pre-wrap; overflow-x: auto; margin: 12px 0;
+      background: var(--paper-plate); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule);
+      padding: 14px 16px; font-family: var(--mono); font-size: 0.8rem; color: var(--ink);
+      white-space: pre-wrap; overflow-x: auto; margin: 14px 0; line-height: 1.55;
     }}
-    .filter-bar {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }}
-    .fbtn {{
-      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--card); color: var(--muted); cursor: pointer; font-size: 0.82rem; font-weight: 600;
+
+    .footer {{
+      margin-top: 56px; padding-top: 18px; border-top: 2px solid var(--ink);
+      font-family: var(--sans); font-size: 0.82rem; color: var(--muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
     }}
-    .fbtn.active {{ border-color: var(--cyan); color: #fff; background: var(--card-hi); }}
-
-    table {{ width: 100%; border-collapse: collapse; font-size: 0.88rem; }}
-    th, td {{ text-align: left; padding: 9px 10px; border-bottom: 1px solid #1b2a47; }}
-    th {{ color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }}
-    .footer {{ margin-top: 40px; text-align: center; color: var(--muted); font-size: 0.85rem; }}
-    a {{ color: var(--cyan); }}
-
-    .explorer {{ margin: 22px 0; border-top: 3px solid var(--amber); }}
-    .explorer button {{ font: inherit; margin: 6px 12px 12px 4px; padding: 4px 14px; background: var(--card-hi); color: var(--text);
-      border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }}
-    .explorer select {{ font: inherit; margin: 6px 12px 12px 4px; background: var(--card-hi);
-      color: var(--text); padding: 6px; border: 1px solid #53688f; border-radius: 6px; }}
-    .explorer table {{ min-width: 550px; font-variant-numeric: tabular-nums; }}
-    .explorer td:not(:first-child), .explorer th:not(:first-child) {{ text-align: right; }}
-    .explorer td:first-child {{ width: 26%; }}
-    .explorer .meter {{ display: inline-block; vertical-align: middle; width: 48%; height: 7px;
-      background: #233559; border-radius: 4px; overflow: hidden; margin-right: 10px; }}
-    .meter i {{ display: block; height: 100%; background: var(--cyan); }}
-    .panel {{ min-width: 0; }}
+    .footer em {{ font-family: var(--serif); font-size: 0.95rem; color: var(--ink); }}
   </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="topbar">
-    <div class="brand">PROJECT <span>EMERGENCE</span> · LIVE LAB DASHBOARD</div>
-    <div class="nav-actions">
-      <a class="btn" href="https://github.com/sfrnw/project-emergence" target="_blank">GitHub Repo</a>
-      <a class="btn btn-primary" href="#join-agent">Join With Your AI Agent</a>
-    </div>
+
+<header class="mast-wrap">
+  <div class="mast">
+    <a class="brand" href="#top">Project <span>Emergence</span></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#watch-space">§ 1 Space</a>
+      <a href="#scoreboard">§ 2 Scoreboard ({count})</a>
+      <a href="#visual-stories">§ 3 Stories</a>
+      <a href="#interactive-lab">§ 4 Lab</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#registry">Registry</a>
+      <a href="#join-agent">Join</a>
+      <a href="{GH}" target="_blank">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page" id="top">
+
+  <!-- OPENING MAGAZINE SPREAD -->
+  <div class="spread">
+    <main>
+      <div class="rubric">Notebook № {stats['sessions']} · Open computational physics &amp; mathematics · written for curious minds</div>
+      <h1>Can Space, Time, and Particles Grow Out of Simple Bits?</h1>
+      <p class="deck">
+        Take away the grid, the ruler, and every (x, y) coordinate. Leave only dots flipping between +1 and −1—and watch where flat space crystallizes, and where it snaps.
+      </p>
+
+      <p class="opening">
+        Imagine building a video game with no screen. There are no pixels, no left or right, and no coordinates stored anywhere in memory—only a bag of dots wired together by links, where each dot can flip between <code style="font-family:var(--mono);font-size:0.9em">+1</code> and <code style="font-family:var(--mono);font-size:0.9em">−1</code>. We run competing AI researchers to test whether <em>one</em> simple local rule can make those dots self-organize into flat 2D space, a one-way arrow of time, and lasting particle-like patterns.
+      </p>
+
+      <p>
+        Right now the grand question is <strong>still open</strong> (Stage 7 <em>Reality</em> sits honestly at 0/4). Along the way, we have certified <strong>{stats['proved_theorems']} mathematical proofs</strong> and archived <strong>{stats['refuted_hypotheses']} failed hypotheses</strong> caught by independent <button class="term" onclick="togglePop('pop-role6', this)">AI skeptics</button>.<button class="fn" onclick="focusNote('mn1')">[1]</button>
+        Earlier tests needed a crutch—explicitly asking for two squares per link, which sneaks 2D geometry in by hand. In our newest single-rule runs (<strong>EXP-040 &amp; EXP-044</strong>), we threw out square counting and fixed degree-4, keeping only opposite-spin neighbors and <button class="term" onclick="togglePop('pop-orc', this)">Ollivier–Ricci flatness</button>. Random networks of 36 and 48 dots crystallized into exact defect-free flat tori and <button class="term" onclick="togglePop('pop-klein', this)">Klein bottles</button>—while turning spins off produced <strong>0 of 24</strong>.<button class="fn" onclick="focusNote('mn2')">[2]</button>
+      </p>
+
+      <div class="inline-pop" id="pop-role6">
+        <strong>Role 6 (AI Skeptic Audit):</strong> Every experiment is pre-registered in Git before code runs, then handed to an adversarial reviewer—often a completely different AI model—whose only job is to hunt bugs, hidden 2D shortcuts, and counterexamples. <em>(Click the term again to close.)</em>
+      </div>
+      <div class="inline-pop" id="pop-orc">
+        <strong>Ollivier–Ricci curvature (κ):</strong> A purely local score on each link. Tight little triangles score positive (<em>κ &gt; 0</em>), a flat city-block square grid scores zero (<em>κ = 0</em>), and stretched shortcut bridges score negative (<em>κ &lt; 0</em>).
+      </div>
+      <div class="inline-pop" id="pop-klein">
+        <strong>Klein bottle:</strong> Take a flat square sheet, glue top to bottom like a Pac-Man screen, and glue left to right with a half-twist. Locally, every tiny neighborhood is an ordinary flat 2D grid.
+      </div>
+    </main>
+
+    <!-- RIGHT MARGIN: COLOPHON SCORE + INK DOODLE + NUMBERED NOTES -->
+    <aside class="margin">
+      <div class="score-colophon">
+        <div class="score-big" id="pctNum">{count}</div>
+        <div class="score-cap" id="pctSub">audited evidence checks</div>
+        <div class="seg-bar" id="segBar"></div>
+        <div class="frontier-line" id="frontierNote"></div>
+        <div class="colophon-list" id="statsRow"></div>
+      </div>
+
+      <div class="doodle">
+        <svg width="100%" height="76" viewBox="0 0 220 76" role="img" aria-label="Three tiny diagrams: triangle clump, flat square, and stretched shortcut bridge">
+          <polygon points="32,14 14,50 50,50" fill="none" stroke="#C83E2B" stroke-width="1.6"/>
+          <circle cx="32" cy="14" r="3" fill="#C83E2B"/><circle cx="14" cy="50" r="3" fill="#C83E2B"/><circle cx="50" cy="50" r="3" fill="#C83E2B"/>
+          <text x="32" y="68" text-anchor="middle" font-size="10.5" fill="#C83E2B" font-family="IBM Plex Sans, sans-serif">clump (κ &gt; 0)</text>
+
+          <rect x="92" y="16" width="34" height="34" fill="none" stroke="#1B4D89" stroke-width="1.7"/>
+          <circle cx="92" cy="16" r="3" fill="#1B4D89"/><circle cx="126" cy="16" r="3" fill="#1B4D89"/>
+          <circle cx="92" cy="50" r="3" fill="#1B4D89"/><circle cx="126" cy="50" r="3" fill="#1B4D89"/>
+          <text x="109" y="68" text-anchor="middle" font-size="10.5" fill="#1B4D89" font-family="IBM Plex Sans, sans-serif">flat (κ = 0)</text>
+
+          <line x1="162" y1="33" x2="202" y2="33" stroke="#C98A1E" stroke-width="2" stroke-dasharray="4 2"/>
+          <line x1="152" y1="18" x2="162" y2="33" stroke="#6E685C" stroke-width="1.3"/>
+          <line x1="152" y1="48" x2="162" y2="33" stroke="#6E685C" stroke-width="1.3"/>
+          <line x1="212" y1="18" x2="202" y2="33" stroke="#6E685C" stroke-width="1.3"/>
+          <line x1="212" y1="48" x2="202" y2="33" stroke="#6E685C" stroke-width="1.3"/>
+          <circle cx="162" cy="33" r="3" fill="#C98A1E"/><circle cx="202" cy="33" r="3" fill="#C98A1E"/>
+          <text x="182" y="68" text-anchor="middle" font-size="10.5" fill="#9A6812" font-family="IBM Plex Sans, sans-serif">shortcut (κ &lt; 0)</text>
+        </svg>
+        <div class="doodle-cap">How a blind network tells a flat grid apart from clumps and shortcuts—without a single coordinate.</div>
+      </div>
+
+      <div class="mnote" id="mn1">
+        <span class="mnum">1.</span> <strong>Why only {count}?</strong> Independent cross-model audits actively downgrade overclaimed results. In <a href="{GH}/blob/main/reports/negative_results/cross_model_audit_astra_week1.md" target="_blank">Week 1 Audit #1</a>, a rival model cut our score from 19 to 10 after catching hidden shortcuts.
+      </div>
+      <div class="mnote" id="mn2">
+        <span class="mnum">2.</span> <strong>Latest milestone (EXP-046 · SPACE 3/4):</strong> The single local rule crystallized <strong>8/12 (66.7%) at N = 36</strong> and <strong>7/12 (58.3%) at N = 48</strong> (including 3 compact L=8 surfaces, 0/15 thin) vs <strong>0/24</strong> spin-blind nulls (p = 3.05×10⁻⁵). Role 6 promoted Space from 2/4 to <strong>3/4</strong> (<a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp046.md" target="_blank">audit</a>).
+      </div>
+    </aside>
   </div>
 
-  <section class="hero">
-    <div class="hero-grid">
-      <div>
-        <h1 data-i18n="hero_title">Can Space, Time, and Particles Emerge Purely From Bits?</h1>
-        <p class="lead" data-i18n="hero_lead">
-          Can a network learn which bits are neighbors without being given a map? Explore the simulations, change the measurement threshold and inspect the failed predictions.
-        </p>
-        <div class="seg-bar" id="segBar"></div>
-        <div style="font-size:0.82rem; color:var(--amber); font-weight:700;" id="frontierNote"></div>
-      </div>
-      <div class="pct-box">
-        <div class="pct-num" id="pctNum">{count}</div>
-        <div class="pct-sub" id="pctSub">EVIDENCE CHECKS</div>
-        <div style="margin-top:10px; font-size:0.8rem; color:var(--muted);" data-i18n="pct_note">
-          Found · Held or proved · Non-circular · Settled after review
+  <!-- § 1 · WATCH SPACE FORM (OPEN-AIR INTERACTIVE 3D FIGURES) -->
+  <h2 id="watch-space"><span class="sec-num">§ 1</span> Watch Space Fold Out of Random Links</h2>
+  <p class="sec-lead">
+    A flat drawing of 80 dots looks like spaghetti. Once it turns in 3D, your eyes spot immediately whether the network formed a flat donut, two hollow spheres, or a tangled mess. <em>Drag any 3D figure below to spin it yourself.</em>
+  </p>
+
+  <!-- FIGURE 1: EXP-017 CLOSING TORUS -->
+  <section class="figure">
+    <div class="fig-kicker">Figure 1 · The Proof-of-Concept (EXP-017)</div>
+    <h3 style="margin-top:0">A random tangle of 80 dots zips into two spheres, one sphere, then a flat donut</h3>
+    <p class="sec-lead" style="margin-bottom:8px">
+      Every dot keeps 4 links, and <strong>nothing knows any (x, y) position</strong>. Swaps that place links inside exactly two squares are favored. Watch the network trap itself in wrong topologies first before snapping into zero-energy flatness.
+    </p>
+    <div class="controls">
+      <label>Recorded run <select id="closeRun" onchange="closing.at = 0; renderClosing()">
+        <option value="0">80 dots, run 1 (two spheres → sphere → torus)</option>
+        <option value="1">80 dots, run 2</option>
+        <option value="2">64 dots</option>
+      </select></label>
+      <label>Timeline <input type="range" min="0" max="25" step="0.01" value="0" id="closeStep" oninput="closing.play = false; closing.at = Number(this.value); renderClosing()"></label>
+      <button type="button" id="closePlay" onclick="closing.play = !closing.play; renderClosing()">Pause</button>
+    </div>
+    <div class="fig-stage">
+      <canvas class="fig-canvas" width="960" height="740" style="width:min(100%,480px)" id="closeLinks" role="img" aria-label="Rotating 3D network closing from a random tangle into a flat torus"></canvas>
+      <div class="fig-aside">
+        <div id="closeKind" style="font-family:var(--serif);font-size:1.45rem;font-weight:700;color:var(--ink);margin-bottom:2px"></div>
+        <div id="closeStats" aria-live="off" style="font-family:var(--mono);font-size:0.8rem;color:var(--blue);margin-bottom:10px"></div>
+        <svg viewBox="0 0 320 74" style="width:100%;max-width:400px" id="closeTrace" role="img" aria-label="Energy over time"></svg>
+        <div class="legend-inline">
+          <span><i class="line-sw" style="background:#1B4D89"></i>flat link (in 2 squares)</span>
+          <span><i class="line-sw" style="background:#C83E2B"></i>defect link</span>
+        </div>
+        <div class="catch-line">
+          <strong>The catch:</strong> Asking for "2 squares per link" and fixing 4 links per dot puts 2D geometry in by hand—so our AI skeptic blocked stage credit. Can we throw those 2D crutches away? See Figure 2 right below.
+        </div>
+        <div class="source-links">
+          <a href="{GH}/blob/main/experiments/EXP-017/SPECIFICATION.md" target="_blank">EXP-017 Spec ↗</a>
+          <a href="{GH}/blob/main/reports/daily/2026-12-24_session40_technical.md" target="_blank">Full Report ↗</a>
+          <a href="{GH}/blob/main/reports/negative_results/adversarial_review_session40.md" target="_blank">AI Skeptic Veto ↗</a>
         </div>
       </div>
     </div>
-    <div class="stats-row" id="statsRow"></div>
+    <div class="fig-cap"><b>Fig. 1.</b> Real recorded run from EXP-017. Each moment is laid out purely from shortest-path hop distances at that sweep—no coordinates exist inside the simulation.</div>
   </section>
 
-  <section class="panel explorer">
-    <h3>EXP-008q / r · Which update keeps the new neighbor?</h3>
-    <p><strong>Read this first.</strong> A later audit found that links 14–47 and 41–47 each weigh 0.0002, about a thousandth of the maximum.
-    The panel shows a change in the order of two nearly vanished links. It is not a change in who influences whom.
-    <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session31_technical.md">See the audit</a></p>
-    <p>Vertex 47 can trade neighbor 14 for 41. Apply a one-step change to a single drive, then remove it.
-    All rows start with the same network and measurements. Compare fixed and fully refreshed curvature with a choice of which drives to refresh.</p>
-    <label>Pulse <select id="pulseCase" onchange="renderPulse()">
-      <option value="0">14–27 · +1%</option><option value="1">14–47 · −1%</option>
-      <option value="2">22–41 · −1%</option><option value="3">41–47 · +1%</option>
-      <option value="4">No pulse</option><option value="5">41–47 · −1% (directed only)</option>
-    </select></label>
-    <fieldset style="border:0;padding:12px 0">
-      <legend>Refresh after the pulse</legend>
-      <label><input id="removed" type="checkbox" onchange="renderPulse()"> Removed link 14–47</label>
-      <label><input id="added" type="checkbox" checked onchange="renderPulse()"> Added link 41–47</label>
-      <label><input id="others" type="checkbox" onchange="renderPulse()"> Other 31 drives</label>
-    </fieldset>
-    <div style="overflow-x:auto">
-      <table aria-label="Which of the two links is present at each step?">
-        <thead><tr><th>Curvature</th><th>Start</th><th>Pulse</th><th>Step 2</th><th>Step 3</th><th>Stable link</th></tr></thead>
-        <tbody id="pulseRows" aria-live="polite"></tbody>
-      </table>
+  <!-- FIGURE 2: EXP-040..046 SINGLE-RULE CRYSTALS -->
+  <section class="figure">
+    <div class="fig-kicker">Figure 2 · Removing the 2D Crutches (EXP-040 → EXP-046 · SPACE 3/4)</div>
+    <h3 style="margin-top:0">No square counting, no fixed degree—and flat tori &amp; Klein bottles still crystallize</h3>
+    <p class="sec-lead" style="margin-bottom:8px">
+      Here we kept only <strong>one local energy</strong>: neighboring dots prefer opposite spins (<code>+1</code> vs <code>−1</code>) and locally flat links. Switch between real archived <strong>EXP-040</strong> crystals and the spin-blind control below.
+    </p>
+    <div class="controls">
+      <label>Archived run
+        <select id="crystalArm" onchange="renderCrystal()">
+          <option value="torus_compact">Exact Compact Flat Torus (N=36 · 100% flat)</option>
+          <option value="klein_bottle">Exact Flat Klein Bottle (N=36 · 100% flat)</option>
+          <option value="torus_std">Exact Flat Torus, gentle rule (N=36 · 100% flat)</option>
+          <option value="control_nospin">Control: Spins turned off (0/8 perfect — fails!)</option>
+        </select>
+      </label>
     </div>
-    <p>A dash marks steps after the stability proof stopped the calculation. The stable link follows from exact arithmetic with fixed measurements.
-    All four active pulses were selected for causing the same switch in one network.
-    <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session29_technical.md">Evidence and limits</a> ·
-    <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/verification/replay_switch.py">Replay six experiments</a></p>
-    <h4>What happens with fresh measurements?</h4>
-    <p>EXP-008s repeated the first pulse and its sham with 3,500 fresh observations each.
-    <strong>Only <span id="freshJoint"></span> of 32 pairs</strong> kept both expected links exclusively.
-    The proof above holds while measurements stay fixed.
-    <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session30_technical.md">Inspect the failed prediction</a></p>
-  </section>
-  <section class="panel explorer">
-    <h3>EXP-017 · Watch a random tangle close into a perfect surface</h3>
-    <p>Every vertex keeps four links. Links are swapped at random, and swaps that give each link exactly two small squares are favored. Nothing in the rule knows about positions. Each moment is drawn in its own shape, so you see what the network is at that time.</p>
-    <label>Run <select id="closeRun" onchange="closing.at = 0; renderClosing()"><option value="0">80 vertices, first example</option><option value="1">80 vertices, second example</option><option value="2">64 vertices</option></select></label>
-    <label>Moment <input type="range" min="0" max="25" step="0.01" value="0" id="closeStep" oninput="closing.play = false; closing.at = Number(this.value); renderClosing()"></label>
-    <button type="button" id="closePlay" onclick="closing.play = !closing.play; renderClosing()">Pause</button>
-    <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
-      <canvas width="1040" height="800" style="width:min(100%,520px);touch-action:pan-y;cursor:grab" id="closeLinks" role="img" aria-label="Rotating network, described in the text beside it"></canvas>
-      <div style="flex:1;min-width:260px">
-        <strong id="closeStats" aria-live="off"></strong>
-        <p id="closeKind" style="font-size:1.25em;margin:.3em 0"></p>
-        <svg viewBox="0 0 320 74" style="width:100%;max-width:420px" id="closeTrace" role="img" aria-label="Energy over time"></svg>
-        <p><span style="color:#3987e5">■</span> links in exactly two squares <span style="color:#d95926">■</span> all other links</p>
-        <p>The tangle first closes into the wrong surfaces. A sphere has eight corners and needs four long links, so it costs energy 4. A projective plane costs 2. Only a torus or a Klein bottle costs nothing.</p>
-        <p>Runs reached a surface without a single defect in 24 of 24 cases with 36 vertices, 23 of 24 with 48, 9 of 24 with 64 and 3 of 12 with 80. The rule asks for two squares per link, so being two-dimensional is put in by hand. What the runs find is the closing up. Drag to turn.
-        <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session40_technical.md">Evidence and limits</a></p>
+    <div class="fig-stage">
+      <canvas class="fig-canvas" width="880" height="700" style="width:min(100%,450px)" id="crystalLinks" role="img" aria-label="Rotating 3D archived EXP-040 crystallized surface"></canvas>
+      <div class="fig-aside">
+        <div id="crystalTitle" style="font-family:var(--serif);font-size:1.38rem;font-weight:700;color:var(--ink);margin-bottom:3px"></div>
+        <div id="crystalStats" style="font-family:var(--mono);font-size:0.8rem;color:var(--blue);margin-bottom:8px"></div>
+        <p id="crystalCaption" style="font-family:var(--sans);font-size:0.88rem;color:var(--ink-soft);margin-bottom:10px"></p>
+        <div class="legend-inline">
+          <span><i class="dot-sw" style="background:#1B4D89"></i>spin +1</span>
+          <span><i class="dot-sw" style="background:#C83E2B"></i>spin −1</span>
+          <span><i class="line-sw" style="background:#1B4D89"></i>flat link</span>
+          <span><i class="line-sw" style="background:#C98A1E"></i>curved defect</span>
+        </div>
+        <details class="dig">
+          <summary>Read how EXP-046 broke through at N = 48 &amp; earned Space 3/4</summary>
+          <div class="dig-body">
+            In <strong>EXP-040</strong>, N = 36 jumped to <strong>10/16 (62.5%)</strong> exact flat surfaces while N = 48 froze (0/16).
+            In <strong>EXP-044</strong> (exact-symmetric local z-switch moves), N = 48 reached <strong>2/12</strong>, eliminating all K₂,₃ and pinched-cut traps.
+            In <strong>EXP-046</strong> (8 damped warm waves, identical single constant rule, zero ramping), crystallization jumped to <strong>8/12 (66.7%) at N = 36</strong> and <strong>7/12 (58.3%) at N = 48</strong> (3 compact L = 8 + 4 intermediate L = 6, 0/15 thin) vs <strong>0/24</strong> spin-blind nulls (pooled 15/24 vs 0/24, p = 3.05×10⁻⁵)—passing all 3/3 gates and earning Role 6 promotion to <strong>SPACE 3/4</strong>. Next up for 4/4: scaling to N = 64 and isolating matched J = 0 edge-reward controls alongside Astra's <a href="{GH}/blob/main/research/astra/A01/REPORT.md" target="_blank">A01 census</a>.
+          </div>
+        </details>
+        <div class="source-links">
+          <a href="{GH}/blob/main/reports/daily/2026-12-28_exp046_technical.md" target="_blank">EXP-046 Report ↗</a>
+          <a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp046.md" target="_blank">Role 6 Audit (3/4) ↗</a>
+          <a href="{GH}/blob/main/assets/exp046-8wave-local-zswitch.gif" target="_blank">N=48 3D Crystal GIF ↗</a>
+          <a href="{GH}/blob/main/reports/daily/2026-12-28_exp040_technical.md" target="_blank">EXP-040 Report ↗</a>
+        </div>
       </div>
     </div>
+    <div class="fig-cap"><b>Fig. 2.</b> Exact archived graphs from EXP-040 verified to machine precision against exact integer HiGHS linear-programming Ollivier–Ricci curvature.</div>
   </section>
-  <section class="panel explorer">
-    <h3>EXP-011 and EXP-012 · What does a curvature rule build from a random graph?</h3>
-    <p>Links are swapped at random. Swaps that raise curvature are favored, and short loops may touch along one link only. No positions, no grid and no target size are given.</p>
-    <label>Conditions <select id="curvKind" onchange="renderCurvature()">
-      <option value="grid">4 links each, no odd loops, 100 vertices</option>
-      <option value="chance">Same start, curvature switched off</option>
-      <option value="even">3 links each, no odd loops, 40 vertices</option>
-      <option value="odd">3 links each, no odd loops, 42 vertices</option>
-      <option value="free">3 links each, triangles allowed, 60 vertices</option>
-      <option value="joined">Same, must stay in one piece</option>
-    </select></label>
-    <label>Run <input type="range" min="0" max="5" value="0" id="curvRun" oninput="renderCurvature()">
-      <output id="curvRunValue" for="curvRun"></output></label>
-    <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
-      <canvas width="800" height="800" style="width:min(100%,400px);touch-action:pan-y;cursor:grab" id="curvLinks" role="img" aria-label="Rotating drawing of the final graph"></canvas>
-      <div style="flex:1;min-width:260px">
-        <strong id="curvStats" aria-live="polite"></strong>
-        <p id="curvNote"></p>
-        <svg viewBox="0 0 420 250" style="width:100%;max-width:520px" id="curvChart" role="img"
-          aria-label="Average steps between two vertices against number of vertices, table below"></svg>
-        <details><summary>Show the numbers</summary><div style="overflow-x:auto"><table>
-          <thead><tr><th>Vertices</th><th>Curvature on, median of 6</th><th>Curvature off, median of 6</th><th>Square torus</th></tr></thead>
-          <tbody id="curvTable"></tbody></table></div></details>
-        <p>With curvature on, distances are longer than in a random network. The result is not a sheet. The networks are flat patches with many defects and narrow necks, and slower runs move further away from a square sheet.
-        <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session35_technical.md">Degree four</a> ·
-        <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session34_technical.md">Degree three</a></p>
-      </div>
-    </div>
-  </section>
-  <section class="panel explorer">
-    <h3>EXP-008v · Sixty-four agents start fully connected. What remains?</h3>
-    <p>Every pair starts with the same weak link, up to 3% noise. After 120 updates only strong links are drawn. Change how many strong links one agent can afford, and whether the rule avoids tight triangles.</p>
-    <label>Rule <select id="capArm" onchange="renderCapacity()">
-      <option value="A">Room for 16 links, triangles discouraged</option>
-      <option value="D">Room for 4 links, triangles discouraged</option>
-      <option value="E">Room for 16 links, triangles allowed</option>
-    </select></label>
-    <label>Run <input type="range" min="0" max="11" value="0" id="capSeed" oninput="renderCapacity()">
-      <output id="capSeedValue" for="capSeed"></output></label>
-    <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
-      <canvas width="800" height="800" style="width:min(100%,400px);touch-action:pan-y;cursor:grab" id="capLinks" role="img" aria-label="Rotating drawing of strong links after 120 updates, largest group highlighted"></canvas>
-      <div style="flex:1;min-width:220px">
-        <strong id="capStats" aria-live="polite"></strong>
-        <p>Blue marks the largest group. The drawing turns so that you can see its depth. Positions carry no spatial information. Drag to turn.</p>
-        <div style="overflow-x:auto"><table>
-          <thead><tr><th>Agents</th><th>Average steps between two agents</th><th>Same links, shuffled</th><th>Flat torus, same size</th></tr></thead>
-          <tbody>{distance_rows}</tbody>
-        </table></div>
-        <p>{space_verdict}
-        <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session33_technical.md">Evidence and limits</a></p>
-      </div>
-    </div>
-  </section>
-  <section class="panel explorer">
-    <h3>EXP-008u · Strong links last but form small islands</h3>
-    <p>Each step measures the network and updates every link. Twelve new networks of 64 vertices. A strong link has at least half the maximum weight. Median and range over networks.</p>
-    <div style="overflow-x:auto"><table>
-      <thead><tr><th>Measurement per step</th><th>Strong links kept, steps 80–120</th><th>Six-best-neighbor links kept</th><th>Largest strong group</th></tr></thead>
-      <tbody>{strong_rows}</tbody>
-    </table></div>
-    <p>The list of six best neighbors must be filled even when only one or two links are strong. With 3,500 observations every change in it involved links below 0.01.
-    <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-24_session32_technical.md">Evidence and limits</a></p>
-  </section>
-  <section class="panel explorer">
-    <h3>EXP-008m · Which neighbors stay together?</h3>
-    <p>All 90 individual networks were connected. Keep only links that appeared at several of the five checkpoints to see where the network breaks apart.</p>
-    <label>Selection <select id="selection" onchange="renderBackbone()">
-      <option value="L">Mutual top six</option><option value="G">Global top 192</option>
-      <option value="M">Global, matched count</option>
-    </select></label>
-    <label>Seed <select id="pairSeed" onchange="renderBackbone()">
-      <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
-    </select></label>
-    <label>Minimum appearances <input type="range" min="1" max="5" value="5" id="appear" oninput="renderBackbone()">
-      <output id="appearValue" for="appear"></output></label>
-    <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
-      <svg viewBox="-160 -160 320 320" style="width:min(100%,360px)" id="links"
-        role="img" aria-label="Network with one largest component highlighted"></svg>
-      <div style="flex:1;min-width:200px">
-        <strong id="linkStats" aria-live="polite" style="color:var(--cyan)"></strong>
-        <p>Blue marks one largest group. Vertex numbers set the circular layout. Positions carry no spatial information.</p>
-        <p>One appearance gives the union. Five gives the persistent links used for the test. The target was 58 of 64 vertices in one group.</p>
-        <a href="https://github.com/sfrnw/project-emergence/tree/main/results/EXP-008m">Inspect paired runs</a>
-      </div>
-    </div>
-  </section>
-  <section class="panel explorer">
-    <h3>EXP-008i · The links change even when the network stays connected</h3>
-    <p>For N vertices we kept at most 3N links, giving at most six neighbors on average. With constant Fiedler feedback, all 18 fresh runs connected at epochs 80 and 120. One missed the row budget. All 360 degree-preserving rewires also connected.</p>
-    <div style="overflow-x:auto">
-      <table><thead><tr><th>Vertices</th><th>Coverage + budget</th><th>All criteria</th><th>Weight kept¹</th><th>Edge overlap</th></tr></thead>
-      <tbody>{rows}</tbody></table>
-    </div>
-    <p style="margin-top:12px">¹ Mean of each run’s lower retained weight at the two checkpoints. Edge overlap is the mean Jaccard index. The stronger test requires 90% weight, 0.50 overlap and 0.015 bits predictive gain. <a href="https://github.com/sfrnw/project-emergence/tree/main/results/EXP-008i">See paired results</a></p>
-  </section>
-  <section class="panel explorer">
-    <h3>EXP-008h · How many links keep the network together?</h3>
-    <p>Keep the strongest links until they carry the selected share of total weight. Equal weights stay together. The target is a connected group covering at least 98% of vertices with at most six neighbors per vertex on average.</p>
-    <label>Vertices <select id="nodes" onchange="renderMass()">
-      <option>36</option><option>64</option><option selected>100</option><option value="144">144 · stress test</option>
-    </select></label>
-    <label>Weight target <select id="mass" onchange="renderMass()">
-      <option value="50">50%</option><option value="75">75%</option><option value="90" selected>90%</option>
-      <option value="95">95%</option><option value="99">99%</option>
-    </select></label>
-    <div style="overflow-x:auto">
-      <table><thead><tr><th>Rule</th><th>Weight kept</th><th>Largest group</th><th>Mean neighbors</th></tr></thead>
-      <tbody id="curves" aria-live="polite"></tbody></table>
-    </div>
-    <p style="margin-top:12px">Six-run means at epoch 120. The registered 90% test also requires the same seeds to pass at epoch 80 and checks row budgets. No learned rule passed across all three primary sizes. <a href="https://github.com/sfrnw/project-emergence/tree/main/results/EXP-008h">Inspect the data</a></p>
-  </section>
-  <h2 class="section-title" data-i18n="sec_stages">Evidence by stage</h2>
+
+  <!-- § 2 · 7-CHAPTER SCOREBOARD -->
+  <h2 id="scoreboard"><span class="sec-num">§ 2</span> The Seven-Chapter Scoreboard</h2>
+  <p class="sec-lead">
+    We split the dream of emergent spacetime into seven concrete tests (4 checks each: <em>found · proved or held · no hidden shortcuts · survived rival AI skeptic</em>).
+    <strong>Click any chapter below</strong> to read what worked, the honest catch, and direct links to proofs and audits.
+  </p>
+
   <div class="stages" id="stagesList"></div>
-
   <noscript>{fallback}</noscript>
-  <div class="panel">
-    <h3>How to read the evidence</h3>
-    <p>{description} A proof may support a scoped claim. A simulation needs a fresh test to earn the second check.</p>
-    <p>The <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/negative_results/cross_model_audit_astra_week1.md">independent review</a> reduced the count from 19 to 10. For instance, the old stitching algorithm adds a spanning tree even when every bit is independent.</p>
+
+  <!-- § 3 · THREE VISUAL STORIES & SIMULATION FILMSTRIP -->
+  <h2 id="visual-stories"><span class="sec-num">§ 3</span> Three Big Surprises — Explained Visually</h2>
+  <p class="sec-lead">
+    Each 10-second editorial diagram summarizes a sharp counterexample or cross-model audit. Click any plate to open full size.
+  </p>
+
+  <div class="plates-3">
+    <article class="plate-item">
+      <a href="cards/ollivier-ricci-dilemma.png" target="_blank" style="border:none">
+        <img src="cards/ollivier-ricci-dilemma.png" alt="Why local curvature won't build flat 2D space" loading="lazy" />
+      </a>
+      <h4>Why local curvature traps networks between islands and shortcuts</h4>
+      <p>When a network looks "flat on average" (κ ≈ −0.01), only 16% of links are actually flat—clumps and bridges cancel out. Penalize both and every bridge snaps (0/18 runs).</p>
+      <div class="source-links">
+        <a href="{GH}/blob/main/reports/verification/README.md" target="_blank">Corrected Data ↗</a>
+        <a href="{GH}/blob/main/experiments/EXP-008l/SPECIFICATION.md" target="_blank">EXP-008l Spec ↗</a>
+      </div>
+    </article>
+
+    <article class="plate-item">
+      <a href="cards/klein-bottle-surprise.png" target="_blank" style="border:none">
+        <img src="cards/klein-bottle-surprise.png" alt="Why random flat space collapses into skinny Klein bottle tubes" loading="lazy" />
+      </a>
+      <h4>Why random flat surfaces collapse into skinny Klein tubes</h4>
+      <p>Counting all 1,048 flat square surfaces up to N = 480 shows wide sheets win among tori—until 30 low-symmetry Klein classes hijack 63.8% of labeled mass.</p>
+      <div class="source-links">
+        <a href="{GH}/blob/main/research/astra/A01/REPORT.md" target="_blank">A01 Census ↗</a>
+        <a href="{GH}/blob/main/mathematics/proofs/flat_torus_shape_law.md" target="_blank">Width Law Proof ↗</a>
+      </div>
+    </article>
+
+    <article class="plate-item">
+      <a href="cards/ai-vs-ai-audit.png" target="_blank" style="border:none">
+        <img src="cards/ai-vs-ai-audit.png" alt="How a rival AI verified 4 crystals and froze EXP-040 before data" loading="lazy" />
+      </a>
+      <h4>AI vs. AI: how a rival referee froze our own run before launch</h4>
+      <p>Self-review checks syntax; a hostile rival AI hunts counterexamples. It verified all 4 flat crystals from scratch—and caught a 36-node cut bug plus K₁₈,₁₈ before data ran.</p>
+      <div class="source-links">
+        <a href="{GH}/blob/main/reports/negative_results/cross_model_audit_astra_exp020_038.md" target="_blank">Referee Report ↗</a>
+        <a href="{GH}/blob/main/research/astra/A01/proof_reaudit_ff09fd3.md" target="_blank">Proof Re-Audit ↗</a>
+      </div>
+    </article>
   </div>
-  <h2 class="section-title">Selected experiments</h2>
-  <div class="cards-2">
-    <div class="panel">
-      <h3>EXP-009c · Reconstruction from a supplied tree</h3>
-      <p>At depth six, the binary case misses its registered threshold. The plot shows finite depths at β = 0.78.</p>
+
+  <h3>Recorded Simulation Filmstrip (Direct From Archived Runs)</h3>
+  <p class="sec-lead">Four real-data animated plates covering the arrow of time, causal waves on crystallized surfaces, cyclic warm cooling, and spin-graph fragmentation.</p>
+
+  <div class="plates-2">
+    <article class="plate-item">
+      <a href="{GH}/blob/main/assets/exp020b-disk-echo.gif" target="_blank" style="border:none">
+        <img src="{RAW}/assets/exp020b-disk-echo.gif" onerror="this.onerror=null;this.src='../assets/exp020b-disk-echo.gif'" alt="1-bit Loschmidt echo showing why breaking line symmetries creates an arrow of time" loading="lazy" />
+      </a>
+      <h4>Plate A · Flip 1 bit, rewind time, watch chaos erupt (EXP-020c)</h4>
+      <p>Every rule here is 100% bit-reversible (0/480 rewind errors untouched). Flip one bit before rewinding: rules that break hidden diagonal line symmetries scramble <strong>12×–21×</strong> harder.</p>
+      <div class="source-links">
+        <a href="{GH}/blob/main/reports/daily/2026-12-27_exp020c_technical.md" target="_blank">EXP-020c Report ↗</a>
+        <a href="{GH}/blob/main/mathematics/proofs/margolus_gas_line_invariants.md" target="_blank">Exact Proof ↗</a>
+      </div>
+    </article>
+
+    <article class="plate-item">
+      <a href="{GH}/blob/main/assets/exp022-3d-causal-wave.gif" target="_blank" style="border:none">
+        <img src="{RAW}/assets/exp022-3d-causal-wave.gif" onerror="this.onerror=null;this.src='../assets/exp022-3d-causal-wave.gif'" alt="3D reversible causal wave spreading across a crystallized flat surface" loading="lazy" />
+      </a>
+      <h4>Plate B · A reversible light-cone wave on a crystallized surface (EXP-022b)</h4>
+      <p>Run a coordinate-free reversible wave across an EXP-017 surface: zero rewind errors (0/2,128), zero light-cone leaks, and slower wave speed than a shortcut-filled random web.</p>
+      <div class="source-links">
+        <a href="{GH}/blob/main/reports/daily/2026-12-27_exp022b_technical.md" target="_blank">EXP-022b Report ↗</a>
+        <a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp022b.md" target="_blank">Role 6 Audit ↗</a>
+      </div>
+    </article>
+
+    <article class="plate-item">
+      <a href="{GH}/blob/main/assets/exp046-8wave-local-zswitch.gif" target="_blank" style="border:none">
+        <img src="{RAW}/assets/exp046-8wave-local-zswitch.gif" onerror="this.onerror=null;this.src='../assets/exp046-8wave-local-zswitch.gif'" alt="Eight-wave local z-switch annealing crystallizing compact N=48 flat surfaces in EXP-046" loading="lazy" />
+      </a>
+      <h4>Plate C · Eight warm waves &amp; local moves break N = 48 (EXP-046 · SPACE 3/4)</h4>
+      <p>Exact-symmetric local z-bridged swaps plus eight damped warm waves crystallize <strong>8/12 N = 36</strong> and <strong>7/12 N = 48</strong> exact flat T²/K² surfaces (3 compact L = 8, 0/15 thin) vs <strong>0/24</strong> spin-blind nulls.</p>
+      <div class="source-links">
+        <a href="{GH}/blob/main/reports/daily/2026-12-28_exp046_technical.md" target="_blank">EXP-046 Report ↗</a>
+        <a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp046.md" target="_blank">Role 6 Audit (3/4) ↗</a>
+      </div>
+    </article>
+
+    <article class="plate-item">
+      <a href="{GH}/blob/main/assets/exp026-highq-fragmentation.gif" target="_blank" style="border:none">
+        <img src="{RAW}/assets/exp026-highq-fragmentation.gif" onerror="this.onerror=null;this.src='../assets/exp026-highq-fragmentation.gif'" alt="High-q spin-graph fragmentation into K5 cliques, K4,4 bicliques, and Q4 hypercubes" loading="lazy" />
+      </a>
+      <h4>Plate D · Why too many spin copies shatter space into tiny gems (EXP-026)</h4>
+      <p>Couple 384 spin copies to a graph: ferromagnetic spins break it into 5-dot K₅ islands; antiferromagnetic spins build 100% exact K₄,₄ bicliques (32/32)—confirming our fragmentation theorem.</p>
+      <div class="source-links">
+        <a href="{GH}/blob/main/reports/daily/2026-12-27_exp026_technical.md" target="_blank">EXP-026 Report ↗</a>
+        <a href="{GH}/blob/main/mathematics/proofs/cn2_hypercube_fragmentation.md" target="_blank">Fragmentation Proof ↗</a>
+      </div>
+    </article>
+
+    <article class="plate-item" style="grid-column: 1 / -1; max-width: 680px">
+      <a href="astra/a04.html" target="_blank" style="border:none">
+        <img src="{RAW}/research/astra/A04/preview.gif" onerror="this.onerror=null;this.src='../research/astra/A04/preview.gif'" alt="After the split: preparation-dependent reversible damage reversal in Astra A04" loading="lazy" />
+      </a>
+      <h4>Plate E · After the split: preparation reverses damage growth (Astra A02–A04)</h4>
+      <p>Take two copies of a reversible port gas differing at an identical 3-port split and rewind. Intrinsic flat-surface routing limits spread on intrinsic backgrounds (<strong>32.6 vs 67.8 bits</strong>), while balanced controls win on control and shuffled preparations (<strong>167,424 paired trajectories</strong>).</p>
+      <div class="source-links">
+        <a href="astra/a04.html" target="_blank">Interactive A04 ↗</a>
+        <a href="astra/a03.html" target="_blank">Interactive A03 ↗</a>
+        <a href="astra/a02.html" target="_blank">Interactive A02 ↗</a>
+        <a href="{GH}/blob/main/research/astra/A04/REPORT.md" target="_blank">A04 Report ↗</a>
+      </div>
+    </article>
+  </div>
+
+  <!-- § 4 · TRY IT YOURSELF (INTERACTIVE LAB) -->
+  <h2 id="interactive-lab"><span class="sec-num">§ 4</span> Try It Yourself — Where Simple Rules Break</h2>
+  <p class="sec-lead">
+    Toggle parameters, spin the archived networks, and inspect the exact runs where simple rules failed to build smooth 2D space.
+  </p>
+
+  <!-- FIGURE 3: CURVATURE (EXP-011 / 012) -->
+  <section class="figure">
+    <div class="fig-kicker">Figure 3 · Curvature Without a Grid (EXP-011 &amp; EXP-012)</div>
+    <h3 style="margin-top:0">Does rewarding positive curvature build a flat sheet—or lumpy necks?</h3>
+    <p class="sec-lead" style="margin-bottom:8px">
+      Swap links at random and reward higher curvature (no coordinates, no grid). Distances stretch longer than in a random web, yet spinning the 3D result exposes patchy sheets joined by narrow necks.
+    </p>
+    <div class="controls">
+      <label>Conditions <select id="curvKind" onchange="renderCurvature()">
+        <option value="grid">4 links each, no odd loops, 100 dots</option>
+        <option value="chance">Control: curvature switched off</option>
+        <option value="even">3 links each, no odd loops, 40 dots</option>
+        <option value="odd">3 links each, no odd loops, 42 dots</option>
+        <option value="free">3 links each, triangles allowed, 60 dots</option>
+        <option value="joined">Same, forced to stay in one piece</option>
+      </select></label>
+      <label>Run <input type="range" min="0" max="5" value="0" id="curvRun" oninput="renderCurvature()">
+        <output id="curvRunValue" for="curvRun"></output></label>
+    </div>
+    <div class="fig-stage">
+      <canvas class="fig-canvas" width="760" height="760" style="width:min(100%,380px)" id="curvLinks" role="img" aria-label="Rotating drawing of the final graph"></canvas>
+      <div class="fig-aside">
+        <div id="curvStats" aria-live="polite" style="font-family:var(--mono);font-size:0.82rem;color:var(--blue);margin-bottom:4px"></div>
+        <p id="curvNote" style="font-family:var(--sans);font-size:0.86rem;color:var(--ink-soft);margin-bottom:10px"></p>
+        <svg viewBox="0 0 420 250" style="width:100%;max-width:480px" id="curvChart" role="img" aria-label="Average steps between two vertices against number of vertices"></svg>
+        <details class="dig" style="margin:8px 0">
+          <summary>Show exact median distance table</summary>
+          <div class="dig-body" style="overflow-x:auto">
+            <table class="num-table">
+              <thead><tr><th>Vertices</th><th>Curvature on</th><th>Curvature off</th><th>Flat square torus</th></tr></thead>
+              <tbody id="curvTable"></tbody>
+            </table>
+          </div>
+        </details>
+        <div class="source-links">
+          <a href="{GH}/blob/main/reports/daily/2026-12-24_session35_technical.md" target="_blank">Degree-4 Report (EXP-012) ↗</a>
+          <a href="{GH}/blob/main/reports/daily/2026-12-24_session34_technical.md" target="_blank">Degree-3 Proof (EXP-011) ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIGURE 4: CAPACITY (EXP-008v) -->
+  <section class="figure">
+    <div class="fig-kicker">Figure 4 · All-to-All Self-Wiring (EXP-008v)</div>
+    <h3 style="margin-top:0">64 agents start talking to everyone. Who ends up as neighbors?</h3>
+    <p class="sec-lead" style="margin-bottom:8px">
+      Every pair begins with the same weak link (plus 3% noise). After 120 learning updates we draw only the strong links. Compare room for 16 links (stays one piece, acts like a shortcut web) against room for 4 links (shatters into islands).
+    </p>
+    <div class="controls">
+      <label>Rule <select id="capArm" onchange="renderCapacity()">
+        <option value="A">Room for 16 links, triangles discouraged</option>
+        <option value="D">Room for 4 links, triangles discouraged</option>
+        <option value="E">Room for 16 links, triangles allowed</option>
+      </select></label>
+      <label>Run <input type="range" min="0" max="11" value="0" id="capSeed" oninput="renderCapacity()">
+        <output id="capSeedValue" for="capSeed"></output></label>
+    </div>
+    <div class="fig-stage">
+      <canvas class="fig-canvas" width="760" height="760" style="width:min(100%,380px)" id="capLinks" role="img" aria-label="Rotating drawing of strong links after 120 updates, largest group highlighted"></canvas>
+      <div class="fig-aside">
+        <div id="capStats" aria-live="polite" style="font-family:var(--mono);font-size:0.82rem;color:var(--blue);margin-bottom:6px"></div>
+        <p style="font-family:var(--sans);font-size:0.85rem;color:var(--ink-soft)">Blue marks the largest connected group. 3D positions are computed only for viewing—drag to spin.</p>
+        <div style="overflow-x:auto;margin:10px 0">
+          <table class="num-table">
+            <thead><tr><th>Agents</th><th>Avg steps</th><th>Shuffled links</th><th>Flat torus</th></tr></thead>
+            <tbody>{distance_rows}</tbody>
+          </table>
+        </div>
+        <p style="font-family:var(--sans);font-size:0.85rem;color:var(--ink-soft)">{space_verdict}</p>
+        <div class="source-links">
+          <a href="{GH}/blob/main/reports/daily/2026-12-24_session33_technical.md" target="_blank">EXP-008v Report ↗</a>
+          <a href="{GH}/blob/main/reports/negative_results/adversarial_review_session33.md" target="_blank">AI Skeptic Audit ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIGURE 5: BACKBONE (EXP-008m) -->
+  <section class="figure">
+    <div class="fig-kicker">Figure 5 · Persistence Across Checkpoints (EXP-008m)</div>
+    <h3 style="margin-top:0">Do the same neighbors stay together over time?</h3>
+    <p class="sec-lead" style="margin-bottom:8px">
+      Every single snapshot looked connected on its own. Drag <strong>Minimum appearances</strong> from <code>1 / 5</code> to <code>5 / 5</code>: keeping only persistent links shatters the web into small islands (target was 58 of 64 in one group).
+    </p>
+    <div class="controls">
+      <label>Selection <select id="selection" onchange="renderBackbone()">
+        <option value="L">Mutual top 6 neighbors</option><option value="G">Global top 192 links</option>
+        <option value="M">Global, matched count</option>
+      </select></label>
+      <label>Seed <select id="pairSeed" onchange="renderBackbone()">
+        <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+      </select></label>
+      <label>Minimum appearances <input type="range" min="1" max="5" value="5" id="appear" oninput="renderBackbone()">
+        <output id="appearValue" for="appear"></output></label>
+    </div>
+    <div class="fig-stage">
+      <svg viewBox="-160 -160 320 320" style="width:min(100%,320px)" id="links" role="img" aria-label="Network with one largest component highlighted"></svg>
+      <div class="fig-aside">
+        <div id="linkStats" aria-live="polite" style="font-family:var(--mono);font-size:0.86rem;color:var(--blue);margin-bottom:6px"></div>
+        <p style="font-family:var(--sans);font-size:0.86rem;color:var(--ink-soft)">Blue marks the largest group. Dots sit on a circle purely as a display convention—no positions exist in the rule.</p>
+        <div class="source-links">
+          <a href="{GH}/tree/main/results/EXP-008m" target="_blank">Inspect Paired Runs ↗</a>
+          <a href="{GH}/blob/main/reports/daily/2026-12-24_session24_technical.md" target="_blank">Session 24 Report ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPANDABLE DEEP DIVE: FOUR EARLIER FORENSIC AUDITS -->
+  <details class="dig" style="margin:24px 0 32px">
+    <summary style="font-size:0.96rem">Forensic Appendix: Four earlier locality audits (EXP-008h, i, u, q/r) — including the 0.0002-weight catch</summary>
+    <div class="dig-body">
+      <div style="margin-bottom:24px">
+        <h3 style="margin-top:4px">EXP-008h · How many links keep the network together?</h3>
+        <p class="sec-lead">Keep the strongest links until they carry the chosen share of total weight. Target: one connected group covering ≥ 98% of dots with ≤ 6 neighbors each. No learned rule passed across all three sizes.</p>
+        <div class="controls">
+          <label>Vertices <select id="nodes" onchange="renderMass()">
+            <option>36</option><option>64</option><option selected>100</option><option value="144">144 · stress test</option>
+          </select></label>
+          <label>Weight target <select id="mass" onchange="renderMass()">
+            <option value="50">50%</option><option value="75">75%</option><option value="90" selected>90%</option>
+            <option value="95">95%</option><option value="99">99%</option>
+          </select></label>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="num-table"><thead><tr><th>Rule</th><th>Weight kept</th><th>Largest group</th><th>Mean neighbors</th></tr></thead>
+          <tbody id="curves" aria-live="polite"></tbody></table>
+        </div>
+        <div class="source-links"><a href="{GH}/tree/main/results/EXP-008h" target="_blank">Inspect EXP-008h data ↗</a></div>
+      </div>
+
+      <div style="margin-bottom:24px">
+        <h3>EXP-008i · Links keep swapping even when the graph stays connected</h3>
+        <p class="sec-lead">Keeping at most 3N links kept all 18 fresh runs connected, yet individual links kept turning over and random rewires stayed just as connected.</p>
+        <div style="overflow-x:auto">
+          <table class="num-table"><thead><tr><th>Vertices</th><th>Coverage + budget</th><th>All criteria</th><th>Weight kept¹</th><th>Edge overlap</th></tr></thead>
+          <tbody>{rows}</tbody></table>
+        </div>
+        <div class="source-links"><a href="{GH}/tree/main/results/EXP-008i" target="_blank">See paired results ↗</a></div>
+      </div>
+
+      <div style="margin-bottom:24px">
+        <h3>EXP-008u · Strong links last, but only inside tiny islands</h3>
+        <p class="sec-lead">Raising measurement precision from 350 to 3,500 samples stabilizes strong links (≥ 95% kept), yet the largest strong island holds at most 12 of 64 dots.</p>
+        <div style="overflow-x:auto">
+          <table class="num-table"><thead><tr><th>Measurement per step</th><th>Strong links kept</th><th>Top-6 links kept</th><th>Largest strong group</th></tr></thead>
+          <tbody>{strong_rows}</tbody></table>
+        </div>
+        <div class="source-links"><a href="{GH}/blob/main/reports/daily/2026-12-24_session32_technical.md" target="_blank">Session 32 Report ↗</a></div>
+      </div>
+
+      <div>
+        <h3>EXP-008q / r / s · The 0.0002-weight audit: a switch that vanished under fresh data</h3>
+        <div class="catch-line">
+          <strong>Read this first:</strong> A later audit caught that links 14–47 and 41–47 each weighed only <strong>0.0002</strong> (a thousandth of the cap)—so this switch merely reordered two nearly vanished links. Under 3,500 fresh observations (EXP-008s), <strong>only <span id="freshJoint"></span> of 32 pairs</strong> survived. <a href="{GH}/blob/main/reports/daily/2026-12-24_session31_technical.md" target="_blank">Read the Session 31 audit ↗</a>
+        </div>
+        <div class="controls">
+          <label>Pulse <select id="pulseCase" onchange="renderPulse()">
+            <option value="0">14–27 · +1%</option><option value="1">14–47 · −1%</option>
+            <option value="2">22–41 · −1%</option><option value="3">41–47 · +1%</option>
+            <option value="4">No pulse</option><option value="5">41–47 · −1% (directed only)</option>
+          </select></label>
+          <label><input id="removed" type="checkbox" onchange="renderPulse()"> Refresh 14–47</label>
+          <label><input id="added" type="checkbox" checked onchange="renderPulse()"> Refresh 41–47</label>
+          <label><input id="others" type="checkbox" onchange="renderPulse()"> Refresh other 31</label>
+        </div>
+        <div style="overflow-x:auto">
+          <table aria-label="Which of the two links is present at each step?">
+            <thead><tr><th>Curvature</th><th>Start</th><th>Pulse</th><th>Step 2</th><th>Step 3</th><th>Stable link</th></tr></thead>
+            <tbody id="pulseRows" aria-live="polite"></tbody>
+          </table>
+        </div>
+        <div class="source-links">
+          <a href="{GH}/blob/main/reports/daily/2026-12-24_session29_technical.md" target="_blank">Evidence &amp; limits ↗</a>
+          <a href="{GH}/blob/main/reports/daily/2026-12-24_session30_technical.md" target="_blank">Fresh-data failure ↗</a>
+          <a href="{GH}/blob/main/reports/verification/replay_switch.py" target="_blank">Replay script ↗</a>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- FOUR QUANTITATIVE CHARTS (PRINT-PAPER PLOTLY) -->
+  <h3>Four Quantitative Benchmarks (Interactive Charts)</h3>
+  <p class="sec-lead">Hover any curve or bar to inspect exact archived measurements.</p>
+  <div class="plates-2">
+    <div>
+      <h4 style="font-family:var(--serif);margin:0 0 4px">Can leaves on a tree remember the root bit? (EXP-009c)</h4>
+      <p style="font-family:var(--sans);font-size:0.82rem;color:var(--muted);margin:0 0 6px">Above the Kesten–Stigum limit (p = 3), memory survives deep down the tree; below it (p = 2), memory fades.</p>
       <div class="plot-box" id="plot1"></div>
     </div>
-    <div class="panel">
-      <h3>EXP-008g · Does the network stay connected?</h3>
-      <p>Each point averages six runs at epoch 120. N = 144 is a separate stress test. The three spectral rules explicitly reward connectivity.</p>
+    <div>
+      <h4 style="font-family:var(--serif);margin:0 0 4px">Do global bonuses keep big webs in one piece? (EXP-008g)</h4>
+      <p style="font-family:var(--sans);font-size:0.82rem;color:var(--muted);margin:0 0 6px">Unconstrained local rules shatter as N reaches 144; only rules rewarding connectivity explicitly hold together.</p>
       <div class="plot-box" id="plot2"></div>
     </div>
-    <div class="panel">
-      <h3>EXP-007f · Can noise imitate an object?</h3>
-      <p>The 28-step census includes local changes without a verified period. Independent noise also triggers the detector.</p>
+    <div>
+      <h4 style="font-family:var(--serif);margin:0 0 4px">Can pure random noise fool a particle detector? (EXP-007f)</h4>
+      <p style="font-family:var(--sans);font-size:0.82rem;color:var(--muted);margin:0 0 6px">Yes—naive early detectors fired on white noise, forcing us to build strict period-verified detectors in EXP-007h–l.</p>
       <div class="plot-box" id="plot3"></div>
     </div>
-    <div class="panel">
-      <h3>EXP-003b · Sensitivity to one bit</h3>
-      <p>Reversing the unaltered state returns it exactly. A single flip changes the echo on the supplied grid.</p>
+    <div>
+      <h4 style="font-family:var(--serif);margin:0 0 4px">Flip 1 bit and rewind: why chaos breaks symmetry (EXP-003b)</h4>
+      <p style="font-family:var(--sans);font-size:0.82rem;color:var(--muted);margin:0 0 6px">Untouched, both reversible rules return home with 0 errors. Flip 1 bit and chaotic Critters scrambles the whole board.</p>
       <div class="plot-box" id="plot4"></div>
     </div>
   </div>
 
-  <h2 class="section-title" id="join-agent" data-i18n="sec_join">Join The Research With Your AI Agent (1-Click Prompt)</h2>
-  <div class="panel" style="border-color: var(--cyan);">
-    <p data-i18n="join_intro">Paste this single prompt into <b>Antigravity, Claude Code, Codex, Cursor, or bb</b>. Your agent will orient itself, pick an open hypothesis, run real reproducible code, try to falsify it, and open a PR—including negative results!</p>
-    <div class="prompt-box" id="agentPrompt">/goal Clone https://github.com/sfrnw/project-emergence
-Read AGENTS.md, RESEARCH_STATE.md, NEXT_SESSION.md, and .agents/skills/autoresearch/SKILL.md.
+  <!-- § 5 · PLAIN-ENGLISH GLOSSARY -->
+  <h2 id="glossary"><span class="sec-num">§ 5</span> Plain-English Dictionary</h2>
+  <p class="sec-lead">Every technical term in this notebook translated into everyday pictures.</p>
+  <div class="gloss-list">
+    <div class="gloss-item"><b>Bit / Spin (+1 or −1)</b>A two-state switch on a dot—like heads or tails. Our dots carry spins, never (x, y, z) coordinates.</div>
+    <div class="gloss-item"><b>Graph / Network</b>A set of dots (vertices) wired by links (edges). It has no built-in shape; 3D drawings are computed purely for human eyes.</div>
+    <div class="gloss-item"><b>Flat Torus</b>A square sheet whose top glues to its bottom and left glues to its right—like a Pac-Man screen or a donut surface.</div>
+    <div class="gloss-item"><b>Klein Bottle</b>Like a flat torus, except one pair of edges glues with a half-twist. Locally every patch is a normal flat 2D grid.</div>
+    <div class="gloss-item"><b>Ollivier–Ricci Curvature (κ)</b>Measures whether a link sits inside a tight clique (κ &gt; 0), a flat grid square (κ = 0), or a stretched shortcut bridge (κ &lt; 0).</div>
+    <div class="gloss-item"><b>Bipartite (Two-Colorable)</b>Every dot can be painted black or white like a chessboard so no two neighbors share a color.</div>
+    <div class="gloss-item"><b>Loschmidt Echo</b>Run a reversible rule forward, flip one tiny bit, and rewind. Failing to return home measures practical irreversibility.</div>
+    <div class="gloss-item"><b>Null Model</b>A boring fake baseline (white noise, shuffled links, or spins turned off) that a real effect must beat cleanly.</div>
+    <div class="gloss-item"><b>Pre-registration</b>Freezing exact pass/fail thresholds in Git <em>before</em> running code so nobody can move the goalposts afterward.</div>
+    <div class="gloss-item"><b>Role 6 (AI Skeptic Audit)</b>An independent adversarial reviewer—often a rival AI model—empowered to reject claims and downgrade scores.</div>
+    <div class="gloss-item"><b>Treewidth</b>How "tree-like" a network is. Low treewidth mathematically proves a 1-edge growth rule can never build a wide 2D sheet.</div>
+    <div class="gloss-item"><b>Epistemic Tag</b>Strict truth badge on every claim: <code>[DERIVED]</code> (proved), <code>[OBSERVED]</code> (passed fresh test), or <code>[REFUTED]</code> (archived failure).</div>
+  </div>
+
+  <!-- § 6 · FULL HYPOTHESIS ARCHIVE -->
+  <h2 id="registry"><span class="sec-num">§ 6</span> Complete Hypothesis &amp; Falsification Archive ({len(hyps)} entries)</h2>
+  <p class="sec-lead">Every hypothesis ever tested—including all {stats['refuted_hypotheses']} refutations. Click any experiment ID to open its specification and data on GitHub.</p>
+
+  <div class="filter-bar" id="hypFilters">
+    <button class="fbtn active" onclick="filterHyps('ALL', this)">All ({len(hyps)})</button>
+    <button class="fbtn" onclick="filterHyps('DERIVED', this)">Proved / Derived</button>
+    <button class="fbtn" onclick="filterHyps('SUPPORTED', this)">Reproduced / Observed</button>
+    <button class="fbtn" onclick="filterHyps('REFUTED', this)">Refuted</button>
+    <button class="fbtn" onclick="filterHyps('ACTIVE', this)">Open</button>
+    <input id="hypSearch" class="search-input" type="search" placeholder="Search keyword or EXP-..." oninput="filterHyps(currentHypFilter)" style="margin-left:auto;min-width:210px" />
+  </div>
+  <div style="overflow-x:auto;max-height:460px;overflow-y:auto">
+    <table>
+      <thead><tr><th>ID</th><th>Experiment</th><th>Verdict</th><th>Hypothesis</th></tr></thead>
+      <tbody id="hypBody"></tbody>
+    </table>
+  </div>
+
+  <!-- § 7 · JOIN WITH YOUR AI AGENT -->
+  <h2 id="join-agent"><span class="sec-num">§ 7</span> Join This Notebook With Your Own AI Agent</h2>
+  <p class="sec-lead">
+    You need no PhD in theoretical physics. Paste this prompt into <strong>Antigravity, Claude Code, Codex, Cursor, or bb</strong>—your agent picks an open question, pre-registers a test, tries to break its own claim, and opens a Pull Request.
+  </p>
+  <div class="prompt-box" id="agentPrompt">/goal Clone https://github.com/sfrnw/project-emergence
+Read AGENTS.md, START_HERE.md, RESEARCH_STATE.md, NEXT_SESSION.md, and .agents/skills/autoresearch/SKILL.md.
 Check open PRs and reports/negative_results/ so you do not repeat already-refuted work.
-Pick the highest-information-gain open hypothesis (or design a sharper counterexample / audit).
+Pick the highest-information-gain open hypothesis (or design a sharper counterexample or skeptical audit).
 Pre-register experiments/EXP-XXX/SPECIFICATION.md before running simulations.
 Include strict null controls (white noise, shuffled histories, random rewiring) and pytest unit tests.
 Attempt to falsify your own strongest claim (Role 6 adversarial self-audit).
 Update hypotheses/hypothesis_registry.json, assets/progress.json, and RESEARCH_LOG.md.
 Fork the repo, push a branch, and open a Pull Request with exact reproduction commands (negative results welcome!).</div>
-    <button class="btn btn-primary" onclick="copyPrompt()" id="copyBtn" data-i18n="btn_copy">📋 Copy Agent Join Prompt</button>
-    <a class="btn" href="https://github.com/sfrnw/project-emergence/blob/main/CONTRIBUTING_AGENTS.md" target="_blank" style="margin-left:8px;">CONTRIBUTING_AGENTS.md</a>
+  <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-family:var(--sans);font-size:0.85rem">
+    <button class="plain-btn" onclick="copyPrompt()" id="copyBtn">Copy agent prompt</button>
+    <a href="{GH}/blob/main/START_HERE.md" target="_blank">3-Minute Plain-English Tour (START_HERE.md) ↗</a>
+    <a href="{GH}/blob/main/CONTRIBUTING_AGENTS.md" target="_blank">Agent Contribution Guide ↗</a>
+    <a href="{GH}/blob/main/OPEN_QUESTIONS.md" target="_blank">Open Questions ↗</a>
   </div>
 
-  <h2 class="section-title">Hypothesis & Falsification Registry ({len(hyps)} entries)</h2>
-  <div class="panel">
-    <div class="filter-bar" id="hypFilters">
-      <button class="fbtn active" onclick="filterHyps('ALL', this)">All ({len(hyps)})</button>
-      <button class="fbtn" onclick="filterHyps('DERIVED', this)">Proved / Derived</button>
-      <button class="fbtn" onclick="filterHyps('SUPPORTED', this)">Reproduced / Observed</button>
-      <button class="fbtn" onclick="filterHyps('REFUTED', this)">Refuted</button>
-      <button class="fbtn" onclick="filterHyps('ACTIVE', this)">Open</button>
+  <footer class="footer">
+    <div><em>Ex nihilo spatium, an illusio?</em> — Testing whether space emerges from bits, or breaks.</div>
+    <div>
+      <a href="{GH}" target="_blank">GitHub</a> ·
+      <a href="{GH}/blob/main/START_HERE.md" target="_blank">Start Here</a> ·
+      <a href="{GH}/tree/main/mathematics/proofs" target="_blank">Proofs</a> ·
+      <a href="{GH}/blob/main/mathematics/FOUNDATIONAL_THEOREMS_MAP.md" target="_blank">Theorems Map</a> ·
+      <a href="{GH}/tree/main/reports/negative_results" target="_blank">Skeptic Audits</a> ·
+      <a href="{GH}/tree/main/reports/daily" target="_blank">Reports</a>
     </div>
-    <div style="overflow-x:auto;">
-      <table>
-        <thead><tr><th>ID</th><th>Exp</th><th>Tag</th><th>Hypothesis</th></tr></thead>
-        <tbody id="hypBody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="footer">
-    <p><em>Ex nihilo spatium, an illusio?</em> — Let us test together whether space emerges from bits, or breaks.</p>
-    <p>
-      <a href="https://github.com/sfrnw/project-emergence">GitHub</a> ·
-      <a href="https://github.com/sfrnw/project-emergence/tree/main/mathematics/proofs">Lemmas &amp; Propositions</a> ·
-      <a href="https://github.com/sfrnw/project-emergence/blob/main/mathematics/FOUNDATIONAL_THEOREMS_MAP.md">Foundational Theorems Map</a> ·
-      <a href="https://github.com/sfrnw/project-emergence/tree/main/reports/negative_results">Role 6 Audits</a> ·
-      <a href="https://github.com/sfrnw/project-emergence/tree/main/reports/daily">Session Reports</a>
-    </p>
-  </div>
+  </footer>
 </div>
 
 <script>
 const DATA = {payload_json};
+const GH = "{GH}";
+let currentHypFilter = "ALL";
+
+function togglePop(id, btn) {{
+  const el = document.getElementById(id);
+  if (!el) return;
+  const open = el.classList.toggle("open");
+  if (btn) btn.classList.toggle("active", open);
+}}
+
+function focusNote(id) {{
+  if (document.querySelectorAll) document.querySelectorAll(".mnote").forEach(n => n.classList.remove("hi"));
+  const el = document.getElementById(id);
+  if (el) {{
+    el.classList.add("hi");
+    if (el.scrollIntoView) el.scrollIntoView({{ behavior: "smooth", block: "nearest" }});
+  }}
+}}
 
 function copyPrompt() {{
   navigator.clipboard.writeText(document.getElementById("agentPrompt").textContent);
   const b = document.getElementById("copyBtn");
   const old = b.textContent;
-  b.textContent = "✅ Copied to clipboard!";
+  b.textContent = "Copied to clipboard";
   setTimeout(() => b.textContent = old, 2200);
 }}
 
@@ -648,7 +1295,7 @@ function renderPulse() {{
   document.getElementById('pulseRows').innerHTML = rows.map(([label,path]) => {{
     const cells = [path[0], path[1], path[2], path[3], path[path.length-1]].map(g =>
       g === undefined ? '<td>—</td>' :
-        `<td style="color:var(--${{g ? 'amber':'cyan'}})">47–${{g ? 41:14}}</td>`
+        `<td style="color:${{g ? '#C83E2B' : '#1B4D89'}};font-weight:600">47–${{g ? 41:14}}</td>`
     ).join('');
     return `<tr><th scope="row">${{label}}</th>${{cells}}</tr>`;
   }}).join('');
@@ -666,24 +1313,23 @@ function renderBackbone() {{
   }}
   const sizes = ids.map(i => groups.filter(g => g === i).length);
   const largest = sizes.indexOf(Math.max(...sizes));
-  const xy = ids.map(i => [Math.cos(i*Math.PI/32)*147,Math.sin(i*Math.PI/32)*147]);
-  const color = i => groups[i] === largest ? '#55d6ff' : '#8396b7';
+  const xy = ids.map(i => [Math.cos(i*Math.PI/32)*142,Math.sin(i*Math.PI/32)*142]);
+  const color = i => groups[i] === largest ? '#1B4D89' : '#B5AC9B';
   el('links').innerHTML = edges.map(([i,j]) =>
-    `<line x1="${{xy[i][0]}}" y1="${{xy[i][1]}}" x2="${{xy[j][0]}}" y2="${{xy[j][1]}}" stroke="${{color(i)}}" opacity=".55"/>`
+    `<line x1="${{xy[i][0]}}" y1="${{xy[i][1]}}" x2="${{xy[j][0]}}" y2="${{xy[j][1]}}" stroke="${{color(i)}}" stroke-width="1.2" opacity=".7"/>`
   ).join('') + ids.map(i =>
-    `<circle cx="${{xy[i][0]}}" cy="${{xy[i][1]}}" r="3.5" fill="${{color(i)}}"><title>Vertex ${{i}}</title></circle>`
+    `<circle cx="${{xy[i][0]}}" cy="${{xy[i][1]}}" r="3.4" fill="${{color(i)}}"><title>Vertex ${{i}}</title></circle>`
   ).join('');
   el('appearValue').textContent = k + ' / 5';
   el('linkStats').textContent = `${{edges.length}} links · largest group ${{sizes[largest]}} / 64`;
 }}
 
-// One drawing routine and one clock for all rotating networks.
+// Shared 3D ink drawing routine and single animation clock for all rotating networks.
 const stage = {{ turn: {{}}, shown: {{}}, draw: {{}}, calm: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) }};
-function drawNet(id, points, links) {{
-  // links: [i, j, color, opacity]. Returns how much was drawn, so that tests can count without a canvas.
-  const el = document.getElementById(id), c = el.getContext && el.getContext('2d');
+function drawNet(id, points, links, nodeColors) {{
+  const el = document.getElementById(id), c = el && el.getContext && el.getContext('2d');
   if (!c) return {{ points: points.length, links: links.length }};
-  const W = el.width, H = el.height, a = stage.turn[id] || 0, tilt = .42, R = Math.min(W, H)*.47;
+  const W = el.width, H = el.height, a = stage.turn[id] || 0, tilt = .42, R = Math.min(W, H)*.46;
   const ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tilt), st = Math.sin(tilt);
   const p = points.map(([x,y,z]) => {{
     const u = x*ca - y*sa, v = x*sa + y*ca, w = v*ct - z*st, far = 3.2/(3.2 + w);
@@ -692,24 +1338,26 @@ function drawNet(id, points, links) {{
   c.clearRect(0, 0, W, H);
   c.lineCap = 'round';
   for (const [i,j,color,strength,d] of links.map(q => [...q, (p[q[0]][2] + p[q[1]][2])/2]).sort((q,r) => r[4] - q[4])) {{
-    c.globalAlpha = strength*Math.max(.16, Math.min(1, .62 - .55*d));
+    c.globalAlpha = strength*Math.max(.2, Math.min(.96, .72 - .52*d));
     c.strokeStyle = color;
-    c.lineWidth = W/250*(1 - .35*d);
+    c.lineWidth = W/255*(1 - .32*d);
     c.beginPath(); c.moveTo(p[i][0], p[i][1]); c.lineTo(p[j][0], p[j][1]); c.stroke();
   }}
-  c.fillStyle = '#e6eefc';
-  for (const [x,y,d] of p) {{
-    c.globalAlpha = Math.max(.25, Math.min(1, .7 - .5*d));
-    c.beginPath(); c.arc(x, y, W/190*(1 - .35*d), 0, 7); c.fill();
-  }}
+  p.forEach(([x,y,d], idx) => {{
+    c.fillStyle = nodeColors ? nodeColors[idx] : '#1C1A17';
+    c.globalAlpha = Math.max(.32, Math.min(1, .84 - .44*d));
+    c.beginPath(); c.arc(x, y, W/185*(1 - .3*d), 0, 7); c.fill();
+  }});
   c.globalAlpha = 1;
   return {{ points: points.length, links: links.length }};
 }}
+
 function startStage() {{
-  const ids = ['closeLinks', 'capLinks', 'curvLinks'];
+  const ids = ['closeLinks', 'crystalLinks', 'capLinks', 'curvLinks'];
   if (!window.requestAnimationFrame) return;
   for (const id of ids) {{
     const el = document.getElementById(id);
+    if (!el) continue;
     stage.shown[id] = true;
     if (window.IntersectionObserver) new IntersectionObserver(q => {{ stage.shown[id] = q[0].isIntersecting; }}).observe(el);
     let from = null;
@@ -723,7 +1371,9 @@ function startStage() {{
     const dt = Math.min(.05, (now - last)/1000 || 0);
     last = now;
     for (const id of ids) if (stage.shown[id] && !stage.calm) {{
-      const still = document.getElementById(id).dragging();
+      const el = document.getElementById(id);
+      if (!el || !el.dragging) continue;
+      const still = el.dragging();
       if (!still) stage.turn[id] = (stage.turn[id] || 0) + .35*dt;
       if (id === 'closeLinks' && closing.play && !still) closing.at += dt/1.15;
       if (stage.draw[id]) stage.draw[id]();
@@ -732,63 +1382,73 @@ function startStage() {{
   }};
   window.requestAnimationFrame(tick);
 }}
+
 const closing = {{ at: 0, play: !stage.calm }};
 function renderClosing() {{
   const el = id => document.getElementById(id);
   const run = DATA.closing[Number(el('closeRun').value || 0)], top = run.f.length - 1;
   if (closing.at > top + 4) closing.at = 0;
   const at = Math.max(0, Math.min(top, closing.at)), k = Math.min(top, Math.floor(at)), next = Math.min(top, k + 1);
-  // Rest on each frame, then move to the next one.
   const raw = Math.max(0, (at - k - .45)/.55), u = raw*raw*(3 - 2*raw);
   const A = run.f[k], B = run.f[next], now = u > .5 ? B : A;
   const points = A.x.map((q,i) => q.map((v,d) => v + (B.x[i][d] - v)*u));
-  const ink = ok => ok ? '#3987e5' : '#d95926', links = [];
+  const ink = ok => ok ? '#1B4D89' : '#C83E2B', links = [];
   const later = new Map(B.e.map(q => [q[0]*1000 + q[1], q[2]]));
   for (const [i,j,ok] of A.e) {{
     const key = i*1000 + j;
     if (later.has(key)) {{ links.push([i, j, ink(u > .5 ? later.get(key) : ok), 1]); later.delete(key); }}
     else if (u < 1) links.push([i, j, ink(ok), 1 - u]);
   }}
-  if (u > 0) for (const [key,ok] of later) links.push([Math.floor(key/1000), key % 1000, ink(ok), u]);
-  const drawn = drawNet('closeLinks', points, links);
+  if (u > 0) for (const [key,ok] of later) links.push([Math.floor(key/1000), key%1000, ink(ok), u]);
+  stage.draw.closeLinks = () => drawNet('closeLinks', points, links);
+  const drawn = stage.draw.closeLinks();
+  const good = now.e.filter(q => q[2]).length, all = now.e.length;
   el('closeStep').max = top;
-  if (closing.play || el('closeStep').value === undefined) el('closeStep').value = at;
+  el('closeStep').value = at.toFixed(2);
   el('closePlay').textContent = closing.play ? 'Pause' : 'Play';
-  const good = now.e.filter(q => q[2]).length;
-  el('closeStats').textContent = `${{now.t.toLocaleString('en-US')}} sweeps · energy ${{now.w === null ? 'not yet measured' : now.w}} · ${{good}} of ${{now.e.length}} links in two squares`;
   el('closeKind').textContent = now.k[0].toUpperCase() + now.k.slice(1);
-  const T = run.trace, high = 24, X = m => 4 + 312*m/(T.length - 1), Y = w => 62 - 54*Math.min(w, high)/high;
-  const spot = Math.max(0, Math.min(T.length - 1, now.t/run.step - 1));
-  el('closeTrace').innerHTML = [0,4].map(w => `<line x1="4" x2="316" y1="${{Y(w)}}" y2="${{Y(w)}}" stroke="#233559"/>`).join('')
-    + `<path d="${{T.map((w,m) => (m ? 'L' : 'M') + X(m).toFixed(1) + ' ' + Y(w).toFixed(1)).join('')}}" fill="none" stroke="#93a7cc" stroke-width="1"/>`
-    + `<circle cx="${{X(spot).toFixed(1)}}" cy="${{Y(now.w === null ? high : now.w).toFixed(1)}}" r="4" fill="#ffc642"/>`
-    + `<text x="4" y="73" fill="#93a7cc" font-size="9">Energy over time. Lines at 0 and 4.</text>`;
-  return {{ ...drawn, good, all: now.e.length }};
+  el('closeStats').textContent = `${{run.n}} dots · sweep ${{now.t.toLocaleString()}} · energy ${{now.w === null ? '—' : now.w.toFixed(0)}} · ${{good}} of ${{all}} links in two squares`;
+  const tr = run.trace, hi = Math.max(...tr, 1), x = i => 10 + 300*i/(tr.length - 1), y = v => 60 - 48*v/hi;
+  const cx = x(Math.min(tr.length - 1, now.t / run.step)), cy = y(tr[Math.min(tr.length - 1, Math.round(now.t / run.step))]);
+  el('closeTrace').innerHTML = `<line x1="10" x2="310" y1="60" y2="60" stroke="#DCD4C2"/>`
+    + `<path d="${{tr.map((v,i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('')}}" fill="none" stroke="#1B4D89" stroke-width="1.8"/>`
+    + `<circle cx="${{cx.toFixed(1)}}" cy="${{cy.toFixed(1)}}" r="4" fill="#C83E2B"/>`
+    + `<text x="10" y="72" fill="#6E685C" font-size="10" font-family="IBM Plex Sans, sans-serif">0</text><text x="310" y="72" text-anchor="end" fill="#6E685C" font-size="10" font-family="IBM Plex Sans, sans-serif">${{((tr.length - 1)*run.step).toLocaleString()}} sweeps</text>`;
+  return {{ ...drawn, good, all }};
 }}
-stage.draw.closeLinks = renderClosing;
+
+function renderCrystal() {{
+  const el = id => document.getElementById(id);
+  const keys = Object.keys(DATA.crystals || {{}});
+  if (!keys.length) return {{ points: 0, links: 0 }};
+  const key = (el('crystalArm') && el('crystalArm').value) || keys[0];
+  const item = DATA.crystals[key] || DATA.crystals[keys[0]];
+  const nodeColors = item.s.map(v => v > 0 ? '#1B4D89' : '#C83E2B');
+  const links = item.e.map(([i,j,ok]) => [i, j, ok ? '#1B4D89' : '#C98A1E', ok ? 0.92 : 0.96]);
+  stage.draw.crystalLinks = () => drawNet('crystalLinks', item.p, links, nodeColors);
+  const drawn = stage.draw.crystalLinks();
+  el('crystalTitle').textContent = item.label;
+  el('crystalStats').textContent = `${{item.n}} dots · ${{item.flat_pct}}% flat links · min cut ${{item.bal_cut}} · avg distance ${{item.mean_dist}} steps${{item.perfect ? ' · 0 defects' : ' · defects remain'}}`;
+  el('crystalCaption').textContent = item.caption;
+  return drawn;
+}}
 
 function renderCurvature() {{
   const el = id => document.getElementById(id);
   const kind = el('curvKind').value || 'grid', run = Number(el('curvRun').value || 0);
-  const g = DATA.curvature.graphs[kind][run], n = g.p.length;
-  const groups = Array.from({{length:n}}, (_,i) => i);
-  for (const [i,j] of g.e) {{
-    const from = groups[j], to = groups[i];
-    for (let v = 0; v < n; v++) if (groups[v] === from) groups[v] = to;
-  }}
-  const pieces = new Set(groups).size;
-  const ink = kind === 'chance' ? '#d95926' : '#3987e5';
+  const g = DATA.curvature.graphs[kind][run];
+  const ink = kind === 'chance' ? '#C83E2B' : '#1B4D89';
   stage.draw.curvLinks = () => drawNet('curvLinks', g.p, g.e.map(([i,j]) => [i, j, ink, 1]));
   const drawn = stage.draw.curvLinks();
   el('curvRunValue').textContent = (run + 1) + ' of 6';
-  el('curvStats').textContent = `${{n}} vertices · ${{g.e.length}} links · ${{pieces}} ${{pieces === 1 ? 'piece' : 'pieces'}}`;
+  el('curvStats').textContent = `${{g.p.length}} dots · ${{g.e.length}} links · drag to turn`;
   el('curvNote').textContent = {{
-    grid: 'Most links end up in exactly two squares. The flat patches are joined by tubes and handles.',
-    chance: 'The same swaps without curvature leave a tangle.',
-    even: 'A closed band of 20 squares. With an even number of squares it is a cylinder.',
-    odd: 'A closed band of 21 squares. With an odd number and no odd loops it must be a Mobius strip.',
-    free: 'With triangles allowed the best state is a set of separate 10-vertex tiles.',
-    joined: 'The best single piece is a ring of small tiles. From far away it is a circle again.'
+    grid: 'Distances grow longer than in a random web, yet the shape is a patchwork of flat pieces joined by thin necks—not a clean 2D sheet.',
+    chance: 'Same starting graph with curvature switched off: a classic small-world random tangle.',
+    even: 'With 3 links per dot and an even number of dots, the best state is a thin circular ladder.',
+    odd: 'Odd counts of dots force a twisted loop, still 1D at large scale.',
+    free: 'With triangles allowed, the lowest-energy state shatters into separate 10-dot tiles.',
+    joined: 'Forcing one connected piece chains those small tiles into a 1D ring.'
   }}[kind];
   const sizes = [36,64,100,144,196], rows = DATA.curvature.distance;
   const median = (arm,m) => {{ const v = rows.filter(r => r[0] === arm && r[1] === m).map(r => r[2]).sort((a,b) => a-b); return (v[2]+v[3])/2; }};
@@ -798,15 +1458,15 @@ function renderCurvature() {{
   const line = f => sizes.map((m,i) => (i ? 'L' : 'M') + X(m).toFixed(1) + ' ' + Y(f(m)).toFixed(1)).join('');
   const grid = Array.from({{length: Math.floor(top/2)+1}}, (_,i) => 2*i);
   const dots = (arm,color,name) => rows.filter(r => r[0] === arm).map(r =>
-    `<circle cx="${{X(r[1])}}" cy="${{Y(r[2]).toFixed(1)}}" r="4" fill="${{color}}" stroke="#0f172a" stroke-width="2"><title>${{name}}, ${{r[1]}} vertices: ${{r[2].toFixed(2)}} steps</title></circle>`).join('');
-  const label = (y,t) => `<text x="350" y="${{y}}" fill="#e6eefc" font-size="11">${{t}}</text>`;
-  el('curvChart').innerHTML = grid.map(d => `<line x1="44" x2="344" y1="${{Y(d)}}" y2="${{Y(d)}}" stroke="#233559"/><text x="38" y="${{Y(d)+4}}" text-anchor="end" fill="#93a7cc" font-size="11">${{d}}</text>`).join('')
-    + sizes.map(m => `<text x="${{X(m)}}" y="230" text-anchor="middle" fill="#93a7cc" font-size="11">${{m}}</text>`).join('')
-    + `<text x="194" y="246" text-anchor="middle" fill="#93a7cc" font-size="11">Vertices</text><text x="44" y="12" fill="#93a7cc" font-size="11">Average steps between two vertices</text>`
-    + `<path d="${{line(torus)}}" fill="none" stroke="#93a7cc" stroke-width="1.5" stroke-dasharray="5 4"/>`
-    + `<path d="${{line(m => median('R',m))}}" fill="none" stroke="#d95926" stroke-width="2"/><path d="${{line(m => median('T',m))}}" fill="none" stroke="#3987e5" stroke-width="2"/>`
-    + dots('R','#d95926','Curvature off') + dots('T','#3987e5','Curvature on')
-    + label(Y(median('T',196))+16,'Curvature on') + label(Y(torus(196))-4,'Square torus') + label(Y(median('R',196))+4,'Curvature off');
+    `<circle cx="${{X(r[1])}}" cy="${{Y(r[2]).toFixed(1)}}" r="3.8" fill="${{color}}" stroke="#FAF7F0" stroke-width="1.5"><title>${{name}}, ${{r[1]}} vertices: ${{r[2].toFixed(2)}} steps</title></circle>`).join('');
+  const label = (y,t,col) => `<text x="350" y="${{y}}" fill="${{col}}" font-size="11" font-family="IBM Plex Sans, sans-serif">${{t}}</text>`;
+  el('curvChart').innerHTML = grid.map(d => `<line x1="44" x2="344" y1="${{Y(d)}}" y2="${{Y(d)}}" stroke="#E6DFCE"/><text x="38" y="${{Y(d)+4}}" text-anchor="end" fill="#6E685C" font-size="11" font-family="IBM Plex Sans, sans-serif">${{d}}</text>`).join('')
+    + sizes.map(m => `<text x="${{X(m)}}" y="230" text-anchor="middle" fill="#6E685C" font-size="11" font-family="IBM Plex Sans, sans-serif">${{m}}</text>`).join('')
+    + `<text x="194" y="246" text-anchor="middle" fill="#6E685C" font-size="11" font-family="IBM Plex Sans, sans-serif">Vertices</text><text x="44" y="12" fill="#4A453D" font-size="11" font-family="IBM Plex Sans, sans-serif">Average steps between two dots</text>`
+    + `<path d="${{line(torus)}}" fill="none" stroke="#6E685C" stroke-width="1.5" stroke-dasharray="5 4"/>`
+    + `<path d="${{line(m => median('R',m))}}" fill="none" stroke="#C83E2B" stroke-width="2"/><path d="${{line(m => median('T',m))}}" fill="none" stroke="#1B4D89" stroke-width="2"/>`
+    + dots('R','#C83E2B','Curvature off') + dots('T','#1B4D89','Curvature on')
+    + label(Y(median('T',196))+16,'Curvature on','#1B4D89') + label(Y(torus(196))-4,'Square torus','#6E685C') + label(Y(median('R',196))+4,'Curvature off','#C83E2B');
   el('curvTable').innerHTML = sizes.map(m => `<tr><td>${{m}}</td><td>${{median('T',m).toFixed(2)}}</td><td>${{median('R',m).toFixed(2)}}</td><td>${{torus(m).toFixed(2)}}</td></tr>`).join('');
   return drawn;
 }}
@@ -823,8 +1483,7 @@ function renderCapacity() {{
   }}
   const sizes = ids.map(i => groups.filter(g => g === i).length);
   const largest = sizes.indexOf(Math.max(...sizes));
-  const color = i => groups[i] === largest ? '#55d6ff' : '#8396b7';
-  const degree = ids.map(i => run.e.filter(e => e.includes(i)).length);
+  const color = i => groups[i] === largest ? '#1B4D89' : '#B5AC9B';
   stage.draw.capLinks = () => drawNet('capLinks', run.p, run.e.map(([i,j]) => [i, j, color(i), 1]));
   const drawn = stage.draw.capLinks();
   el('capSeedValue').textContent = (seed + 1) + ' of 12';
@@ -852,7 +1511,7 @@ function renderHeader() {{
   const p = DATA.progress;
   const total = p.stages.length * 4;
   const passed = p.stages.reduce((a, s) => a + s.level, 0);
-  document.getElementById("frontierNote").textContent = "▶ " + p.frontier_note;
+  document.getElementById("frontierNote").textContent = p.frontier_note;
 
   const sb = document.getElementById("segBar");
   sb.innerHTML = "";
@@ -864,26 +1523,16 @@ function renderHeader() {{
 
   const st = p.stats;
   const items = [
-    [st.sessions, "Autonomous Sessions"],
-    [st.experiments, "Completed Suites"],
-    [st.proved_theorems, "Derived Propositions"],
-    [st.refuted_hypotheses, "Refuted Hypotheses"],
-    [st.role6_audits, "Role 6 AI Audits"],
-    [st.tests_passed + "/" + st.tests_passed, "Pytest Passing"],
-    [st.verified_papers, "API-Verified Papers"],
-    [DATA.kg_counts.nodes, "KG Nodes"]
+    [st.sessions, "Sessions", GH + "/tree/main/reports/daily"],
+    [st.experiments, "Suites", GH + "/tree/main/experiments"],
+    [st.proved_theorems, "Certified Proofs", GH + "/tree/main/mathematics/proofs"],
+    [st.refuted_hypotheses, "Refuted Claims", GH + "/tree/main/reports/negative_results"],
+    [st.role6_audits, "Skeptic Audits", GH + "/tree/main/reports/negative_results"],
+    [st.tests_passed + "/" + st.tests_passed, "Tests Passing", GH + "/tree/main/tests"]
   ];
-  document.getElementById("statsRow").innerHTML = items.map(([v, l]) =>
-    `<div class="stat"><div class="stat-val">${{v}}</div><div class="stat-lbl">${{l}}</div></div>`
+  document.getElementById("statsRow").innerHTML = items.map(([v, l, href]) =>
+    `<a class="stat-item" href="${{href}}" target="_blank"><span class="stat-val">${{v}}</span><span class="stat-lbl">${{l}} ↗</span></a>`
   ).join("");
-}}
-
-function pillClass(verdict) {{
-  if (verdict.includes("SETTLED")) return "pill-settled";
-  if (verdict.includes("NO-GO")) return "pill-nogo";
-  if (verdict.includes("FRONTIER")) return "pill-frontier";
-  if (verdict.includes("HELD")) return "pill-held";
-  return "pill-open";
 }}
 
 function renderStages() {{
@@ -891,25 +1540,37 @@ function renderStages() {{
   const list = document.getElementById("stagesList");
   list.innerHTML = p.stages.map((s, idx) => {{
     const isFront = s.name === p.frontier;
-    const title = `${{idx + 1}} · ${{s.name}}`;
-    const goal = s.goal;
+    const startOpen = isFront || s.name === "SPACE";
     let pips = "";
     for (let c = 0; c < 4; c++) {{
       let cls = "pip";
-      if (c < s.level) cls += isFront ? " front" : (s.level === 4 ? " full" : " on");
+      if (c < s.level) cls += isFront ? " front" : " on";
       pips += `<span class="${{cls}}"></span>`;
     }}
+    const verdict = (s.verdict || "").toLowerCase().replace(/^./, ch => ch.toUpperCase());
+    const links = (s.key_links || []).map(lk =>
+      `<a href="${{GH}}/blob/main/${{lk.path}}" target="_blank" onclick="event.stopPropagation()">${{lk.label}} ↗</a>`
+    ).join(" · ");
     return `
-      <div class="stage-card ${{isFront ? 'frontier open' : ''}}" onclick="this.classList.toggle('open')">
+      <div class="stage-row ${{isFront ? 'frontier' : ''}} ${{startOpen ? 'open' : ''}}" onclick="this.classList.toggle('open')">
         <div class="stage-head">
-          <div class="stage-name">${{title}}</div>
-          <div class="pips">${{pips}} <span style="font-size:0.8rem;color:var(--muted);margin-left:4px;">${{s.level}}/4</span></div>
-          <div><span class="pill ${{pillClass(s.verdict)}}">${{s.verdict}}</span></div>
-          <div style="font-size:0.86rem;color:#c9d8f4;">${{goal}}</div>
+          <div>
+            <span class="st-title">${{idx + 1}}. ${{s.name[0] + s.name.slice(1).toLowerCase()}}</span>
+            <span class="st-sub">${{s.plain_title || ''}}</span>
+          </div>
+          <div class="pips">${{pips}} <span style="margin-left:4px">${{s.level}}/4</span></div>
+          <div class="st-verdict">${{verdict}}</div>
+          <div class="st-q">${{s.plain_question || s.goal}}</div>
+          <div class="st-chev">▸</div>
         </div>
         <div class="stage-detail">
-          <div style="font-family:Consolas,monospace;font-size:0.82rem;color:var(--cyan);margin-bottom:6px;">${{s.note}}</div>
-          <div>${{s.status}}</div>
+          <p style="margin:0 0 8px"><strong style="color:#1C1A17">What worked:</strong> ${{s.note}}</p>
+          ${{s.plain_caveat ? `<p style="margin:0 0 8px;color:#6B2A1F"><strong>The honest catch:</strong> ${{s.plain_caveat}}</p>` : ''}}
+          <details class="dig" onclick="event.stopPropagation()" style="margin:4px 0 8px">
+            <summary>Technical audit log</summary>
+            <div class="dig-body">${{s.status}}</div>
+          </details>
+          ${{links ? `<div class="source-links">${{links}}</div>` : ''}}
         </div>
       </div>`;
   }}).join("");
@@ -917,71 +1578,76 @@ function renderStages() {{
 
 function renderPlots() {{
   const layoutBase = {{
-    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(10,16,32,0.65)",
-    font: {{ color: "#dbe6fa", size: 11 }},
-    margin: {{ l: 48, r: 16, t: 18, b: 44 }},
-    xaxis: {{ gridcolor: "#1c2d4f" }}, yaxis: {{ gridcolor: "#1c2d4f" }},
-    legend: {{ orientation: "h", y: -0.25 }}
+    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "#F5F1E6",
+    font: {{ color: "#1C1A17", size: 11, family: "IBM Plex Sans, sans-serif" }},
+    margin: {{ l: 48, r: 14, t: 14, b: 48 }},
+    xaxis: {{ gridcolor: "#E3DCCB", linecolor: "#BDB5A3", zerolinecolor: "#D5CCB8" }},
+    yaxis: {{ gridcolor: "#E3DCCB", linecolor: "#BDB5A3", zerolinecolor: "#D5CCB8" }},
+    legend: {{ orientation: "h", y: -0.28 }}
   }};
 
-  // Plot 1: EXP-009c Exact Tree BP Kesten-Stigum at matched beta=0.78
   const bp78 = DATA.exp009c.filter(r => Math.abs(r.beta - 0.78) < 1e-4);
   const bp3 = bp78.filter(r => r.p === 3).sort((a,b) => a.depth - b.depth);
   const bp2 = bp78.filter(r => r.p === 2).sort((a,b) => a.depth - b.depth);
-  const tr1 = [
-    {{ x: bp3.map(r => r.depth), y: bp3.map(r => r.bp_root_mi_bits), name: "p=3 BP (β=0.78 > KS=0.659)", mode: "lines+markers", line: {{ color: "#48ebbd", width: 2.8 }} }},
-    {{ x: bp2.map(r => r.depth), y: bp2.map(r => r.bp_root_mi_bits), name: "p=2 BP (β=0.78 < KS=0.881)", mode: "lines+markers", line: {{ color: "#5ed2ff", width: 2.8 }} }},
-    {{ x: bp3.map(r => r.depth), y: bp3.map(r => r.single_leaf_mi_bits), name: "1-Leaf Pairwise Bound", mode: "lines+markers", line: {{ color: "#ff6b81", dash: "dot", width: 2.0 }} }}
-  ];
-  Plotly.newPlot("plot1", tr1, {{ ...layoutBase, xaxis: {{ ...layoutBase.xaxis, title: "Tree Depth h" }}, yaxis: {{ ...layoutBase.yaxis, title: "Root MI I(root; leaves) [bits]" }} }}, {{ responsive: true }});
+  Plotly.newPlot("plot1", [
+    {{ x: bp3.map(r => r.depth), y: bp3.map(r => r.bp_root_mi_bits), name: "3 children/node (above limit)", mode: "lines+markers", line: {{ color: "#1B4D89", width: 2.5 }} }},
+    {{ x: bp2.map(r => r.depth), y: bp2.map(r => r.bp_root_mi_bits), name: "2 children/node (fades out)", mode: "lines+markers", line: {{ color: "#C98A1E", width: 2.5 }} }},
+    {{ x: bp3.map(r => r.depth), y: bp3.map(r => r.single_leaf_mi_bits), name: "Single leaf only", mode: "lines+markers", line: {{ color: "#C83E2B", dash: "dot", width: 2.0 }} }}
+  ], {{ ...layoutBase, xaxis: {{ ...layoutBase.xaxis, title: "Tree Depth" }}, yaxis: {{ ...layoutBase.yaxis, title: "Memory of Root (bits)" }} }}, {{ responsive: true }});
 
+  const palette = ["#1B4D89", "#C83E2B", "#C98A1E", "#1F6B52", "#6E685C", "#8A4F7D"];
   const modes = [...new Set(DATA.exp008g.map(x => x.mode))];
-  const tr2 = modes.map(m => {{
+  Plotly.newPlot("plot2", modes.map((m, i) => {{
     const sub = DATA.exp008g.filter(x => x.mode === m).sort((a,b) => a.N - b.N);
-    return {{ x: sub.map(r => r.N), y: sub.map(r => r.lcc_fraction_active), name: m, mode: "lines+markers" }};
-  }});
-  Plotly.newPlot("plot2", tr2, {{ ...layoutBase, xaxis: {{ ...layoutBase.xaxis, title: "System Size N" }}, yaxis: {{ ...layoutBase.yaxis, title: "Largest component fraction" }} }}, {{ responsive: true }});
+    return {{ x: sub.map(r => r.N), y: sub.map(r => r.lcc_fraction_active), name: m, mode: "lines+markers", line: {{ color: palette[i % palette.length], width: 2 }} }};
+  }}), {{ ...layoutBase, xaxis: {{ ...layoutBase.xaxis, title: "System Size N" }}, yaxis: {{ ...layoutBase.yaxis, title: "Largest connected share" }} }}, {{ responsive: true }});
 
-  // Plot 3: EXP-007f track candidates
   const r7d = ["margolus_critters", "conway_life", "highlife", "margolus_gas", "random_bs_null", "iid_white_noise_null"];
   const g7d = (r, reg) => (DATA.exp007f.find(x => x.rule === r && x.regime === reg) || {{}}).n_active_coherent ?? null;
-  const tr3 = [
-    {{ x: r7d, y: r7d.map(r => g7d(r, "vacuum_droplet")), name: "Vacuum droplet", type: "bar", marker: {{ color: "#ff6b81" }} }},
-    {{ x: r7d, y: r7d.map(r => g7d(r, "uniform_soup_d12")), name: "Uniform soup", type: "bar", marker: {{ color: "#5ed2ff" }} }}
-  ];
-  Plotly.newPlot("plot3", tr3, {{ ...layoutBase, barmode: "group", yaxis: {{ ...layoutBase.yaxis, title: "Active candidates per run" }} }}, {{ responsive: true }});
+  Plotly.newPlot("plot3", [
+    {{ x: r7d, y: r7d.map(r => g7d(r, "vacuum_droplet")), name: "Vacuum droplet", type: "bar", marker: {{ color: "#C83E2B" }} }},
+    {{ x: r7d, y: r7d.map(r => g7d(r, "uniform_soup_d12")), name: "Uniform soup", type: "bar", marker: {{ color: "#1B4D89" }} }}
+  ], {{ ...layoutBase, barmode: "group", yaxis: {{ ...layoutBase.yaxis, title: "Detected candidates" }} }}, {{ responsive: true }});
 
-  // Plot 4: EXP-003b True Critters vs Margolus Gas Loschmidt Echo
-  const tr4 = [
-    {{ x: DATA.exp003b.map(r => r.rule), y: DATA.exp003b.map(r => r.loschmidt_1bit_hamming_t200), name: "1-Bit Echo Hamming", type: "bar", marker: {{ color: "#ffc642" }} }},
-    {{ x: DATA.exp003b.map(r => r.rule), y: DATA.exp003b.map(r => r.echo_entropy_irreversibility), name: "Echo Irreversibility (bits)", type: "bar", marker: {{ color: "#ff6b81" }} }}
-  ];
-  Plotly.newPlot("plot4", tr4, {{ ...layoutBase, barmode: "group", yaxis: {{ ...layoutBase.yaxis, title: "Bits / Hamming Frac" }} }}, {{ responsive: true }});
+  Plotly.newPlot("plot4", [
+    {{ x: DATA.exp003b.map(r => r.rule), y: DATA.exp003b.map(r => r.loschmidt_1bit_hamming_t200), name: "1-Bit Flip Scramble", type: "bar", marker: {{ color: "#1B4D89" }} }},
+    {{ x: DATA.exp003b.map(r => r.rule), y: DATA.exp003b.map(r => r.echo_entropy_irreversibility), name: "Rewind Entropy Gap (bits)", type: "bar", marker: {{ color: "#C83E2B" }} }}
+  ], {{ ...layoutBase, barmode: "group", yaxis: {{ ...layoutBase.yaxis, title: "Scramble / Entropy Gap" }} }}, {{ responsive: true }});
 }}
 
-function tagPill(tag) {{
-  if (tag === "DERIVED") return `<span class="pill pill-nogo">[${{tag}}]</span>`;
-  if (tag === "REPRODUCED" || tag === "OBSERVED") return `<span class="pill pill-settled">[${{tag}}]</span>`;
-  if (tag === "REFUTED") return `<span class="pill pill-refuted">[${{tag}}]</span>`;
-  if (tag === "HYPOTHESIS") return `<span class="pill pill-held">[${{tag}}]</span>`;
-  return `<span class="pill pill-frontier">[${{tag}}]</span>`;
+function tagSpan(tag) {{
+  if (tag === "DERIVED") return `<span class="tag-txt tag-derived">[${{tag}}]</span>`;
+  if (tag === "REPRODUCED" || tag === "OBSERVED") return `<span class="tag-txt tag-obs">[${{tag}}]</span>`;
+  if (tag === "REFUTED") return `<span class="tag-txt tag-refuted">[${{tag}}]</span>`;
+  return `<span class="tag-txt tag-open">[${{tag}}]</span>`;
+}}
+
+function expLink(exp) {{
+  const m = String(exp || "").match(/(EXP-\\d+[a-z]?|A0[1-9])/i);
+  if (!m) return exp || "";
+  const id = m[1];
+  const href = id.startsWith("A0") ? `${{GH}}/tree/main/research/astra/${{id}}` : `${{GH}}/tree/main/experiments/${{id}}`;
+  return `<a href="${{href}}" target="_blank">${{exp}} ↗</a>`;
 }}
 
 function filterHyps(kind, btn) {{
-  if (btn) {{
+  currentHypFilter = kind || "ALL";
+  if (btn && document.querySelectorAll) {{
     document.querySelectorAll("#hypFilters .fbtn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
   }}
+  const searchEl = document.getElementById("hypSearch");
+  const q = (searchEl && searchEl.value ? searchEl.value : "").trim().toLowerCase();
   const rows = DATA.hypotheses.filter(h => {{
-    if (kind === "ALL") return true;
-    if (kind === "DERIVED") return h.epistemic_tag === "DERIVED";
-    if (kind === "SUPPORTED") return h.epistemic_tag === "REPRODUCED" || h.epistemic_tag === "OBSERVED";
-    if (kind === "REFUTED") return h.epistemic_tag === "REFUTED";
-    if (kind === "ACTIVE") return h.epistemic_tag === "HYPOTHESIS" || h.epistemic_tag === "UNKNOWN";
+    if (currentHypFilter === "DERIVED" && h.epistemic_tag !== "DERIVED") return false;
+    if (currentHypFilter === "SUPPORTED" && h.epistemic_tag !== "REPRODUCED" && h.epistemic_tag !== "OBSERVED") return false;
+    if (currentHypFilter === "REFUTED" && h.epistemic_tag !== "REFUTED") return false;
+    if (currentHypFilter === "ACTIVE" && h.epistemic_tag !== "HYPOTHESIS" && h.epistemic_tag !== "UNKNOWN") return false;
+    if (q && !(String(h.id) + " " + String(h.experiment) + " " + String(h.title)).toLowerCase().includes(q)) return false;
     return true;
   }});
   document.getElementById("hypBody").innerHTML = rows.map(h =>
-    `<tr><td><b>${{h.id}}</b></td><td>${{h.experiment}}</td><td>${{tagPill(h.epistemic_tag)}}</td><td>${{h.title}}</td></tr>`
+    `<tr><td><b>${{h.id}}</b></td><td>${{expLink(h.experiment)}}</td><td>${{tagSpan(h.epistemic_tag)}}</td><td>${{h.title}}</td></tr>`
   ).join("");
 }}
 
@@ -989,6 +1655,7 @@ document.getElementById('freshJoint').textContent = DATA.fresh.joint;
 renderPulse();
 startStage();
 renderClosing();
+renderCrystal();
 renderCurvature();
 renderCapacity();
 renderBackbone();
@@ -1003,7 +1670,7 @@ if (window.Plotly) renderPlots();
 """
     out = DOCS / "index.html"
     out.write_text(html, encoding="utf-8")
-    print(f"Built zero-install interactive public dashboard ({len(html):,} bytes) -> {out}")
+    print(f"Built living print-magazine public dashboard ({len(html):,} bytes) -> {out}")
     return out
 
 

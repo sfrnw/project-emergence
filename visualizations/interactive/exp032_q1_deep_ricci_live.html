@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EXP-032 q=1 AF Spin + 6x Deep Exact LP Ollivier-Ricci Flatness (3D Interactive)</title>
 <style>
-  body { margin:0; padding:20px; background:#0f172a; color:#f1f5f9; font-family:system-ui,-apple-system,sans-serif; }
+  body { margin:0; padding:20px; background:#FAF7F0; color:#1C1A17; font-family:system-ui,-apple-system,sans-serif; }
   h1 { font-size:1.25rem; margin:0 0 6px; }
-  .sub { color:#94a3b8; font-size:0.88rem; margin-bottom:14px; max-width:1040px; line-height:1.45; }
+  .sub { color:#6E685C; font-size:0.88rem; margin-bottom:14px; max-width:1040px; line-height:1.45; }
   .controls { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }
-  button { background:#1e293b; color:#f8fafc; border:1px solid #334155; border-radius:6px; padding:6px 12px; cursor:pointer; font-size:0.85rem; }
-  button:hover { background:#334155; }
-  input[type=range] { width:240px; accent-color:#38bdf8; }
+  button { background:#F5F1E6; color:#f8fafc; border:1px solid #DCD4C2; border-radius:6px; padding:6px 12px; cursor:pointer; font-size:0.85rem; }
+  button:hover { background:#DCD4C2; }
+  input[type=range] { width:240px; accent-color:#1B4D89; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:14px; max-width:1160px; }
-  .card { background:#1e293b; border:1px solid #334155; border-radius:10px; padding:12px; }
+  .card { background:#F5F1E6; border:1px solid #DCD4C2; border-radius:10px; padding:12px; }
   .card h2 { margin:0 0 4px; font-size:0.98rem; }
-  .meta { color:#94a3b8; font-size:0.78rem; margin-bottom:8px; font-family:ui-monospace,monospace; }
-  canvas { width:100%; height:300px; background:#0b1120; border-radius:6px; display:block; }
+  .meta { color:#6E685C; font-size:0.78rem; margin-bottom:8px; font-family:ui-monospace,monospace; }
+  canvas { width:100%; height:300px; background:#FAF7F0; border-radius:6px; display:block; }
 </style>
 </head>
 <body>
@@ -24,7 +24,7 @@
 <p class="sub">
   All three panels start from random connected Erdos-Renyi graphs with ZERO hard degree-4, ZERO hard bipartition,
   ZERO explicit square counting, and ZERO coordinates, annealed for 72,000 exact detailed-balance MC steps from T=8.00 to 0.08.
-  Emerald edges have exact Ollivier-Ricci curvature kappa_OR = 0. 3D positions come purely from shortest-path stress majorization.
+  Cobalt edges have exact Ollivier-Ricci curvature kappa_OR = 0. 3D positions come purely from shortest-path stress majorization.
 </p>
 <div class="controls">
   <button id="playBtn">Pause</button>
@@ -33,17 +33,17 @@
 </div>
 <div class="grid">
   <div class="card">
-    <h2 style="color:#fbbf24">q=1 AF Only Null (J=-2.4, g=0)</h2>
+    <h2 style="color:#C98A1E">q=1 AF Only Null (J=-2.4, g=0)</h2>
     <div id="m_af_q1_only_null" class="meta"></div>
     <canvas id="c_af_q1_only_null" width="360" height="300"></canvas>
   </div>
   <div class="card">
-    <h2 style="color:#38bdf8">Pure Deep Ricci (J=0, g=24)</h2>
+    <h2 style="color:#1B4D89">Pure Deep Ricci (J=0, g=24)</h2>
     <div id="m_pure_deep_ricci_flat" class="meta"></div>
     <canvas id="c_pure_deep_ricci_flat" width="360" height="300"></canvas>
   </div>
   <div class="card">
-    <h2 style="color:#34d399">q=1 AF + Deep Ricci (J=-2.4, g=24)</h2>
+    <h2 style="color:#1B4D89">q=1 AF + Deep Ricci (J=-2.4, g=24)</h2>
     <div id="m_af_q1_deep_ricci_flat" class="meta"></div>
     <canvas id="c_af_q1_deep_ricci_flat" width="360" height="300"></canvas>
   </div>
@@ -99,7 +99,7 @@ function drawArm(armKey) {
     ctx.beginPath();
     ctx.moveTo(pts[u][0], pts[u][1]);
     ctx.lineTo(pts[v][0], pts[v][1]);
-    ctx.strokeStyle = isFl ? "#34d399" : "#475569";
+    ctx.strokeStyle = isFl ? "#1B4D89" : "#475569";
     ctx.lineWidth = isFl ? 1.8 : 1.0;
     ctx.stroke();
   }
@@ -107,9 +107,9 @@ function drawArm(armKey) {
   for (const [, u] of order) {
     ctx.beginPath();
     ctx.arc(pts[u][0], pts[u][1], 4.2, 0, Math.PI * 2);
-    ctx.fillStyle = spins[u] > 0 ? "#38bdf8" : "#f472b6";
+    ctx.fillStyle = spins[u] > 0 ? "#1B4D89" : "#C83E2B";
     ctx.fill();
-    ctx.strokeStyle = "#0f172a";
+    ctx.strokeStyle = "#FAF7F0";
     ctx.lineWidth = 1;
     ctx.stroke();
   }

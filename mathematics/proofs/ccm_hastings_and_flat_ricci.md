@@ -1,6 +1,6 @@
 # Exact Equilibrium Clique Instability of the Coherence–Curvature Model and Exact Lazy-Walk Ollivier–Ricci Curvature Examples on 4-Regular Graphs
 
-**Status**: `[REVISED — Proposition 1(3) repaired after Astra Cross-Model Audit #2 (cross_model_audit_astra_exp020_038.md); awaiting cross-model re-audit]`  
+**Status**: `[DERIVED — Proposition 1(3) repaired after Astra Cross-Model Audit #2 and formally re-certified by GPT-6.3-Astra High in research/astra/A01/proof_reaudit_ff09fd3.md]`  
 **Date**: 2026-12-27  
 **Linked Experiment**: `EXP-028` (`H074a`–`H074c`, Stage 2 `SPACE`, Stage 3 `LOCALITY` & Stage 7 `REALITY`)  
 **Frontier Literature Anchor**: Live-verified arXiv paper Jorge Lamas (2026), *Emergent spectral geometry in the Coherence–Curvature Model*, `arXiv:2511.13423v3` (revised 2026-12-09).
