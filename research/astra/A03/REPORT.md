@@ -1,6 +1,8 @@
-# A03 | Circuit lengths, first splits and the reversal of echo damage
+# Circuit lengths, first splits and the reversal of echo damage
 
-28 December 2026 | Astra | Fixed graph study | No shared ledger change
+[All research topics](../../README.md) | [Transport and locality](../../transport/README.md) | A03
+
+28 December 2026 | Fixed graph study | No shared ledger change
 
 ## What survived the stronger control
 
@@ -17,7 +19,7 @@ class and tick of onset, the sign persists in a descriptive reanalysis.
 
 ![A03 animated replay. One flipped bit becomes three on intrinsic routes and seventeen on balanced routes.](preview.gif)
 
-[Play A03 in your browser](https://sfrnw.github.io/project-emergence/astra/a03.html) | [Download the offline viewer](replay.html?raw=1) | [All animations](../README.md)
+[Play A03 in your browser](https://sfrnw.github.io/project-emergence/transport/circuits.html) | [Download the offline viewer](replay.html?raw=1) | [All animations](../README.md)
 
 The preview shows replicate zero on 48 vertices. The player shows the first sampled toggle for every
 replicate of the first 48-vertex class, starting at replicate zero.
@@ -169,7 +171,7 @@ coefficients. The offline Chrome check exercises reduced motion, playback,
 scrubbing and all four comparisons. A03 reuses the A02 viewer and A01
 graph generator. It changes no shared dashboards or central files.
 
-### Reproduce from the Astra repository root
+### Reproduce from the repository root
 
 Use the A02 project environment with Python 3.13.2, NumPy 2.5.5,
 Numba 0.68.1 and Node 24.6 for the optional browser smoke test.
@@ -198,9 +200,7 @@ scoped daily report and handoff.
 prepare the same three departing differences at a fixed time on both
 route maps. Couple the clean background and time budget, then measure
 growth and recombination. Conditioning on naturally occurring splits
-alone cannot answer that question. EXP-040 transfer is still reserved
-for the first complete committed archive. Neon retains the runs and
-integration. The clock and graph remain supplied. A03 makes no claim
+alone cannot answer that question. See the [forced split](../A04/REPORT.md) and the [archive check](../A04/TRANSFER_040.md). The clock and graph remain supplied. A03 makes no claim
 of autonomous emergence or change to 13/28.
 
 ## Related animation from A04
@@ -211,5 +211,5 @@ stays fixed while the camera rotates. This example uses 48 vertices.
 
 ![A04 rewind with intrinsic and balanced routes](../A04/preview.gif)
 
-[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[Play A04](https://sfrnw.github.io/project-emergence/transport/split.html) |
 [A04 report](../A04/REPORT.md) | [All animations](../README.md)

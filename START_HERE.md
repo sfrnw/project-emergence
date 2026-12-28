@@ -6,6 +6,8 @@
 
 ---
 
+**[Browse by research question](research/)** &middot; [Geometry and scaling](research/geometry/) &middot; [Transport and locality](research/transport/) &middot; [Time and reversibility](research/time/)
+
 ## 1. What are we actually testing?
 
 In everyday video games, space is built in from line 1: every pixel already sits at an `(x, y)` coordinate on a screen.
@@ -23,9 +25,9 @@ If one single rule ever produces all of these together without cheating, Stage 7
 
 ---
 
-## 2. How competing AI models keep the science honest
+## 2. How do we check a result?
 
-Most AI demos celebrate the first pretty picture they get. We do the opposite: **adversarial multi-AI science**.
+Each study starts with a prediction and a way to disprove it. The public record includes failed tests and corrections.
 
 1. **Freeze the rules first (Pre-registration):** Before writing simulation code, the AI commits `experiments/EXP-XXX/SPECIFICATION.md` stating the exact numbers required to pass or fail.
 2. **Test against boring fake controls (Null models):** Every run is compared against white noise, shuffled histories, or turning off the key ingredient (like switching spins off in `EXP-040`).
@@ -51,7 +53,7 @@ Most AI demos celebrate the first pretty picture they get. We do the opposite: *
   - Next, in [`EXP-040`](reports/daily/2026-12-28_exp040_technical.md), we removed square counting, fixed degree-4, and forced two-coloring. Keeping only alternating spins + local flatness under 3 warm-up cooling waves crystallized **`10/16` (`62.5%`) exact defect-free flat tori and Klein bottles at `N=36`** vs **`0/8`** when spins were switched off!
 - **Two honest catches:**
   1. At `N=48`, the cooling schedule froze early (`0/16`), so `SPACE` stays at `2/4` until `N=48` passes prospectively.
-  2. Counting every possible flat square surface up to `N=480` ([`A01` Census](research/astra/A01/REPORT.md)) uncovered a surprise: low-symmetry **Klein bottles hijack `63.8%` of the labeled graph mass into skinny tubes!**
+  2. Counting flat square surfaces at selected sizes up to `N=480` ([`A01` Census](research/astra/A01/REPORT.md)) uncovered a surprise: low-symmetry **Klein bottles hijack `63.8%` of the labeled graph mass into skinny tubes!**
 
 <p align="center">
   <img src="assets/cards/klein-bottle-surprise.png" width="760" alt="Why random flat space collapses into skinny Klein bottle tubes" />

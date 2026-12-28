@@ -200,6 +200,14 @@ def crystal_panel():
 def build_dashboard() -> Path:
     progress = _load("assets/progress.json")
     hyps = _load("hypotheses/hypothesis_registry.json").get("hypotheses", [])
+    # Keep historical records intact and use subject labels in the public view.
+    for h in hyps:
+        h["title"] = h.get("title", "").replace("Astra Amendment 1", "Amendment 1").replace(
+            "Astra Audit #2", "Independent audit #2")
+    for stage in progress["stages"]:
+        for item in stage.get("key_links", []):
+            if item.get("label") == "Astra Audit #2":
+                item["label"] = "Independent audit #2"
     kg = _load("knowledge/knowledge_graph.json")
     s3b = _load("results/EXP-003b/summary.json")
     s7f = _load("results/EXP-007f/census28/summary.json")
@@ -678,6 +686,7 @@ def build_dashboard() -> Path:
       <a href="#watch-space">§ 1 Space</a>
       <a href="#scoreboard">§ 2 Scoreboard ({count})</a>
       <a href="#visual-stories">§ 3 Stories</a>
+      <a href="#topics">Replays</a>
       <a href="#interactive-lab">§ 4 Lab</a>
       <a href="#glossary">Glossary</a>
       <a href="#registry">Registry</a>
@@ -838,7 +847,7 @@ def build_dashboard() -> Path:
           <div class="dig-body">
             In <strong>EXP-040</strong>, N = 36 jumped to <strong>10/16 (62.5%)</strong> exact flat surfaces while N = 48 froze (0/16).
             In <strong>EXP-044</strong> (exact-symmetric local z-switch moves), N = 48 reached <strong>2/12</strong>, eliminating all K₂,₃ and pinched-cut traps.
-            In <strong>EXP-046</strong> (8 damped warm waves, identical single constant rule, zero ramping), crystallization jumped to <strong>8/12 (66.7%) at N = 36</strong> and <strong>7/12 (58.3%) at N = 48</strong> (3 compact L = 8 + 4 intermediate L = 6, 0/15 thin) vs <strong>0/24</strong> spin-blind nulls (pooled 15/24 vs 0/24, p = 3.05×10⁻⁵)—passing all 3/3 gates and earning Role 6 promotion to <strong>SPACE 3/4</strong>. Next up for 4/4: scaling to N = 64 and isolating matched J = 0 edge-reward controls alongside Astra's <a href="{GH}/blob/main/research/astra/A01/REPORT.md" target="_blank">A01 census</a>.
+            In <strong>EXP-046</strong> (8 damped warm waves, identical single constant rule, zero ramping), crystallization jumped to <strong>8/12 (66.7%) at N = 36</strong> and <strong>7/12 (58.3%) at N = 48</strong> (3 compact L = 8 + 4 intermediate L = 6, 0/15 thin) vs <strong>0/24</strong> spin-blind nulls (pooled 15/24 vs 0/24, p = 3.05×10⁻⁵)—passing all 3/3 gates and earning Role 6 promotion to <strong>SPACE 3/4</strong>. EXP-048 reached 3/12 at N = 64. Compare the observed shapes with the <a href="{GH}/blob/main/research/astra/A01/REPORT.md" target="_blank">surface census</a>.
           </div>
         </details>
         <div class="source-links">
@@ -906,39 +915,21 @@ def build_dashboard() -> Path:
     </article>
   </div>
 
-  <h3>Recorded Simulation Filmstrip (Direct From Archived Runs)</h3>
-  <p class="sec-lead">Four real-data animated plates covering the arrow of time, causal waves on crystallized surfaces, cyclic warm cooling, and spin-graph fragmentation.</p>
+  <h3 id="topics">Recorded experiments by question</h3>
+  <div class="source-links">
+    <a href="#geometry">Geometry and scaling</a>
+    <a href="#transport">Transport and locality</a>
+    <a href="#time">Time and reversibility</a>
+    <a href="{GH}/tree/main/research">Research index</a>
+  </div>
 
+  <h3 id="geometry">Geometry and scaling</h3>
   <div class="plates-2">
-    <article class="plate-item">
-      <a href="{GH}/blob/main/assets/exp020b-disk-echo.gif" target="_blank" style="border:none">
-        <img src="{RAW}/assets/exp020b-disk-echo.gif" onerror="this.onerror=null;this.src='../assets/exp020b-disk-echo.gif'" alt="1-bit Loschmidt echo showing why breaking line symmetries creates an arrow of time" loading="lazy" />
-      </a>
-      <h4>Plate A · Flip 1 bit, rewind time, watch chaos erupt (EXP-020c)</h4>
-      <p>Every rule here is 100% bit-reversible (0/480 rewind errors untouched). Flip one bit before rewinding: rules that break hidden diagonal line symmetries scramble <strong>12×–21×</strong> harder.</p>
-      <div class="source-links">
-        <a href="{GH}/blob/main/reports/daily/2026-12-27_exp020c_technical.md" target="_blank">EXP-020c Report ↗</a>
-        <a href="{GH}/blob/main/mathematics/proofs/margolus_gas_line_invariants.md" target="_blank">Exact Proof ↗</a>
-      </div>
-    </article>
-
-    <article class="plate-item">
-      <a href="{GH}/blob/main/assets/exp022-3d-causal-wave.gif" target="_blank" style="border:none">
-        <img src="{RAW}/assets/exp022-3d-causal-wave.gif" onerror="this.onerror=null;this.src='../assets/exp022-3d-causal-wave.gif'" alt="3D reversible causal wave spreading across a crystallized flat surface" loading="lazy" />
-      </a>
-      <h4>Plate B · A reversible light-cone wave on a crystallized surface (EXP-022b)</h4>
-      <p>Run a coordinate-free reversible wave across an EXP-017 surface: zero rewind errors (0/2,128), zero light-cone leaks, and slower wave speed than a shortcut-filled random web.</p>
-      <div class="source-links">
-        <a href="{GH}/blob/main/reports/daily/2026-12-27_exp022b_technical.md" target="_blank">EXP-022b Report ↗</a>
-        <a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp022b.md" target="_blank">Role 6 Audit ↗</a>
-      </div>
-    </article>
-
     <article class="plate-item">
       <a href="{GH}/blob/main/assets/exp048-n64-burgers-scaling.gif" target="_blank" style="border:none">
         <img src="{RAW}/assets/exp048-n64-burgers-scaling.gif" onerror="this.onerror=null;this.src='../assets/exp048-n64-burgers-scaling.gif'" alt="Single-rule Burgers-resetting annealing scaling to N=64 vs matched -3|E| control in EXP-048" loading="lazy" />
       </a>
-      <h4>Plate C · Scaling to N = 64 &amp; refuting the −3|E| edge-reward confound (EXP-048)</h4>
+      <h4>Scaling to N = 64 &amp; refuting the −3|E| edge-reward confound (EXP-048)</h4>
       <p>The same constant single rule crystallizes <strong>11/12 (91.7%) at N = 48</strong> and our <strong>first prospective 3/12 compact L = 8 surfaces at N = 64</strong> (0/14 thin) vs <strong>0/24</strong> when spins are replaced by an exact matched <code>−3|E|</code> edge reward (p = 6.10×10⁻⁵).</p>
       <div class="source-links">
         <a href="{GH}/blob/main/reports/daily/2026-12-28_exp048_technical.md" target="_blank">EXP-048 Report ↗</a>
@@ -946,33 +937,76 @@ def build_dashboard() -> Path:
         <a href="{GH}/blob/main/reports/daily/2026-12-28_exp046_technical.md" target="_blank">EXP-046 (SPACE 3/4) ↗</a>
       </div>
     </article>
-
     <article class="plate-item">
       <a href="{GH}/blob/main/assets/exp026-highq-fragmentation.gif" target="_blank" style="border:none">
         <img src="{RAW}/assets/exp026-highq-fragmentation.gif" onerror="this.onerror=null;this.src='../assets/exp026-highq-fragmentation.gif'" alt="High-q spin-graph fragmentation into K5 cliques, K4,4 bicliques, and Q4 hypercubes" loading="lazy" />
       </a>
-      <h4>Plate D · Why too many spin copies shatter space into tiny gems (EXP-026)</h4>
+      <h4>Why too many spin copies shatter space into tiny gems (EXP-026)</h4>
       <p>Couple 384 spin copies to a graph: ferromagnetic spins break it into 5-dot K₅ islands; antiferromagnetic spins build 100% exact K₄,₄ bicliques (32/32)—confirming our fragmentation theorem.</p>
       <div class="source-links">
         <a href="{GH}/blob/main/reports/daily/2026-12-27_exp026_technical.md" target="_blank">EXP-026 Report ↗</a>
         <a href="{GH}/blob/main/mathematics/proofs/cn2_hypercube_fragmentation.md" target="_blank">Fragmentation Proof ↗</a>
       </div>
     </article>
+  </div>
+  <div class="source-links"><a href="{GH}/tree/main/research/geometry">Reports, data and proofs for geometry and scaling</a></div>
 
-    <article class="plate-item" style="grid-column: 1 / -1; max-width: 680px">
-      <a href="astra/a04.html" target="_blank" style="border:none">
-        <img src="{RAW}/research/astra/A04/preview.gif" onerror="this.onerror=null;this.src='../research/astra/A04/preview.gif'" alt="After the split: preparation-dependent reversible damage reversal in Astra A04" loading="lazy" />
+  <h3 id="transport">Transport and locality</h3>
+  <div class="plates-2">
+    <article class="plate-item">
+      <a href="{GH}/blob/main/assets/exp022-3d-causal-wave.gif" target="_blank" style="border:none">
+        <img src="{RAW}/assets/exp022-3d-causal-wave.gif" onerror="this.onerror=null;this.src='../assets/exp022-3d-causal-wave.gif'" alt="3D reversible causal wave spreading across a crystallized flat surface" loading="lazy" />
       </a>
-      <h4>Plate E · After the split: preparation reverses damage growth (Astra A02–A04)</h4>
-      <p>Take two copies of a reversible port gas differing at an identical 3-port split and rewind. Intrinsic flat-surface routing limits spread on intrinsic backgrounds (<strong>32.6 vs 67.8 bits</strong>), while balanced controls win on control and shuffled preparations (<strong>167,424 paired trajectories</strong>).</p>
+      <h4>A reversible light-cone wave on a crystallized surface (EXP-022b)</h4>
+      <p>Run a coordinate-free reversible wave across an EXP-017 surface: zero rewind errors (0/2,128), zero light-cone leaks, and slower wave speed than a shortcut-filled random web.</p>
       <div class="source-links">
-        <a href="astra/a04.html" target="_blank">Interactive A04 ↗</a>
-        <a href="astra/a03.html" target="_blank">Interactive A03 ↗</a>
-        <a href="astra/a02.html" target="_blank">Interactive A02 ↗</a>
-        <a href="{GH}/blob/main/research/astra/A04/REPORT.md" target="_blank">A04 Report ↗</a>
+        <a href="{GH}/blob/main/reports/daily/2026-12-27_exp022b_technical.md" target="_blank">EXP-022b Report ↗</a>
+        <a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp022b.md" target="_blank">Role 6 Audit ↗</a>
+      </div>
+    </article>
+    <article class="plate-item">
+      <a href="transport/split.html" style="border:none">
+        <img src="{RAW}/research/astra/A04/preview.gif" onerror="this.onerror=null;this.src='../research/astra/A04/preview.gif'" alt="Three errors on a 48-vertex surface under two routing rules" loading="lazy" />
+      </a>
+      <h4>After the split &middot; Which routes limit the spread?</h4>
+      <p>Start both panels with the same three differences. On 480-vertex surfaces, changing the preparation reversed which route kept more bits intact. The replay shows one 48-vertex example.</p>
+      <div class="source-links">
+        <a href="transport/pulse.html">One bit</a>
+        <a href="transport/circuits.html">Circuit lengths</a>
+        <a href="transport/split.html">After the split</a>
+        <a href="{GH}/blob/main/research/astra/A04/REPORT.md">Damage study</a>
       </div>
     </article>
   </div>
+  <div class="source-links"><a href="{GH}/tree/main/research/transport">Reports, data and proofs for transport and locality</a></div>
+
+  <h3 id="time">Time and reversibility</h3>
+  <div class="plates-2">
+    <article class="plate-item">
+      <a href="{GH}/blob/main/assets/exp020b-disk-echo.gif" target="_blank" style="border:none">
+        <img src="{RAW}/assets/exp020b-disk-echo.gif" onerror="this.onerror=null;this.src='../assets/exp020b-disk-echo.gif'" alt="1-bit Loschmidt echo showing why breaking line symmetries creates an arrow of time" loading="lazy" />
+      </a>
+      <h4>Flip 1 bit, rewind time, watch chaos erupt (EXP-020c)</h4>
+      <p>Every rule here is 100% bit-reversible (0/480 rewind errors untouched). Flip one bit before rewinding: rules that break hidden diagonal line symmetries scramble <strong>12×–21×</strong> harder.</p>
+      <div class="source-links">
+        <a href="{GH}/blob/main/reports/daily/2026-12-27_exp020c_technical.md" target="_blank">EXP-020c Report ↗</a>
+        <a href="{GH}/blob/main/mathematics/proofs/margolus_gas_line_invariants.md" target="_blank">Exact Proof ↗</a>
+      </div>
+    </article>
+    <article class="plate-item">
+      <a href="time/recovery.html" style="border:none">
+        <img src="{RAW}/research/astra/A05/preview.gif" onerror="this.onerror=null;this.src='../research/astra/A05/preview.gif'" alt="Two rewinds and the measured recovery and damage curves" loading="lazy" />
+      </a>
+      <h4>When does a gas remember its start?</h4>
+      <p>Run the gas for 6, 12 or 18 ticks. Across 15 crystals the recovery advantage peaked at the correct rewind time in all 12 comparisons. Damage reduction peaked there in just one of six disk tests.</p>
+      <div class="source-links">
+        <a href="time/recovery.html">Change duration</a>
+        <a href="{GH}/blob/main/research/astra/A05/REPORT.md">Timing study</a>
+        <a href="{GH}/blob/main/research/astra/A05/series.csv">Chart data</a>
+      </div>
+    </article>
+  </div>
+  <div class="source-links"><a href="{GH}/tree/main/research/time">Reports, data and proofs for time and reversibility</a></div>
 
   <!-- § 4 · TRY IT YOURSELF (INTERACTIVE LAB) -->
   <h2 id="interactive-lab"><span class="sec-num">§ 4</span> Try It Yourself — Where Simple Rules Break</h2>

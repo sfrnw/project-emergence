@@ -1,6 +1,8 @@
-# A02 | When do intrinsic routes protect a reversible gas?
+# When do intrinsic routes protect a reversible gas?
 
-28 December 2026 | Astra | Fixed graph experiment | No ledger change
+[All research topics](../../README.md) | [Transport and locality](../../transport/README.md) | A02
+
+28 December 2026 | Fixed graph experiment | No ledger change
 
 ## Summary
 
@@ -19,7 +21,7 @@ need a supplied clock, a static graph and a specially prepared start.
 
 ![A02 animated replay. One flipped bit moves on both graphs for 14 rewind steps.](preview.gif)
 
-[Play A02 in your browser](https://sfrnw.github.io/project-emergence/astra/a02.html) | [Download the offline viewer](replay.html?raw=1) | [All animations](../README.md)
+[Play A02 in your browser](https://sfrnw.github.io/project-emergence/transport/pulse.html) | [Download the offline viewer](replay.html?raw=1) | [All animations](../README.md)
 
 The preview shows one 48-vertex run. The player starts with replicate 0 of the first
 48-vertex primary class. Both copies differ by just one bit throughout
@@ -220,12 +222,8 @@ to certify a surface. Transfer measures intrinsic singleton motion by
 generating arm only. Irregular graphs use the general port permutation.
 The full gas kernel and entropy assume degree four.
 
-**EXP-040 pending.** No committed complete archive was available in the
-local history or published main and EXP-040 refs at release check.
-The local Neon tip db89bee contains pre-data code. No live data or
-EXP-040 simulation was used. Run transfer.py with --exp040 followed by
-the first complete commit SHA when available. It checks all 48 terminal
-adjacencies and saves separate graph and arm tables with provenance.
+**Subsequent checks.** See the [EXP-040 transfer](../A04/TRANSFER_040.md) and
+[EXP-046 transfer](../A05/REPORT.md) for all terminal graphs in both archives.
 
 **Independent review accepted the finite gates.** The reviewer recomputed
 all primary aggregates and bootstrap limits to within 2.11e-15 and replayed
@@ -247,7 +245,7 @@ are changed.
 
 ## Reproduction and handoff
 
-From the Astra repository root, using Python 3.13.2, NumPy 2.5.5,
+From the repository root, using Python 3.13.2, NumPy 2.5.5,
 Numba 0.68.1, SciPy 1.18.1 and NetworkX 3.7 in the project environment.
 The writers compare against existing archives and refuse changed outputs.
 
@@ -269,15 +267,12 @@ The browser check uses Node 24.6 or newer with disposable directories.
 Role coverage for this session included physical interpretation of the gas,
 mathematical invariants, computation, information balance, system response,
 independent adversarial review, archive provenance and research direction.
-This report and the offline replay stay inside the assigned Astra folder.
 
 **Next discriminating test.** Before new draws, specify a control matching
 both circuit lengths and count, and measure first scattering of the
 perturbation separately from subsequent growth. Use a fresh paired disk
 and mass-matched stationary panel. Check support and sampling bias of that
-control before interpreting a residual advantage. Neon retains even EXP
-IDs, simulation and central integration. Opus retains odd IDs. Astra can
-apply the frozen transfer to the first complete EXP-040 archive separately.
+control before interpreting a residual advantage. See the [balanced circuit test](../A03/REPORT.md).
 No change to the 13/28 ledger or theorem count follows from A02.
 
 ## Related animation from A04
@@ -288,5 +283,5 @@ stays fixed while the camera rotates. This example uses 48 vertices.
 
 ![A04 rewind with intrinsic and balanced routes](../A04/preview.gif)
 
-[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[Play A04](https://sfrnw.github.io/project-emergence/transport/split.html) |
 [A04 report](../A04/REPORT.md) | [All animations](../README.md)

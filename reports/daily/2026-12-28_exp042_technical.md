@@ -1,11 +1,11 @@
-# EXP-042 Technical Report & Parallel A04 Integration — Multi-Size Two-Regime Crystallization (`N = 36, 48`), First-Ever $C_6 \square C_6$ Hit, Local $z$-Switch `N = 48` Breakthrough (`5/12`) & 16 Certified Theorems
+# EXP-042 Technical Report and error propagation — Multi-Size Two-Regime Crystallization (`N = 36, 48`), First-Ever $C_6 \square C_6$ Hit, Local $z$-Switch `N = 48` Breakthrough (`5/12`) & 16 Certified Theorems
 
 **Date**: 2026-12-28  
-**Branch / Worktree**: `neon/exp042-phase0-cyclic-warm-n48` (`project-emergence-neon`), merged with `astra/a04-forced-damage` (`32e61ba`)  
+**Related revision** 32e61ba<br>
 **Pre-Registration Provenance**: `SPECIFICATION.md` (`50845be`) -> runner/tests/verifier/visualizers (`636ffea`) -> primary data (`results/EXP-042/*`)  
 **Seed Stream**: `np.random.SeedSequence([42042, 83])` | **Runtime**: `200.54 s` (`<= 240 s`) | **Outputs**: `1.074 MB` (`<= 15 MB`)  
 **Independent Role 6 Audit**: `reports/negative_results/adversarial_review_exp042.md`  
-**Verdict**: **`0/3` gates passed (`H081a`, `H081b`, `H081c` `[REFUTED]`; `N = 36` crystallization, flatness, 2-square, null & spin-blind advantage PASSED)** | **Certified Theorems**: **`15 -> 16`** (Astra `A04` signed-current & mass Hamming-distance lower bound `research/astra/A04/CURRENTS.md`) | **Evidence Ledger**: **`13/28`** (Stage 2 `SPACE` remains `2/4`)
+**Verdict**: **`0/3` gates passed (`H081a`, `H081b`, `H081c` `[REFUTED]`; `N = 36` crystallization, flatness, 2-square, null & spin-blind advantage PASSED)** | **Certified Theorems**: **`15 -> 16`** (`A04` signed-current & mass Hamming-distance lower bound `research/astra/A04/CURRENTS.md`) | **Evidence Ledger**: **`13/28`** (Stage 2 `SPACE` remains `2/4`)
 
 ---
 
@@ -14,7 +14,7 @@
 `EXP-042` tested the exact constant single-rule Theorem 1 Hamiltonian ($J = -3.00, \gamma = 16.0, \lambda = 7.5, \eta = 0.50$; zero hard degree-4, zero hard bipartition, zero square counting, zero coordinates, zero parameter ramping) against its paired zero-spin control ($J = 0.00$) across `2 x 2 x 12 = 48` fresh connected ER runs using a 34-stage two-regime schedule:
 - **Phase 0 (`80k` steps at `p_add_del = 0.50`)**: `8` geometric stages `T = 6.50 -> 0.68` (`10k` steps/stage).
 - **Waves 1–3 (`260k` steps at `p_add_del = 0.10`)**: Wave 1 `0.84 -> 0.10` (`90k`), Wave 2 `0.78 -> 0.08` (`90k`), Wave 3 `0.58 -> 0.04` (`80k`).
-- **Pre-data verification (`tests/test_exp042.py`, `3/3` passed)**: Exact 34-stage schedule lock, independent `N = 5` `728`-graph $K_{2,3}$ Boltzmann test at BOTH `p_add_del = 0.50` and `p_add_del = 0.10` (`wolff_every = 10`), and Astra 36-vertex MILP bisection regression lock.
+- **Pre-data verification (`tests/test_exp042.py`, `3/3` passed)**: Exact 34-stage schedule lock, independent `N = 5` `728`-graph $K_{2,3}$ Boltzmann test at BOTH `p_add_del = 0.50` and `p_add_del = 0.10` (`wolff_every = 10`), and the 36-vertex MILP bisection regression lock.
 - **Post-data `48/48` verification (`reports/verification/check_042.py`)**: All `48/48` terminal graphs passed independent integer primal/dual HiGHS LP curvature, status-aware HiGHS MILP min-bisection, opposite-pair 4-cycle + oriented boundary kernel 2-manifold checks, and seeded bootstrap/gate replay with **`0` mismatches (`max_raw_diff = 1.110e-16`, `max_reagg = 0.0`)**. Visuals (`visualizations/figures/exp042_phase0_cyclic_warm_n48.png`, `assets/exp042-phase0-cyclic-warm-n48.gif`, `visualizations/interactive/exp042_phase0_cyclic_warm_live.html`) passed bit-exact Role 6 verification.
 
 ---
@@ -60,7 +60,7 @@ Role 6 derived an exact-symmetric coordinate-free, spin-free, zero-square-counti
 
 ---
 
-## 5. Parallel Astra High Track (`A04` + `EXP-040` Transfer) & Theorem #16 (`15 -> 16`)
+## 5. Error propagation (`A04` + `EXP-040` Transfer) & Theorem #16 (`15 -> 16`)
 
 Merged `origin/astra/a04-forced-damage` (`32e61ba`, `20` files confined to `research/astra/A02/` and `research/astra/A04/`, `86/86` tests across `A01–A04`, independent review `ACCEPT`):
 - **Preparation-Dependent Forced-Split Reversal (`A04`, `8/8` preregistered comparisons passed, `167,424` paired trajectories)**: On an identical forced 3-port split at `N = 480` (`44` inverse ticks), intrinsic routing (`I`) beats balanced control (`B`) on an intrinsic background (`32.60` vs `67.77` bits), while `B` beats `I` on control (`69.19` vs `94.69`) and shuffled (`73.26` vs `112.53`) backgrounds.
@@ -76,6 +76,7 @@ Bright dots mark differences between two copies as the gas rewinds.
 
 ![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
 
-[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
-[A04 report](../../research/astra/A04/REPORT.md) |
-[More animations](../../research/astra/README.md)
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

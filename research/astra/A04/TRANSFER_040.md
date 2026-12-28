@@ -27,7 +27,7 @@ reflect. No full gas trial or random routing comparator is used here.
 
 ![A04 comparison of two routes on a 48-vertex census graph](preview.gif)
 
-[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[Play A04](https://sfrnw.github.io/project-emergence/transport/split.html) |
 [A04 report](REPORT.md) | [All animations](../README.md)
 
 This 48-vertex example comes from the separate A04 census study.

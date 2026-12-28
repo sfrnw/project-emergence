@@ -1,7 +1,6 @@
 # EXP-038 Technical Report — Gentle 2-Hop Congestion (`eta = 0.5`) SA-Wolff Crystallization, 13th Certified Theorem & Kinetic Saddle-Window Diagnosis
 
 **Date**: 2026-12-27  
-**Branch / Worktree**: `neon/exp038-gentle-cn2-crystallization` (`project-emergence-neon`)  
 **Pre-Registration Commit**: `73a9fce` (`experiments/EXP-038/SPECIFICATION.md`)  
 **Code Commit Before Data**: `2092510` (`run_exp038.py`, `test_exp038.py`, `check_038.py`, `visualize_exp038.py`, `render_exp038_movie.py`)  
 **Seed Stream**: `np.random.SeedSequence([38038, 73])` | **Runtime**: `152.25 s` (`<= 240 s`) | **Outputs**: `0.141 MB` (`<= 15 MB`)  
@@ -68,6 +67,7 @@ Bright dots mark differences between two copies as the gas rewinds.
 
 ![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
 
-[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
-[A04 report](../../research/astra/A04/REPORT.md) |
-[More animations](../../research/astra/README.md)
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

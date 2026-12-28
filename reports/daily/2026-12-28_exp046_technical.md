@@ -1,7 +1,6 @@
 # EXP-046 Technical Report — Stage 2 `SPACE: 2/4 -> 3/4` (`13/28 -> 14/28`): `3/3` Gates Passed with `8/12` (`N=36`) & `7/12` (`N=48`) Exact Single-Rule Closed Flat 2D Manifolds (`0/24` Null, `0/15` Thin)
 
 **Date**: 2026-12-28  
-**Branch / Worktree**: `neon/exp046-8wave-local-zswitch-crystallization` (`project-emergence-neon`)  
 **Pre-Registration Provenance**: `SPECIFICATION.md` (`1bff09f`) -> runner/tests/verifier/visualizers (`3560b94`) -> primary data & visuals (`1262385`)  
 **Seed Stream**: `np.random.SeedSequence([46046, 97])` | **Runtime**: `212.81 s` (`<= 240 s`) | **Outputs**: `1.074 MB` (`<= 15 MB`)  
 **Independent Role 6 Audit**: `reports/negative_results/adversarial_review_exp046.md`  
@@ -15,7 +14,7 @@
 `EXP-046` evaluated the exact constant Theorem 1 coordinate-free Hamiltonian ($J = -3.00, \gamma = 10.0, \lambda = 7.5, \eta = 2.00$; zero hard degree-4, zero hard bipartition, zero square counting, zero coordinates, zero parameter ramping) against its paired zero-spin control ($J = 0.00$) across `2 x 2 x 12 = 48` fresh connected ER runs:
 - **Phase 0 (`70k` steps, `7 x 10k`, `(0.50, 0.35, 0.15)`)**: `[4.50, 2.00, 1.25, 1.00, 0.84, 0.70, 0.56]`.
 - **Waves 1–8 (`448k` steps, `8 x 7 x 8k`, `(0.01, 0.94, 0.05)`)**: `W1 [0.70..0.12]` down to `W8 [0.44..0.04]` using exact-Hastings add/del + exact-symmetric coordinate-free local $z$-bridged 2-edge switch ($Q(G \to G') \equiv Q(G' \to G)$ identically) + symmetric global 2-edge switch (`spin_picks = 4`, `wolff_every = 10`).
-- **Pre-data verification (`tests/test_exp046.py`, `3/3` passed)**: Exact 63-stage lock, independent `N = 5` `728`-graph $K_{2,3}$ Boltzmann test at BOTH `(0.50, 0.35, 0.15)` AND `(0.01, 0.94, 0.05)` (`wolff_every = 10`), and Astra 36-vertex MILP bisection regression lock.
+- **Pre-data verification (`tests/test_exp046.py`, `3/3` passed)**: Exact 63-stage lock, independent `N = 5` `728`-graph $K_{2,3}$ Boltzmann test at BOTH `(0.50, 0.35, 0.15)` AND `(0.01, 0.94, 0.05)` (`wolff_every = 10`), and the 36-vertex MILP bisection regression lock.
 - **Post-data `48/48` verification (`reports/verification/check_046.py`)**: All `48/48` terminal graphs independently verified for integer primal/dual HiGHS LP curvature, status-aware HiGHS MILP min-bisection, opposite-pair 4-cycle + oriented boundary kernel 2-manifold topology, and gate replay with **`0` mismatches (`max_raw_diff = 0.000e+00`, `max_reagg = 0.000e+00`)**.
 - **Bit-exact from-scratch replay**: Role 6 re-ran archived `N = 48` compact crystals `s5` (`torus-48-7-1`) and `s6` (`diagonal-8-6-0`) from `SeedSequence([46046, 97])` and matched terminal `(A, S)` bit-for-bit (`eq_A=True, eq_S=True`). Visuals (`visualizations/figures/exp046_8wave_local_zswitch.png`, `assets/exp046-8wave-local-zswitch.gif`, `visualizations/interactive/exp046_8wave_local_zswitch_live.html`) passed bit-exact verification.
 
@@ -64,6 +63,7 @@ Bright dots mark differences between two copies as the gas rewinds.
 
 ![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
 
-[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
-[A04 report](../../research/astra/A04/REPORT.md) |
-[More animations](../../research/astra/README.md)
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

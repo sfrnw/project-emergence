@@ -8,14 +8,19 @@ import {setTimeout as delay} from "node:timers/promises";
 import {mkdtempDisposableSync, writeFileSync, readFileSync, mkdirSync} from "node:fs";
 
 const home = new URL("./", import.meta.url);
-const pages = new URL("../../docs/astra/", home);
+const pages = new URL("../../docs/transport/", home);
+const legacy = new URL("../../docs/astra/", home);
+mkdirSync(legacy, {recursive:true});
+const files = {A02:"pulse.html", A03:"circuits.html", A04:"split.html"};
+const names = {A02:"One bit", A03:"Circuit lengths", A04:"After the split"};
 const ids = ["A02","A03","A04"];
 const repo = "https://github.com/sfrnw/project-emergence/blob/main/research/astra/";
 mkdirSync(pages, {recursive:true});
 for (const id of ids) {
   const src = readFileSync(new URL(id+"/replay.html",home),"utf8").replaceAll("\r\n","\n");
-  const links = ids.map(x=>x===id ? '<b aria-current="page">'+x+'</b>' :
-    '<a href="'+x.toLowerCase()+'.html">'+x+'</a>').join(" &nbsp; ");
+  const links = ids.map(x=>x===id ? '<b aria-current="page">'+names[x]+'</b>' :
+    '<a href="'+files[x]+'">'+names[x]+'</a>').join(" &nbsp; ")+
+    ' &nbsp; <a href="../time/recovery.html">Time and reversibility</a>';
   const nav = '<nav aria-label="Replay library" style="margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid #1C1A17;color:#6E685C;font:13px system-ui,sans-serif">'+
     '<a href="../" style="font-family:Georgia,serif;font-style:italic;font-weight:700;color:#1C1A17;text-decoration:none">Project <span style="color:#C83E2B;font-style:normal">Emergence</span></a> &nbsp; / &nbsp; '+links+
     ' &nbsp; / &nbsp; <a href="'+repo+id+'/REPORT.md">Read report</a></nav>';
@@ -37,7 +42,12 @@ nav b{color:#C83E2B}
 }
 </style>`);
   assert(page.includes(nav));
-  writeFileSync(new URL(id.toLowerCase()+".html",pages), page);
+  writeFileSync(new URL(files[id],pages), page);
+  const target = "../transport/"+files[id];
+  writeFileSync(new URL(id.toLowerCase()+".html",legacy),
+    '<!doctype html><html lang="en"><meta charset="utf-8"><title>'+names[id]+'</title>\n'+
+    '<meta http-equiv="refresh" content="0;url='+target+'">\n'+
+    '<a href="'+target+'">'+names[id]+'</a></html>\n');
 }
 if (!process.argv[2]) process.exit(0);
 
@@ -123,10 +133,10 @@ try{
     const {targetId}=await send("Target.createTarget",{url:"about:blank"});
     sessionId=(await send("Target.attachToTarget",{targetId,flatten:true})).sessionId;
     await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
-    await send("Page.navigate",{url:new URL(id.toLowerCase()+".html",pages).href});
+    await send("Page.navigate",{url:new URL(files[id],pages).href});
     for(let i=0;i<80&&!await run("typeof paint==='function'");i++)await delay(100);
     assert(await run("!playing && pick.selectedIndex===0 && mode.selectedIndex===0"));
-    assert.equal(await run("document.querySelector('[aria-current]').textContent"),id);
+    assert.equal(await run("document.querySelector('[aria-current]').textContent"),names[id]);
     const frames=[];
     for(let k=0;k<45;k++){
       const {counts,png}=await run("("+capture.toString()+")('"+id+"',"+k+")");

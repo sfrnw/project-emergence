@@ -1,7 +1,6 @@
 # EXP-036 Technical Report — Single-Rule 2-Hop Congestion + Exact LP Ricci-Flat Crystallization & 12th Certified Theorem
 
 **Date**: 2026-12-27  
-**Branch / Worktree**: `neon/exp036-cn2-ricci-crystallization` (`project-emergence-neon`)  
 **Pre-Registration Commit**: `820d52f` (`experiments/EXP-036/SPECIFICATION.md`, `mathematics/proofs/cn2_ricci_flat_surface_theorem.md`)  
 **Code Commit Before Data**: `a6b712a` (`run_exp036.py`, `test_exp036.py`, `check_036.py`, `visualize_exp036.py`, `render_exp036_movie.py`)  
 **Seed Stream**: `np.random.SeedSequence([36036, 71])` | **Runtime**: `149.29 s` (`<= 240 s`) | **Outputs**: `0.175 MB` (`<= 15 MB`)  
@@ -73,6 +72,7 @@ Bright dots mark differences between two copies as the gas rewinds.
 
 ![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
 
-[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
-[A04 report](../../research/astra/A04/REPORT.md) |
-[More animations](../../research/astra/README.md)
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

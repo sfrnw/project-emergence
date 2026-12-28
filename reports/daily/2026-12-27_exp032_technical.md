@@ -1,7 +1,6 @@
 # EXP-032 Technical Report — Single-Copy ($q=1$) AF Spin + 6x Deep-Annealed Exact LP Ollivier–Ricci Flatness
 
 **Date**: 2026-12-27  
-**Branch / Worktree**: `neon/exp032-q1-deep-ricci-flat` (`project-emergence-neon`)  
 **Pre-Registration Commit**: `ed9026b` (`experiments/EXP-032/SPECIFICATION.md`)  
 **Code Commit Before Data**: `dabfbc5` (`run_exp032.py`, `test_exp032.py`, `check_032.py`, `visualize_exp032.py`, `render_exp032_movie.py`)  
 **Seed Stream**: `np.random.SeedSequence([32032, 61])` | **Runtime**: `53.60 s` (`<= 240 s`) | **Outputs**: `0.162 MB` (`<= 15 MB`)  
@@ -67,6 +66,7 @@ Bright dots mark differences between two copies as the gas rewinds.
 
 ![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
 
-[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
-[A04 report](../../research/astra/A04/REPORT.md) |
-[More animations](../../research/astra/README.md)
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

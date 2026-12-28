@@ -1,7 +1,6 @@
 # EXP-034 Technical Report — Parallel Tempering + Exact AF Wolff Cluster Flips on Single-Rule Spin–Ricci Flatness
 
 **Date**: 2026-12-27  
-**Branch / Worktree**: `neon/exp034-pt-wolff-ricci-flat` (`project-emergence-neon`)  
 **Pre-Registration Commit**: `debbe6e` (`experiments/EXP-034/SPECIFICATION.md`, `mathematics/proofs/ricci_flat_quantization_and_k23_nonmanifolds.md`)  
 **Code Commit Before Data**: `c027957` (`run_exp034.py`, `test_exp034.py`, `check_034.py`, `visualize_exp034.py`, `render_exp034_movie.py`)  
 **Seed Stream**: `np.random.SeedSequence([34034, 67])` | **Runtime**: `141.64 s` (`<= 240 s`) | **Outputs**: `0.154 MB` (`<= 15 MB`)  
@@ -66,6 +65,7 @@ Bright dots mark differences between two copies as the gas rewinds.
 
 ![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
 
-[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
-[A04 report](../../research/astra/A04/REPORT.md) |
-[More animations](../../research/astra/README.md)
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)
