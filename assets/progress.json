@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 62,
-    "experiments": 92,
-    "tests_passed": 391,
+    "sessions": 63,
+    "experiments": 93,
+    "tests_passed": 396,
     "verified_papers": 46,
-    "refuted_hypotheses": 87,
-    "proved_theorems": 20,
-    "role6_audits": 69,
-    "kg_nodes": 407
+    "refuted_hypotheses": 88,
+    "proved_theorems": 21,
+    "role6_audits": 70,
+    "kg_nodes": 412
   },
   "checks": [
     {
@@ -144,15 +144,16 @@
       "goal": "Unify geometry, locality, time, curvature, and objects in one coordinate-free rule.",
       "level": 0,
       "verdict": "OPEN",
-      "plain_note": "Not yet—every test above still uses a separate model or grid",
-      "note": "No single coordinate-free rule has demonstrated space, locality, time, and particles together.",
-      "plain_caveat": "This is the real summit. Until one rule does everything without hidden coordinates, REALITY stays honestly at 0/4.",
+      "plain_note": "Not yet—coordinate-free reversible waves/solitons now run on 47 self-grown surfaces (EXP-058, Thm 21), but graphs are still static",
+      "note": "EXP-058 + certified Theorem 21 ran coordinate-free reversible rules (ISPG, CF-Q2R) on all 47 self-grown flat surfaces (15/16 checks, 100% solitons/breathers/holonomy trichotomy), but REALITY stays 0/4 because graphs remain static with zero matter-geometry back-reaction.",
+      "plain_caveat": "Static-substrate probes stay honestly at 0/4; REALITY 1/4 requires one coordinate-free law jointly co-evolving matter bits and graph edges with bidirectional back-reaction.",
       "key_links": [
+        { "label": "EXP-058 & Theorem 21", "path": "reports/daily/2026-12-28_exp058_technical.md" },
         { "label": "Foundational map", "path": "mathematics/FOUNDATIONAL_THEOREMS_MAP.md" },
-        { "label": "Astra Audit #2", "path": "reports/negative_results/cross_model_audit_astra_exp020_038.md" },
+        { "label": "Role 6 veto (REALITY 0/4)", "path": "reports/negative_results/adversarial_review_exp058.md" },
         { "label": "Open questions", "path": "OPEN_QUESTIONS.md" }
       ],
-      "status": "The benchmarks use different substrates. In particular, supplying a lattice or a tree already provides geometry."
+      "status": "EXP-058 (H091a/b OBSERVED, H091c strict REFUTED on 1 finite-size control active_frac clause 0.363 vs <0.35; 15/16 checks, 100/100 verified max_num_diff=0.0, 4/4 bit-exact movie replays) + certified Theorem #21 (proved_theorems=21; verified across all 1,048 A01 surfaces + 13 adversarial graphs with 0 exceptions) ran coordinate-free reversible rules (ISPG, CF-Q2R) directly on all 47 archived self-grown flat 2D surfaces (16 tori, 8 axial & 23 diagonal Klein bottles): 0 reversibility/equivariance/lightcone errors, 47/47 dispersionless 2-particle parallel solitons (vs 0.170 on active R-PG controls, p=7.11e-15), 47/47 exact 6-half-step Q2R breathers (41/41 non-tied, p=4.55e-13), CF-Q2R 2D causal cone flood suppression (46/47, p=3.41e-13), and 53/53 (100%) exact holonomy trichotomy. By binding Role 6 ruling, REALITY stays strictly 0/4 because graphs remain static (zero matter-geometry back-reaction, separate creation and probe laws)."
     }
   ]
 }

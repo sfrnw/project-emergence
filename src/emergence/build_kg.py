@@ -1308,4 +1308,47 @@ if __name__ == "__main__":
             "date": TODAY,
             "epistemic_status": "OBSERVED",
         })
+    s1_nodes.append({
+        "id": "eq:coordinate_free_emergent_surface_reversibility_theorem",
+        "type": "Equation",
+        "label": "Theorem 21: Coordinate-Free Reversible Dynamics (ISPG & CF-Q2R), Exact Lieb-Robinson Cones, Dispersionless Solitons, 6-Half-Step Breathers & 3-Way Holonomy Trichotomy on Emergent Flat 2D Surfaces",
+        "epistemic_status": "DERIVED",
+    })
+    s1_nodes.append({
+        "id": "exp:EXP-058",
+        "type": "Experiment",
+        "label": "EXP-058: Coordinate-Free Reversible Waves, Solitons, Breathers & Topological Holonomy on All 47 Self-Grown Flat 2D Surfaces (H091a/b OBSERVED, H091c strict REFUTED 4/5; REALITY held 0/4 static substrate)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "eq:coordinate_free_emergent_surface_reversibility_theorem",
+        "target": "exp:EXP-058",
+        "type": "Supports",
+        "evidence": "Proves exact bijectivity, R-involution symmetry, permutation equivariance, unit-speed Lieb-Robinson cones, dispersionless 2-particle parallel solitons, 6-half-step CF-Q2R square breathers, chiral obstruction on Klein bottles (w_1!=0), and exact 3-way holonomy trichotomy (mu_Mob=1/q on all axial Klein bottles); independently verified across all 1,048 A01 surfaces & 13 adversarial graphs (0 exceptions) and certified [DERIVED] (proved_theorems=21).",
+        "confidence": 1.0,
+        "source_ref": "mathematics/proofs/coordinate_free_emergent_surface_reversibility_theorem.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-058",
+        "target": "exp:EXP-046",
+        "type": "Depends on",
+        "evidence": "Evaluates ISPG and CF-Q2R across all 47 archived self-grown flat 2D surfaces (EXP-046/048/050/054) + 6 canonical + 47 bip-RRG-4 controls: 0 reversibility/lightcone errors, 47/47 solitons vs 0.170 active R-PG control (p=7.11e-15), 47/47 breathers (41/41 non-tied, p=4.55e-13), CF-Q2R 2D cone suppression (46/47, p=3.41e-13), 53/53 holonomy trichotomy. REALITY held at 0/4 (static substrate).",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-058/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    for h_id, rel in (("H091a", "Supports"), ("H091b", "Supports"), ("H091c", "Contradicts")):
+        s1_edges.append({
+            "source": "exp:EXP-058",
+            "target": "hyp:" + h_id,
+            "type": rel,
+            "evidence": f"EXP-058 pre-registered gate {h_id}: {'OBSERVED' if rel == 'Supports' else 'strictly REFUTED (4/5 sub-checks; control active_frac=0.363 vs <0.35)'} (100/100 verified max_num_diff=0.0, 4/4 bit-exact movie replays).",
+            "confidence": 1.0,
+            "source_ref": "results/EXP-058/summary.json",
+            "date": TODAY,
+            "epistemic_status": "OBSERVED",
+        })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

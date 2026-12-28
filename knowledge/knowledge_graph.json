@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-28T22:24:07.422362+00:00",
-  "node_count": 407,
-  "edge_count": 254,
+  "generated_utc": "2026-12-28T22:28:57.773883+00:00",
+  "node_count": 412,
+  "edge_count": 259,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2153,6 +2153,24 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H091a",
+      "type": "Hypothesis",
+      "label": "H091a: Coordinate-free reversible rules (ISPG and CF-Q2R defined solely from A) achieve 0 reversibility/equivariance/conservation errors across all 100 graphs (47 self-grown flat 2D surfaces + 6 canonical + 47 bip-RRG-4 controls), 11.6x-21.3x ISPG disk Loschmidt echo amplification, and ~0.50 CF-Q2R echo. OBSERVED (6/6 sub-checks passed; Role 6 notes literal ISPG vs control echo contrast is confounded by control active_frac=0.363, since 100%-active R-PG gives larger 28-32 bit echoes).",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H091b",
+      "type": "Hypothesis",
+      "label": "H091b: Strict Lieb-Robinson causal lightcone (0 violations across all 100 graphs & both laws), unit-speed ballistic single-particle front E_3=1.0000 on 47/47 self-grown surfaces, and fair 100%-active CF-Q2R early flood suppression (0.315->0.244->0.183 vs 0.378->0.324->0.257, paired 46/47 p=3.41e-13) plus causal horizon delay t_25 (45/47, p=8.02e-12). OBSERVED (5/5 sub-checks passed).",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H091c",
+      "type": "Hypothesis",
+      "label": "H091c: Coherent localized excitations (47/47 dispersionless 2-particle parallel solitons C_pair(t=12)=1.0 vs 0.170 active R-PG control p=7.11e-15; 47/47 exact 6-half-step CF-Q2R square breathers 41/41 non-tied p=4.55e-13) and 53/53 (100%) coordinate-free topological holonomy trichotomy (torus vs axial Klein mu_Mob=1/q vs diagonal Klein self_cross>0). REFUTED (4/5 sub-checks, 15/16 total, zero goalpost moving): missed only pooled control active_frac 0.363 vs <0.35 (finite-size accidental 4-cycles at N=36/48; drops to 0.213 at N=64).",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2624,6 +2642,18 @@
       "id": "exp:EXP-056",
       "type": "Experiment",
       "label": "EXP-056: 100% Strictly Local Radius-3 Single-Universe 2D Crystallization (50/50 zero-Tarjan conn; 6/10 N=36 & 2/6 N=48 zero-Wolff crystals; 10/10 vs 0/10 local barrier; H090a/b/c strict REFUTED)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "eq:coordinate_free_emergent_surface_reversibility_theorem",
+      "type": "Equation",
+      "label": "Theorem 21: Coordinate-Free Reversible Dynamics (ISPG & CF-Q2R), Exact Lieb-Robinson Cones, Dispersionless Solitons, 6-Half-Step Breathers & 3-Way Holonomy Trichotomy on Emergent Flat 2D Surfaces",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "exp:EXP-058",
+      "type": "Experiment",
+      "label": "EXP-058: Coordinate-Free Reversible Waves, Solitons, Breathers & Topological Holonomy on All 47 Self-Grown Flat 2D Surfaces (H091a/b OBSERVED, H091c strict REFUTED 4/5; REALITY held 0/4 static substrate)",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -5177,6 +5207,56 @@
       "evidence": "EXP-056 pre-registered composite gate H090c strictly REFUTED (zero goalpost moving; 50/50 verified max_raw_diff=6.66e-16, 2/2 bit-exact replays).",
       "confidence": 1.0,
       "source_ref": "results/EXP-056/summary.json",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "eq:coordinate_free_emergent_surface_reversibility_theorem",
+      "target": "exp:EXP-058",
+      "type": "Supports",
+      "evidence": "Proves exact bijectivity, R-involution symmetry, permutation equivariance, unit-speed Lieb-Robinson cones, dispersionless 2-particle parallel solitons, 6-half-step CF-Q2R square breathers, chiral obstruction on Klein bottles (w_1!=0), and exact 3-way holonomy trichotomy (mu_Mob=1/q on all axial Klein bottles); independently verified across all 1,048 A01 surfaces & 13 adversarial graphs (0 exceptions) and certified [DERIVED] (proved_theorems=21).",
+      "confidence": 1.0,
+      "source_ref": "mathematics/proofs/coordinate_free_emergent_surface_reversibility_theorem.md",
+      "date": "2026-12-28",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "exp:EXP-058",
+      "target": "exp:EXP-046",
+      "type": "Depends on",
+      "evidence": "Evaluates ISPG and CF-Q2R across all 47 archived self-grown flat 2D surfaces (EXP-046/048/050/054) + 6 canonical + 47 bip-RRG-4 controls: 0 reversibility/lightcone errors, 47/47 solitons vs 0.170 active R-PG control (p=7.11e-15), 47/47 breathers (41/41 non-tied, p=4.55e-13), CF-Q2R 2D cone suppression (46/47, p=3.41e-13), 53/53 holonomy trichotomy. REALITY held at 0/4 (static substrate).",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-058/SPECIFICATION.md",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-058",
+      "target": "hyp:H091a",
+      "type": "Supports",
+      "evidence": "EXP-058 pre-registered gate H091a: OBSERVED (100/100 verified max_num_diff=0.0, 4/4 bit-exact movie replays).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-058/summary.json",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-058",
+      "target": "hyp:H091b",
+      "type": "Supports",
+      "evidence": "EXP-058 pre-registered gate H091b: OBSERVED (100/100 verified max_num_diff=0.0, 4/4 bit-exact movie replays).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-058/summary.json",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-058",
+      "target": "hyp:H091c",
+      "type": "Contradicts",
+      "evidence": "EXP-058 pre-registered gate H091c: strictly REFUTED (4/5 sub-checks; control active_frac=0.363 vs <0.35) (100/100 verified max_num_diff=0.0, 4/4 bit-exact movie replays).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-058/summary.json",
       "date": "2026-12-28",
       "epistemic_status": "OBSERVED"
     }

@@ -2439,6 +2439,44 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H091a",
+      "title": "Coordinate-free reversible rules (ISPG and CF-Q2R defined solely from A) achieve 0 reversibility/equivariance/conservation errors across all 100 graphs (47 self-grown flat 2D surfaces + 6 canonical + 47 bip-RRG-4 controls), 11.6x-21.3x ISPG disk Loschmidt echo amplification, and ~0.50 CF-Q2R echo. OBSERVED (6/6 sub-checks passed; Role 6 notes literal ISPG vs control echo contrast is confounded by control active_frac=0.363, since 100%-active R-PG gives larger 28-32 bit echoes).",
+      "experiment": "EXP-058",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ01",
+        "RQ06",
+        "RQ07",
+        "RQ14"
+      ]
+    },
+    {
+      "id": "H091b",
+      "title": "Strict Lieb-Robinson causal lightcone (0 violations across all 100 graphs & both laws), unit-speed ballistic single-particle front E_3=1.0000 on 47/47 self-grown surfaces, and fair 100%-active CF-Q2R early flood suppression (0.315->0.244->0.183 vs 0.378->0.324->0.257, paired 46/47 p=3.41e-13) plus causal horizon delay t_25 (45/47, p=8.02e-12). OBSERVED (5/5 sub-checks passed).",
+      "experiment": "EXP-058",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ14"
+      ]
+    },
+    {
+      "id": "H091c",
+      "title": "Coherent localized excitations (47/47 dispersionless 2-particle parallel solitons C_pair(t=12)=1.0 vs 0.170 active R-PG control p=7.11e-15; 47/47 exact 6-half-step CF-Q2R square breathers 41/41 non-tied p=4.55e-13) and 53/53 (100%) coordinate-free topological holonomy trichotomy (torus vs axial Klein mu_Mob=1/q vs diagonal Klein self_cross>0). REFUTED (4/5 sub-checks, 15/16 total, zero goalpost moving): missed only pooled control active_frac 0.363 vs <0.35 (finite-size accidental 4-cycles at N=36/48; drops to 0.213 at N=64).",
+      "experiment": "EXP-058",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ07",
+        "RQ08",
+        "RQ14"
+      ]
     }
   ]
 }
