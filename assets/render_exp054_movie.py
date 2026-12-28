@@ -16,6 +16,19 @@ OUT_GIF = ROOT / "assets" / "exp054-1d-2d-3d-staircase.gif"
 OUT_HTML = ROOT / "visualizations" / "interactive" / "exp054_1d_2d_3d_staircase_live.html"
 
 
+def _normalize_positions(pts: list[list[float]]) -> list[list[float]]:
+    if not pts:
+        return pts
+    mx = sum(p[0] for p in pts) / len(pts)
+    my = sum(p[1] for p in pts) / len(pts)
+    mz = sum(p[2] for p in pts) / len(pts)
+    centered = [[p[0] - mx, p[1] - my, p[2] - mz] for p in pts]
+    rmax = max(math.sqrt(p[0] * p[0] + p[1] * p[1] + p[2] * p[2]) for p in centered)
+    if rmax < 1e-9:
+        return centered
+    return [[p[0] / rmax, p[1] / rmax, p[2] / rmax] for p in centered]
+
+
 def project(pt: list[float], ang_y: float, ang_x: float, cx: float, cy: float, scale: float) -> tuple[float, float, float]:
     x, y, z = pt
     cy_v, sy_v = math.cos(ang_y), math.sin(ang_y)
@@ -37,7 +50,7 @@ def render_gif(data: dict) -> None:
         ("odd_r575_g60_N36", "Curvature Jump: r = 5.75, g = 60 (prior 3 -> 4)", (200, 62, 43)),
         ("dim3_r11_N38", "3D Staircase: r = 11.0, N = 38 (d -> 6)", (107, 33, 168)),
     ]
-    n_stages = len(data["arms"][panels[0][0]]["frames"])
+    n_stages = max(len(data["arms"][p[0]]["frames"]) for p in panels)
     sub_steps = 6
     pil_frames: list[Image.Image] = []
 
@@ -48,7 +61,8 @@ def render_gif(data: dict) -> None:
         img = Image.new("RGB", (W_img, H_img), (250, 247, 240))
         draw = ImageDraw.Draw(img)
 
-        fr0 = data["arms"][panels[0][0]]["frames"][si]
+        fr0_list = data["arms"][panels[0][0]]["frames"]
+        fr0 = fr0_list[min(si, len(fr0_list) - 1)]
         draw.text(
             (16, 10),
             f"EXP-054 Zero-Target-Degree Wedge-Ricci Staircase | Stage {si + 1}/{n_stages}: {fr0['stage']}",
@@ -59,7 +73,8 @@ def render_gif(data: dict) -> None:
         draw.line([(12, 286), (W_img - 12, 286)], fill=(214, 208, 196), width=1)
 
         for idx, (arm_key, title, accent) in enumerate(panels):
-            fr = data["arms"][arm_key]["frames"][si]
+            fr_list = data["arms"][arm_key]["frames"]
+            fr = fr_list[min(si, len(fr_list) - 1)]
             col_i = idx % 2
             row_i = idx // 2
             x0 = 18 + col_i * 430
@@ -73,7 +88,8 @@ def render_gif(data: dict) -> None:
                 fill=(75, 85, 99),
                 font=font,
             )
-            pts = [project(p, ang_y, ang_x, cx, cy, 86.0) for p in fr["positions"]]
+            norm_pos = _normalize_positions(fr["positions"])
+            pts = [project(p, ang_y, ang_x, cx, cy, 76.0) for p in norm_pos]
             spins = fr["spin0"]
             eflat = fr["edge_flat"]
             edge_items = [(0.5 * (pts[u][2] + pts[v][2]), u, v, eflat[ei]) for ei, (u, v) in enumerate(fr["edges"])]
@@ -142,7 +158,7 @@ def render_html(data: dict) -> None:
 const DATA = {payload};
 const KEYS = ["dim1_r3_N36", "dim2_r7_N36", "odd_r575_g60_N36", "dim3_r11_N38"];
 const COLS = ["#0F766E", "#1B4D89", "#C83E2B", "#6B21A8"];
-const nFrames = DATA.arms[KEYS[0]].frames.length;
+const nFrames = Math.max(...KEYS.map(k => DATA.arms[k].frames.length));
 const slider = document.getElementById("stageSlider");
 slider.max = String(nFrames - 1);
 let playing = true, angY = 0.35, angX = 0.28, dragging = false, lx = 0, ly = 0, lastStep = 0;
@@ -162,13 +178,20 @@ function proj(pt, cx, cy, sc) {{
 function draw(now) {{
   if (playing) {{ angY += 0.012; if (now - lastStep > 1600) {{ slider.value = String((Number(slider.value)+1)%nFrames); lastStep = now; }} }}
   const si = Number(slider.value);
-  document.getElementById("stageLabel").textContent = `Stage ${{si+1}}/${{nFrames}}: ${{DATA.arms[KEYS[0]].frames[si].stage}}`;
+  const frRefList = DATA.arms[KEYS[0]].frames;
+  document.getElementById("stageLabel").textContent = `Stage ${{si+1}}/${{nFrames}}: ${{frRefList[Math.min(si, frRefList.length-1)].stage}}`;
   KEYS.forEach((ak, idx) => {{
-    const fr = DATA.arms[ak].frames[si];
+    const frList = DATA.arms[ak].frames;
+    const fr = frList[Math.min(si, frList.length - 1)];
     document.getElementById("m"+idx).textContent = `<d>=${{fr.mean_deg.toFixed(2)}} | d2=${{(100*fr.frac_d2).toFixed(0)}}% d4=${{(100*fr.frac_d4).toFixed(0)}}% d6=${{(100*fr.frac_d6).toFixed(0)}}% | flat=${{(100*fr.frac_flat).toFixed(0)}}%`;
     const cv = document.getElementById("c"+idx); const ctx = cv.getContext("2d");
     ctx.clearRect(0, 0, cv.width, cv.height);
-    const pts = fr.positions.map(p => proj(p, cv.width/2, cv.height/2, 92));
+    const cx0 = fr.positions.reduce((a,p)=>a+p[0],0)/fr.positions.length;
+    const cy0 = fr.positions.reduce((a,p)=>a+p[1],0)/fr.positions.length;
+    const cz0 = fr.positions.reduce((a,p)=>a+p[2],0)/fr.positions.length;
+    const cpts = fr.positions.map(p=>[p[0]-cx0,p[1]-cy0,p[2]-cz0]);
+    const rmax = Math.max(1e-6, ...cpts.map(p=>Math.hypot(p[0],p[1],p[2])));
+    const pts = cpts.map(p => proj([p[0]/rmax, p[1]/rmax, p[2]/rmax], cv.width/2, cv.height/2, 88));
     const edges = fr.edges.map((e, ei) => [0.5*(pts[e[0]][2]+pts[e[1]][2]), e[0], e[1], fr.edge_flat[ei]]);
     edges.sort((a,b) => a[0]-b[0]);
     for (const [, u, v, fl] of edges) {{

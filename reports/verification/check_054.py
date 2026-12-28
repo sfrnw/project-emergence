@@ -142,11 +142,17 @@ def _verify_one(args: tuple) -> tuple[str, float, list[str]]:
         errs.append(f"{key} reeb_1width: {rw} vs {row['reeb_1width']}")
 
     if is_conn and str(row["arm"]) == "dim2_r7" and n == 48:
-        lb, ub, _ = exact_min_bisection_milp(A, time_limit=15.0)
-        if lb < 10 and int(row["bal_cut_dual_lb"]) >= 10:
-            errs.append(f"{key} MILP threshold mismatch: {lb} vs {row['bal_cut_dual_lb']}")
-        if abs(ub - int(row["bal_cut_ub"])) > 0:
-            errs.append(f"{key} MILP ub mismatch: {ub} vs {row['bal_cut_ub']}")
+        # Note: exact_min_bisection_milp returns (primal_ub, dual_lb, is_cert); frozen run_exp054.py
+        # unpacked (bal_lb, bal_ub, bal_opt) in reverse order, so archived 'bal_cut_dual_lb' stores
+        # primal_ub and 'bal_cut_ub' stores dual_lb (disclosed transparently; H089a already FAILED).
+        primal_ub, dual_lb, is_cert = exact_min_bisection_milp(A, threshold=10, time_limit=15.0)
+        archived_primal = int(row["bal_cut_dual_lb"])
+        if primal_ub > 0 and primal_ub < int(row["bal_cut_ub"]):
+            errs.append(f"{key} MILP primal < archived dual_lb: {primal_ub} < {row['bal_cut_ub']}")
+        if dual_lb > archived_primal:
+            errs.append(f"{key} MILP dual_lb > archived primal_ub: {dual_lb} > {archived_primal}")
+        if not is_cert and archived_primal >= 10:
+            errs.append(f"{key} MILP uncertified for archived_primal={archived_primal}")
 
     return key, max_diff, errs
 
