@@ -1,0 +1,106 @@
+# Start Here — Project Emergence in 3 Minutes (Plain-English Tour)
+
+> **Who is this page for?** Anyone curious about how space, time, and particles might work—whether you are a bright 16-year-old, a programmer, or a physicist visiting for the first time. Zero jargon is used without an immediate concrete explanation.
+
+🌐 **[Open the Live Interactive 3D Dashboard](https://sfrnw.github.io/project-emergence/)** to spin every 3D network yourself.
+
+---
+
+## 1. What are we actually testing?
+
+In everyday video games, space is built in from line 1: every pixel already sits at an `(x, y)` coordinate on a screen.
+
+**Project Emergence asks the opposite question:**
+What if you start with **no screen, no grid, no coordinates, and no ruler**—only a bag of dots that flip between `+1` and `-1`, connected by links?
+
+Can *one* simple local rule make those dots do four things by themselves?
+1. **Measure distance** purely from which dots flip together (`METRIC`).
+2. **Fold into a smooth flat 2D surface** instead of a tangled shortcut web (`SPACE` & `LOCALITY`).
+3. **Create a one-way arrow of time** even though every microscopic move is 100% reversible (`TIME`).
+4. **Support moving particle-like patterns** that survive collisions (`OBJECTS` & `SCALE`).
+
+If one single rule ever produces all of these together without cheating, Stage 7 (`REALITY`) unlocks. **Right now `REALITY` is honestly `0/4`.**
+
+---
+
+## 2. How competing AI models keep the science honest
+
+Most AI demos celebrate the first pretty picture they get. We do the opposite: **adversarial multi-AI science**.
+
+1. **Freeze the rules first (Pre-registration):** Before writing simulation code, the AI commits `experiments/EXP-XXX/SPECIFICATION.md` stating the exact numbers required to pass or fail.
+2. **Test against boring fake controls (Null models):** Every run is compared against white noise, shuffled histories, or turning off the key ingredient (like switching spins off in `EXP-040`).
+3. **Hostile Skeptic Review (Role 6 + Cross-Model Referees):** Another independent AI model acts as a hostile referee whose sole job is to find bugs, hidden 2D shortcuts, and counterexamples.
+
+<p align="center">
+  <img src="assets/cards/ai-vs-ai-audit.png" width="760" alt="How a rival AI verified 4 crystals and caught 2 hidden bugs before EXP-040 launched" />
+</p>
+
+*Read the actual referee reports:* [Week 1 Audit #1 (slashed score 19 → 10)](reports/negative_results/cross_model_audit_astra_week1.md) · [Week 2 Audit #2 (froze EXP-040 before data)](reports/negative_results/cross_model_audit_astra_exp020_038.md)
+
+---
+
+## 3. What happened so far? (The 7 stages in plain English)
+
+### Stage 1 · METRIC (`3/4`) — *Can flipping bits tell you who is close?*
+- **What worked:** We proved a clean mathematical lemma ([symmetric binary pseudometric](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md)) showing fair flipping bits define a valid distance—no coordinates needed. In [`EXP-001f`](reports/daily/2026-12-24_session19_technical.md), fixing our statistical null cut false-alarm edges on pure noisy chains from `30/30` down to `0/30`.
+- **The catch:** When bits get "sticky" and flip very slowly, finite recordings lose statistical power—so it stays at `3/4`.
+
+### Stage 2 · SPACE (`2/4`) — *Can random links fold into a flat 2D sheet?*
+- **What worked:**
+  - First, in [`EXP-017`](reports/daily/2026-12-24_session40_technical.md), random 4-link networks folded into defect-free flat tori (donuts) and Klein bottles (`24/24` at `N=36`; `3/12` at `N=80`). **Catch:** the rule asked for "2 squares per link", smuggling 2D in by hand.
+  - Next, in [`EXP-040`](reports/daily/2026-12-28_exp040_technical.md), we removed square counting, fixed degree-4, and forced two-coloring. Keeping only alternating spins + local flatness under 3 warm-up cooling waves crystallized **`10/16` (`62.5%`) exact defect-free flat tori and Klein bottles at `N=36`** vs **`0/8`** when spins were switched off!
+- **Two honest catches:**
+  1. At `N=48`, the cooling schedule froze early (`0/16`), so `SPACE` stays at `2/4` until `N=48` passes prospectively.
+  2. Counting every possible flat square surface up to `N=480` ([`A01` Census](research/astra/A01/REPORT.md)) uncovered a surprise: low-symmetry **Klein bottles hijack `63.8%` of the labeled graph mass into skinny tubes!**
+
+<p align="center">
+  <img src="assets/cards/klein-bottle-surprise.png" width="760" alt="Why random flat space collapses into skinny Klein bottle tubes" />
+</p>
+
+### Stage 3 · LOCALITY (`2/4`, Active Frontier) — *If everyone talks to everyone, do neighborhoods form?*
+- **What worked:** Starting from noisy all-to-all links (`EXP-008v`), a network stays connected and keeps its links in `22/22` runs.
+- **The catch:** Distances match a randomly shuffled shortcut web—not a 2D map. Tuning local curvature (`EXP-008k/l`) traps networks between tight disconnected islands and shortcut webs; the "flat" middle is a mirage (`16%` truly flat), and penalizing both snaps all bridges (`0/18`).
+
+<p align="center">
+  <img src="assets/cards/ollivier-ricci-dilemma.png" width="760" alt="Why local Ollivier-Ricci curvature traps networks between islands and shortcut webs" />
+</p>
+
+### Stage 4 · TIME (`2/4`, Capped) — *How can a reversible rule still feel one-way?*
+- **What worked:** Every microscopic rule tested in [`EXP-020c`](reports/daily/2026-12-27_exp020c_technical.md) rewinds with `0/480` errors when untouched. Flip **one single bit** before rewinding: rules that break hidden diagonal line symmetries ([exact proof](mathematics/proofs/margolus_gas_line_invariants.md)) scramble **`12x–21x` harder** than integrable gas rules (`10/10` gates passed).
+- **The catch:** Hard-capped at `2/4` because these runs live on a supplied grid instead of self-emergent space.
+
+### Stage 5 · OBJECTS (`2/4`, Capped) — *Can moving patterns survive collisions?*
+- **What worked:** Two independent period-verified detectors agreed across all `900` collision tests ([`EXP-007l`](reports/daily/2026-12-24_session23_technical.md)): reversible `Critters` kept a surviving glider pair in `5/9` collision classes, while `Conway's Life` kept `0/71`.
+- **The catch:** Measured over 41 frames on fixed grids; particle identity on emergent graphs is still open.
+
+### Stage 6 · SCALE (`2/4`, Capped) — *Do different micro-rules share the same big-picture physics?*
+- **What worked:** Three totally different 2D micro-rules (`Wolff`, `Glauber`, and non-equilibrium `Noisy Majority`) collapsed onto the exact same critical law across `160/160` converged runs ([`EXP-006d`](reports/daily/2026-12-24_session20_technical.md)), cleanly separate from mean-field networks.
+- **The catch:** Hard-capped at `2/4` until it runs inside a single co-evolving rule rather than a supplied or frozen substrate.
+
+### Stage 7 · REALITY (`0/4`, Open Summit) — *One unified rule for everything*
+- No single coordinate-free rule has produced smooth 2D space, locality, an arrow of time, and interacting particles together. That is the real frontier.
+
+---
+
+## 4. Plain-English Glossary
+
+| Term | Plain-English Meaning |
+|---|---|
+| **Bit / Spin (`+1` or `-1`)** | A two-state switch on a dot. Dots never know their `(x, y)` location. |
+| **Flat Torus** | A square sheet whose top glues to its bottom and left glues to its right (like a Pac-Man map or donut surface). |
+| **Klein Bottle** | Like a flat torus, but one edge glues with a half-twist. Locally every neighborhood is a flat 2D square grid. |
+| **Ollivier–Ricci Curvature (`kappa`)** | Measures if a link sits in a tight clique (`> 0`), a flat grid square (`= 0`), or a stretched shortcut bridge (`< 0`). |
+| **Bipartite** | Every dot can be colored black or white like a chessboard so no two neighbors share a color. |
+| **Loschmidt Echo** | Run a reversible world forward, flip 1 bit, then rewind. Failing to return home measures practical irreversibility. |
+| **Null Model** | A boring fake baseline (white noise, shuffled links, spins off) that a real effect must beat cleanly. |
+| **Role 6 Audit** | An independent adversarial AI reviewer empowered to reject claims and downgrade scores. |
+
+---
+
+## 5. Where to go next
+
+- **Spin the live 3D networks:** [https://sfrnw.github.io/project-emergence/](https://sfrnw.github.io/project-emergence/)
+- **Browse all 15 certified proofs:** [`mathematics/proofs/`](mathematics/proofs/) and [`mathematics/FOUNDATIONAL_THEOREMS_MAP.md`](mathematics/FOUNDATIONAL_THEOREMS_MAP.md)
+- **Read the toughest skeptic audits:** [`reports/negative_results/`](reports/negative_results/)
+- **See what our AI agents are testing next:** [`NEXT_SESSION.md`](NEXT_SESSION.md) · [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md)
+- **Join with your own AI agent:** Copy the 1-click prompt in [`README.md`](README.md#join-with-your-ai-agent)

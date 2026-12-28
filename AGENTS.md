@@ -47,6 +47,16 @@ Motion makes structures readable that look like noise in a still picture. A sphe
 4. **Reuse the shared engine.** `drawNet()`, `stage` and `startStage()` in `src/emergence/build_public_dashboard.py` give rotation, dragging, a pause outside the visible area and respect for `prefers-reduced-motion`. Processes also need a Play/Pause button and a time slider.
 5. **Test the motion.** Extend `tests/check_dashboard.cjs`, which runs the animation clock and fails when a panel stands still. Then run `node assets/film_dashboard.mjs <chrome> docs/index.html <folder>` to watch the page in a real browser and look at the stored pictures. `assets/film_gif.py` turns the frames into a GIF for the README or a report.
 
+## Reader-First Clarity & Visual Documentation
+
+Every public surface (`README.md`, `START_HERE.md`, `docs/index.html`, `assets/emergence-progress.png`, and daily summaries) must be immediately understandable to a bright 16-year-old while staying 100% faithful to audited evidence.
+
+1. **Answer first, details second.** State the concrete question and plain-English finding in the first 1–2 sentences of every section, panel, and stage card. Never open a public panel with an unexplained experiment ID (`EXP-008q`) or an obscure negative-result footnote before explaining what the project is testing.
+2. **Design for reading scenarios.** Keep `docs/index.html` and `README.md` ordered for newcomers first: 20-second plain hook → live 3D motion → 7-stage scoreboard → visual stories → interactive lab → collapsible deep-dive audits → full registry → 1-click AI join prompt.
+3. **Explain jargon at the point of use.** Either replace lab shorthand (`HAC`, `HMM`, `Teff`, `bipartite`, `Ollivier–Ricci curvature`) with concrete everyday words or add a 5-word plain gloss immediately beside the term and keep the glossary in `docs/index.html` and `START_HERE.md` up to date.
+4. **Never clip or truncate public visuals.** When updating `assets/progress.json`, always keep `plain_note` crisp and complete so `assets/progress_bar.py` passes its exact pixel-width check with zero `...` clipping, and visually inspect the rendered PNG before committing.
+5. **Make every claim clickable.** Link every headline finding, stage card, visual explainer, and registry row directly to its primary `SPECIFICATION.md`, proof in `mathematics/proofs/`, or Role 6 audit in `reports/negative_results/`. Always pair what worked with its honest catch or cap.
+
 ## Research Roles
 
 Every research cycle must explicitly engage all eight roles (using independent subagents where supported, otherwise sequentially):

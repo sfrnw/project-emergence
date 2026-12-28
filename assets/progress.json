@@ -17,11 +17,11 @@
   "checks": [
     {
       "name": "found",
-      "meaning": "An effect, counterexample, or derived proposition/lemma is demonstrated on record"
+      "meaning": "An effect, counterexample, or proved lemma is demonstrated on record"
     },
     {
       "name": "held",
-      "meaning": "A predeclared empirical test holds out of sample or a scoped mathematical claim has a proof."
+      "meaning": "A pre-registered test holds on fresh runs, or a scoped math claim has a proof"
     },
     {
       "name": "non-circular",
@@ -33,62 +33,125 @@
     }
   ],
   "frontier": "LOCALITY",
-  "frontier_note": "Can the strongest links stay connected and keep their identities?",
+  "frontier_note": "Active frontier: can one simple rule grow flat 2D space at larger sizes without hidden 2D inputs?",
   "stages": [
     {
       "name": "METRIC",
-      "goal": "Build a valid distance function purely from bit correlations\u2014no coordinates given.",
+      "plain_title": "Distance from bits",
+      "plain_question": "Can you measure who is close or far just from flipping bits?",
+      "goal": "Build a valid distance function purely from bit correlations—no coordinates given.",
       "level": 3,
       "verdict": "SCOPED LEMMA",
-      "note": "Multi-lag HAC (0/30) & circular shift (1/30) fix noisy HMM nulls; sub-c_T & T_eff bounds mapped.",
+      "plain_note": "Fair-bit distance lemma proved; noisy-null false alarms fixed (0/30)",
+      "note": "Proved distance lemma for fair bits; multi-lag null fix cut noisy false alarms from 30/30 to 0/30.",
+      "plain_caveat": "Still fails when bits stay stuck for long stretches (low effective sample size), so it holds 3/4.",
+      "key_links": [
+        { "label": "Fair-bit lemma", "path": "mathematics/proofs/symmetric_binary_correlation_metric_theorem.md" },
+        { "label": "EXP-001f report", "path": "reports/daily/2026-12-24_session19_technical.md" },
+        { "label": "Role 6 audit", "path": "reports/negative_results/adversarial_review_session19.md" }
+      ],
       "status": "The fair-bit pseudometric lemma holds on a common law. EXP-001f resolved Session 13's noisy-HMM FWER collapse (H043a OBSERVED: Politis-White flat-top HAC 3/120=0.025, 0/30 noisy HMM; circular-shift 4/120=0.033, 1/30 vs legacy 30/30=1.000) with 30/30 exact disconnected Ising partitions and F1>=0.9995, while H043b REFUTED exposed the exact T_eff power barrier on sticky HMM 2D MRFs, shift-collision collapse in circular-shift, and sub-c_T sticky-tail FWER breaks; METRIC remains 3/4."
     },
     {
       "name": "SPACE",
-      "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure 1D graph rewriting rules.",
+      "plain_title": "Flat 2D surfaces",
+      "plain_question": "Can random links fold into a smooth 2D surface with no grid given?",
+      "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure coordinate-free rules.",
       "level": 2,
       "verdict": "WIDTH BOUND",
-      "note": "Random graphs closed into defect-free flat surfaces in 24/24 runs at N=36 and 9/24 at N=64.",
-      "status": "The bounded-treewidth proposition stands. EXP-011 to EXP-017 analyzed local square rules on degree-four graphs. Zero-action graphs are classified exactly. Under a two-square rule random graphs reached perfect flat tori and Klein bottles, up to 80 vertices. Degree, bipartition and two squares per edge are imposed, so two-dimensionality is an input and the reviewer vetoed stage credit."
+      "plain_note": "Single rule hit 19 flat tori & Klein bottles at N=36 (incl. C6xC6)",
+      "note": "Single coordinate-free rule crystallized 10/16 (EXP-040) and 5/12 (EXP-042, incl. first C6xC6) exact flat 2D surfaces at N=36 vs 0/20 spin-blind null; N=48 still froze (0/12), cured to 5/12 in Role 6 local z-switch benchmark.",
+      "plain_caveat": "Earlier EXP-017 put 2 squares per link in by hand; EXP-040/042 removed that crutch at N=36 (19 crystals across 7/10 classes) while N=48 froze—now queued for EXP-044. A01 also proved skinny Klein tubes take 63.8% of mass at N=480.",
+      "key_links": [
+        { "label": "EXP-042 report", "path": "reports/daily/2026-12-28_exp042_technical.md" },
+        { "label": "EXP-040 report", "path": "reports/daily/2026-12-28_exp040_technical.md" },
+        { "label": "A01 surface census", "path": "research/astra/A01/REPORT.md" },
+        { "label": "Role 6 audit", "path": "reports/negative_results/adversarial_review_exp042.md" }
+      ],
+      "status": "The bounded-treewidth proposition stands. EXP-011 to EXP-017 analyzed local square rules on degree-four graphs (reaching perfect flat tori and Klein bottles up to N=80, with 2D imposed by hand). EXP-036..040 removed hard degree-4, bipartition, and square counting: single-rule cyclic warm annealing crystallized 10/16 (62.5%) exact flat tori and Klein bottles at N=36 vs 0/8 spin-blind controls, while freezing at N=48 (0/16). Astra A01 enumerated all 1,048 flat square surfaces up to N=480 and proved thin Klein-bottle mass stays >= 1/3. Stage credit stays 2/4 pending prospective N=48 crystallization."
     },
     {
       "name": "LOCALITY",
+      "plain_title": "Self-wiring space",
+      "plain_question": "If everyone talks to everyone, do local neighborhoods form?",
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 2,
       "verdict": "FRONTIER",
-      "note": "From noisy all-to-all links a stable connected network forms in 22/22 runs. It looks random, not spatial.",
+      "plain_note": "22/22 runs stayed connected—as a shortcut web, not a 2D map",
+      "note": "From noisy all-to-all links a stable connected network forms in 22/22 runs, but distances match a shuffled random web.",
+      "plain_caveat": "Local curvature rules stay trapped between breaking into tight islands or locking into a shortcut-packed web (EXP-008k/l, EXP-008v).",
+      "key_links": [
+        { "label": "EXP-008v report", "path": "reports/daily/2026-12-24_session33_technical.md" },
+        { "label": "Ricci dilemma audit", "path": "reports/verification/README.md" },
+        { "label": "Role 6 veto", "path": "reports/negative_results/adversarial_review_session33.md" }
+      ],
       "status": "H057a to H057c passed. With room for 16 links the saturated network kept every link and covered at least 96.9% of 64, 128 and 256 agents. H057d failed. Distances match rewired graphs, most surviving links were favored by the random start, and the network forms without measured information. Role 6 vetoed a promotion."
     },
     {
       "name": "TIME",
+      "plain_title": "Arrow of time",
+      "plain_question": "How can a perfectly reversible rule still feel one-way?",
       "goal": "Derive macroscopic entropy growth & light cones from exact bit-reversible micro-rules.",
       "level": 2,
       "verdict": "HELD (CAPPED)",
-      "note": "EXP-020c passed 10/10 gates: L line-momentum breaking separates echo irreversibility 12x-21x; capped at 2/4.",
+      "plain_note": "1-bit flip breaks rewind 12x-21x harder once line symmetries break",
+      "note": "Reversible rules with broken line-momentum symmetries separate 1-bit rewind chaos 12x-21x cleanly (10/10 gates; capped on fixed grids).",
+      "plain_caveat": "Capped at 2/4 because these tests run on a supplied square grid rather than a self-emergent space.",
+      "key_links": [
+        { "label": "EXP-020c report", "path": "reports/daily/2026-12-27_exp020c_technical.md" },
+        { "label": "Line-invariant proof", "path": "mathematics/proofs/margolus_gas_line_invariants.md" },
+        { "label": "Role 6 audit", "path": "reports/negative_results/adversarial_review_exp020c.md" }
+      ],
       "status": "EXP-020/b/c (H069a-c OBSERVED, Role 6 audited; Theorem 1 & 2 DERIVED) proved that Margolus elastic gas conserves L exact non-trivial diagonal line momenta and a Cartesian box invariant, causing periodic revivals and tiny echo irreversibility despite fast microscopic butterfly spreading. Breaking those L invariants (Critters, c4comp_1_1_0_3, c4comp_1_0_0_3) produces non-reviving T-symmetric thermalization on [L, 2L], L=192 ballistic cones (R^2>=0.9996, r2d=0->1 chaos multiplier replicated), and 12.2x-21.1x larger 1-bit Loschmidt echo gaps (AUROC=1.000, 0/480 rev errors, 0/120 light-cone violations). Promoted 1/4 -> 2/4, hard-capped on supplied lattices."
     },
     {
       "name": "OBJECTS",
-      "goal": "Detect cohesive mobile gliders (0% noise) & test discrete curvature vs information flow.",
+      "plain_title": "Lasting particles",
+      "plain_question": "Can moving patterns collide and survive like real particles?",
+      "goal": "Detect cohesive mobile gliders (0% noise) & test identity through collisions.",
       "level": 2,
       "verdict": "FINITE PANEL",
-      "note": "Two detectors agree on 900 placements. Critters retained a pair in 5/9 classes, Life in 0/71.",
+      "plain_note": "Critters gliders survived pairs in 5/9 collisions; Life in 0/71",
+      "note": "Two independent detectors agreed on all 900 collision tests: Critters kept a glider pair in 5/9 classes, Conway's Life in 0/71.",
+      "plain_caveat": "Tested over 41 frames on fixed grids; true particle identity through impact on emergent graphs remains open.",
+      "key_links": [
+        { "label": "EXP-007l report", "path": "reports/daily/2026-12-24_session23_technical.md" },
+        { "label": "Role 6 replay", "path": "reports/negative_results/adversarial_review_session23.md" }
+      ],
       "status": "EXP-007l passed independent replay on 161 collision classes. Both open rules emitted single cells in every tested class. A late Life glider appears when observation starts three ticks later. This measures persistence over 41 frames on supplied lattices. Identity through impact remains open."
     },
     {
       "name": "SCALE",
+      "plain_title": "Universal laws",
+      "plain_question": "Do different micro-rules obey the same large-scale physics?",
       "goal": "Confirm cross-substrate critical universality & bounded-observer effective laws.",
       "level": 2,
       "verdict": "HELD (CAPPED)",
-      "note": "EXP-006d passes 160/160 Teff>=80 & separates 3 2D-Ising rules from Mean-Field; capped at 2/4.",
+      "plain_note": "3 different 2D rules matched the same critical law (160/160 runs)",
+      "note": "Three distinct 2D micro-rules collapsed onto the same critical scaling law (160/160 converged runs), cleanly separated from mean-field.",
+      "plain_caveat": "Capped at 2/4 because the 2D lattice is supplied up front (though EXP-022b also saw 2D Ising scaling on frozen EXP-017 surfaces).",
+      "key_links": [
+        { "label": "EXP-006d report", "path": "reports/daily/2026-12-24_session20_technical.md" },
+        { "label": "EXP-022b surfaces", "path": "reports/daily/2026-12-27_exp022b_technical.md" },
+        { "label": "Role 6 audit", "path": "reports/negative_results/adversarial_review_session20.md" }
+      ],
       "status": "EXP-006d (H044a/H044b OBSERVED, audited by Role 6) passed all 7 pre-registered gates with 160/160 chains clearing first-zero Sokal T_eff>=80 (min 137.3, verified conservatively against Sokal c=5): 2D Wolff (g/nu=1.754, U4=0.6119), 2D Glauber (1.725, 0.6113), and non-equilibrium 2D Noisy Majority at numerical q_c=0.0750 (1.789, 0.6167) collapsed cleanly while separating from disordered Ising (-0.016, -0.0101) and exact-Z_N-verified critical Mean-Field Curie-Weiss (1.020, 0.2800). Historical EXP-006c miss preserved; SCALE is hard-capped at 2/4 on supplied lattices/complete graphs."
     },
     {
       "name": "REALITY",
+      "plain_title": "One unified rule",
+      "plain_question": "Has one single rule produced space, time, and particles together?",
       "goal": "Unify geometry, locality, time, curvature, and objects in one coordinate-free rule.",
       "level": 0,
       "verdict": "OPEN",
-      "note": "No single rule has demonstrated all required properties.",
+      "plain_note": "Not yet—every test above still uses a separate model or grid",
+      "note": "No single coordinate-free rule has demonstrated space, locality, time, and particles together.",
+      "plain_caveat": "This is the real summit. Until one rule does everything without hidden coordinates, REALITY stays honestly at 0/4.",
+      "key_links": [
+        { "label": "Foundational map", "path": "mathematics/FOUNDATIONAL_THEOREMS_MAP.md" },
+        { "label": "Astra Audit #2", "path": "reports/negative_results/cross_model_audit_astra_exp020_038.md" },
+        { "label": "Open questions", "path": "OPEN_QUESTIONS.md" }
+      ],
       "status": "The benchmarks use different substrates. In particular, supplying a lattice or a tree already provides geometry."
     }
   ]
