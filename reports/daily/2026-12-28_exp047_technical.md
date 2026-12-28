@@ -7,7 +7,7 @@
 
 ## 1. Motivation & Experimental Setup (`72` Graphs, `16.03 s`, `0` Verification Mismatches)
 
-Addressing Astra Cross-Model Audit #2 Section 2.5 (*"Do not transfer the `EXP-022b` result to single-rule substrates without testing them"*), `EXP-047` evaluates all `48` terminal graphs of `EXP-046` (`15` `exp046_crystal`, `9` `exp046_defect`, `24` `exp046_null_j0`) plus `24` freshly generated connected bipartite 4-regular random graphs (`matched_bip_rrg4`, `SeedSequence([47047, 101])`) under three coordinate-free probes:
+Addressing Cross-Model Audit #2 Section 2.5 (*"Do not transfer the `EXP-022b` result to single-rule substrates without testing them"*), `EXP-047` evaluates all `48` terminal graphs of `EXP-046` (`15` `exp046_crystal`, `9` `exp046_defect`, `24` `exp046_null_j0`) plus `24` freshly generated connected bipartite 4-regular random graphs (`matched_bip_rrg4`, `SeedSequence([47047, 101])`) under three coordinate-free probes:
 - **Part A (`METRIC`, `H084a`)**: Strictly local uniform-site Antiferromagnetic Heat-Bath MCMC (`J = -1`, $\beta = 0.28$, `400` burn-in sweeps, `T = 16,000` samples, `thin = 6` full sweeps) on secret randomly vertex-permuted graphs, followed by blind precision-matrix Bonferroni reconstruction ($\alpha = 0.05$).
 - **Part B (`SCALE`, `H084b`)**: Exact general-degree Ferromagnetic Wolff MCMC (`n_burn = 400`, `10,000` samples, `thin = 3`) at $\beta_c^{2D} = 0.440687$ and $\beta_c^{\text{Bethe}} = 0.346574$ (`144` chains; gauge-isomorphic to AF Wolff on all `48` bipartite graphs, unfrustrated on `24` non-bipartite `null_j0` graphs).
 - **Part C (`TIME` & `LOCALITY`, `H084c`)**: Coordinate-free bijective bipartite graph CA (`s_v' = s_v XOR 1[sum_{u in N(v)} s_u in {1, 2}]`) across all `48` bipartite graphs $\times$ `16` fresh seeds (`768` runs).
@@ -104,6 +104,7 @@ Bright dots mark differences between two copies as the gas rewinds.
 
 ![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
 
-[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
-[A04 report](../../research/astra/A04/REPORT.md) |
-[More animations](../../research/astra/README.md)
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

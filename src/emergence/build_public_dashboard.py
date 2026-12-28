@@ -200,6 +200,14 @@ def crystal_panel():
 def build_dashboard() -> Path:
     progress = _load("assets/progress.json")
     hyps = _load("hypotheses/hypothesis_registry.json").get("hypotheses", [])
+    # Keep historical records intact and use subject labels in the public view.
+    for h in hyps:
+        h["title"] = h.get("title", "").replace("Astra Amendment 1", "Amendment 1").replace(
+            "Astra Audit #2", "Independent audit #2")
+    for stage in progress["stages"]:
+        for item in stage.get("key_links", []):
+            if item.get("label") == "Astra Audit #2":
+                item["label"] = "Independent audit #2"
     kg = _load("knowledge/knowledge_graph.json")
     s3b = _load("results/EXP-003b/summary.json")
     s7f = _load("results/EXP-007f/census28/summary.json")
@@ -678,6 +686,7 @@ def build_dashboard() -> Path:
       <a href="#watch-space">§ 1 Space</a>
       <a href="#scoreboard">§ 2 Scoreboard ({count})</a>
       <a href="#visual-stories">§ 3 Stories</a>
+      <a href="#topics">Replays</a>
       <a href="#interactive-lab">§ 4 Lab</a>
       <a href="#glossary">Glossary</a>
       <a href="#registry">Registry</a>
@@ -838,7 +847,7 @@ def build_dashboard() -> Path:
           <div class="dig-body">
             In <strong>EXP-040</strong>, N = 36 jumped to <strong>10/16 (62.5%)</strong> exact flat surfaces while N = 48 froze (0/16).
             In <strong>EXP-044</strong> (exact-symmetric local z-switch moves), N = 48 reached <strong>2/12</strong>, eliminating all K₂,₃ and pinched-cut traps.
-            In <strong>EXP-046</strong> (8 damped warm waves, identical single constant rule, zero ramping), crystallization jumped to <strong>8/12 (66.7%) at N = 36</strong> and <strong>7/12 (58.3%) at N = 48</strong> (3 compact L = 8 + 4 intermediate L = 6, 0/15 thin) vs <strong>0/24</strong> spin-blind nulls (pooled 15/24 vs 0/24, p = 3.05×10⁻⁵)—passing all 3/3 gates and earning Role 6 promotion to <strong>SPACE 3/4</strong>. Next up for 4/4: scaling to N = 64 and isolating matched J = 0 edge-reward controls alongside Astra's <a href="{GH}/blob/main/research/astra/A01/REPORT.md" target="_blank">A01 census</a>.
+            In <strong>EXP-046</strong> (8 damped warm waves, identical single constant rule, zero ramping), crystallization jumped to <strong>8/12 (66.7%) at N = 36</strong> and <strong>7/12 (58.3%) at N = 48</strong> (3 compact L = 8 + 4 intermediate L = 6, 0/15 thin) vs <strong>0/24</strong> spin-blind nulls (pooled 15/24 vs 0/24, p = 3.05×10⁻⁵)—passing all 3/3 gates and earning Role 6 promotion to <strong>SPACE 3/4</strong>. EXP-048 reached 3/12 at N = 64. Compare the observed shapes with the <a href="{GH}/blob/main/research/astra/A01/REPORT.md" target="_blank">surface census</a>.
           </div>
         </details>
         <div class="source-links">
@@ -906,39 +915,21 @@ def build_dashboard() -> Path:
     </article>
   </div>
 
-  <h3>Recorded Simulation Filmstrip (Direct From Archived Runs)</h3>
-  <p class="sec-lead">Four real-data animated plates covering the arrow of time, causal waves on crystallized surfaces, cyclic warm cooling, and spin-graph fragmentation.</p>
+  <h3 id="topics">Recorded experiments by question</h3>
+  <div class="source-links">
+    <a href="#geometry">Geometry and scaling</a>
+    <a href="#transport">Transport and locality</a>
+    <a href="#time">Time and reversibility</a>
+    <a href="{GH}/tree/main/research">Research index</a>
+  </div>
 
+  <h3 id="geometry">Geometry and scaling</h3>
   <div class="plates-2">
-    <article class="plate-item">
-      <a href="{GH}/blob/main/assets/exp020b-disk-echo.gif" target="_blank" style="border:none">
-        <img src="{RAW}/assets/exp020b-disk-echo.gif" onerror="this.onerror=null;this.src='../assets/exp020b-disk-echo.gif'" alt="1-bit Loschmidt echo showing why breaking line symmetries creates an arrow of time" loading="lazy" />
-      </a>
-      <h4>Plate A · Flip 1 bit, rewind time, watch chaos erupt (EXP-020c)</h4>
-      <p>Every rule here is 100% bit-reversible (0/480 rewind errors untouched). Flip one bit before rewinding: rules that break hidden diagonal line symmetries scramble <strong>12×–21×</strong> harder.</p>
-      <div class="source-links">
-        <a href="{GH}/blob/main/reports/daily/2026-12-27_exp020c_technical.md" target="_blank">EXP-020c Report ↗</a>
-        <a href="{GH}/blob/main/mathematics/proofs/margolus_gas_line_invariants.md" target="_blank">Exact Proof ↗</a>
-      </div>
-    </article>
-
-    <article class="plate-item">
-      <a href="{GH}/blob/main/assets/exp022-3d-causal-wave.gif" target="_blank" style="border:none">
-        <img src="{RAW}/assets/exp022-3d-causal-wave.gif" onerror="this.onerror=null;this.src='../assets/exp022-3d-causal-wave.gif'" alt="3D reversible causal wave spreading across a crystallized flat surface" loading="lazy" />
-      </a>
-      <h4>Plate B · A reversible light-cone wave on a crystallized surface (EXP-022b)</h4>
-      <p>Run a coordinate-free reversible wave across an EXP-017 surface: zero rewind errors (0/2,128), zero light-cone leaks, and slower wave speed than a shortcut-filled random web.</p>
-      <div class="source-links">
-        <a href="{GH}/blob/main/reports/daily/2026-12-27_exp022b_technical.md" target="_blank">EXP-022b Report ↗</a>
-        <a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp022b.md" target="_blank">Role 6 Audit ↗</a>
-      </div>
-    </article>
-
     <article class="plate-item">
       <a href="{GH}/blob/main/assets/exp048-n64-burgers-scaling.gif" target="_blank" style="border:none">
         <img src="{RAW}/assets/exp048-n64-burgers-scaling.gif" onerror="this.onerror=null;this.src='../assets/exp048-n64-burgers-scaling.gif'" alt="Single-rule Burgers-resetting annealing scaling to N=64 vs matched -3|E| control in EXP-048" loading="lazy" />
       </a>
-      <h4>Plate C · Scaling to N = 64 &amp; refuting the −3|E| edge-reward confound (EXP-048)</h4>
+      <h4>Scaling to N = 64 &amp; refuting the −3|E| edge-reward confound (EXP-048)</h4>
       <p>The same constant single rule crystallizes <strong>11/12 (91.7%) at N = 48</strong> and our <strong>first prospective 3/12 compact L = 8 surfaces at N = 64</strong> (0/14 thin) vs <strong>0/24</strong> when spins are replaced by an exact matched <code>−3|E|</code> edge reward (p = 6.10×10⁻⁵).</p>
       <div class="source-links">
         <a href="{GH}/blob/main/reports/daily/2026-12-28_exp048_technical.md" target="_blank">EXP-048 Report ↗</a>
@@ -946,33 +937,76 @@ def build_dashboard() -> Path:
         <a href="{GH}/blob/main/reports/daily/2026-12-28_exp046_technical.md" target="_blank">EXP-046 (SPACE 3/4) ↗</a>
       </div>
     </article>
-
     <article class="plate-item">
       <a href="{GH}/blob/main/assets/exp026-highq-fragmentation.gif" target="_blank" style="border:none">
         <img src="{RAW}/assets/exp026-highq-fragmentation.gif" onerror="this.onerror=null;this.src='../assets/exp026-highq-fragmentation.gif'" alt="High-q spin-graph fragmentation into K5 cliques, K4,4 bicliques, and Q4 hypercubes" loading="lazy" />
       </a>
-      <h4>Plate D · Why too many spin copies shatter space into tiny gems (EXP-026)</h4>
+      <h4>Why too many spin copies shatter space into tiny gems (EXP-026)</h4>
       <p>Couple 384 spin copies to a graph: ferromagnetic spins break it into 5-dot K₅ islands; antiferromagnetic spins build 100% exact K₄,₄ bicliques (32/32)—confirming our fragmentation theorem.</p>
       <div class="source-links">
         <a href="{GH}/blob/main/reports/daily/2026-12-27_exp026_technical.md" target="_blank">EXP-026 Report ↗</a>
         <a href="{GH}/blob/main/mathematics/proofs/cn2_hypercube_fragmentation.md" target="_blank">Fragmentation Proof ↗</a>
       </div>
     </article>
+  </div>
+  <div class="source-links"><a href="{GH}/tree/main/research/geometry">Reports, data and proofs for geometry and scaling</a></div>
 
-    <article class="plate-item" style="grid-column: 1 / -1; max-width: 680px">
-      <a href="astra/a04.html" target="_blank" style="border:none">
-        <img src="{RAW}/research/astra/A04/preview.gif" onerror="this.onerror=null;this.src='../research/astra/A04/preview.gif'" alt="After the split: preparation-dependent reversible damage reversal in Astra A04" loading="lazy" />
+  <h3 id="transport">Transport and locality</h3>
+  <div class="plates-2">
+    <article class="plate-item">
+      <a href="{GH}/blob/main/assets/exp022-3d-causal-wave.gif" target="_blank" style="border:none">
+        <img src="{RAW}/assets/exp022-3d-causal-wave.gif" onerror="this.onerror=null;this.src='../assets/exp022-3d-causal-wave.gif'" alt="3D reversible causal wave spreading across a crystallized flat surface" loading="lazy" />
       </a>
-      <h4>Plate E · After the split: preparation reverses damage growth (Astra A02–A04)</h4>
-      <p>Take two copies of a reversible port gas differing at an identical 3-port split and rewind. Intrinsic flat-surface routing limits spread on intrinsic backgrounds (<strong>32.6 vs 67.8 bits</strong>), while balanced controls win on control and shuffled preparations (<strong>167,424 paired trajectories</strong>).</p>
+      <h4>A reversible light-cone wave on a crystallized surface (EXP-022b)</h4>
+      <p>Run a coordinate-free reversible wave across an EXP-017 surface: zero rewind errors (0/2,128), zero light-cone leaks, and slower wave speed than a shortcut-filled random web.</p>
       <div class="source-links">
-        <a href="astra/a04.html" target="_blank">Interactive A04 ↗</a>
-        <a href="astra/a03.html" target="_blank">Interactive A03 ↗</a>
-        <a href="astra/a02.html" target="_blank">Interactive A02 ↗</a>
-        <a href="{GH}/blob/main/research/astra/A04/REPORT.md" target="_blank">A04 Report ↗</a>
+        <a href="{GH}/blob/main/reports/daily/2026-12-27_exp022b_technical.md" target="_blank">EXP-022b Report ↗</a>
+        <a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp022b.md" target="_blank">Role 6 Audit ↗</a>
+      </div>
+    </article>
+    <article class="plate-item">
+      <a href="transport/split.html" style="border:none">
+        <img src="{RAW}/research/astra/A04/preview.gif" onerror="this.onerror=null;this.src='../research/astra/A04/preview.gif'" alt="Three errors on a 48-vertex surface under two routing rules" loading="lazy" />
+      </a>
+      <h4>After the split &middot; Which routes limit the spread?</h4>
+      <p>Start both panels with the same three differences. On 480-vertex surfaces, changing the preparation reversed which route kept more bits intact. The replay shows one 48-vertex example.</p>
+      <div class="source-links">
+        <a href="transport/pulse.html">One bit</a>
+        <a href="transport/circuits.html">Circuit lengths</a>
+        <a href="transport/split.html">After the split</a>
+        <a href="{GH}/blob/main/research/astra/A04/REPORT.md">Damage study</a>
       </div>
     </article>
   </div>
+  <div class="source-links"><a href="{GH}/tree/main/research/transport">Reports, data and proofs for transport and locality</a></div>
+
+  <h3 id="time">Time and reversibility</h3>
+  <div class="plates-2">
+    <article class="plate-item">
+      <a href="{GH}/blob/main/assets/exp020b-disk-echo.gif" target="_blank" style="border:none">
+        <img src="{RAW}/assets/exp020b-disk-echo.gif" onerror="this.onerror=null;this.src='../assets/exp020b-disk-echo.gif'" alt="1-bit Loschmidt echo showing why breaking line symmetries creates an arrow of time" loading="lazy" />
+      </a>
+      <h4>Flip 1 bit, rewind time, watch chaos erupt (EXP-020c)</h4>
+      <p>Every rule here is 100% bit-reversible (0/480 rewind errors untouched). Flip one bit before rewinding: rules that break hidden diagonal line symmetries scramble <strong>12×–21×</strong> harder.</p>
+      <div class="source-links">
+        <a href="{GH}/blob/main/reports/daily/2026-12-27_exp020c_technical.md" target="_blank">EXP-020c Report ↗</a>
+        <a href="{GH}/blob/main/mathematics/proofs/margolus_gas_line_invariants.md" target="_blank">Exact Proof ↗</a>
+      </div>
+    </article>
+    <article class="plate-item">
+      <a href="time/recovery.html" style="border:none">
+        <img src="{RAW}/research/astra/A05/preview.gif" onerror="this.onerror=null;this.src='../research/astra/A05/preview.gif'" alt="Two rewinds and the measured recovery and damage curves" loading="lazy" />
+      </a>
+      <h4>When does a gas remember its start?</h4>
+      <p>Run the gas for 6, 12 or 18 ticks. Across 15 crystals the recovery advantage peaked at the correct rewind time in all 12 comparisons. Damage reduction peaked there in just one of six disk tests.</p>
+      <div class="source-links">
+        <a href="time/recovery.html">Change duration</a>
+        <a href="{GH}/blob/main/research/astra/A05/REPORT.md">Timing study</a>
+        <a href="{GH}/blob/main/research/astra/A05/series.csv">Chart data</a>
+      </div>
+    </article>
+  </div>
+  <div class="source-links"><a href="{GH}/tree/main/research/time">Reports, data and proofs for time and reversibility</a></div>
 
   <!-- § 4 · TRY IT YOURSELF (INTERACTIVE LAB) -->
   <h2 id="interactive-lab"><span class="sec-num">§ 4</span> Try It Yourself — Where Simple Rules Break</h2>
@@ -1325,30 +1359,130 @@ function renderBackbone() {{
   el('linkStats').textContent = `${{edges.length}} links · largest group ${{sizes[largest]}} / 64`;
 }}
 
-// Shared 3D ink drawing routine and single animation clock for all rotating networks.
+// Shared volumetric 3D ink drawing routine and single animation clock for all rotating networks.
 const stage = {{ turn: {{}}, shown: {{}}, draw: {{}}, calm: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) }};
+const _quadCache = new Map();
+function _getQuads(n, links) {{
+  if (n > 120 || links.length > 360) return [];
+  const sig = n + ':' + links.length + ':' + (links.length ? links[0][0] + ',' + links[0][1] + ',' + links[links.length-1][0] + ',' + links[links.length-1][1] : '');
+  const hit = _quadCache.get(sig);
+  if (hit && hit.len === links.length) return hit.quads;
+  const adj = Array.from({{length: n}}, () => new Set());
+  const colMap = new Map();
+  for (const [i, j, col, str] of links) {{
+    if (str < 0.45) continue;
+    adj[i].add(j); adj[j].add(i);
+    colMap.set(Math.min(i, j)*1000 + Math.max(i, j), col);
+  }}
+  const seen = new Set(), quads = [];
+  for (let u = 0; u < n; u++) {{
+    const nu = [...adj[u]].sort((a, b) => a - b);
+    for (let i = 0; i < nu.length; i++) {{
+      const a = nu[i]; if (a <= u) continue;
+      for (let j = i + 1; j < nu.length; j++) {{
+        const c = nu[j]; if (c <= u || adj[a].has(c)) continue;
+        for (const w of adj[a]) {{
+          if (w <= u || !adj[c].has(w) || adj[u].has(w)) continue;
+          const key = [u, a, w, c].sort((p, q) => p - q).join(',');
+          if (seen.has(key)) continue;
+          seen.add(key);
+          const blueCount = [
+            colMap.get(Math.min(u,a)*1000+Math.max(u,a)),
+            colMap.get(Math.min(a,w)*1000+Math.max(a,w)),
+            colMap.get(Math.min(w,c)*1000+Math.max(w,c)),
+            colMap.get(Math.min(c,u)*1000+Math.max(c,u)),
+          ].filter(k => k === '#1B4D89').length;
+          quads.push([u, a, w, c, blueCount >= 3]);
+        }}
+      }}
+    }}
+  }}
+  if (_quadCache.size > 48) _quadCache.clear();
+  _quadCache.set(sig, {{ len: links.length, quads }});
+  return quads;
+}}
+
 function drawNet(id, points, links, nodeColors) {{
   const el = document.getElementById(id), c = el && el.getContext && el.getContext('2d');
   if (!c) return {{ points: points.length, links: links.length }};
-  const W = el.width, H = el.height, a = stage.turn[id] || 0, tilt = .42, R = Math.min(W, H)*.46;
+  const W = el.width, H = el.height, a = stage.turn[id] || 0, tilt = .42, R = Math.min(W, H)*.43;
   const ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tilt), st = Math.sin(tilt);
   const p = points.map(([x,y,z]) => {{
-    const u = x*ca - y*sa, v = x*sa + y*ca, w = v*ct - z*st, far = 3.2/(3.2 + w);
-    return [W/2 + R*u*far, H/2 - R*(z*ct + v*st)*far, w];
+    const u = x*ca - y*sa, v = x*sa + y*ca, w = v*ct - z*st, yRot = z*ct + v*st, far = 3.2/(3.2 + w);
+    return [W/2 + R*u*far, H*.47 - R*yRot*far, w, u, yRot];
   }});
   c.clearRect(0, 0, W, H);
+
+  // Subtle floating ground shadow ellipse on the warm paper for sculptural 3D volume
+  if (c.createRadialGradient) {{
+    const shY = H * .90, shR = W * .29;
+    const sh = c.createRadialGradient(W/2, shY, W*.02, W/2, shY, shR);
+    sh.addColorStop(0, 'rgba(110, 100, 82, 0.16)');
+    sh.addColorStop(0.65, 'rgba(110, 100, 82, 0.06)');
+    sh.addColorStop(1, 'rgba(110, 100, 82, 0)');
+    c.save(); c.translate(W/2, shY); c.scale(1, .21);
+    c.fillStyle = sh; c.beginPath(); c.arc(0, 0, shR, 0, 7); c.fill(); c.restore();
+  }}
+
+  let wMin = Infinity, wMax = -Infinity;
+  for (const pt of p) {{ if (pt[2] < wMin) wMin = pt[2]; if (pt[2] > wMax) wMax = pt[2]; }}
+  const wSpan = Math.max(.01, wMax - wMin);
+
+  // Translucent Lambert-lit 4-cycle plaquettes (turns flat wireframe into a sculpted 3D shell)
+  const quads = _getQuads(points.length, links);
+  if (quads.length) {{
+    const faces = quads.map(([a0, b0, c0, d0, isBlue]) => {{
+      const wm = .25*(p[a0][2] + p[b0][2] + p[c0][2] + p[d0][2]);
+      const ux = p[b0][3]-p[a0][3], uy = p[b0][4]-p[a0][4], uz = p[b0][2]-p[a0][2];
+      const vx = p[d0][3]-p[a0][3], vy = p[d0][4]-p[a0][4], vz = p[d0][2]-p[a0][2];
+      const nx = uy*vz - uz*vy, ny = uz*vx - ux*vz, nz = ux*vy - uy*vx;
+      const lamb = Math.abs((-.42*nx + .56*ny - .71*nz) / (Math.hypot(nx, ny, nz) + 1e-9));
+      return [wm, a0, b0, c0, d0, isBlue, lamb];
+    }}).sort((q, r) => r[0] - q[0]);
+    for (const [wm, a0, b0, c0, d0, isBlue, lamb] of faces) {{
+      const front = 1 - (wm - wMin)/wSpan;
+      const alpha = (.04 + .13*lamb) * (.42 + .65*front);
+      c.fillStyle = isBlue ? `rgba(27,77,137,${{alpha.toFixed(3)}})` : `rgba(200,62,43,${{(alpha*.82).toFixed(3)}})`;
+      c.beginPath();
+      c.moveTo(p[a0][0], p[a0][1]); c.lineTo(p[b0][0], p[b0][1]);
+      c.lineTo(p[c0][0], p[c0][1]); c.lineTo(p[d0][0], p[d0][1]);
+      c.closePath(); c.fill();
+    }}
+  }}
+
+  // Depth-cued edges sorted back-to-front (smaller w is closer to camera)
   c.lineCap = 'round';
   for (const [i,j,color,strength,d] of links.map(q => [...q, (p[q[0]][2] + p[q[1]][2])/2]).sort((q,r) => r[4] - q[4])) {{
-    c.globalAlpha = strength*Math.max(.2, Math.min(.96, .72 - .52*d));
+    const front = 1 - (d - wMin)/wSpan;
+    c.globalAlpha = strength*(.18 + .80*front);
     c.strokeStyle = color;
-    c.lineWidth = W/255*(1 - .32*d);
+    c.lineWidth = (W/320)*(.62 + 1.05*front);
     c.beginPath(); c.moveTo(p[i][0], p[i][1]); c.lineTo(p[j][0], p[j][1]); c.stroke();
   }}
-  p.forEach(([x,y,d], idx) => {{
-    c.fillStyle = nodeColors ? nodeColors[idx] : '#1C1A17';
-    c.globalAlpha = Math.max(.32, Math.min(1, .84 - .44*d));
-    c.beginPath(); c.arc(x, y, W/185*(1 - .3*d), 0, 7); c.fill();
-  }});
+
+  // Volumetric depth-shaded 3D nodes with warm paper halo and specular highlight
+  const order = p.map((_, idx) => idx).sort((a0, b0) => p[b0][2] - p[a0][2]);
+  for (const idx of order) {{
+    const [x, y, d] = p[idx];
+    const front = 1 - (d - wMin)/wSpan;
+    const rad = (W/215)*(.72 + .62*front);
+    const col = nodeColors ? nodeColors[idx] : '#1C1A17';
+    c.globalAlpha = 1;
+    c.fillStyle = '#FAF7F0';
+    c.beginPath(); c.arc(x, y, rad + W/520, 0, 7); c.fill();
+    c.globalAlpha = .46 + .54*front;
+    if (c.createRadialGradient) {{
+      const hi = col === '#1B4D89' ? '#79AEE2' : (col === '#C83E2B' ? '#F09482' : '#7D766B');
+      const g = c.createRadialGradient(x - rad*.32, y - rad*.32, rad*.1, x, y, rad);
+      g.addColorStop(0, hi);
+      g.addColorStop(0.58, col);
+      g.addColorStop(1, col === '#1B4D89' ? '#103159' : (col === '#C83E2B' ? '#8C2719' : '#12100E'));
+      c.fillStyle = g;
+    }} else {{
+      c.fillStyle = col;
+    }}
+    c.beginPath(); c.arc(x, y, rad, 0, 7); c.fill();
+  }}
   c.globalAlpha = 1;
   return {{ points: points.length, links: links.length }};
 }}

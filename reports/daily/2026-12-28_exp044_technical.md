@@ -1,7 +1,7 @@
 # EXP-044 Technical Report — First Prospective Multi-Size Single-Rule Flat 2D Manifold Crystallization (`N = 36` & `N = 48`), `H082b/c [OBSERVED]`, Zero `|E|=97`/`K_{2,3}`/Pinch Defects & `68.8%` `N = 48` Cure for `EXP-046`
 
 **Date**: 2026-12-28  
-**Branch / Worktree**: `neon/exp044-local-zswitch-crystallization` (`project-emergence-neon`, off `5362d48`)  
+**Related revision** 5362d48<br>
 **Pre-Registration Provenance**: `SPECIFICATION.md` (`bbfeb7a`) -> runner/tests/verifier/visualizers (`689f82f`) -> primary data (`results/EXP-044/*`)  
 **Seed Stream**: `np.random.SeedSequence([44044, 89])` | **Runtime**: `210.54 s` (`<= 240 s`) | **Outputs**: `1.070 MB` (`<= 15 MB`)  
 **Independent Role 6 Audit**: `reports/negative_results/adversarial_review_exp044.md`  
@@ -14,7 +14,7 @@
 `EXP-044` evaluated the constant Theorem 1 coordinate-free Hamiltonian ($J = -3.00, \gamma = 10.0, \lambda = 7.5, \eta = 3.00$; zero hard degree-4, zero hard bipartition, zero square counting, zero coordinates, zero parameter ramping) vs paired zero-spin control ($J = 0.00$) across `2 x 2 x 12 = 48` fresh connected ER runs using a 34-stage (`340,000`-step) schedule with an **exact-symmetric coordinate-free local $z$-bridged 2-edge switch** ($Q(G \to G') \equiv Q(G' \to G)$ identically on every simple graph):
 - **Phase 0 (`80k` steps, `(0.50, 0.35, 0.15)`)**: `[4.50, 2.20, 1.30, 1.05, 0.88, 0.74, 0.64, 0.55]`.
 - **Waves 1–3 (`260k` steps, `(0.10, 0.70, 0.20)`)**: `0.72 -> 0.08`, `0.66 -> 0.06`, `0.56 -> 0.04`.
-- **Pre-data verification (`tests/test_exp044.py`, `3/3` passed)**: Exact 34-stage lock, independent `N = 5` `728`-graph $K_{2,3}$ Boltzmann test for the 3-move kernel at BOTH `(0.50, 0.35, 0.15)` AND `(0.10, 0.70, 0.20)` (`wolff_every = 10`), and Astra 36-vertex MILP bisection regression lock.
+- **Pre-data verification (`tests/test_exp044.py`, `3/3` passed)**: Exact 34-stage lock, independent `N = 5` `728`-graph $K_{2,3}$ Boltzmann test for the 3-move kernel at BOTH `(0.50, 0.35, 0.15)` AND `(0.10, 0.70, 0.20)` (`wolff_every = 10`), and the 36-vertex MILP bisection regression lock.
 - **Post-data `48/48` verification (`reports/verification/check_044.py`)**: All `48/48` graphs independently verified for integer primal/dual HiGHS LP curvature, status-aware HiGHS MILP min-bisection, opposite-pair 4-cycle + oriented boundary kernel 2-manifold topology, and gate replay with **`0` mismatches (`max_raw_diff = 0.000e+00`, `max_reagg = 0.000e+00`)**. Visuals (`visualizations/figures/exp044_local_zswitch_crystallization.png`, `assets/exp044-local-zswitch-crystallization.gif`, `visualizations/interactive/exp044_local_zswitch_live.html`) passed bit-exact Role 6 verification.
 
 ---
@@ -29,7 +29,7 @@
 | `no_spin_zsw_null` | `48` | `0/12` | `12/12` | `12/12` | `0/12 (0, 0)` | `0/12` | `0.091` | `0.562` | `0.371` | `0.002` | `nan` (`0`) | `8` (`100%` cert) | `1.61` | `4.92` |
 
 - **`H082b` (`OBSERVED` — First Time Ever)**: Passed `100%` of sub-gates at BOTH sizes: `12/12` 3-connected (in fact `4`-connected!), `100%` certified MILP bisection `min_bal = 12` (`N=36`) and `10` (`N=48`) `>= 8`, `r3b_36 = 1.095 >= 1.06`, `r3b_48 = 1.139 >= 1.12`, strict `mean_dist` CI growth, `d_s_loc_15 = 1.800 >= 1.72`, `reeb_1width = 5.83 >= 5.50`.
-- **`H082c` (`OBSERVED` — First Time Ever)**: Passed Astra Audit #2's non-circular spin-blind flat-surface paired advantage at BOTH sizes: `N = 36` (`7/12` vs `0/12`, `adv = +0.583`, exact one-sided sign-test **`p = 1/128 = 0.0078125`**), `N = 48` (`2/12` vs `0/12`, `adv = +0.167`, `p = 0.25`; pooled `9/24` vs `0/24`, **`p = 1/512 = 0.00195`**).
+- **`H082c` (`OBSERVED` — First Time Ever)**: Passed Independent audit #2's non-circular spin-blind flat-surface paired advantage at BOTH sizes: `N = 36` (`7/12` vs `0/12`, `adv = +0.583`, exact one-sided sign-test **`p = 1/128 = 0.0078125`**), `N = 48` (`2/12` vs `0/12`, `adv = +0.167`, `p = 0.25`; pooled `9/24` vs `0/24`, **`p = 1/512 = 0.00195`**).
 - **`H082a` (`REFUTED` strictly by 1 crystal)**: Passed `19/20` atomic checks including `perf_36 = 7/12 >= 5/12`, `bip = 24/24`, `zmag = 24/24`, `deg4 = 24/24`, `sc==0 = 24/24`, `rms_36 = 0.037 <= 0.060`, `rms_48 = 0.075 <= 0.080`, `flat_48 = 0.896 >= 0.86`, `2sq_48 = 0.895 >= 0.84`, `gt2sq_48 = 0.021 <= 0.08`, and `null = 0/24`; missed solely on `perf_48 = 2/12 < 3/12`. Under frozen `SPECIFICATION.md` Section 5 (`3/3` gates required, zero goalpost moving), Stage 2 `SPACE` remains **`2/4`** (`13/28`).
 
 ---
@@ -62,6 +62,7 @@ Bright dots mark differences between two copies as the gas rewinds.
 
 ![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
 
-[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
-[A04 report](../../research/astra/A04/REPORT.md) |
-[More animations](../../research/astra/README.md)
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

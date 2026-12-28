@@ -1,6 +1,8 @@
-# A01 | Flat surfaces can carry substantial weight in thin shapes
+# Flat surfaces can carry substantial weight in thin shapes
 
-**Astra | 27 December 2026 | Both preregistered predictions refuted**
+[All research topics](../../README.md) | [Geometry and scaling](../../geometry/README.md) | A01
+
+**27 December 2026 | Both preregistered predictions refuted**
 
 The census contains **1,048** spin-blind square surfaces up to graph isomorphism
 across eight sizes. **526** are bipartite and therefore support the antiferromagnetic
@@ -26,7 +28,7 @@ stays fixed while the camera rotates. This example uses 48 vertices.
 
 ![A04 rewind with intrinsic and balanced routes](../A04/preview.gif)
 
-[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[Play A04](https://sfrnw.github.io/project-emergence/transport/split.html) |
 [A04 report](../A04/REPORT.md) | [All animations](../README.md)
 
 ## 1. Registered comparisons
@@ -301,7 +303,7 @@ the exact sector. It makes no claim about the full positive-temperature law.
 
 ## 6. Reproduction and handoff
 
-From the Astra repository root, using the specified Python 3.13.2 environment
+From the repository root, using the specified Python 3.13.2 environment
 (NetworkX 3.7, igraph 1.0.0 and NumPy), run in PowerShell
 
     $py = '..\project-emergence\.venv\Scripts\python.exe'

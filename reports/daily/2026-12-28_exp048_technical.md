@@ -1,7 +1,6 @@
 # EXP-048 Technical Report — Burgers-Sector-Resetting Multi-Size Crystallization Scaling to `N = 64` & Matched `J = 0` Linear Edge-Reward (`-3|E|`) Causal Control
 
 **Date**: 2026-12-28  
-**Branch / Worktree**: `neon/exp048-n64-scaling-and-edge-reward-ablation` (`project-emergence-neon`)  
 **Provenance (Strict Golden Library Chronological Order)**:
 - **Pre-Registration**: `experiments/EXP-048/SPECIFICATION.md` (`36795d1`, frozen strictly before code & data)
 - **Code, Unit Tests, Verifier & Visualizers**: `experiments/EXP-048/run_exp048.py`, `tests/test_exp048.py` (`4/4 passed`), `reports/verification/check_048.py`, `src/emergence/visualize_exp048.py`, `assets/render_exp048_movie.py` (`c49b9e3`, strictly before data)
@@ -64,6 +63,7 @@ Bright dots mark differences between two copies as the gas rewinds.
 
 ![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
 
-[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
-[A04 report](../../research/astra/A04/REPORT.md) |
-[More animations](../../research/astra/README.md)
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

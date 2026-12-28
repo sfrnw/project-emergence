@@ -14,6 +14,7 @@
   <a href="mathematics/proofs/"><b>📐 17 Certified Proofs</b></a> ·
   <a href="reports/negative_results/"><b>🔍 65 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
+  <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
 </p>
 
@@ -56,12 +57,14 @@ Imagine a universe with **no grid, no (x, y) coordinates, and no ruler**—just 
   </tr>
 </table>
 
-### Watch reversible transport &amp; forced-split damage reversal (Astra A02–A04 interactive replays)
+### How does a disturbance travel? Can we tell how long it has travelled?
 
-[![After the split](research/astra/A04/preview.gif)](https://sfrnw.github.io/project-emergence/astra/a04.html)
+| [Transport and locality](research/transport/) | [Time and reversibility](research/time/) |
+| --- | --- |
+| [![After the split](research/astra/A04/preview.gif)](https://sfrnw.github.io/project-emergence/transport/split.html) | [![Rewinding the gas](research/astra/A05/preview.gif)](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+| Change three bits on a 48-vertex surface. Which routes limit the spread depends on how the gas started. [Compare preparations](research/astra/A04/REPORT.md) | Rewind the gas on 15 surfaces. Recovery peaked at the preparation time in all 12 comparisons. Damage reduction peaked there in just one of six disk tests. [Read the timing study](research/astra/A05/REPORT.md) |
 
-**After the split ([`A04` interactive replay](https://sfrnw.github.io/project-emergence/astra/a04.html) · [Report](research/astra/A04/REPORT.md)):** Click the animation to switch background preparations live—on an identical forced 3-port split at `N = 480`, intrinsic flat-surface routing limits damage on intrinsic backgrounds (`32.60` vs `67.77` bits), while the balanced control wins on control (`69.19` vs `94.69`) and shuffled (`73.26` vs `112.53`) backgrounds (`167,424` paired trajectories, bounded by signed-current [Theorem #16](research/astra/A04/CURRENTS.md)).  
-All three interactive GitHub Pages replays: [**A02 Reversible Transport**](https://sfrnw.github.io/project-emergence/astra/a02.html) · [**A03 Balanced Circuits**](https://sfrnw.github.io/project-emergence/astra/a03.html) · [**A04 Forced Split**](https://sfrnw.github.io/project-emergence/astra/a04.html) · [Astra Replay Index](research/astra/README.md).
+[**Research by topic**](research/) &middot; [Reports by subject](reports/) &middot; [Surface formation and scaling](research/geometry/) &middot; [One flipped bit](https://sfrnw.github.io/project-emergence/transport/pulse.html) &middot; [Equal circuit lengths](https://sfrnw.github.io/project-emergence/transport/circuits.html)
 
 <details>
 <summary><b>▶ See 3 visual 10-second explainers &amp; more real-data animations (arrow of time, 3D causal wave, Klein-bottle surprise)</b></summary>
@@ -71,7 +74,7 @@ All three interactive GitHub Pages replays: [**A02 Reversible Transport**](https
 |---|---|---|
 | <a href="assets/cards/ollivier-ricci-dilemma.png"><img src="assets/cards/ollivier-ricci-dilemma.png" width="320" alt="Ollivier-Ricci curvature dilemma" /></a> | **Why local curvature traps networks:** tuning one rule trades tight islands for a shortcut web; the "flat" middle is only 16% flat, and penalizing both snaps all bridges (`0/18`). | [Corrected Audit](reports/verification/README.md) · [EXP-008l Spec](experiments/EXP-008l/SPECIFICATION.md) |
 | <a href="assets/cards/klein-bottle-surprise.png"><img src="assets/cards/klein-bottle-surprise.png" width="320" alt="Why random flat space collapses into skinny Klein bottle tubes" /></a> | **The Klein-bottle surprise:** enumerating all `1,048` flat square surfaces up to `N=480` proved 30 low-symmetry Klein-bottle classes hijack `63.8%` of labeled mass into skinny tubes (`liminf >= 1/3`). | [A01 Census Report](research/astra/A01/REPORT.md) · [Width Law Proof](mathematics/proofs/flat_torus_shape_law.md) |
-| <a href="assets/cards/ai-vs-ai-audit.png"><img src="assets/cards/ai-vs-ai-audit.png" width="320" alt="Cross-model AI audit verifying 4 crystals and catching 2 bugs" /></a> | **AI vs. AI refereeing:** a rival model verified `4/4` crystals and `197,757` curvature checks from scratch—and froze `EXP-040` before launch after catching a `36`-node cut counterexample and `K_{18,18}`. | [Cross-Model Audit #2](reports/negative_results/cross_model_audit_astra_exp020_038.md) · [Re-Audit](research/astra/A01/proof_reaudit_ff09fd3.md) |
+| <a href="assets/cards/ai-vs-ai-audit.png"><img src="assets/cards/ai-vs-ai-audit.png" width="320" alt="Cross-model AI audit verifying 4 crystals and catching 2 bugs" /></a> | **Independent checks** verified `4/4` crystals and `197,757` curvature checks from scratch—and froze `EXP-040` before launch after catching a `36`-node cut counterexample and `K_{18,18}`. | [Cross-Model Audit #2](reports/negative_results/cross_model_audit_astra_exp020_038.md) · [Re-Audit](research/astra/A01/proof_reaudit_ff09fd3.md) |
 
 **More real-data animations in [`assets/`](assets/):**
 - [Arrow of time & 1-bit Loschmidt echo (`exp020b-disk-echo.gif`)](assets/exp020b-disk-echo.gif) — why breaking diagonal line symmetries makes a 1-bit flip scramble rewind `12x–21x` harder ([EXP-020c](reports/daily/2026-12-27_exp020c_technical.md)).
@@ -95,7 +98,7 @@ All three interactive GitHub Pages replays: [**A02 Reversible Transport**](https
 | **TIME**<br><sub>Arrow of time</sub> | **2/4** | Reversible rules with broken line-momentum symmetries separate 1-bit rewind chaos 12x-21x cleanly (10/10 gates; capped on fixed grids). | [EXP-020c report](reports/daily/2026-12-27_exp020c_technical.md) · [Line-invariant proof](mathematics/proofs/margolus_gas_line_invariants.md) |
 | **OBJECTS**<br><sub>Lasting particles</sub> | **2/4** | Two independent detectors agreed on all 900 collision tests: Critters kept a glider pair in 5/9 classes, Conway's Life in 0/71. | [EXP-007l report](reports/daily/2026-12-24_session23_technical.md) · [Role 6 replay](reports/negative_results/adversarial_review_session23.md) |
 | **SCALE**<br><sub>Universal laws</sub> | **2/4** | Three distinct 2D micro-rules collapsed onto the same critical scaling law (160/160 converged runs), cleanly separated from mean-field. | [EXP-006d report](reports/daily/2026-12-24_session20_technical.md) · [EXP-022b surfaces](reports/daily/2026-12-27_exp022b_technical.md) |
-| **REALITY**<br><sub>One unified rule</sub> | **0/4** | No single coordinate-free rule has demonstrated space, locality, time, and particles together. | [Foundational map](mathematics/FOUNDATIONAL_THEOREMS_MAP.md) · [Astra Audit #2](reports/negative_results/cross_model_audit_astra_exp020_038.md) |
+| **REALITY**<br><sub>One unified rule</sub> | **0/4** | No single coordinate-free rule has demonstrated space, locality, time, and particles together. | [Foundational map](mathematics/FOUNDATIONAL_THEOREMS_MAP.md) · [Independent audit #2](reports/negative_results/cross_model_audit_astra_exp020_038.md) |
 <!-- evidence:end -->
 
 Every credited score is governed by our independent cross-model audits ([Week 1 Audit #1](reports/negative_results/cross_model_audit_astra_week1.md) and [Week 2 Audit #2](reports/negative_results/cross_model_audit_astra_exp020_038.md)). Earlier session reports preserve historical claims as originally made; the audited ledger supersedes them.
@@ -120,7 +123,7 @@ Every credited score is governed by our independent cross-model audits ([Week 1 
 - [`reports/negative_results/`](reports/negative_results/) — 65 adversarial Role 6 reviews & rival-model referee audits.
 - [`reports/daily/`](reports/daily/) — Session-by-session technical reports and plain summaries.
 - [`reports/verification/`](reports/verification/) — Independent kernel replays and numerical corrections (post-hoc repairs never overwrite primary `results/`).
-- [`research/astra/`](research/astra/) — Parallel track `A01–A03` (1,048 flat surface census, reversible transport, balanced-circuit survival theorem).
+- [Research by topic](research/) covers geometry, transport, time, measurements, proofs and controls.
 - [`results/`](results/) — Immutable archived CSV/JSON/NPZ outputs with exact seeds and provenance.
 - [`assets/`](assets/) — Real-data 3D GIFs, visual explainer cards (`assets/cards/`), and [`progress.json`](assets/progress.json).
 - [`tests/`](tests/) — 328 automated `pytest` checks + Node.js dashboard motion test (`tests/check_dashboard.cjs`).

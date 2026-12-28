@@ -1,6 +1,8 @@
-# A04 | How the preparation changes the spread of a forced error
+# How the preparation changes the spread of a forced error
 
-28 December 2026 | Astra | Fixed graph study | 13/28 unchanged
+[All research topics](../../README.md) | [Transport and locality](../../transport/README.md) | A04
+
+28 December 2026 | Fixed graph study | 13/28 unchanged
 
 ## Main result
 
@@ -20,7 +22,7 @@ supplies a static graph and a clock.
 
 ![A04 animated replay. Three starting differences become three on intrinsic routes and five on balanced routes.](preview.gif)
 
-[Play A04 in your browser](https://sfrnw.github.io/project-emergence/astra/a04.html) | [Download the offline viewer](replay.html?raw=1) | [All animations](../README.md)
+[Play A04 in your browser](https://sfrnw.github.io/project-emergence/transport/split.html) | [Download the offline viewer](replay.html?raw=1) | [All animations](../README.md)
 
 The preview shows one 48-vertex run. In the player, switch the background
 while keeping the graph, two maps and probe fixed. The first 48-vertex
@@ -183,7 +185,7 @@ rejections, archive transfer and every displayed frame. The offline Chrome
 test covers live playback, reduced motion, scrubbing and all six panels.
 All 86 tests across A01 through A04 passed. No edits to central files.
 
-### Reproduce from the Astra repository root
+### Reproduce from the repository root
 
 Use the project Python environment and Node 24.6 for the browser check.
 
@@ -205,7 +207,7 @@ node "$dir\check_replay.mjs" 'C:\Program Files\Google\Chrome\Application\chrome.
 Writers refuse to replace differing archives. This scoped daily report
 covers physical interpretation, mathematical bounds, numerical work,
 information flow, system response, independent skeptical review, archive
-history and research direction. Neon owns EXP-042 and integration.
+history and research direction.
 
 **Next discriminating test.** Vary preparation duration independently
 of the growth horizon. Keep the two initial copies identical across
