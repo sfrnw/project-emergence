@@ -20,7 +20,21 @@ for (const id of ids) {
     '<a href="../">Project Emergence</a> &nbsp; / &nbsp; '+links+
     ' &nbsp; / &nbsp; <a href="'+repo+id+'/REPORT.md">Read report</a></nav>';
   const page = src.replace("<main>",'<main>\n'+nav)
-    .replace("</style>","nav a{color:#b3d9fa;text-underline-offset:4px}\n</style>");
+    .replace("</style>",`nav a{color:#b3d9fa;text-underline-offset:4px}
+@media(max-width:540px){
+ main{display:flex;flex-direction:column;margin:8px auto}
+ main nav{font-size:13px;margin-bottom:8px!important}
+ main small{font-size:11px}
+ main h1{font-size:23px}
+ main p{order:2;font-size:15px}
+ main section{order:1;grid-template-columns:1fr;margin:8px 0}
+ main article{padding:5px 9px}
+ main .row{font-size:14px;gap:6px}
+ main #meta{font-size:12px;margin:6px 0}
+ main select,main button{padding:5px 6px}
+ main canvas{max-width:340px;margin:auto}
+}
+</style>`);
   assert(page.includes(nav));
   writeFileSync(new URL(id.toLowerCase()+".html",pages), page);
 }
