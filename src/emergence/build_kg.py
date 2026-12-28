@@ -1206,4 +1206,63 @@ if __name__ == "__main__":
             "date": TODAY,
             "epistemic_status": "OBSERVED",
         })
+    s1_nodes.append({
+        "id": "eq:dimension_free_wedge_ricci_quantization_theorem",
+        "type": "Equation",
+        "label": "Theorem 19: Exact Mixed-Degree Ollivier-Ricci Law kappa=1/d_u+(1+M)/d_v-1, Even-Degree Dimensional Staircase & Sharp Curvature-Forced 3->4 Valence Jump",
+        "epistemic_status": "DERIVED",
+    })
+    s1_nodes.append({
+        "id": "exp:EXP-054",
+        "type": "Experiment",
+        "label": "EXP-054: Zero-Target-Degree Dimensional Staircase (1D/2D/3D) & Curvature-Forced 3->4 Jump (H089a/b/c strict REFUTED; 8/8 1D, 7/16 2D vs 0/16 ctrl, 8/8 3->4 jump)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "cex:octahedral_link_non_cubical_3d",
+        "type": "Counterexample",
+        "label": "Local 3D Octahedral Vertex Links K_{2,2,2} Under 2-Hop Congestion Do Not Automatically Close 3-Cubes Q_3 (EXP-054 dim3_r11 s3: 4/6 Octahedral Vertices in 0 Cubes)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "eq:dimension_free_wedge_ricci_quantization_theorem",
+        "target": "exp:EXP-054",
+        "type": "Supports",
+        "evidence": "Proves exact mixed-degree curvature formula (verified across 4,495 edges / 143 graphs to 4.44e-16), complete classification of flat bipartite (0,2)-graphs into 2D-regular cross-polytopal complexes & {2,4}-mixed diagonal-boundary strips, zero-target-degree staircase r in (4D-2,4D), and sharp discharging threshold gamma > 72(6-r)alpha for 3->4 valence jump; audited & certified [DERIVED] (proved_theorems=19).",
+        "confidence": 1.0,
+        "source_ref": "mathematics/proofs/dimension_free_wedge_ricci_quantization_theorem.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-054",
+        "target": "exp:EXP-052",
+        "type": "Depends on",
+        "evidence": "Deletes explicit target degree 4 completely via pure 1-hop wedge cost alpha*C(d_i,2): 8/8 exact 1D cycles, 7/16 exact 2D crystals vs 0/16 spinless ctrl (p=0.0078), 8/8 paired curvature-forced 3->4 jumps at r=5.75 (d4: 11.1%->60.8%, p=0.0078, 4.06x rms drop), and 4/4 3D <d>=5.74 with octahedral links; all 3 gates strictly REFUTED on 1-run/metastability/sc=1 margins (60/60 verified max_raw_diff=6.22e-15, 2/2 replays).",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-054/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "cex:octahedral_link_non_cubical_3d",
+        "target": "exp:EXP-054",
+        "type": "Supports",
+        "evidence": "Role 6 dissection of dim3_r11 N=38 s3 showed 4/6 exact K_{2,2,2} octahedral vertices lie in 0 3-cubes and only 1 total Q_3 exists (vs 38 cubes in Cay(Z_38,{+-1,+-7,+-11})), proving local 2-hop flatness is strictly weaker in 3D than 2D.",
+        "confidence": 1.0,
+        "source_ref": "reports/negative_results/adversarial_review_exp054.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    for h_id in ("H089a", "H089b", "H089c"):
+        s1_edges.append({
+            "source": "exp:EXP-054",
+            "target": "hyp:" + h_id,
+            "type": "Contradicts",
+            "evidence": f"EXP-054 pre-registered gate {h_id} strictly REFUTED (zero goalpost moving; 60/60 verified max_raw_diff=6.22e-15, 2/2 bit-exact replays).",
+            "confidence": 1.0,
+            "source_ref": "results/EXP-054/summary.json",
+            "date": TODAY,
+            "epistemic_status": "OBSERVED",
+        })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

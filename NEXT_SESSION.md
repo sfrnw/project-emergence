@@ -1,14 +1,14 @@
-# Next Session Plan — Project Emergence (Post-EXP-052 & Theorem #18, Ledger = 14/28, 18 Certified Theorems)
+# Next Session Plan — Project Emergence (Post-EXP-054 & Theorem #19, Ledger = 14/28, 19 Certified Theorems)
 
-**Current Audited Ledger**: **`14/28`** (`METRIC 3, SPACE 3, LOCALITY 2, TIME 2, OBJECTS 2, SCALE 2, REALITY 0`; **`18`** certified theorems, **`67`** independent audits)
+**Current Audited Ledger**: **`14/28`** (`METRIC 3, SPACE 3, LOCALITY 2, TIME 2, OBJECTS 2, SCALE 2, REALITY 0`; **`19`** certified theorems, **`68`** independent audits)
 
 ## Active Scientific Frontiers
 
-### 1. Ablating the Soft Target-4 Valence Prior ($\lambda \to 0$ / Emergent Bounded Valence Without $(d_i - 4)^2$, `EXP-054`)
-With hard global connectivity removed (`EXP-050`) and unconstrained equilibrium fission rigorously proved (`Theorem 18` + `EXP-052`), the single remaining explicit 2D-hinting parameter in the Theorem 1 Hamiltonian is the soft target-4 degree penalty $\lambda \sum_i (d_i - 4)^2$.
-1. Prove (or refute analytically) what happens to the ground states of $H(S, G) = -J\sum_e S_i S_j + \gamma \sum_e \kappa_{\mathrm{OR}}(e)^2 + \eta \sum_{u<v} \max(0, (A^2)_{uv} - 2)^2$ when $\lambda \sum_i (d_i - 4)^2$ is **eliminated completely ($\lambda = 0$)** or replaced by a **dimension-agnostic convex degree/edge-budget cost** (e.g., pure linear edge chemical potential $+\mu |E|$ or quadratic $\frac{\lambda_0}{2}\sum_i d_i^2$ with **zero hardcoded target `4`**!).
-2. Notice the sharp mathematical question: without $(d_i - 4)^2$, does pure congestion $(A^2)_{uv} \le 2$ + bipartiteness + Ricci flatness allow higher-degree flat hypercubes $Q_d$ ($d = 5, 6, \dots$) or dense Turán/Reiman extremal $C_4$-free graphs with $d \sim \sqrt{N}$ to beat 2D flat surfaces, OR does a purely dimension-agnostic edge/degree cost ($\mu |E|$ with no target integer `4`!) select $d = 4$ flat 2D surfaces vs $d = 3$ hexagonal sheets vs $d = 6$ 3D cubic lattices?
-3. Pre-register and run **`EXP-054`**: prove the exact degree-selection phase diagram (Proposed Theorem #19) and test unconstrained-topology crystallization with **zero target-4 integer in the Hamiltonian** ($\lambda = 0$ vs pure dimension-agnostic $\mu |E|$ / $\lambda_0 \sum d_i^2$)!
+### 1. Strictly Local Single-Rule Dynamics Without Global Moves or Wolff Clusters (`EXP-056`)
+With coordinates, 2D face lists, square counting, hard bipartition, hard connectivity (`EXP-050`/`052`), and the explicit target-degree integer `4` (`EXP-054` + Theorem #19) all eliminated or rigorously characterized, the next decisive structural obstacle blocking `SPACE: 4/4` / `LOCALITY: 3/4` is **strictly local dynamics**:
+1. Eliminate BOTH global 2-switches (`p_global_sw = 0.0`) AND non-local Wolff cluster flips (`wolff_every = 0`), leaving **ONLY** single-spin heat-bath updates + local 1-hop/2-hop edge rewiring (`local z-switch` + local 2-hop edge add/delete, where two vertices can form a link ONLY if they share a common neighbor or via a tiny strictly-local thermal creation rate, with exact detailed balance verified on `N = 5`!).
+2. Test whether purely local spin + local edge dynamics under the frozen constant Hamiltonian (with zero target integer `4` or Theorem 1 baseline) still escapes $|M| \neq 0$ magnetization locks, achieves spontaneous bipartition, and crystallizes exact flat 2D manifolds at `N = 36, 48` (paired against `wolff + global_sw` matched-budget control).
+3. Also test whether **purely local 3-hop / 2-switch degree-rebalancing** cures the `(3, 5)` defect pairs and independent-set degree-4 metastability observed in `EXP-054` (fixing `os.cpu_count()` worker count and `(primal_ub, dual_lb)` MILP unpacking!).
 
-### 2. Strictly Local Single-Rule Dynamics (`EXP-049` / Future Follow-Up)
-Test whether removing global 2-switches and Wolff cluster flips (`p_global_sw = 0.0`, `wolff_every = 0`) still escapes $|M| \neq 0$ magnetization locks and crystallizes flat 2D surfaces under strictly local dynamics.
+### 2. True 3D Flat Cubical Manifold Selection (Beyond 2-Hop Octahedral Links)
+`EXP-054` Role 6 forensics proved that local 2-hop Ricci flatness + $(A^2) \le 2$ produces octahedral $K_{2,2,2}$ links (`6/38` on `s3`) that **do not close 3-cubes ($Q_3$)** (`1` cube total vs `38` on $\mathrm{Cay}(\mathbb{Z}_{38}, \{\pm 1, \pm 7, \pm 11\})$). Investigate analytically whether a purely local 3-hop curvature / 3-cube closure criterion or higher-order transport metric is required to separate true 3D Euclidean cubical manifolds from non-cubical octahedral-link graphs.

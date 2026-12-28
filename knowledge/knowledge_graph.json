@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-28T19:34:52.024000+00:00",
-  "node_count": 396,
-  "edge_count": 243,
+  "generated_utc": "2026-12-28T21:03:45.559676+00:00",
+  "node_count": 402,
+  "edge_count": 249,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2117,6 +2117,24 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H089a",
+      "type": "Hypothesis",
+      "label": "H089a: Zero-target-degree wedge-Ricci dimensional staircase (1D r=3 -> 2D r=7 -> 3D r=11, zero hardcoded degree 4, zero connectivity guard) passes all 14 multi-dimensional crystallization checks. REFUTED (10/14 passed, zero goalpost moving): passed 8/8 exact 1D cycles (r=3, rms=0, ds15=0.976), 16/16 single-comp/bip 2D, N=48 ds15=1.678 & Reeb rw=6.00, and 4/4 3D <d>=5.74, d6=70.4%, rms=0.094, positive K_{2,2,2} octahedral links (4/4 runs, though non-cubical: 1 Q_3 total on s3); missed by 1 crystal on N=36 (5/8 vs >=6/8) & N=48 (2/8 vs >=3/8), 1 cut edge on N=48 s4 (exact MILP 9<10), and sum_cong=1 on dim3_r11 s2. Companion Theorem #19 certified [DERIVED] (proved_theorems=19).",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H089b",
+      "type": "Hypothesis",
+      "label": "H089b: Causal necessity of AF spins under the zero-target-degree wedge Hamiltonian (dim2_r7 vs matched spinless -56|E| control: 0/16 control, N=36 p<0.02, pooled p<0.001). REFUTED (1/3 passed): spinless control yielded 0/16 flat 2D surfaces (0/16 bipartite), while dim2_r7 yielded 5/8 (N=36, one-sided p=0.03125>=0.02) and 7/16 pooled (p=0.0078125>=0.001).",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H089c",
+      "type": "Hypothesis",
+      "label": "H089c: Curvature-forced emergent valence jump d=3 -> d=4 against an odd-degree vertex prior at r=5.75 (gamma=60 > sharp 36.0 threshold vs gamma=0). REFUTED (3/5 coded + 1/1 test passed): all 3 substantive jump checks passed (8/8 pairs up on <d> 3.111->3.632 & frac_d4 11.1%->60.8%, two-sided p=0.0078125, 4.06x rms_kappa drop 0.276->0.068), but 5/8 gamma=0 runs stalled at {3:30, 4:6} (frac_d3=0.833<0.85 via independent-set degree-4 metastability) and gamma=60 s0 had sum_cong=1.",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2558,6 +2576,24 @@
       "id": "exp:EXP-052",
       "type": "Experiment",
       "label": "EXP-052: Unconstrained-Topology PT Macro-Fusion, Two-Universe Hysteresis & Theorem 18 Equilibrium Fission (3/3 Gates PASS: H088a/b/c OBSERVED)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "eq:dimension_free_wedge_ricci_quantization_theorem",
+      "type": "Equation",
+      "label": "Theorem 19: Exact Mixed-Degree Ollivier-Ricci Law kappa=1/d_u+(1+M)/d_v-1, Even-Degree Dimensional Staircase & Sharp Curvature-Forced 3->4 Valence Jump",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "exp:EXP-054",
+      "type": "Experiment",
+      "label": "EXP-054: Zero-Target-Degree Dimensional Staircase (1D/2D/3D) & Curvature-Forced 3->4 Jump (H089a/b/c strict REFUTED; 8/8 1D, 7/16 2D vs 0/16 ctrl, 8/8 3->4 jump)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "cex:octahedral_link_non_cubical_3d",
+      "type": "Counterexample",
+      "label": "Local 3D Octahedral Vertex Links K_{2,2,2} Under 2-Hop Congestion Do Not Automatically Close 3-Cubes Q_3 (EXP-054 dim3_r11 s3: 4/6 Octahedral Vertices in 0 Cubes)",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -5001,6 +5037,66 @@
       "evidence": "EXP-052 pre-registered gate H088c PASSED and independently audited (36/36 + EGF max_raw_diff=0.0, 2/2 bit-exact replays).",
       "confidence": 1.0,
       "source_ref": "results/EXP-052/summary.json",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "eq:dimension_free_wedge_ricci_quantization_theorem",
+      "target": "exp:EXP-054",
+      "type": "Supports",
+      "evidence": "Proves exact mixed-degree curvature formula (verified across 4,495 edges / 143 graphs to 4.44e-16), complete classification of flat bipartite (0,2)-graphs into 2D-regular cross-polytopal complexes & {2,4}-mixed diagonal-boundary strips, zero-target-degree staircase r in (4D-2,4D), and sharp discharging threshold gamma > 72(6-r)alpha for 3->4 valence jump; audited & certified [DERIVED] (proved_theorems=19).",
+      "confidence": 1.0,
+      "source_ref": "mathematics/proofs/dimension_free_wedge_ricci_quantization_theorem.md",
+      "date": "2026-12-28",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "exp:EXP-054",
+      "target": "exp:EXP-052",
+      "type": "Depends on",
+      "evidence": "Deletes explicit target degree 4 completely via pure 1-hop wedge cost alpha*C(d_i,2): 8/8 exact 1D cycles, 7/16 exact 2D crystals vs 0/16 spinless ctrl (p=0.0078), 8/8 paired curvature-forced 3->4 jumps at r=5.75 (d4: 11.1%->60.8%, p=0.0078, 4.06x rms drop), and 4/4 3D <d>=5.74 with octahedral links; all 3 gates strictly REFUTED on 1-run/metastability/sc=1 margins (60/60 verified max_raw_diff=6.22e-15, 2/2 replays).",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-054/SPECIFICATION.md",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "cex:octahedral_link_non_cubical_3d",
+      "target": "exp:EXP-054",
+      "type": "Supports",
+      "evidence": "Role 6 dissection of dim3_r11 N=38 s3 showed 4/6 exact K_{2,2,2} octahedral vertices lie in 0 3-cubes and only 1 total Q_3 exists (vs 38 cubes in Cay(Z_38,{+-1,+-7,+-11})), proving local 2-hop flatness is strictly weaker in 3D than 2D.",
+      "confidence": 1.0,
+      "source_ref": "reports/negative_results/adversarial_review_exp054.md",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-054",
+      "target": "hyp:H089a",
+      "type": "Contradicts",
+      "evidence": "EXP-054 pre-registered gate H089a strictly REFUTED (zero goalpost moving; 60/60 verified max_raw_diff=6.22e-15, 2/2 bit-exact replays).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-054/summary.json",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-054",
+      "target": "hyp:H089b",
+      "type": "Contradicts",
+      "evidence": "EXP-054 pre-registered gate H089b strictly REFUTED (zero goalpost moving; 60/60 verified max_raw_diff=6.22e-15, 2/2 bit-exact replays).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-054/summary.json",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-054",
+      "target": "hyp:H089c",
+      "type": "Contradicts",
+      "evidence": "EXP-054 pre-registered gate H089c strictly REFUTED (zero goalpost moving; 60/60 verified max_raw_diff=6.22e-15, 2/2 bit-exact replays).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-054/summary.json",
       "date": "2026-12-28",
       "epistemic_status": "OBSERVED"
     }

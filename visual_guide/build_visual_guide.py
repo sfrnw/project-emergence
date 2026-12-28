@@ -809,7 +809,7 @@ def _make_plate8() -> plt.Figure:
     ax2.text(0.07, 0.89, "FOUR OPEN OBSTRUCTIONS", fontsize=9.0, fontfamily="monospace", color=VERMILION, weight="bold")
     items = [
         ("1. Equilibrium fission (Thm 18)", "Exact T->0 equilibrium splits at N>=96;\nfirst-order barrier locks two-tori (EXP-052)."),
-        ("2. Removing the valence prior", "Can bounded degree-4 emerge dynamically\nwithout an explicit (d_i - 4)^2 penalty?"),
+        ("2. Beyond target-4 (Thm 19)", "Wedge cost removes '4' (8/8 3->4 jump),\nbut 3D links need more than 2-hop flatness."),
         ("3. Strictly local dynamics", "Eliminating global 2-switches and cluster\nflips while still escaping |M| != 0 locks."),
         ("4. Unified REALITY (0/4)", "Co-evolving space, arrow of time, and lasting\nparticles inside one coordinate-free rule."),
     ]

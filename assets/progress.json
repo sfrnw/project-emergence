@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 60,
-    "experiments": 90,
-    "tests_passed": 382,
+    "sessions": 61,
+    "experiments": 91,
+    "tests_passed": 387,
     "verified_papers": 46,
-    "refuted_hypotheses": 81,
-    "proved_theorems": 18,
-    "role6_audits": 67,
-    "kg_nodes": 396
+    "refuted_hypotheses": 84,
+    "proved_theorems": 19,
+    "role6_audits": 68,
+    "kg_nodes": 402
   },
   "checks": [
     {
@@ -59,16 +59,16 @@
       "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure coordinate-free rules.",
       "level": 3,
       "verdict": "NON-CIRCULAR",
-      "plain_note": "Single rule crystallizes N=36..64 without connectivity guard; Thm 18 proves T->0 fission at N>=96",
-      "note": "EXP-046 (SPACE 2/4->3/4) & EXP-048 scaled to 11/12 N=48 & 3/12 compact N=64 vs 0/24 edge-reward ctrl; EXP-050 removed hard global connectivity (24/24 self-connected, 9/12 N=48 & 2/12 compact N=64, p=4.88e-4); EXP-052 (3/3 PASS) + certified Theorem 18 proved unconstrained PT fuses 12/12 two-lobe ER starts (9/12 N=48 crystals) while exact two-tori lock 12/12 via first-order hysteresis (p=2.44e-4) and exact T->0 equilibrium shatters above N=96 (36.1% connected).",
-      "plain_caveat": "Holds at N=36, 48 & 64 without a connectivity guard (3/4); SPACE 4/4 reserves curing Theorem 18 equilibrium fission at large N, escaping N=64 connected-sum necks, removing the soft valence prior, thin-family mass, and independent cross-model audit.",
+      "plain_note": "Target-4-free rule crystallizes 1D/2D & jumps 3->4 under Ricci (Thm 19); Thm 18 proves T->0 fission",
+      "note": "EXP-046/048/050 crystallized N=36, 48 & compact N=64 without a connectivity guard; EXP-052 (3/3 PASS) + Thm 18 proved unconstrained PT fuses 12/12 two-lobe starts while exact two-tori lock via hysteresis and T->0 equilibrium shatters above N=96; EXP-054 (0/3 strict gates REFUTED) + certified Thm 19 removed target degree 4 via pure wedge cost (8/8 1D cycles, 7/16 2D crystals vs 0/16 spinless ctrl, 8/8 paired 3->4 curvature jumps p=0.0078, 4/4 3D octahedral links).",
+      "plain_caveat": "Holds at N=36, 48 & 64 without connectivity or target-4 priors (3/4); SPACE 4/4 reserves curing Thm 18 equilibrium fission, escaping N=64 connected-sum necks, strictly local dynamics, thin-family mass, and independent cross-model audit.",
       "key_links": [
+        { "label": "EXP-054 & Theorem 19", "path": "reports/daily/2026-12-28_exp054_technical.md" },
         { "label": "EXP-052 & Theorem 18", "path": "reports/daily/2026-12-28_exp052_technical.md" },
         { "label": "EXP-050 (free topology)", "path": "reports/daily/2026-12-28_exp050_technical.md" },
-        { "label": "EXP-048 (N=64 & -3|E|)", "path": "reports/daily/2026-12-28_exp048_technical.md" },
         { "label": "Flat surface census", "path": "research/astra/A01/REPORT.md" }
       ],
-      "status": "EXP-046 (H083a-c OBSERVED, SPACE 2/4 -> 3/4) passed 3/3 gates with 8/12 N=36 & 7/12 N=48 exact flat surfaces vs 0/24 null. EXP-048 (H084a/c OBSERVED, H084b REFUTED on Reeb bug) scaled to 11/12 N=48 & 3/12 compact L=8 N=64 vs 0/24 matched -3|E| control (p=6.104e-5). EXP-050 (H086c OBSERVED, H086a/b REFUTED on N=64 yield 2/12<3/12 & connected-sum necks) eliminated hard global connectivity completely (24/24 self-connected, 9/12 N=48 & 2/12 compact L=8 N=64 vs 0/24 ctrl, p=4.883e-4). EXP-052 (H088a-c OBSERVED, 3/3 PASS; 36/36 + EGF max_raw_diff=0.0, 2/2 bit-exact replays) + certified Theorem #18 (proved_theorems=18) proved exact T->0 equilibrium flips to majority disconnected at N=96 (36.08%) and vanishes as exp(-Omega(sqrt(N))), while unconstrained R=12 PT fuses 12/12 two-lobe ER starts (9/12 combined N=48 crystals) yet locks 12/12 exact two-tori starts by a first-order crystal-fluid barrier (paired p=2.441e-4, round trips 0.33/0.0 vs 4.0/5.5). SPACE stays 3/4 (14/28)."
+      "status": "EXP-046 (H083a-c OBSERVED, SPACE 2/4 -> 3/4), EXP-048 (11/12 N=48 & 3/12 compact N=64 vs 0/24 ctrl), and EXP-050 (zero connectivity guard: 24/24 self-connected, 9/12 N=48 & 2/12 compact N=64) established non-circular 2D crystallization. EXP-052 (H088a-c OBSERVED, 3/3 PASS) + certified Theorem #18 proved T->0 equilibrium fission above N=96 alongside 12/12 two-lobe PT fusion and 12/12 two-tori hysteresis. EXP-054 (H089a/b/c strict REFUTED on 1-run/metastability/sc=1 margins; 60/60 verified max_raw_diff=6.22e-15, 2/2 bit-exact replays) + certified Theorem #19 (proved_theorems=19; verified across 4,495 edges/143 graphs to 4.44e-16) deleted target degree 4 via pure wedge cost: 8/8 exact 1D cycles, 7/16 exact 2D crystals (5/8 N=36, 2/8 N=48) vs 0/16 spinless ctrl (p=0.0078), 8/8 paired curvature-forced 3->4 valence jumps at r=5.75 (d4: 11.1%->60.8%, p=0.0078, 4.06x rms drop), and 4/4 3D <d>=5.74 with octahedral links (non-cubical: 1 Q_3 on s3). SPACE stays 3/4 (14/28)."
     },
     {
       "name": "LOCALITY",
