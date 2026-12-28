@@ -290,7 +290,8 @@ def build_dashboard() -> Path:
             stage_cell = f"**{s['name']}**<br><sub>{plain_title}</sub>" if plain_title else f"**{s['name']}**"
             links = s.get("key_links", [])
             link_cell = " · ".join(f"[{lk['label']}]({lk['path']})" for lk in links[:2]) if links else "[State](RESEARCH_STATE.md)"
-            table.append(f"| {stage_cell} | **{s['level']}/4** | {s['note']} | {link_cell} |")
+            safe_note = s["note"].replace("|", "\\|")
+            table.append(f"| {stage_cell} | **{s['level']}/4** | {safe_note} | {link_cell} |")
         readme.write_text(
             before + "<!-- evidence:start -->\n" + "\n".join(table) + "\n<!-- evidence:end -->" + after,
             encoding="utf-8",
@@ -302,7 +303,7 @@ def build_dashboard() -> Path:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project Emergence — Can Space, Time, and Particles Grow Out of Simple Bits?</title>
-  <meta name="description" content="A living computational physics notebook testing whether flat 2D space, an arrow of time, and lasting particles can emerge from simple bits—with interactive 3D models, 16 proofs, and 61 skeptic audits." />
+  <meta name="description" content="A living computational physics notebook testing whether flat 2D space, an arrow of time, and lasting particles can emerge from simple bits—with interactive 3D models, {stats['proved_theorems']} proofs, and {stats['role6_audits']} skeptic audits." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />

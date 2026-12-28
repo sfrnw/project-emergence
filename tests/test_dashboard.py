@@ -34,3 +34,18 @@ def test_all_public_gifs_use_warm_print_magazine_paper():
             if avg_luma < 210.0:
                 dark.append(f"{path.relative_to(ROOT)} (corner luma={avg_luma:.1f}, px={corners[0]})")
     assert not dark, "Dark-background GIFs violate the warm print-magazine standard: " + ", ".join(dark)
+
+
+def test_readme_evidence_table_has_no_broken_pipe_columns():
+    """Ensure no unescaped pipe characters inside cell text split README scoreboard rows."""
+    import re
+
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "<!-- evidence:start -->" in text and "<!-- evidence:end -->" in text
+    block = text.split("<!-- evidence:start -->", 1)[1].split("<!-- evidence:end -->", 1)[0]
+    rows = [ln.strip() for ln in block.splitlines() if ln.strip().startswith("|")]
+    assert len(rows) == 9, f"Expected header + separator + 7 stage rows, got {len(rows)}"
+    for ln in rows:
+        unescaped = re.findall(r"(?<!\\)\|", ln)
+        assert len(unescaped) == 5, f"Broken Markdown table row (expected 5 unescaped pipes for 4 columns): {ln}"
+

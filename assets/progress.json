@@ -60,7 +60,7 @@
       "level": 3,
       "verdict": "NON-CIRCULAR",
       "plain_note": "Single rule crystallizes N=36..64 without connectivity guard; Thm 18 proves T->0 fission at N>=96",
-      "note": "EXP-046 (SPACE 2/4->3/4) & EXP-048 scaled to 11/12 N=48 & 3/12 compact N=64 vs 0/24 -3|E| ctrl; EXP-050 removed hard global connectivity (24/24 self-connected, 9/12 N=48 & 2/12 compact N=64, p=4.88e-4); EXP-052 (3/3 PASS) + certified Theorem 18 proved unconstrained PT fuses 12/12 two-lobe ER starts (9/12 N=48 crystals) while exact two-tori lock 12/12 via first-order hysteresis (p=2.44e-4) and exact T->0 equilibrium shatters above N=96 (36.1% connected).",
+      "note": "EXP-046 (SPACE 2/4->3/4) & EXP-048 scaled to 11/12 N=48 & 3/12 compact N=64 vs 0/24 edge-reward ctrl; EXP-050 removed hard global connectivity (24/24 self-connected, 9/12 N=48 & 2/12 compact N=64, p=4.88e-4); EXP-052 (3/3 PASS) + certified Theorem 18 proved unconstrained PT fuses 12/12 two-lobe ER starts (9/12 N=48 crystals) while exact two-tori lock 12/12 via first-order hysteresis (p=2.44e-4) and exact T->0 equilibrium shatters above N=96 (36.1% connected).",
       "plain_caveat": "Holds at N=36, 48 & 64 without a connectivity guard (3/4); SPACE 4/4 reserves curing Theorem 18 equilibrium fission at large N, escaping N=64 connected-sum necks, removing the soft valence prior, thin-family mass, and independent cross-model audit.",
       "key_links": [
         { "label": "EXP-052 & Theorem 18", "path": "reports/daily/2026-12-28_exp052_technical.md" },
