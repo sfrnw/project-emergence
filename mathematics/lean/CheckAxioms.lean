@@ -18,3 +18,5 @@ import EmergenceProofs
 #print axioms Emergence.CoordinateFreeReversibility.involution_pair_time_reversal
 #print axioms Emergence.CoordinateFreeReversibility.cf_q2r_sublattice_involutive
 #print axioms Emergence.CoordinateFreeReversibility.cf_q2r_square_breather_exact_period6
+#print axioms Emergence.BipartiteMagnetizationBound.bipartite_magnetization_defect_lower_bound
+#print axioms Emergence.BipartiteMagnetizationBound.bipartite_non_deg4_vertex_count_bound
