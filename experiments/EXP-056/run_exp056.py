@@ -464,22 +464,23 @@ def _mcmc_seed_u64(arm: str, n: int, seed_idx: int) -> np.uint64:
     return np.uint64(val if val != 0 else 1)
 
 
-def _snapshot_frame(A: np.ndarray, S: np.ndarray, kmat: np.ndarray, label: str, T: float) -> dict:
+def _snapshot_frame(
+    A: np.ndarray, S: np.ndarray, kmat: np.ndarray, label: str, T: float, prev_pts: np.ndarray | None = None
+) -> tuple[dict, np.ndarray]:
     G = nx.from_numpy_array(A)
     n = A.shape[0]
-    coords = positions(G, seed=42)
-    pts = np.array([coords[i] for i in range(n)], dtype=np.float64)
-    pts -= pts.mean(axis=0, keepdims=True)
+    raw_pts = positions(G, before=prev_pts)
+    pts = raw_pts - raw_pts.mean(axis=0, keepdims=True)
     r_max = float(np.max(np.linalg.norm(pts, axis=1)))
     if r_max > 1e-12:
-        pts /= r_max
+        pts = pts / r_max
     edges = []
     for u, v in G.edges():
         edges.append([int(u), int(v), round(float(kmat[u, v]), 5)])
     degs = np.sum(A, axis=1)
     sk2 = float(np.sum(kmat[np.triu_indices(n, k=1)] ** 2))
     m_e = max(1, G.number_of_edges())
-    return {
+    frame = {
         "label": label,
         "T": round(float(T), 4),
         "pts": np.round(pts, 4).tolist(),
@@ -490,6 +491,7 @@ def _snapshot_frame(A: np.ndarray, S: np.ndarray, kmat: np.ndarray, label: str, 
         "bipartite": bool(nx.is_bipartite(G)),
         "connected": bool(nx.is_connected(G)),
     }
+    return frame, raw_pts
 
 
 def run_single(job: dict) -> tuple[dict, np.ndarray, np.ndarray, list[dict]]:
@@ -513,8 +515,10 @@ def run_single(job: dict) -> tuple[dict, np.ndarray, np.ndarray, list[dict]]:
         L = len(sched)
         snap_indices = {0, 2, 5, L // 3, (2 * L) // 3, L - 1}
     movie_frames: list[dict] = []
+    prev_pts: np.ndarray | None = None
     if record_movie:
-        movie_frames.append(_snapshot_frame(A, S, kmat, "init", sched[0][1]))
+        fr0, prev_pts = _snapshot_frame(A, S, kmat, "init", sched[0][1], prev_pts)
+        movie_frames.append(fr0)
 
     t0 = time.perf_counter()
     tot_prop = 0
@@ -529,7 +533,8 @@ def run_single(job: dict) -> tuple[dict, np.ndarray, np.ndarray, list[dict]]:
         tot_acc += int(ac)
         if record_movie and si in snap_indices:
             _, _, _, kmat_clean, _, _, _ = _compute_full_state(A)
-            movie_frames.append(_snapshot_frame(A, S, kmat_clean, st_lbl, T))
+            fr_i, prev_pts = _snapshot_frame(A, S, kmat_clean, st_lbl, T, prev_pts)
+            movie_frames.append(fr_i)
     runtime_s = time.perf_counter() - t0
 
     H_fin, true_k2, true_sc, true_m = total_t1_energy(A, S, J, mu, LAM4, GAMMA, ETA)
