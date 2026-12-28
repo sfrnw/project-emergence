@@ -340,11 +340,14 @@ def _verify_one(args: tuple[dict, np.ndarray, np.ndarray]) -> tuple[str, float, 
 
     # Independent MILP min-bisection certificate
     thr = 8 if n == 48 else 10
-    _, lb_ind, cert_ind = _indep_milp_bisection(A, thr)
+    primal_ind, lb_ind, cert_ind = _indep_milp_bisection(A, thr)
     if not cert_ind:
         errs.append("MILP not certified")
-    if (str(row["is_3connected"]) == "True") and arm == "free_conn_b8w_eta20" and lb_ind < thr:
-        errs.append(f"MILP lb {lb_ind} < {thr}")
+    rep_lb = int(row["bal_cut_dual_lb"])
+    if (lb_ind >= thr) != (rep_lb >= thr):
+        errs.append(f"MILP threshold disagree indep={lb_ind} vs rep={rep_lb} (thr={thr})")
+    if primal_ind >= 0 and int(row["bal_cut"]) >= 0 and lb_ind < thr and primal_ind != int(row["bal_cut"]):
+        errs.append(f"MILP sub-threshold primal disagree indep={primal_ind} vs rep={row['bal_cut']}")
 
     # Independent 2-manifold + A01 cross-check
     sb_ok, sb_ori = _indep_2manifold(A)
