@@ -1,0 +1,6 @@
+name = "EmergenceProofs"
+version = "0.1.0"
+defaultTargets = ["EmergenceProofs"]
+
+[[lean_lib]]
+name = "EmergenceProofs"
