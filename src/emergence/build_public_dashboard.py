@@ -861,6 +861,24 @@ def build_dashboard() -> Path:
         </div>
       </div>
     </article>
+
+    <article class="story-card">
+      <div class="gif-wrap">
+        <a href="https://sfrnw.github.io/project-emergence/astra/a04.html" target="_blank">
+          <img src="{RAW}/research/astra/A04/preview.gif" onerror="this.onerror=null;this.src='../research/astra/A04/preview.gif'" alt="After the split: preparation-dependent reversible damage reversal in Astra A04" loading="lazy" />
+        </a>
+      </div>
+      <div class="story-body">
+        <h4>Astra Track (A02–A04) · After the split: preparation reverses damage growth</h4>
+        <p>Take two copies of a reversible port gas differing at an identical 3-port split and rewind. Intrinsic flat-surface routing limits spread on intrinsic backgrounds (<strong>32.6 vs 67.8 bits</strong>), while balanced controls win on control and shuffled preparations (<strong>167,424 paired trajectories</strong>).</p>
+        <div class="link-pills">
+          <a class="link-pill" href="https://sfrnw.github.io/project-emergence/astra/a04.html" target="_blank">Interactive A04</a>
+          <a class="link-pill" href="https://sfrnw.github.io/project-emergence/astra/a03.html" target="_blank">Interactive A03</a>
+          <a class="link-pill" href="https://sfrnw.github.io/project-emergence/astra/a02.html" target="_blank">Interactive A02</a>
+          <a class="link-pill" href="{GH}/blob/main/research/astra/A04/REPORT.md" target="_blank">A04 Report</a>
+        </div>
+      </div>
+    </article>
   </div>
 
   <!-- SECTION 4: INTERACTIVE LAB -->

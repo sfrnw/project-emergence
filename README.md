@@ -56,6 +56,13 @@ Imagine a universe with **no grid, no (x, y) coordinates, and no ruler**—just 
   </tr>
 </table>
 
+### Watch reversible transport &amp; forced-split damage reversal (Astra A02–A04 interactive replays)
+
+[![After the split](research/astra/A04/preview.gif)](https://sfrnw.github.io/project-emergence/astra/a04.html)
+
+**After the split ([`A04` interactive replay](https://sfrnw.github.io/project-emergence/astra/a04.html) · [Report](research/astra/A04/REPORT.md)):** Click the animation to switch background preparations live—on an identical forced 3-port split at `N = 480`, intrinsic flat-surface routing limits damage on intrinsic backgrounds (`32.60` vs `67.77` bits), while the balanced control wins on control (`69.19` vs `94.69`) and shuffled (`73.26` vs `112.53`) backgrounds (`167,424` paired trajectories, bounded by signed-current [Theorem #16](research/astra/A04/CURRENTS.md)).  
+All three interactive GitHub Pages replays: [**A02 Reversible Transport**](https://sfrnw.github.io/project-emergence/astra/a02.html) · [**A03 Balanced Circuits**](https://sfrnw.github.io/project-emergence/astra/a03.html) · [**A04 Forced Split**](https://sfrnw.github.io/project-emergence/astra/a04.html) · [Astra Replay Index](research/astra/README.md).
+
 <details>
 <summary><b>▶ See 3 visual 10-second explainers &amp; more real-data animations (arrow of time, 3D causal wave, Klein-bottle surprise)</b></summary>
 <br>
@@ -83,7 +90,7 @@ Imagine a universe with **no grid, no (x, y) coordinates, and no ruler**—just 
 | Stage | Checks | What We Found (Plain English) | Key Proof / Audit |
 |---|:---:|---|---|
 | **METRIC**<br><sub>Distance from bits</sub> | **3/4** | Proved distance lemma for fair bits; multi-lag null fix cut noisy false alarms from 30/30 to 0/30. | [Fair-bit lemma](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md) · [EXP-001f report](reports/daily/2026-12-24_session19_technical.md) |
-| **SPACE**<br><sub>Flat 2D surfaces</sub> | **2/4** | Single coordinate-free rule crystallized 10/16 exact flat 2D surfaces at N=36 (0/8 spin-blind null); N=48 still froze (0/16). | [EXP-040 report](reports/daily/2026-12-28_exp040_technical.md) · [EXP-017 torus film](reports/daily/2026-12-24_session40_technical.md) |
+| **SPACE**<br><sub>Flat 2D surfaces</sub> | **2/4** | EXP-044 passed H082b & H082c with 7/12 N=36 and first prospective 2/12 N=48 exact flat 2D surfaces (0/24 spin-blind null, 100% deg-4/bip/sc0, MILP bal>=10); H082a missed by 1 crystal (2/12<3/12). Role 6 8-wave cure hit 11/16 (68.8%) at N=48 for EXP-046. | [EXP-044 report](reports/daily/2026-12-28_exp044_technical.md) · [EXP-040 report](reports/daily/2026-12-28_exp040_technical.md) |
 | **LOCALITY**<br><sub>Self-wiring space</sub> | **2/4** | From noisy all-to-all links a stable connected network forms in 22/22 runs, but distances match a shuffled random web. | [EXP-008v report](reports/daily/2026-12-24_session33_technical.md) · [Ricci dilemma audit](reports/verification/README.md) |
 | **TIME**<br><sub>Arrow of time</sub> | **2/4** | Reversible rules with broken line-momentum symmetries separate 1-bit rewind chaos 12x-21x cleanly (10/10 gates; capped on fixed grids). | [EXP-020c report](reports/daily/2026-12-27_exp020c_technical.md) · [Line-invariant proof](mathematics/proofs/margolus_gas_line_invariants.md) |
 | **OBJECTS**<br><sub>Lasting particles</sub> | **2/4** | Two independent detectors agreed on all 900 collision tests: Critters kept a glider pair in 5/9 classes, Conway's Life in 0/71. | [EXP-007l report](reports/daily/2026-12-24_session23_technical.md) · [Role 6 replay](reports/negative_results/adversarial_review_session23.md) |
