@@ -81,8 +81,12 @@ def main() -> None:
     ax.errorbar(xs, y_c1, yerr=1.96 * se_c1, color=TEAL, marker="o", markersize=6.5, linewidth=2.3, capsize=4, label="Coupled M=1 (g=6.5)", zorder=4)
     ax.errorbar(xs, y_n0, yerr=1.96 * se_n0, color=CORAL, marker="s", markersize=5.8, linewidth=2.0, capsize=4, linestyle="--", label="Dynamic Null (g=0.0)", zorder=3)
     for x_i, y_i in zip(xs, y_c1):
-        off = 0.07 if x_i != 2 else -0.14
-        ax.text(x_i, y_i + off, f"{y_i:+.2f}", ha="center", va="bottom" if off > 0 else "top", fontsize=8.2, fontweight="bold", color=TEAL)
+        if x_i == 0:
+            ax.text(x_i + 0.14, y_i + 0.03, f"{y_i:+.2f}", ha="left", va="bottom", fontsize=8.3, fontweight="bold", color=TEAL)
+        elif x_i == 2:
+            ax.text(x_i, y_i - 0.15, f"{y_i:+.2f}", ha="center", va="top", fontsize=8.3, fontweight="bold", color=TEAL)
+        else:
+            ax.text(x_i, y_i + 0.08, f"{y_i:+.2f}", ha="center", va="bottom", fontsize=8.3, fontweight="bold", color=TEAL)
 
     ax.set_xticks(xs)
     ax.set_xticklabels(["r = 0\n(Mass)", "r = 1\n(Halo)", "r = 2\n(Collar)", "r >= 3\n(Bulk)"])
@@ -105,7 +109,12 @@ def main() -> None:
     ax.scatter(np.ones(len(fw)), fw["d_well"], color=TEAL, s=52, edgecolor=INK, linewidth=0.6, zorder=4, label="Coupled Probe (g=6.5)")
 
     m_fg, m_fw = float(fg["d_well"].mean()), float(fw["d_well"].mean())
-    ax.plot([0, 1], [m_fg, m_fw], color=INK, linewidth=2.6, marker="D", markersize=6.5, zorder=5, label="Paired Mean (10/10 wins)")
+    n_wins_dir2 = int(gates["H093b"]["stats"]["wins_dir2_both"])
+    n_curved = int((fw["R_probe"] > 0.0).sum())
+    ax.plot(
+        [0, 1], [m_fg, m_fw], color=INK, linewidth=2.6, marker="D", markersize=6.5, zorder=5,
+        label=f"Paired Mean ({n_wins_dir2}/{len(fw)}; {n_wins_dir2}/{n_curved} curved)",
+    )
     ax.text(-0.08, m_fg, f"{m_fg:.2f}", ha="right", va="center", fontsize=9.0, fontweight="bold", color=CORAL)
     ax.text(1.08, m_fw, f"{m_fw:.2f}", ha="left", va="center", fontsize=9.0, fontweight="bold", color=TEAL)
 
@@ -145,8 +154,8 @@ def main() -> None:
             errs.append(1.96 * float(sub.std(ddof=1)) / np.sqrt(len(sub)))
         offs = x_pos + (idx_a - 1) * width
         bars = ax.bar(offs, vals, width=width * 0.90, yerr=errs, capsize=3.5, color=col, edgecolor=INK, linewidth=0.7, alpha=0.90, label=lbl, zorder=3)
-        for bx, bv in zip(offs, vals):
-            ax.text(bx, bv + 0.14, f"{bv:.2f}", ha="center", va="bottom", fontsize=8.1, fontweight="bold", color=INK)
+        for bx, bv, be in zip(offs, vals, errs):
+            ax.text(bx, bv + be + 0.09, f"{bv:.2f}", ha="center", va="bottom", fontsize=8.1, fontweight="bold", color=INK)
         # Overlay per-seed dots
         for si, sz in enumerate((36, 48)):
             sub = df[(df["arm"] == arm) & (df["n"] == sz)]["mean_d12"].to_numpy()
@@ -156,13 +165,14 @@ def main() -> None:
     # Exact uniform torus reference dashes
     ax.hlines(108.0 / 35.0, -0.38, 0.38, colors=MUTED, linestyles=":", linewidth=1.2, zorder=2)
     ax.hlines(168.0 / 47.0, 0.62, 1.38, colors=MUTED, linestyles=":", linewidth=1.2, zorder=2)
-    ax.text(0.37, 108.0 / 35.0 + 0.06, "unif=3.09", fontsize=7.4, color=MUTED, ha="right")
-    ax.text(1.37, 168.0 / 47.0 + 0.06, "unif=3.57", fontsize=7.4, color=MUTED, ha="right")
+    ax.text(0.40, 108.0 / 35.0, "unif=3.09", fontsize=7.5, color=MUTED, ha="left", va="center")
+    ax.text(1.40, 168.0 / 47.0, "unif=3.57", fontsize=7.5, color=MUTED, ha="left", va="center")
 
     ax.set_xticks(x_pos)
     ax.set_xticklabels(["N = 36 (10 paired seeds)", "N = 48 (6 paired seeds)"])
     ax.set_ylabel("Equilibrium Mean Separation <d_G(phi_1, phi_2)>", color=INK, fontsize=9.5, fontweight="bold")
-    ax.set_ylim(0.0, 4.55)
+    ax.set_xlim(-0.46, 1.66)
+    ax.set_ylim(0.0, 4.95)
     ax.set_title("C. Bidirectional Loop (M <-> G): Curvature-Mediated Attraction", fontsize=10.3, fontweight="bold", color=INK, pad=8)
     ax.legend(frameon=True, facecolor=BG, edgecolor=GRID, fontsize=8.0, loc="upper left", ncol=3)
 
@@ -182,13 +192,13 @@ def main() -> None:
             errs.append(1.96 * float(sub.std(ddof=1)) / np.sqrt(len(sub)))
         offs = xp + (idx_a - 1) * w
         ax.bar(offs, vals, width=w * 0.90, yerr=errs, capsize=3.0, color=col, edgecolor=INK, linewidth=0.7, alpha=0.90, label=lbl, zorder=3)
-        for bx, bv in zip(offs, vals):
-            ax.text(bx, min(1.06, bv + 0.045), f"{bv*100:.0f}%", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=INK)
+        for bx, bv, be in zip(offs, vals, errs):
+            ax.text(bx, bv + be + 0.025, f"{bv*100:.0f}%", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color=INK)
 
     ax.set_xticks(xp)
     ax.set_xticklabels(cats)
     ax.set_ylabel("Equilibrium Pair Binding Probability", color=INK, fontsize=9.5, fontweight="bold")
-    ax.set_ylim(0.0, 1.22)
+    ax.set_ylim(0.0, 1.32)
     ax.set_title("D. Contact & Short-Range Binding vs Dynamic & Frozen-Flat Controls", fontsize=10.3, fontweight="bold", color=INK, pad=8)
     ax.legend(frameon=True, facecolor=BG, edgecolor=GRID, fontsize=8.0, loc="upper right", ncol=3)
 
