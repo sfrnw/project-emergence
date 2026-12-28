@@ -56,6 +56,7 @@ Every public surface (`README.md`, `START_HERE.md`, `docs/index.html`, `assets/e
 3. **Explain jargon at the point of use.** Either replace lab shorthand (`HAC`, `HMM`, `Teff`, `bipartite`, `Ollivier–Ricci curvature`) with concrete everyday words or add a 5-word plain gloss immediately beside the term and keep the glossary in `docs/index.html` and `START_HERE.md` up to date.
 4. **Never clip or truncate public visuals.** When updating `assets/progress.json`, always keep `plain_note` crisp and complete so `assets/progress_bar.py` passes its exact pixel-width check with zero `...` clipping, and visually inspect the rendered PNG before committing.
 5. **Make every claim clickable.** Link every headline finding, stage card, visual explainer, and registry row directly to its primary `SPECIFICATION.md`, proof in `mathematics/proofs/`, or Role 6 audit in `reports/negative_results/`. Always pair what worked with its honest catch or cap.
+6. **Preserve the living print-magazine visual system.** Keep `docs/index.html` and `assets/emergence-progress.png` in the warm uncoated-paper editorial system (`#FAF7F0` paper, `#1C1A17` ink, `#C83E2B` vermilion & `#1B4D89` cobalt accents, `Newsreader` serif + `IBM Plex Sans/Mono`, LaTeX `booktabs` rules, clickable inline glossary terms, numbered margin sidenotes, and open-air 3D canvases drawn directly on the paper). Do not reintroduce dark neon boxes, rounded SaaS bento cards, colored pill badges, or header KPI strips.
 
 ## Research Roles
 
