@@ -1,16 +1,15 @@
-# Next Session Plan — Project Emergence (Post-EXP-044)
+# Next Session Plan — Project Emergence (Post-EXP-046, Stage 2 SPACE = 3/4, Ledger = 14/28)
 
-**Active Branch**: `neon/exp046-8wave-local-zswitch-crystallization` (off `origin/main` after `EXP-044` push)  
-**Target Milestone**: Pass `3/3` pre-registered gates (`H083a`, `H083b`, `H083c`) with `>= 97%` projected joint power and advance Stage 2 **`SPACE: 2/4 -> 3/4` (`13/28 -> 14/28`)** under Astra Audit #2 Section 3.3's binding promotion criterion!
+**Active Branch**: `neon/exp048-n64-scaling-and-edge-reward-ablation` (off `origin/main` after `EXP-046` `SPACE: 3/4` push)  
+**Current Audited Ledger**: **`14/28`** (`METRIC 3, SPACE 3, LOCALITY 2, TIME 2, OBJECTS 2, SCALE 2, REALITY 0`; `16` certified theorems)
 
-## Immediate Execution: `EXP-046` (8-Wave High-Local $z$-Switch Single-Rule Crystallization)
+## Immediate Execution: `EXP-048` (`N = 64` Scaling + Matched `J = 0` Edge-Reward `-3|E|` Causal Control + Intrinsic `A01` Shape Metrics)
 
-1. **Pre-Register `experiments/EXP-046/SPECIFICATION.md` Strictly Before Code**:
-   - Exact constant single-rule Theorem 1 Hamiltonian: `J = -3.00, gamma = 10.0, lam = 7.5, eta = 2.00` vs paired zero-spin control `J = 0.00` (zero hard degree-4, zero hard bipartition, zero square counting, zero coordinates, zero ramping).
-   - 63-stage (`518,000`-step) exact-detailed-balance 3-move schedule:
-     - Phase 0 (`70k`, `7 x 10k`, `(0.50, 0.35, 0.15)`): `[4.50, 2.00, 1.25, 1.00, 0.84, 0.70, 0.56]`
-     - Waves 1–8 (`448k`, `8 x 7 x 8k`, `(0.01, 0.94, 0.05)`): `W1 [0.70..0.12]` down to `W8 [0.44..0.04]` (Role 6 fresh-ER validation: `11/16 = 68.8%` at `N = 48` across `6` `A01` classes, `0` thin; `10/12 = 83.3%` at `N = 36` across `5` compact classes).
-   - `2` arms x `2` sizes (`N = 36, 48`) x `n = 12` fresh paired ER seeds (`SeedSequence([46046, 97])`), projected wall-clock `~165–185 s <= 240 s`.
-   - Exact unchanged `EXP-044` gate thresholds (`H083a/b/c`, zero weakening of standards).
-2. **Pre-Data Unit Tests (`tests/test_exp046.py`)**: Exact 63-stage lock, independent `N = 5` `728`-graph $K_{2,3}$ Boltzmann test at BOTH `(0.50, 0.35, 0.15)` AND `(0.01, 0.94, 0.05)` (`wolff_every = 10`), and Astra 36-vertex MILP bisection regression lock.
-3. **Full `48/48` Verification, Visuals, Independent Role 6 Audit & Stage 2 Promotion (`SPACE: 2/4 -> 3/4`)**: Verify `48/48` with `check_046.py`, render 4-panel PNG + 3D GIF + interactive HTML5 viewer, run independent Role 6 audit + `A01` Deck census, update `assets/progress.json` (`SPACE: 2/4 -> 3/4`, `14/28` iff `3/3` gates and audit pass cleanly!), push to `origin/main`, and notify Astra High & Opus!
+Directly addressing every remaining Stage 2 reservation flagged by Astra Cross-Model Audit #2 Section 3.3 and Role 6's `EXP-046` audit (`reports/negative_results/adversarial_review_exp046.md`):
+1. **Frozen `EXP-046` Single-Rule Constant Theorem 1 Hamiltonian at `N = 64` (Zero Re-Tuning!)**:
+   - Primary arm (`local_zsw_8w_eta20`): `J = -3.00, gamma = 10.0, lam = 7.5, eta = 2.00` (exact same frozen rule & 8-wave high-local `(0.01, 0.94, 0.05)` 3-move kernel at `N = 64`!).
+   - **Matched Edge-Reward Control (`edge_reward_j0_ctrl`)**: `J = 0.00` + explicit linear edge reward `-3|E|` (`-3.0 * m`, matching the exact `-|J||E|` ground-state energy slope of aligned AF spins WITHOUT any spin field or bipartition!) + same `gamma = 10.0, lam = 7.5, eta = 2.00` and identical 8-wave schedule — directly isolating whether AF spin bipartition (not merely `-3|E|` density pressure!) is causally necessary for flat 2D manifold crystallization!
+   - **Pure Zero-Spin Null (`no_spin_8w_null`)**: `J = 0.00` (no edge reward, baseline reference).
+2. **Intrinsic `A01` Geometry & Non-Pinched Metrics (Replacing Fixed-`t` `d_s_loc_15`)**:
+   - Exact `A01` Deck classification (`surface.py`), exact homological systole ratio $L_{\mathrm{sys}} / \sqrt{N}$ (compact `>= 1.0`, intermediate `[0.75, 1.0)`, thin `< 0.75`), exact HiGHS MILP min-bisection (`>= 10` at `N = 64`), and size-rescaled return curve `d_s_loc(t = round(0.40 * N))` alongside `reeb_1width` and `r3b`.
+3. **Full Golden Library Provenance**: Freeze `SPECIFICATION.md` before code, commit `tests/test_exp048.py` before primary data, verify `100%` of terminal graphs with `check_048.py`, render 4-panel PNG + 3D rotating GIF (`N = 64`!) + HTML5 viewer, run independent Role 6 audit, run `research/astra/link_daily.py`, and push to `origin/main`!

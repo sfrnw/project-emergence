@@ -2213,6 +2213,43 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H083a",
+      "title": "Constant single-rule Theorem 1 Hamiltonian (J=-3, g=10, lam=7.5, eta=2.0) with 63-stage 8-wave high-local z-switch kernel (518k steps, n=12 paired seeds) crystallizes exact defect-free flat 2D manifolds at both N=36 (>=5/12) and N=48 (>=3/12). PASSED 100% of conditions: 8/12 (66.7%, 6 compact A01 classes, rms=0.025, flat=97.7%, 2sq=97.7%) at N=36 and 7/12 (58.3%, 3 compact L=8 + 4 intermediate L=6, 0 thin, rms=0.032, flat=96.0%, 2sq=96.0%) at N=48 vs 0/24 zero-spin null; 24/24 deg4/bip/zmag/sc0.",
+      "experiment": "EXP-046",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H083b",
+      "title": "Exact HiGHS MILP min-bisection (>=8), size-growing A01-calibrated 2D spatial extension (r3b >= 1.06 / 1.12), and anti-1D geometry (ds15 >= 1.72, rw >= 5.50) under EXP-046. PASSED 100% of conditions: 24/24 4-connected, 100% certified MILP min_bal=12 at both sizes, r3b=1.105/1.178, strict mean_dist growth (min48 > max36), N=48 ds15=1.735 & rw=6.00 (12/12); 48/48 standalone verified max_raw_diff=0.0.",
+      "experiment": "EXP-046",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H083c",
+      "title": "Astra Audit #2 non-circular spin-blind flat-surface paired advantage of local_zsw_8w_eta20 over J=0 null at each size (N=36, 48). PASSED strongly at BOTH sizes independently (N=36: 8/12 vs 0/12, p=0.00391; N=48: 7/12 vs 0/12, p=0.00781; pooled 15/24 vs 0/24, p=3.05e-5), certifying Stage 2 SPACE promotion 2/4 -> 3/4 (14/28).",
+      "experiment": "EXP-046",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }
