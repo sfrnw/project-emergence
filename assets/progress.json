@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 53,
-    "experiments": 83,
-    "tests_passed": 346,
+    "sessions": 54,
+    "experiments": 84,
+    "tests_passed": 349,
     "verified_papers": 46,
-    "refuted_hypotheses": 75,
+    "refuted_hypotheses": 76,
     "proved_theorems": 16,
-    "role6_audits": 60,
-    "kg_nodes": 370
+    "role6_audits": 61,
+    "kg_nodes": 374
   },
   "checks": [
     {
@@ -59,14 +59,14 @@
       "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure coordinate-free rules.",
       "level": 2,
       "verdict": "WIDTH BOUND",
-      "plain_note": "Single rule hit 19 flat tori & Klein bottles at N=36 (incl. C6xC6)",
-      "note": "Single coordinate-free rule crystallized 10/16 (EXP-040) and 5/12 (EXP-042, incl. first C6xC6) exact flat 2D surfaces at N=36 vs 0/20 spin-blind null; N=48 still froze (0/12), cured to 5/12 in Role 6 local z-switch benchmark.",
-      "plain_caveat": "Earlier EXP-017 put 2 squares per link in by hand; EXP-040/042 removed that crutch at N=36 (19 crystals across 7/10 classes) while N=48 froze—now queued for EXP-044. A01 also proved skinny Klein tubes take 63.8% of mass at N=480.",
+      "plain_note": "Single rule crystallized N=36 (7/12) & FIRST N=48 (2/12) flat surfaces",
+      "note": "EXP-044 passed H082b & H082c with 7/12 N=36 and first prospective 2/12 N=48 exact flat 2D surfaces (0/24 spin-blind null, 100% deg-4/bip/sc0, MILP bal>=10); H082a missed by 1 crystal (2/12<3/12). Role 6 8-wave cure hit 11/16 (68.8%) at N=48 for EXP-046.",
+      "plain_caveat": "EXP-044 passed 2/3 gates and eliminated all N=48 traps, missing the 3/12 N=48 bar by 1 surface; EXP-046 (8-wave local z-switch, 68.8% benchmark) is next for 3/3. A01 also proved skinny Klein tubes take 63.8% of mass at N=480.",
       "key_links": [
-        { "label": "EXP-042 report", "path": "reports/daily/2026-12-28_exp042_technical.md" },
+        { "label": "EXP-044 report", "path": "reports/daily/2026-12-28_exp044_technical.md" },
         { "label": "EXP-040 report", "path": "reports/daily/2026-12-28_exp040_technical.md" },
         { "label": "A01 surface census", "path": "research/astra/A01/REPORT.md" },
-        { "label": "Role 6 audit", "path": "reports/negative_results/adversarial_review_exp042.md" }
+        { "label": "Role 6 audit", "path": "reports/negative_results/adversarial_review_exp044.md" }
       ],
       "status": "The bounded-treewidth proposition stands. EXP-011 to EXP-017 analyzed local square rules on degree-four graphs (reaching perfect flat tori and Klein bottles up to N=80, with 2D imposed by hand). EXP-036..040 removed hard degree-4, bipartition, and square counting: single-rule cyclic warm annealing crystallized 10/16 (62.5%) exact flat tori and Klein bottles at N=36 vs 0/8 spin-blind controls, while freezing at N=48 (0/16). Astra A01 enumerated all 1,048 flat square surfaces up to N=480 and proved thin Klein-bottle mass stays >= 1/3. Stage credit stays 2/4 pending prospective N=48 crystallization."
     },

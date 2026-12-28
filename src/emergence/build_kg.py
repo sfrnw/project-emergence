@@ -1008,4 +1008,20 @@ if __name__ == "__main__":
         "date": TODAY,
         "epistemic_status": "OBSERVED",
     })
+    s1_nodes.append({
+        "id": "exp:EXP-044",
+        "type": "Experiment",
+        "label": "EXP-044: Exact-Symmetric Local z-Switch 3-Move Kernel Multi-Size Crystallization (N=36, 48; 2/3 Gates: H082b/c OBSERVED, First Prospective N=48 Crystals)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-044",
+        "target": "exp:EXP-042",
+        "type": "Depends on",
+        "evidence": "Eliminates 100% of |E|=97, K_{2,3}, and pinched-cut defects across 24/24 primary runs (48/48 standalone verified max_raw_diff=0.0): hits 7/12 (58.3%) N=36 compact crystals and first-ever prospective 2/12 N=48 crystals (torus-6-2-8 & diagonal-6-8-0, 0 thin), passing H082b & H082c cleanly while missing H082a by 1 crystal (2/12 < 3/12); Role 6 8-wave high-local benchmark jumps N=48 to 11/16 (68.8%) for EXP-046.",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-044/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)
