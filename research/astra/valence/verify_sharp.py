@@ -68,6 +68,10 @@ def frames(g):
         raise ValueError("common-neighbor excess")
     at = {}
     for u in g:
+        # A link with a chord can still have eight cyclic traversals.
+        if any(sum(len(set(g[x]) & set(g[y])) == 2 for y in g[u] if y != x) != 2
+               for x in g[u]):
+            raise ValueError("invalid link")
         at[u] = []
         for p in permutations(g[u]):
             if all(len(set(g[x]) & set(g[y])) == 2 for x, y in zip(p, p[1:]+p[:1])):
