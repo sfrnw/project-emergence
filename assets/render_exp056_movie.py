@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 BG = "#FAF7F0"
 PANEL = "#F3EEE4"
 INK = "#1E222A"
@@ -58,7 +58,7 @@ def main() -> None:
     for f_idx in range(n_total):
         st_idx = min(n_stages - 1, f_idx // 4)
         yaw = 0.45 + 2.0 * math.pi * (f_idx / max(1, n_total))
-        fig, axes = plt.subplots(2, 2, figsize=(8.4, 7.6), dpi=105)
+        fig, axes = plt.subplots(2, 2, figsize=(7.6, 6.9), dpi=84)
         fig.patch.set_facecolor(BG)
 
         for ax, (pkey, title, accent) in zip(axes.ravel(), panels):
@@ -100,7 +100,7 @@ def main() -> None:
         fig.tight_layout(rect=[0.0, 0.02, 1.0, 0.955])
         fig.canvas.draw()
         rgba = np.asarray(fig.canvas.buffer_rgba())
-        frames_pil.append(Image.fromarray(rgba).convert("P", palette=Image.ADAPTIVE, colors=128))
+        frames_pil.append(Image.fromarray(rgba).convert("P", palette=Image.ADAPTIVE, colors=64))
         plt.close(fig)
 
     out_gif = ROOT / "assets" / "exp056-strictly-local-crystallization.gif"

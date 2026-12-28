@@ -104,10 +104,21 @@ def main() -> None:
     c48 = df[(df["arm"] == "strictly_local_edge_ctrl") & (df["n"] == 48)].sort_values("seed")
     ax.scatter(c48["reeb_1width"], c48["d_s_loc_15"], color=CORAL, marker="s", s=72, edgecolor=INK, label="N=48 Spinless Ctrl (0/6 bip)")
     ax.scatter(j48["reeb_1width"], j48["d_s_loc_15"], color=TEAL, marker="o", s=85, edgecolor=INK, label="N=48 Strictly Local J=-6.5 (w=0)")
-    for _, r in j48.iterrows():
-        ax.annotate(f"s{int(r['seed'])}\nLB≥{int(r['bal_cut_dual_lb'])}", (r["reeb_1width"], r["d_s_loc_15"]), xytext=(5, 4), textcoords="offset points", fontsize=7.5, color=INK)
+    j48_sorted = j48.sort_values(["reeb_1width", "d_s_loc_15"]).reset_index(drop=True)
+    y_offsets = [-14, -4, 6, 15, -4, 6]
+    for i_pt, (_, r) in enumerate(j48_sorted.iterrows()):
+        dx = -44 if float(r["reeb_1width"]) >= 5.9 else 8
+        dy = y_offsets[i_pt % len(y_offsets)] if float(r["reeb_1width"]) >= 5.9 else 4
+        ax.annotate(
+            f"s{int(r['seed'])} (LB≥{int(r['bal_cut_dual_lb'])})",
+            (r["reeb_1width"], r["d_s_loc_15"]),
+            xytext=(dx, dy), textcoords="offset points", fontsize=7.5, color=INK,
+            arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.6) if abs(dy) > 8 else None,
+        )
     ax.axhline(1.65, color=TEAL, linestyle=":", linewidth=1.0, alpha=0.8)
     ax.axvline(5.20, color=TEAL, linestyle=":", linewidth=1.0, alpha=0.8)
+    ax.set_xlim(3.85, 6.28)
+    ax.set_ylim(1.54, 1.97)
     ax.set_xlabel("Reeb 1-Width (1D Strip Rejection)")
     ax.set_ylabel("Local Spectral Dimension d_s(t=15)")
     ax.set_title("C. N = 48 Intrinsic 2D Geometry & Exact MILP Cuts", fontsize=11, fontweight="bold", pad=8)
@@ -121,7 +132,9 @@ def main() -> None:
     n_conn = int((df["n_components"] == 1).sum())
     n_tot = len(df)
     a01_keys = df[(df["arm"] == "strictly_local_j65") & (df["non_thin_flat_2d"])]["a01_key"].value_counts().to_dict()
-    keys_str = ", ".join(f"{k} (x{v})" for k, v in list(a01_keys.items())[:4]) or "none"
+    a01_items = [f"{k} (x{v})" for k, v in a01_keys.items()]
+    keys_line1 = ", ".join(a01_items[:2]) or "none"
+    keys_line2 = ", ".join(a01_items[2:])
     txt = (
         "Theorem 20 & EXP-056 Summary\n"
         "───────────────────────────────────────────\n"
@@ -138,12 +151,14 @@ def main() -> None:
         f"H090c (Barrier & Zero-Wolff):      {'PASS' if g['H090c']['pass'] else 'FAIL'}\n"
         f"  J=-6.5 vs J=-3.0 bip p={g['H090c']['barrier_bip_p']:.5f}, Δcryst={g['H090c']['cryst_delta_j65_minus_j3']:+d}\n"
         f"  Paired-8 zero-Wolff vs Wolff: {g['H090c']['paired8_j65_crystals']}/8 vs {g['H090c']['paired8_wolff_crystals']}/8\n\n"
-        f"A01 surfaces (primary): {keys_str}"
+        f"A01 surfaces (primary, 8 total):\n"
+        f"  {keys_line1}\n"
+        f"  {keys_line2}"
     )
     ax.text(
-        0.04, 0.96, txt, transform=ax.transAxes, va="top", ha="left",
-        fontsize=8.6, family="monospace", color=INK,
-        bbox=dict(boxstyle="round,pad=0.6", facecolor=PANEL, edgecolor="#CFC7B8", linewidth=1.1),
+        0.02, 0.98, txt, transform=ax.transAxes, va="top", ha="left",
+        fontsize=8.2, family="monospace", color=INK,
+        bbox=dict(boxstyle="round,pad=0.55", facecolor=PANEL, edgecolor="#CFC7B8", linewidth=1.1),
     )
 
     fig.suptitle(
