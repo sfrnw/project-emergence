@@ -137,7 +137,7 @@ def main() -> None:
         rd = r.to_dict()
         tag = f"{rd['arm']}_N{int(rd['n'])}_s{int(rd['seed'])}"
         tasks.append((rd, npz[f"A_{tag}"], npz[f"S_{tag}"]))
-    with ProcessPoolExecutor(max_workers=8) as ex:
+    with ProcessPoolExecutor(max_workers=4) as ex:
         out = list(ex.map(_verify_one, tasks))
 
     mismatches = 0

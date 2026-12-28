@@ -45,14 +45,16 @@ def main() -> None:
                c="#0F766E", marker="D", s=75, zorder=5, label="PT T=0.28 from G_{N/2} U G_{N/2}")
     ax.scatter([48, 64], [ag["pt_from_two_tori_N48"]["cold_conn_frac_mean"] * 100.0, ag["pt_from_two_tori_N64"]["cold_conn_frac_mean"] * 100.0],
                c="#C83E2B", marker="X", s=85, zorder=5, label="PT T=0.28 from T_{N/2} U T_{N/2}")
-    ax.annotate("N=96: 36.1%\n(majority split)", xy=(96, 36.08), xytext=(72, 18),
-                arrowprops=dict(arrowstyle="->", color="#C83E2B", lw=1.1), fontsize=8.2, color="#C83E2B", fontweight="bold")
+    ax.annotate("N=96: 36.1%\n(majority split)", xy=(96, 36.08), xytext=(96, 63),
+                ha="center", arrowprops=dict(arrowstyle="->", color="#C83E2B", lw=1.1),
+                fontsize=8.2, color="#C83E2B", fontweight="bold")
     ax.set_xlabel("System Size N (even, N = 18..120)")
     ax.set_ylabel("Single-Component Share (%)")
-    ax.set_ylim(-5, 108)
+    ax.set_xlim(14, 125)
+    ax.set_ylim(-6, 110)
     ax.set_title("A. Theorem 18 Equilibrium Fission vs Finite-T PT", fontweight="bold", loc="left")
     ax.grid(alpha=0.22)
-    ax.legend(frameon=False, fontsize=7.8, loc="lower left")
+    ax.legend(frameon=False, fontsize=7.6, loc="lower left", bbox_to_anchor=(0.0, 0.13))
 
     # Panel B: Cold-replica connectivity across 3 start arms
     ax = axes[0, 1]
