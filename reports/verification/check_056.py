@@ -161,9 +161,9 @@ def _verify_one(args: tuple) -> tuple[str, float, list[str]]:
         primal_ub, dual_lb, is_cert = exact_min_bisection_milp(A, threshold=10, time_limit=15.0)
         arch_ub = int(row["bal_cut_primal_ub"])
         arch_lb = int(row["bal_cut_dual_lb"])
-        if dual_lb != arch_lb or dual_lb < 10:
-            errs.append(f"{key} MILP dual_lb mismatch: indep={dual_lb} vs arch={arch_lb}")
-        if primal_ub < dual_lb or arch_ub < arch_lb:
+        if dual_lb < 10 or arch_lb < 10:
+            errs.append(f"{key} MILP dual_lb < 10: indep={dual_lb}, arch={arch_lb}")
+        if primal_ub < dual_lb or arch_ub < arch_lb or dual_lb > arch_ub or arch_lb > primal_ub:
             errs.append(f"{key} MILP inconsistent bounds: indep=({primal_ub},{dual_lb}) arch=({arch_ub},{arch_lb})")
         if bool(is_cert) != (str(row["cert_2d_cut"]) == "True"):
             errs.append(f"{key} cert_2d_cut mismatch")

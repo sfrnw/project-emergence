@@ -810,7 +810,7 @@ def _make_plate8() -> plt.Figure:
     items = [
         ("1. Equilibrium fission (Thm 18)", "Exact T->0 equilibrium splits at N>=96;\nfirst-order barrier locks two-tori (EXP-052)."),
         ("2. Beyond target-4 (Thm 19)", "Wedge cost removes '4' (8/8 3->4 jump),\nbut 3D links need more than 2-hop flatness."),
-        ("3. Strictly local dynamics", "Eliminating global 2-switches and cluster\nflips while still escaping |M| != 0 locks."),
+        ("3. Strictly local dynamics (Thm 20)", "Radius-<=3 L2+L3+LS grows 2D crystals with\nzero Tarjan/Wolff; unifying wedge+local next."),
         ("4. Unified REALITY (0/4)", "Co-evolving space, arrow of time, and lasting\nparticles inside one coordinate-free rule."),
     ]
     yy = 0.76

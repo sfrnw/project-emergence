@@ -1265,4 +1265,47 @@ if __name__ == "__main__":
             "date": TODAY,
             "epistemic_status": "OBSERVED",
         })
+    s1_nodes.append({
+        "id": "eq:strictly_local_topological_conservation_theorem",
+        "type": "Equation",
+        "label": "Theorem 20: Exact Proposal Symmetry, Connected-Component Partition Conservation & Single-Universe Ergodicity of Strictly Local Radius-3 Graph Dynamics (L2+L3+LS)",
+        "epistemic_status": "DERIVED",
+    })
+    s1_nodes.append({
+        "id": "exp:EXP-056",
+        "type": "Experiment",
+        "label": "EXP-056: 100% Strictly Local Radius-3 Single-Universe 2D Crystallization (50/50 zero-Tarjan conn; 6/10 N=36 & 2/6 N=48 zero-Wolff crystals; 10/10 vs 0/10 local barrier; H090a/b/c strict REFUTED)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "eq:strictly_local_topological_conservation_theorem",
+        "target": "exp:EXP-056",
+        "type": "Supports",
+        "evidence": "Proves exact Q(G->G')=Q(G'->G) (Hastings=1, zero global |E|), exact component-partition conservation Pi(G')=Pi(G) (zero Tarjan/BFS), irreducibility & single-universe ergodicity on C_N for all N>=3, p_2>0, and necessity of L2 (K_{1,N-1} fixed point); brute-force verified in exact rational arithmetic across 16,127 transitions (0 errors) and certified [DERIVED] (proved_theorems=20).",
+        "confidence": 1.0,
+        "source_ref": "mathematics/proofs/strictly_local_topological_conservation_theorem.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-056",
+        "target": "exp:EXP-052",
+        "type": "Depends on",
+        "evidence": "Dynamically bypasses Theorem 18 equilibrium fission via strictly local topological conservation (50/50 connected, 0 Tarjan/BFS, 0 global moves, 0 Wolff on primary): 6/10 N=36 & 2/6 N=48 exact flat 2D crystals (6/6 exact MILP optima 12..16), 10/10 vs 0/10 local barrier p=0.000977, 0/16 spinless ctrl; all 3 strict composite gates REFUTED (50/50 verified max_raw_diff=6.66e-16, 2/2 bit-exact replays).",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-056/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    for h_id in ("H090a", "H090b", "H090c"):
+        s1_edges.append({
+            "source": "exp:EXP-056",
+            "target": "hyp:" + h_id,
+            "type": "Contradicts",
+            "evidence": f"EXP-056 pre-registered composite gate {h_id} strictly REFUTED (zero goalpost moving; 50/50 verified max_raw_diff=6.66e-16, 2/2 bit-exact replays).",
+            "confidence": 1.0,
+            "source_ref": "results/EXP-056/summary.json",
+            "date": TODAY,
+            "epistemic_status": "OBSERVED",
+        })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

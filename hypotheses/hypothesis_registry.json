@@ -2401,6 +2401,44 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H090a",
+      "title": "Strictly local radius-<=3 Markov dynamics (L2+L3+LS+radius-1 heat-bath; zero Tarjan/BFS, zero global moves, zero global |E| Hastings ratio, zero Wolff) conserves single-universe connectivity 50/50 and crystallizes flat 2D manifolds at N=36 and N=48. REFUTED (zero goalpost moving): passed H090a.1 (50/50 connected, 4/4 pre-data unit tests incl. 728-graph N=5 Boltzmann), H090a.2 (N=36: 6/10 non-thin crystals, 10/10 bip, 10/10 |M|=0), and 6/7 N=48 checks (2/6 exact zero-Wolff crystals diagonal-8-6-0 & axial-8-6-0, d4=0.9722, rms=0.0565, flat=0.8545, ds15=1.845, reeb=5.833, 6/6 exact MILP optima 12..16 >= 10), missing only N=48 bip&frust=0&|M|=0 by 1 run (4/6 vs >=5/6).",
+      "experiment": "EXP-056",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H090b",
+      "title": "Causal necessity of antiferromagnetic spins under 100% strictly local dynamics vs matched spinless linear edge-reward control (J=0, mu=6.5). REFUTED on narrow statistical threshold (zero goalpost moving): spinless control gave 0/16 crystals and 0/16 bipartite graphs, but paired N=36 crystals (6 vs 0) gave one-sided sign p=0.015625 >= 0.01 and N=48 rms_kappa wins were 5/6 (p=0.1094 vs 6/6, losing on s4).",
+      "experiment": "EXP-056",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H090c",
+      "title": "Analytic local triangle-annihilation barrier (2*lam - 2*|J| = +9.0 at J=-3 vs +2.0 at J=-6.5) and zero-Wolff non-inferiority on paired N=36 seeds. REFUTED (zero goalpost moving): barrier prediction H090c.1 passed decisively (10/10 vs 0/10 exact bipartition p=0.000977, 6/10 vs 0/10 crystals; all 10/10 J=-3 runs trapped at exact frust=2), while H090c.2 failed because adding Wolff clusters raised paired-8 yield from 5/8 (mean |M|=0.0) to 7/8.",
+      "experiment": "EXP-056",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

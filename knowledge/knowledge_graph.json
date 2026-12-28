@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-28T21:03:45.559676+00:00",
-  "node_count": 402,
-  "edge_count": 249,
+  "generated_utc": "2026-12-28T22:24:07.422362+00:00",
+  "node_count": 407,
+  "edge_count": 254,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2135,6 +2135,24 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H090a",
+      "type": "Hypothesis",
+      "label": "H090a: Strictly local radius-<=3 Markov dynamics (L2+L3+LS+radius-1 heat-bath; zero Tarjan/BFS, zero global moves, zero global |E| Hastings ratio, zero Wolff) conserves single-universe connectivity 50/50 and crystallizes flat 2D manifolds at N=36 and N=48. REFUTED (zero goalpost moving): passed H090a.1 (50/50 connected, 4/4 pre-data unit tests incl. 728-graph N=5 Boltzmann), H090a.2 (N=36: 6/10 non-thin crystals, 10/10 bip, 10/10 |M|=0), and 6/7 N=48 checks (2/6 exact zero-Wolff crystals diagonal-8-6-0 & axial-8-6-0, d4=0.9722, rms=0.0565, flat=0.8545, ds15=1.845, reeb=5.833, 6/6 exact MILP optima 12..16 >= 10), missing only N=48 bip&frust=0&|M|=0 by 1 run (4/6 vs >=5/6).",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H090b",
+      "type": "Hypothesis",
+      "label": "H090b: Causal necessity of antiferromagnetic spins under 100% strictly local dynamics vs matched spinless linear edge-reward control (J=0, mu=6.5). REFUTED on narrow statistical threshold (zero goalpost moving): spinless control gave 0/16 crystals and 0/16 bipartite graphs, but paired N=36 crystals (6 vs 0) gave one-sided sign p=0.015625 >= 0.01 and N=48 rms_kappa wins were 5/6 (p=0.1094 vs 6/6, losing on s4).",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H090c",
+      "type": "Hypothesis",
+      "label": "H090c: Analytic local triangle-annihilation barrier (2*lam - 2*|J| = +9.0 at J=-3 vs +2.0 at J=-6.5) and zero-Wolff non-inferiority on paired N=36 seeds. REFUTED (zero goalpost moving): barrier prediction H090c.1 passed decisively (10/10 vs 0/10 exact bipartition p=0.000977, 6/10 vs 0/10 crystals; all 10/10 J=-3 runs trapped at exact frust=2), while H090c.2 failed because adding Wolff clusters raised paired-8 yield from 5/8 (mean |M|=0.0) to 7/8.",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2594,6 +2612,18 @@
       "id": "cex:octahedral_link_non_cubical_3d",
       "type": "Counterexample",
       "label": "Local 3D Octahedral Vertex Links K_{2,2,2} Under 2-Hop Congestion Do Not Automatically Close 3-Cubes Q_3 (EXP-054 dim3_r11 s3: 4/6 Octahedral Vertices in 0 Cubes)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "eq:strictly_local_topological_conservation_theorem",
+      "type": "Equation",
+      "label": "Theorem 20: Exact Proposal Symmetry, Connected-Component Partition Conservation & Single-Universe Ergodicity of Strictly Local Radius-3 Graph Dynamics (L2+L3+LS)",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "exp:EXP-056",
+      "type": "Experiment",
+      "label": "EXP-056: 100% Strictly Local Radius-3 Single-Universe 2D Crystallization (50/50 zero-Tarjan conn; 6/10 N=36 & 2/6 N=48 zero-Wolff crystals; 10/10 vs 0/10 local barrier; H090a/b/c strict REFUTED)",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -5097,6 +5127,56 @@
       "evidence": "EXP-054 pre-registered gate H089c strictly REFUTED (zero goalpost moving; 60/60 verified max_raw_diff=6.22e-15, 2/2 bit-exact replays).",
       "confidence": 1.0,
       "source_ref": "results/EXP-054/summary.json",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "eq:strictly_local_topological_conservation_theorem",
+      "target": "exp:EXP-056",
+      "type": "Supports",
+      "evidence": "Proves exact Q(G->G')=Q(G'->G) (Hastings=1, zero global |E|), exact component-partition conservation Pi(G')=Pi(G) (zero Tarjan/BFS), irreducibility & single-universe ergodicity on C_N for all N>=3, p_2>0, and necessity of L2 (K_{1,N-1} fixed point); brute-force verified in exact rational arithmetic across 16,127 transitions (0 errors) and certified [DERIVED] (proved_theorems=20).",
+      "confidence": 1.0,
+      "source_ref": "mathematics/proofs/strictly_local_topological_conservation_theorem.md",
+      "date": "2026-12-28",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "exp:EXP-056",
+      "target": "exp:EXP-052",
+      "type": "Depends on",
+      "evidence": "Dynamically bypasses Theorem 18 equilibrium fission via strictly local topological conservation (50/50 connected, 0 Tarjan/BFS, 0 global moves, 0 Wolff on primary): 6/10 N=36 & 2/6 N=48 exact flat 2D crystals (6/6 exact MILP optima 12..16), 10/10 vs 0/10 local barrier p=0.000977, 0/16 spinless ctrl; all 3 strict composite gates REFUTED (50/50 verified max_raw_diff=6.66e-16, 2/2 bit-exact replays).",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-056/SPECIFICATION.md",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-056",
+      "target": "hyp:H090a",
+      "type": "Contradicts",
+      "evidence": "EXP-056 pre-registered composite gate H090a strictly REFUTED (zero goalpost moving; 50/50 verified max_raw_diff=6.66e-16, 2/2 bit-exact replays).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-056/summary.json",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-056",
+      "target": "hyp:H090b",
+      "type": "Contradicts",
+      "evidence": "EXP-056 pre-registered composite gate H090b strictly REFUTED (zero goalpost moving; 50/50 verified max_raw_diff=6.66e-16, 2/2 bit-exact replays).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-056/summary.json",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-056",
+      "target": "hyp:H090c",
+      "type": "Contradicts",
+      "evidence": "EXP-056 pre-registered composite gate H090c strictly REFUTED (zero goalpost moving; 50/50 verified max_raw_diff=6.66e-16, 2/2 bit-exact replays).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-056/summary.json",
       "date": "2026-12-28",
       "epistemic_status": "OBSERVED"
     }
