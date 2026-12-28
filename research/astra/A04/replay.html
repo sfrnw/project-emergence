@@ -2,18 +2,19 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A04 | After the split</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#10171e;color:#eef6fa;font:16px/1.5 system-ui,sans-serif}
-main{width:min(1020px,96%);margin:4vh auto;padding:0 10px}h1{font-size:clamp(28px,5vw,47px);letter-spacing:-.04em;margin:4px 0}
-p{margin:6px 0 16px;color:#bdcdd5;max-width:84ch}small{color:#8ed7e4;font:600 13px monospace;letter-spacing:.13em}
+*{box-sizing:border-box}body{margin:0;background:#FAF7F0;color:#1C1A17;font:16px/1.55 Georgia,serif}
+main{width:min(1020px,96%);margin:3.5vh auto;padding:0 12px}h1{font-size:clamp(28px,4.5vw,42px);letter-spacing:-.02em;margin:4px 0 8px;color:#141210}
+p{margin:6px 0 16px;color:#4A453D;max-width:84ch;font-family:system-ui,sans-serif;font-size:15px}small{color:#C83E2B;font:600 12px monospace;letter-spacing:.1em}
 .row,header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}
-button,select{background:#203240;color:inherit;font:inherit;border:1px solid #456077;border-radius:7px;padding:7px 10px;max-width:100%}
-button{color:#10202a;background:#95e4ed;min-width:84px;cursor:pointer;font-weight:600}
-section{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-article{min-width:0;background:#16222d;border:1px solid #314653;border-radius:14px;padding:10px}
-h2{font-size:clamp(14px,2vw,20px);margin:0;color:#7ce6d0}article+article h2{color:#ffb481}
-canvas{display:block;width:100%;touch-action:none;cursor:grab}output,b{font-variant-numeric:tabular-nums}
-input{flex:1;min-width:60px;accent-color:#89d4e4}#meta{font:14px monospace;color:#bbd1de;margin:16px 0}
-@media(max-width:620px){main{margin:12px auto}section{gap:4px}article{padding:5px}header{gap:2px;font-size:13px}}
+button,select{background:#FAF7F0;color:#1C1A17;font:14px system-ui,sans-serif;border:1px solid #C8BFA9;border-radius:2px;padding:6px 10px;max-width:100%}
+button{color:#FAF7F0;background:#1B4D89;border-color:#1B4D89;min-width:84px;cursor:pointer;font-weight:600}
+section{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+article{min-width:0;background:#F5F1E6;border:1px solid #DCD4C2;border-top:3px solid #1B4D89;border-radius:2px;padding:12px}
+article+article{border-top-color:#C83E2B}
+h2{font-size:clamp(15px,2vw,20px);margin:0;color:#1B4D89}article+article h2{color:#C83E2B}
+canvas{display:block;width:100%;touch-action:none;cursor:grab}output,b{font-variant-numeric:tabular-nums;font-family:monospace}
+input{flex:1;min-width:60px;accent-color:#C83E2B}#meta{font:13px monospace;color:#6E685C;margin:14px 0}
+@media(max-width:620px){main{margin:12px auto}section{gap:6px}article{padding:6px}header{gap:2px;font-size:13px}}
 </style>
 <main>
 <small>PROJECT EMERGENCE / ASTRA A04</small>
@@ -48,10 +49,10 @@ function paint(){
  });
  const scale=Math.max(3,...r.arms.flat().map(sum));
  r.arms.forEach((frames,i)=>{
-  const ctx=get(i?"right":"left").getContext("2d"), color=i?"#ffb481":"#7ce6d0", bits=frames[t];
+  const ctx=get(i?"right":"left").getContext("2d"), color=i?"#C83E2B":"#1B4D89", bits=frames[t];
   get(i?"b":"a").textContent=sum(bits)+(sum(bits)==1?" bit":" bits");
   ctx.clearRect(0,0,840,630);
-  ctx.strokeStyle="#4a6478";ctx.lineWidth=2;
+  ctx.strokeStyle="#C8BFA9";ctx.lineWidth=2;
   ctx.beginPath();
   for(const [a,b] of g.edges){ctx.moveTo(...points[a].slice(0,2));ctx.lineTo(...points[b].slice(0,2))}
   ctx.stroke();
@@ -59,10 +60,10 @@ function paint(){
   for(const j of order){
    const [x,y,z]=points[j], k=bits[j];
    ctx.beginPath();ctx.arc(x,y,k?19+2*k:7+z*2,0,2*Math.PI);
-   ctx.fillStyle=k?color:"#8aa7bb";ctx.fill();
-   if(k){ctx.fillStyle="#10171e";ctx.font="bold 27px system-ui";ctx.textAlign="center";ctx.fillText(k,x,y+9)}
+   ctx.fillStyle=k?color:"#9E9687";ctx.fill();
+   if(k){ctx.fillStyle="#FAF7F0";ctx.font="bold 27px system-ui";ctx.textAlign="center";ctx.fillText(k,x,y+9)}
   }
-  ctx.strokeStyle="#425569";ctx.beginPath();ctx.moveTo(28,614);ctx.lineTo(812,614);ctx.stroke();
+  ctx.strokeStyle="#DCD4C2";ctx.beginPath();ctx.moveTo(28,614);ctx.lineTo(812,614);ctx.stroke();
   ctx.strokeStyle=color;ctx.lineWidth=4;ctx.beginPath();
   for(let k=0;k<=t;k++)ctx.lineTo(28+56*k,614-59*sum(frames[k])/scale);
   ctx.stroke();ctx.fillStyle=color;ctx.fillRect(23+56*t,609-59*sum(bits)/scale,10,10);

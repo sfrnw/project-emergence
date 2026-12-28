@@ -13,6 +13,16 @@ import math
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
+
+def _editorial_font(size: int = 12):
+    for p in ("C:/Windows/Fonts/segoeui.ttf", "segoeui.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
+        try:
+            return ImageFont.truetype(p, size)
+        except OSError:
+            continue
+    return ImageFont.load_default()
+
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "results" / "EXP-024" / "coevolving_movie_data.json"
 OUT_GIF = ROOT / "assets" / "exp024-coevolving-spin-graph.gif"
@@ -35,11 +45,11 @@ def project(
 
 def render_gif(data: dict) -> None:
     W_img, H_img = 1080, 440
-    font = ImageFont.load_default()
+    font = _editorial_font(12)
     arm_specs = [
-        ("ferro_soft_deg", "Ferro (J=+0.6, k=0)", (248, 113, 113)),
-        ("antiferro_soft_deg", "Antiferro (J=-0.6, k=0)", (251, 191, 36)),
-        ("antiferro_cn2_soft_deg", "Antiferro+cn<=2 (J=-0.6, k=1.5)", (52, 211, 153)),
+        ("ferro_soft_deg", "Ferro (J=+0.6, k=0)", (200, 62, 43)),
+        ("antiferro_soft_deg", "Antiferro (J=-0.6, k=0)", (196, 132, 24)),
+        ("antiferro_cn2_soft_deg", "Antiferro+cn<=2 (J=-0.6, k=1.5)", (27, 77, 137)),
     ]
     n_stages = len(data["arms"]["ferro_soft_deg"]["frames"])
     sub_steps = 5
@@ -49,7 +59,7 @@ def render_gif(data: dict) -> None:
         si = fi // sub_steps
         ang_y = 0.35 + 2.0 * math.pi * (fi / float(n_stages * sub_steps))
         ang_x = 0.32
-        img = Image.new("RGB", (W_img, H_img), (15, 23, 42))
+        img = Image.new("RGB", (W_img, H_img), (250, 247, 240))
         draw = ImageDraw.Draw(img)
 
         fr0 = data["arms"]["ferro_soft_deg"]["frames"][si]
@@ -58,7 +68,7 @@ def render_gif(data: dict) -> None:
             f"EXP-024 Single-Rule Co-Evolving Spin-Graph Annealing (N=40, seed=0) | "
             f"Stage: {fr0['stage']} (beta={fr0['beta']:.2f}, sweep={fr0['sweep']}) | "
             f"3D layout from graph path lengths only",
-            fill=(226, 232, 240),
+            fill=(28, 26, 23),
             font=font,
         )
 
@@ -72,7 +82,7 @@ def render_gif(data: dict) -> None:
                 (20 + idx * 360, 50),
                 f"LCC={fr['lcc_frac']:.2f} ({fr['n_components']} comp) | "
                 f"tri/N={fr['triangles_per_n']:.2f} sq/N={fr['squares_per_n']:.2f} | {bip_str}",
-                fill=(148, 163, 184),
+                fill=(110, 104, 92),
                 font=font,
             )
 
@@ -88,21 +98,21 @@ def render_gif(data: dict) -> None:
 
             for _, u, v, same_spin in edge_items:
                 if arm_key == "ferro_soft_deg":
-                    col = (96, 165, 250) if same_spin else (239, 68, 68)
+                    col = (96, 165, 250) if same_spin else (200, 62, 43)
                 else:
-                    col = (239, 68, 68) if same_spin else (100, 116, 139)
+                    col = (200, 62, 43) if same_spin else (182, 174, 158)
                 draw.line([pts[u][0], pts[u][1], pts[v][0], pts[v][1]], fill=col, width=1)
 
             verts = sorted(range(len(pts)), key=lambda u: pts[u][2])
             for u in verts:
                 px, py, _ = pts[u]
-                col = (56, 189, 248) if spins[u] > 0 else (244, 114, 182)
-                draw.ellipse([px - 4, py - 4, px + 4, py + 4], fill=col, outline=(15, 23, 42))
+                col = (27, 77, 137) if spins[u] > 0 else (200, 62, 43)
+                draw.ellipse([px - 4, py - 4, px + 4, py + 4], fill=col, outline=(250, 247, 240))
 
         draw.text(
             (16, H_img - 22),
-            "Vertices colored by spin copy S^(0): cyan = +1, pink = -1 | Frustrated edges highlighted in red",
-            fill=(148, 163, 184),
+            "Vertices colored by spin copy S^(0): blue = +1, red = -1 | Frustrated edges highlighted in red",
+            fill=(110, 104, 92),
             font=font,
         )
         pil_frames.append(img.convert("P", palette=Image.ADAPTIVE, colors=64))
@@ -131,18 +141,18 @@ def render_html(data: dict) -> None:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EXP-024 Single-Rule Co-Evolving Spin-Graph Hamiltonians (3D Interactive)</title>
 <style>
-  body {{ margin:0; padding:20px; background:#0f172a; color:#f1f5f9; font-family:system-ui,-apple-system,sans-serif; }}
+  body {{ margin:0; padding:20px; background:#FAF7F0; color:#1C1A17; font-family:system-ui,-apple-system,sans-serif; }}
   h1 {{ font-size:1.25rem; margin:0 0 6px; }}
-  .sub {{ color:#94a3b8; font-size:0.88rem; margin-bottom:14px; max-width:1040px; line-height:1.45; }}
+  .sub {{ color:#6E685C; font-size:0.88rem; margin-bottom:14px; max-width:1040px; line-height:1.45; }}
   .controls {{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }}
-  button {{ background:#1e293b; color:#f8fafc; border:1px solid #334155; border-radius:6px; padding:6px 12px; cursor:pointer; font-size:0.85rem; }}
-  button:hover {{ background:#334155; }}
-  input[type=range] {{ width:240px; accent-color:#38bdf8; }}
+  button {{ background:#F5F1E6; color:#f8fafc; border:1px solid #DCD4C2; border-radius:6px; padding:6px 12px; cursor:pointer; font-size:0.85rem; }}
+  button:hover {{ background:#DCD4C2; }}
+  input[type=range] {{ width:240px; accent-color:#1B4D89; }}
   .grid {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:14px; max-width:1160px; }}
-  .card {{ background:#1e293b; border:1px solid #334155; border-radius:10px; padding:12px; }}
+  .card {{ background:#F5F1E6; border:1px solid #DCD4C2; border-radius:10px; padding:12px; }}
   .card h2 {{ margin:0 0 4px; font-size:0.98rem; }}
-  .meta {{ color:#94a3b8; font-size:0.78rem; margin-bottom:8px; font-family:ui-monospace,monospace; }}
-  canvas {{ width:100%; height:300px; background:#0b1120; border-radius:6px; display:block; }}
+  .meta {{ color:#6E685C; font-size:0.78rem; margin-bottom:8px; font-family:ui-monospace,monospace; }}
+  canvas {{ width:100%; height:300px; background:#FAF7F0; border-radius:6px; display:block; }}
 </style>
 </head>
 <body>
@@ -150,7 +160,7 @@ def render_html(data: dict) -> None:
 <p class="sub">
   All three panels run ONE coupled Metropolis spin-graph Hamiltonian with ZERO hard degree-4, ZERO hard bipartition,
   ZERO explicit square counting, and ZERO coordinates. 3D vertex positions come strictly from shortest-path stress
-  majorization for visualization only. Cyan/pink nodes show spin copy S^(0) = +1 / -1; red edges are frustrated.
+  majorization for visualization only. Blue/red nodes show spin copy S^(0) = +1 / -1; red edges are frustrated.
 </p>
 <div class="controls">
   <button id="playBtn">Pause</button>
@@ -164,12 +174,12 @@ def render_html(data: dict) -> None:
     <canvas id="c_ferro_soft_deg" width="360" height="300"></canvas>
   </div>
   <div class="card">
-    <h2 style="color:#fbbf24">Antiferro (J=-0.6, k=0)</h2>
+    <h2 style="color:#C98A1E">Antiferro (J=-0.6, k=0)</h2>
     <div id="m_antiferro_soft_deg" class="meta"></div>
     <canvas id="c_antiferro_soft_deg" width="360" height="300"></canvas>
   </div>
   <div class="card">
-    <h2 style="color:#34d399">Antiferro + cn&lt;=2 (J=-0.6, k=1.5)</h2>
+    <h2 style="color:#1B4D89">Antiferro + cn&lt;=2 (J=-0.6, k=1.5)</h2>
     <div id="m_antiferro_cn2_soft_deg" class="meta"></div>
     <canvas id="c_antiferro_cn2_soft_deg" width="360" height="300"></canvas>
   </div>
@@ -226,9 +236,9 @@ function drawArm(armKey) {{
     ctx.moveTo(pts[u][0], pts[u][1]);
     ctx.lineTo(pts[v][0], pts[v][1]);
     if (armKey === "ferro_soft_deg") {{
-      ctx.strokeStyle = same ? "#60a5fa" : "#ef4444";
+      ctx.strokeStyle = same ? "#60a5fa" : "#C83E2B";
     }} else {{
-      ctx.strokeStyle = same ? "#ef4444" : "#64748b";
+      ctx.strokeStyle = same ? "#C83E2B" : "#64748b";
     }}
     ctx.lineWidth = 1.2;
     ctx.stroke();
@@ -238,9 +248,9 @@ function drawArm(armKey) {{
   for (const [, u] of order) {{
     ctx.beginPath();
     ctx.arc(pts[u][0], pts[u][1], 4.4, 0, Math.PI * 2);
-    ctx.fillStyle = spins[u] > 0 ? "#38bdf8" : "#f472b6";
+    ctx.fillStyle = spins[u] > 0 ? "#1B4D89" : "#C83E2B";
     ctx.fill();
-    ctx.strokeStyle = "#0f172a";
+    ctx.strokeStyle = "#FAF7F0";
     ctx.lineWidth = 1;
     ctx.stroke();
   }}

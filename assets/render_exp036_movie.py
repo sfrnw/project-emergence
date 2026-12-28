@@ -3,7 +3,7 @@
 across 160,000 exact detailed-balance MC steps.
 
 3D vertex positions come purely from shortest-path stress majorization for drawing
-only; zero coordinates enter H(S, G). Emerald edges indicate exact kappa_OR = 0.
+only; zero coordinates enter H(S, G). Cobalt edges indicate exact kappa_OR = 0.
 """
 
 from __future__ import annotations
@@ -12,6 +12,16 @@ import json
 import math
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
+
+
+def _editorial_font(size: int = 12):
+    for p in ("C:/Windows/Fonts/segoeui.ttf", "segoeui.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"):
+        try:
+            return ImageFont.truetype(p, size)
+        except OSError:
+            continue
+    return ImageFont.load_default()
+
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "results" / "EXP-036" / "cn2_ricci_movie_data.json"
@@ -35,11 +45,11 @@ def project(
 
 def render_gif(data: dict) -> None:
     W_img, H_img = 1080, 440
-    font = ImageFont.load_default()
+    font = _editorial_font(12)
     arm_specs = [
-        ("no_cn2_af_ricci_sa_wolff", "No cn<=2 Ablation (eta=0)", (251, 191, 36)),
-        ("cn2_pure_ricci_sa", "No Spin Ablation (J=0, eta=4)", (56, 189, 248)),
-        ("cn2_af_ricci_sa_wolff", "cn<=2 + AF + Ricci (J=-3, eta=4)", (52, 211, 153)),
+        ("no_cn2_af_ricci_sa_wolff", "No cn<=2 Ablation (eta=0)", (196, 132, 24)),
+        ("cn2_pure_ricci_sa", "No Spin Ablation (J=0, eta=4)", (27, 77, 137)),
+        ("cn2_af_ricci_sa_wolff", "cn<=2 + AF + Ricci (J=-3, eta=4)", (27, 77, 137)),
     ]
     n_stages = len(data["arms"]["cn2_af_ricci_sa_wolff"]["frames"])
     sub_steps = 5
@@ -49,7 +59,7 @@ def render_gif(data: dict) -> None:
         si = fi // sub_steps
         ang_y = 0.35 + 2.0 * math.pi * (fi / float(n_stages * sub_steps))
         ang_x = 0.32
-        img = Image.new("RGB", (W_img, H_img), (15, 23, 42))
+        img = Image.new("RGB", (W_img, H_img), (250, 247, 240))
         draw = ImageDraw.Draw(img)
 
         fr0 = data["arms"]["cn2_af_ricci_sa_wolff"]["frames"][si]
@@ -57,7 +67,7 @@ def render_gif(data: dict) -> None:
             (16, 10),
             f"EXP-036 Single-Rule 2-Hop Congestion + AF Spin + Exact LP Ricci Crystallization (N=48, seed=0) | "
             f"Stage: {fr0['stage']} (T={fr0['T']:.2f}, step={fr0['step']})",
-            fill=(226, 232, 240),
+            fill=(28, 26, 23),
             font=font,
         )
 
@@ -70,7 +80,7 @@ def render_gif(data: dict) -> None:
             draw.text(
                 (20 + idx * 360, 50),
                 f"rms={fr['rms_kappa']:.3f} flat={100*fr['frac_flat']:.0f}% | <d>={fr['mean_dist']:.2f} | c>2:{fr['sum_cong']} {bip_str}",
-                fill=(148, 163, 184),
+                fill=(110, 104, 92),
                 font=font,
             )
 
@@ -83,19 +93,19 @@ def render_gif(data: dict) -> None:
             ]
             edge_items.sort(key=lambda e: e[0])
             for _, u, v, is_fl in edge_items:
-                col = (52, 211, 153) if is_fl else (71, 85, 105)
+                col = (27, 77, 137) if is_fl else (198, 190, 174)
                 draw.line([pts[u][0], pts[u][1], pts[v][0], pts[v][1]], fill=col, width=2 if is_fl else 1)
 
             verts = sorted(range(len(pts)), key=lambda u: pts[u][2])
             for u in verts:
                 px, py, _ = pts[u]
-                col = (56, 189, 248) if spins[u] > 0 else (244, 114, 182)
-                draw.ellipse([px - 4, py - 4, px + 4, py + 4], fill=col, outline=(15, 23, 42))
+                col = (27, 77, 137) if spins[u] > 0 else (200, 62, 43)
+                draw.ellipse([px - 4, py - 4, px + 4, py + 4], fill=col, outline=(250, 247, 240))
 
         draw.text(
             (16, H_img - 22),
-            "Emerald edges = exact Ricci-flat (kappa_OR = 0) | Nodes = q=1 spin (+1 cyan / -1 pink) | Zero hard deg-4/bip/squares/coords",
-            fill=(148, 163, 184),
+            "Cobalt edges = exact Ricci-flat (kappa_OR = 0) | Nodes = q=1 spin (+1 blue / -1 red) | Zero hard deg-4/bip/squares/coords",
+            fill=(110, 104, 92),
             font=font,
         )
         pil_frames.append(img.convert("P", palette=Image.ADAPTIVE, colors=64))
@@ -124,18 +134,18 @@ def render_html(data: dict) -> None:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EXP-036 Single-Rule 2-Hop Congestion + AF Spin + Exact LP Ricci Crystallization (3D Interactive)</title>
 <style>
-  body {{ margin:0; padding:20px; background:#0f172a; color:#f1f5f9; font-family:system-ui,-apple-system,sans-serif; }}
+  body {{ margin:0; padding:20px; background:#FAF7F0; color:#1C1A17; font-family:system-ui,-apple-system,sans-serif; }}
   h1 {{ font-size:1.25rem; margin:0 0 6px; }}
-  .sub {{ color:#94a3b8; font-size:0.88rem; margin-bottom:14px; max-width:1040px; line-height:1.45; }}
+  .sub {{ color:#6E685C; font-size:0.88rem; margin-bottom:14px; max-width:1040px; line-height:1.45; }}
   .controls {{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }}
-  button {{ background:#1e293b; color:#f8fafc; border:1px solid #334155; border-radius:6px; padding:6px 12px; cursor:pointer; font-size:0.85rem; }}
-  button:hover {{ background:#334155; }}
-  input[type=range] {{ width:240px; accent-color:#38bdf8; }}
+  button {{ background:#F5F1E6; color:#f8fafc; border:1px solid #DCD4C2; border-radius:6px; padding:6px 12px; cursor:pointer; font-size:0.85rem; }}
+  button:hover {{ background:#DCD4C2; }}
+  input[type=range] {{ width:240px; accent-color:#1B4D89; }}
   .grid {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:14px; max-width:1160px; }}
-  .card {{ background:#1e293b; border:1px solid #334155; border-radius:10px; padding:12px; }}
+  .card {{ background:#F5F1E6; border:1px solid #DCD4C2; border-radius:10px; padding:12px; }}
   .card h2 {{ margin:0 0 4px; font-size:0.98rem; }}
-  .meta {{ color:#94a3b8; font-size:0.78rem; margin-bottom:8px; font-family:ui-monospace,monospace; }}
-  canvas {{ width:100%; height:300px; background:#0b1120; border-radius:6px; display:block; }}
+  .meta {{ color:#6E685C; font-size:0.78rem; margin-bottom:8px; font-family:ui-monospace,monospace; }}
+  canvas {{ width:100%; height:300px; background:#FAF7F0; border-radius:6px; display:block; }}
 </style>
 </head>
 <body>
@@ -143,7 +153,7 @@ def render_html(data: dict) -> None:
 <p class="sub">
   All three panels start from random connected Erdos-Renyi graphs with ZERO hard degree-4, ZERO hard bipartition,
   ZERO explicit square counting, and ZERO coordinates (160,000 exact detailed-balance MC steps).
-  Emerald edges have exact Ollivier-Ricci curvature kappa_OR = 0.
+  Cobalt edges have exact Ollivier-Ricci curvature kappa_OR = 0.
 </p>
 <div class="controls">
   <button id="playBtn">Pause</button>
@@ -152,17 +162,17 @@ def render_html(data: dict) -> None:
 </div>
 <div class="grid">
   <div class="card">
-    <h2 style="color:#fbbf24">No cn&lt;=2 Ablation (eta=0)</h2>
+    <h2 style="color:#C98A1E">No cn&lt;=2 Ablation (eta=0)</h2>
     <div id="m_no_cn2_af_ricci_sa_wolff" class="meta"></div>
     <canvas id="c_no_cn2_af_ricci_sa_wolff" width="360" height="300"></canvas>
   </div>
   <div class="card">
-    <h2 style="color:#38bdf8">No Spin Ablation (J=0, eta=4)</h2>
+    <h2 style="color:#1B4D89">No Spin Ablation (J=0, eta=4)</h2>
     <div id="m_cn2_pure_ricci_sa" class="meta"></div>
     <canvas id="c_cn2_pure_ricci_sa" width="360" height="300"></canvas>
   </div>
   <div class="card">
-    <h2 style="color:#34d399">cn&lt;=2 + AF + Ricci (J=-3, eta=4)</h2>
+    <h2 style="color:#1B4D89">cn&lt;=2 + AF + Ricci (J=-3, eta=4)</h2>
     <div id="m_cn2_af_ricci_sa_wolff" class="meta"></div>
     <canvas id="c_cn2_af_ricci_sa_wolff" width="360" height="300"></canvas>
   </div>
@@ -218,7 +228,7 @@ function drawArm(armKey) {{
     ctx.beginPath();
     ctx.moveTo(pts[u][0], pts[u][1]);
     ctx.lineTo(pts[v][0], pts[v][1]);
-    ctx.strokeStyle = isFl ? "#34d399" : "#475569";
+    ctx.strokeStyle = isFl ? "#1B4D89" : "#475569";
     ctx.lineWidth = isFl ? 1.8 : 1.0;
     ctx.stroke();
   }}
@@ -226,9 +236,9 @@ function drawArm(armKey) {{
   for (const [, u] of order) {{
     ctx.beginPath();
     ctx.arc(pts[u][0], pts[u][1], 4.2, 0, Math.PI * 2);
-    ctx.fillStyle = spins[u] > 0 ? "#38bdf8" : "#f472b6";
+    ctx.fillStyle = spins[u] > 0 ? "#1B4D89" : "#C83E2B";
     ctx.fill();
-    ctx.strokeStyle = "#0f172a";
+    ctx.strokeStyle = "#FAF7F0";
     ctx.lineWidth = 1;
     ctx.stroke();
   }}
