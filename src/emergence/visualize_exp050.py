@@ -152,8 +152,8 @@ def main() -> None:
     p48_md = pd.to_numeric(p48_df["mean_dist"], errors="coerce")
     p64_md = pd.to_numeric(p64_df["mean_dist"], errors="coerce")
     c64_md = pd.to_numeric(c64_df["mean_dist"], errors="coerce")
-    ax.scatter(p48_md, p48_df["bal_cut_dual_lb"].astype(float), c="#1B4D89", marker="o", s=55, alpha=0.88, label="Primary N=48 (MILP lb >= 8)")
-    ax.scatter(p64_md, p64_df["bal_cut_dual_lb"].astype(float), c="#0F766E", marker="D", s=55, alpha=0.88, label="Primary N=64 (MILP lb >= 10)")
+    ax.scatter(p48_md, p48_df["bal_cut_dual_lb"].astype(float), c="#1B4D89", marker="o", s=55, alpha=0.88, label="Primary N=48 (12/12 lb >= 12)")
+    ax.scatter(p64_md, p64_df["bal_cut_dual_lb"].astype(float), c="#0F766E", marker="D", s=55, alpha=0.88, label="Primary N=64 (10/12 lb >= 10, 2 pinched)")
     valid_c64 = c64_md.notna()
     if valid_c64.any():
         ax.scatter(c64_md[valid_c64], c64_df.loc[valid_c64, "bal_cut_dual_lb"].astype(float), c="#C98A1E", marker="^", s=45, alpha=0.7, label="-3|E| Ctrl N=64 (connected)")

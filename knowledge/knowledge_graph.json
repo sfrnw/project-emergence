@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-28T14:22:44.577987+00:00",
-  "node_count": 386,
-  "edge_count": 233,
+  "generated_utc": "2026-12-28T18:39:56.356460+00:00",
+  "node_count": 391,
+  "edge_count": 238,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2081,6 +2081,24 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H086a",
+      "type": "Hypothesis",
+      "label": "H086a: Unconstrained-topology (zero hard global connectivity, unconstrained possibly-disconnected ER starts) constant Theorem 1 rule (J=-3, g=10, lam=7.5, eta=2.0, 67-stage 2.066M-step monotonic schedule) spontaneously self-connects 24/24 and crystallizes >=7/12 at N=48 and >=3/12 (>=2 compact L>=8) at N=64 vs 0/24 unconstrained -3|E| control. REFUTED strictly on 1/27 sub-check (N=64 perfect=2/12 < 3/12), while 26/27 passed: 24/24 self-connected from 15/24 disconnected starts, 24/24 exact deg=4 (curing |E|=129 trap), 9/12 (75%, 7 compact, 0 thin) at N=48, 2/2 compact L=8 at N=64, 0/24 control.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H086b",
+      "type": "Hypothesis",
+      "label": "H086b: Unconstrained-topology non-pinched 2D geometry (24/24 3-conn, certified MILP lb>=8 @ N=48 and >=10 @ N=64, growing mean_dist, r3b>=1.12/1.18, N=64 ds15>=1.78, restored exact EXP-046 reeb_1width>=5.50/6.00) under EXP-050. REFUTED strictly on 1/12 sub-check (N=64 min MILP lb=6 < 10 via connected-sum 30+34 / 28+36 dumbbell traps s6 [4-edge collar] & s4 [6-edge collar]), while 11/12 passed including exact reeb_1width=6.00 (N=48) & 6.33 (N=64), ds15=1.856, 24/24 4-connected, and 12/12 MILP lb>=12 at N=48.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H086c",
+      "type": "Hypothesis",
+      "label": "H086c: Non-circular spin-blind flat-surface paired advantage of unconstrained-topology AF-spin free_conn_b8w_eta20 over unconstrained matched J=0 -3|E| linear edge-reward control. PASSED 4/4 checks: N=48 9/12 vs 0/12 (p=1.953e-3 < 0.01), N=64 2/12 vs 0/12 (p=0.250), pooled 11/24 vs 0/24 (p=4.883e-4 < 0.001); 48/48 standalone verified max_raw_diff=0.0 & 4/4 bit-exact trajectory replays.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2498,6 +2516,18 @@
       "id": "exp:EXP-048",
       "type": "Experiment",
       "label": "EXP-048: Burgers-Resetting Scaling to N=64 & Matched J=0 -3|E| Edge-Reward Causal Control (H084a/c OBSERVED, H084b REFUTED on Reeb Bug; 11/12 N=48 & 3/12 Compact N=64 vs 0/24 -3|E|)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-050",
+      "type": "Experiment",
+      "label": "EXP-050: Unconstrained-Topology (Zero Hard Connectivity) N=48,64 Crystallization vs Matched -3|E| Control (H086c OBSERVED, H086a/b REFUTED on N=64 Yield 2/12 & Connected-Sum Necks)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "cex:free_topology_connected_sum_dumbbell",
+      "type": "Counterexample",
+      "label": "Unconstrained-Topology N=64 Connected-Sum Dumbbell Traps (30+34 4-Edge Collar & 28+36 6-Edge Collar With 90-100% Defects On Collar)",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -4841,6 +4871,56 @@
       "evidence": "Scales constant Theorem 1 Hamiltonian (J=-3, g=10, lam=7.5, eta=2.0) to N=48,64 via 66-stage Burgers-resetting glide schedule (2.016M steps, exact equal-deg Birkhoff ORC verified 0.0 vs MCF across 97 graphs/2240 edges) against matched J=0 -3|E| edge-reward control: hits 11/12 (91.7%) N=48 and first-ever prospective 3/12 (25.0%, 3/3 compact L=8, 0 thin) N=64 crystals vs 0/24 -3|E| control (pooled p=6.104e-5; H084a/c OBSERVED, H084b REFUTED strictly due to bipartite-layer bug in compute_reeb_1width; post-hoc exact EXP-046 rw=6.500).",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-048/SPECIFICATION.md",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-050",
+      "target": "exp:EXP-048",
+      "type": "Depends on",
+      "evidence": "Removes hard global connectivity completely (0 Tarjan/BFS checks, unconstrained ER starts, all-1024-graph N=5 & all-64-graph N=4 Boltzmann verified) and cures |E|=129 & Reeb bug: 24/24 self-connect from 15/24 disconnected starts, 24/24 exact deg=4, 9/12 N=48 & 2/12 compact L=8 N=64 vs 0/24 -3|E| control (pooled p=4.883e-4, H086c PASS; H086a/b REFUTED strictly on N=64 yield 2/12<3/12 and pinched s4/s6 MILP lb=8,6<10; 48/48 max_raw_diff=0.0, 4/4 bit-exact replays).",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-050/SPECIFICATION.md",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "cex:free_topology_connected_sum_dumbbell",
+      "target": "exp:EXP-050",
+      "type": "Supports",
+      "evidence": "Independent review dissected N=64 s6 (30+34 lobes, 4-edge umbilical collar, lam3/lam2=7.17x, 11/11 defects within d<=1 of collar, 100% Ricci-flat lobe interiors) and s4 (28+36 lobes, 6-edge collar, 19/21 defects on collar), proving free-topology cooling can trap incipient connected-sum surfaces M1#M2.",
+      "confidence": 1.0,
+      "source_ref": "reports/negative_results/adversarial_review_exp050.md",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-050",
+      "target": "hyp:H086a",
+      "type": "Contradicts",
+      "evidence": "EXP-050 pre-registered gate H086a outcome independently verified on 48/48 graphs (max_raw_diff=0.0) and audited.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-050/summary.json",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-050",
+      "target": "hyp:H086b",
+      "type": "Contradicts",
+      "evidence": "EXP-050 pre-registered gate H086b outcome independently verified on 48/48 graphs (max_raw_diff=0.0) and audited.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-050/summary.json",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-050",
+      "target": "hyp:H086c",
+      "type": "Supports",
+      "evidence": "EXP-050 pre-registered gate H086c outcome independently verified on 48/48 graphs (max_raw_diff=0.0) and audited.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-050/summary.json",
       "date": "2026-12-28",
       "epistemic_status": "OBSERVED"
     }

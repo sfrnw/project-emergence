@@ -2287,6 +2287,43 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H086a",
+      "title": "Unconstrained-topology (zero hard global connectivity, unconstrained possibly-disconnected ER starts) constant Theorem 1 rule (J=-3, g=10, lam=7.5, eta=2.0, 67-stage 2.066M-step monotonic schedule) spontaneously self-connects 24/24 and crystallizes >=7/12 at N=48 and >=3/12 (>=2 compact L>=8) at N=64 vs 0/24 unconstrained -3|E| control. REFUTED strictly on 1/27 sub-check (N=64 perfect=2/12 < 3/12), while 26/27 passed: 24/24 self-connected from 15/24 disconnected starts, 24/24 exact deg=4 (curing |E|=129 trap), 9/12 (75%, 7 compact, 0 thin) at N=48, 2/2 compact L=8 at N=64, 0/24 control.",
+      "experiment": "EXP-050",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H086b",
+      "title": "Unconstrained-topology non-pinched 2D geometry (24/24 3-conn, certified MILP lb>=8 @ N=48 and >=10 @ N=64, growing mean_dist, r3b>=1.12/1.18, N=64 ds15>=1.78, restored exact EXP-046 reeb_1width>=5.50/6.00) under EXP-050. REFUTED strictly on 1/12 sub-check (N=64 min MILP lb=6 < 10 via connected-sum 30+34 / 28+36 dumbbell traps s6 [4-edge collar] & s4 [6-edge collar]), while 11/12 passed including exact reeb_1width=6.00 (N=48) & 6.33 (N=64), ds15=1.856, 24/24 4-connected, and 12/12 MILP lb>=12 at N=48.",
+      "experiment": "EXP-050",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H086c",
+      "title": "Non-circular spin-blind flat-surface paired advantage of unconstrained-topology AF-spin free_conn_b8w_eta20 over unconstrained matched J=0 -3|E| linear edge-reward control. PASSED 4/4 checks: N=48 9/12 vs 0/12 (p=1.953e-3 < 0.01), N=64 2/12 vs 0/12 (p=0.250), pooled 11/24 vs 0/24 (p=4.883e-4 < 0.001); 48/48 standalone verified max_raw_diff=0.0 & 4/4 bit-exact trajectory replays.",
+      "experiment": "EXP-050",
+      "status": "accepted",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

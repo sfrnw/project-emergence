@@ -81,3 +81,7 @@ Read the summary for the finding and the technical report for the controls. Earl
 - EXP-020 | [summary](daily/2026-12-27_exp020_summary.md) | [technical](daily/2026-12-27_exp020_technical.md)
 - EXP-020b | [summary](daily/2026-12-27_exp020b_summary.md) | [technical](daily/2026-12-27_exp020b_technical.md)
 - EXP-020c | [summary](daily/2026-12-27_exp020c_summary.md) | [technical](daily/2026-12-27_exp020c_technical.md)
+
+## Recent reports
+
+- exp050 | [technical](daily/2026-12-28_exp050_technical.md)

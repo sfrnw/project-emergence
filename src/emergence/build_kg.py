@@ -1120,4 +1120,47 @@ if __name__ == "__main__":
         "date": TODAY,
         "epistemic_status": "OBSERVED",
     })
+    s1_nodes.append({
+        "id": "exp:EXP-050",
+        "type": "Experiment",
+        "label": "EXP-050: Unconstrained-Topology (Zero Hard Connectivity) N=48,64 Crystallization vs Matched -3|E| Control (H086c OBSERVED, H086a/b REFUTED on N=64 Yield 2/12 & Connected-Sum Necks)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "cex:free_topology_connected_sum_dumbbell",
+        "type": "Counterexample",
+        "label": "Unconstrained-Topology N=64 Connected-Sum Dumbbell Traps (30+34 4-Edge Collar & 28+36 6-Edge Collar With 90-100% Defects On Collar)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-050",
+        "target": "exp:EXP-048",
+        "type": "Depends on",
+        "evidence": "Removes hard global connectivity completely (0 Tarjan/BFS checks, unconstrained ER starts, all-1024-graph N=5 & all-64-graph N=4 Boltzmann verified) and cures |E|=129 & Reeb bug: 24/24 self-connect from 15/24 disconnected starts, 24/24 exact deg=4, 9/12 N=48 & 2/12 compact L=8 N=64 vs 0/24 -3|E| control (pooled p=4.883e-4, H086c PASS; H086a/b REFUTED strictly on N=64 yield 2/12<3/12 and pinched s4/s6 MILP lb=8,6<10; 48/48 max_raw_diff=0.0, 4/4 bit-exact replays).",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-050/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "cex:free_topology_connected_sum_dumbbell",
+        "target": "exp:EXP-050",
+        "type": "Supports",
+        "evidence": "Independent review dissected N=64 s6 (30+34 lobes, 4-edge umbilical collar, lam3/lam2=7.17x, 11/11 defects within d<=1 of collar, 100% Ricci-flat lobe interiors) and s4 (28+36 lobes, 6-edge collar, 19/21 defects on collar), proving free-topology cooling can trap incipient connected-sum surfaces M1#M2.",
+        "confidence": 1.0,
+        "source_ref": "reports/negative_results/adversarial_review_exp050.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    for h_id, rel in [("H086a", "Contradicts"), ("H086b", "Contradicts"), ("H086c", "Supports")]:
+        s1_edges.append({
+            "source": "exp:EXP-050",
+            "target": "hyp:" + h_id,
+            "type": rel,
+            "evidence": f"EXP-050 pre-registered gate {h_id} outcome independently verified on 48/48 graphs (max_raw_diff=0.0) and audited.",
+            "confidence": 1.0,
+            "source_ref": "results/EXP-050/summary.json",
+            "date": TODAY,
+            "epistemic_status": "OBSERVED",
+        })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)
