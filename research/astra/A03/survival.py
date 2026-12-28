@@ -47,7 +47,7 @@ def complete_five():
     return counts.tolist()
 
 
-def three_sites(bend=False):
+def three_sites(bend=False, aligned=False):
     """At the slice just after collision one, enumerate every dependency.
 
     Directions east, north, west, south. Site coordinates are used only to
@@ -65,6 +65,9 @@ def three_sites(bend=False):
     def inputs(site):
         return [(neighbor(site, i), (i+2) % 4) for i in range(4)]
 
+    if aligned and not bend:
+        raise ValueError("Aligned alternative requires bend")
+    ends = (1, 0, 3, 2) if aligned else straight
     local = [(a, i) for i in range(4)]
     sources = [neighbor(c, i) for i in range(4)]
     ports = sorted(set(local + [port for v in sources for port in inputs(v)]))
@@ -74,15 +77,15 @@ def three_sites(bend=False):
         def read(keys):
             return x[:, [ports.index(k) for k in keys]]
         clean = read(local)
-        before = collision(clean, straight)
-        before[:, 2] ^= 1
-        dirty = collision(before, straight)
+        before = collision(clean, ends)
+        before[:, ends[0]] ^= 1
+        dirty = collision(before, ends)
         ok = (clean != dirty).sum(axis=1) == 1
         y = np.empty_like(clean)
         z = np.empty_like(dirty)
         for i, v in enumerate(sources):
             raw = read(inputs(v))
-            pair = turn if v == b and bend else straight
+            pair = turn if (v == b and bend) or (v == (0, 1) and aligned) else straight
             out = collision(raw, pair)
             y[:, i] = out[:, (i+2) % 4]
             if v == b:
@@ -92,7 +95,7 @@ def three_sites(bend=False):
                 z[:, i] = changed[:, (i+2) % 4]
             else:
                 z[:, i] = y[:, i]
-        ok &= (collision(y, straight) != collision(z, straight)).sum(axis=1) == 1
+        ok &= (collision(y, ends) != collision(z, ends)).sum(axis=1) == 1
         counts += np.bincount(x[ok].sum(axis=1), minlength=n+1)
     return counts.tolist()
 
@@ -105,7 +108,7 @@ def lift(counts, L):
 
 if __name__ == "__main__":
     for name, counts, k in [("K5", complete_five(), 2), ("straight", three_sites(), 3),
-                            ("bend", three_sites(True), 3)]:
+                            ("bend", three_sites(True), 3), ("aligned", three_sites(True, True), 3)]:
         n = len(counts)-1
         print(name, n, counts)
         print("delta", [x-y for x, y in zip(counts, coefficients(n, k))])
