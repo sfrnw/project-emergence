@@ -66,17 +66,18 @@ def main() -> None:
     # Panel B: Double Critical Crossover — Binder U4 at beta_2d vs beta_rrg4 (H084b)
     ax = axes[0, 1]
     sb = summary["part_b_criticality"]
-    for (g, lab, col, mk), off in zip(grp_meta[:3], [-0.14, 0.0, 0.14]):
+    for (g, lab, col, mk), off in zip(grp_meta, [-0.18, -0.06, 0.06, 0.18]):
         u_2d = [sb[f"{g}_beta_2d_{n}"]["U4_mean"] for n in (36, 48)]
         u_be = [sb[f"{g}_beta_rrg4_{n}"]["U4_mean"] for n in (36, 48)]
-        ax.plot(x_base + off, u_2d, mk + "-", color=col, lw=2, label=f"{lab} (2D beta)")
-        ax.plot(x_base + off, u_be, mk + "--", color=col, lw=1.4, alpha=0.8)
+        ax.plot(x_base + off, u_2d, mk + "-", color=col, lw=1.9, label=f"{lab}")
+        ax.plot(x_base + off, u_be, mk + "--", color=col, lw=1.3, alpha=0.8)
     ax.set_xticks(x_base)
     ax.set_xticklabels(["N = 36", "N = 48"])
-    ax.set_ylabel(r"Binder cumulant $U_4$ (solid: $\beta_c^{2D}$, dashed: $\beta_c^{\mathrm{Bethe}}$)")
-    ax.set_title("B. Double Critical Crossover on Single-Rule Substrates")
+    ax.set_ylim(0.28, 0.66)
+    ax.set_ylabel(r"Binder $U_4$ (solid: $\beta_c^{2D}$, dashed: $\beta_c^{\mathrm{Bethe}}$)")
+    ax.set_title("B. Double Critical Crossover & Null Dumbbell U4 Collapse")
     ax.grid(True, axis="y", alpha=0.25)
-    ax.legend(frameon=False, fontsize=7.8, loc="lower left")
+    ax.legend(frameon=False, fontsize=7.4, loc="center left", bbox_to_anchor=(0.01, 0.45))
 
     # Panel C: Connected Susceptibility chi_conn at beta_c^2D (H084b)
     ax = axes[1, 0]

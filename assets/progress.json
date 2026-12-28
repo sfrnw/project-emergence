@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 56,
-    "experiments": 86,
-    "tests_passed": 356,
+    "sessions": 57,
+    "experiments": 87,
+    "tests_passed": 359,
     "verified_papers": 46,
-    "refuted_hypotheses": 76,
+    "refuted_hypotheses": 78,
     "proved_theorems": 17,
-    "role6_audits": 63,
-    "kg_nodes": 380
+    "role6_audits": 64,
+    "kg_nodes": 382
   },
   "checks": [
     {

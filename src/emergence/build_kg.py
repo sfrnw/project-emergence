@@ -1072,4 +1072,36 @@ if __name__ == "__main__":
         "date": TODAY,
         "epistemic_status": "OBSERVED",
     })
+    s1_nodes.append({
+        "id": "exp:EXP-047",
+        "type": "Experiment",
+        "label": "EXP-047: Unified METRIC + SCALE + Reversible Causality Probes on Single-Rule EXP-046 Flat 2D Crystals (H084c OBSERVED, H084a/b REFUTED via Null Dumbbells)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "cex:null_dumbbell_chi_spoof",
+        "type": "Counterexample",
+        "label": "2-Edge Pinched 4-Regular Null Dumbbells Spoof Mean Distance (4.14) & Susceptibility (2.61) While Collapsing Binder U4 (0.46)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "exp:EXP-047",
+        "target": "exp:EXP-046",
+        "type": "Depends on",
+        "evidence": "Tests blind local AF heat-bath recovery (F1=0.9987, recall=1.0000, rho_S=0.9941), 144-chain Wolff double crossover (min T_eff=6236, chi48=1.80x RRG-4), and 768-run bijective bipartite CA (0 rev/lc errors, H084c PASS) on all 48 EXP-046 graphs + 24 RRG-4 controls: 13/13 crystal-vs-RRG-4 checks pass while H084a/b fail strictly vs J=0 null dumbbells (72/72 verified, Role 6 audited).",
+        "confidence": 1.0,
+        "source_ref": "experiments/EXP-047/SPECIFICATION.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "cex:null_dumbbell_chi_spoof",
+        "target": "exp:EXP-047",
+        "type": "Supports",
+        "evidence": "Role 6 proved 5/12 N=48 no_spin_8w_null 4-regular graphs pinch into 2-edge-cut dumbbells (node_conn=1-2, Fiedler~0.06), driving bimodal lobe decoupling (p=0.63 -> U4=0.462, chi_conn=2.611, r(U4,node_conn)=+0.9805 p=4.9e-17).",
+        "confidence": 1.0,
+        "source_ref": "reports/negative_results/adversarial_review_exp047.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

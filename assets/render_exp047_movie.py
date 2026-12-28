@@ -46,9 +46,10 @@ def render_gif(data: dict) -> None:
     f_sub = _font(11)
     tr_c = data["traces"]["local_zsw_8w_eta20_N48_s5"]
     tr_r = data["traces"]["matched_bip_rrg4_N48_s5"]
+    cls_label = tr_c.get("a01_class") or "torus-48-7-1"
     panels = [
         (tr_r, "Matched Bipartite RRG-4 (N=48, s5)", 220, (200, 62, 43)),
-        (tr_c, f"EXP-046 Single-Rule Flat Crystal ({tr_c['a01_class']}, N=48, s5)", 660, (27, 77, 137)),
+        (tr_c, f"EXP-046 Single-Rule Flat Crystal ({cls_label}, N=48, s5)", 660, (27, 77, 137)),
     ]
     n_t = len(tr_c["frames"])  # 17 (t=0..16)
     sub_steps = 3
@@ -195,7 +196,7 @@ function draw() {{
   readout.textContent = `t=${{t}} | RRG-4=${{trR.frames[t].mass}}/48 vs Crystal=${{trC.frames[t].mass}}/48`;
   ctx.fillStyle = '#FAF7F0'; ctx.fillRect(0, 0, cv.width, cv.height);
   drawPanel(trR, 'Matched Bipartite RRG-4 (N=48, s5)', 220, '#C83E2B', t);
-  drawPanel(trC, `EXP-046 Single-Rule Flat Crystal (${{trC.a01_class}}, N=48, s5)`, 660, '#1B4D89', t);
+  drawPanel(trC, `EXP-046 Single-Rule Flat Crystal (${{trC.a01_class || 'torus-48-7-1'}}, N=48, s5)`, 660, '#1B4D89', t);
   requestAnimationFrame(draw);
 }}
 requestAnimationFrame(draw);
