@@ -16,11 +16,12 @@ for (const id of ids) {
   const src = readFileSync(new URL(id+"/replay.html",home),"utf8").replaceAll("\r\n","\n");
   const links = ids.map(x=>x===id ? '<b aria-current="page">'+x+'</b>' :
     '<a href="'+x.toLowerCase()+'.html">'+x+'</a>').join(" &nbsp; ");
-  const nav = '<nav aria-label="Replay library" style="margin-bottom:16px;color:#99dcd8">'+
-    '<a href="../">Project Emergence</a> &nbsp; / &nbsp; '+links+
+  const nav = '<nav aria-label="Replay library" style="margin-bottom:18px;padding-bottom:10px;border-bottom:2px solid #1C1A17;color:#6E685C;font:13px system-ui,sans-serif">'+
+    '<a href="../" style="font-family:Georgia,serif;font-style:italic;font-weight:700;color:#1C1A17;text-decoration:none">Project <span style="color:#C83E2B;font-style:normal">Emergence</span></a> &nbsp; / &nbsp; '+links+
     ' &nbsp; / &nbsp; <a href="'+repo+id+'/REPORT.md">Read report</a></nav>';
   const page = src.replace("<main>",'<main>\n'+nav)
-    .replace("</style>",`nav a{color:#b3d9fa;text-underline-offset:4px}
+    .replace("</style>",`nav a{color:#1B4D89;text-underline-offset:4px}
+nav b{color:#C83E2B}
 @media(max-width:540px){
  main{display:flex;flex-direction:column;margin:8px auto}
  main nav{font-size:13px;margin-bottom:8px!important}
@@ -88,29 +89,32 @@ function capture(id,frame){
   const text=(x,y,label,color,font,align="left")=>{
     c.fillStyle=color;c.font=font;c.textAlign=align;c.fillText(label,x,y);
   };
-  c.fillStyle="#10171e";c.fillRect(0,0,900,510);
+  c.fillStyle="#FAF7F0";c.fillRect(0,0,900,510);
+  c.strokeStyle="#DCD4C2";c.lineWidth=2;c.strokeRect(1,1,898,508);
   text(24,33,"PROJECT EMERGENCE   /   "+id+"    +    48 VERTICES    +    RUN 0",
-       "#9ed5e1","bold 15px monospace");
-  text(24,74,document.querySelector("h1").textContent,"#eef6fa","bold 32px Segoe UI");
-  text(876,71,"Rewind   "+String(t).padStart(2,"0")+" / 14","#eef6fa","bold 19px monospace","right");
+       "#C83E2B","bold 14px monospace");
+  text(24,72,document.querySelector("h1").textContent,"#1C1A17","bold 31px Georgia");
+  text(876,69,"Rewind   "+String(t).padStart(2,"0")+" / 14","#1C1A17","bold 18px monospace","right");
   for(let i=0;i<15;i++){
-    c.fillStyle=i<=t?"#85ded7":"#314654";
-    c.fillRect(24+57*i,91,53,4);
+    c.fillStyle=i<=t?"#1B4D89":"#E4DCCB";
+    c.fillRect(24+57*i,89,53,4);
   }
   const counts=[];
   for(const i of [0,1]){
     const x=18+i*438;
-    c.fillStyle="#172530";c.beginPath();c.roundRect(x,111,426,350,13);c.fill();
+    c.fillStyle="#F5F1E6";c.fillRect(x,109,426,352);
+    c.strokeStyle="#DCD4C2";c.lineWidth=1;c.strokeRect(x,109,426,352);
+    c.fillStyle=i?"#C83E2B":"#1B4D89";c.fillRect(x,109,426,3);
     const label=document.querySelectorAll("h2")[i].textContent;
-    text(x+16,143,label,i?"#ffb481":"#7ce6d0","bold 21px Segoe UI");
+    text(x+16,141,label,i?"#C83E2B":"#1B4D89","bold 20px Georgia");
     const count=get(i?"b":"a").textContent;
     if(parseInt(count)!==sum(data[0].reps[0].arms[i][t]))throw Error("Frame mismatch");
     counts.push(parseInt(count));
-    text(x+408,143,count,"#eef6fa","bold 21px Segoe UI","right");
+    text(x+408,141,count,"#1C1A17","bold 19px monospace","right");
     c.drawImage(get(i?"right":"left"),x+9,149,408,306);
   }
-  text(24,492,"Bright dots mark differing vertices. Numbers count changed bits at each vertex.",
-       "#c8dae4","17px Segoe UI");
+  text(24,492,"Colored dots mark differing vertices. Numbers count changed bits at each vertex.",
+       "#6E685C","15px Segoe UI");
   return {counts,png:canvas.toDataURL().split(",")[1]};
 }
 

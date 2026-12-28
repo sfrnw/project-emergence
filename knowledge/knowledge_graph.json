@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-28T14:15:13.693332+00:00",
-  "node_count": 382,
-  "edge_count": 229,
+  "generated_utc": "2026-12-28T14:22:44.577987+00:00",
+  "node_count": 386,
+  "edge_count": 233,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2471,6 +2471,30 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "exp:EXP-019",
+      "type": "Experiment",
+      "label": "EXP-019: Exact Counts of Flat Sheets, Projective Planes & Spheres vs Parallel Tempering (H066a/b/c OBSERVED, Theorem #17 DERIVED)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "eq:flat_sheets_growing_beta",
+      "type": "Equation",
+      "label": "Theorem 17 (EXP-019 Prop 1): Flat Sheets Lose to Cube Foams at Every Fixed Beta (Requires beta(N) > (3/4) ln N - C along N=8K)",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "exp:EXP-047",
+      "type": "Experiment",
+      "label": "EXP-047: Unified METRIC + SCALE + Reversible Causality Probes on Single-Rule EXP-046 Flat 2D Crystals (H084c OBSERVED, H084a/b REFUTED via Null Dumbbells)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "cex:null_dumbbell_chi_spoof",
+      "type": "Counterexample",
+      "label": "2-Edge Pinched 4-Regular Null Dumbbells Spoof Mean Distance (4.14) & Susceptibility (2.61) While Collapsing Binder U4 (0.46)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-048",
       "type": "Experiment",
       "label": "EXP-048: Burgers-Resetting Scaling to N=64 & Matched J=0 -3|E| Edge-Reward Causal Control (H084a/c OBSERVED, H084b REFUTED on Reeb Bug; 11/12 N=48 & 3/12 Compact N=64 vs 0/24 -3|E|)",
@@ -4767,6 +4791,46 @@
       "evidence": "Applies 63-stage 8-wave high-local (0.01,0.94,0.05) schedule (518k steps, eta=2.0, unweakened thresholds) and passes 3/3 pre-registered gates (H083a/b/c OBSERVED, 48/48 standalone verified max_raw_diff=0.0, bit-exact replay & Role 6 audited): 8/12 (66.7%, 6 compact classes, p=0.0039) at N=36 and 7/12 (58.3%, 3 compact L=8 + 4 intermediate L=6, 0 thin, p=0.0078) at N=48 vs 0/24 null (pooled p=3.05e-5; 24/24 MILP bal>=12), advancing Stage 2 SPACE 2/4 -> 3/4 (14/28).",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-046/SPECIFICATION.md",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "eq:flat_sheets_growing_beta",
+      "target": "exp:EXP-019",
+      "type": "Supports",
+      "evidence": "Proves N=8K cube-foam weight exceeds all flat surfaces combined for fixed beta and beta(N) <= (3/4) ln N - C via Poisson limit E[B1]=4, E[B2]->4.5, P->exp(-8.5); Role 6 audited and certified as Theorem #17 (proved_theorems=17).",
+      "confidence": 1.0,
+      "source_ref": "mathematics/proofs/flat_sheets_need_growing_beta.md",
+      "date": "2026-12-28",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "exp:EXP-019",
+      "target": "concept:emergent_geometry",
+      "type": "Is experimentally tested by",
+      "evidence": "Exact enumeration matches OEIS A111361 across n=8..34 squares (1,074 surfaces independently verified by check_019.py); 6-ladder tempering passes H066a/b/c (1.034-1.169x within 1.35x; 6/6 warm sphere vs 6/6 cold flat at N=36), while Role 6 exposes T(34,1,9) narrow-doorway flat deficit (0 visits in 5k replay), N=36 start split (1.220 vs 0.876), and two_projective non-ergodicity (0/6 at N=36).",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-019/SPECIFICATION.md",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-047",
+      "target": "exp:EXP-046",
+      "type": "Depends on",
+      "evidence": "Tests blind local AF heat-bath recovery (F1=0.9987, recall=1.0000, rho_S=0.9941), 144-chain Wolff double crossover (min T_eff=6236, chi48=1.80x RRG-4), and 768-run bijective bipartite CA (0 rev/lc errors, H084c PASS) on all 48 EXP-046 graphs + 24 RRG-4 controls: 13/13 crystal-vs-RRG-4 checks pass while H084a/b fail strictly vs J=0 null dumbbells (72/72 verified, Role 6 audited).",
+      "confidence": 1.0,
+      "source_ref": "experiments/EXP-047/SPECIFICATION.md",
+      "date": "2026-12-28",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "cex:null_dumbbell_chi_spoof",
+      "target": "exp:EXP-047",
+      "type": "Supports",
+      "evidence": "Role 6 proved 5/12 N=48 no_spin_8w_null 4-regular graphs pinch into 2-edge-cut dumbbells (node_conn=1-2, Fiedler~0.06), driving bimodal lobe decoupling (p=0.63 -> U4=0.462, chi_conn=2.611, r(U4,node_conn)=+0.9805 p=4.9e-17).",
+      "confidence": 1.0,
+      "source_ref": "reports/negative_results/adversarial_review_exp047.md",
       "date": "2026-12-28",
       "epistemic_status": "OBSERVED"
     },

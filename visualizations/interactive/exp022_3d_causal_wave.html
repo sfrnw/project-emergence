@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EXP-022 3D Rotating Coordinate-Free Reversible Causal Wave</title>
 <style>
-  body { margin:0; padding:20px; background:#0f172a; color:#f1f5f9; font-family:system-ui,-apple-system,sans-serif; }
+  body { margin:0; padding:20px; background:#FAF7F0; color:#1C1A17; font-family:system-ui,-apple-system,sans-serif; }
   .wrap { max-width:1040px; margin:0 auto; }
   h1 { font-size:20px; margin:0 0 6px; }
-  p.sub { margin:0 0 14px; color:#94a3b8; font-size:13px; }
-  .ctrl { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px; background:#1e293b; padding:10px 14px; border-radius:10px; }
-  button { background:#2563eb; color:#fff; border:0; padding:7px 14px; border-radius:6px; cursor:pointer; font-weight:600; }
+  p.sub { margin:0 0 14px; color:#6E685C; font-size:13px; }
+  .ctrl { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px; background:#F5F1E6; padding:10px 14px; border-radius:10px; }
+  button { background:#1B4D89; color:#fff; border:0; padding:7px 14px; border-radius:6px; cursor:pointer; font-weight:600; }
   input[type=range] { flex:1; min-width:200px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:16px; }
-  .card { background:#1e293b; border-radius:10px; padding:12px; border:1px solid #334155; }
+  .card { background:#F5F1E6; border-radius:10px; padding:12px; border:1px solid #DCD4C2; }
   .card h2 { font-size:15px; margin:0 0 4px; }
-  .meta { font-size:12px; color:#94a3b8; margin-bottom:8px; font-variant-numeric:tabular-nums; }
-  canvas { width:100%; aspect-ratio:1/1; background:#020617; border-radius:8px; border:1px solid #334155; cursor:grab; }
+  .meta { font-size:12px; color:#6E685C; margin-bottom:8px; font-variant-numeric:tabular-nums; }
+  canvas { width:100%; aspect-ratio:1/1; background:#F3EEE1; border-radius:8px; border:1px solid #DCD4C2; cursor:grab; }
 </style>
 </head>
 <body>
@@ -52,16 +52,16 @@ function proj(p, ay) {
 function drawGraph(ctx, metaEl, rec, ti) {
   const fr = rec.frames[ti], dmg = new Set(fr.damaged);
   metaEl.textContent = `Damaged: ${fr.n_damaged} / ${rec.n} (${(100*fr.n_damaged/rec.n).toFixed(1)}%) | max geodesic r = ${fr.r_max} <= t=${ti}`;
-  ctx.fillStyle = "#020617"; ctx.fillRect(0, 0, 440, 440);
+  ctx.fillStyle = "#F3EEE1"; ctx.fillRect(0, 0, 440, 440);
   const pts = rec.positions.map(p => proj(p, angY));
   const edges = rec.edges.map(([u, v]) => [0.5*(pts[u][2]+pts[v][2]), u, v, dmg.has(u) && dmg.has(v)]).sort((a,b) => a[0]-b[0]);
   for (const [, u, v, bd] of edges) {
-    ctx.strokeStyle = bd ? "#ef4444" : "#334155"; ctx.lineWidth = bd ? 2 : 1;
+    ctx.strokeStyle = bd ? "#C83E2B" : "#DCD4C2"; ctx.lineWidth = bd ? 2 : 1;
     ctx.beginPath(); ctx.moveTo(pts[u][0], pts[u][1]); ctx.lineTo(pts[v][0], pts[v][1]); ctx.stroke();
   }
   const verts = Array.from({length: rec.n}, (_, i) => i).sort((a,b) => pts[a][2]-pts[b][2]);
   for (const u of verts) {
-    ctx.fillStyle = u === rec.seed_vertex ? "#facc15" : (dmg.has(u) ? "#ef4444" : "#38bdf8");
+    ctx.fillStyle = u === rec.seed_vertex ? "#facc15" : (dmg.has(u) ? "#C83E2B" : "#1B4D89");
     const r = u === rec.seed_vertex ? 5.5 : (dmg.has(u) ? 4.5 : 3.2);
     ctx.beginPath(); ctx.arc(pts[u][0], pts[u][1], r, 0, Math.PI*2); ctx.fill();
   }

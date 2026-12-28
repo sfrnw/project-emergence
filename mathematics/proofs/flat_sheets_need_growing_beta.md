@@ -1,10 +1,10 @@
 # Flat sheets do not survive at fixed temperature
 
-Status: [DERIVED]. Proposition 1 has an elementary proof except for a standard Poisson limit. Proposition 2 uses a published formula. Not machine verified.
+Status: Proposition 1 `[DERIVED]` (elementary proof up to standard Poisson convergence of the two bounded-expectation counts, verified by Role 6 in Session 56); Conditional Remark `[HYPOTHESIS]` / conditional scaling estimate (uses an established formula plus an unproved positive-share assumption). Not machine verified.
 
 ## Setting
 
-Graphs are connected and bipartite of degree 4 on N labelled vertices, and two vertices share at most two neighbors. An edge in 0, 1, 2 or 3 squares has energy 1, 1/2, 0 or a positive value. The probability of a graph is proportional to exp(-beta E). By [the topological identity](bits_make_closed_surfaces.md) a graph whose edges all lie in 0 or 2 squares has E = 2 chi, so a sphere costs 4 and a flat surface nothing.
+Graphs are connected and bipartite of degree 4 on N labelled vertices, and two vertices share at most two neighbors. An edge in 0, 1, 2 or 3 squares has energy 1, 1/2, 0 or a positive value. The probability of a graph is proportional to exp(-beta E). By [the topological identity](bits_make_closed_surfaces.md) a graph whose edges all lie in 0 or 2 squares has E = 2 chi, so a sphere costs 4 and a flat surface nothing. *(Normalization note: `bits_make_closed_surfaces.md` writes `exp(-beta_Ising chi)`, so `beta_Ising = 2 beta` here; the sphere weight is `exp(-4 beta)` in this convention.)*
 
 ## Proposition 1 (no flat phase at fixed beta)
 
@@ -22,13 +22,13 @@ This tends to infinity for fixed beta, and also for beta <= (3/4) ln N - C with 
 
 The entropy that wins comes from the long links. A corner can be joined to almost any other corner, so every sphere that splits off gains a factor that grows with N.
 
-## Proposition 2 (one sphere against one sheet)
+## Conditional Remark (one sphere against one sheet)
 
-Engel and Smillie ([2018](https://doi.org/10.2140/gt.2018.22.2839)) count tilings of the sphere by n squares with at most four squares at each vertex. Weighted by the inverse order of the rotation group their number is (sigma_5(n) + 8 sigma_5(n/2)) / 73728, where sigma_5 is the sum of fifth powers of divisors. With N = n + 2 vertices this grows like N^5. The weight of all flat surfaces stays bounded up to logarithms. If a positive share of these spheres admits an allowed pairing of its corners, then the total weight of graphs with a single sphere exceeds that of flat surfaces unless
+Engel and Smillie ([2018](https://doi.org/10.2140/gt.2018.22.2839)) count tilings of the sphere by n squares with at most four squares at each vertex. Weighted by the inverse order of the rotation group their number is (sigma_5(n) + 8 sigma_5(n/2)) / 73728, where sigma_5 is the sum of fifth powers of divisors (divide by 2 when merging mirror orientations). With N = n + 2 vertices this grows like Theta(N^5). The flat-surface weight W(N) grows at most like O(ln ln N). If a uniform positive share of these spheres (in our degree-{3,4}, bipartite, com <= 2 class with balanced (4,4) corner colors) admits an allowed pairing of its corners, then the total weight of graphs with a single sphere exceeds that of flat surfaces unless
 
-beta >= (5/4) ln N - C'.
+beta >= (5/4) ln N - (1/4) ln W(N) - C' = (5/4) ln N - O(ln ln ln N).
 
-The share is an assumption here. Exact enumeration up to N = 36 supports it. The number of allowed pairings per sphere grows with N and cannot exceed 24.
+The uniform positive share is an unproved assumption here (hence this remark is conditional, not unconditionally `[DERIVED]`). Exact enumeration up to N = 36 supports it (reaching 0.742 of the unoriented Engel–Smillie weight at N = 36). Only balanced (4,4) corner colorings admit pairings (up to 4! = 24 per sphere, approaching 24 on large typical spheres); unbalanced (6,2) and (8,0) spheres admit zero pairings.
 
 ## Reading
 
