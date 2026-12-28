@@ -1,0 +1,5 @@
+# Extension to the remaining sizes
+
+After the 72k result and before the next proof. Keep all Hamiltonian and ensemble assumptions of SHARP_SPEC.md. Predict the same limiting sufficient coefficient 3/16 for all integer n tending to infinity. Require a separate explicit finite inequality valid for every n≥80 and a bipartite version on even sizes. Do not reinterpret the original subsequence formula as valid at other sizes.
+
+Proposed construction. Reserve 8 to 79 vertices for a connected four-regular block. Join it to the counted subgraph by exchanging two edges while keeping edge count and bounding the change of energy independent of n. Prove a multiplicity bound. For n=80 through 151 check every residue once using a 72-vertex base. Test connectivity, simplicity, degree, spin cost, inversion, common-neighbor penalty, adjacency transport by assignment and locality of the changes. Include odd sizes and verify even bipartition. Compare a sample with an independent shortest-path transport check. No parameter tuning, no inference at 36 or 48. Budget 5 minutes, 10 MB. Independent review before credit.
