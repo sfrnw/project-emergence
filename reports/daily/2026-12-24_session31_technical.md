@@ -46,3 +46,16 @@ python -m pytest -q tests/test_session31.py
 ## Limits
 
 One network, one pair of edges chosen for a near tie, one update. The original estimate came from an earlier weight state, so the fresh minus original difference mixes sampling error with a change of state. The result gives no critical fraction and does not soften the earlier failure under full replacement.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

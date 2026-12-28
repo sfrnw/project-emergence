@@ -18,3 +18,16 @@
    - **Exact Information-Theoretic $T_{\mathrm{eff}}$ Power Barrier (`connected_gauss_hmm_2d`)**: Role 6 analytically derived the exact attenuated marginal partial correlation (`r_X = 0.1483`) and true long-run `VIF = 16.897` (accurately estimated by `flattop_pw` at `16.149`), showing $T_{\mathrm{eff}} = 236.7$ yields Bonferroni $r_{\min} = 0.3111 > 2 r_X$ (`0.1%` recall at `T = 4000`; confirmed `F1 = 0.9919`, `0` FPs at `T = 30,000` and `F1 = 0.8706` at $\rho = 0.80, T = 4000$).
    - **Adversarial Sub-$c_T$ Sticky-Tail Duality**: Role 6 broke `flattop_pw`'s FWER (`60%–80%`) on heavy-noise sticky HMMs (`obs = 0.35–0.36`, `p_flip = 0.001–0.002`) whose individual lag autocorrelations fall below $c_T = 0.091$ while integrated VIF remains `3.0–4.1` — where `circular_shift` remained calibrated (`1/20–2/20`).
    - **Stage 1 `METRIC` remains `3/4` (`10/28` total)** per Role 6's conservative audit.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

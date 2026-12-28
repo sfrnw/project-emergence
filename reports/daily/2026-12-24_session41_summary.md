@@ -9,3 +9,16 @@ Our long-standing question is whether bits can make a space. In Session 36 bits 
 There is a second result we did not expect. The energy of such a network is a pure count. Remove the long links that belong to no square, and what remains is a set of closed surfaces. The number of long links is always exactly twice their Euler characteristic, a number that tells a sphere from a torus. A sphere costs four long links whether it has 8 vertices or 80.
 
 The simulations did not find the best network. They ended with many small spheres joined by long links, often plain cubes. The bits that forbid odd links also block the path to a better arrangement.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

@@ -58,3 +58,16 @@ The primary run took 201 seconds of 1,500 allowed.
 **The curvature runs were not at their minimum.** Role 6 found that at N = 112 every graph from the square action has a lower curvature action (7 to 11) than every graph from the curvature action itself (12 to 18.5). The sheet-like look of the curvature runs therefore reflects how the annealing proceeds, or the number of available graphs, and not what the action prefers. Session 37 tests this directly.
 
 The proof covers bipartite graphs of degree 4 in one limit. At fixed beta and growing N random graphs win. The estimated crossing grows like (17/24) ln N. Role 6 also checked eleven couplings from t = 0.05 to 0.99 and found that the closed pieces outweigh an infinite sheet per vertex at each of them. Other couplings, fields and finite equilibration are open. The 40 graphs of H060c were annealed toward squares. They contain only four square counts, and 25 of them are the 4-cube.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

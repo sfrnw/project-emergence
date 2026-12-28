@@ -49,3 +49,16 @@ The primary run took 1,061 seconds of 2,400 allowed.
 ## Limits
 
 A flat 10 by 40 torus passes the thresholds at N = 400. The runner did not check that the 4 by 100 control misses the sheet value, although the archived control table shows that it does (60 against 145). Annealing is still not equilibrium at 8,000 sweeps, since the action is not zero. Exploratory runs with seeds 0 and 1 had shown the trend before registration, so severity is moderate. Degree four, the bipartition, connection and the short-cycle condition are imposed.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)

@@ -48,3 +48,16 @@ $$H(S, A) = -J \sum_{\alpha=1}^4 \sum_{i < j} A_{ij} S_i^{(\alpha)} S_j^{(\alpha
    - *Equilibrium MAP / large-$q$ regime ($q = \Omega(\ln N)$)*: Maximizes $W^{(q)}(G; \beta J)$ on disjoint $K_{d_0+1}$ cliques ($J > 0$) or disjoint $K_{d_0, d_0}$ bicliques ($J < 0$) in both temperature limits (`q* > 27.6 / 32.4` for $K_5$ and `q* > 34.9 / 39.5` for $K_{4,4}$ at `N = 40 / 64` to overcome `86–217` nats of combinatorial graph entropy).
    - *Fixed-$q$ dynamical regime ($q = 4$)*: Every one of the `72/72` spin-coupled runs froze into a single globally ordered domain (`min_order_param = 1.0000`, `frust = 0.0000`). Once global ferromagnetic or staggered Néel order locks in, all aligned (or opposite-sublattice) edges carry the exact same energy `-2.40`, making the spin Hamiltonian blind to spatial locality while creating a `+7.4` edge-deletion barrier (`edge_acc_rate_final = 0.0018–0.0048`) and shifting `mean_deg` slightly above `4` (`4.07–4.16`, `100%` of defects at `deg = 5`).
 3. **Genuine Positive Gain & Next Direction (`EXP-026`)**: Antiferromagnetic coupling cleanly replaces the imposed bipartition rule of `EXP-017` (`48/48` strictly bipartite runs with zero hard constraints), while proving that **global $Z_2$ order collapses local addressability**. To generate genuine emergent spatial distance extension in one co-evolving rule, the matter field must maintain **local state diversity** across the graph (e.g., conserved-magnetization / $O(D)$ vector or $q$-state Potts fields with repulsion, or sustained finite-temperature criticality near $T_c$ rather than frozen $T \to 0$ single-domain order).
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../../research/astra/A04/REPORT.md) |
+[More animations](../../research/astra/README.md)
