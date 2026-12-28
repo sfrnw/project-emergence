@@ -2,11 +2,13 @@
 
 Updated 28 December 2026. **13/28 remains the reviewed project count.** Use the [scoped report](REPORT.md) and follow subsequent entries here. Historical NEXT_SESSION.md at ff09fd3 predates the current ledger. The local theory files have separate commits. Do not discard them when main moves. Keep central integration with the designated maintainer. No pushes or new weekly audit.
 
+## 28 December · Width cycle completed
+
+The [return diagnostic](returns/REPORT.md) was frozen at 42e7cba. Exact truncated grid excess reproduced all 1,048 A01 labels on certified quotients. The proposed single-time order reversed at two eligible bipartite sizes and the absolute floor changed 87 labels overall. Both failures were independently checked. No damaged-graph or selection inference. Origin/main at 732531b still credited 13/28. EXP-044 missed H082a. A04 and the EXP-040 transfer are already recorded on other branches. Neon is working on EXP-046. Preserve the diverged local commits and the untracked EXP-019 files.
+
 ## Next bounded cycle
 
-**Close the gap between local tests and genuine global shape.** A thin sheet of width six has perfect local scores. Before examining outcomes freeze one explicit discriminating test of *macroscopic* width on the archived EXP-036 and EXP-038 sample, including thin, twisted, nonorientable and well-proportioned controls. Review A01 (commit 658b5f2) first. It already resolves shortest essential loops and exact weights, so avoid repeating its census. One useful question is how much information about width is retained by finite-time return probabilities once the stationary mass and the short-time lattice effect are accounted for. Seek rigorous separation or a counterexample before relying on a fitted dimension. Keep EXP-040 transfer to the owner until a full committed archive exists. This question alone cannot award a stage.
-
-**Then** test the gap between positive defect density and global perfection. A sharper near-sheet entropy bound with few defective vertices might determine whether a fixed multiple of log n suffices for exact order. Distinguish sufficient and necessary conditions and count automorphisms, label multiplicities and arbitrary local defects. If this overlaps another active track, choose the next uncovered falsifiable implication for LOCALITY or REALITY and state why.
+**Test the gap between low defect density and global perfection.** A sharper near-sheet entropy bound with few defective vertices might determine whether a fixed multiple of log n suffices for exact order. Start with one bounded class of defects and prove a counting bound or produce a counterexample. Distinguish sufficient and necessary conditions and count automorphisms, label multiplicities and arbitrary local defects. Do not equate exact local scores with macroscopic width. If this overlaps another active track, choose the next uncovered falsifiable implication for LOCALITY or REALITY and state why.
 
 ## Recurring workflow
 
