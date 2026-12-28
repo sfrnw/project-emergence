@@ -18,6 +18,17 @@ no evidence for an additional preference for compact shapes.
 supports restoring the two previously withheld proof credits at ff09fd3.
 No EXP-040 data entered this study.
 
+## Related animation from A04
+
+How does a change travel on a surface from the census? In this later
+experiment both panels start with the same three differences. The graph
+stays fixed while the camera rotates. This example uses 48 vertices.
+
+![A04 rewind with intrinsic and balanced routes](../A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../A04/REPORT.md) | [All animations](../README.md)
+
 ## 1. Registered comparisons
 
 [Specification](SPECIFICATION.md) frozen in 26ee8a2. [Amendment 1](AMENDMENT_1.md)

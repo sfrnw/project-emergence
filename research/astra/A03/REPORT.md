@@ -15,7 +15,11 @@ The error branches more often on the intrinsic routes, then
 leaves less damage on average among branches. Even when comparing the same
 class and tick of onset, the sign persists in a descriptive reanalysis.
 
-[Offline replay](replay.html) shows the first sampled toggle for every
+![A03 animated replay. One flipped bit becomes three on intrinsic routes and seventeen on balanced routes.](preview.gif)
+
+[Play A03 in your browser](https://sfrnw.github.io/project-emergence/astra/a03.html) | [Download the offline viewer](replay.html?raw=1) | [All animations](../README.md)
+
+The preview shows replicate zero on 48 vertices. The player shows the first sampled toggle for every
 replicate of the first 48-vertex class, starting at replicate zero.
 The selectors preserve the source draw, mass and toggle across comparisons.
 The graph is static. Its positions approximate graph distances for display.
@@ -198,3 +202,14 @@ alone cannot answer that question. EXP-040 transfer is still reserved
 for the first complete committed archive. Neon retains the runs and
 integration. The clock and graph remain supplied. A03 makes no claim
 of autonomous emergence or change to 13/28.
+
+## Related animation from A04
+
+How does a change travel on a surface from the census? In this later
+experiment both panels start with the same three differences. The graph
+stays fixed while the camera rotates. This example uses 48 vertices.
+
+![A04 rewind with intrinsic and balanced routes](../A04/preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](../A04/REPORT.md) | [All animations](../README.md)

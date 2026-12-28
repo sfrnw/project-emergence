@@ -23,6 +23,18 @@ reflect. No full gas trial or random routing comparator is used here.
 |cyclic_warm_eta10|48|0/8|.9844|.8984|.8793|
 |no_spin_cyclic_null|48|0/8|1.0000|.7266|.7287|
 
+### Related A04 animation
+
+![A04 comparison of two routes on a 48-vertex census graph](preview.gif)
+
+[Play A04](https://sfrnw.github.io/project-emergence/astra/a04.html) |
+[A04 report](REPORT.md) | [All animations](../README.md)
+
+This 48-vertex example comes from the separate A04 census study.
+All ten EXP-040 surfaces below have 36 vertices.
+
+### Surface classes
+
 The ten surfaces have unique pairings everywhere and E = 1. The five
 distinct A01 classes are as follows. Seeds are scoped to N=36.
 
