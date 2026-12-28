@@ -1,0 +1,446 @@
+{
+  "census": [
+    {
+      "n": 2,
+      "m": 1,
+      "connected": 1,
+      "square": 0,
+      "paths": 2,
+      "first": 4,
+      "second": 4,
+      "copies": 0,
+      "congestion": 0
+    },
+    {
+      "n": 3,
+      "m": 2,
+      "connected": 3,
+      "square": 0,
+      "paths": 6,
+      "first": 24,
+      "second": 36,
+      "copies": 0,
+      "congestion": 0
+    },
+    {
+      "n": 3,
+      "m": 3,
+      "connected": 1,
+      "square": 0,
+      "paths": 6,
+      "first": 36,
+      "second": 72,
+      "copies": 0,
+      "congestion": 0
+    },
+    {
+      "n": 4,
+      "m": 3,
+      "connected": 16,
+      "square": 0,
+      "paths": 24,
+      "first": 144,
+      "second": 240,
+      "copies": 0,
+      "congestion": 0
+    },
+    {
+      "n": 4,
+      "m": 4,
+      "connected": 15,
+      "square": 3,
+      "paths": 72,
+      "first": 576,
+      "second": 1248,
+      "copies": 0,
+      "congestion": 0
+    },
+    {
+      "n": 4,
+      "m": 5,
+      "connected": 6,
+      "square": 6,
+      "paths": 72,
+      "first": 720,
+      "second": 1872,
+      "copies": 0,
+      "congestion": 0
+    },
+    {
+      "n": 4,
+      "m": 6,
+      "connected": 1,
+      "square": 1,
+      "paths": 24,
+      "first": 288,
+      "second": 864,
+      "copies": 0,
+      "congestion": 0
+    },
+    {
+      "n": 5,
+      "m": 4,
+      "connected": 125,
+      "square": 0,
+      "paths": 120,
+      "first": 960,
+      "second": 1680,
+      "copies": 0,
+      "congestion": 0
+    },
+    {
+      "n": 5,
+      "m": 5,
+      "connected": 222,
+      "square": 60,
+      "paths": 720,
+      "first": 7200,
+      "second": 15840,
+      "copies": 0,
+      "congestion": 0
+    },
+    {
+      "n": 5,
+      "m": 6,
+      "connected": 205,
+      "square": 190,
+      "paths": 1800,
+      "first": 21600,
+      "second": 56160,
+      "copies": 120,
+      "congestion": 120
+    },
+    {
+      "n": 5,
+      "m": 7,
+      "connected": 120,
+      "square": 120,
+      "paths": 2400,
+      "first": 33600,
+      "second": 99840,
+      "copies": 960,
+      "congestion": 960
+    },
+    {
+      "n": 5,
+      "m": 8,
+      "connected": 45,
+      "square": 45,
+      "paths": 1800,
+      "first": 28800,
+      "second": 95760,
+      "copies": 2520,
+      "congestion": 2520
+    },
+    {
+      "n": 5,
+      "m": 9,
+      "connected": 10,
+      "square": 10,
+      "paths": 720,
+      "first": 12960,
+      "second": 47520,
+      "copies": 2880,
+      "congestion": 2880
+    },
+    {
+      "n": 5,
+      "m": 10,
+      "connected": 1,
+      "square": 1,
+      "paths": 120,
+      "first": 2400,
+      "second": 9600,
+      "copies": 1200,
+      "congestion": 1200
+    },
+    {
+      "n": 6,
+      "m": 5,
+      "connected": 1296,
+      "square": 0,
+      "paths": 720,
+      "first": 7200,
+      "second": 12960,
+      "copies": 0,
+      "congestion": 0
+    },
+    {
+      "n": 6,
+      "m": 6,
+      "connected": 3660,
+      "square": 1080,
+      "paths": 7200,
+      "first": 86400,
+      "second": 190080,
+      "copies": 0,
+      "congestion": 0
+    },
+    {
+      "n": 6,
+      "m": 7,
+      "connected": 5700,
+      "square": 4800,
+      "paths": 32400,
+      "first": 453600,
+      "second": 1162080,
+      "copies": 1440,
+      "congestion": 1440
+    },
+    {
+      "n": 6,
+      "m": 8,
+      "connected": 6165,
+      "square": 6165,
+      "paths": 86400,
+      "first": 1382400,
+      "second": 4008960,
+      "copies": 23040,
+      "congestion": 23040
+    },
+    {
+      "n": 6,
+      "m": 9,
+      "connected": 4945,
+      "square": 4945,
+      "paths": 151200,
+      "first": 2721600,
+      "second": 8769600,
+      "copies": 138240,
+      "congestion": 138240
+    },
+    {
+      "n": 6,
+      "m": 10,
+      "connected": 2997,
+      "square": 2997,
+      "paths": 181440,
+      "first": 3628800,
+      "second": 12821760,
+      "copies": 437760,
+      "congestion": 437760
+    },
+    {
+      "n": 6,
+      "m": 11,
+      "connected": 1365,
+      "square": 1365,
+      "paths": 151200,
+      "first": 3326400,
+      "second": 12761280,
+      "copies": 822240,
+      "congestion": 822240
+    },
+    {
+      "n": 6,
+      "m": 12,
+      "connected": 455,
+      "square": 455,
+      "paths": 86400,
+      "first": 2073600,
+      "second": 8570880,
+      "copies": 950400,
+      "congestion": 950400
+    },
+    {
+      "n": 6,
+      "m": 13,
+      "connected": 105,
+      "square": 105,
+      "paths": 32400,
+      "first": 842400,
+      "second": 3728160,
+      "copies": 665280,
+      "congestion": 665280
+    },
+    {
+      "n": 6,
+      "m": 14,
+      "connected": 15,
+      "square": 15,
+      "paths": 7200,
+      "first": 201600,
+      "second": 950400,
+      "copies": 259200,
+      "congestion": 259200
+    },
+    {
+      "n": 6,
+      "m": 15,
+      "connected": 1,
+      "square": 1,
+      "paths": 720,
+      "first": 21600,
+      "second": 108000,
+      "copies": 43200,
+      "congestion": 43200
+    }
+  ],
+  "bounds": [
+    {
+      "n": "36",
+      "beta": 0,
+      "log_upper_per_vertex": "2.646144614"
+    },
+    {
+      "n": "36",
+      "beta": 1,
+      "log_upper_per_vertex": "56.696088672"
+    },
+    {
+      "n": "36",
+      "beta": 25,
+      "log_upper_per_vertex": "1353.894746059"
+    },
+    {
+      "n": "48",
+      "beta": 0,
+      "log_upper_per_vertex": "2.599347577"
+    },
+    {
+      "n": "48",
+      "beta": 1,
+      "log_upper_per_vertex": "56.331376627"
+    },
+    {
+      "n": "48",
+      "beta": 25,
+      "log_upper_per_vertex": "1345.900073822"
+    },
+    {
+      "n": "2^6",
+      "beta": 0,
+      "log_upper_per_vertex": "2.552446433"
+    },
+    {
+      "n": "2^6",
+      "beta": 1,
+      "log_upper_per_vertex": "56.075955868"
+    },
+    {
+      "n": "2^6",
+      "beta": 25,
+      "log_upper_per_vertex": "1340.640182306"
+    },
+    {
+      "n": "2^10",
+      "beta": 0,
+      "log_upper_per_vertex": "2.292081375"
+    },
+    {
+      "n": "2^10",
+      "beta": 1,
+      "log_upper_per_vertex": "55.321543739"
+    },
+    {
+      "n": "2^10",
+      "beta": 25,
+      "log_upper_per_vertex": "1328.028640492"
+    },
+    {
+      "n": "2^20",
+      "beta": 0,
+      "log_upper_per_vertex": "1.756309457"
+    },
+    {
+      "n": "2^20",
+      "beta": 1,
+      "log_upper_per_vertex": "54.756338067"
+    },
+    {
+      "n": "2^20",
+      "beta": 25,
+      "log_upper_per_vertex": "1326.757024717"
+    },
+    {
+      "n": "2^50",
+      "beta": 0,
+      "log_upper_per_vertex": "0.156738673"
+    },
+    {
+      "n": "2^50",
+      "beta": 1,
+      "log_upper_per_vertex": "53.156738673"
+    },
+    {
+      "n": "2^50",
+      "beta": 25,
+      "log_upper_per_vertex": "1325.156738673"
+    },
+    {
+      "n": "2^100",
+      "beta": 0,
+      "log_upper_per_vertex": "-2.509212022"
+    },
+    {
+      "n": "2^100",
+      "beta": 1,
+      "log_upper_per_vertex": "50.490787978"
+    },
+    {
+      "n": "2^100",
+      "beta": 25,
+      "log_upper_per_vertex": "1322.490787978"
+    },
+    {
+      "n": "2^500",
+      "beta": 0,
+      "log_upper_per_vertex": "-23.836817577"
+    },
+    {
+      "n": "2^500",
+      "beta": 1,
+      "log_upper_per_vertex": "29.163182423"
+    },
+    {
+      "n": "2^500",
+      "beta": 25,
+      "log_upper_per_vertex": "1301.163182423"
+    },
+    {
+      "n": "2^1000",
+      "beta": 0,
+      "log_upper_per_vertex": "-50.496324522"
+    },
+    {
+      "n": "2^1000",
+      "beta": 1,
+      "log_upper_per_vertex": "2.503675478"
+    },
+    {
+      "n": "2^1000",
+      "beta": 25,
+      "log_upper_per_vertex": "1274.503675478"
+    },
+    {
+      "n": "2^5000",
+      "beta": 0,
+      "log_upper_per_vertex": "-263.772380079"
+    },
+    {
+      "n": "2^5000",
+      "beta": 1,
+      "log_upper_per_vertex": "-210.772380079"
+    },
+    {
+      "n": "2^5000",
+      "beta": 25,
+      "log_upper_per_vertex": "1061.227619921"
+    },
+    {
+      "n": "2^10000",
+      "beta": 0,
+      "log_upper_per_vertex": "-530.367449525"
+    },
+    {
+      "n": "2^10000",
+      "beta": 1,
+      "log_upper_per_vertex": "-477.367449525"
+    },
+    {
+      "n": "2^10000",
+      "beta": 25,
+      "log_upper_per_vertex": "794.632550475"
+    }
+  ]
+}
