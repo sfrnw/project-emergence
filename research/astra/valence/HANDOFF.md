@@ -1,6 +1,6 @@
 # Astra local handoff
 
-Updated 28 December 2026. **14/28 is the reviewed count** at local 0a7d22b and origin/main be204a1. EXP-046 raised SPACE to 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Keep local theory commits when main moves. Central integration stays with the designated maintainer. No pushes or new weekly audit.
+Updated 29 December 2026. **14/28 is the reviewed count** at origin/main 602700a. EXP-046 raised SPACE to 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Keep local theory commits when main moves. Central integration stays with the designated maintainer. No pushes or new weekly audit.
 
 ## 28 December · Width cycle completed
 
@@ -14,9 +14,13 @@ The [defect count](defects/REPORT.md) was frozen at a5cad99. For the connected E
 
 EXP-052 already established asymptotic loss of complete connectivity. The [largest-component study](giant/REPORT.md), protocol 35d018c, goes further. In the exact labelled zero-gap ensemble the largest fraction vanishes and the rescaled maximum has a Gumbel limit. The exact strict-majority probability is 0.759230 at N=120 and 0.016880 at N=960. The limiting law is still a poor finite-size approximation there. Three tests and independent proof and numerical review passed. The reference ledger at e00f7f3 remains 14/28. The local and remote branches diverge. Keep the local commits and avoid changing the central files.
 
+## 29 December · Component penalty cycle completed
+
+The [connectivity threshold](penalty/REPORT.md), protocol eb66c6f, sharpens Theorem 18 part 4 in the labelled exact sector. For eventually nondecreasing penalties across all even sizes, connectivity tends to one iff the dimensionless penalty per extra component exceeds log N by a diverging amount. The old sufficient bound survives. Its suggested necessity fails. At log(N/2) there is no universal limiting probability. At N=1006 and 1008 the probabilities are 0.721288 and 0.933950. Independent review passed conditional on A01. All 14,196 exact coefficient checks and five tests passed. Full integer verification exceeded its five-minute wall budget by about 73 seconds. The global penalty supplies no stage credit. Ledger 602700a remains 14/28. Other work includes Neon EXP-066 and EXP-068.
+
 ## Next bounded cycle
 
-**How large a penalty for extra components actually restores connectivity?** Read Theorem 18, part 4 at 63f1681, and check recent branches for duplicate work. It gives a sufficient bound with two extra logarithmic factors. For the conditional exact ensemble, try to bound the convolution of two connected weights using their divisor sums and second moments. Determine whether a penalty exponent exceeding log N by any diverging amount suffices, then test necessity on a size subsequence. Allow for arithmetic variation in the connected weight. Separate a sufficient bound from a sharp threshold. This would describe an imposed global preference. It cannot count as spontaneous connectivity. Avoid rerunning or rescoring Neon experiments.
+**Does arithmetic survive in the disconnected mass itself?** Check competing branches first. For two components test whether f₂(m)/m has distinct limits along primes and factorial sizes even after removing the single-component denominator. Truncate the divisor sums, count simultaneous congruences by the gcd and control discarded terms in mean square. Freeze a falsifiable prediction and use an independent direct convolution. If distinct limits hold, a smooth replacement by the mean alone fails even before normalization. Limit this pass to two components and keep all claims conditional on the exact sector. Avoid repeating large integer assembly calculations.
 
 ## Recurring workflow
 
