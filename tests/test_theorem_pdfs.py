@@ -1,14 +1,28 @@
-"""Integrity test for publication-grade AMS/arXiv theorem proof PDFs (`mathematics/papers/`)."""
+"""Integrity and academic-hygiene tests for AMS/arXiv proof PDFs (`mathematics/papers/`)."""
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PROOFS_DIR = ROOT / "mathematics" / "proofs"
 PAPERS_DIR = ROOT / "mathematics" / "papers"
-INDIV_DIR = PAPERS_DIR / "proofs"
+MANUSCRIPTS_DIR = PAPERS_DIR / "manuscripts"
 DOCS_MONOGRAPH = ROOT / "docs" / "papers" / "project_emergence_theorems.pdf"
+
+FORBIDDEN_ACADEMIC_PATTERNS = [
+    (r"\bRole\s*6\b", "Role 6"),
+    (r"\bSession\s+\d+\b", "Session N"),
+    (r"\bEXP-\d+", "EXP-NNN"),
+    (r"\bH0\d\d[a-z]?\b|\bH10\d[a-z]?\b", "H-ID"),
+    (r"\badversarial_review", "adversarial_review"),
+    (r"\b(Astra|Neon|Opus)\b", "model name"),
+    (r"\bthe\s+agent\b|\bAI\s+agent\b|\bsubagent\b", "agent self-reference"),
+    (r"\bHostile\b|\bSkeptical\s+Reviewer\b", "internal review jargon"),
+    (r"\bEvidence\s+Ledger\b|\b15/28\b|\b14/28\b", "internal scoreboard"),
+    (r"\bCERTIFIED\s*\[DERIVED\]\b|\bProposed\s+Theorem\b", "internal epistemic tag"),
+    (r"\bProvenance\s*&\s*Scope\b", "internal provenance box"),
+]
 
 
 def _assert_valid_pdf(path: Path, min_bytes: int = 10_000) -> None:
@@ -19,16 +33,22 @@ def _assert_valid_pdf(path: Path, min_bytes: int = 10_000) -> None:
     assert b"%%EOF" in data[-1024:], f"Truncated PDF (missing %%EOF) in {path}"
 
 
-def test_all_proof_markdown_files_have_valid_standalone_pdfs() -> None:
-    md_files = sorted(PROOFS_DIR.glob("*.md"))
-    assert len(md_files) >= 24, f"Expected >=24 proof markdown files, found {len(md_files)}"
+def test_manuscripts_strictly_academic_and_have_valid_pdfs() -> None:
+    md_files = sorted(MANUSCRIPTS_DIR.glob("paper_*.md"))
+    assert len(md_files) >= 11, f"Expected >=11 academic manuscripts, found {len(md_files)}"
     for md in md_files:
-        _assert_valid_pdf(INDIV_DIR / f"{md.stem}.pdf", min_bytes=20_000)
+        txt = md.read_text(encoding="utf-8")
+        assert "**Abstract.**" in txt, f"Missing Abstract in {md.name}"
+        for pat, desc in FORBIDDEN_ACADEMIC_PATTERNS:
+            m = re.search(pat, txt, flags=re.I)
+            assert m is None, f"Academic hygiene violation ({desc}: {m.group(0)!r}) in {md.name}"
+        _assert_valid_pdf(PAPERS_DIR / f"{md.stem}.pdf", min_bytes=20_000)
 
 
 def test_collected_monograph_pdf_and_docs_copy() -> None:
     mono = PAPERS_DIR / "project_emergence_theorems.pdf"
-    _assert_valid_pdf(mono, min_bytes=500_000)
-    _assert_valid_pdf(DOCS_MONOGRAPH, min_bytes=500_000)
+    _assert_valid_pdf(mono, min_bytes=250_000)
+    _assert_valid_pdf(DOCS_MONOGRAPH, min_bytes=250_000)
     assert mono.read_bytes() == DOCS_MONOGRAPH.read_bytes(), "docs/papers monograph copy is out of sync"
     assert (PAPERS_DIR / "README.md").exists()
+    assert not (PAPERS_DIR / "proofs").exists(), "Legacy raw proof dump directory should stay removed"

@@ -1,9 +1,10 @@
-"""Build publication-grade AMS/arXiv-style Computer Modern PDFs for all certified
-theorems in `mathematics/proofs/*.md`, plus the collected monograph
-`mathematics/papers/project_emergence_theorems.pdf` and `mathematics/papers/README.md`.
+"""Build publication-grade AMS/arXiv-style Computer Modern academic PDFs from the
+clean mathematical manuscripts in `mathematics/papers/manuscripts/*.md`, plus the
+collected monograph `mathematics/papers/project_emergence_theorems.pdf`.
 
-Uses Chrome Headless + KaTeX (`KaTeX_Main` Computer Modern serif + full vector math)
-with JSON-protected math strings so HTML never mangles `<`, `>`, `&`, or LaTeX macros.
+All generated papers follow standard academic mathematics conventions (first-person
+plural exposition, formal Theorem/Proposition/Proof structure, zero internal lab
+process jargon such as Role 6, Session numbers, agent notes, or experiment IDs).
 """
 
 from __future__ import annotations
@@ -19,9 +20,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PROOFS_DIR = ROOT / "mathematics" / "proofs"
 PAPERS_DIR = ROOT / "mathematics" / "papers"
-INDIV_DIR = PAPERS_DIR / "proofs"
+MANUSCRIPTS_DIR = PAPERS_DIR / "manuscripts"
 DOCS_PAPERS_DIR = ROOT / "docs" / "papers"
 GH_BLOB = "https://github.com/sfrnw/project-emergence/blob/main"
 
@@ -32,296 +32,179 @@ CHROME_CANDIDATES = [
     Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
 ]
 
-# Metadata mapping each proof file to its Stage, short paper label, Lean 4 module, and theorem count
-PROOF_META: list[dict[str, str]] = [
-    # Stage 1: METRIC
+# Strict academic-hygiene blacklist checked automatically during build and in pytest
+FORBIDDEN_ACADEMIC_PATTERNS = [
+    (r"\bRole\s*6\b", "Role 6"),
+    (r"\bSession\s+\d+\b", "Session N"),
+    (r"\bEXP-\d+", "EXP-NNN"),
+    (r"\bH0\d\d[a-z]?\b|\bH10\d[a-z]?\b", "H-ID"),
+    (r"\badversarial_review", "adversarial_review"),
+    (r"\b(Astra|Neon|Opus)\b", "model name"),
+    (r"\bthe\s+agent\b|\bAI\s+agent\b|\bsubagent\b", "agent self-reference"),
+    (r"\bHostile\b|\bSkeptical\s+Reviewer\b", "internal review jargon"),
+    (r"\bEvidence\s+Ledger\b|\b15/28\b|\b14/28\b", "internal scoreboard"),
+    (r"\bCERTIFIED\s*\[DERIVED\]\b|\bProposed\s+Theorem\b", "internal epistemic tag"),
+    (r"\bProvenance\s*&\s*Scope\b", "internal provenance box"),
+]
+
+PAPERS_SPEC: list[dict[str, str]] = [
     {
-        "file": "symmetric_binary_correlation_metric_theorem.md",
-        "stage": "Stage 1 · METRIC",
-        "id": "Theorem 2",
-        "lean": "SymmetricBinaryMetric.lean (2)",
-        "compendium": "1",
-    },
-    # Stage 2: SPACE
-    {
-        "file": "pure_edge_confluent_nogo_theorem.md",
-        "stage": "Stage 2 · SPACE",
-        "id": "Theorem 1",
-        "lean": "PureEdgeNoGo.lean (5)",
-        "compendium": "1",
-    },
-    {
-        "file": "bits_count_squares.md",
-        "stage": "Stage 2 · SPACE",
-        "id": "Square-Counting Limit",
-        "lean": "LocalityAndSquareBounds.lean (3)",
-        "compendium": "0",
+        "file": "paper_01_symmetric_binary_metric.md",
+        "num": "I",
+        "topic": "Information Metric",
+        "lean": "SymmetricBinaryMetric.lean",
+        "lean_count": "2",
     },
     {
-        "file": "bits_make_closed_surfaces.md",
-        "stage": "Stage 2 · SPACE",
-        "id": "Discrete Gauss–Bonnet",
-        "lean": "ClosedSurfaceGaussBonnet.lean (5)",
-        "compendium": "1",
+        "file": "paper_02_pure_edge_substitution_nogo.md",
+        "num": "II",
+        "topic": "Graph Rewriting Obstruction",
+        "lean": "PureEdgeNoGo.lean",
+        "lean_count": "5",
     },
     {
-        "file": "zero_action_sheets_or_chains.md",
-        "stage": "Stage 2 · SPACE",
-        "id": "Zero-Action Classification",
-        "lean": "—",
-        "compendium": "0",
+        "file": "paper_03_square_counting_and_gauss_bonnet.md",
+        "num": "III",
+        "topic": "Discrete Gauss–Bonnet Topology",
+        "lean": "ClosedSurfaceGaussBonnet.lean & LocalityAndSquareBounds.lean",
+        "lean_count": "8",
     },
     {
-        "file": "cubic_curvature_ground_states.md",
-        "stage": "Stage 2 · SPACE",
-        "id": "Cubic Curvature Ground States",
-        "lean": "—",
-        "compendium": "0",
+        "file": "paper_04_margolus_line_invariants.md",
+        "num": "IV",
+        "topic": "Reversible Lattice Gas",
+        "lean": "MargolusLineInvariants.lean",
+        "lean_count": "5",
     },
     {
-        "file": "flat_sheets_need_growing_beta.md",
-        "stage": "Stage 2 · SPACE",
-        "id": "Fixed-Temperature Breakdown",
-        "lean": "—",
-        "compendium": "0",
+        "file": "paper_05_wedge_ricci_quantization.md",
+        "num": "V",
+        "topic": "Ollivier–Ricci Quantization",
+        "lean": "WedgeRicciQuantization.lean",
+        "lean_count": "5",
     },
     {
-        "file": "flat_torus_shape_law.md",
-        "stage": "Stage 2 · SPACE",
-        "id": "Flat Torus Shape Law",
-        "lean": "—",
-        "compendium": "0",
+        "file": "paper_06_strictly_local_conservation.md",
+        "num": "VI",
+        "topic": "Strictly Local Graph Dynamics",
+        "lean": "StrictlyLocalConservation.lean",
+        "lean_count": "6",
     },
     {
-        "file": "saturation_capacity_and_dimension_obstruction.md",
-        "stage": "Stage 2 · SPACE",
-        "id": "Dimension Obstruction",
-        "lean": "—",
-        "compendium": "0",
+        "file": "paper_07_coordinate_free_reversibility.md",
+        "num": "VII",
+        "topic": "Coordinate-Free Reversibility",
+        "lean": "CoordinateFreeReversibility.lean",
+        "lean_count": "5",
     },
     {
-        "file": "ccm_hastings_and_flat_ricci.md",
-        "stage": "Stage 2 · SPACE",
-        "id": "CCM Clique Instability",
-        "lean": "—",
-        "compendium": "0",
+        "file": "paper_08_all_to_all_locality_separation.md",
+        "num": "VIII",
+        "topic": "Expander–Manifold Separation",
+        "lean": "LocalityAndSquareBounds.lean",
+        "lean_count": "5",
     },
     {
-        "file": "coevolving_spin_graph_fragmentation.md",
-        "stage": "Stage 2 · SPACE",
-        "id": "Spin-Graph Fragmentation",
-        "lean": "—",
-        "compendium": "0",
+        "file": "paper_09_continuous_plaquette_locality.md",
+        "num": "IX",
+        "topic": "Continuous Plaquette Self-Wiring",
+        "lean": "ContinuousPlaquetteLocality.lean",
+        "lean_count": "6",
     },
     {
-        "file": "cn2_hypercube_fragmentation.md",
-        "stage": "Stage 2 · SPACE",
-        "id": "Hypercube Fragmentation",
-        "lean": "—",
-        "compendium": "0",
+        "file": "paper_10_discrete_einstein_hilbert_backreaction.md",
+        "num": "X",
+        "topic": "Discrete Curvature Backreaction",
+        "lean": "DiscreteEinsteinHilbert.lean",
+        "lean_count": "4",
     },
     {
-        "file": "cn2_ricci_flat_surface_theorem.md",
-        "stage": "Stage 2 · SPACE",
-        "id": "Ricci-Flat Ground States",
-        "lean": "—",
-        "compendium": "0",
-    },
-    {
-        "file": "ricci_flat_quantization_and_k23_nonmanifolds.md",
-        "stage": "Stage 2 · SPACE",
-        "id": "Odd-(3,5)-Free Quantization",
-        "lean": "—",
-        "compendium": "0",
-    },
-    {
-        "file": "unconstrained_flat_surface_fission_theorem.md",
-        "stage": "Stage 2 · SPACE",
-        "id": "Theorem 18",
-        "lean": "—",
-        "compendium": "0",
-    },
-    {
-        "file": "dimension_free_wedge_ricci_quantization_theorem.md",
-        "stage": "Stage 2 · SPACE",
-        "id": "Theorem 19",
-        "lean": "WedgeRicciQuantization.lean (5)",
-        "compendium": "1",
-    },
-    {
-        "file": "strictly_local_topological_conservation_theorem.md",
-        "stage": "Stage 2 · SPACE",
-        "id": "Theorem 20",
-        "lean": "StrictlyLocalConservation.lean (6)",
-        "compendium": "1",
-    },
-    {
-        "file": "barrier_free_wedge_local_dynamics_theorem.md",
-        "stage": "Stage 2 · SPACE",
-        "id": "Theorem 24",
-        "lean": "BipartiteMagnetizationBound.lean (2)",
-        "compendium": "1",
-    },
-    {
-        "file": "universal_magnetization_gap_pt_theorem.md",
-        "stage": "Stage 2 · SPACE",
-        "id": "Theorem 25",
-        "lean": "MagnetizationEnergyGap.lean (7)",
-        "compendium": "1",
-    },
-    # Stage 3: LOCALITY
-    {
-        "file": "all_to_all_emergent_locality_theorem.md",
-        "stage": "Stage 3 · LOCALITY",
-        "id": "Theorem 22",
-        "lean": "LocalityAndSquareBounds.lean (5)",
-        "compendium": "1",
-    },
-    {
-        "file": "continuous_plaquette_locality_theorem.md",
-        "stage": "Stage 3 · LOCALITY",
-        "id": "Theorem 26",
-        "lean": "ContinuousPlaquetteLocality.lean (6)",
-        "compendium": "1",
-    },
-    # Stage 4 & 5: TIME & OBJECTS
-    {
-        "file": "margolus_gas_line_invariants.md",
-        "stage": "Stage 4 · TIME",
-        "id": "Margolus Line Invariants",
-        "lean": "MargolusLineInvariants.lean (5)",
-        "compendium": "1",
-    },
-    {
-        "file": "coordinate_free_emergent_surface_reversibility_theorem.md",
-        "stage": "Stage 4–5 · TIME / OBJECTS",
-        "id": "Theorem 21",
-        "lean": "CoordinateFreeReversibility.lean (5)",
-        "compendium": "1",
-    },
-    # Stage 7: REALITY
-    {
-        "file": "discrete_einstein_hilbert_backreaction_theorem.md",
-        "stage": "Stage 7 · REALITY",
-        "id": "Theorem 23",
-        "lean": "DiscreteEinsteinHilbert.lean (4)",
-        "compendium": "1",
+        "file": "paper_11_magnetization_energy_gap.md",
+        "num": "XI",
+        "topic": "Magnetization Energy Gaps",
+        "lean": "BipartiteMagnetizationBound.lean & MagnetizationEnergyGap.lean",
+        "lean_count": "9",
     },
 ]
 
 AMS_CSS = """
 @page {
   size: letter;
-  margin: 0.90in 0.98in 0.92in 0.98in;
+  margin: 0.92in 1.00in 0.94in 1.00in;
   @bottom-center {
     content: counter(page);
     font-family: 'KaTeX_Main', 'Latin Modern Roman', Georgia, serif;
-    font-size: 9.8pt;
-    color: #222;
-  }
-}
-@page :first {
-  @bottom-center {
-    content: counter(page);
-    font-family: 'KaTeX_Main', 'Latin Modern Roman', Georgia, serif;
-    font-size: 9.8pt;
-    color: #222;
+    font-size: 10pt;
+    color: #111;
   }
 }
 * { box-sizing: border-box; }
 body {
   font-family: 'KaTeX_Main', 'Latin Modern Roman', 'Computer Modern', Georgia, serif;
-  font-size: 10.4pt;
+  font-size: 10.6pt;
   line-height: 1.44;
-  color: #121212;
+  color: #111;
   margin: 0;
   padding: 0;
   text-rendering: optimizeLegibility;
 }
 h1.paper-title {
   text-align: center;
-  font-size: 16.5pt;
+  font-size: 16.8pt;
   font-weight: 700;
   line-height: 1.24;
-  margin: 0 0 8pt 0;
-  color: #0e1726;
+  margin: 4pt 0 8pt 0;
+  color: #111;
 }
-.paper-meta {
+.paper-author {
   text-align: center;
-  font-size: 10.3pt;
-  color: #2b3440;
-  margin-bottom: 11pt;
-  line-height: 1.45;
+  font-size: 11pt;
+  color: #111;
+  margin-bottom: 3pt;
 }
-.badge-strip {
+.paper-date {
   text-align: center;
-  margin: 0 auto 14pt auto;
-  font-size: 8.6pt;
-  color: #1B445B;
-}
-.badge {
-  display: inline-block;
-  border: 0.7pt solid #1B445B;
-  border-radius: 2pt;
-  padding: 1.5pt 6pt;
-  margin: 0 3pt 3pt 3pt;
-  background: #f5f8fa;
-  font-family: 'KaTeX_Main', Georgia, serif;
-}
-.badge-lean {
-  border-color: #14532d;
-  color: #14532d;
-  background: #f2faf5;
+  font-size: 10.4pt;
+  color: #333;
+  margin-bottom: 14pt;
 }
 .abstract-box {
-  width: 86%;
-  margin: 0 auto 16pt auto;
-  font-size: 9.4pt;
-  line-height: 1.42;
+  width: 84%;
+  margin: 0 auto 18pt auto;
+  font-size: 9.5pt;
+  line-height: 1.43;
   text-align: justify;
-  border-top: 0.5pt solid #d4d8de;
-  border-bottom: 0.5pt solid #d4d8de;
-  padding: 8pt 4pt;
 }
 .abstract-title {
   text-align: center;
   font-weight: 700;
-  font-size: 9.6pt;
+  font-size: 9.8pt;
   margin-bottom: 4pt;
-  letter-spacing: 0.02em;
 }
 h2 {
   font-size: 12.2pt;
   font-weight: 700;
-  margin: 15pt 0 5.5pt 0;
-  color: #0e1726;
+  margin: 16pt 0 6pt 0;
+  color: #111;
   page-break-after: avoid;
   break-after: avoid;
 }
 h3 {
   font-size: 10.9pt;
   font-weight: 700;
-  margin: 11pt 0 4pt 0;
-  color: #1B445B;
-  page-break-after: avoid;
-  break-after: avoid;
-}
-h4 {
-  font-size: 10.4pt;
-  font-weight: 700;
-  font-style: italic;
-  margin: 9pt 0 3pt 0;
+  margin: 12pt 0 4pt 0;
+  color: #111;
   page-break-after: avoid;
   break-after: avoid;
 }
 p {
-  margin: 0 0 6.5pt 0;
+  margin: 0 0 7pt 0;
   text-align: justify;
   hyphens: auto;
 }
 ul, ol {
-  margin: 3pt 0 7pt 0;
-  padding-left: 19pt;
+  margin: 4pt 0 8pt 0;
+  padding-left: 20pt;
 }
 li {
   margin-bottom: 3.5pt;
@@ -333,55 +216,24 @@ a {
 }
 code {
   font-family: 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
-  font-size: 8.6pt;
-  background: #f3f4f6;
-  padding: 0.5pt 2.5pt;
-  border-radius: 1.5pt;
-  color: #1f2937;
-}
-pre {
-  background: #f6f7f9;
-  border-left: 2pt solid #1B445B;
-  padding: 6pt 9pt;
-  font-size: 8.2pt;
-  line-height: 1.35;
-  overflow-x: auto;
-  white-space: pre-wrap;
-  word-break: break-word;
-  margin: 7pt 0;
-}
-pre code { background: none; padding: 0; font-size: inherit; }
-blockquote {
-  margin: 7pt 0 7pt 10pt;
-  padding: 3pt 0 3pt 10pt;
-  border-left: 2pt solid #A34222;
-  color: #2d3748;
-  font-size: 9.7pt;
-}
-hr {
-  border: none;
-  border-top: 0.6pt solid #cbd5e1;
-  margin: 12pt 0;
+  font-size: 8.7pt;
+  color: #1B445B;
 }
 .math-disp {
-  margin: 8pt 0;
+  margin: 9pt 0;
   text-align: center;
-  overflow-x: visible;
   page-break-inside: avoid;
   break-inside: avoid;
 }
-.math-disp .katex-display {
-  margin: 0;
-}
+.math-disp .katex-display { margin: 0; }
 .katex { font-size: 1.01em; }
 .katex-error { color: #b91c1c; font-weight: bold; }
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 9pt 0 11pt 0;
-  font-size: 8.7pt;
-  line-height: 1.32;
-  page-break-inside: auto;
+  margin: 10pt 0 12pt 0;
+  font-size: 8.9pt;
+  line-height: 1.34;
 }
 thead { display: table-header-group; }
 tr { page-break-inside: avoid; break-inside: avoid; }
@@ -391,11 +243,10 @@ th {
   padding: 4.5pt 5pt;
   text-align: left;
   font-weight: 700;
-  color: #0e1726;
 }
 td {
   padding: 3.8pt 5pt;
-  border-bottom: 0.35pt solid #e2e8f0;
+  border-bottom: 0.35pt solid #d9dee3;
   vertical-align: top;
 }
 tbody tr:last-child td {
@@ -405,50 +256,22 @@ tbody tr:last-child td {
   page-break-before: always;
   break-before: page;
 }
-.chapter-kicker {
-  font-size: 8.8pt;
-  text-transform: uppercase;
+.chapter-num {
+  text-align: center;
+  font-size: 9.5pt;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: #A34222;
   font-weight: 700;
-  margin-bottom: 2pt;
+  margin-bottom: 3pt;
 }
 .chapter-title {
-  font-size: 14pt;
-  font-weight: 700;
-  color: #0e1726;
-  margin: 0 0 6pt 0;
-  padding-bottom: 4pt;
-  border-bottom: 1pt solid #1B445B;
-}
-.provenance-bar {
-  font-size: 8.5pt;
-  color: #374151;
-  background: #f8fafc;
-  border: 0.6pt solid #cbd5e1;
-  border-left: 2.5pt solid #1B445B;
-  padding: 4.5pt 8pt;
-  margin: 0 0 10pt 0;
-}
-.figure-block {
-  margin: 10pt 0 12pt 0;
   text-align: center;
-  page-break-inside: avoid;
-  break-inside: avoid;
-}
-.figure-block img {
-  max-width: 96%;
-  max-height: 4.0in;
-  border: 0.5pt solid #d1d5db;
-}
-.figure-caption {
-  font-size: 8.7pt;
-  color: #374151;
-  margin-top: 4pt;
-  text-align: justify;
-  width: 92%;
-  margin-left: auto;
-  margin-right: auto;
+  font-size: 14.5pt;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 10pt 0;
+  color: #111;
 }
 """
 
@@ -463,81 +286,56 @@ def find_browser() -> Path:
     raise FileNotFoundError("Could not locate Chrome or Edge executable for PDF rendering.")
 
 
-def resolve_repo_url(href: str, base_rel_dir: str) -> str:
-    if href.startswith(("http://", "https://", "mailto:", "#")):
-        return href
-    combined = Path(base_rel_dir) / href
-    norm = os.path.normpath(str(combined)).replace("\\", "/")
-    while norm.startswith("../"):
-        norm = norm[3:]
-    return f"{GH_BLOB}/{norm}"
+def assert_academic_hygiene(text: str, label: str) -> None:
+    for pat, desc in FORBIDDEN_ACADEMIC_PATTERNS:
+        m = re.search(pat, text, flags=re.I)
+        assert m is None, f"Academic hygiene violation ({desc}: {m.group(0)!r}) in {label}"
 
 
-def extract_title_and_meta(md_text: str) -> tuple[str, list[str], str]:
-    """Pull leading `# Title` and consecutive `**Key**: ...` metadata lines from markdown."""
+def split_manuscript(md_text: str) -> tuple[str, str, str]:
+    """Extract (title, abstract_md, body_md) from a clean academic manuscript."""
     lines = md_text.splitlines()
-    title = "Untitled Proof"
     idx = 0
     while idx < len(lines) and not lines[idx].strip():
         idx += 1
-    if idx < len(lines) and lines[idx].startswith("# "):
-        title = lines[idx][2:].strip()
+    assert idx < len(lines) and lines[idx].startswith("# "), "Manuscript must begin with `# Title`"
+    title = lines[idx][2:].strip()
+    idx += 1
+    while idx < len(lines) and not lines[idx].strip():
         idx += 1
-    meta_lines: list[str] = []
-    while idx < len(lines):
-        s = lines[idx].strip()
-        if not s:
+    abstract = ""
+    if idx < len(lines) and lines[idx].strip().startswith("**Abstract.**"):
+        abs_lines = [lines[idx].strip()[len("**Abstract.**"):].strip()]
+        idx += 1
+        while idx < len(lines) and lines[idx].strip():
+            abs_lines.append(lines[idx].strip())
             idx += 1
-            if meta_lines:
-                break
-            continue
-        if s.startswith(("**Status", "**Date", "**Related", "**Companion", "**Linked", "**Classification", "**Epistemic", "**Research", "Status:")):
-            meta_lines.append(s)
-            idx += 1
-        elif s == "---":
-            idx += 1
-            break
-        else:
-            break
-    body = "\n".join(lines[idx:])
-    return title, meta_lines, body
+        abstract = " ".join(abs_lines)
+    body = "\n".join(lines[idx:]).strip()
+    return title, abstract, body
 
 
 def md_to_html_with_math(
     md_text: str,
     math_store: list[tuple[bool, str]],
-    base_rel_dir: str = "mathematics/proofs",
     heading_offset: int = 0,
 ) -> str:
-    """Convert proof Markdown to clean AMS HTML while isolating every TeX math span into `math_store`."""
-    code_blocks: list[str] = []
-
-    def _stash_code(m: re.Match[str]) -> str:
-        code_blocks.append(m.group(1))
-        return f"\n@@CODEBLOCK_{len(code_blocks) - 1}@@\n"
-
-    text = re.sub(r"```[^\n]*\n(.*?)```", _stash_code, md_text, flags=re.S)
-
-    # Protect display math $$...$$ (both multiline and inline-style $$...$$)
+    """Convert clean academic Markdown to AMS HTML with JSON-protected KaTeX math."""
     def _stash_disp(m: re.Match[str]) -> str:
-        tex = m.group(1).strip()
         i = len(math_store)
-        math_store.append((True, tex))
+        math_store.append((True, m.group(1).strip()))
         return f"\n@@MATHDISP_{i}@@\n"
 
-    text = re.sub(r"\$\$(.+?)\$\$", _stash_disp, text, flags=re.S)
+    text = re.sub(r"\$\$(.+?)\$\$", _stash_disp, md_text, flags=re.S)
 
-    # Protect inline math $...$ (avoiding escaped \$ and currency)
     def _stash_inl(m: re.Match[str]) -> str:
-        tex = m.group(1).strip()
         i = len(math_store)
-        math_store.append((False, tex))
+        math_store.append((False, m.group(1).strip()))
         return f"@@MATHINL_{i}@@"
 
     text = re.sub(r"(?<!\\)\$(?!\$)([^\n$]+?)(?<!\\)\$", _stash_inl, text)
 
     def _fmt_inline(s: str) -> str:
-        # Stash inline code `...` before escaping
         inlines: list[str] = []
 
         def _sc(m: re.Match[str]) -> str:
@@ -545,35 +343,24 @@ def md_to_html_with_math(
             return f"@@ICODE_{len(inlines) - 1}@@"
 
         s = re.sub(r"`([^`]+)`", _sc, s)
-        # Convert markdown links [label](url) before escaping
-        links: list[str] = []
+        links: list[tuple[str, str]] = []
 
         def _sl(m: re.Match[str]) -> str:
-            lbl = m.group(1)
-            url = resolve_repo_url(m.group(2).strip(), base_rel_dir)
-            links.append((lbl, url))
+            links.append((m.group(1), m.group(2).strip()))
             return f"@@LINK_{len(links) - 1}@@"
 
         s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _sl, s)
         s = html.escape(s)
 
-        # Bold & italic (never treat spaced multiplication `* ... *` as italics)
         s = re.sub(r"\*\*(?!\s)(.+?)(?<!\s)\*\*", r"<strong>\1</strong>", s)
         s = re.sub(r"(?<!\*)\*(?!\s)([^*\n]+?)(?<!\s)\*(?!\*)", r"<em>\1</em>", s)
 
-        # Restore links (with recursive bold/italic/code inside label)
         for idx, (lbl, url) in enumerate(links):
             lbl_h = html.escape(lbl)
-            lbl_h = re.sub(r"\*\*(?!\s)(.+?)(?<!\s)\*\*", r"<strong>\1</strong>", lbl_h)
-            lbl_h = re.sub(r"(?<!\*)\*(?!\s)([^*\n]+?)(?<!\s)\*(?!\*)", r"<em>\1</em>", lbl_h)
-            for c_i, c_v in enumerate(inlines):
-                lbl_h = lbl_h.replace(f"@@ICODE_{c_i}@@", f"<code>{c_v}</code>")
             s = s.replace(f"@@LINK_{idx}@@", f'<a href="{html.escape(url)}">{lbl_h}</a>')
-
         for idx, c_v in enumerate(inlines):
             s = s.replace(f"@@ICODE_{idx}@@", f"<code>{c_v}</code>")
 
-        # Restore inline math spans
         s = re.sub(
             r"@@MATHINL_(\d+)@@",
             lambda m: f'<span class="math-inl" data-m="{m.group(1)}"></span>',
@@ -589,80 +376,23 @@ def md_to_html_with_math(
     while i < n:
         line = lines[i]
         stripped = line.strip()
-
         if not stripped:
             i += 1
             continue
 
-        # Horizontal rule
-        if stripped in ("---", "***", "___"):
-            out.append("<hr>")
-            i += 1
-            continue
-
-        # Code block placeholder
-        m_cb = re.fullmatch(r"@@CODEBLOCK_(\d+)@@", stripped)
-        if m_cb:
-            code_txt = html.escape(code_blocks[int(m_cb.group(1))])
-            out.append(f"<pre><code>{code_txt}</code></pre>")
-            i += 1
-            continue
-
-        # Display math placeholder
         m_dm = re.fullmatch(r"@@MATHDISP_(\d+)@@", stripped)
         if m_dm:
             out.append(f'<div class="math-disp" data-m="{m_dm.group(1)}"></div>')
             i += 1
             continue
 
-        # Headings
-        m_h = re.match(r"^(#{1,4})\s+(.*)$", stripped)
+        m_h = re.match(r"^(#{2,4})\s+(.*)$", stripped)
         if m_h:
             lvl = min(4, max(2, len(m_h.group(1)) + heading_offset))
             out.append(f"<h{lvl}>{_fmt_inline(m_h.group(2).strip())}</h{lvl}>")
             i += 1
             continue
 
-        # Markdown table
-        if "|" in stripped and i + 1 < n and re.match(r"^\s*\|?[\s:\-|]+\|[\s:\-|]*$", lines[i + 1]):
-            def _split_row(r: str) -> list[str]:
-                r = r.strip()
-                if r.startswith("|"):
-                    r = r[1:]
-                if r.endswith("|"):
-                    r = r[:-1]
-                return [c.strip() for c in r.split("|")]
-
-            hdr = _split_row(lines[i])
-            i += 2
-            body_rows: list[list[str]] = []
-            while i < n and "|" in lines[i] and lines[i].strip():
-                body_rows.append(_split_row(lines[i]))
-                i += 1
-            t_html = ["<table><thead><tr>"]
-            for h_cell in hdr:
-                t_html.append(f"<th>{_fmt_inline(h_cell)}</th>")
-            t_html.append("</tr></thead><tbody>")
-            for brow in body_rows:
-                t_html.append("<tr>")
-                for c_idx in range(len(hdr)):
-                    cell = brow[c_idx] if c_idx < len(brow) else ""
-                    t_html.append(f"<td>{_fmt_inline(cell)}</td>")
-                t_html.append("</tr>")
-            t_html.append("</tbody></table>")
-            out.append("".join(t_html))
-            continue
-
-        # Blockquote
-        if stripped.startswith(">"):
-            qlines: list[str] = []
-            while i < n and lines[i].strip().startswith(">"):
-                qlines.append(lines[i].strip().lstrip(">").strip())
-                i += 1
-            out.append(f"<blockquote>{_fmt_inline(' '.join(qlines))}</blockquote>")
-            continue
-
-        # Lists (unordered or ordered, preserving explicit start number and nested sub-items)
         m_ul = re.match(r"^(\s*)[-*]\s+(.*)$", line)
         m_ol = re.match(r"^(\s*)(\d+)\.\s+(.*)$", line)
         if m_ul or m_ol:
@@ -673,7 +403,6 @@ def md_to_html_with_math(
                 cur = lines[i]
                 cs = cur.strip()
                 if not cs:
-                    # Look ahead: continue list only if next non-empty line is same list type
                     j = i + 1
                     while j < n and not lines[j].strip():
                         j += 1
@@ -703,7 +432,6 @@ def md_to_html_with_math(
                         items.append(_fmt_inline(mo.group(2).strip()))
                         i += 1
                         continue
-                # Continuation line or indented sub-bullet belonging to previous item
                 if cur.startswith("  ") and items:
                     sub_u = re.match(r"^\s+[-*]\s+(.*)$", cur)
                     if sub_u:
@@ -718,19 +446,16 @@ def md_to_html_with_math(
             out.append(f"{open_tag}{li_html}</{tag}>")
             continue
 
-        # Standard paragraph
         plines: list[str] = []
         while i < n:
             cur = lines[i]
             cs = cur.strip()
             if (
                 not cs
-                or cs in ("---", "***", "___")
-                or cs.startswith(("#", ">"))
-                or re.fullmatch(r"@@(MATHDISP|CODEBLOCK)_\d+@@", cs)
+                or cs.startswith("#")
+                or re.fullmatch(r"@@MATHDISP_\d+@@", cs)
                 or re.match(r"^\s*[-*]\s+", cur)
                 or re.match(r"^\s*\d+\.\s+", cur)
-                or ("|" in cs and i + 1 < n and re.match(r"^\s*\|?[\s:\-|]+\|[\s:\-|]*$", lines[i + 1]))
             ):
                 break
             plines.append(cs)
@@ -796,6 +521,7 @@ def render_html_to_pdf(browser: Path, html_path: Path, pdf_path: Path, work_dir:
         str(browser),
         "--headless=new",
         "--disable-gpu",
+        "--disable-extensions",
         "--no-sandbox",
         "--no-pdf-header-footer",
         f"--user-data-dir={prof_dir}",
@@ -808,172 +534,113 @@ def render_html_to_pdf(browser: Path, html_path: Path, pdf_path: Path, work_dir:
         raise RuntimeError(f"PDF render failed for {pdf_path.name}: rc={res.returncode}\n{res.stderr}")
 
 
-def build_individual_paper_html(meta: dict[str, str]) -> tuple[str, str, str]:
-    """Return (title, full_html, pdf_stem) for one proof file."""
-    src_path = PROOFS_DIR / meta["file"]
-    raw = src_path.read_text(encoding="utf-8")
-    title, meta_lines, body = extract_title_and_meta(raw)
+def build_single_paper(spec: dict[str, str]) -> tuple[str, str, str]:
+    src = MANUSCRIPTS_DIR / spec["file"]
+    raw = src.read_text(encoding="utf-8")
+    assert_academic_hygiene(raw, spec["file"])
+    title, abstract, body = split_manuscript(raw)
     math_store: list[tuple[bool, str]] = []
 
-    title_html = md_to_html_with_math(title, math_store).replace("<p>", "").replace("</p>", "")
-    lean_badge = (
-        f'<span class="badge badge-lean">Lean 4.37.1 Verified: {html.escape(meta["lean"])}</span>'
-        if meta["lean"] != "—"
-        else '<span class="badge">Audited Prose Proof [DERIVED]</span>'
-    )
-    meta_block = ""
-    if meta_lines:
-        ml_html = "<br>".join(
-            md_to_html_with_math(m, math_store).replace("<p>", "").replace("</p>", "")
-            for m in meta_lines
-        )
-        meta_block = f'<div class="abstract-box"><div class="abstract-title">Provenance &amp; Scope</div>{ml_html}</div>'
+    title_h = md_to_html_with_math(title, math_store).replace("<p>", "").replace("</p>", "")
+    abs_h = md_to_html_with_math(abstract, math_store).replace("<p>", "").replace("</p>", "")
+    body_h = md_to_html_with_math(body, math_store)
 
-    body_html = md_to_html_with_math(body, math_store, base_rel_dir="mathematics/proofs")
     full_body = f"""
-<h1 class="paper-title">{title_html}</h1>
-<div class="paper-meta">Project Emergence · {html.escape(meta["stage"])} · {html.escape(meta["id"])}<br>December 2026</div>
-<div class="badge-strip">
-  <span class="badge">Source: <a href="{GH_BLOB}/mathematics/proofs/{meta['file']}">{meta['file']}</a></span>
-  {lean_badge}
+<h1 class="paper-title">{title_h}</h1>
+<div class="paper-author">Project Emergence Collaboration</div>
+<div class="paper-date">December 2026</div>
+<div class="abstract-box">
+  <div class="abstract-title">Abstract</div>
+  {abs_h}
 </div>
-{meta_block}
-{body_html}
+{body_h}
 """
-    return title, wrap_ams_html(title, full_body, math_store), src_path.stem
+    assert_academic_hygiene(full_body, f"HTML:{spec['file']}")
+    return title, wrap_ams_html(title, full_body, math_store), src.stem
 
 
-def build_compendium_html() -> str:
-    """Build the Collected Flagship Monograph PDF containing the Master Index (24 papers /
-    26 certified theorems / 60 Lean 4 proofs) plus full typeset proofs of all 12 Lean-verified
-    flagship papers and embedded real-data figures."""
+def build_monograph() -> str:
     math_store: list[tuple[bool, str]] = []
     parts: list[str] = []
 
     parts.append("""
-<h1 class="paper-title">Certified Mathematical Results of Project Emergence:<br>26 Audited Theorems and 60 Lean 4 Machine-Verified Core Proofs</h1>
-<div class="paper-meta">Project Emergence Open Research Monograph · Audited Evidence Ledger: 15/28<br>December 2026 · <a href="https://github.com/sfrnw/project-emergence">github.com/sfrnw/project-emergence</a></div>
-<div class="badge-strip">
-  <span class="badge">26 Certified Theorems [DERIVED]</span>
-  <span class="badge badge-lean">60 Pure Lean 4.37.1 Proofs (12 Modules, 0 sorry, 0 Custom Axioms)</span>
-  <span class="badge">77 Independent Hostile Audits</span>
-</div>
+<h1 class="paper-title">Mathematical Foundations of Emergent Geometry,<br>Locality, Reversibility, and Discrete Curvature Backreaction</h1>
+<div class="paper-author">Project Emergence Collaboration</div>
+<div class="paper-date">December 2026</div>
 <div class="abstract-box">
   <div class="abstract-title">Abstract</div>
-  This monograph collects the formally audited mathematical theorems and machine-verified Lean 4.37.1 proofs produced by Project Emergence while investigating whether geometry, spatial locality, macroscopic time asymmetry, persistent objects, and curvature-mediated gravity can arise from coordinate-free binary substrates. Every theorem is independently audited against counterexamples, finite-state exact checks, and strict scope boundaries, and 60 core algebraic, combinatorial, and dynamical results across 12 flagship modules are kernel-verified in pure Lean 4.37.1 with zero <code>sorry</code> and zero custom axioms. Standalone PDFs for all 24 proof documents are archived in <code>mathematics/papers/proofs/</code>.
+  We collect eleven self-contained mathematical papers investigating the emergence of metric geometry, flat two-dimensional surfaces, spatial locality from all-to-all couplings, microscopic reversibility, and variational curvature-mediated attraction on finite discrete graphs. Across these results, sixty core algebraic, combinatorial, and dynamical theorems are formally verified in Lean 4.37.1 without external axioms.
 </div>
 """)
 
-    # Master Theorem-to-Lean-4 Cross-Reference Table
-    rows_html = []
-    for m in PROOF_META:
-        src = PROOFS_DIR / m["file"]
-        t, _, _ = extract_title_and_meta(src.read_text(encoding="utf-8"))
-        # Strip redundant leading prefixes like "Theorem 26: " or "Proposition: " for crisp table cells
-        clean_t = re.sub(r"^(Theorem\s+\d+(\s*\([^)]*\))?|Proposition|Lemma)\s*:\s*", "", t)
-        title_cell = md_to_html_with_math(clean_t, math_store).replace("<p>", "").replace("</p>", "")
-        pdf_link = f"{GH_BLOB}/mathematics/papers/proofs/{src.stem}.pdf"
-        md_link = f"{GH_BLOB}/mathematics/proofs/{m['file']}"
-        lean_cell = html.escape(m["lean"])
-        if m["lean"] != "—":
-            mod_file = m["lean"].split(" ")[0]
-            lean_cell = f'<a href="{GH_BLOB}/mathematics/lean/EmergenceProofs/{mod_file}">{lean_cell}</a>'
-        rows_html.append(
-            f"<tr><td><strong>{html.escape(m['id'])}</strong><br><span style='color:#4b5563;font-size:7.6pt'>{html.escape(m['stage'])}</span></td>"
-            f"<td>{title_cell}</td>"
-            f"<td><a href='{pdf_link}'>PDF</a> · <a href='{md_link}'>MD</a></td>"
-            f"<td>{lean_cell}</td></tr>"
+    # Clean academic Contents & Lean 4 Verification Table
+    toc_rows = []
+    for spec in PAPERS_SPEC:
+        src = MANUSCRIPTS_DIR / spec["file"]
+        title, _, _ = split_manuscript(src.read_text(encoding="utf-8"))
+        title_h = md_to_html_with_math(title, math_store).replace("<p>", "").replace("</p>", "")
+        pdf_link = f"{GH_BLOB}/mathematics/papers/{src.stem}.pdf"
+        toc_rows.append(
+            f"<tr><td><strong>{spec['num']}</strong></td>"
+            f"<td><a href='{pdf_link}'>{title_h}</a></td>"
+            f"<td>{html.escape(spec['topic'])}</td>"
+            f"<td><code>{html.escape(spec['lean'])}</code> ({spec['lean_count']})</td></tr>"
         )
     parts.append(
-        "<h2>Master Index of Audited Proofs &amp; Lean 4 Verification</h2>"
-        "<p>The table below indexes all 24 proof documents (26 certified <code>[DERIVED]</code> results) across Project Emergence's 7 stages, linking each standalone PDF paper, Markdown source, and pure Lean 4.37.1 kernel-verified module (audited by <code>mathematics/lean/CheckAxioms.lean</code>).</p>"
-        "<table><thead><tr><th style='width:20%'>Result / Stage</th><th style='width:46%'>Title</th><th style='width:12%'>Paper</th><th style='width:22%'>Lean 4.37.1 Module</th></tr></thead>"
-        f"<tbody>{''.join(rows_html)}</tbody></table>"
+        "<h2>Contents and Formal Verification Index</h2>"
+        "<p>Each paper below is available as a standalone PDF in <code>mathematics/papers/</code>, and its core theorems are machine-verified in pure Lean 4.37.1 under <code>mathematics/lean/EmergenceProofs/</code> (checked by <code>CheckAxioms.lean</code> with zero <code>sorry</code> and zero custom axioms).</p>"
+        "<table><thead><tr><th style='width:6%'>No.</th><th style='width:48%'>Paper Title</th><th style='width:18%'>Subject</th><th style='width:28%'>Lean 4 Module (Theorems)</th></tr></thead>"
+        f"<tbody>{''.join(toc_rows)}</tbody></table>"
     )
 
-    # Full chapters for all Lean-4-verified flagship papers
-    flagship_figs = {
-        "continuous_plaquette_locality_theorem.md": (
-            ROOT / "assets" / "exp066b-locality-3of4.png",
-            "Figure: Empirical confirmation of Theorem 26 in EXP-066b (H100a/b/c 3/3 PASS, 22/22 checks, 48/48 certified-optimal symmetric HiGHS MILP, promoting Stage 3 LOCALITY 2/4 -> 3/4).",
-        ),
-        "universal_magnetization_gap_pt_theorem.md": (
-            ROOT / "assets" / "exp068-frust-hremd-space.png",
-            "Figure: Empirical verification of Theorem 25 in EXP-068 (42/42 compliance with the non-bipartite magnetization gap, 14/14 exact zero-slack saturation, and first zero-target-4 zero-Wolff N = 48 flat 2D crystal).",
-        ),
-        "discrete_einstein_hilbert_backreaction_theorem.md": (
-            ROOT / "assets" / "exp062b-pt-emergent-gravity.png",
-            "Figure: Empirical verification of Theorem 23 in EXP-062b (10/10 monotonic M = 1 curvature halos, 10/10 Direction-2 geodesic captures, exact frozen-flat zero force, and 6/8 bound N = 48 dimers).",
-        ),
-    }
-
-    chap_num = 0
-    for m in PROOF_META:
-        if m["compendium"] != "1":
-            continue
-        chap_num += 1
-        src = PROOFS_DIR / m["file"]
+    for spec in PAPERS_SPEC:
+        src = MANUSCRIPTS_DIR / spec["file"]
         raw = src.read_text(encoding="utf-8")
-        title, meta_lines, body = extract_title_and_meta(raw)
+        title, abstract, body = split_manuscript(raw)
         title_h = md_to_html_with_math(title, math_store).replace("<p>", "").replace("</p>", "")
-        lean_mod = m["lean"].split(" ")[0]
-        prov = (
-            f"<strong>Standalone PDF:</strong> <a href='{GH_BLOB}/mathematics/papers/proofs/{src.stem}.pdf'>{src.stem}.pdf</a> &nbsp;·&nbsp; "
-            f"<strong>Lean 4.37.1:</strong> <a href='{GH_BLOB}/mathematics/lean/EmergenceProofs/{lean_mod}'>{html.escape(m['lean'])}</a>"
-        )
-        body_h = md_to_html_with_math(body, math_store, base_rel_dir="mathematics/proofs", heading_offset=1)
-        fig_html = ""
-        if m["file"] in flagship_figs:
-            fig_path, fig_cap = flagship_figs[m["file"]]
-            if fig_path.exists():
-                fig_url = "file:///" + str(fig_path.resolve()).replace("\\", "/")
-                fig_html = (
-                    f'<div class="figure-block"><img src="{fig_url}" alt="{html.escape(fig_cap)}">'
-                    f'<div class="figure-caption">{html.escape(fig_cap)}</div></div>'
-                )
+        abs_h = md_to_html_with_math(abstract, math_store).replace("<p>", "").replace("</p>", "")
+        body_h = md_to_html_with_math(body, math_store, heading_offset=1)
         parts.append(
             f'<div class="chapter-break">'
-            f'<div class="chapter-kicker">Chapter {chap_num} · {html.escape(m["stage"])} · {html.escape(m["id"])}</div>'
+            f'<div class="chapter-num">Paper {spec["num"]} &middot; {html.escape(spec["topic"])}</div>'
             f'<div class="chapter-title">{title_h}</div>'
-            f'<div class="provenance-bar">{prov}</div>'
-            f'{body_h}{fig_html}</div>'
+            f'<div class="abstract-box"><div class="abstract-title">Abstract</div>{abs_h}</div>'
+            f'{body_h}</div>'
         )
 
+    joined = "\n".join(parts)
+    assert_academic_hygiene(joined, "monograph")
     return wrap_ams_html(
-        "Certified Mathematical Results of Project Emergence (26 Theorems & 60 Lean 4 Proofs)",
-        "\n".join(parts),
+        "Mathematical Foundations of Emergent Geometry, Locality, Reversibility, and Discrete Curvature Backreaction",
+        joined,
         math_store,
     )
 
 
 def write_papers_readme() -> None:
     lines = [
-        "# Formal Proof Papers & Collected Theorem Monograph (PDF)",
+        "# Mathematical Papers & Collected Monograph (PDF)",
         "",
-        "Publication-grade AMS/arXiv-style Computer Modern PDFs compiled directly from our audited proofs in [`mathematics/proofs/`](../proofs/) and cross-referenced against our **60 pure Lean 4.37.1 kernel-verified core proofs** in [`mathematics/lean/`](../lean/).",
+        "Self-contained AMS/arXiv-style mathematical papers with sixty core theorems formally verified in pure **Lean 4.37.1** ([`mathematics/lean/`](../lean/)).",
         "",
-        "## Collected Flagship Monograph",
+        "## Collected Monograph",
         "",
-        "- **[`project_emergence_theorems.pdf`](project_emergence_theorems.pdf)** ([GitHub Pages copy](https://sfrnw.github.io/project-emergence/papers/project_emergence_theorems.pdf)) — Master index of all 24 audited proof documents (26 certified `[DERIVED]` theorems, 60 Lean 4.37.1 core proofs across 12 modules) plus complete typeset proofs and embedded real-data figures for all 12 Lean-verified flagship theorems.",
+        "- **[`project_emergence_theorems.pdf`](project_emergence_theorems.pdf)** ([GitHub Pages](https://sfrnw.github.io/project-emergence/papers/project_emergence_theorems.pdf)) — *Mathematical Foundations of Emergent Geometry, Locality, Reversibility, and Discrete Curvature Backreaction* (all 11 papers + Lean 4 verification index).",
         "",
-        "## Standalone Proof PDFs (All 24 Proof Documents)",
+        "## Individual Papers",
         "",
-        "| Result | Stage | Standalone PDF | Markdown Source | Lean 4.37.1 Verification |",
-        "| :--- | :--- | :--- | :--- | :--- |",
+        "| No. | Title | PDF | Lean 4.37.1 Module |",
+        "| :---: | :--- | :---: | :--- |",
     ]
-    for m in PROOF_META:
-        src = PROOFS_DIR / m["file"]
-        stem = src.stem
-        lean_str = m["lean"]
-        if lean_str != "—":
-            mod = lean_str.split(" ")[0]
-            lean_str = f"[`{lean_str}`](../lean/EmergenceProofs/{mod})"
+    for spec in PAPERS_SPEC:
+        src = MANUSCRIPTS_DIR / spec["file"]
+        title, _, _ = split_manuscript(src.read_text(encoding="utf-8"))
         lines.append(
-            f"| **{m['id']}** | {m['stage']} | [`{stem}.pdf`](proofs/{stem}.pdf) | [`{m['file']}`](../proofs/{m['file']}) | {lean_str} |"
+            f"| **{spec['num']}** | {title} | [`PDF`]({src.stem}.pdf) | `{spec['lean']}` ({spec['lean_count']}) |"
         )
     lines.extend([
         "",
-        "## Rebuilding All PDFs",
+        "## Rebuilding",
         "",
         "```bash",
         "python mathematics/papers/build_proof_pdfs.py",
@@ -986,45 +653,43 @@ def write_papers_readme() -> None:
 def main() -> None:
     browser = find_browser()
     PAPERS_DIR.mkdir(parents=True, exist_ok=True)
-    INDIV_DIR.mkdir(parents=True, exist_ok=True)
     DOCS_PAPERS_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Verify every proof file in mathematics/proofs/ is accounted for
-    disk_files = sorted(p.name for p in PROOFS_DIR.glob("*.md"))
-    meta_files = sorted(m["file"] for m in PROOF_META)
-    assert disk_files == meta_files, f"PROOF_META mismatch!\nOn disk only: {set(disk_files)-set(meta_files)}\nIn meta only: {set(meta_files)-set(disk_files)}"
+    disk_files = sorted(p.name for p in MANUSCRIPTS_DIR.glob("*.md"))
+    spec_files = sorted(s["file"] for s in PAPERS_SPEC)
+    assert disk_files == spec_files, f"Manuscript mismatch: {set(disk_files)^set(spec_files)}"
 
-    with tempfile.TemporaryDirectory(prefix="emergence_pdfs_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="emergence_papers_", ignore_cleanup_errors=True) as tmp:
         tmp_dir = Path(tmp)
         jobs: list[tuple[Path, Path]] = []
 
-        for m in PROOF_META:
-            _, h_txt, stem = build_individual_paper_html(m)
+        for spec in PAPERS_SPEC:
+            _, h_txt, stem = build_single_paper(spec)
             h_path = tmp_dir / f"{stem}.html"
             h_path.write_text(h_txt, encoding="utf-8")
-            jobs.append((h_path, INDIV_DIR / f"{stem}.pdf"))
+            jobs.append((h_path, PAPERS_DIR / f"{stem}.pdf"))
 
-        comp_html = build_compendium_html()
-        comp_h_path = tmp_dir / "project_emergence_theorems.html"
-        comp_h_path.write_text(comp_html, encoding="utf-8")
-        comp_pdf = PAPERS_DIR / "project_emergence_theorems.pdf"
-        jobs.append((comp_h_path, comp_pdf))
+        mono_html = build_monograph()
+        mono_h = tmp_dir / "project_emergence_theorems.html"
+        mono_h.write_text(mono_html, encoding="utf-8")
+        mono_pdf = PAPERS_DIR / "project_emergence_theorems.pdf"
+        jobs.append((mono_h, mono_pdf))
 
-        def _run_job(pair: tuple[Path, Path]) -> tuple[str, int]:
+        def _run(pair: tuple[Path, Path]) -> tuple[str, int]:
             hp, pp = pair
             render_html_to_pdf(browser, hp, pp, tmp_dir)
             return pp.name, pp.stat().st_size
 
         with ThreadPoolExecutor(max_workers=4) as ex:
-            results = list(ex.map(_run_job, jobs))
+            results = list(ex.map(_run, jobs))
 
-        shutil.copy2(comp_pdf, DOCS_PAPERS_DIR / "project_emergence_theorems.pdf")
+        shutil.copy2(mono_pdf, DOCS_PAPERS_DIR / "project_emergence_theorems.pdf")
         write_papers_readme()
 
     total_kb = sum(sz for _, sz in results) / 1024.0
-    print(f"Built {len(results)} AMS/arXiv proof PDFs ({total_kb:.1f} KB total):")
+    print(f"Built {len(results)} clean academic AMS/arXiv PDFs ({total_kb:.1f} KB total):")
     for name, sz in results:
-        print(f"  {name:62s} {sz:8,d} bytes")
+        print(f"  {name:56s} {sz:8,d} bytes")
 
 
 if __name__ == "__main__":
