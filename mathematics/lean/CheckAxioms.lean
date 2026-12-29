@@ -24,3 +24,9 @@ import EmergenceProofs
 #print axioms Emergence.DiscreteEinsteinHilbert.quadratic_completion_binding_identity
 #print axioms Emergence.DiscreteEinsteinHilbert.binary_sum_sq
 #print axioms Emergence.DiscreteEinsteinHilbert.quadratic_non_collapse_vertex_bound
+#print axioms Emergence.ContinuousPlaquetteLocality.phi_second_deriv_le_two
+#print axioms Emergence.ContinuousPlaquetteLocality.phi_exact_sandwich_orc
+#print axioms Emergence.ContinuousPlaquetteLocality.plaquette_gap_list_lower_bound
+#print axioms Emergence.ContinuousPlaquetteLocality.plaquette_zero_iff_all_two
+#print axioms Emergence.ContinuousPlaquetteLocality.plaquette_gap_hypercube_q4
+#print axioms Emergence.ContinuousPlaquetteLocality.edge_retention_step_bound
