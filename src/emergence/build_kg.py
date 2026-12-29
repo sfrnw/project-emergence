@@ -1440,4 +1440,52 @@ if __name__ == "__main__":
             "date": TODAY,
             "epistemic_status": "OBSERVED",
         })
+    s1_nodes.extend([
+        {
+            "id": "exp:EXP-062b",
+            "type": "Experiment",
+            "label": "EXP-062b: Separation-of-Scales Strictly Local PT Emergent Gravity (H095a/b OBSERVED 10/10 halos & 10/10 bullseye captures; H095c REFUTED on N=36 swap starvation; REALITY held 0/4)",
+            "epistemic_status": "OBSERVED",
+        },
+        {
+            "id": "eq:universal_magnetization_gap_pt_theorem",
+            "type": "Equation",
+            "label": "Theorem 25: Universal Non-Bipartite Magnetization Energy Gap H_ws - N f(4) >= 2*Delta*|M| + (2|J|-Delta)*E_frust & Frustration-H-REMD Base-Energy Cancellation (Lean 4.37.1 Core Verified; 31 Total Lean Proofs)",
+            "epistemic_status": "DERIVED",
+        },
+        {
+            "id": "exp:EXP-068",
+            "type": "Experiment",
+            "label": "EXP-068: Frustration-Interpolating Strictly Local H-REMD (42/42 conn & Lean gap OK, 1st N=48 zero-target-4 zero-Wolff flat crystal diagonal-6-8-0, H097a/b/c strict REFUTED)",
+            "epistemic_status": "OBSERVED",
+        },
+    ])
+    s1_edges.append({
+        "source": "eq:universal_magnetization_gap_pt_theorem",
+        "target": "exp:EXP-068",
+        "type": "Supports",
+        "evidence": "7 new core theorems verified in Lean 4.37.1 MagnetizationEnergyGap.lean (31 total, zero sorry, zero custom axioms); 32,768 N=5 states verified with min_slack=0.0; 42/42 EXP-068 runs obeyed bound with 14/14 exact saturation; certified [DERIVED] (proved_theorems=25).",
+        "confidence": 1.0,
+        "source_ref": "mathematics/proofs/universal_magnetization_gap_pt_theorem.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    for exp_id, h_id, rel, src in [
+        ("exp:EXP-062b", "H095a", "Supports", "results/EXP-062b/summary.json"),
+        ("exp:EXP-062b", "H095b", "Supports", "results/EXP-062b/summary.json"),
+        ("exp:EXP-062b", "H095c", "Contradicts", "results/EXP-062b/summary.json"),
+        ("exp:EXP-068", "H097a", "Contradicts", "results/EXP-068/summary.json"),
+        ("exp:EXP-068", "H097b", "Contradicts", "results/EXP-068/summary.json"),
+        ("exp:EXP-068", "H097c", "Contradicts", "results/EXP-068/summary.json"),
+    ]:
+        s1_edges.append({
+            "source": exp_id,
+            "target": "hyp:" + h_id,
+            "type": rel,
+            "evidence": f"{exp_id} pre-registered gate {h_id}: {'OBSERVED' if rel == 'Supports' else 'strictly REFUTED (zero goalpost moving)'}.",
+            "confidence": 1.0,
+            "source_ref": src,
+            "date": TODAY,
+            "epistemic_status": "OBSERVED",
+        })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

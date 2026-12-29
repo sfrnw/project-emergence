@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 66,
-    "experiments": 96,
-    "tests_passed": 412,
+    "sessions": 68,
+    "experiments": 98,
+    "tests_passed": 421,
     "verified_papers": 46,
-    "refuted_hypotheses": 94,
-    "proved_theorems": 24,
-    "role6_audits": 73,
-    "kg_nodes": 427
+    "refuted_hypotheses": 98,
+    "proved_theorems": 25,
+    "role6_audits": 75,
+    "kg_nodes": 436
   },
   "checks": [
     {
@@ -59,16 +59,16 @@
       "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure coordinate-free rules.",
       "level": 3,
       "verdict": "NON-CIRCULAR",
-      "plain_note": "Strictly local zero-target-4 rule grows 2D crystals & saturates Lean bound 8/8 (Thm 24)",
-      "note": "EXP-046/048/050/052/054/056 + EXP-064 (H094c OBSERVED 8/8 vs 1/8 p=0.0078; H094a/b REFUTED) + Lean-4-verified Theorem 24 unified zero-target-4 wedge cost with 100% strictly local radius-3 dynamics (40/40 zero-Tarjan connectivity, 6/6 N=48 MILP optima 12..15, 3/10 N=36 zero-Wolff crystals, and 8/8 exact saturation of sum of degree defects = 4*abs(M)).",
-      "plain_caveat": "Holds at N=36, 48 & 64 without connectivity, target-4, or global-move priors (3/4); SPACE 4/4 requires beating the magnetization-defect bottleneck at N>=64 and passing an independent cross-model audit.",
+      "plain_note": "1st N=48 zero-target-4 zero-Wolff 2D crystal & 31 Lean 4 proofs (EXP-068, Thm 25)",
+      "note": "EXP-046..064 + EXP-068 (0/3 strict gates REFUTED) + Lean-4-verified Theorem 25 (31 core proofs) achieved the first exact N=48 flat 2D crystal (diagonal-6-8-0, MILP 12) with zero target-4, zero Wolff, zero Tarjan/BFS, and 42/42 compliance with the non-bipartite magnetization energy gap (14/14 exact saturation).",
+      "plain_caveat": "Holds at N=36, 48 & 64 without connectivity, target-4, or global-move priors (3/4); SPACE 4/4 requires solving the magnetization-defect bottleneck at N>=64 and passing an independent cross-model audit.",
       "key_links": [
+        { "label": "EXP-068 & Theorem 25", "path": "reports/daily/2026-12-29_exp068_technical.md" },
+        { "label": "Lean 4 Proofs (31)", "path": "mathematics/lean/README.md" },
         { "label": "EXP-064 & Theorem 24", "path": "reports/daily/2026-12-28_exp064_technical.md" },
-        { "label": "Lean 4 Proofs (24)", "path": "mathematics/lean/README.md" },
-        { "label": "EXP-056 & Theorem 20", "path": "reports/daily/2026-12-28_exp056_technical.md" },
         { "label": "Flat surface census", "path": "research/astra/A01/REPORT.md" }
       ],
-      "status": "EXP-046 (SPACE 2/4 -> 3/4), EXP-048, EXP-050, EXP-052 (Thm 18 fission above N=96), EXP-054 (Thm 19 zero target-4), and EXP-056 (Thm 20 strictly local radius-3) removed connectivity, target-4, and global-move priors. EXP-064 (H094c OBSERVED 8/8 vs 1/8 local barrier p=0.0078, H094a/b REFUTED; 40/40 verified max_raw_diff=4.44e-16, 2/2 replays) + certified Theorem #24 (Parts 1-2 Lean-4.37.1 machine-verified in BipartiteMagnetizationBound.lean) unified wedge cost with strictly local radius-3 dynamics: 40/40 zero-Tarjan connectivity, 6/6 N=48 criteria passed (full-optimality MILP cuts 12..15), 3/10 N=36 zero-Wolff crystals, and 8/8 (100%) exact saturation of the proved bipartite magnetization-defect bound sum_v abs(d_v-4) = 4*abs(M). SPACE stays 3/4 (14/28)."
+      "status": "EXP-046 (SPACE 2/4 -> 3/4) through EXP-064 removed connectivity, target-4, and global-move priors. EXP-068 (H097a/b/c strict REFUTED; 42/42 verified max_raw_diff=7.77e-16, 2/2 bit-exact replays) + certified Theorem #25 (7 new Lean 4.37.1 proofs in MagnetizationEnergyGap.lean; 31 total verified core proofs) proved the universal non-bipartite magnetization energy gap across all finite graphs (32,768 N=5 states 0 violations, sharp min_slack=0.0) and achieved the first exact zero-target-4 zero-Wolff zero-Tarjan N=48 flat 2D crystal (diagonal-6-8-0, 6/6 standalone exact MILP 12..13) plus 5/10 N=36 single-replica crystals under p3=0.025 waves, while refuting constant-T Frustration-H-REMD M=0 pumping superiority (10/16 vs 8/16, p=0.363). SPACE stays 3/4 (14/28)."
     },
     {
       "name": "LOCALITY",
@@ -144,16 +144,16 @@
       "goal": "Unify geometry, locality, time, curvature, and objects in one coordinate-free rule.",
       "level": 0,
       "verdict": "OPEN",
-      "plain_note": "Bidirectional curvature-matter gravity in 1 local law (EXP-062, Lean Thm 23; 5/9 gates)",
-      "note": "EXP-062 + Lean-4-verified Theorem 23 coupled matter and Ollivier-Ricci geometry in one strictly local rule: 16/16 matter-induced curvature wells (p=3.05e-5), 7/7 well captures, zero force on flat space, and 6/6 N=48 two-body gravity (9.1x-11.2x contact). Role 6 held REALITY at 0/4 pending g/gamma tuning and warm/PT equilibrium at N=36.",
-      "plain_caveat": "First real bidirectional matter-geometry gravity on record, but cold polaron self-trapping at N=36 and a +2.25 cap energy gap held EXP-062 at 5/9 subchecks (REALITY 0/4); EXP-062b is testing the exact cure.",
+      "plain_note": "10/10 gravity halos & 10/10 bullseye captures (EXP-062b: 2/3 gates; REALITY 0/4)",
+      "note": "EXP-062b (H095a/b OBSERVED, H095c REFUTED) cured single-mass cap metastability (10/10 monotonic R_r0=+0.976 halos, p=0.00195; 18/18 Dir-1 wells) and achieved 10/10 exact bullseye Dir-2 captures (d_well=0.000) + 6/8 N=48 bound dimers, but N=36 PT swap starvation (3.5%-5.5%) holds REALITY at 0/4 pending g-H-REMD EXP-062c.",
+      "plain_caveat": "H095a and H095b passed 100% under one strictly local rule with zero direct matter attraction, but N=36 separated-cap trapping under pure-T PT held REALITY at 0/4; EXP-062c is testing O(N)-canceling g-H-REMD.",
       "key_links": [
+        { "label": "EXP-062b report", "path": "reports/daily/2026-12-29_exp062b_technical.md" },
+        { "label": "Role 6 audit (EXP-062b)", "path": "reports/negative_results/adversarial_review_exp062b.md" },
         { "label": "EXP-062 & Theorem 23", "path": "reports/daily/2026-12-28_exp062_technical.md" },
-        { "label": "Role 6 audit (REALITY 0/4)", "path": "reports/negative_results/adversarial_review_exp062.md" },
-        { "label": "EXP-058 & Theorem 21", "path": "reports/daily/2026-12-28_exp058_technical.md" },
-        { "label": "Lean 4 Proofs (24)", "path": "mathematics/lean/README.md" }
+        { "label": "Lean 4 Proofs (31)", "path": "mathematics/lean/README.md" }
       ],
-      "status": "EXP-058 + certified Theorem #21 ran coordinate-free reversible solitons and breathers on 47 static self-grown surfaces. EXP-062 (H093a/b/c strict REFUTED 5/9 subchecks; 78/78 verified max_R_err=8.88e-16, max_H_err=0.0, 2/2 replays) + certified & Lean-4-verified Theorem #23 (DiscreteEinsteinHilbert.lean; 1,772 graphs / 22,845 HiGHS LP edges, 0 violations) ran ONE strictly local coordinate-free law (L2+L3+LS + heat-bath + 1-hop Kawasaki swap, zero Tarjan/Wolff/direct-matter attraction): 16/16 Direction-1 matter wells (p=3.05e-5, R=+0.63..+0.64, deg=4.000), 7/7 Direction-2 curved-well captures, exact zero force on frozen flat space, and 6/6 N=48 curvature-mediated two-body gravity (d12=1.45 vs 3.32/3.57, 80.6% contact = 9.1x/11.2x controls). Binding Role 6 ruling held REALITY at 0/4 and diagnosed the exact cure (g/gamma ~ 1.05..1.10 + warm/PT equilibrium to eliminate N=36 polaron self-trapping)."
+      "status": "EXP-062 + Lean-4-verified Theorem #23 demonstrated bidirectional matter-curvature gravity under one strictly local law. EXP-062b (H095a/b OBSERVED, H095c REFUTED; 84/84 verified max_R_err=8.88e-16, 129/129 summary entries 0.0, 2/2 bit-exact replays) raised g/gamma to 0.940 with 4-replica pure-T PT, completely curing single-mass metastability (10/10 monotonic halos R_r0=+0.976, p=0.00195; 18/18 Dir-1 wells p=7.63e-6; deg_matter=4.000) and Direction-2 capture (10/10 bullseye captures R_probe=+1.000, d_well=0.000 vs 3.383 null, p=0.00195 + exact frozen-flat zero force), and achieving 6/8 N=48 bound dimers (P1=75.0% = 8.57x/11.25x controls). Because pure-T PT O(N) heat-capacity swap starvation (3.5%-5.5%) left 5/10 N=36 seeds in separated +1.0 caps (pooled 11/18, p=0.481), REALITY stays strictly at 0/4; Role 6 prescribed exact O(N)-canceling g-H-REMD for active EXP-062c."
     }
   ]
 }

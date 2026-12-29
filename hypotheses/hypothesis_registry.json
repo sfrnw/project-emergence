@@ -2590,6 +2590,81 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H095a",
+      "title": "Separation-of-scales strictly local PT discrete Einstein-Hilbert dynamics (g/gamma=0.940, zero Tarjan/Wolff/global moves/direct phi_u*phi_v) maintains near-flat 4-regular bulk and cures single-mass cap metastability (10/10 strictly positive monotonic R_r0 > R_r1 > R_bulk halos). OBSERVED (4/4 sub-checks): 46/46 connected & conserved (max_inc_err=1.14e-13), deg_matter=4.000, 18/18 Dir-1 wells (p=7.63e-6), and 10/10 monotonic halos (R_r0=+0.976, R_r1=+0.134, R_r2=-0.205, p=0.00195).",
+      "experiment": "EXP-062b",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ07",
+        "RQ14"
+      ]
+    },
+    {
+      "id": "H095b",
+      "title": "Direction 2 (G->M) gravitational probe capture in persistent dynamic single-mass curvature wells paired with exact zero-force control on frozen flat tori (g=3.95 ON). OBSERVED (2/2 sub-checks): 10/10 exact bullseye captures (R_probe=+1.000, d_well=0.000 vs 3.383 null, p=0.00195) and exact zero force on flat tori at N=36 and N=48.",
+      "experiment": "EXP-062b",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ07",
+        "RQ14"
+      ]
+    },
+    {
+      "id": "H095c",
+      "title": "Curvature-mediated two-body gravitational attraction between two non-directly-interacting conserved particles under 4-replica pure-T strictly local PT at N=36 and N=48. REFUTED (1/3 sub-checks, zero goalpost moving): N=48 achieved 6/8 bound dimers (P1=75.0%, 8.57x/11.25x controls, d12=2.138), but N=36 split bimodally with 5/10 trapped separated +1.0 caps (P1=34.3%, d12=3.193, pooled 11/18 p=0.481) due to pure-T PT O(N) heat-capacity swap starvation (3.5%-5.5% swaps); REALITY held at 0/4 pending g-H-REMD EXP-062c.",
+      "experiment": "EXP-062b",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ07",
+        "RQ08",
+        "RQ14"
+      ]
+    },
+    {
+      "id": "H097a",
+      "title": "8-replica constant-T frustration-interpolating strictly local H-REMD eliminates the |M|>=2 magnetization-defect bottleneck (>=14/16 |M|=0, >=5/10 N=36 crystals) with zero target-4/Wolff/Tarjan while obeying the Lean 4 Universal Non-Bipartite Magnetization Energy Gap. REFUTED (zero goalpost moving): 42/42 zero-Tarjan conn, 42/42 Lean gap OK (14/14 exact saturation), 16/16 bip, 17%-46% swaps, and 1st-ever zero-target-4 zero-Wolff N=48 flat 2D crystal (diagonal-6-8-0, 6/6 standalone exact MILP 12..13); missed |M|=0 (10/16<14/16), N=36 crystals (3/10<5/10), and archived 30s-timeout MILP (4/6).",
+      "experiment": "EXP-068",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H097b",
+      "title": "Direct paired superiority of constant-T frustration-H-REMD over matched single-replica strictly local annealing on |M|=0 recovery, frac_d4, and flat crystal yield. REFUTED: H-REMD yielded 10/16 vs 8/16 |M|=0 (p=0.363), 5 vs 5 d4 wins (p=0.623), and 4 vs 5 crystals (single-replica upgraded 7-wave p3=0.025 reached 5/10 at N=36) because exact H_base cancellation gives symmetric probability-1 bipartite swaps with zero M=0 pumping bias.",
+      "experiment": "EXP-068",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H097c",
+      "title": "Causal necessity of AF spins under H-REMD wedge-local dynamics vs spinless edge-reward wedge control. REFUTED (by 1 seed on rms_kappa): control yielded 0/10 crystals and 0/10 bipartite (10/10 bip wins p=0.000977 < 0.002), while paired rms_kappa wins (8/10, mean 0.0583 vs 0.0933) yielded p=0.05469 >= 0.05 due to 2 |M|=2-frozen AF runs.",
+      "experiment": "EXP-068",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }
