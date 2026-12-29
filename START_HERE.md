@@ -1,5 +1,7 @@
 # Start Here — Project Emergence in 3 Minutes (Plain-English Tour)
 
+**Aleksandr Safronov** · *in collaboration with AI* · [Read the notebook in order](https://sfrnw.github.io/project-emergence/notebook/)
+
 > **Who is this page for?** Anyone curious about how space, time, and particles might work—whether you are a bright 16-year-old, a programmer, or a physicist visiting for the first time. Zero jargon is used without an immediate concrete explanation.
 
 🌐 **[Open the Live Interactive 3D Dashboard](https://sfrnw.github.io/project-emergence/)** to spin every 3D network yourself.

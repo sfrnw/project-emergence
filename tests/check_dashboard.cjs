@@ -18,7 +18,7 @@ const document = {
 };
 document.getElementById("nodes").value = 100;
 document.getElementById("mass").value = 90;
-const defaults = {pulseCase: "0", selection: "L", pairSeed: "0", appear: "5", capArm: "A", capSeed: "0", curvKind: "grid", curvRun: "0", closeRun: "0", closeStep: "0", crystalArm: "torus_compact"};
+const defaults = {pulseCase: "0", selection: "L", pairSeed: "0", appear: "5", capArm: "A", capSeed: "0", curvKind: "grid", curvRun: "0", closeRun: "0", closeStep: "0", gravityRun: "0", gravityStep: "0", crystalArm: "torus_compact"};
 for (const [id, value] of Object.entries(defaults)) document.getElementById(id).value = value;
 const context = {document, window: {}};
 vm.createContext(context);
@@ -103,6 +103,39 @@ for (const [i, run] of exchange.entries()) {
   assert.ok(run.p.every(p => p.length === 3 && p.every(Number.isFinite)));
   assert.doesNotMatch(document.getElementById("exchangeStats").textContent, /NaN|undefined/);
 }
+// Check every saved network, particle location and readout against the original observations.
+const movies = JSON.parse(fs.readFileSync(path.join(__dirname, "../results/EXP-062c/movie_trajectories.json"), "utf8"));
+const gravityRuns = vm.runInContext("DATA.gravity", context);
+const gravity = vm.runInContext("gravity", context);
+assert.equal(gravityRuns.length, 4);
+for (const [i, run] of gravityRuns.entries()) {
+  document.getElementById("gravityRun").value = String(i);
+  assert.equal(run.frames.length, 18);
+  for (const [k, frame] of run.frames.entries()) {
+    const snap = movies[run.key][k];
+    gravity.at = k;
+    const drawn = context.renderGravity();
+    assert.equal(drawn.points, 36);
+    assert.equal(drawn.links, snap.edges.length);
+    assert.ok(frame.p.every(q => q.length === 3 && q.every(Number.isFinite)));
+    const edges = new Set(snap.edges.map(([a,b]) => a+":"+b));
+    for (const [a,b] of frame.e) assert.ok(edges.has(a+":"+b));
+    assert.deepEqual(Array.from(frame.marked), snap.phi.flatMap((p,j) => p ? [j] : []));
+    assert.equal(frame.path.length-1, snap.d12);
+    for (let j = 1; j < frame.path.length; j++) {
+      const a = frame.path[j-1], b = frame.path[j];
+      assert.ok(edges.has(Math.min(a,b)+":"+Math.max(a,b)));
+    }
+    assert.equal(frame.T, snap.T);
+    assert.equal(frame.curvature, snap.R_matter);
+    assert.equal(document.getElementById("gravityStep").value, String(k));
+    assert.ok(document.getElementById("gravityStats").textContent.includes("snapshot "+(k+1)+" of 18"));
+    assert.ok(document.getElementById("gravityShape").textContent.includes(
+      snap.d12 === -1 ? snap.R_matter.toFixed(3) : snap.d12 + " link"));
+    assert.doesNotMatch(document.getElementById("gravityTrace").innerHTML, /NaN|undefined/);
+  }
+  if (run.key.startsWith("frozen")) assert.equal(run.frames[7].phase, "Warm-up round 80");
+}
 // Run the animation clock by hand. Shapes must turn and the film must advance, and Pause must hold the film.
 {
   let tick = null, now = 0;
@@ -123,10 +156,24 @@ for (const [i, run] of exchange.entries()) {
   const play = seconds => { for (let k = 0; k < seconds * 60; k++) tick(now += 1000 / 60); };
   play(5);
   assert.ok(film.at > 2, "The film stands still");
-  for (const id of ["closeLinks", "crystalLinks", "exchangeLinks", "capLinks", "curvLinks"]) assert.ok(stage.turn[id] > .5, id + " does not turn");
+  for (const id of ["closeLinks", "crystalLinks", "exchangeLinks", "gravityLinks", "capLinks", "curvLinks"]) assert.ok(stage.turn[id] > .5, id + " does not turn");
+  const gravityFilm = vm.runInContext("gravity", live);
+  assert.ok(gravityFilm.at > 2 && Number(parts.get("gravityStep").value) > 2, "Gravity snapshots stand still");
+  const paused = gravityFilm.at;
+  gravityFilm.play = false;
+  play(1);
+  assert.equal(gravityFilm.at, paused);
+  gravityFilm.play = true;
+  stage.shown.gravityLinks = false;
+  play(1);
+  assert.equal(gravityFilm.at, paused, "Gravity movie should pause offscreen");
+  stage.shown.gravityLinks = true;
+  gravityFilm.at = 17.9;
+  play(1);
+  assert.ok(gravityFilm.at < 1, "Gravity movie did not loop");
   film.play = false;
   const at = film.at;
   play(2);
   assert.equal(film.at, at, "Pause does not hold the film");
 }
-console.log("Dashboard smoke test passed, 20 mass selections, 36 capacity runs, 36 curvature graphs, 6 pulse cases.");
+console.log("Dashboard smoke test passed, 20 mass selections, 36 capacity runs, 36 curvature graphs, 72 gravity snapshots, 6 pulse cases.");

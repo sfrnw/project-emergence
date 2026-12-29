@@ -1,0 +1,242 @@
+[
+  {
+    "n": 1,
+    "title": "Reading a hidden map from bits",
+    "lead": "Watching which bits changed together gave clues to the links in a hidden network.",
+    "body": [
+      "Imagine knowing the history of every switch in a box, with the wiring hidden. If nearby switches tend to agree, can their histories tell us which switches share a wire? We tested seven kinds of network, with 30 random starts for each kind in the main comparison.",
+      "We knew the wiring in advance, so we could compare the inferred distances with actual paths. The histories beat shuffled controls overall. On trees, though, the agreement between the two rankings of distances was only 0.388 on a scale where perfect agreement scores one."
+    ],
+    "limit": "The experiment measured how well a known network could be recovered. The origin of the wiring remains an open question."
+  },
+  {
+    "n": 2,
+    "title": "When a shortcut is a false lead",
+    "lead": "Two bits can agree because a signal passed through several other bits. Drawing a direct link between them can scramble the map.",
+    "body": [
+      "Suppose a message travels from one end of a chain to the other. The ends may agree unusually often even though they never speak directly. We tried declaring a link whenever the agreement between two histories looked too strong to be accidental.",
+      "The test admitted between six and 28 times as many links as it should have. Those shortcuts made many distant points look close. At 144 vertices, the distance rankings scored just 0.402 on a grid and 0.044 on a tree, below the target of 0.85."
+    ],
+    "limit": "A test for shared information alone cannot tell us which route the signal took."
+  },
+  {
+    "n": 3,
+    "title": "A tracker finds motion in static",
+    "lead": "A detector reported 188 moving tracks in a sequence of independently generated random frames.",
+    "body": [
+      "A small cluster of lit cells can look like a travelling object if a similar cluster appears nearby in the next frame. We let a tracker connect these sightings. To check its judgment, we fed it a movie in which each frame was fresh noise.",
+      "Each cell had a one in four chance of lighting up. The search radius gave the tracker dozens of places to look for a successor. It assembled 266 tracks lasting at least 16 steps and classified 188 of them as mobile."
+    ],
+    "limit": "Track duration alone could be misleading. A better detector would need to distinguish a travelling shape from a sequence of chance encounters."
+  },
+  {
+    "n": 4,
+    "title": "Finding every wire in a grid",
+    "lead": "On a hidden 256-point grid the revised method recovered all 480 links in each of five runs.",
+    "body": [
+      "A first attempt to reconstruct a network appeared to fail as the network grew. An audit found that we were taking snapshots after too few changes. In larger systems successive pictures looked much too similar, which threw off the test for a direct link.",
+      "We allowed more updates between snapshots and estimated how much two switches still agreed after accounting for the others. Across four kinds of network with 256 points, the reconstruction got the entire set of links right in 15 of 20 runs. The grid was perfect in all five."
+    ],
+    "limit": "All the test networks were connected, and the observation budget grew with size. Performance with a fixed budget was still unknown."
+  },
+  {
+    "n": 5,
+    "title": "One bit spoils the rewind",
+    "lead": "A reversible grid returned exactly to its starting picture until we flipped one bit halfway through the experiment.",
+    "body": [
+      "We updated a grid of 64 by 64 cells in small blocks. Each possible block had a unique predecessor. After 100 steps we reversed the order of the updates and ran back for another 100 steps. All 20 trials of the Critters rule recovered every bit.",
+      "Then we changed the central bit just before the rewind. On average, 26.5% of the final cells now disagreed with the original picture. Under a second rule that models a simple gas, the same test left only 6.4% of cells changed."
+    ],
+    "limit": "The gap measures sensitivity to an error. Both sets of rules still allow exact reversal when the state is preserved."
+  },
+  {
+    "n": 6,
+    "title": "A ceiling on each link",
+    "lead": "Capping the strength of any one link helped networks form small neighborhoods without a map.",
+    "body": [
+      "When two sites repeatedly agree, strengthening the link between them seems like a natural way to make neighbors. In earlier trials a single partner could take nearly the entire allowance. We gave each link a ceiling of one quarter of a site's budget.",
+      "The rule passed the combined checks for a sparse, well connected network in 12 of 15 runs with 36 sites and all eight runs with 64. Yet small groups were tightly linked inside, and paths between distant sites remained surprisingly short."
+    ],
+    "limit": "The cap was built into the rule. The observed neighborhoods did not establish a two-dimensional surface, and the test left their lifetime unresolved."
+  },
+  {
+    "n": 7,
+    "title": "The network that fell apart",
+    "lead": "A promising network lost most of its connected core when an independent check let the same runs continue.",
+    "body": [
+      "We examined a version of the capped network in which the adjustments depended on system size. At round 40, the largest group joined by active links covered nearly 97% of a 100-site network on average. A picture taken then would suggest a connected whole.",
+      "A later independent replay followed eight runs to round 160. By then the largest connected group covered only 24% of the sites on average. More than ten isolated groups of five sites per run had formed, each with all ten possible internal links."
+    ],
+    "limit": "The replay used one threshold for calling a link active. How much the apparent breakup depended on that choice became the next question."
+  },
+  {
+    "n": 8,
+    "title": "The cost of ignoring weak links",
+    "lead": "Doubling the cutoff for a link changed a nearly connected network into a collection of small islands.",
+    "body": [
+      "Every pair of sites can carry some weight, even if its influence is tiny. To draw a readable map we have to decide which connections count. We compared cutoffs measured as a fraction of the average weight available to each site.",
+      "In a separate check at 144 sites, a cutoff of 4% left 99.7% of the network in one group. At 8%, the largest group covered just 4.7%. Two rules designed to rescue connectivity gave the same result because the conditions that would activate them never occurred."
+    ],
+    "limit": "Even the strongest correction in the main 64-site comparison reached only 64.1% against a target of 98%."
+  },
+  {
+    "n": 9,
+    "title": "Keeping nine tenths of the network",
+    "lead": "A fixed share of total link strength could buy a sparse map at one size and a dense one at another.",
+    "body": [
+      "Instead of excluding every link below the same cutoff, we sorted links from strongest to weakest. We kept adding them until they carried 90% of all the weight. The aim was to connect at least 98% of the sites with six neighbors or fewer on average.",
+      "In the baseline with 100 sites, the retained links gave each site an average of 3.84 neighbors. The largest connected group covered only about a third of the sites. With 144 sites everyone could reach everyone else, but that took 44.83 neighbors per site on average."
+    ],
+    "limit": "No learned rule met the full requirement at both checkpoints. These two examples came from existing runs and cannot establish a trend with size."
+  },
+  {
+    "n": 10,
+    "title": "A connected map with changing roads",
+    "lead": "All 18 networks with a constant reward for connectivity stayed connected at both checks, even as many links changed.",
+    "body": [
+      "We tried a direct limit on the number of links. The whole network could keep up to three times as many links as sites. Each link touches two sites, so each site could have at most six neighbors on average. We compared 18 fresh runs with a reward for connectivity against 18 runs without it.",
+      "At rounds 80 and 120 the rewarded networks were connected. But in the 100-site runs, the links common to both pictures made up only 27% of the combined set on average. The target was 50%. All six runs also missed the weight retention requirement."
+    ],
+    "limit": "Randomizing the connections while preserving each site's neighbor count also produced connected maps. Connectivity alone gave weak evidence for any special arrangement."
+  },
+  {
+    "n": 11,
+    "title": "Did the glider actually hit anything?",
+    "lead": "A known glider passed every harmless test and disappeared after every direct hit in a small calibration exercise.",
+    "body": [
+      "A glider is a pattern that repeats its shape a little farther along the grid. Before testing unfamiliar patterns, we used one whose path is known in Conway’s Game of Life. We compared five kinds of intervention across 80 carefully chosen starting arrangements.",
+      "With no change, a distant obstacle or a lone cell that quickly died away, the glider returned exactly as expected. Deleting a cell from the glider or putting a square block in its path produced contact in all 16 cases for each intervention. None recovered."
+    ],
+    "limit": "Rotations and time shifts reduced the 16 block collisions to one distinct impact. An unrelated obstacle inside the final viewing window could also fool the recovery test."
+  },
+  {
+    "n": 12,
+    "title": "Which bridges stay in place?",
+    "lead": "In 100-site networks, keeping only links that survived five checks cut the largest connected group to about 55% of the sites.",
+    "body": [
+      "A road map can stay connected while every bridge moves. To find the routes that lasted, we saved the strongest links at rounds 80, 90, 100, 110 and 120. A link had to appear in every picture to count as persistent.",
+      "With a steady reward for connectivity, the 100-site networks were connected in each picture. Only about 103 of 300 links appeared in all five. Together these lasting links carried 45% of the weight, compared with 91% under the original rule."
+    ],
+    "limit": "Strong links were also more likely to last. The measurements could not isolate any additional predictive value from a link’s history."
+  },
+  {
+    "n": 13,
+    "title": "Letting the map stay blank",
+    "lead": "Two methods that could decline to draw a link recovered the correct groups in all 20 tests on disconnected grids.",
+    "body": [
+      "Our earlier mapmaker had a dangerous instruction built in. It always joined every site to the network. Even when the input was pure noise, it invented bridges. We tried two replacements that could leave the entire map blank if the data gave too little evidence.",
+      "Each new method drew a false link in just three of 60 independent noise trials. Both also kept the separate grids apart. Then a reviewer tried unrelated signals in which each site's hidden state could persist for a long time. A correction using only the preceding step failed all ten trials."
+    ],
+    "limit": "The success depended on the kind of noise. A reliable test would have to account for memory spanning many steps."
+  },
+  {
+    "n": 14,
+    "title": "The secret shared by three bits",
+    "lead": "A search guided by pairs missed 209 of 210 hidden relationships among triples of bits.",
+    "body": [
+      "Take two independent fair bits and set a third to one whenever they disagree. Any pair looks independent, yet knowing two bits determines the third. We hid examples of this rule among our test data and asked whether a search for unusual pairs could lead us to them.",
+      "Given the right three sites, the measurement picked up the relationship clearly. Left to choose sites from pairwise evidence, the search found only one example. Even a seemingly strong match between the three-site score and triangle size drew much of its strength from quantities shared by both calculations."
+    ],
+    "limit": "A high score on triples chosen in advance leaves the harder search problem open."
+  },
+  {
+    "n": 15,
+    "title": "Keeping a path across the network",
+    "lead": "A rule that favored bridges kept a connected set of links through all five checks in all 18 original trials.",
+    "body": [
+      "Some links connect neighborhoods that already overlap. Others bridge groups with few routes between them. We scored each link by the cost of moving a distribution of weight from one neighborhood to the other. The strongest version of the rule rewarded links that spanned difficult crossings.",
+      "In a later replay with a corrected calculation, lasting links in the 100-site networks carried about 91% of the weight on average. Yet the gain in predicting unseen data averaged only 0.0136 bits, below the target of 0.015 for an individual run."
+    ],
+    "limit": "The combined test failed. Selecting the strongest links across the entire network also required information beyond each neighborhood."
+  },
+  {
+    "n": 16,
+    "title": "A penalty that cuts the bridges",
+    "lead": "Trying to flatten individual links left little of the network connected across time.",
+    "body": [
+      "A network can have average curvature near zero when tightly knit groups balance a few difficult crossings. We tried penalizing links on both sides of zero. One version charged equally for deviations in either direction. A second charged less for the bridges between groups.",
+      "We kept only links present at five successive checks. In a later replay with a corrected calculation, the largest group joined by those links averaged just 1.8% of 100 sites under the equal penalty. Reducing the penalty on bridges raised that figure to 14.5%."
+    ],
+    "limit": "Both versions failed the combined test. Other local rules could still preserve bridges while bringing individual links closer to flatness."
+  },
+  {
+    "n": 17,
+    "title": "The glider hidden by its own shape",
+    "lead": "A detector lost a travelling four-cell pattern whenever it mistook the middle pair for a complete object.",
+    "body": [
+      "The Critters rule can produce a moving shape that breaks into separate pieces during part of its cycle. The tracker followed the two cells in the middle first. It reserved their path before checking whether the pair could keep travelling on its own.",
+      "Reversing the order of those checks brought back the four-cell glider. In a second round of the corrected search, the detector found 40 tracks across 15 of 20 localized starting patches. It found none in 20 runs that began with cells scattered uniformly."
+    ],
+    "limit": "The repair came after the original test. Early collision results using the corrected tracker needed a fresh check."
+  },
+  {
+    "n": 18,
+    "title": "Reversible collisions can break a pattern",
+    "lead": "Two reversible rules let colliding patterns break into travelling single cells, even though each update could be undone.",
+    "body": [
+      "We examined 128 ways of updating two-by-two blocks on a grid. Each rule could run backward and restored the total number of occupied cells every two steps. Starting from eight patches of activity, six of the rules produced moving groups that could travel on their own.",
+      "We then aimed pairs of moving patterns at one another. Under Critters, five of nine distinct impacts left two intact travellers. Under another reversible rule, none of six impacts did. In four of those six, two three-cell bars broke into six separate moving cells."
+    ],
+    "limit": "Reversibility alone could not guarantee that a composite pattern survived. The comparison covered selected collisions on a supplied grid."
+  },
+  {
+    "n": 19,
+    "title": "A slow signal can invent neighbors",
+    "lead": "An older test found false links in every one of 30 runs where independent sites each had a long memory.",
+    "body": [
+      "If each switch tends to hold its state, two unrelated switches may agree for long stretches. Correcting only for the previous step can make that coincidence look significant. We tried a correction that looked farther back and a second method that shifted whole histories relative to one another.",
+      "Across 120 runs with no true links, the first method made at least one false connection in three runs and the second in four. On the 30 long-memory cases that defeated the old method, the first method made no false links and the second made an error in one run."
+    ],
+    "limit": "A separate stress test found slower, noisier signals that fooled the first correction. The shifting method sometimes missed real links when two histories shifted by the same amount."
+  },
+  {
+    "n": 20,
+    "title": "Three rules near a tipping point",
+    "lead": "Three ways of updating a square grid produced similar growth in collective fluctuations as the grid grew.",
+    "body": [
+      "Near the transition between order and disorder, small changes can affect many sites together. We compared a rule that flipped whole clusters, a rule that updated individual sites, and a noisy majority vote. We used four grid widths from 16 to 40 cells.",
+      "A growth exponent describes how quickly the strength of collective fluctuations increases with grid width. Our three estimates were 1.754, 1.725 and 1.789, close to the two-dimensional benchmark of 1.75. A control linking every site to every other gave 1.020 on the same scale."
+    ],
+    "limit": "The grid was supplied at the start. The experiment leaves open whether the same behavior can arise when the network itself must form."
+  },
+  {
+    "n": 21,
+    "title": "A collision on the far side",
+    "lead": "Fast fragments wrapped around the grid and met again before we finished measuring their first collision.",
+    "body": [
+      "On a board with opposite edges joined, a pattern leaving the right edge comes back on the left. Two fragments moving apart by one cell each per step close the distance around the other side twice as quickly as either travels alone.",
+      "On the 128-by-128 board, a second encounter occurred around steps 86 to 88. Our observation window ran to step 96. Two ways of counting the outgoing patterns disagreed in eight placements under one rule and six under another. Enlarging the board removed the discrepancy in a follow-up check."
+    ],
+    "limit": "The diagonal sweep also skipped every other offset. A fresh comparison needed both a larger board and a more complete set of starting positions."
+  },
+  {
+    "n": 22,
+    "title": "A glider born two steps late",
+    "lead": "Two detectors disagreed just once in 844 placements. That single case broke the requirement for perfect agreement.",
+    "body": [
+      "We enlarged the grid to 192 cells on each side so fast fragments would stay apart through the observation window. For diagonal collisions we tried both colors of the checkerboard. This gave 71 distinct collision cases for each of two related rules, Life and HighLife.",
+      "In one Life collision, the debris released a fresh glider at step 58. One detector accepted the glider because it appeared early in the observation window. The other checked for the whole trajectory, including the first two steps of the window, and rejected it."
+    ],
+    "limit": "Seeing a glider shortly after the window opens can confuse a newly formed pattern with one that was there from the start."
+  },
+  {
+    "n": 23,
+    "title": "Following every frame after impact",
+    "lead": "Two detectors agreed across all 900 placements when we timed each observation from the first moment of contact.",
+    "body": [
+      "A newly formed glider had fooled one detector in the previous test. This time we checked every frame, including those before the tracker first recognized the shape. Starting the clock at contact also meant that equivalent collisions were observed at the same age.",
+      "Of the 900 placements, 286 produced contact. Grouping equivalent collisions left 161 distinct cases. Critters retained a pair of intact moving patterns in five of nine cases and at least one in all nine. Life and HighLife each retained a pair in zero of 71 cases."
+    ],
+    "limit": "A matching shape after impact does not establish that it is the same individual object. The tests covered five rules on supplied grids."
+  },
+  {
+    "n": 24,
+    "title": "Too few lasting links to connect",
+    "lead": "All 90 snapshots showed connected networks. Under local agreement, the largest group joined by lasting links reached only 14 of 64 sites.",
+    "body": [
+      "We gave each site ten possible neighbors and let it choose which links to keep. A link survived only if both ends agreed. We then asked a stricter question. Could the same set of links keep at least 58 sites connected through all five late checks?",
+      "In six runs of this rule, only 41 to 47 links lasted through every check. Even if arranged as efficiently as possible, connecting 58 sites would require at least 57 links. The rule fell short before the arrangement of the remaining links could matter."
+    ],
+    "limit": "We supplied the list of possible neighbors. How sites could find such a list for themselves remains open."
+  }
+]

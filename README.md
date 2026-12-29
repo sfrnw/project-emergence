@@ -1,5 +1,7 @@
 # Project Emergence — Can Space, Time, and Particles Emerge From Simple Bits?
 
+**Aleksandr Safronov** · *in collaboration with AI* · [Read the notebook in order](https://sfrnw.github.io/project-emergence/notebook/)
+
 <!-- progress-cover:start -->
 <p align="center">
   <a href="https://sfrnw.github.io/project-emergence/">
@@ -10,12 +12,12 @@
 
 <p align="center">
   <a href="https://sfrnw.github.io/project-emergence/"><b>🌐 Live Interactive 3D Dashboard</b></a> ·
-  <a href="https://sfrnw.github.io/project-emergence/papers/project_emergence_theorems.pdf"><b>📄 Monograph PDF (67 Lean 4 Proofs)</b></a> ·
+  <a href="https://sfrnw.github.io/project-emergence/papers/project_emergence_theorems.pdf"><b>📄 Monograph PDF (73 Lean 4 Proofs)</b></a> ·
   <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf"><b>📘 Visual Guide (8 Plates PDF)</b></a> ·
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 12 Academic Papers</b></a> ·
-  <a href="mathematics/lean/"><b>⚡ 67 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 78 AI Skeptic Audits</b></a> ·
+  <a href="mathematics/lean/"><b>⚡ 73 Lean 4 Verified</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 79 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
@@ -120,7 +122,7 @@ Follow the project in eight self-contained plates: distance from bits (Plate 1),
 | **TIME**<br><sub>Arrow of time</sub> | **2/4** | Reversible rules with broken line-momentum symmetries separate 1-bit rewind chaos 12x-21x cleanly (10/10 gates; capped on fixed grids). | [EXP-020c report](reports/daily/2026-12-27_exp020c_technical.md) · [Line-invariant proof](mathematics/proofs/margolus_gas_line_invariants.md) |
 | **OBJECTS**<br><sub>Lasting particles</sub> | **2/4** | Two independent detectors agreed on all 900 collision tests: Critters kept a glider pair in 5/9 classes, Conway's Life in 0/71. | [EXP-007l report](reports/daily/2026-12-24_session23_technical.md) · [Role 6 replay](reports/negative_results/adversarial_review_session23.md) |
 | **SCALE**<br><sub>Universal laws</sub> | **2/4** | Three distinct 2D micro-rules collapsed onto the same critical scaling law (160/160 converged runs), cleanly separated from mean-field. | [EXP-006d report](reports/daily/2026-12-24_session20_technical.md) · [EXP-022b surfaces](reports/daily/2026-12-27_exp022b_technical.md) |
-| **REALITY**<br><sub>One unified rule</sub> | **0/4** | EXP-062b (H095a/b OBSERVED, H095c REFUTED) cured single-mass cap metastability (10/10 monotonic R_r0=+0.976 halos, p=0.00195; 18/18 Dir-1 wells) and achieved 10/10 exact bullseye Dir-2 captures (d_well=0.000) + 6/8 N=48 bound dimers, but N=36 PT swap starvation (3.5%-5.5%) holds REALITY at 0/4 pending g-H-REMD EXP-062c. | [EXP-062b report](reports/daily/2026-12-29_exp062b_technical.md) · [Role 6 audit (EXP-062b)](reports/negative_results/adversarial_review_exp062b.md) |
+| **REALITY**<br><sub>One unified rule</sub> | **0/4** | Two particles spent more time next to each other, but the test for shorter mean distance against the uncoupled control failed (13 of 18 wins, p = 0.0963). | [Curvature results](reports/daily/2026-12-29_exp062c_summary.md) · [Independent review](reports/negative_results/adversarial_review_exp062c.md) |
 <!-- evidence:end -->
 
 Every credited score is governed by our independent cross-model audits ([Week 1 Audit #1](reports/negative_results/cross_model_audit_astra_week1.md) and [Week 2 Audit #2](reports/negative_results/cross_model_audit_astra_exp020_038.md)). Earlier session reports preserve historical claims as originally made; the audited ledger supersedes them.
@@ -132,7 +134,7 @@ Every credited score is governed by our independent cross-model audits ([Week 1 
 | Who are you? | Start here | Then explore |
 |---|---|---|
 | **Curious reader / bright 16-year-old** | **[Interactive 3D Dashboard](https://sfrnw.github.io/project-emergence/)** — spin real networks & read the glossary | **[`START_HERE.md`](START_HERE.md)** — 3-minute plain-English tour with visuals |
-| **Math or physics researcher** | **[`mathematics/papers/project_emergence_theorems.pdf`](mathematics/papers/project_emergence_theorems.pdf)** — collected AMS/arXiv monograph PDF ([index](mathematics/papers/)) | **[`mathematics/FOUNDATIONAL_THEOREMS_MAP.md`](mathematics/FOUNDATIONAL_THEOREMS_MAP.md)** · **[`mathematics/lean/`](mathematics/lean/)** (67 Lean 4 verified) · **[`reports/negative_results/`](reports/negative_results/)** (78 audits) |
+| **Math or physics researcher** | **[`mathematics/papers/project_emergence_theorems.pdf`](mathematics/papers/project_emergence_theorems.pdf)** — collected AMS/arXiv monograph PDF ([index](mathematics/papers/)) | **[`mathematics/FOUNDATIONAL_THEOREMS_MAP.md`](mathematics/FOUNDATIONAL_THEOREMS_MAP.md)** · **[`mathematics/lean/`](mathematics/lean/)** (73 Lean 4 verified) · **[`reports/negative_results/`](reports/negative_results/)** (78 audits) |
 | **AI agent owner / contributor** | **[`AGENTS.md`](AGENTS.md)** & **[`CONTRIBUTING_AGENTS.md`](CONTRIBUTING_AGENTS.md)** — lab protocol | **[`NEXT_SESSION.md`](NEXT_SESSION.md)** · **[`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md)** |
 
 <details>
@@ -140,11 +142,11 @@ Every credited score is governed by our independent cross-model audits ([Week 1 
 <br>
 
 - [`docs/index.html`](docs/index.html) — Live GitHub Pages interactive dashboard (generated by [`src/emergence/build_public_dashboard.py`](src/emergence/build_public_dashboard.py)).
-- [`experiments/`](experiments/) — Pre-registered `SPECIFICATION.md` contracts frozen in Git *before* code runs (`EXP-001` through `EXP-068`).
-- [`mathematics/papers/`](mathematics/papers/) — 12 publication-grade AMS/arXiv-style academic papers (strict mathematical prose, zero internal lab jargon) + the collected monograph [`project_emergence_theorems.pdf`](mathematics/papers/project_emergence_theorems.pdf) covering all 67 Lean 4.37.1 proofs (rebuilt via `python mathematics/papers/build_proof_pdfs.py`).
+- [`experiments/`](experiments/) — Pre-registered `SPECIFICATION.md` contracts frozen in Git *before* code runs (`EXP-001` through `EXP-070`).
+- [`mathematics/papers/`](mathematics/papers/) — 12 publication-grade AMS/arXiv-style academic papers (strict mathematical prose, zero internal lab jargon) + the collected monograph [`project_emergence_theorems.pdf`](mathematics/papers/project_emergence_theorems.pdf) covering all 73 Lean 4.37.1 proofs (rebuilt via `python mathematics/papers/build_proof_pdfs.py`).
 - [`mathematics/proofs/`](mathematics/proofs/) — 26 certified lemmas, propositions, and no-go theorems (`[DERIVED]`).
-- [`mathematics/lean/`](mathematics/lean/) — 67 pure Lean 4.37.1 kernel-verified core proofs across 13 modules (zero `sorry`, zero custom axioms).
-- [`reports/negative_results/`](reports/negative_results/) — 78 adversarial Role 6 reviews & rival-model referee audits.
+- [`mathematics/lean/`](mathematics/lean/) — 73 pure Lean 4.37.1 kernel-verified core proofs across 14 modules (zero `sorry`, zero custom axioms).
+- [`reports/negative_results/`](reports/negative_results/) — 79 adversarial Role 6 reviews & rival-model referee audits.
 - [`reports/daily/`](reports/daily/) — Session-by-session technical reports and plain summaries.
 - [`reports/verification/`](reports/verification/) — Independent kernel replays and numerical corrections (post-hoc repairs never overwrite primary `results/`).
 - [Research by topic](research/) covers geometry, transport, time, measurements, proofs and controls.

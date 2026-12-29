@@ -220,6 +220,72 @@ def exchange_panel():
     return items
 
 
+def gravity_panel():
+    """Validate all saved EXP-062c snapshots before displaying them."""
+    import networkx as nx
+    import numpy as np
+    from emergence.layout3d import packed
+
+    names = {
+        "coupled_2p": "Pair · coupling on",
+        "null_g0_2p": "Pair · coupling off",
+        "coupled_1p_halo": "One particle · coupling on",
+        "frozen_flat_g475_2p": "Pair · fixed flat network",
+    }
+    # The frozen control reuses the dynamic movie tags to align the panels.
+    # Its actual warm-up round numbers come from run_frozen_flat_control().
+    warmup = {"p1": 10, "p3": 20, "p5": 30, "rx_0400": 40,
+              "rx_0800": 52, "rx_1200": 66, "rx_1600": 80}
+    tags = ["init", *warmup, *(f"eq_{i:02d}" for i in range(3, 31, 3))]
+    movies = _load("results/EXP-062c/movie_trajectories.json")
+    runs = []
+    with np.load(ROOT / "results/EXP-062c/final_graphs.npz") as archive:
+        for arm, name in names.items():
+            key = f"{arm}_N36_s0"
+            frames = []
+            for tag, snap in zip(tags, movies[key], strict=True):
+                graph = nx.empty_graph(36)
+                graph.add_weighted_edges_from(snap["edges"])
+                phi = np.array(snap["phi"])
+                marked = np.flatnonzero(phi).tolist()
+                if (snap["label"] != tag or len(graph) != 36 or not nx.is_connected(graph)
+                        or nx.number_of_selfloops(graph) or graph.size() != len(snap["edges"])
+                        or phi.shape != (36,) or not np.isin(phi, [0, 1]).all()
+                        or len(marked) != (1 if arm == "coupled_1p_halo" else 2)):
+                    raise ValueError(f"Invalid EXP-062c snapshot {key} {tag}")
+                path = nx.shortest_path(graph, *marked) if len(marked) == 2 else []
+                sums = np.array([graph.degree(i, weight="weight") for i in graph])
+                # Edge and vertex curvatures were independently rounded to four decimals.
+                errors = (np.array([graph.degree(i) for i in graph]) + 1) * 0.00005 + 1e-10
+                if (len(path) - 1 != snap["d12"] or np.any(abs(sums - snap["R"]) > errors)
+                        or abs(sums[marked].mean() - snap["R_matter"]) > errors[marked].mean()
+                        or round(sum(d == 4 for _, d in graph.degree()) / 36, 4) != snap["frac_d4"]):
+                    raise ValueError(f"Inconsistent EXP-062c measurements {key} {tag}")
+                if tag == "init":
+                    phase = "Start"
+                elif tag.startswith("eq_"):
+                    phase = f"Sample {int(tag[3:])} of 30"
+                elif arm == "frozen_flat_g475_2p":
+                    phase = f"Warm-up round {warmup[tag]}"
+                elif tag.startswith("rx_"):
+                    phase = f"Exchange round {int(tag[3:])}"
+                else:
+                    phase = f"Cooling stage {tag[1:]}"
+                # The runner stores layout3d.positions(graph, before=previous) for
+                # each individual snapshot. Preserve the replayed camera alignment.
+                xyz = np.asarray(snap["pts"])
+                if xyz.shape != (36, 3) or not np.isfinite(xyz).all() or not xyz.any():
+                    raise ValueError(f"Invalid EXP-062c layout {key} {tag}")
+                frames.append(dict(phase=phase, p=packed(xyz), e=list(graph.edges), marked=marked,
+                                   path=path, T=snap["T"], curvature=snap["R_matter"]))
+            if (not np.array_equal(nx.to_numpy_array(graph, weight=None), archive[key + "__A"])
+                    or not np.array_equal(phi, archive[key + "__phi"])
+                    or not np.allclose(snap["R"], archive[key + "__R"], rtol=0, atol=0.00005)):
+                raise ValueError(f"EXP-062c movie and terminal archive differ for {key}")
+            runs.append(dict(key=key, label=name, frames=frames))
+    return runs
+
+
 def build_dashboard() -> Path:
     progress = _load("assets/progress.json")
     hyps = _load("hypotheses/hypothesis_registry.json").get("hypotheses", [])
@@ -273,6 +339,7 @@ def build_dashboard() -> Path:
         "progress": progress,
         "crystals": crystal_panel(),
         "exchange": exchange_panel(),
+        "gravity": gravity_panel(),
         "massCurve": mass_curve(),
         "backbones": backbone_panel(),
         "capacity": capacity_panel(),
@@ -293,6 +360,8 @@ def build_dashboard() -> Path:
     payload_json = json.dumps(payload, ensure_ascii=False, allow_nan=False).replace("</", "<\\/")
     exchange_options = "".join(f'<option value="{i}">{escape(item["label"])}</option>'
                                for i, item in enumerate(payload["exchange"]))
+    gravity_options = "".join(f'<option value="{i}">{escape(item["label"])}</option>'
+                              for i, item in enumerate(payload["gravity"]))
     stages = progress["stages"]
     stats = progress["stats"]
     count = f"{sum(s['level'] for s in stages)}/{4 * len(stages)}"
@@ -710,6 +779,7 @@ def build_dashboard() -> Path:
   <div class="mast">
     <a class="brand" href="#top">Project <span>Emergence</span></a>
     <nav class="nav-links" aria-label="Primary navigation">
+      <a href="notebook/index.html">Notebook</a>
       <a href="#watch-space">§ 1 Space</a>
       <a href="#scoreboard">§ 2 Scoreboard ({count})</a>
       <a href="#visual-stories">§ 3 Stories</a>
@@ -729,19 +799,20 @@ def build_dashboard() -> Path:
   <!-- OPENING MAGAZINE SPREAD -->
   <div class="spread">
     <main>
-      <div class="rubric">Notebook № {stats['sessions']} · Open computational physics &amp; mathematics · written for curious minds</div>
+      <div class="rubric"><a href="notebook/{stats['sessions']:03}.html" style="color:inherit">Notebook № {stats['sessions']}</a> &nbsp;·&nbsp; <a href="notebook/index.html">Read all entries from № 1 →</a></div>
       <h1>Can Space, Time, and Particles Grow Out of Simple Bits?</h1>
+      <p style="font:0.94rem var(--sans);margin-bottom:14px"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
       <p class="deck">
         Take away the grid, the ruler, and every (x, y) coordinate. Leave only dots flipping between +1 and −1—and watch where flat space crystallizes, and where it snaps.
       </p>
 
       <p class="opening">
-        Imagine building a video game with no screen. There are no pixels, no left or right, and no coordinates stored anywhere in memory—only a bag of dots wired together by links, where each dot can flip between <code style="font-family:var(--mono);font-size:0.9em">+1</code> and <code style="font-family:var(--mono);font-size:0.9em">−1</code>. We run competing AI researchers to test whether <em>one</em> simple local rule can make those dots self-organize into flat 2D space, a one-way arrow of time, and lasting particle-like patterns.
+        Imagine building a video game with no screen. There are no pixels, no left or right, and no coordinates stored anywhere in memory—only a bag of dots wired together by links, where each dot can flip between <code style="font-family:var(--mono);font-size:0.9em">+1</code> and <code style="font-family:var(--mono);font-size:0.9em">−1</code>. This project tests whether <em>one</em> simple local rule can make those dots self-organize into flat 2D space, a one-way arrow of time, and lasting particle-like patterns.
       </p>
 
       <p>
         Right now the grand question is <strong>still open</strong> (Stage 7 <em>Reality</em> sits honestly at 0/4). Along the way, we have certified <strong>{stats['proved_theorems']} mathematical proofs</strong> and archived <strong>{stats['refuted_hypotheses']} failed hypotheses</strong> caught by independent <button class="term" onclick="togglePop('pop-role6', this)">AI skeptics</button>.<button class="fn" onclick="focusNote('mn1')">[1]</button>
-        Earlier tests needed a crutch—explicitly asking for two squares per link, which sneaks 2D geometry in by hand. In our newest single-rule runs (<strong>EXP-040 &amp; EXP-044</strong>), we threw out square counting and fixed degree-4, keeping only opposite-spin neighbors and <button class="term" onclick="togglePop('pop-orc', this)">Ollivier–Ricci flatness</button>. Random networks of 36 and 48 dots crystallized into exact defect-free flat tori and <button class="term" onclick="togglePop('pop-klein', this)">Klein bottles</button>—while turning spins off produced <strong>0 of 24</strong>.<button class="fn" onclick="focusNote('mn2')">[2]</button>
+        Earlier tests needed a crutch—explicitly asking for two squares per link, which sneaks 2D geometry in by hand. In our single-rule runs (<strong>EXP-040 &amp; EXP-044</strong>), we threw out square counting and fixed degree-4, keeping only opposite-spin neighbors and <button class="term" onclick="togglePop('pop-orc', this)">Ollivier–Ricci flatness</button>. Random networks of 36 and 48 dots crystallized into exact defect-free flat tori and <button class="term" onclick="togglePop('pop-klein', this)">Klein bottles</button>—while turning spins off produced <strong>0 of 24</strong>.<button class="fn" onclick="focusNote('mn2')">[2]</button>
       </p>
 
       <div class="inline-pop" id="pop-role6">
@@ -913,6 +984,40 @@ def build_dashboard() -> Path:
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="figure" id="gravity">
+    <div class="fig-kicker">Figure 2c · Particles on a changing network</div>
+    <h3 style="margin-top:0">Do two particles stay close when they can bend the network?</h3>
+    <p class="sec-lead">At 36 dots the particles were neighbors in 68% of samples when they favored positive curvature,
+      against 13% with that preference off. They sometimes moved far apart. Average separation missed the
+      target at both 36 and 48 dots, so a general attraction remains unproven.</p>
+    <div class="controls">
+      <label>Run <select id="gravityRun" onchange="gravity.at = 0; renderGravity()">{gravity_options}</select></label>
+      <label>Snapshot <input id="gravityStep" type="range" min="0" max="17" step="1" value="0"
+        oninput="gravity.play = false; gravity.at = Number(this.value); renderGravity()"></label>
+      <button type="button" id="gravityPlay" onclick="gravity.play = !gravity.play; renderGravity()">Pause</button>
+    </div>
+    <div class="fig-stage">
+      <canvas class="fig-canvas" id="gravityLinks" width="880" height="700" style="width:min(100%,450px)"
+        role="img" aria-label="Rotating network with red particles and a shortest path in gold"></canvas>
+      <div class="fig-aside">
+        <h3 id="gravityShape"></h3>
+        <p id="gravityStats"></p>
+        <svg id="gravityTrace" viewBox="0 0 320 72" style="width:100%;max-width:400px" role="img"
+          aria-label="Recorded values across the 18 snapshots"></svg>
+        <p id="gravityLegend"></p>
+        <div class="source-links">
+          <a id="gravitySpec" href="{GH}/blob/main/experiments/EXP-062c/SPECIFICATION.md">Test criteria ↗</a>
+          <a id="gravityFrames" href="{GH}/blob/main/results/EXP-062c/movie_trajectories.json">Snapshots ↗</a>
+          <a id="gravityRows" href="{GH}/blob/main/results/EXP-062c/runs.csv">All runs ↗</a>
+          <a id="gravityReview" href="{GH}/blob/main/reports/negative_results/adversarial_review_exp062c.md">Independent review ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="fig-cap"><b>Fig. 2c.</b> Each movie shows one 36-dot run (seed 0). The 18 snapshots are unevenly
+      spaced in simulation time. Copies can exchange entire states. Each drawing places nearby dots together
+      using the links at that moment. Drag to rotate. The percentages above use all 10 starts at 36 dots.</div>
   </section>
 
   <!-- § 2 · 7-CHAPTER SCOREBOARD -->
@@ -1418,7 +1523,8 @@ const stage = {{ turn: {{}}, shown: {{}}, draw: {{}}, calm: !!(window.matchMedia
 const _quadCache = new Map();
 function _getQuads(n, links) {{
   if (n > 120 || links.length > 360) return [];
-  const sig = n + ':' + links.length + ':' + (links.length ? links[0][0] + ',' + links[0][1] + ',' + links[links.length-1][0] + ',' + links[links.length-1][1] : '');
+  // Two snapshots can share both end edges while the squares between them change.
+  const sig = n + ':' + links.filter(q => q[3] >= .45).map(q => q.slice(0, 3).join(',')).join('|');
   const hit = _quadCache.get(sig);
   if (hit && hit.len === links.length) return hit.quads;
   const adj = Array.from({{length: n}}, () => new Set());
@@ -1456,7 +1562,7 @@ function _getQuads(n, links) {{
   return quads;
 }}
 
-function drawNet(id, points, links, nodeColors) {{
+function drawNet(id, points, links, nodeColors, marked = []) {{
   const el = document.getElementById(id), c = el && el.getContext && el.getContext('2d');
   if (!c) return {{ points: points.length, links: links.length }};
   const W = el.width, H = el.height, a = stage.turn[id] || 0, tilt = .42, R = Math.min(W, H)*.43;
@@ -1508,23 +1614,24 @@ function drawNet(id, points, links, nodeColors) {{
   c.lineCap = 'round';
   for (const [i,j,color,strength,d] of links.map(q => [...q, (p[q[0]][2] + p[q[1]][2])/2]).sort((q,r) => r[4] - q[4])) {{
     const front = 1 - (d - wMin)/wSpan;
-    c.globalAlpha = strength*(.18 + .80*front);
+    const onPath = marked.length && color === '#C98A1E';
+    c.globalAlpha = onPath ? 1 : strength*(.18 + .80*front);
     c.strokeStyle = color;
-    c.lineWidth = (W/320)*(.62 + 1.05*front);
+    c.lineWidth = (W/320)*(onPath ? 2.1 : .62 + 1.05*front);
     c.beginPath(); c.moveTo(p[i][0], p[i][1]); c.lineTo(p[j][0], p[j][1]); c.stroke();
   }}
 
   // Volumetric depth-shaded 3D nodes with warm paper halo and specular highlight
   const order = p.map((_, idx) => idx).sort((a0, b0) => p[b0][2] - p[a0][2]);
-  for (const idx of order) {{
+  for (const idx of [...order.filter(i => !marked.includes(i)), ...marked]) {{
     const [x, y, d] = p[idx];
     const front = 1 - (d - wMin)/wSpan;
-    const rad = (W/215)*(.72 + .62*front);
+    const rad = marked.includes(idx) ? W/84 : (W/215)*(.72 + .62*front);
     const col = nodeColors ? nodeColors[idx] : '#1C1A17';
     c.globalAlpha = 1;
     c.fillStyle = '#FAF7F0';
     c.beginPath(); c.arc(x, y, rad + W/520, 0, 7); c.fill();
-    c.globalAlpha = .46 + .54*front;
+    c.globalAlpha = marked.includes(idx) ? 1 : .46 + .54*front;
     if (c.createRadialGradient) {{
       const hi = col === '#1B4D89' ? '#79AEE2' : (col === '#C83E2B' ? '#F09482' : '#7D766B');
       const g = c.createRadialGradient(x - rad*.32, y - rad*.32, rad*.1, x, y, rad);
@@ -1542,7 +1649,7 @@ function drawNet(id, points, links, nodeColors) {{
 }}
 
 function startStage() {{
-  const ids = ['closeLinks', 'crystalLinks', 'exchangeLinks', 'capLinks', 'curvLinks'];
+  const ids = ['closeLinks', 'crystalLinks', 'exchangeLinks', 'gravityLinks', 'capLinks', 'curvLinks'];
   if (!window.requestAnimationFrame) return;
   for (const id of ids) {{
     const el = document.getElementById(id);
@@ -1559,11 +1666,12 @@ function startStage() {{
   const tick = now => {{
     const dt = Math.min(.05, (now - last)/1000 || 0);
     last = now;
-    for (const id of ids) if (stage.shown[id] && !stage.calm) {{
+    for (const id of ids) if (stage.shown[id] && (!stage.calm || (id === 'gravityLinks' && gravity.play))) {{
       const el = document.getElementById(id);
       if (!el || !el.dragging) continue;
       const still = el.dragging();
-      if (!still) stage.turn[id] = (stage.turn[id] || 0) + .35*dt;
+      if (id === 'gravityLinks' && gravity.play && !still) gravity.at += dt / 1.1;
+      if (!still && !stage.calm) stage.turn[id] = (stage.turn[id] || 0) + .35*dt;
       if (id === 'closeLinks' && closing.play && !still) closing.at += dt/1.15;
       if (stage.draw[id]) stage.draw[id]();
     }}
@@ -1634,6 +1742,44 @@ function renderExchange() {{
   stage.draw.exchangeLinks = () => drawNet('exchangeLinks', item.p, edges, colors);
   return stage.draw.exchangeLinks();
 }}
+
+const gravity = {{at: 0, play: !stage.calm}};
+function renderGravity() {{
+  const el = id => document.getElementById(id);
+  const run = DATA.gravity[Number(el('gravityRun').value || 0)];
+  if (gravity.at >= run.frames.length) gravity.at = 0;
+  const k = Math.floor(gravity.at), frame = run.frames[k];
+  el('gravityPlay').textContent = gravity.play ? 'Pause' : 'Play';
+  if (gravity.frame === frame) return gravity.draw();
+  const pair = frame.marked.length === 2;
+  const colors = frame.p.map((_, i) => frame.marked.includes(i) ? '#C83E2B' : '#1B4D89');
+  const edges = frame.e.map(([i, j]) => {{
+    const a = frame.path.indexOf(i), b = frame.path.indexOf(j);
+    const onPath = a >= 0 && b >= 0 && Math.abs(a - b) === 1;
+    return [i, j, onPath ? '#C98A1E' : '#1B4D89', onPath ? 1 : .65];
+  }});
+  el('gravityStep').value = String(k);
+  el('gravityShape').textContent = pair
+    ? (frame.path.length === 2 ? 'Neighbors · 1 link apart' : (frame.path.length - 1) + ' links apart')
+    : 'One particle · local curvature ' + frame.curvature.toFixed(3);
+  el('gravityStats').textContent = frame.phase + ' · temperature ' + frame.T.toFixed(2) + ' · snapshot ' + (k+1) + ' of ' + run.frames.length;
+  el('gravityLegend').textContent = pair
+    ? 'Red dots mark particles. Gold marks a shortest path. Bars show its length on a scale of 0 to 6 links.'
+    : 'The red dot marks the particle. Each bar sums the curvature of its links. Higher values mean stronger positive bending.';
+  const values = run.frames.map(f => pair ? f.path.length - 1 : f.curvature);
+  // Use one scale for the three pair movies, even if a run never reaches six links.
+  const hi = pair ? 6 : Math.max(...values, 1), lo = Math.min(...values, 0);
+  const y = v => 52 - (v-lo) * 46 / (hi-lo);
+  el('gravityTrace').innerHTML = '<path stroke="#BDB39C" d="M4 '+y(0)+' H316"/>' +
+    values.map((v, i) => '<rect x="'+(8 + 17*i)+'" y="'+Math.min(y(v), y(0))+'" width="11" height="'+
+      Math.max(1, Math.abs(y(v)-y(0)))+'" fill="'+(i === k ? '#C83E2B' : '#1B4D89')+'"/>').join('') +
+    '<g fill="#6E685C" font-size="10" font-family="sans-serif"><text x="8" y="69">Start</text>'+
+    '<text x="308" y="69" text-anchor="end">Sample 30</text></g>';
+  gravity.frame = frame;
+  gravity.draw = () => drawNet('gravityLinks', frame.p, edges, colors, frame.marked);
+  return gravity.draw();
+}}
+stage.draw.gravityLinks = renderGravity;
 
 function renderCurvature() {{
   const el = id => document.getElementById(id);
@@ -1854,6 +2000,10 @@ function filterHyps(kind, btn) {{
 }}
 
 if (window.location && window.location.protocol === 'file:') {{
+  document.getElementById('gravitySpec').href = '../experiments/EXP-062c/SPECIFICATION.md';
+  document.getElementById('gravityFrames').href = '../results/EXP-062c/movie_trajectories.json';
+  document.getElementById('gravityRows').href = '../results/EXP-062c/runs.csv';
+  document.getElementById('gravityReview').href = '../reports/negative_results/adversarial_review_exp062c.md';
   document.getElementById('exchangeSpec').href = '../experiments/EXP-070/SPECIFICATION.md';
   document.getElementById('exchangeRows').href = '../results/EXP-070/runs.csv';
   document.getElementById('exchangePaper').href = '../mathematics/papers/paper_12_replica_exchange.pdf';
@@ -1864,6 +2014,7 @@ startStage();
 renderClosing();
 renderCrystal();
 renderExchange();
+renderGravity();
 renderCurvature();
 renderCapacity();
 renderBackbone();
@@ -1876,6 +2027,8 @@ if (window.Plotly) renderPlots();
 </body>
 </html>
 """
+    from emergence.build_notebook import build as build_notebook
+    build_notebook(stats["sessions"], html)
     out = DOCS / "index.html"
     out.write_text(html, encoding="utf-8")
     print(f"Built living print-magazine public dashboard ({len(html):,} bytes) -> {out}")

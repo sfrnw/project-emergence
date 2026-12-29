@@ -56,6 +56,29 @@ for (let k = 0; k < frames; k++) {
 await run("document.getElementById('exchange').scrollIntoView({block:'center'})");
 await sleep(600);
 await shot("exchange.png");
+// The four EXP-062c movies change by discrete observations, independently of camera rotation.
+await run("stage.calm = false; document.getElementById('gravity').scrollIntoView({block:'center'})");
+await sleep(600);
+const beforeGravity = await run("[gravity.at, stage.turn.gravityLinks]");
+await sleep(2000);
+const afterGravity = await run("[gravity.at, stage.turn.gravityLinks]");
+if (!(afterGravity[0] > beforeGravity[0] + .5 && afterGravity[1] > beforeGravity[1] + .2))
+  throw new Error("Gravity clock or camera stands still");
+await run("document.getElementById('gravityPlay').click()");
+const fixed = await run("gravity.at");
+await sleep(400);
+if (await run("gravity.at") !== fixed) throw new Error("Gravity pause failed");
+console.log(JSON.stringify({ gravityFrameAdvance: afterGravity[0]-beforeGravity[0], gravityTurn: afterGravity[1]-beforeGravity[1] }));
+for (const [arm, frame] of [[0, 5], [0, 17], [1, 17], [2, 14], [3, 7]]) {
+  const reading = await run('(() => {' +
+    'const select = document.getElementById("gravityRun"), step = document.getElementById("gravityStep");' +
+    'select.value = "' + arm + '"; select.dispatchEvent(new Event("change"));' +
+    'step.value = "' + frame + '"; step.dispatchEvent(new Event("input"));' +
+    'return document.getElementById("gravityStats").textContent; })()');
+  if (!reading.includes("snapshot " + (frame + 1) + " of 18")) throw new Error("Bad gravity timeline " + reading);
+  await sleep(120);
+  await shot("gravity-" + arm + "-" + frame + ".png");
+}
 socket.close();
 child.kill();
 process.exit(0);

@@ -4,6 +4,8 @@
 
 Read the summary for the finding and the technical report for the controls. Earlier scores reflect the record at the time of each study. See the [current ledger](../README.md) and [independent reviews](negative_results/).
 
+[Numbered notebook](../docs/notebook/index.html) · [Order and sources](notebook/README.md)
+
 ## Measurement and distance
 
 - Session 7 | [summary](daily/2026-12-23_session7_summary.md) | [technical](daily/2026-12-23_session7_technical.md)
@@ -98,3 +100,5 @@ Read the summary for the finding and the technical report for the controls. Earl
 - exp066 | [technical](daily/2026-12-29_exp066_technical.md)
 - exp066b | [technical](daily/2026-12-29_exp066b_technical.md)
 - exp068 | [technical](daily/2026-12-29_exp068_technical.md)
+
+- exp062c | [summary](daily/2026-12-29_exp062c_summary.md) | [technical](daily/2026-12-29_exp062c_technical.md) | [exact comparisons](verification/062d_screen/README.md)

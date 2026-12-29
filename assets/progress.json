@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 71,
-    "experiments": 101,
-    "tests_passed": 339,
+    "sessions": 72,
+    "experiments": 102,
+    "tests_passed": 349,
     "verified_papers": 46,
-    "refuted_hypotheses": 100,
+    "refuted_hypotheses": 101,
     "proved_theorems": 26,
-    "role6_audits": 78,
-    "kg_nodes": 449
+    "role6_audits": 79,
+    "kg_nodes": 453
   },
   "checks": [
     {
@@ -66,7 +66,7 @@
         { "label": "Replica exchange", "path": "reports/daily/2026-12-29_exp070_summary.md" },
         { "label": "Independent review", "path": "reports/negative_results/adversarial_review_exp070.md" },
         { "label": "EXP-068 & Theorem 25", "path": "reports/daily/2026-12-29_exp068_technical.md" },
-        { "label": "Lean 4 Proofs (67)", "path": "mathematics/lean/README.md" },
+        { "label": "Lean 4 Proofs (73)", "path": "mathematics/lean/README.md" },
         { "label": "EXP-064 & Theorem 24", "path": "reports/daily/2026-12-28_exp064_technical.md" },
         { "label": "Flat surface census", "path": "research/astra/A01/REPORT.md" }
       ],
@@ -146,16 +146,19 @@
       "goal": "Unify geometry, locality, time, curvature, and objects in one coordinate-free rule.",
       "level": 0,
       "verdict": "OPEN",
-      "plain_note": "10/10 gravity halos & 10/10 bullseye captures (EXP-062b: 2/3 gates; REALITY 0/4)",
-      "note": "EXP-062b (H095a/b OBSERVED, H095c REFUTED) cured single-mass cap metastability (10/10 monotonic R_r0=+0.976 halos, p=0.00195; 18/18 Dir-1 wells) and achieved 10/10 exact bullseye Dir-2 captures (d_well=0.000) + 6/8 N=48 bound dimers, but N=36 PT swap starvation (3.5%-5.5%) holds REALITY at 0/4 pending g-H-REMD EXP-062c.",
-      "plain_caveat": "H095a and H095b passed 100% under one strictly local rule with zero direct matter attraction, but N=36 separated-cap trapping under pure-T PT held REALITY at 0/4; EXP-062c is testing O(N)-canceling g-H-REMD.",
+      "plain_note": "Particles met more often. Average distance was inconclusive.",
+      "note": "Two particles spent more time next to each other, but the test for shorter mean distance against the uncoupled control failed (13 of 18 wins, p = 0.0963).",
+      "plain_caveat": "A higher chance of contact alone cannot establish a general attraction law.",
       "key_links": [
+        { "label": "Curvature results", "path": "reports/daily/2026-12-29_exp062c_summary.md" },
+        { "label": "Independent review", "path": "reports/negative_results/adversarial_review_exp062c.md" },
+        { "label": "Contact controls", "path": "reports/verification/062d_screen/README.md" },
         { "label": "EXP-062b report", "path": "reports/daily/2026-12-29_exp062b_technical.md" },
         { "label": "Role 6 audit (EXP-062b)", "path": "reports/negative_results/adversarial_review_exp062b.md" },
         { "label": "EXP-062 & Theorem 23", "path": "reports/daily/2026-12-28_exp062_technical.md" },
-        { "label": "Lean 4 Proofs (31)", "path": "mathematics/lean/README.md" }
+        { "label": "Lean 4 Proofs (73)", "path": "mathematics/lean/README.md" }
       ],
-      "status": "EXP-062 + Lean-4-verified Theorem #23 demonstrated bidirectional matter-curvature gravity under one strictly local law. EXP-062b (H095a/b OBSERVED, H095c REFUTED; 84/84 verified max_R_err=8.88e-16, 129/129 summary entries 0.0, 2/2 bit-exact replays) raised g/gamma to 0.940 with 4-replica pure-T PT, completely curing single-mass metastability (10/10 monotonic halos R_r0=+0.976, p=0.00195; 18/18 Dir-1 wells p=7.63e-6; deg_matter=4.000) and Direction-2 capture (10/10 bullseye captures R_probe=+1.000, d_well=0.000 vs 3.383 null, p=0.00195 + exact frozen-flat zero force), and achieving 6/8 N=48 bound dimers (P1=75.0% = 8.57x/11.25x controls). Because pure-T PT O(N) heat-capacity swap starvation (3.5%-5.5%) left 5/10 N=36 seeds in separated +1.0 caps (pooled 11/18, p=0.481), REALITY stays strictly at 0/4; Role 6 prescribed exact O(N)-canceling g-H-REMD for active EXP-062c."
+      "status": "Curvature profiles and capture passed. Pair attraction failed the specified test. REALITY remains at 0/4."
     }
   ]
 }

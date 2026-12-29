@@ -1,0 +1,168 @@
+"""Static, source-linked editions of the research notebook in ledger order."""
+from __future__ import annotations
+
+from collections import defaultdict
+from html import escape as h
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCES = ROOT / "reports/notebook"
+OUT = ROOT / "docs/notebook"
+GH = "https://github.com/sfrnw/project-emergence/blob/main/"
+EXPERIMENTS = """020+020b+020c 022b 024 026 028 030 032 034 036 038
+040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c""".split()
+
+
+def sources(n):
+    links = []
+    def add(label, rel):
+        if not (ROOT / rel).is_file():
+            raise FileNotFoundError(rel)
+        links.append((label, GH + rel))
+
+    if n <= 6:
+        add("Research log", "RESEARCH_LOG.md")
+    ids = [f"session{n}"] if n < 42 else ["exp"+s for s in EXPERIMENTS[n-42].split("+")]
+    day = 23
+    for key in ids:
+        suffix = "" if len(ids) == 1 else " · "+key.replace("exp", "EXP-")
+        if n > 6:
+            report, = (ROOT / "reports/daily").glob("*_"+key+"_technical.md")
+            day = int(report.name[8:10])
+            summary = report.with_name(report.name.replace("_technical", "_summary"))
+            if summary.exists():
+                add("Original summary"+suffix, summary.relative_to(ROOT).as_posix())
+            add("Technical report"+suffix, report.relative_to(ROOT).as_posix())
+        add("Independent review"+suffix, f"reports/negative_results/adversarial_review_{key}.md")
+        if key.startswith("exp"):
+            spec = f"experiments/EXP-{key[3:]}/SPECIFICATION.md"
+            if (ROOT / spec).exists():
+                add("Protocol"+suffix, spec)
+            for gif in sorted((ROOT / "assets").glob(key+"-*.gif")):
+                add("Recorded animation"+suffix, "assets/"+gif.name)
+    if n in (4, 5, 7):
+        add("Week one review", "reports/negative_results/cross_model_audit_astra_week1.md")
+    if n in (15, 16, 17):
+        add("Numerical corrections", "reports/verification/README.md")
+    if n == 43:
+        add("Wave animation", "assets/exp022-3d-causal-wave.gif")
+    if n == 72:
+        add("Fixed-weight controls", "reports/verification/062d_screen/README.md")
+    for number, (anchor, caption) in {
+        40: ("watch-space", "Watch the surface close"),
+        52: ("crystalLinks", "Turn the measured graphs"),
+        71: ("exchange", "Explore all 46 graphs"),
+        72: ("gravity", "Replay the particle runs"),
+    }.items():
+        if n == number:
+            links.insert(0, (caption, "../index.html#" + anchor))
+    return day, links, ", ".join(key.replace("exp", "EXP-").replace("session", "Session ") for key in ids)
+
+
+def entries(count):
+    notes = []
+    for path in sorted(SOURCES.glob("[0-9]*.json")):
+        notes.extend(json.loads(path.read_text(encoding="utf-8")))
+    if [r["n"] for r in notes] != list(range(1, count+1)):
+        raise ValueError(f"Notebook must cover each number from 1 through {count} in order")
+    for r in notes:
+        day, links, ref = sources(r["n"])
+        r.update(day=day, links=links, ref=ref)
+    return notes
+
+
+def link(n):
+    return f"{n:03}.html"
+
+
+def page(title, description, body, *, nav=""):
+    return f"""<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{h(title)} · Project Emergence</title>
+<meta name="author" content="Aleksandr Safronov">
+<meta name="description" content="{h(description)}">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="notebook.css">
+</head><body>
+<header class="mast-wrap"><div class="mast">
+<a class="brand" href="../index.html">Project <span>Emergence</span></a>
+<nav class="nav-links" aria-label="Primary">
+<a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
+<a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
+</div></header>
+<main class="page">{body}
+{nav}
+<footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
+</main></body></html>
+"""
+
+
+def article(note, notes):
+    n, title, lead = note["n"], note["title"], note["lead"]
+    prev = f'<a rel="prev" href="{link(n-1)}">← № {n-1} <span>{h(notes[n-2]["title"])}</span></a>' if n > 1 else "<span></span>"
+    nxt = f'<a rel="next" href="{link(n+1)}">№ {n+1} → <span>{h(notes[n]["title"])}</span></a>' if n < len(notes) else "<span></span>"
+    nav = f'<nav class="turn" aria-label="Read in order">{prev}<a href="index.html#n{n}">All entries</a>{nxt}</nav>'
+    evidence = "".join(f'<li><a href="{h(url)}">{h(label)}</a></li>' for label, url in note["links"])
+    paragraphs = "".join(f'<p class="{"opening" if i == 0 else "text"}">{h(p)}</p>' for i, p in enumerate(note["body"]))
+    body = f"""<div class="spread">
+<article>
+<div class="rubric"><a href="index.html#n{n}">Notebook № {n}</a> &nbsp;·&nbsp; {note["day"]} December 2026</div>
+<h1>{h(title)}</h1>
+<p class="deck">{h(lead)}</p>
+<p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
+{paragraphs}
+<h2><span class="sec-num">§</span> Where the evidence ends</h2>
+<p>{h(note["limit"])}</p>
+</article>
+<aside>
+<div class="rubric">Field notes &nbsp; / &nbsp; {n:03}</div>
+<h3>{h(note["ref"])}</h3>
+<ul>{evidence}</ul>
+<p>Retrospective account based on the original records. The date belongs to the research session.</p>
+<a href="{GH}reports/notebook/README.md">How entries are numbered ↗</a>
+</aside></div>"""
+    return page(f"Notebook № {n} · {title}", lead, body, nav=nav)
+
+
+def archive(notes):
+    groups = defaultdict(list)
+    for r in notes:
+        n = r["n"]
+        groups[r["day"]].append(f"""<li id="n{n}" data-ref="{h(r['ref'])}">
+<a class="entry" href="{link(n)}"><span class="folio">№ {n}</span>
+<span><strong>{h(r["title"])}</strong><span class="lead">{h(r["lead"])}</span></span>
+<span aria-hidden="true" class="arrow">→</span></a></li>""")
+    jumps = "".join(f'<a href="#day{day}">{day} Dec</a>' for day in groups)
+    dated = "".join(f'<section id="day{day}"><h2><span class="sec-num">{day}</span>December 2026</h2><ol>{"".join(rows)}</ol></section>'
+                    for day, rows in groups.items())
+    body = f"""<div class="rubric">Project Emergence &nbsp; / &nbsp; The complete notebook</div>
+<div class="spread"><div><h1>The research notebook</h1>
+<p class="deck">Can simple bits build a space? Follow the experiments in order, from the first measurement to the latest test.</p>
+<p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p></div>
+<aside><div class="rubric">№ 1 — {len(notes)}</div>
+<p>Each entry retells one research session and links to the original evidence. Some sessions include several experiments.</p>
+<a href="{link(1)}">Start at № 1</a> &nbsp; · &nbsp; <a href="{link(len(notes))}">Latest entry →</a></aside></div>
+<div class="tools"><nav aria-label="Jump to date">{jumps}</nav>
+<label hidden id="find">Find an entry <input type="search" placeholder="Number, word or EXP code"></label></div>
+<output aria-live="polite"></output>
+{dated}
+<script src="notebook.js"></script>"""
+    return page("The research notebook", "All research entries in order, with the original measurements and reviews.", body)
+
+
+def build(count, dashboard_html, out=OUT):
+    notes = entries(count)
+    out.mkdir(exist_ok=True, parents=True)
+    # Share the actual masthead, paper, fonts, columns and type scale with the dashboard.
+    styles = dashboard_html.split("<style>", 1)[1].split("/* Clickable inline glossary", 1)[0].strip()
+    if "</style>" in styles or ".spread" not in styles:
+        raise ValueError("Check shared magazine styles")
+    (out/"notebook.css").write_text(styles + "\n" + (SOURCES/"notebook.css").read_text(encoding="utf-8"), encoding="utf-8")
+    (out/"notebook.js").write_text((SOURCES/"notebook.js").read_text(encoding="utf-8"), encoding="utf-8")
+    (out/"index.html").write_text(archive(notes), encoding="utf-8")
+    for note in notes:
+        (out/link(note["n"])).write_text(article(note, notes), encoding="utf-8")
+    print(f"Built {count} numbered research entries and index")
