@@ -2,7 +2,7 @@
 
 Pure **Lean 4.37.1** (zero external dependencies, zero `sorry`, zero `native_decide`, zero custom axioms) formal verification of Project Emergence's core algebraic, combinatorial, and dynamical theorems.
 
-## Verified Modules (`24` Core Theorems Across `6` Flagship Proofs)
+## Verified Modules (`31` Core Theorems Across `7` Flagship Proofs)
 
 | Module | Linked Prose Proof | Machine-Verified Claims (`[FORMALLY VERIFIED]`) |
 |---|---|---|
@@ -12,6 +12,7 @@ Pure **Lean 4.37.1** (zero external dependencies, zero `sorry`, zero `native_dec
 | [`CoordinateFreeReversibility.lean`](EmergenceProofs/CoordinateFreeReversibility.lean) | [Theorem #21](../proofs/coordinate_free_emergent_surface_reversibility_theorem.md) | Exact `ISPG` local collision involution $K_v^2 = \mathrm{id}$ & particle-number conservation on all 16 local states; general involution time-reversal identity $R T_+^t R = T_-^t$ for all $t \in \mathbb{N}$; `CF-Q2R` sublattice involution $F_{V_c}^2 = \mathrm{id}$; exact period-6 half-step (minimal full-tick period-3, $U^3(\mathbf{1}_Q) = \mathbf{1}_Q$) `CF-Q2R` localized square breather. |
 | [`DiscreteEinsteinHilbert.lean`](EmergenceProofs/DiscreteEinsteinHilbert.lean) | [Theorem #23](../proofs/discrete_einstein_hilbert_backreaction_theorem.md) | Exact 1-hop Kawasaki matter-swap energy delta $-g(\phi_v - \phi_u)(R_u - R_v)$; exact quadratic-completion curvature-mediated binding identity & binary cross-term $(\phi_u + \phi_v)^2 = \phi_u + \phi_v + 2\phi_u\phi_v$; exact quadratic non-collapse vertex lower bound across all integer degrees $d$. |
 | [`BipartiteMagnetizationBound.lean`](EmergenceProofs/BipartiteMagnetizationBound.lean) | [Theorem #24](../proofs/barrier_free_wedge_local_dynamics_theorem.md) | Exact bipartite magnetization-defect lower bound $\sum_v |d_v - k| \ge k|M|$ for all finite bipartite graphs and all $k \ge 1$; sharp unit-defect non-degree-4 count bound $\mathrm{frac}_{d=4}(G) \le 1 - 4|M|/N$. |
+| [`MagnetizationEnergyGap.lean`](EmergenceProofs/MagnetizationEnergyGap.lean) | [Proposed Theorem #25](../proofs/universal_magnetization_gap_pt_theorem.md) | Vertexwise discrete-convex wedge excess bound $2(f(d)-f(4)) \ge \Delta|d-4|$; universal **non-bipartite** magnetization energy gap $2(H_{\mathrm{wedge+spin}} - N f(4)) \ge 4\Delta|M| + (4|J|-2\Delta)E_{\mathrm{frust}} \ge 4\Delta|M|$ across ALL finite graphs (frustrated edges cannot evade the gap); exact Parallel Tempering swap log-weight antisymmetry. |
 
 ## How to Verify Locally
 

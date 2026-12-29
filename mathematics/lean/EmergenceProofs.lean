@@ -4,3 +4,4 @@ import EmergenceProofs.StrictlyLocalConservation
 import EmergenceProofs.CoordinateFreeReversibility
 import EmergenceProofs.BipartiteMagnetizationBound
 import EmergenceProofs.DiscreteEinsteinHilbert
+import EmergenceProofs.MagnetizationEnergyGap
