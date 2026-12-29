@@ -4,7 +4,7 @@
 
 ## 1. Gravity
 
-Integrate the separate EXP-062c review and the amended curvature paper before planning the next gravity run. Keep the point-coupling data distinct from any future neighborhood coupling. Reconcile the independent branch counts by name and regenerate the collected PDF after integration.
+[EXP-062c](reports/daily/2026-12-29_exp062c_technical.md) and [the fixed-weight comparison](reports/verification/062d_screen/README.md) are integrated. Independently check the frozen EXP-062d and EXP-062e series, the three-energy comparison and the domain of allowed graphs. Keep archived post-hoc controls separate from fresh runs. Do not promote REALITY before independent review.
 
 ## 2. Space
 

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-29T11:22:23.303441+00:00",
-  "node_count": 449,
-  "edge_count": 289,
+  "generated_utc": "2026-12-29T11:40:47.367651+00:00",
+  "node_count": 453,
+  "edge_count": 293,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2279,6 +2279,24 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H098a",
+      "type": "Hypothesis",
+      "label": "H098a: Coupled runs produced higher curvature at occupied vertices than the control in 18 of 18 comparisons. All ten single-particle profiles passed the radial criterion.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H098b",
+      "type": "Hypothesis",
+      "label": "H098b: Probes moved toward curvature wells in ten paired runs. On a fixed flat graph the coupling supplied no energy bias.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H098c",
+      "type": "Hypothesis",
+      "label": "H098c: Adjacency increased but mean separation did not beat the uncoupled control at the specified significance threshold (13/18 wins, p = 0.09625).",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "hyp:H099a",
       "type": "Hypothesis",
       "label": "H099a: Joint scaling falls short of the balance and flatness thresholds. Only 12 of 16 core runs balanced and three of ten 36-vertex runs crystallized.",
@@ -2876,6 +2894,12 @@
       "id": "exp:EXP-070",
       "type": "Experiment",
       "label": "EXP-070 joint spin and wedge scaling in replica exchange",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-062c",
+      "type": "Experiment",
+      "label": "EXP-062c curvature coupling at a common temperature",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -5749,6 +5773,46 @@
       "evidence": "exp:EXP-066b pre-registered gate H100c: OBSERVED (zero threshold relaxation; Role 6 audited).",
       "confidence": 1.0,
       "source_ref": "results/EXP-066b/summary.json",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "eq:discrete_einstein_hilbert_backreaction_theorem",
+      "target": "exp:EXP-062c",
+      "type": "Supports",
+      "evidence": "At common temperature the shared geometry terms cancel from the swap exponent.",
+      "confidence": 1.0,
+      "source_ref": "mathematics/lean/EmergenceProofs/GHremdCancellation.lean",
+      "date": "2026-12-29",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "exp:EXP-062c",
+      "target": "hyp:H098a",
+      "type": "Supports",
+      "evidence": "Coupled runs produced higher curvature at occupied vertices than the control in 18 of 18 comparisons. All ten single-particle profiles passed the radial criterion.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-062c/summary.json",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-062c",
+      "target": "hyp:H098b",
+      "type": "Supports",
+      "evidence": "Probes moved toward curvature wells in ten paired runs. On a fixed flat graph the coupling supplied no energy bias.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-062c/summary.json",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-062c",
+      "target": "hyp:H098c",
+      "type": "Contradicts",
+      "evidence": "Adjacency increased but mean separation did not beat the uncoupled control at the specified significance threshold (13/18 wins, p = 0.09625).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-062c/summary.json",
       "date": "2026-12-29",
       "epistemic_status": "OBSERVED"
     },

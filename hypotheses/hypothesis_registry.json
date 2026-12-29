@@ -2703,6 +2703,42 @@
       ]
     },
     {
+      "id": "H098a",
+      "title": "Coupled runs produced higher curvature at occupied vertices than the control in 18 of 18 comparisons. All ten single-particle profiles passed the radial criterion.",
+      "experiment": "EXP-062c",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ07",
+        "RQ08",
+        "RQ14"
+      ]
+    },
+    {
+      "id": "H098b",
+      "title": "Probes moved toward curvature wells in ten paired runs. On a fixed flat graph the coupling supplied no energy bias.",
+      "experiment": "EXP-062c",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ07",
+        "RQ08",
+        "RQ14"
+      ]
+    },
+    {
+      "id": "H098c",
+      "title": "Adjacency increased but mean separation did not beat the uncoupled control at the specified significance threshold (13/18 wins, p = 0.09625).",
+      "experiment": "EXP-062c",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ07",
+        "RQ08",
+        "RQ14"
+      ]
+    },
+    {
       "id": "H099a",
       "title": "Joint scaling falls short of the balance and flatness thresholds. Only 12 of 16 core runs balanced and three of ten 36-vertex runs crystallized.",
       "experiment": "EXP-070",

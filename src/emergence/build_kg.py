@@ -1563,13 +1563,26 @@ if __name__ == "__main__":
         "label": "EXP-070 joint spin and wedge scaling in replica exchange",
         "epistemic_status": "OBSERVED",
     })
+    s1_nodes.append({
+        "id": "exp:EXP-062c", "type": "Experiment",
+        "label": "EXP-062c curvature coupling at a common temperature",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "eq:discrete_einstein_hilbert_backreaction_theorem",
+        "target": "exp:EXP-062c", "type": "Supports",
+        "evidence": "At common temperature the shared geometry terms cancel from the swap exponent.",
+        "confidence": 1.0, "source_ref": "mathematics/lean/EmergenceProofs/GHremdCancellation.lean",
+        "date": "2026-12-29", "epistemic_status": "DERIVED",
+    })
     for h in registry["hypotheses"]:
-        if h["experiment"] == "EXP-070":
+        if h["experiment"] in {"EXP-070", "EXP-062c"}:
+            exp = h["experiment"]
             s1_edges.append({
-                "source": "exp:EXP-070", "target": "hyp:" + h["id"],
+                "source": "exp:" + exp, "target": "hyp:" + h["id"],
                 "type": "Supports" if h["status"] == "supported" else "Contradicts",
                 "evidence": h["title"], "confidence": 1.0,
-                "source_ref": "results/EXP-070/summary.json",
+                "source_ref": f"results/{exp}/summary.json",
                 "date": "2026-12-29", "epistemic_status": "OBSERVED",
             })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

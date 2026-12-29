@@ -289,3 +289,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 29 December 2026 — Replica exchange on finite graphs
 
 [EXP-070](reports/daily/2026-12-29_exp070_technical.md) yielded 3/16 flat crystals in both paired protocols. Only H099c passed. [Independent review](reports/negative_results/adversarial_review_exp070.md) accepted the narrower [Paper XII](mathematics/papers/manuscripts/paper_12_replica_exchange.md) argument. The stage totals remain unchanged. The [gln review](reports/verification/constantterm_gln.md) motivated explicit Lean audit coverage checks.
+
+## 29 December 2026 — Curvature and contact
+
+[EXP-062c](reports/daily/2026-12-29_exp062c_technical.md) passed H098a and H098b. H098c failed against the uncoupled control. The [fixed-weight tests](reports/verification/062d_screen/README.md) ruled out the proposed common contact preference on the saved states at weight 19/4. The REALITY score remains at zero.
