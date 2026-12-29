@@ -102,3 +102,12 @@ def test_lean_lake_build_and_axiom_audit() -> None:
     assert len(set(requested)) == len(requested) == checked >= 67
     assert sorted(reported) == sorted(requested)
     assert sum(name.startswith("Emergence.LambdaScaleHremdPumping.") for name in reported) == 7
+
+    # A name alone would also match a theorem with weakened conclusions.
+    contract = (LEAN_DIR / "CheckExchange.lean").read_text(encoding="utf-8")
+    expected = re.findall(r"^  @(\w+)$", contract, re.M)
+    assert sorted("Emergence.LambdaScaleHremdPumping." + name for name in expected) == sorted(
+        name for name in reported if name.startswith("Emergence.LambdaScaleHremdPumping.")
+    )
+    subprocess.run([lake, "env", "lean", "CheckExchange.lean"], cwd=LEAN_DIR, env=env,
+                   timeout=120, check=True)

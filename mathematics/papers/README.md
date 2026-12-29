@@ -1,10 +1,10 @@
 # Mathematical Papers & Collected Monograph (PDF)
 
-Self-contained AMS/arXiv-style mathematical papers with sixty core theorems formally verified in pure **Lean 4.37.1** ([`mathematics/lean/`](../lean/)).
+Mathematical papers with 67 statements formally verified in **Lean 4.37.1** ([`mathematics/lean/`](../lean/)).
 
 ## Collected Monograph
 
-- **[`project_emergence_theorems.pdf`](project_emergence_theorems.pdf)** ([GitHub Pages](https://sfrnw.github.io/project-emergence/papers/project_emergence_theorems.pdf)) — *Mathematical Foundations of Emergent Geometry, Locality, Reversibility, and Discrete Curvature Backreaction* (all 11 papers + Lean 4 verification index).
+- **[`project_emergence_theorems.pdf`](project_emergence_theorems.pdf)** ([GitHub Pages](https://sfrnw.github.io/project-emergence/papers/project_emergence_theorems.pdf)) — *Mathematical Foundations of Emergent Geometry, Locality, Reversibility, and Discrete Curvature Backreaction* (all 12 papers + Lean 4 verification index).
 
 ## Individual Papers
 
@@ -21,6 +21,7 @@ Self-contained AMS/arXiv-style mathematical papers with sixty core theorems form
 | **IX** | Continuous Simple-3-Path Plaquette Potentials, Ollivier–Ricci Energy Gaps, and Strictly-Local Edge Retention | [`PDF`](paper_09_continuous_plaquette_locality.pdf) | `ContinuousPlaquetteLocality.lean` (6) |
 | **X** | Variational Curvature-Mediated Attraction and Exact Detailed Balance in a Discrete Einstein–Hilbert Model | [`PDF`](paper_10_discrete_einstein_hilbert_backreaction.pdf) | `DiscreteEinsteinHilbert.lean` (4) |
 | **XI** | Universal Non-Bipartite Magnetization Energy Gaps and Replica-Exchange Cancellation on Finite Simple Graphs | [`PDF`](paper_11_magnetization_energy_gap.pdf) | `BipartiteMagnetizationBound.lean & MagnetizationEnergyGap.lean` (9) |
+| **XII** | Magnetization Bias in Replica Exchange on Finite Graphs | [`PDF`](paper_12_replica_exchange.pdf) | `LambdaScaleHremdPumping.lean` (7) |
 
 ## Rebuilding
 

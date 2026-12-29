@@ -125,7 +125,16 @@ PAPERS_SPEC: list[dict[str, str]] = [
         "lean": "BipartiteMagnetizationBound.lean & MagnetizationEnergyGap.lean",
         "lean_count": "9",
     },
+    {
+        "file": "paper_12_replica_exchange.md",
+        "num": "XII",
+        "topic": "Replica Exchange",
+        "lean": "LambdaScaleHremdPumping.lean",
+        "lean_count": "7",
+    },
 ]
+
+LEAN_COUNT = sum(int(spec["lean_count"]) for spec in PAPERS_SPEC)
 
 AMS_CSS = """
 @page {
@@ -522,7 +531,6 @@ def render_html_to_pdf(browser: Path, html_path: Path, pdf_path: Path, work_dir:
         "--headless=new",
         "--disable-gpu",
         "--disable-extensions",
-        "--no-sandbox",
         "--no-pdf-header-footer",
         f"--user-data-dir={prof_dir}",
         "--virtual-time-budget=8000",
@@ -563,13 +571,13 @@ def build_monograph() -> str:
     math_store: list[tuple[bool, str]] = []
     parts: list[str] = []
 
-    parts.append("""
+    parts.append(f"""
 <h1 class="paper-title">Mathematical Foundations of Emergent Geometry,<br>Locality, Reversibility, and Discrete Curvature Backreaction</h1>
 <div class="paper-author">Project Emergence Collaboration</div>
 <div class="paper-date">December 2026</div>
 <div class="abstract-box">
   <div class="abstract-title">Abstract</div>
-  We collect eleven self-contained mathematical papers investigating the emergence of metric geometry, flat two-dimensional surfaces, spatial locality from all-to-all couplings, microscopic reversibility, and variational curvature-mediated attraction on finite discrete graphs. Across these results, sixty core algebraic, combinatorial, and dynamical theorems are formally verified in Lean 4.37.1 without external axioms.
+  We collect {len(PAPERS_SPEC)} papers on metric geometry, flat surfaces, spatial locality, reversible dynamics, curvature-mediated attraction and replica exchange on finite graphs. We verify {LEAN_COUNT} algebraic and combinatorial statements in Lean 4.37.1. Each paper specifies which parts of its argument are formalized.
 </div>
 """)
 
@@ -621,11 +629,11 @@ def write_papers_readme() -> None:
     lines = [
         "# Mathematical Papers & Collected Monograph (PDF)",
         "",
-        "Self-contained AMS/arXiv-style mathematical papers with sixty core theorems formally verified in pure **Lean 4.37.1** ([`mathematics/lean/`](../lean/)).",
+        f"Mathematical papers with {LEAN_COUNT} statements formally verified in **Lean 4.37.1** ([`mathematics/lean/`](../lean/)).",
         "",
         "## Collected Monograph",
         "",
-        "- **[`project_emergence_theorems.pdf`](project_emergence_theorems.pdf)** ([GitHub Pages](https://sfrnw.github.io/project-emergence/papers/project_emergence_theorems.pdf)) — *Mathematical Foundations of Emergent Geometry, Locality, Reversibility, and Discrete Curvature Backreaction* (all 11 papers + Lean 4 verification index).",
+        f"- **[`project_emergence_theorems.pdf`](project_emergence_theorems.pdf)** ([GitHub Pages](https://sfrnw.github.io/project-emergence/papers/project_emergence_theorems.pdf)) — *Mathematical Foundations of Emergent Geometry, Locality, Reversibility, and Discrete Curvature Backreaction* (all {len(PAPERS_SPEC)} papers + Lean 4 verification index).",
         "",
         "## Individual Papers",
         "",
@@ -658,6 +666,8 @@ def main() -> None:
     disk_files = sorted(p.name for p in MANUSCRIPTS_DIR.glob("*.md"))
     spec_files = sorted(s["file"] for s in PAPERS_SPEC)
     assert disk_files == spec_files, f"Manuscript mismatch: {set(disk_files)^set(spec_files)}"
+    audit = (ROOT / "mathematics/lean/CheckAxioms.lean").read_text(encoding="utf-8")
+    assert LEAN_COUNT == len(set(re.findall(r"^#print axioms (\S+)", audit, re.M)))
 
     with tempfile.TemporaryDirectory(prefix="emergence_papers_", ignore_cleanup_errors=True) as tmp:
         tmp_dir = Path(tmp)

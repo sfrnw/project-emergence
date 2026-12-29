@@ -2,10 +2,13 @@
 
 Pure **Lean 4.37.1** (zero external dependencies, zero `sorry`, zero `native_decide`, zero custom axioms) formal verification of Project Emergence's core algebraic, combinatorial, and dynamical theorems.
 
-## Verified Modules (`60` Core Theorems Across `12` Flagship Proofs)
+The [exchange statement checks](CheckExchange.lean) require all seven replica-exchange proofs to have the types recorded at `de42805`. Run `lake env lean CheckExchange.lean` after building the library. These checks use the imported definitions.
+
+## Verified Modules (`67` Core Theorems Across `13` Modules)
 
 | Module | Linked Prose Proof | Machine-Verified Claims (`[FORMALLY VERIFIED]`) |
 |---|---|---|
+| [`LambdaScaleHremdPumping.lean`](EmergenceProofs/LambdaScaleHremdPumping.lean) | [Replica exchange](../papers/manuscripts/paper_12_replica_exchange.md) | Seven integer statements covering cancellation, degree and energy bounds, conditional swap bias and the frustration-only comparison. |
 | [`SymmetricBinaryMetric.lean`](EmergenceProofs/SymmetricBinaryMetric.lean) | [Theorem #2](../proofs/symmetric_binary_correlation_metric_theorem.md) | Fair-bit Hamming/TV triangle inequality & symmetry over arbitrary finite sample spaces; exact `5/27` (`15/81`) `Bern(2/3)` AND-collider triangle-inequality counterexample. |
 | [`PureEdgeNoGo.lean`](EmergenceProofs/PureEdgeNoGo.lean) | [Theorem #1](../proofs/pure_edge_confluent_nogo_theorem.md) | Exact inductive degree recurrence $\deg_{G_g}(v) = \deg_{G_0}(v)\,d_H^g$, invariance at $d_H = 1$, unbounded exponential hub blowup exceeding any degree cap $B$ for $d_H \ge 2$, uniform 2-sum treewidth cap $\mathrm{tw}(G_g) \le \max(\mathrm{tw}(G_0), \mathrm{tw}(H+ab))$, and exclusion of arbitrarily large 2D square-grid minors. |
 | [`ClosedSurfaceGaussBonnet.lean`](EmergenceProofs/ClosedSurfaceGaussBonnet.lean) | [Two-Bit Closed Surfaces](../proofs/bits_make_closed_surfaces.md) | Sharp $c > \beta/4$ unique flat-edge minimizer at $s = 2$ (and $s = 3$ dominance below threshold), exact even-state long-link & Euler characteristic identities $L = 2\chi(X)$ and $Q = N - \chi(X)$, discrete Gauss–Bonnet $4\chi(S) = c \ge 0$ ruling out negative-Euler handles, and exact $(\chi, c) \in \{(0,0), (1,4), (2,8)\}$ classification (flat $T^2/K^2$, $\mathbb{RP}^2$, $S^2$). |
