@@ -80,6 +80,8 @@ def main() -> None:
             ax.text(x_i + 0.14, y_i + 0.03, f"{y_i:+.2f}", ha="left", va="bottom", fontsize=8.3, fontweight="bold", color=TEAL)
         elif x_i == 2:
             ax.text(x_i, y_i - 0.16, f"{y_i:+.2f}", ha="center", va="top", fontsize=8.3, fontweight="bold", color=TEAL)
+        elif x_i == 3:
+            ax.text(x_i, y_i - 0.12, f"{y_i:+.2f}", ha="center", va="top", fontsize=8.3, fontweight="bold", color=TEAL)
         else:
             ax.text(x_i, y_i + 0.09, f"{y_i:+.2f}", ha="center", va="bottom", fontsize=8.3, fontweight="bold", color=TEAL)
 
@@ -155,7 +157,7 @@ def main() -> None:
             ax.scatter(np.full(len(sub), offs[si]) + jitter, sub, color=INK, s=13, alpha=0.52, zorder=4)
         for bx, bv, be, dm in zip(offs, vals, errs, dot_maxes):
             y_lbl = max(bv + be, dm) + 0.14
-            y_top_need = max(y_top_need, y_lbl + 0.75)
+            y_top_need = max(y_top_need, y_lbl + 1.35)
             ax.text(bx, y_lbl, f"{bv:.2f}", ha="center", va="bottom", fontsize=8.0, fontweight="bold", color=INK)
 
     ax.hlines(108.0 / 35.0, -0.38, 0.38, colors=MUTED, linestyles=":", linewidth=1.2, zorder=2)
