@@ -59,6 +59,8 @@ Read the summary for the finding and the technical report for the controls. Earl
 
 ## Crystallization and scaling
 
+- EXP-070 | [summary](daily/2026-12-29_exp070_summary.md) | [technical](daily/2026-12-29_exp070_technical.md) | [independent review](negative_results/adversarial_review_exp070.md) | [Lean source review of gln](verification/constantterm_gln.md)
+
 - Session 20 | [summary](daily/2026-12-24_session20_summary.md) | [technical](daily/2026-12-24_session20_technical.md)
 - EXP-024 | [summary](daily/2026-12-27_exp024_summary.md) | [technical](daily/2026-12-27_exp024_technical.md)
 - EXP-026 | [summary](daily/2026-12-27_exp026_summary.md) | [technical](daily/2026-12-27_exp026_technical.md)

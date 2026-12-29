@@ -99,6 +99,15 @@ def main() -> None:
         assert (row["alpha_w"], row["eta"], row["gamma"], row["lam4"]) == (4, 2, 10, 0)
         spinless = row["arm"] == "lambda_hremd_spinless_ctrl"
         assert (row["J"], row["mu"]) == ((0, 28) if spinless else (-28, 0))
+        rates = np.asarray(json.loads(row["swap_rates_json"]), dtype=float)
+        if row["arm"] != "single_replica_local_ref":
+            assert rates.shape == ({36: 6, 48: 7, 64: 8}[n],)
+            assert np.all((0 <= rates) & (rates <= 1))
+            counts = rates * (70 if n == 64 else 65)
+            assert np.allclose(counts, counts.round(), atol=1e-10, rtol=0)
+            assert row["min_swap_rate"] == rates.min()
+        else:
+            assert rates.shape == (0,) and row["min_swap_rate"] == -1
         G = nx.from_numpy_array(A)
 
         # Exact independent HiGHS LP curvature
