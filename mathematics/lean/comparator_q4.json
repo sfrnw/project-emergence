@@ -1,0 +1,18 @@
+{
+  "challenge_module": "EmergenceProofs.Q4PinchOffChallenge",
+  "solution_module": "EmergenceProofs.Q4PinchOffNoGo",
+  "theorem_names": [
+    "EmergenceProofs.Q4PinchOffNoGo.pure_quadratic_convex_identity",
+    "EmergenceProofs.Q4PinchOffNoGo.pure_quadratic_no_go_either_saddle_or_q4",
+    "EmergenceProofs.Q4PinchOffNoGo.flat_vacuum_unique_minimizer",
+    "EmergenceProofs.Q4PinchOffNoGo.dimer_vs_saddle_gap",
+    "EmergenceProofs.Q4PinchOffNoGo.q4_vs_dimer_gap",
+    "EmergenceProofs.Q4PinchOffNoGo.dimer_beats_both_in_window",
+    "EmergenceProofs.Q4PinchOffNoGo.stabilized_witness_exact"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
