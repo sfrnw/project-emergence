@@ -1,6 +1,7 @@
-# Proposed Theorem (Companion to EXP-068): Universal Non-Bipartite Magnetization Energy Gap Under Pure Wedge–Spin Coupling & Strictly Local Parallel Tempering Ergodicity
+# Theorem 25 (Companion to EXP-068): Universal Non-Bipartite Magnetization Energy Gap Under Pure Wedge–Spin Coupling & Strictly Local H-REMD Detailed Balance
 
-**Status**: `[PROPOSED — PENDING INDEPENDENT ROLE 6 AUDIT]`  
+**Status**: `DERIVED (CERTIFIED — Role 6 Audited 2026-12-29; Lean 4.37.1 Core [FORMALLY VERIFIED])`  
+**Audit**: [adversarial_review_exp068.md](../../reports/negative_results/adversarial_review_exp068.md)  
 **Lean 4.37.1 Kernel Verification**: [`mathematics/lean/EmergenceProofs/MagnetizationEnergyGap.lean`](../lean/EmergenceProofs/MagnetizationEnergyGap.lean) (`7` core theorems verified via `lake build` + `CheckAxioms.lean`, zero `sorry`, zero custom axioms).  
 **Companion Experiment**: `EXP-068` (`experiments/EXP-068/SPECIFICATION.md`).
 
@@ -32,10 +33,10 @@ For **every** finite simple graph $G = (V, E)$ (bipartite **or** non-bipartite) 
 $$H(G, S) - N f(4) \ge 2\Delta\,|M| + \bigl(2|J| - \Delta\bigr)\,E_{\mathrm{frust}}(G, S) \ge 2\Delta\,|M|,$$
 where the frustration coefficient satisfies $2|J| - \Delta > 11\alpha > 0$ strictly. Consequently:
 1. **Non-evasion by frustration**: Adding frustrated (non-bipartite) edges strictly *increases* the energy lower bound; no odd cycle or non-bipartite rewiring can bypass the $2\Delta|M|$ penalty.
-2. **Size-independent $O(1)$ thermodynamic gap**: Unlike continuous relaxation bounds that decay as $O(M^2/N)$, the exact integer-degree gap $2\Delta|M|$ does **not** vanish as $N \to \infty$. At $|J| = 7\alpha$, every minimally imbalanced even-$N$ configuration ($|M| = 2$) lies at least $+4\alpha$ above the balanced $M = 0$ flat 2D ground manifold at *every* even $N \ge 12$.
+2. **Size-independent $O(1)$ thermodynamic gap**: Unlike continuous relaxation bounds that decay as $O(M^2/N)$, the exact integer-degree gap $2\Delta|M|$ does **not** vanish as $N \to \infty$. At $|J| = 7\alpha$, every minimally imbalanced even-$N$ configuration ($|M| = 2$) lies at least $+4\alpha$ above the balanced $M = 0$ Ricci-flat 2D ground manifold at *every* even $N \ge 18$ (where connected bipartite flat 2D surfaces exist for $\gamma, \eta > 0$; for $\gamma = \eta = 0$, $4$-regular bipartite graphs already attain $N f(4)$ from even $N \ge 8$ via $K_{4,4}$).
 3. **Sharpness**:
-   - When $|J| = 7\alpha$ and $N$ is even with $2 \le |M| \le N/4$ even (e.g., $N = 36, 48, 64$ and $|M| = 2, 4$), the wedge+spin lower bound $2\alpha|M|$ is attained with exact equality by bipartite graphs having $E_{\mathrm{frust}} = 0$, $2|M|$ vertices of degree $3$ in the majority class, $2|M|$ vertices of degree $5$ in the minority class, and all remaining $N - 4|M|$ vertices of degree $4$.
-   - Even for non-bipartite graphs with $E_{\mathrm{frust}} > 0$, the combined lower bound $2\Delta|M| + (2|J| - \Delta)E_{\mathrm{frust}}$ is sharp with zero slack (e.g., $K_5$ with all spins $+1$ or $4$-regular non-bipartite graphs with unit defects: brute-force enumeration over all $2^{10} \times 2^5 = 32{,}768$ labeled `(graph, spin)` pairs on $N = 5$ confirms `0` violations and exact `min_slack = 0.0` at $(\alpha, |J|) \in \{(4, 28), (2, 13), (1, 7.5)\}$).
+   - When $|J| = 7\alpha$ and $N$ is even with $2 \le |M| \le N/4$ even, the wedge+spin lower bound $2\alpha|M|$ is attained with exact equality by bipartite graphs having $E_{\mathrm{frust}} = 0$, $a_3$ vertices of degree $3$ in the majority class $V_+$, $b_5$ vertices of degree $5$ in the minority class $V_-$, and all remaining $N - 4|M|$ vertices of degree $4$, for any integer choice $a_3 \le |V_+|$, $b_5 \le |V_-|$ with $a_3 + b_5 = 4|M|$ (in particular, the symmetric split $a_3 = b_5 = 2|M|$ is valid whenever $2 \le |M| \le N/5$, e.g., $N = 36, 48, 64$ with $|M| = 2, 4$; while on $N/5 < |M| \le N/4$, asymmetric splits such as $K_{5,3}$ at $N = 8, |M| = 2$ with $a_3 = 5, b_5 = 3$ still achieve exact zero slack).
+   - Even for non-bipartite graphs with $E_{\mathrm{frust}} > 0$, the combined lower bound $2\Delta|M| + (2|J| - \Delta)E_{\mathrm{frust}}$ is sharp with zero slack: for $H_{\mathrm{wedge+spin}}$ ($\gamma = \eta = 0$), brute-force enumeration over all $2^{10} \times 2^5 = 32{,}768$ labeled `(graph, spin)` pairs on $N = 5$ confirms `0` violations and exact `min_slack = 0.0` at $(\alpha, |J|) \in \{(4, 28), (2, 13), (1, 7.5)\}$ (attained e.g. by $K_5$ with all spins $+1$); moreover, for **full** $H$ at arbitrary $\gamma, \eta \ge 0$, any flat $4$-regular non-bipartite torus such as $C_7 \square C_7$ ($N = 49$, $\kappa \equiv 0$, $\mathrm{sc} = 0$) with all spins $+1$ attains exact zero slack (`0.00e+00`).
 
 ### Part 3 (Strictly Local Hamiltonian Parallel Tempering / H-REMD Detailed Balance & Single-Universe Ergodicity — Lean 4 Kernel-Verified)
 Let $R \ge 2$ replicas with strictly increasing temperatures $0 < T_0 < T_1 < \dots < T_{R-1}$ ($\beta_r = 1/T_r$) and non-increasing wedge–spin coupling scales $1 = \lambda_0 \ge \lambda_1 \ge \dots \ge \lambda_{R-1} > 0$ evolve under
@@ -46,20 +47,20 @@ on the connected single-universe state space $\Omega_N := \{-1, +1\}^N \times \m
   $$A_{\mathrm{swap}}(X_r, X_{r+1}) = \min\!\Bigl(1,\; \exp\Bigl[(\beta_r \lambda_r - \beta_{r+1}\lambda_{r+1})\bigl(E_{\mathrm{ws}}(X_r) - E_{\mathrm{ws}}(X_{r+1})\bigr) + (\beta_r - \beta_{r+1})\bigl(E_{\mathrm{geom}}(X_r) - E_{\mathrm{geom}}(X_{r+1})\bigr)\Bigr]\Bigr).$$
 
 Then:
-1. **Exact joint Gibbs invariance**: Both the local sweeps and the replica exchange sweeps satisfy exact detailed balance with respect to the product Gibbs measure $\Pi(X_0, \dots, X_{R-1}) \propto \prod_{r=0}^{R-1} \exp(-\beta_r H_r(X_r))$ on $\Omega_N^R$, and replica $r = 0$ ($\lambda_0 = 1$) samples the exact unmodified zero-target-4 Hamiltonian $H(G, S)$.
+1. **Exact joint Gibbs invariance**: Each individual local sub-sweep (within each replica) and each individual replica-exchange pair swap satisfies exact detailed balance with respect to the product Gibbs measure $\Pi(X_0, \dots, X_{R-1}) \propto \prod_{r=0}^{R-1} \exp(-\beta_r H_r(X_r))$ on $\Omega_N^R$; therefore their sequential composition preserves $\Pi$ as its exact stationary measure (matching Theorem 20 Part 3), and replica $r = 0$ ($\lambda_0 = 1$) has exact marginal Gibbs distribution $\propto \exp(-\beta_0 H(G, S))$.
 2. **Exact single-universe conservation**: Every replica preserves its exact connected-component partition identically for all time without any global graph traversal.
 3. **Ergodicity & magnetization-barrier elimination without melting geometry**: Because each replica's local kernel is irreducible and aperiodic on $\Omega_N$ (Theorem 20 Part 3) and maintains exact ratio $|\lambda_r J| / (\lambda_r \alpha) = |J|/\alpha \in (6, 8)$, the joint H-REMD chain is ergodic on $\Omega_N^R$. Scaling down $\lambda_{R-1} \ll 1$ lowers the single-spin flip barrier to $8\lambda_{R-1}|J|/T_{R-1} = O(1)$ while keeping $\gamma/T_{R-1}$ and $\eta/T_{R-1}$ strong so the graph never melts into dense high-degree triangle clusters; balanced $M = 0$ configurations then descend to $r = 0$ where Part 2 suppresses every $|M| \ge 2$ sector by $\exp(-2\Delta|M|/T_0)$.
 
-### Part 4 (Frustration-Interpolating H-REMD Base-Energy Cancellation & Unit Bipartite Swap Rate — Lean 4 Kernel-Verified)
-Specializing the coupling family at a single common inverse temperature $\beta > 0$ via
-$$H_r(G, S) := \lambda_r |J|\sum_{uv \in E} S_u S_v - (1 - \lambda_r)|J|\,|E| + \alpha\sum_{v \in V}\binom{d_v}{2} + \gamma\sum_{e \in E}\kappa(e)^2 + \eta\sum_{u<v}\max(0, (A^2)_{uv}-2)^2$$
+### Part 4 (Companion Family — Frustration-Interpolating H-REMD Base-Energy Cancellation & Unit Bipartite Swap Rate — Lean 4 Kernel-Verified)
+As an alternative companion H-REMD family at a single common inverse temperature $\beta > 0$ with unscaled wedge cost $\alpha$, define $\mu_r := (1 - \lambda_r)|J|$ and
+$$H_r(G, S) := \lambda_r |J|\sum_{uv \in E} S_u S_v - \mu_r\,|E| + \alpha\sum_{v \in V}\binom{d_v}{2} + \gamma\sum_{e \in E}\kappa(e)^2 + \eta\sum_{u<v}\max(0, (A^2)_{uv}-2)^2$$
 with $1 = \lambda_0 > \lambda_1 > \dots > \lambda_{R-1} > 0$:
 1. **Exact base-energy decoupling**: Because $\sum_{uv \in E} S_u S_v = 2 E_{\mathrm{frust}}(G, S) - |E|$, every replica satisfies
    $$H_r(G, S) = H_{\mathrm{base}}(G) + 2\lambda_r |J|\,E_{\mathrm{frust}}(G, S),$$
    where $H_{\mathrm{base}}(G) = -|J|\,|E| + \alpha\sum_v \binom{d_v}{2} + E_{\mathrm{geom}}(G)$ is independent of $\lambda_r$. Thus every replica maintains full-strength wedge regulation ($\alpha$) and geometry ($\gamma, \eta$) with zero high-degree melting, while replica $r = 0$ ($\lambda_0 = 1$, $\mu_0 = 0$) recovers the exact unmodified zero-target-4 target Hamiltonian $H(G, S)$.
-2. **Exact swap cancellation**: Adjacent swaps $(X_r, X_{r+1}) \leftrightarrow (X_{r+1}, X_r)$ at common $\beta$ depend **exclusively** on the frustrated edge counts:
-   $$\Delta_{\mathrm{swap}} = 2\beta |J|\,(\lambda_r - \lambda_{r+1})\bigl(E_{\mathrm{frust}}(X_r) - E_{\mathrm{frust}}(X_{r+1})\bigr),$$
-   so any two bipartite configurations ($E_{\mathrm{frust}} = 0$) exchange with **exact probability $1$** regardless of graph topology or energy, enabling rapid spin-magnetization ($M \to 0$) transport from the low-$\lambda$ paramagnetic replica straight to $r = 0$!
+2. **Exact swap cancellation (and symmetric bipartite diffusion caveat)**: Adjacent swaps $(X_r, X_{r+1}) \leftrightarrow (X_{r+1}, X_r)$ at common $\beta$ depend **exclusively** on the frustrated edge counts:
+   $$\Delta_{\mathrm{swap}} = 2\beta |J|\,(\lambda_r - \lambda_{r+1})\bigl(E_{\mathrm{frust}}(X_r) - E_{\mathrm{frust}}(X_{r+1})\bigr).$$
+   Thus any two bipartite configurations ($E_{\mathrm{frust}} = 0$) exchange with **exact probability $1$** regardless of graph topology or energy. Crucially, however, because $H_{\mathrm{base}}(G)$ cancels identically from $\Delta_{\mathrm{swap}}$, swaps between bipartite replicas exert **zero direct pumping bias** favoring $|M| = 0$ over $|M| = 2$ (selection of $M = 0$ relies solely on finite-temperature equilibration within each replica, confirmed empirically in `EXP-068`).
 
 ---
 
@@ -95,11 +96,18 @@ $$\frac{\Pi(\dots, X_{r+1}, X_r, \dots)}{\Pi(\dots, X_r, X_{r+1}, \dots)} = \exp
 $$= \exp\Bigl[(\beta_r \lambda_r - \beta_{r+1}\lambda_{r+1})\bigl(E_{\mathrm{ws}}(X_r) - E_{\mathrm{ws}}(X_{r+1})\bigr) + (\beta_r - \beta_{r+1})\bigl(E_{\mathrm{geom}}(X_r) - E_{\mathrm{geom}}(X_{r+1})\bigr)\Bigr],$$
 whose exponent is strictly antisymmetric under $X_r \leftrightarrow X_{r+1}$ (machine-verified in Lean 4.37.1, `pt_swap_log_weight_delta_exact` and `hremd_swap_log_weight_delta_exact`). Thus the Metropolis acceptance rule satisfies exact detailed balance with respect to $\Pi$. By Theorem 20 (Parts 1–3), each replica's strictly local `L2+L3+LS` + heat-bath sweep preserves connected components identically, satisfies exact single-replica Gibbs detailed balance at $(\beta_r, \lambda_r)$, and is irreducible and aperiodic on $\Omega_N$; alternating even/odd H-REMD swap sweeps with independent local sweeps therefore leaves $\Pi$ invariant and preserves irreducibility and aperiodicity on $\Omega_N^R$. $\square$
 
+### Proof of Part 4
+Writing $\sum_{uv \in E} S_u S_v = 2 E_{\mathrm{frust}}(G, S) - |E|$ and $\mu_r = (1 - \lambda_r)|J|$, the first two terms of $H_r(G, S)$ combine directly:
+$$\lambda_r |J|(2 E_{\mathrm{frust}} - |E|) - (1 - \lambda_r)|J|\,|E| = -|J|\,|E| + 2\lambda_r |J|\,E_{\mathrm{frust}}(G, S).$$
+Adding $\alpha\sum_v \binom{d_v}{2} + E_{\mathrm{geom}}(G)$ yields $H_r(G, S) = H_{\mathrm{base}}(G) + 2\lambda_r |J| E_{\mathrm{frust}}(G, S)$ with $H_{\mathrm{base}}$ independent of $\lambda_r$. For any pair of states $(X_r, X_{r+1})$ at common inverse temperature $\beta$, subtracting the swapped from unswapped joint energies cancels $H_{\mathrm{base}}(X_r) + H_{\mathrm{base}}(X_{r+1})$ identically:
+$$\beta\Bigl[\bigl(H_r(X_r) + H_{r+1}(X_{r+1})\bigr) - \bigl(H_r(X_{r+1}) + H_{r+1}(X_r)\bigr)\Bigr] = 2\beta |J|(\lambda_r - \lambda_{r+1})\bigl(E_{\mathrm{frust}}(X_r) - E_{\mathrm{frust}}(X_{r+1})\bigr),$$
+machine-verified in Lean 4.37.1 (`frust_hremd_decomposition_and_swap`). Because this exponent is strictly antisymmetric under $X_r \leftrightarrow X_{r+1}$, Metropolis acceptance $\min(1, e^{\Delta_{\mathrm{swap}}})$ satisfies exact pair-wise detailed balance for the joint Gibbs measure $\Pi_{\mathrm{frust}} \propto \prod_r \exp(-\beta H_r(X_r))$ on $\Omega_N^R$; whenever $E_{\mathrm{frust}}(X_r) = E_{\mathrm{frust}}(X_{r+1}) = 0$, $\Delta_{\mathrm{swap}} = 0$ and the swap accepts with probability $1$. $\square$
+
 ---
 
 ## 4. Machine Verification Summary (`Lean 4.37.1`)
 
-All algebraic and combinatorial steps of Parts 1–3 are formally verified in [`mathematics/lean/EmergenceProofs/MagnetizationEnergyGap.lean`](../lean/EmergenceProofs/MagnetizationEnergyGap.lean) and audited via `pytest -v tests/test_lean_proofs.py` (`lake build` + `CheckAxioms.lean`):
+All algebraic and combinatorial steps of Parts 1–4 are formally verified in [`mathematics/lean/EmergenceProofs/MagnetizationEnergyGap.lean`](../lean/EmergenceProofs/MagnetizationEnergyGap.lean) and audited via `pytest -v tests/test_lean_proofs.py` (`lake build` + `CheckAxioms.lean`):
 - `Emergence.MagnetizationEnergyGap.twoWedgeExcess_factored`
 - `Emergence.MagnetizationEnergyGap.vertex_wedge_excess_lower_bound`
 - `Emergence.MagnetizationEnergyGap.sum_wedge_excess_ge_delta_sumAbsDiff`
@@ -108,4 +116,4 @@ All algebraic and combinatorial steps of Parts 1–3 are formally verified in [`
 - `Emergence.MagnetizationEnergyGap.hremd_swap_log_weight_delta_exact`
 - `Emergence.MagnetizationEnergyGap.frust_hremd_decomposition_and_swap`
 
-Zero `sorry`, zero custom axioms (standard Lean core `propext` / `Quot.sound` only).
+Zero `sorry`, zero custom axioms (standard Lean core `propext`, `Classical.choice`, and `Quot.sound` only).
