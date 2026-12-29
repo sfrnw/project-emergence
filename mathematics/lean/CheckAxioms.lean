@@ -73,3 +73,10 @@ import EmergenceProofs
 #print axioms EmergenceProofs.GHremdCancellation.g_hremd_null_arm_zero_exponent
 #print axioms EmergenceProofs.GHremdCancellation.g_hremd_flat_torus_zero_exponent
 #print axioms EmergenceProofs.GHremdCancellation.g_hremd_downhill_well_promotion
+#print axioms EmergenceProofs.Q4PinchOffNoGo.pure_quadratic_convex_identity
+#print axioms EmergenceProofs.Q4PinchOffNoGo.pure_quadratic_no_go_either_saddle_or_q4
+#print axioms EmergenceProofs.Q4PinchOffNoGo.flat_vacuum_unique_minimizer
+#print axioms EmergenceProofs.Q4PinchOffNoGo.dimer_vs_saddle_gap
+#print axioms EmergenceProofs.Q4PinchOffNoGo.q4_vs_dimer_gap
+#print axioms EmergenceProofs.Q4PinchOffNoGo.dimer_beats_both_in_window
+#print axioms EmergenceProofs.Q4PinchOffNoGo.stabilized_witness_exact
