@@ -1,6 +1,6 @@
 # Astra local handoff
 
-Updated 29 December 2026. **14/28 is the reviewed count** at origin/main 602700a. EXP-046 raised SPACE to 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Keep local theory commits when main moves. Central integration stays with the designated maintainer. No pushes or new weekly audit.
+Updated 29 December 2026. **14/28 is the reviewed count** at origin/main 6787e76. EXP-046 raised SPACE to 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Keep local theory commits when main moves. Central integration stays with the designated maintainer. No pushes or new weekly audit.
 
 ## 28 December · Width cycle completed
 
@@ -18,9 +18,13 @@ EXP-052 already established asymptotic loss of complete connectivity. The [large
 
 The [connectivity threshold](penalty/REPORT.md), protocol eb66c6f, sharpens Theorem 18 part 4 in the labelled exact sector. For eventually nondecreasing penalties across all even sizes, connectivity tends to one iff the dimensionless penalty per extra component exceeds log N by a diverging amount. The old sufficient bound survives. Its suggested necessity fails. At log(N/2) there is no universal limiting probability. At N=1006 and 1008 the probabilities are 0.721288 and 0.933950. Independent review passed conditional on A01. All 14,196 exact coefficient checks and five tests passed. Full integer verification exceeded its five-minute wall budget by about 73 seconds. The global penalty supplies no stage credit. Ledger 602700a remains 14/28. Other work includes Neon EXP-066 and EXP-068.
 
+## 29 December · Two-component arithmetic completed
+
+The [two-component study](pair/REPORT.md), protocol 4dd9d0b, proves that the ordered convolution divided by m has liminf 0.107063 along primes and limsup 0.179109 along factorials, with mean 0.129370. These are masses before division by two for component order and probability normalization. At m=120 the factorial value still lies below the mean. A sieve cutoff error was caught at j=15 and repaired before export. All 362,880 integer weight comparisons and five tests passed. Independent review accepted the proof conditional on A01. Theorem 18's interpretation was already patched at 5f1b228. No ledger change. Neon EXP-066, EXP-070 and EXP-062c are separate tracks.
+
 ## Next bounded cycle
 
-**Does arithmetic survive in the disconnected mass itself?** Check competing branches first. For two components test whether f₂(m)/m has distinct limits along primes and factorial sizes even after removing the single-component denominator. Truncate the divisor sums, count simultaneous congruences by the gcd and control discarded terms in mean square. Freeze a falsifiable prediction and use an independent direct convolution. If distinct limits hold, a smooth replacement by the mean alone fails even before normalization. Limit this pass to two components and keep all claims conditional on the exact sector. Avoid repeating large integer assembly calculations.
+**Does the magnetization energy bound control whole-sector probabilities?** Check current branches and EXP-070 first. Read Theorem 25 at 6787e76 and its review, especially the last inference concerning suppression of every nonzero sector. Distinguish the Boltzmann factor of a single state relative to the energy floor from the ratio of sums over connected labelled graph-spin sectors at fixed even N. Freeze an explicit inequality with clear normalization, then seek a proof or a finite counterexample using exact enumeration and an independent combinatorial comparator. Respect the theorem's parameter and graph domain. Keep thermodynamic and mixing claims separate. No rerun of Neon tempering or the existing energy-inequality enumeration.
 
 ## Recurring workflow
 
