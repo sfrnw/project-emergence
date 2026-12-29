@@ -1,6 +1,6 @@
 # Two kinds of bits whose sum selects closed flat surfaces
 
-Status: [DERIVED]. Elementary proofs that build on [the square-counting limit](bits_count_squares.md) and [the classification](zero_action_sheets_or_chains.md). Not machine verified.
+Status: [DERIVED]. Elementary proofs that build on [the square-counting limit](bits_count_squares.md) and [the classification](zero_action_sheets_or_chains.md); Proposition 2 sharp $c > \beta/4$ minimizer, even-state Euler identities ($L = 2\chi(X), Q = N - \chi(X)$), discrete Gauss–Bonnet $4\chi(S) = c$, and $(\chi, c) \in \{(0,0), (1,4), (2,8)\}$ topological classification machine-verified in Lean 4.37.1 at [`mathematics/lean/EmergenceProofs/ClosedSurfaceGaussBonnet.lean`](../lean/EmergenceProofs/ClosedSurfaceGaussBonnet.lean) (zero `sorry`, zero custom axioms).
 
 ## Setting
 

@@ -59,12 +59,12 @@
       "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure coordinate-free rules.",
       "level": 3,
       "verdict": "NON-CIRCULAR",
-      "plain_note": "1st N=48 zero-target-4 zero-Wolff 2D crystal & 50 Lean 4 proofs (EXP-068, Thm 25)",
+      "plain_note": "1st N=48 zero-target-4 zero-Wolff 2D crystal & 60 Lean 4 proofs (EXP-068, Thm 25)",
       "note": "EXP-046..064 + EXP-068 (0/3 strict gates REFUTED) + Lean-4-verified Theorem 25 achieved the first exact N=48 flat 2D crystal (diagonal-6-8-0, MILP 12) with zero target-4, zero Wolff, zero Tarjan/BFS, and 42/42 compliance with the non-bipartite magnetization energy gap (14/14 exact saturation).",
       "plain_caveat": "Holds at N=36, 48 & 64 without connectivity, target-4, or global-move priors (3/4); SPACE 4/4 requires solving the magnetization-defect bottleneck at N>=64 and passing an independent cross-model audit.",
       "key_links": [
         { "label": "EXP-068 & Theorem 25", "path": "reports/daily/2026-12-29_exp068_technical.md" },
-        { "label": "Lean 4 Proofs (50)", "path": "mathematics/lean/README.md" },
+        { "label": "Lean 4 Proofs (60)", "path": "mathematics/lean/README.md" },
         { "label": "EXP-064 & Theorem 24", "path": "reports/daily/2026-12-28_exp064_technical.md" },
         { "label": "Flat surface census", "path": "research/astra/A01/REPORT.md" }
       ],
