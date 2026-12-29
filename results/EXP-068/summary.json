@@ -1,0 +1,80 @@
+{
+  "experiment": "EXP-068",
+  "seed_stream": [
+    68068,
+    139
+  ],
+  "n_runs": 42,
+  "n_workers": 4,
+  "wall_time_s": 1776.6630422000308,
+  "hremd_lams": [
+    1.0,
+    0.35,
+    0.14,
+    0.065,
+    0.036,
+    0.024,
+    0.017,
+    0.012
+  ],
+  "hremd_T": 0.65,
+  "hremd_rounds": 65,
+  "gates": {
+    "H097a": {
+      "pass": false,
+      "all_connected_42_42": true,
+      "all_mag_gap_bounds_ok_42_42": true,
+      "pooled_m0_of_16": 10,
+      "pooled_bip_frust0_of_16": 16,
+      "mean_pair_swap_rates": [
+        0.4242,
+        0.4629,
+        0.2292,
+        0.1719,
+        0.1799,
+        0.2422,
+        0.2765
+      ],
+      "all_pairs_gt_002": true,
+      "n36_non_thin_crystals": 3,
+      "n36_mean_frac_d4": 0.9,
+      "n48_non_thin_crystals": 1,
+      "n48_mean_frac_d4": 0.9444444444444445,
+      "n48_mean_rms_kappa": 0.06900665838383564,
+      "n48_mean_d_s_loc_15": 1.6864191032368574,
+      "n48_mean_reeb_1width": 6.0,
+      "n48_milp_opt_ge_10": 4
+    },
+    "H097b": {
+      "pass": false,
+      "hremd_m0_of_16": 10,
+      "sref_m0_of_16": 8,
+      "m0_wins": 5,
+      "m0_losses": 3,
+      "m0_sign_p": 0.36328125,
+      "d4_wins": 5,
+      "d4_losses": 5,
+      "d4_sign_p": 0.623046875,
+      "hremd_n36_d4": 0.9,
+      "sref_n36_d4": 0.888888888888889,
+      "hremd_n48_d4": 0.9444444444444445,
+      "sref_n48_d4": 0.8888888888888888,
+      "hremd_n36_cryst": 3,
+      "sref_n36_cryst": 5,
+      "hremd_pooled_cryst": 4,
+      "sref_pooled_cryst": 5
+    },
+    "H097c": {
+      "pass": false,
+      "ctrl_crystals_of_10": 0,
+      "ctrl_bipartite_of_10": 0,
+      "paired10_bip_wins": 10,
+      "paired10_bip_p": 0.0009765625,
+      "paired10_rms_wins": 8,
+      "paired10_rms_losses": 2,
+      "paired10_rms_p": 0.0546875,
+      "hremd_paired10_mean_rms": 0.058297017638928604,
+      "ctrl_paired10_mean_rms": 0.09333080017670917
+    }
+  }
+}

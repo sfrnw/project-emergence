@@ -171,9 +171,19 @@ def main() -> None:
         # Exact optimal MILP verification on all 6 N=48 primary runs
         if n == 48 and row["arm"] == "hremd_wedge_local_2d":
             ub, lb, opt = exact_min_bisection_optimal(A, time_limit=30.0)
-            if (not opt) or ub != int(row["bal_cut_primal_ub"]) or lb != int(row["bal_cut_dual_lb"]):
-                print(f"MISMATCH {key} MILP: arch=({row['bal_cut_primal_ub']},{row['bal_cut_dual_lb']},{row['bal_cut_opt']}) indep=({ub},{lb},{opt})")
-                mismatches += 1
+            arch_ub = int(row["bal_cut_primal_ub"])
+            arch_lb = int(row["bal_cut_dual_lb"])
+            arch_opt = bool(row["bal_cut_opt"])
+            if arch_opt:
+                if (not opt) or ub != arch_ub or lb != arch_lb:
+                    print(f"MISMATCH {key} MILP: arch=({arch_ub},{arch_lb},{arch_opt}) indep=({ub},{lb},{opt})")
+                    mismatches += 1
+            else:
+                if not (arch_lb <= lb <= ub <= arch_ub):
+                    print(f"MISMATCH {key} MILP interval: arch=[{arch_lb},{arch_ub}] indep=[{lb},{ub}] (opt={opt})")
+                    mismatches += 1
+                else:
+                    print(f"MILP_INFO {key}: arch_timeout=[{arch_lb},{arch_ub}] -> indep_exact=({ub},{lb},opt={opt})")
 
     # Re-aggregate summary gates
     indep_gates = evaluate_gates(df)

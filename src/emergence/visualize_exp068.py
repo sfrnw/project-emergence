@@ -147,8 +147,8 @@ def main() -> None:
     )
 
     fig.suptitle(
-        "EXP-068: Strictly Local Frustration-H-REMD Breaks the Magnetization-Defect Bottleneck",
-        fontsize=13.2, fontweight="bold", y=0.98, color=INK,
+        "EXP-068: Frustration-H-REMD vs Single-Replica Strictly Local Crystallization (0/3 Gates; 1st N=48 Crystal)",
+        fontsize=12.4, fontweight="bold", y=0.98, color=INK,
     )
     fig.tight_layout(rect=[0.0, 0.0, 1.0, 0.955])
     out_png = ROOT / "assets" / "exp068-hremd-wedge-local.png"
