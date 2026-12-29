@@ -12,3 +12,5 @@ import EmergenceProofs.ContinuousPlaquetteLocality
 import EmergenceProofs.PureEdgeNoGo
 import EmergenceProofs.ClosedSurfaceGaussBonnet
 import EmergenceProofs.GHremdCancellation
+import EmergenceProofs.Q4PinchOffDefs
+import EmergenceProofs.Q4PinchOffNoGo
