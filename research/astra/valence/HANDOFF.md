@@ -1,6 +1,6 @@
 # Astra local handoff
 
-Updated 29 December 2026. **14/28 is the reviewed count** at origin/main 6787e76. EXP-046 raised SPACE to 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Keep local theory commits when main moves. Central integration stays with the designated maintainer. No pushes or new weekly audit.
+Updated 29 December 2026. **15/28 is the reviewed count** at origin/main 7d4a951. EXP-066b raised LOCALITY to 3/4. EXP-070 at 6951b8a held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Keep local theory commits when main moves. Central integration stays with the designated maintainer. No pushes or new weekly audit.
 
 ## 28 December · Width cycle completed
 
@@ -22,9 +22,13 @@ The [connectivity threshold](penalty/REPORT.md), protocol eb66c6f, sharpens Theo
 
 The [two-component study](pair/REPORT.md), protocol 4dd9d0b, proves that the ordered convolution divided by m has liminf 0.107063 along primes and limsup 0.179109 along factorials, with mean 0.129370. These are masses before division by two for component order and probability normalization. At m=120 the factorial value still lies below the mean. A sieve cutoff error was caught at j=15 and repaired before export. All 362,880 integer weight comparisons and five tests passed. Independent review accepted the proof conditional on A01. Theorem 18's interpretation was already patched at 5f1b228. No ledger change. Neon EXP-066, EXP-070 and EXP-062c are separate tracks.
 
+## 29 December · Signed magnetic sectors completed
+
+The [sector calculation](sectors/REPORT.md), protocol 8b99f11, refutes a unit-prefactor reading of the final suppression sentence of Theorem 25 part 3 item 3. At unit wedge cost, coupling magnitude seven and zero geometric penalties, every even N from ten admits a finite-temperature violation for both the signed +2 sector odds against zero and the absolute probability. At N=18 the exact low-temperature multiplier is about 10,596. N=8 reverses the inequality at the tested temperature. The energy theorem and swap identities stand. Independent skeptical review and all four tests passed. No statement about working simulation temperatures, mixing or stage promotion. Preserve the diverged commits.
+
 ## Next bounded cycle
 
-**Does the magnetization energy bound control whole-sector probabilities?** Check current branches and EXP-070 first. Read Theorem 25 at 6787e76 and its review, especially the last inference concerning suppression of every nonzero sector. Distinguish the Boltzmann factor of a single state relative to the energy floor from the ratio of sums over connected labelled graph-spin sectors at fixed even N. Freeze an explicit inequality with clear normalization, then seek a proof or a finite counterexample using exact enumeration and an independent combinatorial comparator. Respect the theorem's parameter and graph domain. Keep thermodynamic and mixing claims separate. No rerun of Neon tempering or the existing energy-inequality enumeration.
+**What is the least energy needed at a single spin transition between M=+2 and M=0?** Check other branches for overlap first, especially Theorems 24 and 25 and any successor to EXP-070. Freeze a minimax question over a common connected simple labelled graph and both endpoint spin assignments differing at one vertex. Start at unit wedge cost, coupling magnitude seven and zero geometric terms. Allow all endpoint degrees and pre-existing frustrations. Seek a size-independent lower bound with a matching connected witness and an independent small-size comparator. Distinguish the maximum endpoint excess above the reference floor from the flip energy change at degree four, a path from equilibrium, or a mixing-time bound. Avoid rerunning Neon dynamics.
 
 ## Recurring workflow
 
