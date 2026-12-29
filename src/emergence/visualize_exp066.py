@@ -106,9 +106,9 @@ def main() -> None:
     ax.set_xticklabels(["P1 A1\nN=48", "Bip Shuf\n(A1)", "P2 Local A\nN=48", "Bip Shuf\n(A)", "Gen Shuf\n(A)"], fontsize=8.0)
     ymax_b = max(23.0, max(float(np.max(s)) for s in series_b) + 3.5)
     ax.set_ylim(0, ymax_b)
-    ax.set_ylabel("Exact Certified Min-Bisection Width (HiGHS)")
+    ax.set_ylabel("Symmetric 40s HiGHS MILP Min-Bisection UB")
     opt_lbl = f"{opt_cnt}/48 opt=True"
-    ax.set_title(f"B. Symmetric Exact MILP at N=48 ({opt_lbl}, p_bip={pt['N48_p2_milp_bip_p']:.3f})", fontweight="bold", loc="left", fontsize=9.8)
+    ax.set_title(f"B. Symmetric 40s HiGHS MILP at N=48 ({opt_lbl}, p_bip={pt['N48_p2_milp_bip_p']:.3f})", fontweight="bold", loc="left", fontsize=9.8)
     ax.grid(axis="y", alpha=0.22)
     ax.legend(frameon=False, fontsize=7.6, loc="upper left")
 

@@ -30,7 +30,7 @@ from scipy.stats import binomtest
 
 ROOT = Path(__file__).resolve().parents[2]
 RES_DIR = ROOT / "results" / "EXP-066"
-MILP_TL = 40.0
+MILP_TL = 120.0
 
 
 def indep_orc_lp(G: nx.Graph, u: int, v: int, dist: dict[int, dict[int, int]]) -> float:
@@ -172,13 +172,15 @@ def check_bit_exact_replays(npz: np.lib.npyio.NpzFile) -> int:
 
 def main() -> None:
     t0 = time.perf_counter()
-    df = pd.read_csv(RES_DIR / "runs.csv", keep_default_na=False)
+    df = pd.read_csv(RES_DIR / "runs.csv")
     summary = json.loads((RES_DIR / "summary.json").read_text(encoding="utf-8"))
     npz = np.load(RES_DIR / "final_graphs.npz")
 
     mismatches = 0
     max_diff = 0.0
     n_milp_checked = 0
+    n_milp_opt = 0
+    exact_milp_rows: list[dict] = []
 
     for _, row in df.iterrows():
         arm = str(row["arm"])
@@ -256,7 +258,8 @@ def main() -> None:
                 mismatches += 1
                 print(f"FLOAT MISMATCH {k}: {a} vs {b} (d={d})")
 
-        # Independently re-solve ALL 48 N=48 symmetric MILPs for af_plaq_local
+        # Independently re-solve ALL 48 N=48 MILPs to certified optimality (tl=120s):
+        # exact equality required whenever archived opt==True; valid bracket [lb, ub] when archived timed out
         if arm == "af_plaq_local" and n == 48:
             c1, lb1, o1 = indep_milp_min_bisection(A1)
             c1b, _, o1b = indep_milp_min_bisection(npz[f"MILP_{k}_sh1_bip_0"])
@@ -265,23 +268,43 @@ def main() -> None:
             c2b1, _, o2b1 = indep_milp_min_bisection(npz[f"MILP_{k}_sh2_bip_1"])
             c2g, _, o2g = indep_milp_min_bisection(npz[f"MILP_{k}_sh2_gen_0"])
             n_milp_checked += 6
-            for a, b in [
-                (c1, int(row["p1_bal_cut"])),
-                (int(o1), int(bool(row["p1_bal_cut_opt"]))),
-                (int(c1b), int(round(float(row["p1_bal_cut_bip_shuf"])))),
-                (int(o1b), int(bool(row["p1_bal_cut_bip_shuf_opt"]))),
-                (c2, int(row["bal_cut"])),
-                (int(o2), int(bool(row["bal_cut_opt"]))),
-                (int(o2b0 and o2b1), int(bool(row["bal_cut_bip_shuf_opt"]))),
-                (int(c2g), int(round(float(row["bal_cut_gen_shuf"])))),
-                (int(o2g), int(bool(row["bal_cut_gen_shuf_opt"]))),
-            ]:
-                if a != b:
+            n_milp_opt += int(o1) + int(o1b) + int(o2) + int(o2b0) + int(o2b1) + int(o2g)
+            exact_milp_rows.append({
+                "seed": seed, "c1": c1, "c1b": c1b, "c2": c2,
+                "c2b": 0.5 * (c2b0 + c2b1), "c2g": c2g,
+            })
+
+            def _check_single(exact_v: int, exact_o: bool, arch_ub: int, arch_lb: int | None, arch_o: bool, lbl: str) -> None:
+                nonlocal mismatches
+                if not exact_o:
                     mismatches += 1
-                    print(f"MILP MISMATCH {k}: {a} vs {b}")
-            if abs(0.5 * (c2b0 + c2b1) - float(row["bal_cut_bip_shuf"])) > 1e-9:
+                    print(f"MILP NOT OPT {k} {lbl}: exact_o=False")
+                elif arch_o:
+                    if exact_v != arch_ub:
+                        mismatches += 1
+                        print(f"MILP EXACT MISMATCH {k} {lbl}: {exact_v} vs {arch_ub}")
+                else:
+                    if exact_v > arch_ub or (arch_lb is not None and exact_v < arch_lb):
+                        mismatches += 1
+                        print(f"MILP BRACKET MISMATCH {k} {lbl}: exact={exact_v} not in [{arch_lb}, {arch_ub}]")
+
+            _check_single(c1, o1, int(row["p1_bal_cut"]), int(row["p1_bal_cut_lb"]), bool(row["p1_bal_cut_opt"]), "A1")
+            _check_single(c1b, o1b, int(round(float(row["p1_bal_cut_bip_shuf"]))), None, bool(row["p1_bal_cut_bip_shuf_opt"]), "sh1_bip")
+            _check_single(c2, o2, int(row["bal_cut"]), int(row["bal_cut_lb"]), bool(row["bal_cut_opt"]), "A")
+            _check_single(c2g, o2g, int(round(float(row["bal_cut_gen_shuf"]))), None, bool(row["bal_cut_gen_shuf_opt"]), "sh2_gen")
+            arch_bip_m = float(row["bal_cut_bip_shuf"])
+            ex_bip_m = 0.5 * (c2b0 + c2b1)
+            if not (o2b0 and o2b1):
                 mismatches += 1
-                print(f"MILP BIP MEAN MISMATCH {k}")
+                print(f"MILP NOT OPT {k} sh2_bip")
+            elif bool(row["bal_cut_bip_shuf_opt"]):
+                if abs(ex_bip_m - arch_bip_m) > 1e-9:
+                    mismatches += 1
+                    print(f"MILP BIP EXACT MISMATCH {k}: {ex_bip_m} vs {arch_bip_m}")
+            else:
+                if ex_bip_m > arch_bip_m + 1e-9:
+                    mismatches += 1
+                    print(f"MILP BIP BRACKET MISMATCH {k}: exact={ex_bip_m} > arch_ub={arch_bip_m}")
 
     # Independently recompute H096a/b/c gate booleans from df
     p48 = df[(df["arm"] == "af_plaq_local") & (df["n"] == 48)].sort_values("seed")
@@ -351,8 +374,12 @@ def main() -> None:
         mismatches += 1
 
     dt = time.perf_counter() - t0
+    ex_p1_w = sum(r["c1"] < r["c1b"] for r in exact_milp_rows)
+    ex_p2_bw = sum(r["c2"] < r["c2b"] for r in exact_milp_rows)
+    ex_p2_gw = sum(r["c2"] < r["c2g"] for r in exact_milp_rows)
     print(
-        f"EXP-066 FULL {len(df)}/48 standalone HiGHS LP + {n_milp_checked}/48 symmetric MILP + Reeb + W0/ret + {replays_ok}/2 bit-exact replays ({dt:.1f}s): "
+        f"EXP-066 FULL {len(df)}/48 standalone HiGHS LP + {n_milp_opt}/{n_milp_checked} certified-opt MILP "
+        f"(exact wins: A1={ex_p1_w}/8, A_bip={ex_p2_bw}/8, A_gen={ex_p2_gw}/8) + Reeb + W0/ret + {replays_ok}/2 bit-exact replays ({dt:.1f}s): "
         f"max_diff={max_diff:.3e} | replays={replays_ok}/2 | gates_indep={(g_a, g_b, g_c)} | mismatches={mismatches}",
         flush=True,
     )
