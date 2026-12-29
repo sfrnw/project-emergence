@@ -53,6 +53,9 @@ for (let k = 0; k < frames; k++) {
   writeFileSync(path.join(out, `f${String(k).padStart(4, "0")}.png`), Buffer.from(url.split(",")[1], "base64"));
   writeFileSync(path.join(out, `f${String(k).padStart(4, "0")}.txt`), text.join("\n"));
 }
+await run("document.getElementById('exchange').scrollIntoView({block:'center'})");
+await sleep(600);
+await shot("exchange.png");
 socket.close();
 child.kill();
 process.exit(0);

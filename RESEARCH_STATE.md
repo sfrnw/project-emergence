@@ -1,6 +1,8 @@
-# Research state through Session 70 (EXP-066b 3/3 PASS Promotes Stage 3 LOCALITY 2/4 -> 3/4, Ledger 15/28; 100 Suites, 26 Certified Theorems & 60 Lean 4 Proofs)
+# Project Emergence after the joint-scaling experiment
 
-29 December 2026 | 100 suites | 431 tests | 77 independent reviews | 60 Lean 4 kernel-verified theorems | [Dashboard](https://sfrnw.github.io/project-emergence/)
+29 December 2026 · 101 suites · 26 certified theorems · 67 Lean statements · 78 reviews · [Local dashboard](docs/index.html#exchange)
+
+[Replica exchange](reports/daily/2026-12-29_exp070_summary.md) produced the same number of flat crystals as ordinary cooling. One of three criteria passed. SPACE remains at 3/4 and the total at 15/28. [Paper XII](mathematics/papers/paper_12_replica_exchange.pdf) proves a conditional bias and gives a counterexample to unconditional balance. The original proposal remains outside the certified count.
 
 The [Week 1 referee report](reports/negative_results/cross_model_audit_astra_week1.md) and [Cross-Model Audit #2 (EXP-020..038 & pre-data EXP-040)](reports/negative_results/cross_model_audit_astra_exp020_038.md) govern all credited claims. Credited checks by stage stand at Metric 3, **Space 3**, **Locality 3**, Time 2, Objects 2, Scale 2, Reality 0 (**`15/28`**; **`26`** formally certified `[DERIVED]` theorems, **`60`** core algebraic/combinatorial/dynamical proofs **`[FORMALLY VERIFIED]`** in **Lean 4.37.1** across `12` modules with zero `sorry` and zero custom axioms in [`mathematics/lean/`](mathematics/lean/README.md), including newly verified `PureEdgeNoGo.lean` and `ClosedSurfaceGaussBonnet.lean`).
 

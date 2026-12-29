@@ -93,6 +93,16 @@ for (const slug of ["torus_compact", "klein_bottle", "torus_std", "control_nospi
     assert.doesNotMatch(document.getElementById(id).textContent || "", /NaN|undefined/);
   }
 }
+const exchange = vm.runInContext("DATA.exchange", context);
+assert.equal(exchange.length, 46);
+for (const [i, run] of exchange.entries()) {
+  document.getElementById("exchangeRun").value = String(i);
+  const drawn = context.renderExchange();
+  assert.equal(drawn.points, Number(run.label.match(/(\d+) dots/)[1]));
+  assert.equal(drawn.links, run.e.length);
+  assert.ok(run.p.every(p => p.length === 3 && p.every(Number.isFinite)));
+  assert.doesNotMatch(document.getElementById("exchangeStats").textContent, /NaN|undefined/);
+}
 // Run the animation clock by hand. Shapes must turn and the film must advance, and Pause must hold the film.
 {
   let tick = null, now = 0;
@@ -113,7 +123,7 @@ for (const slug of ["torus_compact", "klein_bottle", "torus_std", "control_nospi
   const play = seconds => { for (let k = 0; k < seconds * 60; k++) tick(now += 1000 / 60); };
   play(5);
   assert.ok(film.at > 2, "The film stands still");
-  for (const id of ["closeLinks", "crystalLinks", "capLinks", "curvLinks"]) assert.ok(stage.turn[id] > .5, id + " does not turn");
+  for (const id of ["closeLinks", "crystalLinks", "exchangeLinks", "capLinks", "curvLinks"]) assert.ok(stage.turn[id] > .5, id + " does not turn");
   film.play = false;
   const at = film.at;
   play(2);

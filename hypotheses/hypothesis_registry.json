@@ -2703,6 +2703,30 @@
       ]
     },
     {
+      "id": "H099a",
+      "title": "Joint scaling falls short of the balance and flatness thresholds. Only 12 of 16 core runs balanced and three of ten 36-vertex runs crystallized.",
+      "experiment": "EXP-070",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": ["RQ02", "RQ03", "RQ05", "RQ15"]
+    },
+    {
+      "id": "H099b",
+      "title": "Exchange did not demonstrate superiority over single-copy cooling. Balance reached 12/16 versus 7/16 (paired p = 0.0625), with three crystals in each arm.",
+      "experiment": "EXP-070",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": ["RQ02", "RQ03", "RQ05", "RQ15"]
+    },
+    {
+      "id": "H099c",
+      "title": "With spins, exchange produced bipartite graphs in all ten matched pairs versus none without spins and lowered RMS curvature in nine pairs.",
+      "experiment": "EXP-070",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": ["RQ02", "RQ03", "RQ05", "RQ15"]
+    },
+    {
       "id": "H100a",
       "title": "Interior-band continuous plaquette Phase 1 (J1=-108 strictly inside (6*alpha1, 8*alpha1), zero MCMC) collapses 16/16 dense W0~U(0.4,0.6) starts to binary |M|=0 bipartite graphs with growing spatial locality (dist_ratio_bip 1.0981->1.1311, 16/16 wins) and 16/16 opt=True MILP wins (8W/0L, 12.88 vs 16.00, p=0.00391). OBSERVED (7/7 sub-checks PASS, zero threshold relaxation).",
       "experiment": "EXP-066b",

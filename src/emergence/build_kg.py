@@ -1558,4 +1558,18 @@ if __name__ == "__main__":
             "date": TODAY,
             "epistemic_status": "OBSERVED",
         })
+    s1_nodes.append({
+        "id": "exp:EXP-070", "type": "Experiment",
+        "label": "EXP-070 joint spin and wedge scaling in replica exchange",
+        "epistemic_status": "OBSERVED",
+    })
+    for h in registry["hypotheses"]:
+        if h["experiment"] == "EXP-070":
+            s1_edges.append({
+                "source": "exp:EXP-070", "target": "hyp:" + h["id"],
+                "type": "Supports" if h["status"] == "supported" else "Contradicts",
+                "evidence": h["title"], "confidence": 1.0,
+                "source_ref": "results/EXP-070/summary.json",
+                "date": "2026-12-29", "epistemic_status": "OBSERVED",
+            })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

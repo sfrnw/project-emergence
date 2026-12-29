@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-29T09:47:18.345488+00:00",
-  "node_count": 445,
-  "edge_count": 286,
+  "generated_utc": "2026-12-29T11:22:23.303441+00:00",
+  "node_count": 449,
+  "edge_count": 289,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2279,6 +2279,24 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H099a",
+      "type": "Hypothesis",
+      "label": "H099a: Joint scaling falls short of the balance and flatness thresholds. Only 12 of 16 core runs balanced and three of ten 36-vertex runs crystallized.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H099b",
+      "type": "Hypothesis",
+      "label": "H099b: Exchange did not demonstrate superiority over single-copy cooling. Balance reached 12/16 versus 7/16 (paired p = 0.0625), with three crystals in each arm.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H099c",
+      "type": "Hypothesis",
+      "label": "H099c: With spins, exchange produced bipartite graphs in all ten matched pairs versus none without spins and lowered RMS curvature in nine pairs.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "hyp:H100a",
       "type": "Hypothesis",
       "label": "H100a: Interior-band continuous plaquette Phase 1 (J1=-108 strictly inside (6*alpha1, 8*alpha1), zero MCMC) collapses 16/16 dense W0~U(0.4,0.6) starts to binary |M|=0 bipartite graphs with growing spatial locality (dist_ratio_bip 1.0981->1.1311, 16/16 wins) and 16/16 opt=True MILP wins (8W/0L, 12.88 vs 16.00, p=0.00391). OBSERVED (7/7 sub-checks PASS, zero threshold relaxation).",
@@ -2852,6 +2870,12 @@
       "id": "exp:EXP-066b",
       "type": "Experiment",
       "label": "EXP-066b: Interior-Band Continuous Plaquette Self-Wiring & Strictly-Local 2D Emergence (3/3 PASS 22/22 checks, 48/48 opt=True MILP, 56.8%/52.8% edge retention; promotes LOCALITY 2/4 -> 3/4, Ledger 15/28)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-070",
+      "type": "Experiment",
+      "label": "EXP-070 joint spin and wedge scaling in replica exchange",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -5725,6 +5749,36 @@
       "evidence": "exp:EXP-066b pre-registered gate H100c: OBSERVED (zero threshold relaxation; Role 6 audited).",
       "confidence": 1.0,
       "source_ref": "results/EXP-066b/summary.json",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-070",
+      "target": "hyp:H099a",
+      "type": "Contradicts",
+      "evidence": "Joint scaling falls short of the balance and flatness thresholds. Only 12 of 16 core runs balanced and three of ten 36-vertex runs crystallized.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-070/summary.json",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-070",
+      "target": "hyp:H099b",
+      "type": "Contradicts",
+      "evidence": "Exchange did not demonstrate superiority over single-copy cooling. Balance reached 12/16 versus 7/16 (paired p = 0.0625), with three crystals in each arm.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-070/summary.json",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-070",
+      "target": "hyp:H099c",
+      "type": "Supports",
+      "evidence": "With spins, exchange produced bipartite graphs in all ten matched pairs versus none without spins and lowered RMS curvature in nine pairs.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-070/summary.json",
       "date": "2026-12-29",
       "epistemic_status": "OBSERVED"
     }

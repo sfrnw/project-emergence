@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 70,
-    "experiments": 100,
-    "tests_passed": 431,
+    "sessions": 71,
+    "experiments": 101,
+    "tests_passed": 339,
     "verified_papers": 46,
     "refuted_hypotheses": 100,
     "proved_theorems": 26,
-    "role6_audits": 77,
-    "kg_nodes": 445
+    "role6_audits": 78,
+    "kg_nodes": 449
   },
   "checks": [
     {
@@ -59,16 +59,18 @@
       "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure coordinate-free rules.",
       "level": 3,
       "verdict": "NON-CIRCULAR",
-      "plain_note": "1st N=48 zero-target-4 zero-Wolff 2D crystal & 60 Lean 4 proofs (EXP-068, Thm 25)",
-      "note": "EXP-046..064 + EXP-068 (0/3 strict gates REFUTED) + Lean-4-verified Theorem 25 achieved the first exact N=48 flat 2D crystal (diagonal-6-8-0, MILP 12) with zero target-4, zero Wolff, zero Tarjan/BFS, and 42/42 compliance with the non-bipartite magnetization energy gap (14/14 exact saturation).",
-      "plain_caveat": "Holds at N=36, 48 & 64 without connectivity, target-4, or global-move priors (3/4); SPACE 4/4 requires solving the magnetization-defect bottleneck at N>=64 and passing an independent cross-model audit.",
+      "plain_note": "Both cooling methods made 3 flat crystals in 16 paired runs.",
+      "note": "Exchange gave balanced spins in 12 of 16 starts versus 7 for single-copy cooling. Both produced three flat crystals. The paired difference in balance missed the pre-registered threshold (p = 0.0625).",
+      "plain_caveat": "At 64 dots, one of four graphs still had a link between like spins. None formed a flat crystal.",
       "key_links": [
+        { "label": "Replica exchange", "path": "reports/daily/2026-12-29_exp070_summary.md" },
+        { "label": "Independent review", "path": "reports/negative_results/adversarial_review_exp070.md" },
         { "label": "EXP-068 & Theorem 25", "path": "reports/daily/2026-12-29_exp068_technical.md" },
-        { "label": "Lean 4 Proofs (60)", "path": "mathematics/lean/README.md" },
+        { "label": "Lean 4 Proofs (67)", "path": "mathematics/lean/README.md" },
         { "label": "EXP-064 & Theorem 24", "path": "reports/daily/2026-12-28_exp064_technical.md" },
         { "label": "Flat surface census", "path": "research/astra/A01/REPORT.md" }
       ],
-      "status": "EXP-046 (SPACE 2/4 -> 3/4) through EXP-064 removed connectivity, target-4, and global-move priors. EXP-068 (H097a/b/c strict REFUTED; 42/42 verified max_raw_diff=7.77e-16, 2/2 bit-exact replays) + certified Theorem #25 (7 new Lean 4.37.1 proofs in MagnetizationEnergyGap.lean; 31 total verified core proofs) proved the universal non-bipartite magnetization energy gap across all finite graphs (32,768 N=5 states 0 violations, sharp min_slack=0.0) and achieved the first exact zero-target-4 zero-Wolff zero-Tarjan N=48 flat 2D crystal (diagonal-6-8-0, 6/6 standalone exact MILP 12..13) plus 5/10 N=36 single-replica crystals under p3=0.025 waves, while refuting constant-T Frustration-H-REMD M=0 pumping superiority (10/16 vs 8/16, p=0.363). SPACE stays 3/4 (14/28)."
+      "status": "Earlier runs produced a flat crystal with 48 vertices. Joint spin and wedge scaling in EXP-070 gave three flat crystals in 16 paired runs, the same count as ordinary cooling. The spinless comparison passed. SPACE stays at 3/4."
     },
     {
       "name": "LOCALITY",

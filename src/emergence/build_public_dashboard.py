@@ -197,6 +197,29 @@ def crystal_panel():
     return out
 
 
+def exchange_panel():
+    """Draw each measured terminal graph in its own intrinsic distance layout."""
+    import networkx as nx
+    import numpy as np
+    from emergence.layout3d import packed, positions
+
+    labels = {"lambda_hremd_local_2d": "Exchange", "single_replica_local_ref": "Single",
+              "lambda_hremd_spinless_ctrl": "No spins"}
+    root = ROOT / "results/EXP-070"
+    items = []
+    with np.load(root / "final_graphs.npz") as archive, (root / "runs.csv").open(encoding="utf-8") as file:
+        for row in csv.DictReader(file):
+            arm, n, seed = row["arm"], int(row["n"]), int(row["seed"])
+            key = f"{arm}_N{n}_s{seed}"
+            g = nx.from_numpy_array(archive["A_" + key])
+            spins = [] if arm == "lambda_hremd_spinless_ctrl" else archive["S_" + key][0].tolist()
+            items.append(dict(label=f"{labels[arm]} · {n} dots · seed {seed}",
+                              p=packed(positions(g)), e=list(g.edges), s=spins,
+                              shape=row["a01_key"], rms=round(float(row["rms_kappa"]), 4),
+                              d4=sum(deg == 4 for _, deg in g.degree())))
+    return items
+
+
 def build_dashboard() -> Path:
     progress = _load("assets/progress.json")
     hyps = _load("hypotheses/hypothesis_registry.json").get("hypotheses", [])
@@ -249,6 +272,7 @@ def build_dashboard() -> Path:
     payload = {
         "progress": progress,
         "crystals": crystal_panel(),
+        "exchange": exchange_panel(),
         "massCurve": mass_curve(),
         "backbones": backbone_panel(),
         "capacity": capacity_panel(),
@@ -267,6 +291,8 @@ def build_dashboard() -> Path:
         "exp009c": s9c.get("table", []),
     }
     payload_json = json.dumps(payload, ensure_ascii=False, allow_nan=False).replace("</", "<\\/")
+    exchange_options = "".join(f'<option value="{i}">{escape(item["label"])}</option>'
+                               for i, item in enumerate(payload["exchange"]))
     stages = progress["stages"]
     stats = progress["stats"]
     count = f"{sum(s['level'] for s in stages)}/{4 * len(stages)}"
@@ -861,6 +887,32 @@ def build_dashboard() -> Path:
       </div>
     </div>
     <div class="fig-cap"><b>Fig. 2.</b> Exact archived graphs from EXP-040 verified to machine precision against exact integer HiGHS linear-programming Ollivier–Ricci curvature.</div>
+  </section>
+
+  <section class="figure" id="exchange">
+    <div class="fig-kicker">Figure 2b · Exchanging graphs between copies</div>
+    <h3 style="margin-top:0">Equal numbers of red and blue dots can still leave a curved surface</h3>
+    <p class="sec-lead">We let copies of the same network trade states as they cooled. At 36 dots,
+      8 of 10 runs ended with equal spin counts. Only 3 produced a flat crystal.
+      Compare seeds 0 and 1, then switch to a single copy with the same starting graph.</p>
+    <div class="controls"><label>Final graph
+      <select id="exchangeRun" onchange="renderExchange()">{exchange_options}</select>
+    </label></div>
+    <div class="fig-stage">
+      <canvas class="fig-canvas" width="880" height="700" style="width:min(100%,450px)"
+        id="exchangeLinks" role="img" aria-label="Rotating final network from the selected run"></canvas>
+      <div class="fig-aside">
+        <h3 id="exchangeShape"></h3>
+        <p id="exchangeStats"></p>
+        <p>Blue and red mark opposite spins. Gold dots have no spin. The drawing places close neighbors near
+        one another using graph distances. Drag to turn it. Flatness is measured on links, independently of this view.</p>
+        <div class="source-links">
+          <a id="exchangeSpec" href="{GH}/blob/main/experiments/EXP-070/SPECIFICATION.md">Test criteria ↗</a>
+          <a id="exchangeRows" href="{GH}/blob/main/results/EXP-070/runs.csv">All 46 runs ↗</a>
+          <a id="exchangePaper" href="{GH}/blob/main/mathematics/papers/paper_12_replica_exchange.pdf">Paper XII ↗</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- § 2 · 7-CHAPTER SCOREBOARD -->
@@ -1490,7 +1542,7 @@ function drawNet(id, points, links, nodeColors) {{
 }}
 
 function startStage() {{
-  const ids = ['closeLinks', 'crystalLinks', 'capLinks', 'curvLinks'];
+  const ids = ['closeLinks', 'crystalLinks', 'exchangeLinks', 'capLinks', 'curvLinks'];
   if (!window.requestAnimationFrame) return;
   for (const id of ids) {{
     const el = document.getElementById(id);
@@ -1568,6 +1620,19 @@ function renderCrystal() {{
   el('crystalStats').textContent = `${{item.n}} dots · ${{item.flat_pct}}% flat links · min cut ${{item.bal_cut}} · avg distance ${{item.mean_dist}} steps${{item.perfect ? ' · 0 defects' : ' · defects remain'}}`;
   el('crystalCaption').textContent = item.caption;
   return drawn;
+}}
+
+function renderExchange() {{
+  const el = id => document.getElementById(id);
+  const item = DATA.exchange[Number(el('exchangeRun').value || 0)];
+  const colors = item.p.map((_, i) => !item.s.length ? '#C98A1E' : item.s[i] > 0 ? '#1B4D89' : '#C83E2B');
+  const edges = item.e.map(([i,j]) => [i,j,'#1C1A17',0.85]);
+  const plus = item.s.filter(x => x > 0).length;
+  const balance = item.s.length ? `${{plus}} blue · ${{item.s.length-plus}} red` : 'No spins';
+  el('exchangeShape').textContent = item.shape ? 'Flat crystal · '+item.shape : 'No flat crystal';
+  el('exchangeStats').textContent = `${{balance}} · ${{item.d4}} of ${{item.p.length}} dots have four neighbors · RMS link curvature ${{item.rms.toFixed(4)}}`;
+  stage.draw.exchangeLinks = () => drawNet('exchangeLinks', item.p, edges, colors);
+  return stage.draw.exchangeLinks();
 }}
 
 function renderCurvature() {{
@@ -1788,11 +1853,17 @@ function filterHyps(kind, btn) {{
   ).join("");
 }}
 
+if (window.location && window.location.protocol === 'file:') {{
+  document.getElementById('exchangeSpec').href = '../experiments/EXP-070/SPECIFICATION.md';
+  document.getElementById('exchangeRows').href = '../results/EXP-070/runs.csv';
+  document.getElementById('exchangePaper').href = '../mathematics/papers/paper_12_replica_exchange.pdf';
+}}
 document.getElementById('freshJoint').textContent = DATA.fresh.joint;
 renderPulse();
 startStage();
 renderClosing();
 renderCrystal();
+renderExchange();
 renderCurvature();
 renderCapacity();
 renderBackbone();
