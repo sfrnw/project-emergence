@@ -1,7 +1,7 @@
 # Proposition: Uniform Bounded-Treewidth & Degree-Recurrence Obstruction for Pure 1-Edge Synchronous Graph Substitution
 
 **Classification**: Working **Proposition** (revised in Session 8 following binding Week 1 Cross-Model Referee Audit by `GPT-6.3-Astra High`; narrower and strictly stronger structural obstruction based on Robertson–Seymour 2-sum treewidth and exact degree recurrence)
-**Epistemic Tag**: `[DERIVED]` (bounded treewidth & degree recurrence accepted after Astra Week 1 corrections; finite-size spectral exponent scoped as a separate remark)
+**Epistemic Tag**: `[DERIVED]` (bounded treewidth & degree recurrence accepted after Astra Week 1 corrections; finite-size spectral exponent scoped as a separate remark; inductive degree recurrence, exponential hub blowup for $d_H \ge 2$, uniform 2-sum treewidth cap, and grid-minor exclusion machine-verified in Lean 4.37.1 at [`mathematics/lean/EmergenceProofs/PureEdgeNoGo.lean`](../lean/EmergenceProofs/PureEdgeNoGo.lean) with zero `sorry` and zero custom axioms)
 **Research Questions**: RQ02 (Dimensionality Emergence), RQ15 (Failure Modes & Non-Circularity)
 
 ## Relation to Prior Established Theorems

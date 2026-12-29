@@ -8,3 +8,6 @@ import EmergenceProofs.MagnetizationEnergyGap
 import EmergenceProofs.MargolusLineInvariants
 import EmergenceProofs.LocalityAndSquareBounds
 import EmergenceProofs.LambdaScaleHremdPumping
+import EmergenceProofs.ContinuousPlaquetteLocality
+import EmergenceProofs.PureEdgeNoGo
+import EmergenceProofs.ClosedSurfaceGaussBonnet

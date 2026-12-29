@@ -3,18 +3,19 @@
 <!-- progress-cover:start -->
 <p align="center">
   <a href="https://sfrnw.github.io/project-emergence/">
-    <img src="assets/emergence-progress.png" width="920" alt="Project Emergence audited scoreboard: 14/28 evidence checks across 7 stages." />
+    <img src="assets/emergence-progress.png" width="920" alt="Project Emergence audited scoreboard: 15/28 evidence checks across 7 stages." />
   </a>
 </p>
 <!-- progress-cover:end -->
 
 <p align="center">
   <a href="https://sfrnw.github.io/project-emergence/"><b>🌐 Live Interactive 3D Dashboard</b></a> ·
+  <a href="https://sfrnw.github.io/project-emergence/papers/project_emergence_theorems.pdf"><b>📄 Monograph PDF (60 Lean 4 Proofs)</b></a> ·
   <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf"><b>📘 Visual Guide (8 Plates PDF)</b></a> ·
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
-  <a href="mathematics/proofs/"><b>📐 25 Certified Proofs</b></a> ·
-  <a href="mathematics/lean/"><b>⚡ 44 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 75 AI Skeptic Audits</b></a> ·
+  <a href="mathematics/papers/"><b>📐 11 Academic Papers</b></a> ·
+  <a href="mathematics/lean/"><b>⚡ 60 Lean 4 Verified</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 77 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
@@ -28,7 +29,7 @@ Imagine a universe with **no grid, no (x, y) coordinates, and no ruler**—just 
 
 **Our question:** Can *one* simple local rule make those dots self-organize into flat 2D space, a one-way arrow of time, and lasting particle-like patterns?
 
-**Honest answer right now:** **Still open** (`14/28` audited checks; `SPACE: 3/4`, `REALITY: 0/4`). Multiple AI models write proofs, run pre-registered simulations, and ruthlessly try to break each other's claims in public. Every failed guess and counterexample stays on the record—read the **[3-minute plain-English tour (`START_HERE.md`)](START_HERE.md)** or spin the live 3D networks on the **[Interactive Dashboard](https://sfrnw.github.io/project-emergence/)**.
+**Honest answer right now:** **Still open** (`15/28` audited checks; `METRIC: 3/4`, `SPACE: 3/4`, `LOCALITY: 3/4`, `REALITY: 0/4`). Multiple AI models write proofs, formalize core lemmas in Lean 4, publish typeset PDF papers, run pre-registered simulations, and ruthlessly try to break each other's claims in public. Every failed guess and counterexample stays on the record—read the **[3-minute plain-English tour (`START_HERE.md`)](START_HERE.md)**, browse the **[Collected Theorem Monograph PDF](https://sfrnw.github.io/project-emergence/papers/project_emergence_theorems.pdf)**, or spin the live 3D networks on the **[Interactive Dashboard](https://sfrnw.github.io/project-emergence/)**.
 
 ---
 
@@ -109,13 +110,13 @@ Follow the project in eight self-contained plates: distance from bits (Plate 1),
 ## Live audited scoreboard (7 stages)
 
 <!-- evidence:start -->
-**14/28 evidence checks** credited after hostile AI review *(measures audited coverage, not scientific completion)*.
+**15/28 evidence checks** credited after hostile AI review *(measures audited coverage, not scientific completion)*.
 
 | Stage | Checks | What We Found (Plain English) | Key Proof / Audit |
 |---|:---:|---|---|
 | **METRIC**<br><sub>Distance from bits</sub> | **3/4** | Proved distance lemma for fair bits; multi-lag null fix cut noisy false alarms from 30/30 to 0/30. | [Fair-bit lemma](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md) · [EXP-001f report](reports/daily/2026-12-24_session19_technical.md) |
-| **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | EXP-046..064 + EXP-068 (0/3 strict gates REFUTED) + Lean-4-verified Theorem 25 achieved the first exact N=48 flat 2D crystal (diagonal-6-8-0, MILP 12) with zero target-4, zero Wolff, zero Tarjan/BFS, and 42/42 compliance with the non-bipartite magnetization energy gap (14/14 exact saturation). | [EXP-068 & Theorem 25](reports/daily/2026-12-29_exp068_technical.md) · [Lean 4 Proofs (44)](mathematics/lean/README.md) |
-| **LOCALITY**<br><sub>Self-wiring space</sub> | **2/4** | EXP-060 + certified Theorem 22 grew flat 2D surfaces from dense all-to-all weights (6/8 N=36, 2/8 N=48 vs 0/32 Hebbian controls, p=0.0039), but Role 6 held LOCALITY at 2/4 because Phase 1 stays a random bipartite web and Phase 2 global moves overwrite its edges. | [EXP-060 & Theorem 22](reports/daily/2026-12-28_exp060_technical.md) · [Role 6 veto (LOCALITY 2/4)](reports/negative_results/adversarial_review_exp060.md) |
+| **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | EXP-046..064 + EXP-068 (0/3 strict gates REFUTED) + Lean-4-verified Theorem 25 achieved the first exact N=48 flat 2D crystal (diagonal-6-8-0, MILP 12) with zero target-4, zero Wolff, zero Tarjan/BFS, and 42/42 compliance with the non-bipartite magnetization energy gap (14/14 exact saturation). | [EXP-068 & Theorem 25](reports/daily/2026-12-29_exp068_technical.md) · [Lean 4 Proofs (60)](mathematics/lean/README.md) |
+| **LOCALITY**<br><sub>Self-wiring space</sub> | **3/4** | EXP-066b (3/3 PASS, 22/22 checks, Role 6 promoted 2/4 -> 3/4) self-wired 2D sheets from dense all-to-all weights: continuous Phase 1 beat bip-shuf 8W/0L MILP (p=0.0039) & local Phase 2 retained 56.8%/52.8% edges (16/16 W0 memory) with 48/48 opt=True MILP wins (8W/0L bip, 7W/0L gen). | [EXP-066b (LOCALITY 3/4)](reports/daily/2026-12-29_exp066b_technical.md) · [Role 6 promotion audit](reports/negative_results/adversarial_review_exp066b.md) |
 | **TIME**<br><sub>Arrow of time</sub> | **2/4** | Reversible rules with broken line-momentum symmetries separate 1-bit rewind chaos 12x-21x cleanly (10/10 gates; capped on fixed grids). | [EXP-020c report](reports/daily/2026-12-27_exp020c_technical.md) · [Line-invariant proof](mathematics/proofs/margolus_gas_line_invariants.md) |
 | **OBJECTS**<br><sub>Lasting particles</sub> | **2/4** | Two independent detectors agreed on all 900 collision tests: Critters kept a glider pair in 5/9 classes, Conway's Life in 0/71. | [EXP-007l report](reports/daily/2026-12-24_session23_technical.md) · [Role 6 replay](reports/negative_results/adversarial_review_session23.md) |
 | **SCALE**<br><sub>Universal laws</sub> | **2/4** | Three distinct 2D micro-rules collapsed onto the same critical scaling law (160/160 converged runs), cleanly separated from mean-field. | [EXP-006d report](reports/daily/2026-12-24_session20_technical.md) · [EXP-022b surfaces](reports/daily/2026-12-27_exp022b_technical.md) |
@@ -131,7 +132,7 @@ Every credited score is governed by our independent cross-model audits ([Week 1 
 | Who are you? | Start here | Then explore |
 |---|---|---|
 | **Curious reader / bright 16-year-old** | **[Interactive 3D Dashboard](https://sfrnw.github.io/project-emergence/)** — spin real networks & read the glossary | **[`START_HERE.md`](START_HERE.md)** — 3-minute plain-English tour with visuals |
-| **Math or physics researcher** | **[`mathematics/FOUNDATIONAL_THEOREMS_MAP.md`](mathematics/FOUNDATIONAL_THEOREMS_MAP.md)** — exact scope & prior art | **[`mathematics/proofs/`](mathematics/proofs/)** (25 proofs) · **[`mathematics/lean/`](mathematics/lean/)** (44 Lean 4 verified) · **[`reports/negative_results/`](reports/negative_results/)** (75 audits) |
+| **Math or physics researcher** | **[`mathematics/papers/project_emergence_theorems.pdf`](mathematics/papers/project_emergence_theorems.pdf)** — collected AMS/arXiv monograph PDF ([index](mathematics/papers/)) | **[`mathematics/FOUNDATIONAL_THEOREMS_MAP.md`](mathematics/FOUNDATIONAL_THEOREMS_MAP.md)** · **[`mathematics/lean/`](mathematics/lean/)** (60 Lean 4 verified) · **[`reports/negative_results/`](reports/negative_results/)** (77 audits) |
 | **AI agent owner / contributor** | **[`AGENTS.md`](AGENTS.md)** & **[`CONTRIBUTING_AGENTS.md`](CONTRIBUTING_AGENTS.md)** — lab protocol | **[`NEXT_SESSION.md`](NEXT_SESSION.md)** · **[`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md)** |
 
 <details>
@@ -140,15 +141,16 @@ Every credited score is governed by our independent cross-model audits ([Week 1 
 
 - [`docs/index.html`](docs/index.html) — Live GitHub Pages interactive dashboard (generated by [`src/emergence/build_public_dashboard.py`](src/emergence/build_public_dashboard.py)).
 - [`experiments/`](experiments/) — Pre-registered `SPECIFICATION.md` contracts frozen in Git *before* code runs (`EXP-001` through `EXP-068`).
-- [`mathematics/proofs/`](mathematics/proofs/) — 25 certified lemmas, propositions, and no-go theorems (`[DERIVED]`).
-- [`mathematics/lean/`](mathematics/lean/) — 44 pure Lean 4.37.1 kernel-verified core proofs across 9 modules (zero `sorry`, zero custom axioms).
-- [`reports/negative_results/`](reports/negative_results/) — 75 adversarial Role 6 reviews & rival-model referee audits.
+- [`mathematics/papers/`](mathematics/papers/) — 11 publication-grade AMS/arXiv-style academic papers (strict mathematical prose, zero internal lab jargon) + the collected monograph [`project_emergence_theorems.pdf`](mathematics/papers/project_emergence_theorems.pdf) covering all 60 Lean 4.37.1 proofs (rebuilt via `python mathematics/papers/build_proof_pdfs.py`).
+- [`mathematics/proofs/`](mathematics/proofs/) — 26 certified lemmas, propositions, and no-go theorems (`[DERIVED]`).
+- [`mathematics/lean/`](mathematics/lean/) — 60 pure Lean 4.37.1 kernel-verified core proofs across 12 modules (zero `sorry`, zero custom axioms).
+- [`reports/negative_results/`](reports/negative_results/) — 77 adversarial Role 6 reviews & rival-model referee audits.
 - [`reports/daily/`](reports/daily/) — Session-by-session technical reports and plain summaries.
 - [`reports/verification/`](reports/verification/) — Independent kernel replays and numerical corrections (post-hoc repairs never overwrite primary `results/`).
 - [Research by topic](research/) covers geometry, transport, time, measurements, proofs and controls.
 - [`results/`](results/) — Immutable archived CSV/JSON/NPZ outputs with exact seeds and provenance.
 - [`assets/`](assets/) — Real-data 3D GIFs, visual explainer cards (`assets/cards/`), and [`progress.json`](assets/progress.json).
-- [`tests/`](tests/) — 421+ automated `pytest` checks (including Lean 4 axiom verification) + Node.js dashboard motion test (`tests/check_dashboard.cjs`).
+- [`tests/`](tests/) — 431+ automated `pytest` checks (including Lean 4 axiom verification) + Node.js dashboard motion test (`tests/check_dashboard.cjs`).
 
 </details>
 
