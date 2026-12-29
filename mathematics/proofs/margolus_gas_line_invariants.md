@@ -1,6 +1,6 @@
 # Exact Diagonal Line-Momentum Invariants and Cartesian-Envelope Confinement in the Margolus-Partitioned Elastic Block Gas
 
-**Status**: `[DERIVED]` (Audited and accepted by Role 6 in `reports/negative_results/adversarial_review_exp020b.md`; tightened with exact $L$ non-trivial line count and explicit odd-tick relative parity shifts)  
+**Status**: `[DERIVED]` (Audited and accepted by Role 6 in `reports/negative_results/adversarial_review_exp020b.md`; core involution, mass, diagonal line-momentum, and universal Cartesian-envelope invariance theorems machine-verified in Lean 4.37.1 at [`mathematics/lean/EmergenceProofs/MargolusLineInvariants.lean`](../lean/EmergenceProofs/MargolusLineInvariants.lean) with zero `sorry` and zero custom axioms)  
 **Date**: 2026-12-27  
 **Linked Experiments**: `EXP-020`, `EXP-020b`, `EXP-020c` (Stage 4 `TIME`)
 

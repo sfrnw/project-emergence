@@ -1,6 +1,6 @@
 # Weakly coupled bits induce a square-counting action
 
-Status: [DERIVED]. Elementary proofs, checked numerically by EXP-013. Not machine verified.
+Status: [DERIVED]. Elementary proofs, checked numerically by EXP-013; Proposition 2 square-packing upper bound, exact 14-vs-16 Diophantine classification (`3a + 4b = 12, 4 | a`), and flat-sheet gap machine-verified in Lean 4.37.1 at [`mathematics/lean/EmergenceProofs/LocalityAndSquareBounds.lean`](../lean/EmergenceProofs/LocalityAndSquareBounds.lean) (zero `sorry`, zero custom axioms).
 
 ## Setting
 

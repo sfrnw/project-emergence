@@ -97,4 +97,4 @@ def test_lean_lake_build_and_axiom_audit() -> None:
         used = {tok.strip() for tok in m.group(2).split(",") if tok.strip()}
         disallowed = used - ALLOWED_AXIOMS
         assert not disallowed, f"Disallowed axioms {disallowed} in {thm_name}"
-    assert checked >= 18, f"Expected >=18 audited theorems in CheckAxioms.lean, saw {checked}:\n{ax_res.stdout}"
+    assert checked >= 44, f"Expected >=44 audited theorems in CheckAxioms.lean, saw {checked}:\n{ax_res.stdout}"
