@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-29T05:29:02.784373+00:00",
-  "node_count": 441,
-  "edge_count": 282,
+  "generated_utc": "2026-12-29T09:47:18.345488+00:00",
+  "node_count": 445,
+  "edge_count": 286,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2279,6 +2279,24 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H100a",
+      "type": "Hypothesis",
+      "label": "H100a: Interior-band continuous plaquette Phase 1 (J1=-108 strictly inside (6*alpha1, 8*alpha1), zero MCMC) collapses 16/16 dense W0~U(0.4,0.6) starts to binary |M|=0 bipartite graphs with growing spatial locality (dist_ratio_bip 1.0981->1.1311, 16/16 wins) and 16/16 opt=True MILP wins (8W/0L, 12.88 vs 16.00, p=0.00391). OBSERVED (7/7 sub-checks PASS, zero threshold relaxation).",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H100b",
+      "type": "Hypothesis",
+      "label": "H100b: 100% strictly-local radius-3 Phase 2 (L2+L3+LS + single-spin, zero global moves/Wolff/Tarjan) retains 56.76%/52.83% of Phase-1 edges (16/16 >= 42.7% >> 35% floor) & W0 memory (16/16 Welch p <= 2.84e-7), beats bip-shuf & gen-shuf 16/16 on metric/diam/lambda2 with N=48->64 scaling, and passes 32/32 opt=True MILP (13.13 min=12 vs 16.31 bip 8W/0L p=0.00391 & 15.38 gen 7W/0L p=0.00781) plus 2D Reeb/d_s gates. OBSERVED (10/10 sub-checks PASS; promotes LOCALITY 2/4 -> 3/4).",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H100c",
+      "type": "Hypothesis",
+      "label": "H100c: Causal necessity of continuous P3 plaquette term (beta>0) and antiferromagnetic spin sign (J<0) on interior-band fresh seeds: af_ablate_b0 stays random-bipartite (1.004/0.997, losing 16/16 on p1_dr/sq/rms & 15W/1L p=0.000259 on retention); hebb_pos_plaq yields 0/16 bipartite, 16/16 triangles>0, and 16/16 losses on squares. OBSERVED (5/5 sub-checks PASS).",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2828,6 +2846,12 @@
       "id": "exp:EXP-066",
       "type": "Experiment",
       "label": "EXP-066: Continuous Plaquette Phase 1 + Strictly-Local Edge-Retaining Phase 2 (H096c OBSERVED 5/5; H096a/b REFUTED on 40s MILP cap & 1/16 retention seed 33.86%; 48/48 standalone opt=True MILP wins; LOCALITY held 2/4)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-066b",
+      "type": "Experiment",
+      "label": "EXP-066b: Interior-Band Continuous Plaquette Self-Wiring & Strictly-Local 2D Emergence (3/3 PASS 22/22 checks, 48/48 opt=True MILP, 56.8%/52.8% edge retention; promotes LOCALITY 2/4 -> 3/4, Ledger 15/28)",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -5661,6 +5685,46 @@
       "evidence": "exp:EXP-066 pre-registered gate H096c: OBSERVED.",
       "confidence": 1.0,
       "source_ref": "results/EXP-066/summary.json",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "eq:continuous_plaquette_locality_theorem",
+      "target": "exp:EXP-066b",
+      "type": "Supports",
+      "evidence": "EXP-066b executed Theorem #26 in the strict interior band J1=-108 (r=7.714) on fresh seeds, passing 22/22 pre-registered checks (H100a/b/c OBSERVED), 48/48 opt=True MILP, 0 check_066b mismatches, and hostile Role 6 audit promoting LOCALITY 2/4 -> 3/4 (15/28).",
+      "confidence": 1.0,
+      "source_ref": "reports/negative_results/adversarial_review_exp066b.md",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-066b",
+      "target": "hyp:H100a",
+      "type": "Supports",
+      "evidence": "exp:EXP-066b pre-registered gate H100a: OBSERVED (zero threshold relaxation; Role 6 audited).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-066b/summary.json",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-066b",
+      "target": "hyp:H100b",
+      "type": "Supports",
+      "evidence": "exp:EXP-066b pre-registered gate H100b: OBSERVED (zero threshold relaxation; Role 6 audited).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-066b/summary.json",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-066b",
+      "target": "hyp:H100c",
+      "type": "Supports",
+      "evidence": "exp:EXP-066b pre-registered gate H100c: OBSERVED (zero threshold relaxation; Role 6 audited).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-066b/summary.json",
       "date": "2026-12-29",
       "epistemic_status": "OBSERVED"
     }

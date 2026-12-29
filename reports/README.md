@@ -94,4 +94,5 @@ Read the summary for the finding and the technical report for the controls. Earl
 - exp064 | [technical](daily/2026-12-28_exp064_technical.md)
 - exp062b | [technical](daily/2026-12-29_exp062b_technical.md)
 - exp066 | [technical](daily/2026-12-29_exp066_technical.md)
+- exp066b | [technical](daily/2026-12-29_exp066b_technical.md)
 - exp068 | [technical](daily/2026-12-29_exp068_technical.md)

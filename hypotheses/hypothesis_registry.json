@@ -2701,6 +2701,42 @@
         "RQ05",
         "RQ09"
       ]
+    },
+    {
+      "id": "H100a",
+      "title": "Interior-band continuous plaquette Phase 1 (J1=-108 strictly inside (6*alpha1, 8*alpha1), zero MCMC) collapses 16/16 dense W0~U(0.4,0.6) starts to binary |M|=0 bipartite graphs with growing spatial locality (dist_ratio_bip 1.0981->1.1311, 16/16 wins) and 16/16 opt=True MILP wins (8W/0L, 12.88 vs 16.00, p=0.00391). OBSERVED (7/7 sub-checks PASS, zero threshold relaxation).",
+      "experiment": "EXP-066b",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ05",
+        "RQ09"
+      ]
+    },
+    {
+      "id": "H100b",
+      "title": "100% strictly-local radius-3 Phase 2 (L2+L3+LS + single-spin, zero global moves/Wolff/Tarjan) retains 56.76%/52.83% of Phase-1 edges (16/16 >= 42.7% >> 35% floor) & W0 memory (16/16 Welch p <= 2.84e-7), beats bip-shuf & gen-shuf 16/16 on metric/diam/lambda2 with N=48->64 scaling, and passes 32/32 opt=True MILP (13.13 min=12 vs 16.31 bip 8W/0L p=0.00391 & 15.38 gen 7W/0L p=0.00781) plus 2D Reeb/d_s gates. OBSERVED (10/10 sub-checks PASS; promotes LOCALITY 2/4 -> 3/4).",
+      "experiment": "EXP-066b",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ05",
+        "RQ09"
+      ]
+    },
+    {
+      "id": "H100c",
+      "title": "Causal necessity of continuous P3 plaquette term (beta>0) and antiferromagnetic spin sign (J<0) on interior-band fresh seeds: af_ablate_b0 stays random-bipartite (1.004/0.997, losing 16/16 on p1_dr/sq/rms & 15W/1L p=0.000259 on retention); hebb_pos_plaq yields 0/16 bipartite, 16/16 triangles>0, and 16/16 losses on squares. OBSERVED (5/5 sub-checks PASS).",
+      "experiment": "EXP-066b",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ05",
+        "RQ09"
+      ]
     }
   ]
 }

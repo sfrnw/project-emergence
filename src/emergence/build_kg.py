@@ -1527,4 +1527,35 @@ if __name__ == "__main__":
             "date": TODAY,
             "epistemic_status": "OBSERVED",
         })
+    s1_nodes.append({
+        "id": "exp:EXP-066b",
+        "type": "Experiment",
+        "label": "EXP-066b: Interior-Band Continuous Plaquette Self-Wiring & Strictly-Local 2D Emergence (3/3 PASS 22/22 checks, 48/48 opt=True MILP, 56.8%/52.8% edge retention; promotes LOCALITY 2/4 -> 3/4, Ledger 15/28)",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_edges.append({
+        "source": "eq:continuous_plaquette_locality_theorem",
+        "target": "exp:EXP-066b",
+        "type": "Supports",
+        "evidence": "EXP-066b executed Theorem #26 in the strict interior band J1=-108 (r=7.714) on fresh seeds, passing 22/22 pre-registered checks (H100a/b/c OBSERVED), 48/48 opt=True MILP, 0 check_066b mismatches, and hostile Role 6 audit promoting LOCALITY 2/4 -> 3/4 (15/28).",
+        "confidence": 1.0,
+        "source_ref": "reports/negative_results/adversarial_review_exp066b.md",
+        "date": TODAY,
+        "epistemic_status": "OBSERVED",
+    })
+    for exp_id, h_id, rel, src in [
+        ("exp:EXP-066b", "H100a", "Supports", "results/EXP-066b/summary.json"),
+        ("exp:EXP-066b", "H100b", "Supports", "results/EXP-066b/summary.json"),
+        ("exp:EXP-066b", "H100c", "Supports", "results/EXP-066b/summary.json"),
+    ]:
+        s1_edges.append({
+            "source": exp_id,
+            "target": "hyp:" + h_id,
+            "type": rel,
+            "evidence": f"{exp_id} pre-registered gate {h_id}: OBSERVED (zero threshold relaxation; Role 6 audited).",
+            "confidence": 1.0,
+            "source_ref": src,
+            "date": TODAY,
+            "epistemic_status": "OBSERVED",
+        })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

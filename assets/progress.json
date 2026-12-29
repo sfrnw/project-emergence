@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 69,
-    "experiments": 99,
-    "tests_passed": 428,
+    "sessions": 70,
+    "experiments": 100,
+    "tests_passed": 431,
     "verified_papers": 46,
     "refuted_hypotheses": 100,
     "proved_theorems": 26,
-    "role6_audits": 76,
-    "kg_nodes": 441
+    "role6_audits": 77,
+    "kg_nodes": 445
   },
   "checks": [
     {
@@ -32,8 +32,8 @@
       "meaning": "Survived independent AI Skeptical Reviewer (Role 6) audit with rivals ruled out"
     }
   ],
-  "frontier": "LOCALITY",
-  "frontier_note": "Active frontier: can one simple rule grow flat 2D space at larger sizes without hidden 2D inputs?",
+  "frontier": "REALITY",
+  "frontier_note": "Active frontier: can one coordinate-free rule unify emergent space, reversible solitons, and curvature-mediated gravity?",
   "stages": [
     {
       "name": "METRIC",
@@ -75,17 +75,17 @@
       "plain_title": "Self-wiring space",
       "plain_question": "If everyone talks to everyone, do local neighborhoods form?",
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
-      "level": 2,
-      "verdict": "FRONTIER",
-      "plain_note": "Continuous plaquette Phase 1 + local Phase 2 beat nulls 48/48 MILP (EXP-066, Thm 26)",
-      "note": "EXP-066 + Lean-4-verified Theorem 26 cured EXP-060 erasure (55.3%/47.2% edge retention, 16/16 W0 memory, 48/48 standalone opt=True MILP wins: 7W/0L A1, 8W/0L bip, 7W/0L gen; H096c OBSERVED 5/5), while Role 6 held LOCALITY at 2/4 on 40s MILP timeouts & 1/16 retention seed (33.86%<35%).",
-      "plain_caveat": "Breaking LOCALITY 2/4 -> 3/4 requires a clean 3/3 PASS fresh-seed EXP-066b with interior |J1| in [104, 108] and 120s certified MILP budget.",
+      "level": 3,
+      "verdict": "NON-CIRCULAR",
+      "plain_note": "Dense starts self-wire 2D sheets & retain 53%-57% links (EXP-066b, 48/48 MILP)",
+      "note": "EXP-066b (3/3 PASS, 22/22 checks, Role 6 promoted 2/4 -> 3/4) self-wired 2D sheets from dense all-to-all weights: continuous Phase 1 beat bip-shuf 8W/0L MILP (p=0.0039) & local Phase 2 retained 56.8%/52.8% edges (16/16 W0 memory) with 48/48 opt=True MILP wins (8W/0L bip, 7W/0L gen).",
+      "plain_caveat": "Promoted to 3/4 (non-circular) on near-flat defective 2D sheets (0/16 exact rms_kappa=0 crystals); LOCALITY 4/4 requires simultaneous exact flat crystals + retention, N>64 scaling, and cross-model audit.",
       "key_links": [
-        { "label": "EXP-066 & Theorem 26", "path": "reports/daily/2026-12-29_exp066_technical.md" },
-        { "label": "Role 6 audit (EXP-066)", "path": "reports/negative_results/adversarial_review_exp066.md" },
-        { "label": "EXP-060 & Theorem 22", "path": "reports/daily/2026-12-28_exp060_technical.md" }
+        { "label": "EXP-066b (LOCALITY 3/4)", "path": "reports/daily/2026-12-29_exp066b_technical.md" },
+        { "label": "Role 6 promotion audit", "path": "reports/negative_results/adversarial_review_exp066b.md" },
+        { "label": "Theorem 26 (Lean 4)", "path": "mathematics/proofs/continuous_plaquette_locality_theorem.md" }
       ],
-      "status": "EXP-066 (H096c OBSERVED 5/5, H096a/b strict REFUTED; 48/48 verified max_diff=4.97e-9, 2/2 bit-exact replays, 7/7 tests) + certified Theorem #26 (6 new Lean 4.37.1 proofs in ContinuousPlaquetteLocality.lean; 50 total verified proofs) defeated EXP-060's mechanistic blockers: continuous P_3(W) plaquette Phase 1 alone beat bip-shuf 16/16 (dist_ratio 1.0885->1.1109, 7W/0L standalone exact MILP p=0.00781), and 100% strictly-local Phase 2 retained 55.25%/47.20% edges (3.3x-3.8x chance) + 16/16 W0 memory + 8W/0L bip (p=0.00391) & 7W/0L gen (p=0.00781) standalone opt=True MILP wins. Binding Role 6 audit certified Theorem #26 [DERIVED] after patching Part 2(c) and held LOCALITY strictly at 2/4 pending a clean 3/3 PASS EXP-066b (fixing 40s MILP timeouts and 1/16 seed N64_s4=33.86%<35%)."
+      "status": "EXP-066b (H100a/b/c OBSERVED 3/3 PASS, 22/22 sub-checks zero threshold relaxation; 48/48 verified max_diff=3.63e-9, 48/48 opt=True symmetric 150s MILP, 2/2 replays, 10/10 tests, 824.6s <= 1500s) executed Role 6's interior-band prescription (J1=-108 strictly inside (84,112)) on fresh seeds with certified Theorem #26 (50 Lean 4.37.1 proofs): continuous P_3 plaquette Phase 1 ALONE beat bip-shuf 16/16 (dist_ratio 1.098->1.131, 8W/0L MILP 12.9 vs 16.0, p=0.00391), and 100% strictly-local radius-3 Phase 2 retained 56.8%/52.8% edges (min 42.7%/43.8% >> 35% floor) + 16/16 W0 memory (Welch p<=2.84e-7) + 8W/0L bip (13.1 vs 16.3, p=0.00391) & 7W/0L gen (15.4, p=0.00781) MILP wins (min=12>=10), lambda2=0.443->0.321, d_s=1.73->1.85, Reeb=5.75->6.00. Binding hostile Role 6 audit promoted LOCALITY 2/4 -> 3/4 (15/28 total), explicitly reserving 4/4 for simultaneous exact rms_kappa=0 crystals + retention, N>64, and cross-model audit."
     },
     {
       "name": "TIME",
