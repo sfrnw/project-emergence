@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-29T04:54:16.760530+00:00",
-  "node_count": 436,
-  "edge_count": 278,
+  "generated_utc": "2026-12-29T05:29:02.784373+00:00",
+  "node_count": 441,
+  "edge_count": 282,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2261,6 +2261,24 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H096a",
+      "type": "Hypothesis",
+      "label": "H096a: Continuous coordinate-free target-4-free plaquette Phase 1 (P_3(W) + Phi(z)) from dense W0~U(0.4,0.6) collapses 16/16 to binary |M|=0 graphs with growing spatial locality (dist_ratio_bip 1.0885->1.1109, 16/16 wins) and exact MILP wins over bip-shuf without MCMC. REFUTED (zero goalpost moving): 6/7 archived sub-checks PASSED; sole archived miss was 40s-cap MILP convergence under CPU contention (14/16 opt=True; standalone 120s MILP certified 16/16 opt=True with 7W/0L p=0.00781).",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H096b",
+      "type": "Hypothesis",
+      "label": "H096b: 100% strictly-local radius-3 Phase 2 (L2+L3+LS + single-spin, zero global moves/Wolff/Tarjan) retains genuine Phase-1 edges (>=50%/45% means, >=35% individual min) & W0 memory (16/16) while beating both bip-shuf and gen-shuf on metric/spectral/exact-MILP locality at N=48,64. REFUTED (zero goalpost moving): 8/10 archived sub-checks PASSED (both means 55.25%/47.20% passed; standalone 32/32 opt=True MILP confirmed 8W/0L bip p=0.00391 & 7W/0L gen p=0.00781), missed archived 40s MILP opt (21/32) and 1/16 individual retention seed (N64_s4=33.86%<35%).",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H096c",
+      "type": "Hypothesis",
+      "label": "H096c: Causal necessity of continuous plaquette term (beta>0) and antiferromagnetic spin sign (J<0) in dense-to-local self-wiring. OBSERVED (5/5 sub-checks PASS, 100%): af_plaq_local beat af_ablate_b0 16/16 on p1 dist_ratio, squares, rms_kappa, and Phase-2 edge retention (55.3% vs 37.2%, 47.2% vs 30.7%, p=1.53e-5), while hebb_pos_plaq (J>0) yielded 0/16 bipartite, 16/16 triangles>0, and 16/16 losses on terminal squares.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2798,6 +2816,18 @@
       "id": "exp:EXP-068",
       "type": "Experiment",
       "label": "EXP-068: Frustration-Interpolating Strictly Local H-REMD (42/42 conn & Lean gap OK, 1st N=48 zero-target-4 zero-Wolff flat crystal diagonal-6-8-0, H097a/b/c strict REFUTED)",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "eq:continuous_plaquette_locality_theorem",
+      "type": "Equation",
+      "label": "Theorem 26: Continuous Simple-3-Path Plaquette-Flatness Self-Wiring, Exact Hypercube Collapse, 2D Energy Gap (8*beta/5)|N_sq-N|, & Strictly-Local Edge Retention (Lean 4.37.1 Verified; 50 Total Lean Proofs)",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "exp:EXP-066",
+      "type": "Experiment",
+      "label": "EXP-066: Continuous Plaquette Phase 1 + Strictly-Local Edge-Retaining Phase 2 (H096c OBSERVED 5/5; H096a/b REFUTED on 40s MILP cap & 1/16 retention seed 33.86%; 48/48 standalone opt=True MILP wins; LOCALITY held 2/4)",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -5591,6 +5621,46 @@
       "evidence": "exp:EXP-068 pre-registered gate H097c: strictly REFUTED (zero goalpost moving).",
       "confidence": 1.0,
       "source_ref": "results/EXP-068/summary.json",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "eq:continuous_plaquette_locality_theorem",
+      "target": "exp:EXP-066",
+      "type": "Supports",
+      "evidence": "6 new core theorems verified in Lean 4.37.1 ContinuousPlaquetteLocality.lean (50 total across 10 modules, zero sorry, zero custom axioms); certified [DERIVED] (proved_theorems=26) after Role 6 Part 2(c) revision; 48/48 EXP-066 runs obeyed Lean retention bound.",
+      "confidence": 1.0,
+      "source_ref": "mathematics/proofs/continuous_plaquette_locality_theorem.md",
+      "date": "2026-12-29",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "exp:EXP-066",
+      "target": "hyp:H096a",
+      "type": "Contradicts",
+      "evidence": "exp:EXP-066 pre-registered gate H096a: strictly REFUTED (zero goalpost moving).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-066/summary.json",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-066",
+      "target": "hyp:H096b",
+      "type": "Contradicts",
+      "evidence": "exp:EXP-066 pre-registered gate H096b: strictly REFUTED (zero goalpost moving).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-066/summary.json",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-066",
+      "target": "hyp:H096c",
+      "type": "Supports",
+      "evidence": "exp:EXP-066 pre-registered gate H096c: OBSERVED.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-066/summary.json",
       "date": "2026-12-29",
       "epistemic_status": "OBSERVED"
     }

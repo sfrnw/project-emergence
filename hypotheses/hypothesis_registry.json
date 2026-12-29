@@ -2665,6 +2665,42 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H096a",
+      "title": "Continuous coordinate-free target-4-free plaquette Phase 1 (P_3(W) + Phi(z)) from dense W0~U(0.4,0.6) collapses 16/16 to binary |M|=0 graphs with growing spatial locality (dist_ratio_bip 1.0885->1.1109, 16/16 wins) and exact MILP wins over bip-shuf without MCMC. REFUTED (zero goalpost moving): 6/7 archived sub-checks PASSED; sole archived miss was 40s-cap MILP convergence under CPU contention (14/16 opt=True; standalone 120s MILP certified 16/16 opt=True with 7W/0L p=0.00781).",
+      "experiment": "EXP-066",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ05",
+        "RQ09"
+      ]
+    },
+    {
+      "id": "H096b",
+      "title": "100% strictly-local radius-3 Phase 2 (L2+L3+LS + single-spin, zero global moves/Wolff/Tarjan) retains genuine Phase-1 edges (>=50%/45% means, >=35% individual min) & W0 memory (16/16) while beating both bip-shuf and gen-shuf on metric/spectral/exact-MILP locality at N=48,64. REFUTED (zero goalpost moving): 8/10 archived sub-checks PASSED (both means 55.25%/47.20% passed; standalone 32/32 opt=True MILP confirmed 8W/0L bip p=0.00391 & 7W/0L gen p=0.00781), missed archived 40s MILP opt (21/32) and 1/16 individual retention seed (N64_s4=33.86%<35%).",
+      "experiment": "EXP-066",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ05",
+        "RQ09"
+      ]
+    },
+    {
+      "id": "H096c",
+      "title": "Causal necessity of continuous plaquette term (beta>0) and antiferromagnetic spin sign (J<0) in dense-to-local self-wiring. OBSERVED (5/5 sub-checks PASS, 100%): af_plaq_local beat af_ablate_b0 16/16 on p1 dist_ratio, squares, rms_kappa, and Phase-2 edge retention (55.3% vs 37.2%, 47.2% vs 30.7%, p=1.53e-5), while hebb_pos_plaq (J>0) yielded 0/16 bipartite, 16/16 triangles>0, and 16/16 losses on terminal squares.",
+      "experiment": "EXP-066",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ05",
+        "RQ09"
+      ]
     }
   ]
 }

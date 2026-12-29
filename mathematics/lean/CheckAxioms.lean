@@ -44,3 +44,9 @@ import EmergenceProofs
 #print axioms Emergence.LocalityAndSquareBounds.flat_2d_diam_concrete_thresholds
 #print axioms Emergence.LocalityAndSquareBounds.cycle_blowup_fiber_cut_bound
 #print axioms Emergence.LocalityAndSquareBounds.expander_rayleigh_edge_indicator
+#print axioms Emergence.ContinuousPlaquetteLocality.phi_second_deriv_le_two
+#print axioms Emergence.ContinuousPlaquetteLocality.phi_exact_sandwich_orc
+#print axioms Emergence.ContinuousPlaquetteLocality.plaquette_gap_list_lower_bound
+#print axioms Emergence.ContinuousPlaquetteLocality.plaquette_zero_iff_all_two
+#print axioms Emergence.ContinuousPlaquetteLocality.plaquette_gap_hypercube_q4
+#print axioms Emergence.ContinuousPlaquetteLocality.edge_retention_step_bound

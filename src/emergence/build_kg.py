@@ -1488,4 +1488,43 @@ if __name__ == "__main__":
             "date": TODAY,
             "epistemic_status": "OBSERVED",
         })
+    s1_nodes.extend([
+        {
+            "id": "eq:continuous_plaquette_locality_theorem",
+            "type": "Equation",
+            "label": "Theorem 26: Continuous Simple-3-Path Plaquette-Flatness Self-Wiring, Exact Hypercube Collapse, 2D Energy Gap (8*beta/5)|N_sq-N|, & Strictly-Local Edge Retention (Lean 4.37.1 Verified; 50 Total Lean Proofs)",
+            "epistemic_status": "DERIVED",
+        },
+        {
+            "id": "exp:EXP-066",
+            "type": "Experiment",
+            "label": "EXP-066: Continuous Plaquette Phase 1 + Strictly-Local Edge-Retaining Phase 2 (H096c OBSERVED 5/5; H096a/b REFUTED on 40s MILP cap & 1/16 retention seed 33.86%; 48/48 standalone opt=True MILP wins; LOCALITY held 2/4)",
+            "epistemic_status": "OBSERVED",
+        },
+    ])
+    s1_edges.append({
+        "source": "eq:continuous_plaquette_locality_theorem",
+        "target": "exp:EXP-066",
+        "type": "Supports",
+        "evidence": "6 new core theorems verified in Lean 4.37.1 ContinuousPlaquetteLocality.lean (50 total across 10 modules, zero sorry, zero custom axioms); certified [DERIVED] (proved_theorems=26) after Role 6 Part 2(c) revision; 48/48 EXP-066 runs obeyed Lean retention bound.",
+        "confidence": 1.0,
+        "source_ref": "mathematics/proofs/continuous_plaquette_locality_theorem.md",
+        "date": TODAY,
+        "epistemic_status": "DERIVED",
+    })
+    for exp_id, h_id, rel, src in [
+        ("exp:EXP-066", "H096a", "Contradicts", "results/EXP-066/summary.json"),
+        ("exp:EXP-066", "H096b", "Contradicts", "results/EXP-066/summary.json"),
+        ("exp:EXP-066", "H096c", "Supports", "results/EXP-066/summary.json"),
+    ]:
+        s1_edges.append({
+            "source": exp_id,
+            "target": "hyp:" + h_id,
+            "type": rel,
+            "evidence": f"{exp_id} pre-registered gate {h_id}: {'OBSERVED' if rel == 'Supports' else 'strictly REFUTED (zero goalpost moving)'}.",
+            "confidence": 1.0,
+            "source_ref": src,
+            "date": TODAY,
+            "epistemic_status": "OBSERVED",
+        })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

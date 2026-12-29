@@ -7,3 +7,4 @@ import EmergenceProofs.DiscreteEinsteinHilbert
 import EmergenceProofs.MagnetizationEnergyGap
 import EmergenceProofs.MargolusLineInvariants
 import EmergenceProofs.LocalityAndSquareBounds
+import EmergenceProofs.ContinuousPlaquetteLocality

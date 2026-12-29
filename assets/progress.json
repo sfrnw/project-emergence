@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 68,
-    "experiments": 98,
-    "tests_passed": 421,
+    "sessions": 69,
+    "experiments": 99,
+    "tests_passed": 428,
     "verified_papers": 46,
-    "refuted_hypotheses": 98,
-    "proved_theorems": 25,
-    "role6_audits": 75,
-    "kg_nodes": 436
+    "refuted_hypotheses": 100,
+    "proved_theorems": 26,
+    "role6_audits": 76,
+    "kg_nodes": 441
   },
   "checks": [
     {
@@ -59,12 +59,12 @@
       "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure coordinate-free rules.",
       "level": 3,
       "verdict": "NON-CIRCULAR",
-      "plain_note": "1st N=48 zero-target-4 zero-Wolff 2D crystal & 31 Lean 4 proofs (EXP-068, Thm 25)",
-      "note": "EXP-046..064 + EXP-068 (0/3 strict gates REFUTED) + Lean-4-verified Theorem 25 (31 core proofs) achieved the first exact N=48 flat 2D crystal (diagonal-6-8-0, MILP 12) with zero target-4, zero Wolff, zero Tarjan/BFS, and 42/42 compliance with the non-bipartite magnetization energy gap (14/14 exact saturation).",
+      "plain_note": "1st N=48 zero-target-4 zero-Wolff 2D crystal & 50 Lean 4 proofs (EXP-068, Thm 25)",
+      "note": "EXP-046..064 + EXP-068 (0/3 strict gates REFUTED) + Lean-4-verified Theorem 25 achieved the first exact N=48 flat 2D crystal (diagonal-6-8-0, MILP 12) with zero target-4, zero Wolff, zero Tarjan/BFS, and 42/42 compliance with the non-bipartite magnetization energy gap (14/14 exact saturation).",
       "plain_caveat": "Holds at N=36, 48 & 64 without connectivity, target-4, or global-move priors (3/4); SPACE 4/4 requires solving the magnetization-defect bottleneck at N>=64 and passing an independent cross-model audit.",
       "key_links": [
         { "label": "EXP-068 & Theorem 25", "path": "reports/daily/2026-12-29_exp068_technical.md" },
-        { "label": "Lean 4 Proofs (31)", "path": "mathematics/lean/README.md" },
+        { "label": "Lean 4 Proofs (50)", "path": "mathematics/lean/README.md" },
         { "label": "EXP-064 & Theorem 24", "path": "reports/daily/2026-12-28_exp064_technical.md" },
         { "label": "Flat surface census", "path": "research/astra/A01/REPORT.md" }
       ],
@@ -77,15 +77,15 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 2,
       "verdict": "FRONTIER",
-      "plain_note": "Dense starts grow 2D surfaces (EXP-060, Thm 22), but Phase 2 erases Phase 1 links",
-      "note": "EXP-060 + certified Theorem 22 grew flat 2D surfaces from dense all-to-all weights (6/8 N=36, 2/8 N=48 vs 0/32 Hebbian controls, p=0.0039), but Role 6 held LOCALITY at 2/4 because Phase 1 stays a random bipartite web and Phase 2 global moves overwrite its edges.",
-      "plain_caveat": "Breaking LOCALITY 2/4 -> 3/4 requires a continuous or strictly local Phase 2 that retains genuine Phase 1 neighborhoods and beats exact symmetric MILP bisection nulls at N=36, 48 & 64.",
+      "plain_note": "Continuous plaquette Phase 1 + local Phase 2 beat nulls 48/48 MILP (EXP-066, Thm 26)",
+      "note": "EXP-066 + Lean-4-verified Theorem 26 cured EXP-060 erasure (55.3%/47.2% edge retention, 16/16 W0 memory, 48/48 standalone opt=True MILP wins: 7W/0L A1, 8W/0L bip, 7W/0L gen; H096c OBSERVED 5/5), while Role 6 held LOCALITY at 2/4 on 40s MILP timeouts & 1/16 retention seed (33.86%<35%).",
+      "plain_caveat": "Breaking LOCALITY 2/4 -> 3/4 requires a clean 3/3 PASS fresh-seed EXP-066b with interior |J1| in [104, 108] and 120s certified MILP budget.",
       "key_links": [
-        { "label": "EXP-060 & Theorem 22", "path": "reports/daily/2026-12-28_exp060_technical.md" },
-        { "label": "Role 6 veto (LOCALITY 2/4)", "path": "reports/negative_results/adversarial_review_exp060.md" },
-        { "label": "EXP-008v report", "path": "reports/daily/2026-12-24_session33_technical.md" }
+        { "label": "EXP-066 & Theorem 26", "path": "reports/daily/2026-12-29_exp066_technical.md" },
+        { "label": "Role 6 audit (EXP-066)", "path": "reports/negative_results/adversarial_review_exp066.md" },
+        { "label": "EXP-060 & Theorem 22", "path": "reports/daily/2026-12-28_exp060_technical.md" }
       ],
-      "status": "Historical EXP-008v saturated connected shortcut webs (22/22) whose distances matched shuffled nulls. EXP-060 (H092a/c OBSERVED, H092b REFUTED; 48/48 verified max_raw_diff=0.0, 2/2 replays) + certified Theorem #22 (verified on 526/526 bipartite A01 surfaces + 189 even-N graphs) bridged dense all-to-all W_ij(0)~U(0.4,0.6) to exact flat 2D crystals (6/8 N=36, 2/8 N=48 vs 0/32 Hebbian controls, p=0.00391). Binding Role 6 audit held LOCALITY at 2/4 because Phase 1 yields a random bipartite graph (dist_ratio=0.995), Phase 2 global MCMC overwrites Phase 1 edges, and exact symmetric MILP shifts cut < shuf to 11/16 (p=0.0592)."
+      "status": "EXP-066 (H096c OBSERVED 5/5, H096a/b strict REFUTED; 48/48 verified max_diff=4.97e-9, 2/2 bit-exact replays, 7/7 tests) + certified Theorem #26 (6 new Lean 4.37.1 proofs in ContinuousPlaquetteLocality.lean; 50 total verified proofs) defeated EXP-060's mechanistic blockers: continuous P_3(W) plaquette Phase 1 alone beat bip-shuf 16/16 (dist_ratio 1.0885->1.1109, 7W/0L standalone exact MILP p=0.00781), and 100% strictly-local Phase 2 retained 55.25%/47.20% edges (3.3x-3.8x chance) + 16/16 W0 memory + 8W/0L bip (p=0.00391) & 7W/0L gen (p=0.00781) standalone opt=True MILP wins. Binding Role 6 audit certified Theorem #26 [DERIVED] after patching Part 2(c) and held LOCALITY strictly at 2/4 pending a clean 3/3 PASS EXP-066b (fixing 40s MILP timeouts and 1/16 seed N64_s4=33.86%<35%)."
     },
     {
       "name": "TIME",

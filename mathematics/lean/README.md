@@ -2,7 +2,7 @@
 
 Pure **Lean 4.37.1** (zero external dependencies, zero `sorry`, zero `native_decide`, zero custom axioms) formal verification of Project Emergence's core algebraic, combinatorial, and dynamical theorems.
 
-## Verified Modules (`44` Core Theorems Across `9` Flagship Proofs)
+## Verified Modules (`50` Core Theorems Across `10` Flagship Proofs)
 
 | Module | Linked Prose Proof | Machine-Verified Claims (`[FORMALLY VERIFIED]`) |
 |---|---|---|
@@ -15,6 +15,7 @@ Pure **Lean 4.37.1** (zero external dependencies, zero `sorry`, zero `native_dec
 | [`DiscreteEinsteinHilbert.lean`](EmergenceProofs/DiscreteEinsteinHilbert.lean) | [Theorem #23](../proofs/discrete_einstein_hilbert_backreaction_theorem.md) | Exact 1-hop Kawasaki matter-swap energy delta $-g(\phi_v - \phi_u)(R_u - R_v)$; exact quadratic-completion curvature-mediated binding identity & binary cross-term $(\phi_u + \phi_v)^2 = \phi_u + \phi_v + 2\phi_u\phi_v$; exact quadratic non-collapse vertex lower bound across all integer degrees $d$. |
 | [`BipartiteMagnetizationBound.lean`](EmergenceProofs/BipartiteMagnetizationBound.lean) | [Theorem #24](../proofs/barrier_free_wedge_local_dynamics_theorem.md) | Exact bipartite magnetization-defect lower bound $\sum_v |d_v - k| \ge k|M|$ for all finite bipartite graphs and all $k \ge 1$; sharp unit-defect non-degree-4 count bound $\mathrm{frac}_{d=4}(G) \le 1 - 4|M|/N$. |
 | [`MagnetizationEnergyGap.lean`](EmergenceProofs/MagnetizationEnergyGap.lean) | [Theorem #25](../proofs/universal_magnetization_gap_pt_theorem.md) | Vertexwise discrete-convex wedge excess bound $2(f(d)-f(4)) \ge \Delta|d-4|$; universal **non-bipartite** magnetization energy gap $2(H_{\mathrm{wedge+spin}} - N f(4)) \ge 4\Delta|M| + (4|J|-2\Delta)E_{\mathrm{frust}} \ge 4\Delta|M|$ across ALL finite graphs (frustrated edges cannot evade the gap); exact Parallel Tempering and Frustration-H-REMD swap log-weight identities. |
+| [`ContinuousPlaquetteLocality.lean`](EmergenceProofs/ContinuousPlaquetteLocality.lean) | [Theorem #26](../proofs/continuous_plaquette_locality_theorem.md) | Universal bounded-plaquette curvature bound $\Phi''(z) \le 2$ (integer numerator sum-of-squares); exact two-sided Ollivier–Ricci sandwich $\frac{16}{5}\kappa^2 \le \Phi(c_4) \le 8\kappa^2$; extensive $\frac{8\beta}{5}|N_\square - N|$ plaquette energy gap, exact zero-gap iff $c_4 \equiv 2$ characterization, exact $+\beta N$ 4D hypercube $Q_4$ gap, and step-by-step strictly-local edge-retention bound $|E(A_1) \cap E(A)| \ge |E(A_1)| - K_{\mathrm{del}} - 2 K_{\mathrm{sw}}$. |
 
 ## How to Verify Locally
 
