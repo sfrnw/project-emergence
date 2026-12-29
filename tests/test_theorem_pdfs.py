@@ -5,6 +5,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from pypdf import PdfReader
+
 ROOT = Path(__file__).resolve().parents[1]
 PAPERS_DIR = ROOT / "mathematics" / "papers"
 MANUSCRIPTS_DIR = PAPERS_DIR / "manuscripts"
@@ -31,14 +33,27 @@ def _assert_valid_pdf(path: Path, min_bytes: int = 10_000) -> None:
     assert len(data) >= min_bytes, f"PDF too small ({len(data)} bytes): {path}"
     assert data.startswith(b"%PDF-"), f"Invalid PDF header in {path}"
     assert b"%%EOF" in data[-1024:], f"Truncated PDF (missing %%EOF) in {path}"
+    document = PdfReader(path)
+    assert document.metadata.author == "Aleksandr Safronov"
+    assert document.metadata.subject == "in collaboration with AI"
+    text = " ".join(" ".join(page.extract_text() for page in document.pages).split())
+    assert "MATHRENDERFAILED" not in text
+    count = 1 + len(list(MANUSCRIPTS_DIR.glob("paper_*.md"))) if path.name.startswith("project_") else 1
+    assert text.count("Aleksandr Safronov") == count
+    assert text.count("in collaboration with AI") == count
+    assert "Project Emergence Collaboration" not in text
+    for pattern, kind in FORBIDDEN_ACADEMIC_PATTERNS:
+        assert not re.search(pattern, text, re.I), f"{kind} in {path.name}"
 
 
 def test_manuscripts_strictly_academic_and_have_valid_pdfs() -> None:
     md_files = sorted(MANUSCRIPTS_DIR.glob("paper_*.md"))
-    assert len(md_files) >= 11, f"Expected >=11 academic manuscripts, found {len(md_files)}"
+    assert len(md_files) >= 12
     for md in md_files:
         txt = md.read_text(encoding="utf-8")
         assert "**Abstract.**" in txt, f"Missing Abstract in {md.name}"
+        assert "**Aleksandr Safronov** · *in collaboration with AI*" in txt
+        assert "## References" in txt
         for pat, desc in FORBIDDEN_ACADEMIC_PATTERNS:
             m = re.search(pat, txt, flags=re.I)
             assert m is None, f"Academic hygiene violation ({desc}: {m.group(0)!r}) in {md.name}"

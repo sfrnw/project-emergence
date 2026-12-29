@@ -1,5 +1,7 @@
 # Magnetization Bias in Replica Exchange on Finite Graphs
 
+**Aleksandr Safronov** · *in collaboration with AI*
+
 **Abstract.** We study replica exchange for an antiferromagnet whose graph can change. Scaling the spin interaction and the cost of incident edge pairs together gives a simple sufficient condition for a swap to transfer a balanced state to the more strongly coupled replica. The condition compares a degree defect with an energy excess. It holds independently of the size of any common geometric penalty. We prove that the local dynamics and the swaps preserve a product Gibbs law at fixed temperature. We also give a pair of graphs for which the swaps favor the imbalanced state.
 
 ## 1. A graph energy and its lower bound
@@ -50,6 +52,6 @@ We formalize seven integer identities and inequalities in Lean 4.37.1 in the mod
 
 ## References
 
-[1] Project Emergence Collaboration. *Universal Non-Bipartite Magnetization Energy Gaps and Replica-Exchange Cancellation on Finite Simple Graphs*, Paper XI, 2026.
+[1] A. Safronov. *Universal Non-Bipartite Magnetization Energy Gaps and Replica-Exchange Cancellation on Finite Simple Graphs*, Paper XI, 2026.
 
-[2] Project Emergence Collaboration. *Proposal Symmetry and Exact Connected-Component Conservation Under Strictly Local Graph Moves*, Paper VI, 2026.
+[2] A. Safronov. *Proposal Symmetry and Exact Connected-Component Conservation Under Strictly Local Graph Moves*, Paper VI, 2026.

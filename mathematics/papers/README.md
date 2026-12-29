@@ -1,6 +1,8 @@
 # Mathematical Papers & Collected Monograph (PDF)
 
-Mathematical papers with 67 statements formally verified in **Lean 4.37.1** ([`mathematics/lean/`](../lean/)).
+**Aleksandr Safronov** · *in collaboration with AI*
+
+Mathematical papers with 73 statements formally verified in **Lean 4.37.1** ([`mathematics/lean/`](../lean/)).
 
 ## Collected Monograph
 
@@ -12,14 +14,14 @@ Mathematical papers with 67 statements formally verified in **Lean 4.37.1** ([`m
 | :---: | :--- | :---: | :--- |
 | **I** | Hamming-Quotient Pseudometricity of Correlation Distances on Symmetric Binary Variables | [`PDF`](paper_01_symmetric_binary_metric.pdf) | `SymmetricBinaryMetric.lean` (2) |
 | **II** | Uniform Treewidth Bounds and Exponential Degree Growth in Synchronous Pure 1-Edge Graph Substitution | [`PDF`](paper_02_pure_edge_substitution_nogo.pdf) | `PureEdgeNoGo.lean` (5) |
-| **III** | Ising Square-Counting Limits, Extremal $(0,2)$-Shells, and Discrete Gauss–Bonnet Topology on Degree-Four Graphs | [`PDF`](paper_03_square_counting_and_gauss_bonnet.pdf) | `ClosedSurfaceGaussBonnet.lean & LocalityAndSquareBounds.lean` (8) |
+| **III** | Ising Square-Counting Limits, Extremal Square Counts, and Discrete Gauss–Bonnet Topology on Degree-Four Graphs | [`PDF`](paper_03_square_counting_and_gauss_bonnet.pdf) | `ClosedSurfaceGaussBonnet.lean & LocalityAndSquareBounds.lean` (8) |
 | **IV** | Diagonal Line-Momentum Conservation and Exact Cartesian-Envelope Invariance in the Margolus Elastic Block Gas | [`PDF`](paper_04_margolus_line_invariants.pdf) | `MargolusLineInvariants.lean` (5) |
 | **V** | Mixed-Degree Ollivier–Ricci Quantization and the Wedge-Cost Dimensional Staircase | [`PDF`](paper_05_wedge_ricci_quantization.pdf) | `WedgeRicciQuantization.lean` (5) |
 | **VI** | Proposal Symmetry and Exact Connected-Component Conservation Under Strictly Local Graph Moves | [`PDF`](paper_06_strictly_local_conservation.pdf) | `StrictlyLocalConservation.lean` (6) |
 | **VII** | Coordinate-Free Reversible Block Dynamics, Exact Lieb–Robinson Cones, and Period-Three Breathers on Flat Surfaces | [`PDF`](paper_07_coordinate_free_reversibility.pdf) | `CoordinateFreeReversibility.lean` (5) |
 | **VIII** | Continuous-to-Discrete Hypercube Collapse and Exact Bisection–Diameter Separation Between Flat Surfaces and Expanders | [`PDF`](paper_08_all_to_all_locality_separation.pdf) | `LocalityAndSquareBounds.lean` (5) |
 | **IX** | Continuous Simple-3-Path Plaquette Potentials, Ollivier–Ricci Energy Gaps, and Strictly-Local Edge Retention | [`PDF`](paper_09_continuous_plaquette_locality.pdf) | `ContinuousPlaquetteLocality.lean` (6) |
-| **X** | Variational Curvature-Mediated Attraction and Exact Detailed Balance in a Discrete Einstein–Hilbert Model | [`PDF`](paper_10_discrete_einstein_hilbert_backreaction.pdf) | `DiscreteEinsteinHilbert.lean` (4) |
+| **X** | Curvature Coupling and Replica Exchange on Finite Graphs | [`PDF`](paper_10_discrete_einstein_hilbert_backreaction.pdf) | `DiscreteEinsteinHilbert.lean & GHremdCancellation.lean` (10) |
 | **XI** | Universal Non-Bipartite Magnetization Energy Gaps and Replica-Exchange Cancellation on Finite Simple Graphs | [`PDF`](paper_11_magnetization_energy_gap.pdf) | `BipartiteMagnetizationBound.lean & MagnetizationEnergyGap.lean` (9) |
 | **XII** | Magnetization Bias in Replica Exchange on Finite Graphs | [`PDF`](paper_12_replica_exchange.pdf) | `LambdaScaleHremdPumping.lean` (7) |
 

@@ -37,6 +37,7 @@ pyarrow==26.0.1
 pydeck==0.9.4
 pygments==2.21.1
 pyparsing==3.3.4
+pypdf==7.1.0
 pytest==9.2.0
 python-dateutil==4.0.0
 python-multipart==0.0.37

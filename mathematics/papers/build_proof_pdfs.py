@@ -19,11 +19,16 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from pypdf import PdfReader, PdfWriter
+
 ROOT = Path(__file__).resolve().parents[2]
 PAPERS_DIR = ROOT / "mathematics" / "papers"
 MANUSCRIPTS_DIR = PAPERS_DIR / "manuscripts"
 DOCS_PAPERS_DIR = ROOT / "docs" / "papers"
 GH_BLOB = "https://github.com/sfrnw/project-emergence/blob/main"
+AUTHOR = "Aleksandr Safronov"
+CREDIT = "in collaboration with AI"
+BYLINE = f'<div class="paper-author">{AUTHOR}<br><em>{CREDIT}</em></div>'
 
 CHROME_CANDIDATES = [
     Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
@@ -115,8 +120,8 @@ PAPERS_SPEC: list[dict[str, str]] = [
         "file": "paper_10_discrete_einstein_hilbert_backreaction.md",
         "num": "X",
         "topic": "Discrete Curvature Backreaction",
-        "lean": "DiscreteEinsteinHilbert.lean",
-        "lean_count": "4",
+        "lean": "DiscreteEinsteinHilbert.lean & GHremdCancellation.lean",
+        "lean_count": "10",
     },
     {
         "file": "paper_11_magnetization_energy_gap.md",
@@ -170,7 +175,10 @@ h1.paper-title {
   font-size: 11pt;
   color: #111;
   margin-bottom: 3pt;
+  line-height: 1.28;
+  break-after: avoid;
 }
+.paper-author em { font-size: 9.5pt; color: #444; }
 .paper-date {
   text-align: center;
   font-size: 10.4pt;
@@ -211,6 +219,7 @@ p {
   text-align: justify;
   hyphens: auto;
 }
+p:has(code), li:has(code) { text-align: left; }
 ul, ol {
   margin: 4pt 0 8pt 0;
   padding-left: 20pt;
@@ -312,6 +321,10 @@ def split_manuscript(md_text: str) -> tuple[str, str, str]:
     idx += 1
     while idx < len(lines) and not lines[idx].strip():
         idx += 1
+    assert lines[idx].strip() == f"**{AUTHOR}** · *{CREDIT}*", f"Check byline in {title}"
+    idx += 1
+    while idx < len(lines) and not lines[idx].strip():
+        idx += 1
     abstract = ""
     if idx < len(lines) and lines[idx].strip().startswith("**Abstract.**"):
         abs_lines = [lines[idx].strip()[len("**Abstract.**"):].strip()]
@@ -320,6 +333,7 @@ def split_manuscript(md_text: str) -> tuple[str, str, str]:
             abs_lines.append(lines[idx].strip())
             idx += 1
         abstract = " ".join(abs_lines)
+    assert abstract, f"Missing abstract in {title}"
     body = "\n".join(lines[idx:]).strip()
     return title, abstract, body
 
@@ -481,12 +495,14 @@ def wrap_ams_html(doc_title: str, body_html: str, math_store: list[tuple[bool, s
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="{AUTHOR}">
 <title>{html.escape(doc_title)}</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <style>{AMS_CSS}</style>
 </head>
 <body>
+<div id="math-status">MATHRENDERFAILED</div>
 {body_html}
 <script>
 const __MATH__ = {math_json};
@@ -509,6 +525,10 @@ function renderAllMath() {{
       }}
     }}
   }});
+  if (!document.querySelector('.katex-error') &&
+      document.querySelectorAll('[data-m] .katex').length === __MATH__.length) {{
+    document.getElementById('math-status').remove();
+  }}
 }}
 if (document.readyState === 'loading') {{
   document.addEventListener('DOMContentLoaded', renderAllMath);
@@ -523,6 +543,7 @@ if (document.readyState === 'loading') {{
 
 def render_html_to_pdf(browser: Path, html_path: Path, pdf_path: Path, work_dir: Path) -> None:
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
+    raw_pdf = work_dir / f"{pdf_path.stem}.raw.pdf"
     prof_dir = work_dir / f"prof_{pdf_path.stem}"
     prof_dir.mkdir(parents=True, exist_ok=True)
     file_url = "file:///" + str(html_path.resolve()).replace("\\", "/")
@@ -534,12 +555,22 @@ def render_html_to_pdf(browser: Path, html_path: Path, pdf_path: Path, work_dir:
         "--no-pdf-header-footer",
         f"--user-data-dir={prof_dir}",
         "--virtual-time-budget=8000",
-        f"--print-to-pdf={pdf_path.resolve()}",
+        f"--print-to-pdf={raw_pdf.resolve()}",
         file_url,
     ]
     res = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-    if res.returncode != 0 or not pdf_path.exists() or pdf_path.stat().st_size < 1000:
+    if res.returncode != 0 or not raw_pdf.exists() or raw_pdf.stat().st_size < 1000:
         raise RuntimeError(f"PDF render failed for {pdf_path.name}: rc={res.returncode}\n{res.stderr}")
+    reader = PdfReader(raw_pdf)
+    fonts = [font.get_object().get("/BaseFont", "") for page in reader.pages
+             for font in page["/Resources"]["/Font"].get_object().values()]
+    if not any("KaTeX" in font for font in fonts):
+        raise RuntimeError(f"Missing math fonts in {pdf_path.name}")
+    if "MATHRENDERFAILED" in reader.pages[0].extract_text():
+        raise RuntimeError(f"Incomplete math rendering in {pdf_path.name}")
+    writer = PdfWriter(clone_from=reader)
+    writer.add_metadata({"/Author": AUTHOR, "/Subject": CREDIT})
+    writer.write(pdf_path)
 
 
 def build_single_paper(spec: dict[str, str]) -> tuple[str, str, str]:
@@ -555,7 +586,7 @@ def build_single_paper(spec: dict[str, str]) -> tuple[str, str, str]:
 
     full_body = f"""
 <h1 class="paper-title">{title_h}</h1>
-<div class="paper-author">Project Emergence Collaboration</div>
+{BYLINE}
 <div class="paper-date">December 2026</div>
 <div class="abstract-box">
   <div class="abstract-title">Abstract</div>
@@ -573,11 +604,11 @@ def build_monograph() -> str:
 
     parts.append(f"""
 <h1 class="paper-title">Mathematical Foundations of Emergent Geometry,<br>Locality, Reversibility, and Discrete Curvature Backreaction</h1>
-<div class="paper-author">Project Emergence Collaboration</div>
+{BYLINE}
 <div class="paper-date">December 2026</div>
 <div class="abstract-box">
   <div class="abstract-title">Abstract</div>
-  We collect {len(PAPERS_SPEC)} papers on metric geometry, flat surfaces, spatial locality, reversible dynamics, curvature-mediated attraction and replica exchange on finite graphs. We verify {LEAN_COUNT} algebraic and combinatorial statements in Lean 4.37.1. Each paper specifies which parts of its argument are formalized.
+  We collect {len(PAPERS_SPEC)} papers on metric geometry, flat surfaces, spatial locality, reversible dynamics, curvature coupling and replica exchange on finite graphs. We verify {LEAN_COUNT} algebraic and combinatorial statements in Lean 4.37.1. Each paper specifies which parts of its argument are formalized.
 </div>
 """)
 
@@ -596,7 +627,7 @@ def build_monograph() -> str:
         )
     parts.append(
         "<h2>Contents and Formal Verification Index</h2>"
-        "<p>Each paper below is available as a standalone PDF in <code>mathematics/papers/</code>, and its core theorems are machine-verified in pure Lean 4.37.1 under <code>mathematics/lean/EmergenceProofs/</code> (checked by <code>CheckAxioms.lean</code> with zero <code>sorry</code> and zero custom axioms).</p>"
+        "<p>Each chapter is available separately in <code>mathematics/papers/</code>. Counts refer to the specific statements audited by <code>CheckAxioms.lean</code> in <code>mathematics/lean/</code>. The remaining arguments are mathematical proofs in prose.</p>"
         "<table><thead><tr><th style='width:6%'>No.</th><th style='width:48%'>Paper Title</th><th style='width:18%'>Subject</th><th style='width:28%'>Lean 4 Module (Theorems)</th></tr></thead>"
         f"<tbody>{''.join(toc_rows)}</tbody></table>"
     )
@@ -612,6 +643,7 @@ def build_monograph() -> str:
             f'<div class="chapter-break">'
             f'<div class="chapter-num">Paper {spec["num"]} &middot; {html.escape(spec["topic"])}</div>'
             f'<div class="chapter-title">{title_h}</div>'
+            f'{BYLINE}'
             f'<div class="abstract-box"><div class="abstract-title">Abstract</div>{abs_h}</div>'
             f'{body_h}</div>'
         )
@@ -628,6 +660,8 @@ def build_monograph() -> str:
 def write_papers_readme() -> None:
     lines = [
         "# Mathematical Papers & Collected Monograph (PDF)",
+        "",
+        f"**{AUTHOR}** · *{CREDIT}*",
         "",
         f"Mathematical papers with {LEAN_COUNT} statements formally verified in **Lean 4.37.1** ([`mathematics/lean/`](../lean/)).",
         "",

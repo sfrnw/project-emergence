@@ -4,10 +4,11 @@ Pure **Lean 4.37.1** (zero external dependencies, zero `sorry`, zero `native_dec
 
 The [exchange statement checks](CheckExchange.lean) require all seven replica-exchange proofs to have the types recorded at `de42805`. Run `lake env lean CheckExchange.lean` after building the library. These checks use the imported definitions.
 
-## Verified Modules (`67` Core Theorems Across `13` Modules)
+## Verified Modules (`73` Core Theorems Across `14` Modules)
 
 | Module | Linked Prose Proof | Machine-Verified Claims (`[FORMALLY VERIFIED]`) |
 |---|---|---|
+| [`GHremdCancellation.lean`](EmergenceProofs/GHremdCancellation.lean) | [Curvature and exchange](../papers/manuscripts/paper_10_discrete_einstein_hilbert_backreaction.md) | Six rational identities and inequalities for constant-temperature coupling swaps. |
 | [`LambdaScaleHremdPumping.lean`](EmergenceProofs/LambdaScaleHremdPumping.lean) | [Replica exchange](../papers/manuscripts/paper_12_replica_exchange.md) | Seven integer statements covering cancellation, degree and energy bounds, conditional swap bias and the frustration-only comparison. |
 | [`SymmetricBinaryMetric.lean`](EmergenceProofs/SymmetricBinaryMetric.lean) | [Theorem #2](../proofs/symmetric_binary_correlation_metric_theorem.md) | Fair-bit Hamming/TV triangle inequality & symmetry over arbitrary finite sample spaces; exact `5/27` (`15/81`) `Bern(2/3)` AND-collider triangle-inequality counterexample. |
 | [`PureEdgeNoGo.lean`](EmergenceProofs/PureEdgeNoGo.lean) | [Theorem #1](../proofs/pure_edge_confluent_nogo_theorem.md) | Exact inductive degree recurrence $\deg_{G_g}(v) = \deg_{G_0}(v)\,d_H^g$, invariance at $d_H = 1$, unbounded exponential hub blowup exceeding any degree cap $B$ for $d_H \ge 2$, uniform 2-sum treewidth cap $\mathrm{tw}(G_g) \le \max(\mathrm{tw}(G_0), \mathrm{tw}(H+ab))$, and exclusion of arbitrarily large 2D square-grid minors. |

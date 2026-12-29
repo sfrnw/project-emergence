@@ -99,9 +99,11 @@ def test_lean_lake_build_and_axiom_audit() -> None:
         assert not disallowed, f"Disallowed axioms {disallowed} in {thm_name}"
     requested = re.findall(r"^#print axioms (\S+)", (LEAN_DIR / "CheckAxioms.lean").read_text(encoding="utf-8"), re.M)
     reported = re.findall(r"'([^']+)' (?:does not depend on any|depends on) axioms", ax_res.stdout)
-    assert len(set(requested)) == len(requested) == checked >= 67
+    assert len(set(requested)) == len(requested) == checked >= 73
     assert sorted(reported) == sorted(requested)
     assert sum(name.startswith("Emergence.LambdaScaleHremdPumping.") for name in reported) == 7
+
+    assert sum(name.startswith("EmergenceProofs.GHremdCancellation.") for name in reported) == 6
 
     # A name alone would also match a theorem with weakened conclusions.
     contract = (LEAN_DIR / "CheckExchange.lean").read_text(encoding="utf-8")

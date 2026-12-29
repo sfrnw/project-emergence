@@ -1,13 +1,17 @@
 # Proposal Symmetry and Exact Connected-Component Conservation Under Strictly Local Graph Moves
 
-**Abstract.** We analyze a strictly local radius-$\le 3$ Markov kernel on finite simple graphs combining $2$-hop edge toggles (`L2`), $3$-hop edge toggles (`L3`), and local $z$-switches (`LS`), without any global connectivity oracle or non-local edge additions. We prove that the `L2` center-neighborhood count is invariant under every valid `L2` move, yielding exact symmetric proposal ratios, that all three move classes preserve graph reachability identically—conserving the connected-component partition with probability $1$—and that star graphs $K_{1, n-1}$ admit zero valid `L3` or `LS` moves, establishing the strict necessity of `L2` moves for single-component ergodicity. All six structural and walk-induction theorems are formally verified in Lean 4.
+**Aleksandr Safronov** · *in collaboration with AI*
+
+**Abstract.** We analyze a strictly local radius-$\le 3$ Markov kernel on finite simple graphs combining $2$-hop edge toggles (`L2`), $3$-hop edge toggles (`L3`), and local $z$-switches (`LS`), without any global connectivity oracle or non-local edge additions. We prove that the `L2` center-neighborhood count is invariant under every valid `L2` move, yielding exact symmetric proposal ratios, that all three move classes preserve graph reachability identically—conserving the connected-component partition with probability $1$—and that star graphs $K_{1, n-1}$ admit zero valid `L3` or `LS` moves, establishing the strict necessity of `L2` moves for single-component ergodicity. Lean checks the underlying neighborhood identity, conservation of reachability and the star obstruction.
 
 ## 1. Strictly local radius-$\le 3$ moves
 
 Let $G = (V, E)$ be a finite simple graph on $N$ vertices. Define three strictly local graph updates requiring only local neighborhood inspection (radius $\le 3$) and zero global connectivity checks:
-1. **`L2` ($2$-hop wedge toggle).** Choose a center vertex $w \in V$ with $d_w \ge 2$ and an unordered pair of distinct neighbors $\{u, v\} \subseteq N_G(w)$. Toggle the edge $\{u, v\}$ (add if absent; delete if present). Notice that the length-$2$ path $u - w - v$ always persists after toggling $\{u, v\}$.
+1. **`L2` ($2$-hop wedge toggle).** Draw $w$ uniformly from all $N$ vertices. If $d_w < 2$, leave the state unchanged. Otherwise draw uniformly an unordered pair of distinct neighbors $\{u, v\} \subseteq N_G(w)$. Toggle the edge $\{u, v\}$ (add if absent; delete if present). Notice that the length-$2$ path $u - w - v$ always persists after toggling $\{u, v\}$.
 2. **`L3` ($3$-hop path toggle).** Choose a simple length-$3$ path $(u, a, b, v)$ in $G$ (with $u, a, b, v$ pairwise distinct and $\{u, a\}, \{a, b\}, \{b, v\} \in E$). Toggle the chord $\{u, v\}$. The length-$3$ path $u - a - b - v$ always persists after toggling $\{u, v\}$.
 3. **`LS` (local $z$-switch).** Choose a simple length-$3$ path $(u, a, b, v)$ in $G$ such that $\{u, b\}, \{a, v\} \notin E$ and $\{u, v\} \notin E$ (or the exact symmetric cross-pair configuration). Replace edges $\{u, a\}, \{b, v\}$ by $\{u, b\}, \{a, v\}$ while retaining the bridge $\{a, b\} \in E$.
+
+The proposal probabilities in the Metropolis–Hastings ratio [1] are conditional on the move class. Take the class probabilities to be independent of the graph. The reachability statements require only the move definitions and hold for any choice of paths.
 
 ## 2. Main theorems
 
@@ -21,15 +25,19 @@ $$\mathrm{Reachable}_{G'}(x, y) \iff \mathrm{Reachable}_G(x, y).$$
 
 ## 3. Proofs
 
-**Proof of Theorem 1.** Toggling the edge $\{u, v\}$ modifies only the adjacency entries $(u, v)$ and $(v, u)$. Since $w \notin \{u, v\}$ (the graph is loopless and $w$ is adjacent to both $u$ and $v$), the incident edge set of $w$ is untouched, so $N_{G'}(w) = N_G(w)$ and $d_{G'}(w) = d_G(w)$. The same holds for every vertex $z \notin \{u, v\}$, so $N_{G'}(u) \cap N_{G'}(v) = N_G(u) \cap N_G(v)$ and every center $w$ chooses the pair $\{u, v\}$ with identical probability $\frac{1}{N}\binom{d_w}{2}^{-1}$ in both directions. $\square$
+**Proof of Theorem 1.** Toggling the edge $\{u, v\}$ modifies only the adjacency entries $(u, v)$ and $(v, u)$. Since $w \notin \{u, v\}$ (the graph is loopless and $w$ is adjacent to both $u$ and $v$), the incident edge set of $w$ is untouched, so $N_{G'}(w) = N_G(w)$ and $d_{G'}(w) = d_G(w)$. The same holds for every vertex $z \notin \{u, v\}$, so $N_{G'}(u) \cap N_{G'}(v) = N_G(u) \cap N_G(v)$ and every center $w$ chooses the pair $\{u, v\}$ with identical probability $\frac{1}{N}\binom{d_w}{2}^{-1}$ in both directions. Summing over the same shared centers gives equality of the proposal probabilities. Conditioning the center on eligibility would change the result. For instance, closing a three-vertex path to a triangle would have probability one, while reversing that specific closure would have probability $1/3$. $\square$
 
 **Proof of Theorem 2.** We prove both implications by induction on walk length.
 - For **`L2`** (center $w$, toggled pair $\{u, v\}$): every edge of $G$ other than $\{u, v\}$ remains in $G'$, and $\{u, v\}$ is bridged by the intact length-$2$ path $u - w - v$ in both $G$ and $G'$. Replacing any traversal of $\{u, v\}$ by $u - w - v$ converts any $G$-walk into a $G'$-walk and conversely.
 - For **`L3`** (path $u - a - b - v$, toggled chord $\{u, v\}$): every edge other than $\{u, v\}$ is preserved, and $\{u, v\}$ is bridged by the intact length-$3$ path $u - a - b - v$ in both $G$ and $G'$, giving $\mathrm{Reachable}_{G'}(x, y) \iff \mathrm{Reachable}_G(x, y)$.
-- For **`LS`** (replacing $\{u, a\}, \{b, v\}$ by $\{u, b\}, \{a, v\}$ with $\{a, b\}$ intact): in $G'$, the removed edge $\{u, a\}$ is replaced by the $2$-step walk $u - b - a$, and $\{b, v\}$ is replaced by $b - a - v$. Symmetrically, in $G$, the newly added edge $\{u, b\}$ is replaced by $u - a - b$, and $\{a, v\}$ is replaced by $a - b - v$. Walk induction therefore preserves reachability in both directions. $\square$
+- For **`LS`** (replacing $\{u, a\}, \{b, v\}$ by $\{u, b\}, \{a, v\}$ with $\{a, b\}$ intact): in $G'$, the removed edge $\{u, a\}$ is replaced by the $2$-step walk $u - b - a$, and $\{b, v\}$ is replaced by $b - a - v$. Symmetrically, in $G$, the newly added edge $\{u, b\}$ is replaced by $u - a - b$, and $\{a, v\}$ is replaced by $a - b - v$. Walk induction therefore preserves reachability in both directions. Summing over the same shared centers gives equality of the proposal probabilities. Conditioning the center on eligibility would change the result. For instance, closing a three-vertex path to a triangle would have probability one, while reversing that specific closure would have probability $1/3$. $\square$
 
 **Proof of Proposition 3.** Every simple path of length $3$ contains two distinct internal vertices of degree at least $2$. In the star graph $K_{1, n-1}$, only the unique hub has degree $\ge 2$ while all $n - 1$ leaves have degree $1$, so no simple $3$-path exists. Because both `L3` and `LS` require an underlying simple $3$-path, neither move is enabled on $K_{1, n-1}$. $\square$
 
 ## 4. Formal verification in Lean 4
 
 All six theorems—`L2` center-neighborhood invariance, full walk-induction reachability equivalence for `L2`, `L3`, and `LS`, and non-existence of `L3` and `LS` moves on arbitrary star graphs—are formally verified in Lean 4.37.1 in `EmergenceProofs/StrictlyLocalConservation.lean` (`l2_center_neighborhood_invariant`, `l2_preserves_reachable`, `l3_preserves_reachable`, `ls_preserves_reachable`, `star_has_no_l3_move`, `star_has_no_ls_move`).
+
+## References
+
+1. W. K. Hastings, *Monte Carlo sampling methods using Markov chains and their applications*, Biometrika **57** (1970), 97–109.

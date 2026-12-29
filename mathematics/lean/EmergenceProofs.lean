@@ -11,3 +11,4 @@ import EmergenceProofs.LambdaScaleHremdPumping
 import EmergenceProofs.ContinuousPlaquetteLocality
 import EmergenceProofs.PureEdgeNoGo
 import EmergenceProofs.ClosedSurfaceGaussBonnet
+import EmergenceProofs.GHremdCancellation
