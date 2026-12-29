@@ -1,0 +1,2983 @@
+{
+  "summary": {
+    "point": {
+      "example_margin": "-5/4",
+      "wins": 20,
+      "ties": 2,
+      "losses": 14,
+      "36": {
+        "restricted_n": 7,
+        "all": {
+          "adjacent": {
+            "energy": "-1885/4",
+            "keys": [
+              "b/36/0"
+            ]
+          },
+          "separated": {
+            "energy": "-945/2",
+            "keys": [
+              "c/36/3"
+            ]
+          },
+          "margin": "-5/4"
+        },
+        "restricted": {
+          "adjacent": {
+            "energy": "-1885/4",
+            "keys": [
+              "b/36/0"
+            ]
+          },
+          "separated": {
+            "energy": "-945/2",
+            "keys": [
+              "c/36/3"
+            ]
+          },
+          "margin": "-5/4"
+        }
+      },
+      "48": {
+        "restricted_n": 4,
+        "all": {
+          "adjacent": {
+            "energy": "-2497/4",
+            "keys": [
+              "b/48/5"
+            ]
+          },
+          "separated": {
+            "energy": "-2497/4",
+            "keys": [
+              "b/48/5"
+            ]
+          },
+          "margin": "0"
+        },
+        "restricted": {
+          "adjacent": {
+            "energy": "-2497/4",
+            "keys": [
+              "b/48/5"
+            ]
+          },
+          "separated": {
+            "energy": "-2497/4",
+            "keys": [
+              "b/48/5"
+            ]
+          },
+          "margin": "0"
+        }
+      }
+    },
+    "neighbor": {
+      "example_margin": "17/20",
+      "wins": 23,
+      "ties": 2,
+      "losses": 11,
+      "36": {
+        "restricted_n": 7,
+        "all": {
+          "adjacent": {
+            "energy": "-9487/20",
+            "keys": [
+              "b/36/0"
+            ]
+          },
+          "separated": {
+            "energy": "-947/2",
+            "keys": [
+              "c/36/3"
+            ]
+          },
+          "margin": "17/20"
+        },
+        "restricted": {
+          "adjacent": {
+            "energy": "-9487/20",
+            "keys": [
+              "b/36/0"
+            ]
+          },
+          "separated": {
+            "energy": "-947/2",
+            "keys": [
+              "c/36/3"
+            ]
+          },
+          "margin": "17/20"
+        }
+      },
+      "48": {
+        "restricted_n": 4,
+        "all": {
+          "adjacent": {
+            "energy": "-24979/40",
+            "keys": [
+              "b/48/5"
+            ]
+          },
+          "separated": {
+            "energy": "-25021/40",
+            "keys": [
+              "b/48/5"
+            ]
+          },
+          "margin": "-21/20"
+        },
+        "restricted": {
+          "adjacent": {
+            "energy": "-24979/40",
+            "keys": [
+              "b/48/5"
+            ]
+          },
+          "separated": {
+            "energy": "-25021/40",
+            "keys": [
+              "b/48/5"
+            ]
+          },
+          "margin": "-21/20"
+        }
+      }
+    }
+  },
+  "graphs": {
+    "b/36/0": {
+      "n": 36,
+      "bulk": "-1847/4",
+      "k2": "5/4",
+      "varying": true,
+      "restricted": true,
+      "original": [
+        6,
+        24,
+        1
+      ],
+      "point": {
+        "adjacent": "-1885/4",
+        "separated": "-933/2",
+        "margin": "19/4",
+        "winners": {
+          "adjacent": [
+            [
+              6,
+              24,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              0,
+              6,
+              2
+            ],
+            [
+              0,
+              24,
+              3
+            ],
+            [
+              1,
+              6,
+              4
+            ],
+            [
+              1,
+              24,
+              5
+            ],
+            [
+              2,
+              6,
+              6
+            ],
+            [
+              2,
+              24,
+              5
+            ],
+            [
+              3,
+              6,
+              4
+            ],
+            [
+              3,
+              24,
+              5
+            ],
+            [
+              4,
+              6,
+              2
+            ],
+            [
+              5,
+              24,
+              2
+            ],
+            [
+              6,
+              8,
+              5
+            ],
+            [
+              6,
+              9,
+              5
+            ],
+            [
+              6,
+              10,
+              6
+            ],
+            [
+              6,
+              11,
+              6
+            ],
+            [
+              6,
+              13,
+              4
+            ],
+            [
+              6,
+              14,
+              5
+            ],
+            [
+              6,
+              15,
+              5
+            ],
+            [
+              6,
+              17,
+              5
+            ],
+            [
+              6,
+              18,
+              3
+            ],
+            [
+              6,
+              19,
+              2
+            ],
+            [
+              6,
+              20,
+              6
+            ],
+            [
+              6,
+              21,
+              3
+            ],
+            [
+              6,
+              26,
+              2
+            ],
+            [
+              6,
+              27,
+              3
+            ],
+            [
+              6,
+              28,
+              5
+            ],
+            [
+              6,
+              29,
+              4
+            ],
+            [
+              6,
+              30,
+              4
+            ],
+            [
+              6,
+              31,
+              6
+            ],
+            [
+              6,
+              32,
+              5
+            ],
+            [
+              6,
+              33,
+              2
+            ],
+            [
+              6,
+              34,
+              5
+            ],
+            [
+              6,
+              35,
+              3
+            ],
+            [
+              7,
+              24,
+              2
+            ],
+            [
+              8,
+              24,
+              6
+            ],
+            [
+              9,
+              24,
+              4
+            ],
+            [
+              10,
+              24,
+              5
+            ],
+            [
+              11,
+              24,
+              5
+            ],
+            [
+              13,
+              24,
+              3
+            ],
+            [
+              14,
+              24,
+              4
+            ],
+            [
+              15,
+              24,
+              6
+            ],
+            [
+              17,
+              24,
+              6
+            ],
+            [
+              18,
+              24,
+              4
+            ],
+            [
+              19,
+              24,
+              3
+            ],
+            [
+              20,
+              24,
+              5
+            ],
+            [
+              21,
+              24,
+              2
+            ],
+            [
+              23,
+              24,
+              2
+            ],
+            [
+              24,
+              27,
+              2
+            ],
+            [
+              24,
+              28,
+              6
+            ],
+            [
+              24,
+              29,
+              5
+            ],
+            [
+              24,
+              30,
+              3
+            ],
+            [
+              24,
+              31,
+              5
+            ],
+            [
+              24,
+              32,
+              6
+            ],
+            [
+              24,
+              34,
+              4
+            ],
+            [
+              24,
+              35,
+              4
+            ]
+          ]
+        },
+        "original_energy": "-1885/4",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-9487/20",
+        "separated": "-9403/20",
+        "margin": "21/5",
+        "winners": {
+          "adjacent": [
+            [
+              6,
+              24,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              4,
+              6,
+              2
+            ],
+            [
+              5,
+              24,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-9487/20",
+        "original_field_sum": "3"
+      }
+    },
+    "b/36/1": {
+      "n": 36,
+      "bulk": "-3451/8",
+      "k2": "17/8",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        0,
+        21,
+        1
+      ],
+      "point": {
+        "adjacent": "-14241/32",
+        "separated": "-3527/8",
+        "margin": "133/32",
+        "winners": {
+          "adjacent": [
+            [
+              0,
+              21,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              21,
+              26,
+              5
+            ],
+            [
+              21,
+              28,
+              4
+            ]
+          ]
+        },
+        "original_energy": "-14241/32",
+        "original_field_sum": "23/8"
+      },
+      "neighbor": {
+        "adjacent": "-3661/8",
+        "separated": "-17927/40",
+        "margin": "189/20",
+        "winners": {
+          "adjacent": [
+            [
+              0,
+              21,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              12,
+              21,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-3661/8",
+        "original_field_sum": "25/4"
+      }
+    },
+    "b/36/2": {
+      "n": 36,
+      "bulk": "-17343/40",
+      "k2": "237/200",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        13,
+        23,
+        2
+      ],
+      "point": {
+        "adjacent": "-17533/40",
+        "separated": "-1759/4",
+        "margin": "-57/40",
+        "winners": {
+          "adjacent": [
+            [
+              13,
+              26,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              13,
+              23,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-1759/4",
+        "original_field_sum": "13/10"
+      },
+      "neighbor": {
+        "adjacent": "-87933/200",
+        "separated": "-4383/10",
+        "margin": "273/200",
+        "winners": {
+          "adjacent": [
+            [
+              13,
+              26,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              13,
+              23,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-4383/10",
+        "original_field_sum": "9/8"
+      }
+    },
+    "b/36/3": {
+      "n": 36,
+      "bulk": "-13929/32",
+      "k2": "43/32",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        21,
+        25,
+        7
+      ],
+      "point": {
+        "adjacent": "-14157/32",
+        "separated": "-14233/32",
+        "margin": "-19/8",
+        "winners": {
+          "adjacent": [
+            [
+              18,
+              25,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              21,
+              25,
+              7
+            ]
+          ]
+        },
+        "original_energy": "-14233/32",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-71031/160",
+        "separated": "-71367/160",
+        "margin": "-21/10",
+        "winners": {
+          "adjacent": [
+            [
+              18,
+              25,
+              1
+            ],
+            [
+              21,
+              26,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              21,
+              25,
+              7
+            ]
+          ]
+        },
+        "original_energy": "-71367/160",
+        "original_field_sum": "41/16"
+      }
+    },
+    "b/36/4": {
+      "n": 36,
+      "bulk": "-17821/40",
+      "k2": "279/200",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        5,
+        34,
+        7
+      ],
+      "point": {
+        "adjacent": "-9053/20",
+        "separated": "-18201/40",
+        "margin": "-19/8",
+        "winners": {
+          "adjacent": [
+            [
+              5,
+              6,
+              1
+            ],
+            [
+              16,
+              34,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              5,
+              34,
+              7
+            ]
+          ]
+        },
+        "original_energy": "-18201/40",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-45529/100",
+        "separated": "-91331/200",
+        "margin": "-273/200",
+        "winners": {
+          "adjacent": [
+            [
+              5,
+              6,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              5,
+              34,
+              7
+            ]
+          ]
+        },
+        "original_energy": "-91331/200",
+        "original_field_sum": "53/20"
+      }
+    },
+    "b/36/5": {
+      "n": 36,
+      "bulk": "-17863/40",
+      "k2": "237/200",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        28,
+        32,
+        3
+      ],
+      "point": {
+        "adjacent": "-4537/10",
+        "separated": "-3641/8",
+        "margin": "-57/40",
+        "winners": {
+          "adjacent": [
+            [
+              25,
+              28,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              28,
+              32,
+              3
+            ]
+          ]
+        },
+        "original_energy": "-3641/8",
+        "original_field_sum": "9/5"
+      },
+      "neighbor": {
+        "adjacent": "-18283/40",
+        "separated": "-91373/200",
+        "margin": "21/100",
+        "winners": {
+          "adjacent": [
+            [
+              25,
+              28,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              28,
+              32,
+              3
+            ]
+          ]
+        },
+        "original_energy": "-91373/200",
+        "original_field_sum": "49/20"
+      }
+    },
+    "b/36/6": {
+      "n": 36,
+      "bulk": "-3541/8",
+      "k2": "79/40",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        11,
+        19,
+        4
+      ],
+      "point": {
+        "adjacent": "-2244/5",
+        "separated": "-18047/40",
+        "margin": "-19/8",
+        "winners": {
+          "adjacent": [
+            [
+              11,
+              26,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              11,
+              19,
+              4
+            ]
+          ]
+        },
+        "original_energy": "-18047/40",
+        "original_field_sum": "9/5"
+      },
+      "neighbor": {
+        "adjacent": "-89491/200",
+        "separated": "-89953/200",
+        "margin": "-231/100",
+        "winners": {
+          "adjacent": [
+            [
+              11,
+              26,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              11,
+              19,
+              4
+            ]
+          ]
+        },
+        "original_energy": "-89953/200",
+        "original_field_sum": "17/10"
+      }
+    },
+    "b/36/7": {
+      "n": 36,
+      "bulk": "-35551/80",
+      "k2": "649/400",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        14,
+        27,
+        1
+      ],
+      "point": {
+        "adjacent": "-36311/80",
+        "separated": "-7209/16",
+        "margin": "133/40",
+        "winners": {
+          "adjacent": [
+            [
+              14,
+              27,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              1,
+              14,
+              5
+            ],
+            [
+              1,
+              27,
+              6
+            ],
+            [
+              7,
+              14,
+              4
+            ],
+            [
+              7,
+              27,
+              5
+            ]
+          ]
+        },
+        "original_energy": "-36311/80",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-7295/16",
+        "separated": "-36139/80",
+        "margin": "21/5",
+        "winners": {
+          "adjacent": [
+            [
+              14,
+              27,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              14,
+              15,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-7295/16",
+        "original_field_sum": "11/4"
+      }
+    },
+    "b/36/8": {
+      "n": 36,
+      "bulk": "-138919/320",
+      "k2": "1721/1600",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        3,
+        29,
+        5
+      ],
+      "point": {
+        "adjacent": "-140249/320",
+        "separated": "-140819/320",
+        "margin": "-57/32",
+        "winners": {
+          "adjacent": [
+            [
+              23,
+              29,
+              1
+            ],
+            [
+              29,
+              31,
+              1
+            ],
+            [
+              29,
+              34,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              3,
+              29,
+              5
+            ]
+          ]
+        },
+        "original_energy": "-140819/320",
+        "original_field_sum": "5/4"
+      },
+      "neighbor": {
+        "adjacent": "-702407/1600",
+        "separated": "-702743/1600",
+        "margin": "-21/100",
+        "winners": {
+          "adjacent": [
+            [
+              29,
+              34,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              3,
+              29,
+              5
+            ]
+          ]
+        },
+        "original_energy": "-702743/1600",
+        "original_field_sum": "97/80"
+      }
+    },
+    "b/36/9": {
+      "n": 36,
+      "bulk": "-8873/20",
+      "k2": "177/100",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        30,
+        34,
+        6
+      ],
+      "point": {
+        "adjacent": "-18031/40",
+        "separated": "-2261/5",
+        "margin": "-57/40",
+        "winners": {
+          "adjacent": [
+            [
+              22,
+              34,
+              1
+            ],
+            [
+              23,
+              34,
+              1
+            ],
+            [
+              26,
+              34,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              30,
+              34,
+              6
+            ]
+          ]
+        },
+        "original_energy": "-2261/5",
+        "original_field_sum": "9/5"
+      },
+      "neighbor": {
+        "adjacent": "-2276/5",
+        "separated": "-91187/200",
+        "margin": "-147/200",
+        "winners": {
+          "adjacent": [
+            [
+              22,
+              34,
+              1
+            ],
+            [
+              23,
+              34,
+              1
+            ],
+            [
+              26,
+              34,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              30,
+              34,
+              6
+            ]
+          ]
+        },
+        "original_energy": "-91187/200",
+        "original_field_sum": "117/40"
+      }
+    },
+    "b/48/0": {
+      "n": 48,
+      "bulk": "-187361/320",
+      "k2": "3199/1600",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        10,
+        16,
+        1
+      ],
+      "point": {
+        "adjacent": "-190401/320",
+        "separated": "-189071/320",
+        "margin": "133/32",
+        "winners": {
+          "adjacent": [
+            [
+              10,
+              16,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              8,
+              10,
+              4
+            ],
+            [
+              8,
+              16,
+              5
+            ],
+            [
+              10,
+              22,
+              6
+            ],
+            [
+              16,
+              22,
+              7
+            ]
+          ]
+        },
+        "original_energy": "-190401/320",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-38245/64",
+        "separated": "-189713/320",
+        "margin": "189/40",
+        "winners": {
+          "adjacent": [
+            [
+              10,
+              16,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              16,
+              38,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-38245/64",
+        "original_field_sum": "23/8"
+      }
+    },
+    "b/48/1": {
+      "n": 48,
+      "bulk": "-37343/64",
+      "k2": "769/320",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        15,
+        16,
+        1
+      ],
+      "point": {
+        "adjacent": "-37875/64",
+        "separated": "-37723/64",
+        "margin": "19/8",
+        "winners": {
+          "adjacent": [
+            [
+              15,
+              16,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              15,
+              26,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-37875/64",
+        "original_field_sum": "7/4"
+      },
+      "neighbor": {
+        "adjacent": "-189991/320",
+        "separated": "-37763/64",
+        "margin": "147/40",
+        "winners": {
+          "adjacent": [
+            [
+              15,
+              16,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              16,
+              39,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-189991/320",
+        "original_field_sum": "39/16"
+      }
+    },
+    "b/48/2": {
+      "n": 48,
+      "bulk": "-187403/320",
+      "k2": "3157/1600",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        6,
+        37,
+        1
+      ],
+      "point": {
+        "adjacent": "-190443/320",
+        "separated": "-189683/320",
+        "margin": "19/8",
+        "winners": {
+          "adjacent": [
+            [
+              6,
+              37,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              37,
+              44,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-190443/320",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-960871/1600",
+        "separated": "-190931/320",
+        "margin": "777/200",
+        "winners": {
+          "adjacent": [
+            [
+              6,
+              37,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              6,
+              32,
+              2
+            ],
+            [
+              37,
+              44,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-960871/1600",
+        "original_field_sum": "71/20"
+      }
+    },
+    "b/48/3": {
+      "n": 48,
+      "bulk": "-37667/64",
+      "k2": "121/64",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        26,
+        42,
+        1
+      ],
+      "point": {
+        "adjacent": "-38123/64",
+        "separated": "-37933/64",
+        "margin": "95/32",
+        "winners": {
+          "adjacent": [
+            [
+              26,
+              42,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              2,
+              42,
+              2
+            ],
+            [
+              16,
+              26,
+              2
+            ],
+            [
+              16,
+              42,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-38123/64",
+        "original_field_sum": "3/2"
+      },
+      "neighbor": {
+        "adjacent": "-191359/320",
+        "separated": "-190183/320",
+        "margin": "147/40",
+        "winners": {
+          "adjacent": [
+            [
+              26,
+              42,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              20,
+              26,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-191359/320",
+        "original_field_sum": "9/4"
+      }
+    },
+    "b/48/4": {
+      "n": 48,
+      "bulk": "-182513/320",
+      "k2": "3087/1600",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        22,
+        37,
+        1
+      ],
+      "point": {
+        "adjacent": "-185553/320",
+        "separated": "-184793/320",
+        "margin": "19/8",
+        "winners": {
+          "adjacent": [
+            [
+              22,
+              37,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              17,
+              22,
+              4
+            ],
+            [
+              17,
+              37,
+              5
+            ]
+          ]
+        },
+        "original_energy": "-185553/320",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-933229/1600",
+        "separated": "-185369/320",
+        "margin": "399/100",
+        "winners": {
+          "adjacent": [
+            [
+              22,
+              37,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              7,
+              37,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-933229/1600",
+        "original_field_sum": "123/40"
+      }
+    },
+    "b/48/5": {
+      "n": 48,
+      "bulk": "-4937/8",
+      "k2": "11/8",
+      "varying": true,
+      "restricted": true,
+      "original": [
+        37,
+        43,
+        7
+      ],
+      "point": {
+        "adjacent": "-2497/4",
+        "separated": "-2497/4",
+        "margin": "0",
+        "winners": {
+          "adjacent": [
+            [
+              12,
+              43,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              21,
+              43,
+              6
+            ],
+            [
+              37,
+              43,
+              7
+            ]
+          ]
+        },
+        "original_energy": "-2497/4",
+        "original_field_sum": "3/2"
+      },
+      "neighbor": {
+        "adjacent": "-24979/40",
+        "separated": "-25021/40",
+        "margin": "-21/20",
+        "winners": {
+          "adjacent": [
+            [
+              2,
+              43,
+              1
+            ],
+            [
+              12,
+              43,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              21,
+              43,
+              6
+            ],
+            [
+              37,
+              43,
+              7
+            ]
+          ]
+        },
+        "original_energy": "-25021/40",
+        "original_field_sum": "2"
+      }
+    },
+    "b/48/6": {
+      "n": 48,
+      "bulk": "-4917/8",
+      "k2": "15/8",
+      "varying": true,
+      "restricted": true,
+      "original": [
+        1,
+        47,
+        1
+      ],
+      "point": {
+        "adjacent": "-2487/4",
+        "separated": "-4955/8",
+        "margin": "19/8",
+        "winners": {
+          "adjacent": [
+            [
+              1,
+              47,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              1,
+              3,
+              6
+            ],
+            [
+              1,
+              4,
+              2
+            ],
+            [
+              1,
+              5,
+              2
+            ],
+            [
+              1,
+              7,
+              5
+            ],
+            [
+              1,
+              12,
+              5
+            ],
+            [
+              1,
+              13,
+              3
+            ],
+            [
+              1,
+              14,
+              4
+            ],
+            [
+              1,
+              18,
+              3
+            ],
+            [
+              1,
+              21,
+              4
+            ],
+            [
+              1,
+              27,
+              2
+            ],
+            [
+              1,
+              30,
+              5
+            ],
+            [
+              1,
+              32,
+              4
+            ],
+            [
+              1,
+              35,
+              6
+            ],
+            [
+              1,
+              36,
+              3
+            ],
+            [
+              1,
+              37,
+              5
+            ],
+            [
+              1,
+              38,
+              2
+            ],
+            [
+              1,
+              39,
+              6
+            ],
+            [
+              1,
+              40,
+              5
+            ],
+            [
+              1,
+              44,
+              4
+            ],
+            [
+              1,
+              45,
+              5
+            ],
+            [
+              1,
+              46,
+              3
+            ]
+          ]
+        },
+        "original_energy": "-2487/4",
+        "original_field_sum": "3/2"
+      },
+      "neighbor": {
+        "adjacent": "-24921/40",
+        "separated": "-4959/8",
+        "margin": "63/20",
+        "winners": {
+          "adjacent": [
+            [
+              1,
+              47,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              1,
+              4,
+              2
+            ],
+            [
+              1,
+              5,
+              2
+            ],
+            [
+              1,
+              27,
+              2
+            ],
+            [
+              1,
+              30,
+              5
+            ],
+            [
+              1,
+              38,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-24921/40",
+        "original_field_sum": "2"
+      }
+    },
+    "b/48/7": {
+      "n": 48,
+      "bulk": "-183003/320",
+      "k2": "3397/1600",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        4,
+        35,
+        6
+      ],
+      "point": {
+        "adjacent": "-184523/320",
+        "separated": "-184903/320",
+        "margin": "-19/16",
+        "winners": {
+          "adjacent": [
+            [
+              6,
+              35,
+              1
+            ],
+            [
+              35,
+              38,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              4,
+              6,
+              5
+            ],
+            [
+              4,
+              35,
+              6
+            ],
+            [
+              4,
+              38,
+              7
+            ]
+          ]
+        },
+        "original_energy": "-184903/320",
+        "original_field_sum": "5/4"
+      },
+      "neighbor": {
+        "adjacent": "-184851/320",
+        "separated": "-184851/320",
+        "margin": "0",
+        "winners": {
+          "adjacent": [
+            [
+              35,
+              38,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              4,
+              38,
+              7
+            ],
+            [
+              6,
+              38,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-184683/320",
+        "original_field_sum": "5/4"
+      }
+    },
+    "c/36/0": {
+      "n": 36,
+      "bulk": "-3669/8",
+      "k2": "15/8",
+      "varying": true,
+      "restricted": true,
+      "original": [
+        8,
+        31,
+        1
+      ],
+      "point": {
+        "adjacent": "-3745/8",
+        "separated": "-1863/4",
+        "margin": "19/8",
+        "winners": {
+          "adjacent": [
+            [
+              8,
+              31,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              8,
+              24,
+              6
+            ],
+            [
+              24,
+              31,
+              5
+            ]
+          ]
+        },
+        "original_energy": "-3745/8",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-18849/40",
+        "separated": "-18681/40",
+        "margin": "21/5",
+        "winners": {
+          "adjacent": [
+            [
+              8,
+              31,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              8,
+              24,
+              6
+            ],
+            [
+              24,
+              31,
+              5
+            ]
+          ]
+        },
+        "original_energy": "-18849/40",
+        "original_field_sum": "3"
+      }
+    },
+    "c/36/1": {
+      "n": 36,
+      "bulk": "-432",
+      "k2": "2",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        9,
+        26,
+        2
+      ],
+      "point": {
+        "adjacent": "-883/2",
+        "separated": "-14109/32",
+        "margin": "19/32",
+        "winners": {
+          "adjacent": [
+            [
+              9,
+              29,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              9,
+              26,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-14109/32",
+        "original_field_sum": "15/8"
+      },
+      "neighbor": {
+        "adjacent": "-17973/40",
+        "separated": "-1791/4",
+        "margin": "63/40",
+        "winners": {
+          "adjacent": [
+            [
+              9,
+              29,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              9,
+              26,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-1791/4",
+        "original_field_sum": "15/4"
+      }
+    },
+    "c/36/2": {
+      "n": 36,
+      "bulk": "-3659/8",
+      "k2": "17/8",
+      "varying": true,
+      "restricted": true,
+      "original": [
+        8,
+        14,
+        1
+      ],
+      "point": {
+        "adjacent": "-3735/8",
+        "separated": "-929/2",
+        "margin": "19/8",
+        "winners": {
+          "adjacent": [
+            [
+              8,
+              14,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              0,
+              8,
+              2
+            ],
+            [
+              8,
+              34,
+              2
+            ],
+            [
+              14,
+              19,
+              2
+            ],
+            [
+              14,
+              34,
+              3
+            ]
+          ]
+        },
+        "original_energy": "-3735/8",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-18883/40",
+        "separated": "-18757/40",
+        "margin": "63/20",
+        "winners": {
+          "adjacent": [
+            [
+              8,
+              14,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              14,
+              19,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-18883/40",
+        "original_field_sum": "7/2"
+      }
+    },
+    "c/36/3": {
+      "n": 36,
+      "bulk": "-463",
+      "k2": "1",
+      "varying": true,
+      "restricted": true,
+      "original": [
+        19,
+        33,
+        4
+      ],
+      "point": {
+        "adjacent": "-3761/8",
+        "separated": "-945/2",
+        "margin": "-19/8",
+        "winners": {
+          "adjacent": [
+            [
+              6,
+              19,
+              1
+            ],
+            [
+              26,
+              33,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              19,
+              33,
+              4
+            ]
+          ]
+        },
+        "original_energy": "-945/2",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-9449/20",
+        "separated": "-947/2",
+        "margin": "-21/20",
+        "winners": {
+          "adjacent": [
+            [
+              6,
+              19,
+              1
+            ],
+            [
+              26,
+              33,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              19,
+              33,
+              4
+            ]
+          ]
+        },
+        "original_energy": "-947/2",
+        "original_field_sum": "5/2"
+      }
+    },
+    "c/36/4": {
+      "n": 36,
+      "bulk": "-3679/8",
+      "k2": "13/8",
+      "varying": true,
+      "restricted": true,
+      "original": [
+        4,
+        5,
+        1
+      ],
+      "point": {
+        "adjacent": "-3755/8",
+        "separated": "-467",
+        "margin": "19/8",
+        "winners": {
+          "adjacent": [
+            [
+              4,
+              5,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              2,
+              4,
+              2
+            ],
+            [
+              5,
+              15,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-3755/8",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-18941/40",
+        "separated": "-18857/40",
+        "margin": "21/10",
+        "winners": {
+          "adjacent": [
+            [
+              4,
+              5,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              2,
+              4,
+              2
+            ],
+            [
+              5,
+              15,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-18941/40",
+        "original_field_sum": "13/4"
+      }
+    },
+    "c/36/5": {
+      "n": 36,
+      "bulk": "-458",
+      "k2": "2",
+      "varying": true,
+      "restricted": true,
+      "original": [
+        22,
+        32,
+        5
+      ],
+      "point": {
+        "adjacent": "-3721/8",
+        "separated": "-935/2",
+        "margin": "-19/8",
+        "winners": {
+          "adjacent": [
+            [
+              10,
+              22,
+              1
+            ],
+            [
+              11,
+              22,
+              1
+            ],
+            [
+              14,
+              22,
+              1
+            ],
+            [
+              17,
+              32,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              22,
+              32,
+              5
+            ]
+          ]
+        },
+        "original_energy": "-935/2",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-2353/5",
+        "separated": "-2353/5",
+        "margin": "0",
+        "winners": {
+          "adjacent": [
+            [
+              14,
+              22,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              17,
+              22,
+              6
+            ],
+            [
+              22,
+              32,
+              5
+            ]
+          ]
+        },
+        "original_energy": "-2353/5",
+        "original_field_sum": "3"
+      }
+    },
+    "c/36/6": {
+      "n": 36,
+      "bulk": "-27713/64",
+      "k2": "115/64",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        8,
+        31,
+        1
+      ],
+      "point": {
+        "adjacent": "-28283/64",
+        "separated": "-28245/64",
+        "margin": "19/32",
+        "winners": {
+          "adjacent": [
+            [
+              8,
+              31,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              8,
+              18,
+              4
+            ],
+            [
+              8,
+              35,
+              5
+            ]
+          ]
+        },
+        "original_energy": "-28283/64",
+        "original_field_sum": "15/8"
+      },
+      "neighbor": {
+        "adjacent": "-142933/320",
+        "separated": "-141841/320",
+        "margin": "273/80",
+        "winners": {
+          "adjacent": [
+            [
+              8,
+              31,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              8,
+              22,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-142933/320",
+        "original_field_sum": "13/4"
+      }
+    },
+    "c/36/7": {
+      "n": 36,
+      "bulk": "-13889/32",
+      "k2": "51/32",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        14,
+        15,
+        6
+      ],
+      "point": {
+        "adjacent": "-14117/32",
+        "separated": "-14193/32",
+        "margin": "-19/8",
+        "winners": {
+          "adjacent": [
+            [
+              9,
+              15,
+              1
+            ],
+            [
+              15,
+              20,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              14,
+              15,
+              6
+            ]
+          ]
+        },
+        "original_energy": "-14193/32",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-14225/32",
+        "separated": "-71209/160",
+        "margin": "-21/40",
+        "winners": {
+          "adjacent": [
+            [
+              9,
+              15,
+              1
+            ],
+            [
+              15,
+              20,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              14,
+              15,
+              6
+            ]
+          ]
+        },
+        "original_energy": "-71209/160",
+        "original_field_sum": "21/8"
+      }
+    },
+    "c/36/8": {
+      "n": 36,
+      "bulk": "-3659/8",
+      "k2": "17/8",
+      "varying": true,
+      "restricted": true,
+      "original": [
+        18,
+        29,
+        1
+      ],
+      "point": {
+        "adjacent": "-3735/8",
+        "separated": "-929/2",
+        "margin": "19/8",
+        "winners": {
+          "adjacent": [
+            [
+              18,
+              29,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              3,
+              29,
+              2
+            ],
+            [
+              18,
+              28,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-3735/8",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-18883/40",
+        "separated": "-18799/40",
+        "margin": "21/10",
+        "winners": {
+          "adjacent": [
+            [
+              18,
+              29,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              3,
+              29,
+              2
+            ],
+            [
+              18,
+              28,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-18883/40",
+        "original_field_sum": "7/2"
+      }
+    },
+    "c/36/9": {
+      "n": 36,
+      "bulk": "-13849/32",
+      "k2": "59/32",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        9,
+        30,
+        1
+      ],
+      "point": {
+        "adjacent": "-14191/32",
+        "separated": "-7029/16",
+        "margin": "133/32",
+        "winners": {
+          "adjacent": [
+            [
+              9,
+              30,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              13,
+              30,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-14191/32",
+        "original_field_sum": "9/4"
+      },
+      "neighbor": {
+        "adjacent": "-71597/160",
+        "separated": "-14185/32",
+        "margin": "21/5",
+        "winners": {
+          "adjacent": [
+            [
+              9,
+              30,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              13,
+              30,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-71597/160",
+        "original_field_sum": "7/2"
+      }
+    },
+    "c/48/0": {
+      "n": 48,
+      "bulk": "-18731/32",
+      "k2": "81/32",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        16,
+        31,
+        3
+      ],
+      "point": {
+        "adjacent": "-18959/32",
+        "separated": "-19035/32",
+        "margin": "-19/8",
+        "winners": {
+          "adjacent": [
+            [
+              1,
+              16,
+              1
+            ],
+            [
+              6,
+              16,
+              1
+            ],
+            [
+              9,
+              31,
+              1
+            ],
+            [
+              10,
+              16,
+              1
+            ],
+            [
+              16,
+              26,
+              1
+            ],
+            [
+              17,
+              31,
+              1
+            ],
+            [
+              28,
+              31,
+              1
+            ],
+            [
+              31,
+              41,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              16,
+              31,
+              3
+            ]
+          ]
+        },
+        "original_energy": "-19035/32",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-96007/160",
+        "separated": "-96343/160",
+        "margin": "-21/10",
+        "winners": {
+          "adjacent": [
+            [
+              1,
+              16,
+              1
+            ],
+            [
+              6,
+              16,
+              1
+            ],
+            [
+              9,
+              31,
+              1
+            ],
+            [
+              10,
+              16,
+              1
+            ],
+            [
+              16,
+              26,
+              1
+            ],
+            [
+              17,
+              31,
+              1
+            ],
+            [
+              28,
+              31,
+              1
+            ],
+            [
+              31,
+              41,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              16,
+              31,
+              3
+            ]
+          ]
+        },
+        "original_energy": "-96343/160",
+        "original_field_sum": "4"
+      }
+    },
+    "c/48/1": {
+      "n": 48,
+      "bulk": "-37377/64",
+      "k2": "179/64",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        5,
+        6,
+        1
+      ],
+      "point": {
+        "adjacent": "-37985/64",
+        "separated": "-37833/64",
+        "margin": "19/8",
+        "winners": {
+          "adjacent": [
+            [
+              5,
+              6,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              5,
+              17,
+              2
+            ],
+            [
+              6,
+              23,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-37985/64",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-191589/320",
+        "separated": "-190917/320",
+        "margin": "21/10",
+        "winners": {
+          "adjacent": [
+            [
+              5,
+              6,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              5,
+              17,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-191589/320",
+        "original_field_sum": "7/2"
+      }
+    },
+    "c/48/2": {
+      "n": 48,
+      "bulk": "-18761/32",
+      "k2": "75/32",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        12,
+        39,
+        1
+      ],
+      "point": {
+        "adjacent": "-19065/32",
+        "separated": "-18951/32",
+        "margin": "57/16",
+        "winners": {
+          "adjacent": [
+            [
+              12,
+              39,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              5,
+              12,
+              6
+            ],
+            [
+              5,
+              39,
+              5
+            ]
+          ]
+        },
+        "original_energy": "-19065/32",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-95821/160",
+        "separated": "-94981/160",
+        "margin": "21/4",
+        "winners": {
+          "adjacent": [
+            [
+              12,
+              39,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              1,
+              12,
+              2
+            ],
+            [
+              3,
+              39,
+              2
+            ],
+            [
+              12,
+              31,
+              2
+            ],
+            [
+              32,
+              39,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-95821/160",
+        "original_field_sum": "3"
+      }
+    },
+    "c/48/3": {
+      "n": 48,
+      "bulk": "-93659/160",
+      "k2": "1621/800",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        12,
+        45,
+        1
+      ],
+      "point": {
+        "adjacent": "-95179/160",
+        "separated": "-94799/160",
+        "margin": "19/8",
+        "winners": {
+          "adjacent": [
+            [
+              12,
+              45,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              12,
+              21,
+              2
+            ],
+            [
+              42,
+              45,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-95179/160",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-96011/160",
+        "separated": "-95507/160",
+        "margin": "63/20",
+        "winners": {
+          "adjacent": [
+            [
+              12,
+              45,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              12,
+              21,
+              2
+            ],
+            [
+              42,
+              45,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-96011/160",
+        "original_field_sum": "7/2"
+      }
+    },
+    "c/48/4": {
+      "n": 48,
+      "bulk": "-46591/80",
+      "k2": "1049/400",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        28,
+        35,
+        1
+      ],
+      "point": {
+        "adjacent": "-47351/80",
+        "separated": "-47009/80",
+        "margin": "171/40",
+        "winners": {
+          "adjacent": [
+            [
+              28,
+              35,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              14,
+              28,
+              6
+            ],
+            [
+              14,
+              35,
+              5
+            ]
+          ]
+        },
+        "original_energy": "-47351/80",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-9503/16",
+        "separated": "-9419/16",
+        "margin": "21/4",
+        "winners": {
+          "adjacent": [
+            [
+              28,
+              35,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              28,
+              43,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-9503/16",
+        "original_field_sum": "11/4"
+      }
+    },
+    "c/48/5": {
+      "n": 48,
+      "bulk": "-4877/8",
+      "k2": "23/8",
+      "varying": true,
+      "restricted": true,
+      "original": [
+        17,
+        38,
+        6
+      ],
+      "point": {
+        "adjacent": "-2467/4",
+        "separated": "-4953/8",
+        "margin": "-19/8",
+        "winners": {
+          "adjacent": [
+            [
+              17,
+              43,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              17,
+              38,
+              6
+            ]
+          ]
+        },
+        "original_energy": "-4953/8",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-24679/40",
+        "separated": "-24763/40",
+        "margin": "-21/10",
+        "winners": {
+          "adjacent": [
+            [
+              17,
+              43,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              17,
+              38,
+              6
+            ]
+          ]
+        },
+        "original_energy": "-24763/40",
+        "original_field_sum": "9/4"
+      }
+    },
+    "c/48/6": {
+      "n": 48,
+      "bulk": "-4867/8",
+      "k2": "25/8",
+      "varying": true,
+      "restricted": true,
+      "original": [
+        4,
+        31,
+        2
+      ],
+      "point": {
+        "adjacent": "-1231/2",
+        "separated": "-4943/8",
+        "margin": "-19/8",
+        "winners": {
+          "adjacent": [
+            [
+              4,
+              15,
+              1
+            ],
+            [
+              4,
+              20,
+              1
+            ],
+            [
+              15,
+              31,
+              1
+            ],
+            [
+              20,
+              31,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              4,
+              31,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-4943/8",
+        "original_field_sum": "2"
+      },
+      "neighbor": {
+        "adjacent": "-4951/8",
+        "separated": "-24797/40",
+        "margin": "-21/20",
+        "winners": {
+          "adjacent": [
+            [
+              15,
+              31,
+              1
+            ],
+            [
+              20,
+              31,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              4,
+              31,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-24797/40",
+        "original_field_sum": "11/4"
+      }
+    },
+    "c/48/7": {
+      "n": 48,
+      "bulk": "-2347/4",
+      "k2": "9/4",
+      "varying": true,
+      "restricted": false,
+      "original": [
+        34,
+        37,
+        1
+      ],
+      "point": {
+        "adjacent": "-4751/8",
+        "separated": "-4751/8",
+        "margin": "0",
+        "winners": {
+          "adjacent": [
+            [
+              19,
+              34,
+              1
+            ],
+            [
+              34,
+              37,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              25,
+              34,
+              6
+            ]
+          ]
+        },
+        "original_energy": "-4751/8",
+        "original_field_sum": "3/2"
+      },
+      "neighbor": {
+        "adjacent": "-23953/40",
+        "separated": "-23869/40",
+        "margin": "21/10",
+        "winners": {
+          "adjacent": [
+            [
+              19,
+              34,
+              1
+            ]
+          ],
+          "separated": [
+            [
+              20,
+              34,
+              2
+            ]
+          ]
+        },
+        "original_energy": "-23911/40",
+        "original_field_sum": "21/8"
+      }
+    }
+  }
+}
