@@ -31,28 +31,57 @@ def test_reading_order_and_authorship():
 def test_notebook_reproduces_from_sources(tmp_path):
     home = (OUT.parent/"index.html").read_text(encoding="utf-8")
     notebook.build(TOTAL, home, tmp_path)
-    assert sorted(p.name for p in tmp_path.iterdir()) == sorted(p.name for p in OUT.iterdir())
-    for p in tmp_path.iterdir():
-        assert p.read_text(encoding="utf-8") == (OUT / p.name).read_text(encoding="utf-8")
+    def files(root):
+        return sorted(p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file())
+    assert files(tmp_path) == files(OUT)
+    for name in files(tmp_path):
+        assert (tmp_path/name).read_text(encoding="utf-8") == (OUT/name).read_text(encoding="utf-8"), name
     sources = "".join(p.read_text(encoding="utf-8") for p in OUT.glob("*.html"))
     for source in (ROOT/"reports/daily").glob("*.md"):
         assert source.name in sources
 
 
 def test_every_entry_shows_a_figure():
-    films = OUT.parent/"films"
-    used = set()
+    used = set(notebook.HOME_FILMS)
     for n in range(1, TOTAL+1):
         text = (OUT/notebook.link(n)).read_text(encoding="utf-8")
         plates = re.findall('<figure class="plate">(.*?)</figure>', text, re.S)
         assert plates, f"Entry {n} has no figure"
         for plate in plates:
             assert re.search('<h3>.+?</h3>', plate) and re.search('<figcaption>.+?<a href="http', plate, re.S)
-        for name in re.findall(r'src="\.\./films/(.*?)"', text):
-            data = (films/name).read_bytes()
-            assert data[:4] == b"\x1a\x45\xdf\xa3", f"{name} is not a WebM file"
-            used.add(name)
-    assert used == {p.name for p in films.iterdir()}
+        names = re.findall('data-film="(.*?)"', text)
+        assert bool(names) == ('src="figures.js"' in text)
+        assert not re.search("<video|<img", text), "Figures are drawn from data, not from film files"
+        used.update(names)
+    assert used == {p.stem for p in (OUT/"data").iterdir()}
+
+
+def test_interactive_films_repeat_the_archived_networks():
+    """Decode the published figure data and compare them with the experiment files."""
+    def published(name):
+        text = (OUT/"data"/f"{name}.js").read_text(encoding="utf-8")
+        return json.loads(text[text.index("]=")+2:].rstrip().rstrip(";"))
+
+    def archived(folder, name):
+        return json.loads((ROOT/"results"/folder/name).read_text(encoding="utf-8"))
+
+    raw = archived("EXP-052", "pt_fusion_movie_data.json")["arms"]["pt_from_two_lobe_er"]["frames"]
+    cover = published("cover")
+    assert len(cover["panels"]) == 1 and len(cover["panels"][0]["f"]) == len(raw) == len(cover["labels"])
+    for shown, saved in zip(cover["panels"][0]["f"], raw):
+        links = {tuple(shown["l"][i:i+2]) for i in range(0, len(shown["l"]), 3)}
+        assert links == {tuple(e[:2]) for e in saved["edges"]}
+        assert shown["g"] == [int(v > 0) for v in saved["spin0"]]
+        assert shown["l"][2::3] == [int(bool(v)) for v in saved["edge_flat"]]
+    assert raw[-1]["frac_flat"] == 1 and raw[-1]["n_components"] == 1
+    raw = archived("EXP-062c", "movie_trajectories.json")["coupled_2p_N36_s0"]
+    for shown, saved in zip(published("exp062c-ghremd-gravity-binding")["panels"][0]["f"], raw):
+        assert shown["m"] == [i for i, v in enumerate(saved["phi"]) if v]
+        assert len(shown["l"]) == 3*len(saved["edges"])
+    raw = archived("EXP-022", "causal_wave_3d_data.json")["graphs"]["surface_80"]["frames"]
+    assert [f["h"] for f in published("exp022-3d-causal-wave")["panels"][0]["f"]] == [f["damaged"] for f in raw]
+    dense = published("exp060-all-to-all-self-wiring")["panels"][0]["f"][0]
+    assert "300 drawn" in dense["s"] and len(dense["l"]) == 900
 
 
 def test_new_figures_match_the_archives():

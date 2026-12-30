@@ -5,11 +5,11 @@
 <title>Notebook № 47 · Long paths without a fragile bridge · Project Emergence</title>
 <meta name="author" content="Aleksandr Safronov">
 <meta name="description" content="All 32 networks grown with a preference for flat links stayed connected after removing any two points.">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="notebook.css">
 </head><body>
 <header class="mast-wrap"><div class="mast">
-<a class="brand" href="../index.html">Project <span>Emergence</span></a>
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n47">47</a>
 <nav class="nav-links" aria-label="Primary">
 <a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
 <a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
@@ -20,12 +20,13 @@
 <h1>Long paths without a fragile bridge</h1>
 <p class="deck">All 32 networks grown with a preference for flat links stayed connected after removing any two points.</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-<p class="opening">A long average route can be misleading if two clusters meet at just one point. We tested whether that weakness would survive when we penalized curvature, a measure of local shape around each link. In half the trials we also added four copies of spins that favored opposite signs on neighboring points.</p><figure class="plate">
-<h3>Recorded simulation</h3>
-<video controls loop muted playsinline preload="metadata" aria-label="Follow the long routes across the network. The removal tests checked whether a single weak bridge could explain them." src="../films/exp030-af-ricci-flat.webm"></video>
-<figcaption>Follow the long routes across the network. The removal tests checked whether a single weak bridge could explain them. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/assets/exp030-af-ricci-flat.gif">Original GIF ↗</a></figcaption>
-</figure><p class="text">The networks with spins had paths about 12.5% longer than random rewired networks at 48 points and 20.5% longer at 64. Yet none of the 16 networks with spins could be colored with two colors so every link crossed between colors. The different spin copies often preferred conflicting patterns.</p>
-<h2><span class="sec-num">§</span> Where the evidence ends</h2>
+<figure class="plate">
+<h3>Recorded run</h3>
+<div class="film" data-film="exp030-af-ricci-flat" data-src="data/exp030-af-ricci-flat.js"></div>
+<figcaption>Follow the long routes across the network. The removal tests checked whether a single weak bridge could explain them. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/results/EXP-030/af_ricci_movie_data.json">Recorded data ↗</a></figcaption>
+</figure>
+<div class="columns"><p class="opening">A long average route can be misleading if two clusters meet at just one point. We tested whether that weakness would survive when we penalized curvature, a measure of local shape around each link. In half the trials we also added four copies of spins that favored opposite signs on neighboring points.</p><p class="text">The networks with spins had paths about 12.5% longer than random rewired networks at 48 points and 20.5% longer at 64. Yet none of the 16 networks with spins could be colored with two colors so every link crossed between colors. The different spin copies often preferred conflicting patterns.</p></div>
+<h2>Where the evidence ends</h2>
 <p>Both registered predictions failed. Ruling out a fragile bridge leaves open whether the network is a surface.</p>
 </article>
 <aside>
@@ -35,7 +36,7 @@
 <p>Retrospective account based on the original records. The date belongs to the research session.</p>
 <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
 </aside></div>
-<script src="notebook.js"></script>
+<script src="notebook.js"></script><script src="figures.js"></script><script>openFilms();</script>
 <nav class="turn" aria-label="Read in order"><a rel="prev" href="046.html">← № 46 <span>The odds of undoing a change</span></a><a href="index.html#n47">All entries</a><a rel="next" href="048.html">№ 48 → <span>More flat links can mean larger errors</span></a></nav>
 <footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
 </main></body></html>

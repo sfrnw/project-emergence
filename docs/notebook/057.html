@@ -5,11 +5,11 @@
 <title>Notebook № 57 · Recovering hidden links from changing signs · Project Emergence</title>
 <meta name="author" content="Aleksandr Safronov">
 <meta name="description" content="Across 15 flat surfaces, the reconstruction found all 1,248 real links and added three false ones.">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="notebook.css">
 </head><body>
 <header class="mast-wrap"><div class="mast">
-<a class="brand" href="../index.html">Project <span>Emergence</span></a>
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n57">57</a>
 <nav class="nav-links" aria-label="Primary">
 <a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
 <a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
@@ -20,12 +20,13 @@
 <h1>Recovering hidden links from changing signs</h1>
 <p class="deck">Across 15 flat surfaces, the reconstruction found all 1,248 real links and added three false ones.</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-<p class="opening">The test scrambled the names of the dots and hid the wiring. Signs changed at individual dots, with neighboring signs tending to disagree. After recording 16,000 samples per network, the analysis asked which pairs still showed a connection after accounting for the other dots.</p><figure class="plate">
-<h3>Recorded simulation</h3>
-<video controls loop muted playsinline preload="metadata" aria-label="Follow a disturbance on the saved networks. This replay shows the wave test. A separate calculation inferred the links." src="../films/exp047-single-rule-causal-wave.webm"></video>
-<figcaption>Follow a disturbance on the saved networks. This replay shows the wave test. A separate calculation inferred the links. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/assets/exp047-single-rule-causal-wave.gif">Original GIF ↗</a></figcaption>
-</figure><p class="text">A second test followed how a small change spreads through a network. An update rule used only neighbors and could run in reverse. Across 768 trials on networks that admit alternating colors, every rewind succeeded and no change traveled beyond the distance allowed by the rule.</p>
-<h2><span class="sec-num">§</span> Where the evidence ends</h2>
+<figure class="plate">
+<h3>Recorded run</h3>
+<div class="film" data-film="exp047-single-rule-causal-wave" data-src="data/exp047-single-rule-causal-wave.js"></div>
+<figcaption>Follow a disturbance on the saved networks. Yellow dots differ from an undisturbed copy. A separate calculation inferred the links. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/results/EXP-047/wave_movie_data.json">Recorded data ↗</a></figcaption>
+</figure>
+<div class="columns"><p class="opening">The test scrambled the names of the dots and hid the wiring. Signs changed at individual dots, with neighboring signs tending to disagree. After recording 16,000 samples per network, the analysis asked which pairs still showed a connection after accounting for the other dots.</p><p class="text">A second test followed how a small change spreads through a network. An update rule used only neighbors and could run in reverse. Across 768 trials on networks that admit alternating colors, every rewind succeeded and no change traveled beyond the distance allowed by the rule.</p></div>
+<h2>Where the evidence ends</h2>
 <p>Recovering neighbors did not guarantee a unique signature for flat sheets. Five of twelve larger comparison networks had two lobes joined by only two links, which also stretched distances.</p>
 </article>
 <aside>
@@ -35,7 +36,7 @@
 <p>Retrospective account based on the original records. The date belongs to the research session.</p>
 <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
 </aside></div>
-<script src="notebook.js"></script>
+<script src="notebook.js"></script><script src="figures.js"></script><script>openFilms();</script>
 <nav class="turn" aria-label="Read in order"><a rel="prev" href="056.html">← № 56 <span>How many ways can a sheet lose?</span></a><a href="index.html#n57">All entries</a><a rel="next" href="058.html">№ 58 → <span>A width measurement that always returned one</span></a></nav>
 <footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
 </main></body></html>

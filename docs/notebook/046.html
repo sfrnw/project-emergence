@@ -5,11 +5,11 @@
 <title>Notebook № 46 · The odds of undoing a change · Project Emergence</title>
 <meta name="author" content="Aleksandr Safronov">
 <meta name="description" content="At 48 points, correcting for the odds of proposing a reverse move raised the average link count per point from 4.74 to 25.56.">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="notebook.css">
 </head><body>
 <header class="mast-wrap"><div class="mast">
-<a class="brand" href="../index.html">Project <span>Emergence</span></a>
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n46">46</a>
 <nav class="nav-links" aria-label="Primary">
 <a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
 <a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
@@ -20,12 +20,13 @@
 <h1>The odds of undoing a change</h1>
 <p class="deck">At 48 points, correcting for the odds of proposing a reverse move raised the average link count per point from 4.74 to 25.56.</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-<p class="opening">A network can gain or lose a link in one step. If one direction is easier to propose, accepting changes by energy alone can bias which networks we see. We ran a published model with the same energy twice, adjusting for those unequal proposal probabilities in one version.</p><figure class="plate">
-<h3>Recorded simulation</h3>
-<video controls loop muted playsinline preload="metadata" aria-label="Each network starts as a thin tree. Compare how many links build up in the first two panels. The second accounts for the odds of undoing a move. The third uses a different rule that favors flat links." src="../films/exp028-ccm-vs-ricci-flat.webm"></video>
-<figcaption>Each network starts as a thin tree. Compare how many links build up in the first two panels. The second accounts for the odds of undoing a move. The third uses a different rule that favors flat links. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/assets/exp028-ccm-vs-ricci-flat.gif">Original GIF ↗</a></figcaption>
-</figure><p class="text">The correction produced dense networks at both sizes. A second surprise came from a common estimate of dimension based on how often a random walker returns home. Even a 32-point network with every possible link scored 1.95 in the chosen time window. Every destination there is just one step away.</p>
-<h2><span class="sec-num">§</span> Where the evidence ends</h2>
+<figure class="plate">
+<h3>Recorded run</h3>
+<div class="film" data-film="exp028-ccm-vs-ricci-flat" data-src="data/exp028-ccm-vs-ricci-flat.js"></div>
+<figcaption>Each network starts as a thin tree. Watch how many links build up. One rule ignores the odds of undoing a move and one includes them. The third favors flat links. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/results/EXP-028/ccm_movie_data.json">Recorded data ↗</a></figcaption>
+</figure>
+<div class="columns"><p class="opening">A network can gain or lose a link in one step. If one direction is easier to propose, accepting changes by energy alone can bias which networks we see. We ran a published model with the same energy twice, adjusting for those unequal proposal probabilities in one version.</p><p class="text">The correction produced dense networks at both sizes. A second surprise came from a common estimate of dimension based on how often a random walker returns home. Even a 32-point network with every possible link scored 1.95 in the chosen time window. Every destination there is just one step away.</p></div>
+<h2>Where the evidence ends</h2>
 <p>None of our four checks passed. A separate rule favoring flat links gave longer paths in some networks, but a single narrow connection could inflate that measure.</p>
 </article>
 <aside>
@@ -35,7 +36,7 @@
 <p>Retrospective account based on the original records. The date belongs to the research session.</p>
 <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
 </aside></div>
-<script src="notebook.js"></script>
+<script src="notebook.js"></script><script src="figures.js"></script><script>openFilms();</script>
 <nav class="turn" aria-label="Read in order"><a rel="prev" href="045.html">← № 45 <span>Many magnets break a network into islands</span></a><a href="index.html#n46">All entries</a><a rel="next" href="047.html">№ 47 → <span>Long paths without a fragile bridge</span></a></nav>
 <footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
 </main></body></html>

@@ -50,8 +50,8 @@ WALKER_HTML = """
         aria-label="Paths of sixteen copies per offer order, from slot five toward slot zero"></svg>
       <div class="fig-aside">
         <h3 id="walkerTitle"></h3>
-        <p id="walkerFIX" style="color:#1B4D89"></p>
-        <p id="walkerALT" style="color:#C83E2B"></p>
+        <p id="walkerFIX" style="color:#1C8FCB"></p>
+        <p id="walkerALT" style="color:#D6338A"></p>
         <p>Over both sizes, 4 of 32 copies arrived under each order. Only about one offer in four was accepted.
           At that rate the calculation itself predicts a difference of only about one percentage point.
           Thirty-two pairs are too few to detect that, so this does not show that the orders work equally well.</p>
@@ -79,7 +79,7 @@ function drawWalker(force=false) {
   el('walkerTitle').textContent=t?'After round '+(65+t):'All start in slot five';
   const y=s=>44+s*206/(slots-1);
   let svg='<g font-family="Segoe UI, sans-serif" font-size="13" fill="#534d44">';
-  [['FIX','Fixed order','#1B4D89'],['ALT','Changing order','#C83E2B']].forEach(([arm,name,color],a)=>{
+  [['FIX','Fixed order','#1C8FCB'],['ALT','Changing order','#D6338A']].forEach(([arm,name,color],a)=>{
     const x=i=>40+a*244+i*20;
     svg+='<text x="'+(x(5))+'" y="18" text-anchor="middle" font-size="15" fill="'+color+'">'+name+'</text>';
     for (let s=0;s<slots;s++) {

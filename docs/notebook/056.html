@@ -5,11 +5,11 @@
 <title>Notebook № 56 · How many ways can a sheet lose? · Project Emergence</title>
 <meta name="author" content="Aleksandr Safronov">
 <meta name="description" content="At a fixed positive temperature, a growing collection of connected cubes can outweigh the flat sheets in this model.">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="notebook.css">
 </head><body>
 <header class="mast-wrap"><div class="mast">
-<a class="brand" href="../index.html">Project <span>Emergence</span></a>
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n56">56</a>
 <nav class="nav-links" aria-label="Primary">
 <a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
 <a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
@@ -20,12 +20,13 @@
 <h1>How many ways can a sheet lose?</h1>
 <p class="deck">At a fixed positive temperature, a growing collection of connected cubes can outweigh the flat sheets in this model.</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-<p class="opening">A flat sheet has the lowest energy under a rule that fixes four links at each dot and limits how many neighbors a pair can share. A warmer system can also visit shapes that cost more. How often it visits each kind depends on how many ways that shape can occur.</p><figure class="plate">
-<h3>Recorded simulation</h3>
-<video controls loop muted playsinline preload="metadata" aria-label="Compare the two shapes and the changing odds beside them. The viewer shows examples from a finite system." src="../films/exp019-sphere-vs-sheet.webm"></video>
-<figcaption>Compare the two shapes and the changing odds beside them. The viewer shows examples from a finite system. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/assets/exp019-sphere-vs-sheet.gif">Original GIF ↗</a></figcaption>
-</figure><p class="text">For networks built in multiples of eight dots, a counting argument starts with separate cubes and pairs their corners to connect them. There are so many allowed pairings that their combined statistical weight eventually beats the flat sheets at any fixed positive temperature. The result holds along this sequence of sizes.</p>
-<h2><span class="sec-num">§</span> Where the evidence ends</h2>
+<figure class="plate">
+<h3>Two saved shapes</h3>
+<div class="film" data-film="exp019-sphere-vs-sheet" data-src="data/exp019-sphere-vs-sheet.js"></div>
+<figcaption>Compare the two shapes and how often each was visited. The share changes as cooling gets stronger. These are examples from a finite system. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/results/EXP-019/crossover_movie_data.json">Recorded data ↗</a></figcaption>
+</figure>
+<div class="columns"><p class="opening">A flat sheet has the lowest energy under a rule that fixes four links at each dot and limits how many neighbors a pair can share. A warmer system can also visit shapes that cost more. How often it visits each kind depends on how many ways that shape can occur.</p><p class="text">For networks built in multiples of eight dots, a counting argument starts with separate cubes and pairs their corners to connect them. There are so many allowed pairings that their combined statistical weight eventually beats the flat sheets at any fixed positive temperature. The result holds along this sequence of sizes.</p></div>
+<h2>Where the evidence ends</h2>
 <p>Sampling can miss important shapes even in small networks. Two replays at 34 dots never visited a torus accounting for 40% of the flat weight.</p>
 </article>
 <aside>
@@ -35,7 +36,7 @@
 <p>Retrospective account based on the original records. The date belongs to the research session.</p>
 <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
 </aside></div>
-<script src="notebook.js"></script>
+<script src="notebook.js"></script><script src="figures.js"></script><script>openFilms();</script>
 <nav class="turn" aria-label="Read in order"><a rel="prev" href="055.html">← № 55 <span>Eight cooling cycles pass both size tests</span></a><a href="index.html#n56">All entries</a><a rel="next" href="057.html">№ 57 → <span>Recovering hidden links from changing signs</span></a></nav>
 <footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
 </main></body></html>

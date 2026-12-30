@@ -5,11 +5,11 @@
 <title>Notebook № 44 · Two colors emerge without a coloring rule · Project Emergence</title>
 <meta name="author" content="Aleksandr Safronov">
 <meta name="description" content="Every one of 48 runs favoring opposite neighboring spins ended with a connected network that could be colored with two colors.">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="notebook.css">
 </head><body>
 <header class="mast-wrap"><div class="mast">
-<a class="brand" href="../index.html">Project <span>Emergence</span></a>
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n44">44</a>
 <nav class="nav-links" aria-label="Primary">
 <a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
 <a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
@@ -20,12 +20,13 @@
 <h1>Two colors emerge without a coloring rule</h1>
 <p class="deck">Every one of 48 runs favoring opposite neighboring spins ended with a connected network that could be colored with two colors.</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-<p class="opening">Imagine coloring each point red or blue so every link joins opposite colors. A triangle makes that impossible, as does any loop with an odd number of links. We let both links and spins change, with four copies of the spins on the same network. We never supplied a coloring.</p><figure class="plate">
-<h3>Recorded simulation</h3>
-<video controls loop muted playsinline preload="metadata" aria-label="Watch the colors of the endpoints as the links change. An odd loop prevents perfect alternation." src="../films/exp024-coevolving-spin-graph.webm"></video>
-<figcaption>Watch the colors of the endpoints as the links change. An odd loop prevents perfect alternation. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/assets/exp024-coevolving-spin-graph.gif">Original GIF ↗</a></figcaption>
-</figure><p class="text">Odd loops disappeared at both 40 and 64 points. In half the runs we also discouraged pairs of points from sharing too many neighbors. This nearly eliminated crowded pairs. Yet paths stayed within about 1% of the lengths found after random rewiring that preserved the coloring and each point’s link count.</p>
-<h2><span class="sec-num">§</span> Where the evidence ends</h2>
+<figure class="plate">
+<h3>Recorded run</h3>
+<div class="film" data-film="exp024-coevolving-spin-graph" data-src="data/exp024-coevolving-spin-graph.js"></div>
+<figcaption>Watch the colors at the two ends of each link. An odd loop prevents perfect alternation. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/results/EXP-024/coevolving_movie_data.json">Recorded data ↗</a></figcaption>
+</figure>
+<div class="columns"><p class="opening">Imagine coloring each point red or blue so every link joins opposite colors. A triangle makes that impossible, as does any loop with an odd number of links. We let both links and spins change, with four copies of the spins on the same network. We never supplied a coloring.</p><p class="text">Odd loops disappeared at both 40 and 64 points. In half the runs we also discouraged pairs of points from sharing too many neighbors. This nearly eliminated crowded pairs. Yet paths stayed within about 1% of the lengths found after random rewiring that preserved the coloring and each point’s link count.</p></div>
+<h2>Where the evidence ends</h2>
 <p>Two colors alone left room for many short routes across the network. Only one of the five checks passed, and none of the three full predictions held.</p>
 </article>
 <aside>
@@ -35,7 +36,7 @@
 <p>Retrospective account based on the original records. The date belongs to the research session.</p>
 <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
 </aside></div>
-<script src="notebook.js"></script>
+<script src="notebook.js"></script><script src="figures.js"></script><script>openFilms();</script>
 <nav class="turn" aria-label="Read in order"><a rel="prev" href="043.html">← № 43 <span>Testing magnets on self-grown surfaces</span></a><a href="index.html#n44">All entries</a><a rel="next" href="045.html">№ 45 → <span>Many magnets break a network into islands</span></a></nav>
 <footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
 </main></body></html>

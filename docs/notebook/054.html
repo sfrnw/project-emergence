@@ -5,11 +5,11 @@
 <title>Notebook № 54 · A torus and a Klein bottle at 48 dots · Project Emergence</title>
 <meta name="author" content="Aleksandr Safronov">
 <meta name="description" content="At 48 dots the simulation produced a torus and a Klein bottle. The test required at least three perfect surfaces.">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="notebook.css">
 </head><body>
 <header class="mast-wrap"><div class="mast">
-<a class="brand" href="../index.html">Project <span>Emergence</span></a>
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n54">54</a>
 <nav class="nav-links" aria-label="Primary">
 <a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
 <a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
@@ -20,12 +20,13 @@
 <h1>A torus and a Klein bottle at 48 dots</h1>
 <p class="deck">At 48 dots the simulation produced a torus and a Klein bottle. The test required at least three perfect surfaces.</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-<p class="opening">An added move lets the network use a nearby bridge to choose two links and exchange their ends. The reverse proposal has exactly the same probability. The experiment also changed the costs assigned to curvature and crowding. Each of the 48 runs used the same number of steps.</p><figure class="plate">
-<h3>Recorded simulation</h3>
-<video controls loop muted playsinline preload="metadata" aria-label="Look for square neighborhoods that continue across the entire network. The 48-dot examples shown here retained defects." src="../films/exp044-local-zswitch-crystallization.webm"></video>
-<figcaption>Look for square neighborhoods that continue across the entire network. The 48-dot examples shown here retained defects. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/assets/exp044-local-zswitch-crystallization.gif">Original GIF ↗</a></figcaption>
-</figure><p class="text">With opposite signs favored, seven of twelve small networks and two of twelve large ones formed perfect sheets. The check used only the final shape, so the comparison networks could qualify even without the sign preference. None of those 24 networks passed.</p>
-<h2><span class="sec-num">§</span> Where the evidence ends</h2>
+<figure class="plate">
+<h3>Recorded run</h3>
+<div class="film" data-film="exp044-local-zswitch-crystallization" data-src="data/exp044-local-zswitch-crystallization.js"></div>
+<figcaption>Look for tiles that continue across the entire network. The 48-dot examples shown here retained defects. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/results/EXP-044/zsw_movie_data.json">Recorded data ↗</a></figcaption>
+</figure>
+<div class="columns"><p class="opening">An added move lets the network use a nearby bridge to choose two links and exchange their ends. The reverse proposal has exactly the same probability. The experiment also changed the costs assigned to curvature and crowding. Each of the 48 runs used the same number of steps.</p><p class="text">With opposite signs favored, seven of twelve small networks and two of twelve large ones formed perfect sheets. The check used only the final shape, so the comparison networks could qualify even without the sign preference. None of those 24 networks passed.</p></div>
+<h2>Where the evidence ends</h2>
 <p>The larger sample alone gave weak evidence for the difference between the two rules. The two successes missed the threshold set before the runs.</p>
 </article>
 <aside>
@@ -35,7 +36,7 @@
 <p>Retrospective account based on the original records. The date belongs to the research session.</p>
 <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
 </aside></div>
-<script src="notebook.js"></script>
+<script src="notebook.js"></script><script src="figures.js"></script><script>openFilms();</script>
 <nav class="turn" aria-label="Read in order"><a rel="prev" href="053.html">← № 53 <span>A six by six grid closes up</span></a><a href="index.html#n54">All entries</a><a rel="next" href="055.html">№ 55 → <span>Eight cooling cycles pass both size tests</span></a></nav>
 <footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
 </main></body></html>

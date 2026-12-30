@@ -5,11 +5,11 @@
 <title>Notebook № 18 · Reversible collisions can break a pattern · Project Emergence</title>
 <meta name="author" content="Aleksandr Safronov">
 <meta name="description" content="Two reversible rules let colliding patterns break into travelling single cells, even though each update could be undone.">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="notebook.css">
 </head><body>
 <header class="mast-wrap"><div class="mast">
-<a class="brand" href="../index.html">Project <span>Emergence</span></a>
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n18">18</a>
 <nav class="nav-links" aria-label="Primary">
 <a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
 <a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
@@ -20,12 +20,13 @@
 <h1>Reversible collisions can break a pattern</h1>
 <p class="deck">Two reversible rules let colliding patterns break into travelling single cells, even though each update could be undone.</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-<p class="opening">We examined 128 ways of updating two-by-two blocks on a grid. Each rule could run backward and restored the total number of occupied cells every two steps. Starting from eight patches of activity, six of the rules produced moving groups that could travel on their own.</p><figure class="plate">
+<figure class="plate">
 <h3>Impacts leaving two intact travellers</h3>
 <div class="measure "><span>Critters</span><span aria-hidden="true" class="track"><i></i><i></i><i></i><i></i><i></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i></span><b>5/9</b></div><div class="measure "><span>Second rule</span><span aria-hidden="true" class="track"><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i></span><b>0/6</b></div>
 <figcaption>Both rules could run backward. Only one preserved a pair in these collisions. <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/negative_results/adversarial_review_session18.md">Source ↗</a></figcaption>
-</figure><p class="text">We then aimed pairs of moving patterns at one another. Under Critters, five of nine distinct impacts left two intact travellers. Under another reversible rule, none of six impacts did. In four of those six, two three-cell bars broke into six separate moving cells.</p>
-<h2><span class="sec-num">§</span> Where the evidence ends</h2>
+</figure>
+<div class="columns"><p class="opening">We examined 128 ways of updating two-by-two blocks on a grid. Each rule could run backward and restored the total number of occupied cells every two steps. Starting from eight patches of activity, six of the rules produced moving groups that could travel on their own.</p><p class="text">We then aimed pairs of moving patterns at one another. Under Critters, five of nine distinct impacts left two intact travellers. Under another reversible rule, none of six impacts did. In four of those six, two three-cell bars broke into six separate moving cells.</p></div>
+<h2>Where the evidence ends</h2>
 <p>Reversibility alone could not guarantee that a composite pattern survived. The comparison covered selected collisions on a supplied grid.</p>
 </article>
 <aside>

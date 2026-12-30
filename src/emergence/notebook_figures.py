@@ -6,6 +6,7 @@ from html import escape as h
 import json
 from pathlib import Path
 
+from emergence.film_data import film
 from emergence.occupancy_panel import crossed_panel, marked_panel, occupancy_panel
 from emergence.passage_panel import passage_panel
 from emergence.walker_panel import walker_panel
@@ -54,10 +55,10 @@ def chart(spec, url):
 
 def diagram(n, url):
     if n == 14:
-        rows = "".join(f'<div><span>{a}</span> ⊕ <span>{b}</span> = <b>{a ^ b}</b></div>'
+        rows = "".join(f'<div data-a="{a}" data-b="{b}"><span>{a}</span> ⊕ <span>{b}</span> = <b>{a ^ b}</b></div>'
                        for a in range(2) for b in range(2))
         return figure("When the first two bits differ, the third lights up",
-                      f'<div class="bits">{rows}</div>',
+                      f'<div class="bits" data-xor>{rows}</div>',
                       "All four inputs are equally likely. Cover either input and the output becomes a coin toss.", url)
     fixed = n == 28
     cases = ([("Fixed shape", 14), ("Updated shape", 41)] if fixed else
@@ -69,22 +70,20 @@ def diagram(n, url):
                   "The line shows the final choice between 14 and 41 after the pulse. Other neighbors are omitted.", url)
 
 
-def films(note, caption):
+def films(note, caption, gh):
     links = [url for _, url in note["links"] if url.endswith(".gif")]
     parts = []
     for i, url in enumerate(links):
-        name = Path(url).with_suffix(".webm").name
-        if not (ROOT / "docs/films" / name).is_file():
-            raise FileNotFoundError(f"Run assets/notebook_films.py to prepare {name}")
-        title = "Disk starting pattern" if i else "Recorded simulation"
-        video = (f'<video controls loop muted playsinline preload="metadata" aria-label="{h(caption)}" '
-                 f'src="../films/{h(name)}"></video>')
+        name = Path(url).stem
+        source = film(name)["source"]
+        title = "Disk starting pattern" if i else "Recorded run" if note["n"] != 56 else "Two saved shapes"
         text = caption
         if note["n"] != 42:
             text += " Dot positions help display the links. They do not measure physical distance."
-        plate = figure(title, video, text, url, "Original GIF")
+        box = f'<div class="film" data-film="{h(name)}" data-src="data/{h(name)}.js"></div>'
+        plate = figure(title, box, text, gh+source, "Recorded data")
         if i:
-            plate = f'<details><summary>Watch the second starting pattern</summary>{plate}</details>'
+            plate = f'<details><summary>See the second starting pattern</summary>{plate}</details>'
         parts.append(plate)
     if not parts:
         raise ValueError(f"No film for {note['n']}")
@@ -133,13 +132,13 @@ def late_exchange(url):
                       f'<div class="view">{score}{signed_plot(groups, 16)}</div>')
     return figure("What changed in the last ten rounds?",
                   '<fieldset class="switch"><legend>Exchanges during the first 65 rounds</legend>' + "".join(panels) + '</fieldset>',
-                  "Each bar shows the change in passing rounds for one start when late exchanges were switched on. Blue rises for more passes, red drops for fewer. "
+                  "Each bar shows the change in passing rounds for one start when late exchanges were switched on. Cyan rises for more passes, pink drops for fewer. "
                   "Combined adds both ten-round comparisons. The statistical test covered only that total.", url, "All 96 records")
 
 
 def matrix(title, rows):
     grid = "".join('<div>' + "".join(f'<i class="bit{bit}"></i>' for bit in row) + '</div>' for row in rows)
-    return f'<div><strong>{h(title)}</strong><div class="matrix" aria-hidden="true">{grid}</div></div>'
+    return f'<div><strong>{h(title)}</strong><div class="matrix" data-rounds="66" aria-hidden="true">{grid}</div></div>'
 
 
 def history(url):
@@ -151,7 +150,7 @@ def history(url):
             sides.append(matrix(f"{name} · {sum(map(sum, rows))}", rows))
         parts.append(f'<div><b>{n} dots</b><div class="paired">{"".join(sides)}</div></div>')
     return figure("Which rounds passed both checks?", '<div class="paired history">' + "".join(parts) + '</div>',
-                  "Read each row from round 66 to 75. Blue marks a pass after the exchange step. "
+                  "Read each row from round 66 to 75. Cyan marks a pass after the exchange step. "
                   "Compare matching rows across the two runs from each start.", url, "Recorded sequences")
 
 
@@ -173,8 +172,8 @@ def marked_history(url):
     if totals != {"on": 103, "marked": 99, "off": 5}:
         raise ValueError(f"Update the caption for note 79: {totals}")
     return figure("Who held the top slot when it passed?", '<div class="paired history">' + "".join(parts) + '</div>',
-                  "Read each row from round 66 to 75. Blue marks a pass by a copy we had marked. "
-                  "Ochre marks a pass by any other copy. Marked copies account for 99 of the 103 passes with exchanges on.",
+                  "Read each row from round 66 to 75. Cyan marks a pass by a copy we had marked. "
+                  "Yellow marks a pass by any other copy. Marked copies account for 99 of the 103 passes with exchanges on.",
                   url, "Recorded sequences")
 
 
@@ -194,7 +193,7 @@ def arrival(url):
         svg += (f'<g class="{order.lower()}"><polyline points="{points}"/>'
                 + "".join(f'<circle cx="{x(i)}" cy="{y(v):.2f}" r="4"/>' for i, v in enumerate(values))
                 + f'<text x="{x(9)}" y="{y(values[-1])-12:.2f}" text-anchor="end">{name} · {100*values[-1]:.2f}%</text></g>')
-    plot = (f'<svg class="lines" viewBox="0 36 470 220" role="img" aria-label="Chance of arrival by round. '
+    plot = (f'<svg class="lines" data-reveal="52 448 10" viewBox="0 36 470 220" role="img" aria-label="Chance of arrival by round. '
             f'The same order each round reaches {100*grid["7:4/5:FIX:5"][-1]:.2f}% by round ten and the changing order '
             f'{100*grid["7:4/5:ALT:5"][-1]:.2f}%.">{svg}</svg>')
     return figure("How likely was a visit to slot zero by each round?", plot,
@@ -213,7 +212,7 @@ def walker_paths(url):
         for arm, name in (("FIX", "Fixed order"), ("ALT", "Changing order")):
             def y(s):
                 return 12 + s*150/(slots-1)
-            svg = "".join(f'<path class="rule" d="M16 {y(s):.1f}h200"/><text x="10" y="{y(s)+4:.1f}" text-anchor="end">{s}</text>'
+            svg = "".join(f'<path class="rule axis" d="M16 {y(s):.1f}h200"/><text x="10" y="{y(s)+4:.1f}" text-anchor="end">{s}</text>'
                           for s in range(slots))
             hits = 0
             for j, run in enumerate(arms[arm]):
@@ -221,7 +220,7 @@ def walker_paths(url):
                 points = " ".join(f"{16+20*i},{y(s)+(j-7.5)*.6:.1f}" for i, s in enumerate(run["path"]))
                 svg += f'<polyline class="{"hit" if run["arrival"] else "miss"}" points="{points}"/>'
             total[arm] += hits
-            sides.append(f'<div><strong>{name} · {hits} of 16</strong><svg class="lines" viewBox="0 0 222 174" aria-hidden="true">'
+            sides.append(f'<div><strong>{name} · {hits} of 16</strong><svg class="lines" data-reveal="16 216 10" viewBox="0 0 222 174" aria-hidden="true">'
                          f'<g class="{arm.lower()}">{svg}</g></svg></div>')
         parts.append(f'<div><b>{n} dots</b><div class="paired">{"".join(sides)}</div></div>')
     if total != {"FIX": 4, "ALT": 4}:
@@ -241,8 +240,8 @@ def differences(n, rel, gh):
               for size, count in [(36, 10), (48, 8)]}
     weight = "half" if n == 73 else "equal"
     return figure("How many steps closer did the particles get?", '<div class="distance">' + signed_plot(groups, 4.5, 78) + '</div>',
-                  f"Each bar compares one pair of runs. Blue means the neighborhood rule shortened the mean path. "
-                  f"Red means it lengthened it. The site-only rule used {weight} weight.", gh+rel, "Run data")
+                  f"Each bar compares one pair of runs. Cyan means the neighborhood rule shortened the mean path. "
+                  f"Pink means it lengthened it. The site-only rule used {weight} weight.", gh+rel, "Run data")
 
 
 def illustration(note, gh, charts, movies):
@@ -302,6 +301,6 @@ def illustration(note, gh, charts, movies):
                            (size+" dots · lowest", f"{min(values):.1f}%", "accent")])
         return chart(("Which early links survived?", 100, "Each size had eight runs. Even the lowest share exceeded 42%.", groups), gh+rel)
     if str(n) in movies:
-        return films(note, movies[str(n)])
+        return films(note, movies[str(n)], gh)
     raise ValueError(f"Choose a figure for notebook entry {n}")
 

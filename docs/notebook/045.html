@@ -5,11 +5,11 @@
 <title>Notebook № 45 · Many magnets break a network into islands · Project Emergence</title>
 <meta name="author" content="Aleksandr Safronov">
 <meta name="description" content="With 384 copies of the spins favoring opposite neighbors, all eight 32-point networks split into identical islands of eight points.">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="notebook.css">
 </head><body>
 <header class="mast-wrap"><div class="mast">
-<a class="brand" href="../index.html">Project <span>Emergence</span></a>
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n45">45</a>
 <nav class="nav-links" aria-label="Primary">
 <a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
 <a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
@@ -20,12 +20,13 @@
 <h1>Many magnets break a network into islands</h1>
 <p class="deck">With 384 copies of the spins favoring opposite neighbors, all eight 32-point networks split into identical islands of eight points.</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-<p class="opening">Many weakly coupled copies let small differences in the weight of a network add up. Each eight-point island had two groups of four. Every point linked to all four members of the other group. At 48 points, 41 of the 46 separate pieces across eight trials still had that shape.</p><figure class="plate">
-<h3>Recorded simulation</h3>
-<video controls loop muted playsinline preload="metadata" aria-label="Look for groups that lose their last link to the rest of the network." src="../films/exp026-highq-fragmentation.webm"></video>
-<figcaption>Look for groups that lose their last link to the rest of the network. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/assets/exp026-highq-fragmentation.gif">Original GIF ↗</a></figcaption>
-</figure><p class="text">Then we added a cost for sharing more than two neighbors. This made the eight-point pattern expensive. Every 32-point run now split into two larger pieces, including some exact four-dimensional cubes. At 48 points all eight runs with the added cost stayed connected and contained odd loops.</p>
-<h2><span class="sec-num">§</span> Where the evidence ends</h2>
+<figure class="plate">
+<h3>Recorded run</h3>
+<div class="film" data-film="exp026-highq-fragmentation" data-src="data/exp026-highq-fragmentation.js"></div>
+<figcaption>Each color marks one connected piece. Look for groups that lose their last link to the rest. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/results/EXP-026/coevolving_movie_data.json">Recorded data ↗</a></figcaption>
+</figure>
+<div class="columns"><p class="opening">Many weakly coupled copies let small differences in the weight of a network add up. Each eight-point island had two groups of four. Every point linked to all four members of the other group. At 48 points, 41 of the 46 separate pieces across eight trials still had that shape.</p><p class="text">Then we added a cost for sharing more than two neighbors. This made the eight-point pattern expensive. Every 32-point run now split into two larger pieces, including some exact four-dimensional cubes. At 48 points all eight runs with the added cost stayed connected and contained odd loops.</p></div>
+<h2>Where the evidence ends</h2>
 <p>The prediction that the larger islands would appear at both sizes failed. These two sizes leave open how many copies would be needed in bigger networks.</p>
 </article>
 <aside>
@@ -35,7 +36,7 @@
 <p>Retrospective account based on the original records. The date belongs to the research session.</p>
 <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
 </aside></div>
-<script src="notebook.js"></script>
+<script src="notebook.js"></script><script src="figures.js"></script><script>openFilms();</script>
 <nav class="turn" aria-label="Read in order"><a rel="prev" href="044.html">← № 44 <span>Two colors emerge without a coloring rule</span></a><a href="index.html#n45">All entries</a><a rel="next" href="046.html">№ 46 → <span>The odds of undoing a change</span></a></nav>
 <footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
 </main></body></html>

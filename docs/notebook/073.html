@@ -5,11 +5,11 @@
 <title>Notebook № 73 · A weaker rule nearly matched the pair · Project Emergence</title>
 <meta name="author" content="Aleksandr Safronov">
 <meta name="description" content="Two particles shared an edge in over 95% of observations at both sizes. A simpler rule came close on the larger networks.">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="notebook.css">
 </head><body>
 <header class="mast-wrap"><div class="mast">
-<a class="brand" href="../index.html">Project <span>Emergence</span></a>
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n73">73</a>
 <nav class="nav-links" aria-label="Primary">
 <a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
 <a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
@@ -20,12 +20,13 @@
 <h1>A weaker rule nearly matched the pair</h1>
 <p class="deck">Two particles shared an edge in over 95% of observations at both sizes. A simpler rule came close on the larger networks.</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-<p class="opening">Each particle responds to the curvature of its own site and to the average curvature of nearby sites. A separate penalty makes positive curvature costly. The question was whether this combination would keep the particles close as the network changed around them.</p><figure class="plate">
+<figure class="plate">
 <h3>How many steps closer did the particles get?</h3>
 <div class="distance"><div class="paired"><div><strong>36 dots</strong><div class="changes"><span class="gain" style="--height:46.2800%"><b>+2.67</b></span><span class="gain" style="--height:9.8800%"><b>+0.57</b></span><span class="gain" style="--height:9.1867%"><b>+0.53</b></span><span class="tie" style="--height:0.0000%"><b>0</b></span><span class="gain" style="--height:5.2000%"><b>+0.3</b></span><span class="tie" style="--height:0.0000%"><b>0</b></span><span class="gain" style="--height:29.9867%"><b>+1.73</b></span><span class="tie" style="--height:0.0000%"><b>0</b></span><span class="loss" style="--height:0.5200%"><b>-0.03</b></span><span class="tie" style="--height:0.0000%"><b>0</b></span></div></div><div><strong>48 dots</strong><div class="changes"><span class="tie" style="--height:0.0000%"><b>0</b></span><span class="loss" style="--height:12.6533%"><b>-0.73</b></span><span class="gain" style="--height:6.9333%"><b>+0.4</b></span><span class="loss" style="--height:0.5200%"><b>-0.03</b></span><span class="tie" style="--height:0.0000%"><b>0</b></span><span class="loss" style="--height:6.9333%"><b>-0.4</b></span><span class="gain" style="--height:9.1867%"><b>+0.53</b></span><span class="gain" style="--height:12.1333%"><b>+0.7</b></span></div></div></div></div>
-<figcaption>Each bar compares one pair of runs. Blue means the neighborhood rule shortened the mean path. Red means it lengthened it. The site-only rule used half weight. <a href="https://github.com/sfrnw/project-emergence/blob/main/results/EXP-062d/runs.csv">Run data ↗</a></figcaption>
-</figure><p class="text">On networks of 48 dots, the particles touched in 95.4% of observations. A rule using only the occupied sites at half the total weight reached 91.3%. Across the two sizes the neighborhood rule shortened average distances in only eight of eighteen comparisons against this weaker rule.</p>
-<h2><span class="sec-num">§</span> Where the evidence ends</h2>
+<figcaption>Each bar compares one pair of runs. Cyan means the neighborhood rule shortened the mean path. Pink means it lengthened it. The site-only rule used half weight. <a href="https://github.com/sfrnw/project-emergence/blob/main/results/EXP-062d/runs.csv">Run data ↗</a></figcaption>
+</figure>
+<div class="columns"><p class="opening">Each particle responds to the curvature of its own site and to the average curvature of nearby sites. A separate penalty makes positive curvature costly. The question was whether this combination would keep the particles close as the network changed around them.</p><p class="text">On networks of 48 dots, the particles touched in 95.4% of observations. A rule using only the occupied sites at half the total weight reached 91.3%. Across the two sizes the neighborhood rule shortened average distances in only eight of eighteen comparisons against this weaker rule.</p></div>
+<h2>Where the evidence ends</h2>
 <p>A second check also failed. On a fixed flat network the measured average distance missed the allowed range by about 0.005 of a link. The study earned no new credit.</p>
 </article>
 <aside>

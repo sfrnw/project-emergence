@@ -5,11 +5,11 @@
 <title>Notebook № 17 · The glider hidden by its own shape · Project Emergence</title>
 <meta name="author" content="Aleksandr Safronov">
 <meta name="description" content="A detector lost a travelling four-cell pattern whenever it mistook the middle pair for a complete object.">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="notebook.css">
 </head><body>
 <header class="mast-wrap"><div class="mast">
-<a class="brand" href="../index.html">Project <span>Emergence</span></a>
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n17">17</a>
 <nav class="nav-links" aria-label="Primary">
 <a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
 <a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
@@ -20,12 +20,13 @@
 <h1>The glider hidden by its own shape</h1>
 <p class="deck">A detector lost a travelling four-cell pattern whenever it mistook the middle pair for a complete object.</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-<p class="opening">The Critters rule can produce a moving shape that breaks into separate pieces during part of its cycle. The tracker followed the two cells in the middle first. It reserved their path before checking whether the pair could keep travelling on its own.</p><figure class="plate">
+<figure class="plate">
 <h3>Starting patterns that yielded a track</h3>
 <div class="measure "><span>Localized patches</span><span aria-hidden="true" class="track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i></span><b>15/20</b></div><div class="measure "><span>Scattered cells</span><span aria-hidden="true" class="track"><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i></span><b>0/20</b></div>
 <figcaption>The corrected search found 40 tracks across the fifteen successful patches. <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/verification/README.md">Source ↗</a></figcaption>
-</figure><p class="text">Reversing the order of those checks brought back the four-cell glider. In a second round of the corrected search, the detector found 40 tracks across 15 of 20 localized starting patches. It found none in 20 runs that began with cells scattered uniformly.</p>
-<h2><span class="sec-num">§</span> Where the evidence ends</h2>
+</figure>
+<div class="columns"><p class="opening">The Critters rule can produce a moving shape that breaks into separate pieces during part of its cycle. The tracker followed the two cells in the middle first. It reserved their path before checking whether the pair could keep travelling on its own.</p><p class="text">Reversing the order of those checks brought back the four-cell glider. In a second round of the corrected search, the detector found 40 tracks across 15 of 20 localized starting patches. It found none in 20 runs that began with cells scattered uniformly.</p></div>
+<h2>Where the evidence ends</h2>
 <p>The repair came after the original test. Early collision results using the corrected tracker needed a fresh check.</p>
 </article>
 <aside>

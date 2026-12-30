@@ -44,17 +44,17 @@ Imagine a universe with **no grid, no (x, y) coordinates, and no ruler**—just 
     <td width="50%" valign="top">
       <p align="center">
         <a href="https://sfrnw.github.io/project-emergence/#watch-space">
-          <img src="assets/closing-torus.gif" alt="80 random vertices closing into two spheres, one sphere, then a flat torus (EXP-017)" />
+          <img src="assets/cover.gif" alt="Recorded run. Two random pieces with 48 dots join and close into one flat checkerboard sheet (EXP-052)" />
         </a>
       </p>
-      <b>Step 1 · Random tangle → flat donut (<a href="experiments/EXP-017/SPECIFICATION.md">EXP-017</a>)</b><br>
-      80 dots start wired at random with no positions. Swapping links toward 2 squares each folds the tangle into two spheres, one sphere, then a defect-free flat torus (24/24 at N=36; 3/12 at N=80).<br>
-      <b>Honest catch:</b> Asking for 2 squares per link puts 2D in by hand, so our <a href="reports/negative_results/adversarial_review_session40.md">AI skeptic blocked credit</a>.
+      <b>Two random pieces close into one flat sheet (<a href="experiments/EXP-052/SPECIFICATION.md">EXP-052</a>)</b><br>
+      A recorded run with 48 dots. Each tile belongs to a dot, and its color shows the sign. All twelve pairs of random pieces merged.<br>
+      <b>Honest catch:</b> Two sheets that were already flat never merged. The history of a network still decides where it ends (<a href="reports/negative_results/adversarial_review_exp052.md">review</a>).
     </td>
     <td width="50%" valign="top">
       <p align="center">
         <a href="https://sfrnw.github.io/project-emergence/#watch-space">
-          <img src="assets/exp048-n64-burgers-scaling.gif" alt="Single-rule Burgers-8w crystallizing N=48 (11/12) and compact N=64 (3/12) flat 2D surfaces vs 0/24 matched -3|E| control (EXP-048)" />
+          <img src="assets/n64-tiles.gif" alt="Single-rule Burgers-8w crystallizing N=48 (11/12) and compact N=64 (3/12) flat 2D surfaces vs 0/24 matched -3|E| control (EXP-048)" />
         </a>
       </p>
       <b>Step 2 · Removing the 2D crutch &amp; scaling to N=64 (<a href="experiments/EXP-046/SPECIFICATION.md">EXP-046</a> &amp; <a href="experiments/EXP-048/SPECIFICATION.md">EXP-048</a> · SPACE 3/4)</b><br>

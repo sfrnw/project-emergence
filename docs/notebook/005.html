@@ -5,11 +5,11 @@
 <title>Notebook № 5 · One bit spoils the rewind · Project Emergence</title>
 <meta name="author" content="Aleksandr Safronov">
 <meta name="description" content="A reversible grid returned exactly to its starting picture until we flipped one bit halfway through the experiment.">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="notebook.css">
 </head><body>
 <header class="mast-wrap"><div class="mast">
-<a class="brand" href="../index.html">Project <span>Emergence</span></a>
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n5">5</a>
 <nav class="nav-links" aria-label="Primary">
 <a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
 <a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
@@ -20,12 +20,13 @@
 <h1>One bit spoils the rewind</h1>
 <p class="deck">A reversible grid returned exactly to its starting picture until we flipped one bit halfway through the experiment.</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-<p class="opening">We updated a grid of 64 by 64 cells in small blocks. Each possible block had a unique predecessor. After 100 steps we reversed the order of the updates and ran back for another 100 steps. All 20 trials of the Critters rule recovered every bit.</p><figure class="plate">
+<figure class="plate">
 <h3>Cells that differed after the rewind</h3>
 <div class="measure "><span>Critters · no flip</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:0.0000%"></i></span><b>0%</b></div><div class="measure accent"><span>Critters · one flip</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:26.5000%"></i></span><b>26.5%</b></div><div class="measure "><span>Gas · one flip</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:6.4000%"></i></span><b>6.4%</b></div>
 <figcaption>One flipped bit spread further under the Critters rule. Bars show mean shares of the grid. <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/negative_results/adversarial_review_session5.md">Source ↗</a></figcaption>
-</figure><p class="text">Then we changed the central bit just before the rewind. On average, 26.5% of the final cells now disagreed with the original picture. Under a second rule that models a simple gas, the same test left only 6.4% of cells changed.</p>
-<h2><span class="sec-num">§</span> Where the evidence ends</h2>
+</figure>
+<div class="columns"><p class="opening">We updated a grid of 64 by 64 cells in small blocks. Each possible block had a unique predecessor. After 100 steps we reversed the order of the updates and ran back for another 100 steps. All 20 trials of the Critters rule recovered every bit.</p><p class="text">Then we changed the central bit just before the rewind. On average, 26.5% of the final cells now disagreed with the original picture. Under a second rule that models a simple gas, the same test left only 6.4% of cells changed.</p></div>
+<h2>Where the evidence ends</h2>
 <p>The gap measures sensitivity to an error. Both sets of rules still allow exact reversal when the state is preserved.</p>
 </article>
 <aside>

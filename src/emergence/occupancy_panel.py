@@ -63,7 +63,7 @@ OCCUPANCY_HTML = """
     <div class="fig-kicker" id="crossed" style="scroll-margin-top:100px">Figure 2f · The last ten rounds</div>
     <h3 style="margin-top:0">How long do both sign checks hold?</h3>
     <p class="sec-lead">Read one row across to follow a pair of runs from the same start.
-      A blue or red square means equal numbers of plus and minus signs and no link between like signs.
+      A colored square means equal numbers of plus and minus signs and no link between like signs.
       Both runs use the same number of steps. In the follow-up we switch exchanges on or off
       separately during the first 65 rounds and the last ten.</p>
     <div class="controls" id="marked" style="scroll-margin-top:220px">
@@ -88,7 +88,7 @@ OCCUPANCY_HTML = """
     </div>
     <div class="fig-stage">
       <svg id="timeChart" viewBox="0 0 510 324" style="width:min(100%,560px);height:auto" role="img"
-        aria-label="Twelve matched starts with ten rounds per group. Blue or red squares indicate both checks passed."></svg>
+        aria-label="Twelve matched starts with ten rounds per group. Colored squares indicate both checks passed."></svg>
       <div class="fig-aside">
         <h3 id="timeHeading"></h3>
         <p id="timeScore"></p><p id="timePairs"></p>
@@ -138,7 +138,7 @@ function drawTime(force=false) {
   let svg = '<g font-family="Segoe UI, sans-serif" font-size="13" fill="#534d44" text-anchor="middle">';
   svg += '<text x="24" y="21">Start</text>';
   for (let a=0;a<2;a++) {
-    svg+='<text x="'+(149+240*a)+'" y="21" font-size="16" fill="'+(a?'#c83e2b':'#1b4d89')+'">'+
+    svg+='<text x="'+(149+240*a)+'" y="21" font-size="16" fill="'+(a?'#D6338A':'#1C8FCB')+'">'+
       labels[a]+'</text>';
     for (let r=0;r<10;r++) svg+='<text x="'+(50+22*r+240*a)+'" y="44" font-weight="'+
       (r===t?'bold':'normal')+'">'+(66+r)+'</text>';
@@ -154,7 +154,7 @@ function drawTime(force=false) {
     for (let a=0;a<2;a++) {
       if (included) current[a] += pair[a][phase][t];
       pair[a][phase].forEach((value,r)=>{
-        const fill = r>t?'none':value?(a?'#c83e2b':'#1b4d89'):'#d5ccc0';
+        const fill = r>t?'none':value?(a?'#D6338A':'#1C8FCB'):'#d5ccc0';
         if (r<=t) counts[a]+=value;
         svg+='<rect x="'+(42+22*r+240*a)+'" y="'+y+'" width="16" height="16" fill="'+fill+
           '" stroke="'+(r===t?'#1c1a17':'#e4dbcb')+'"/>';

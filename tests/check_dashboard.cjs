@@ -23,6 +23,13 @@ for (const [id, value] of Object.entries(defaults)) document.getElementById(id).
 const context = {document, window: {}};
 vm.createContext(context);
 vm.runInContext(script, context);
+// The shared engine must find exactly the squares of a small known grid.
+{
+  const net = vm.runInContext("Net", context), id = (x, y) => (x%4)*4 + y%4, l = [];
+  for (let x=0;x<4;x++) for (let y=0;y<4;y++) l.push(id(x,y), id(x+1,y), 1, id(x,y), id(x,y+1), 1);
+  assert.equal(net.find(16, l).length, 24, "A closed 4 by 4 grid has 16 faces and 8 loops of length four");
+  assert.equal(net.find(3, [0,1,1, 1,2,1, 0,2,1]).length, 0);
+}
 const table = document.getElementById("curves");
 assert.ok(table.innerHTML.includes("33.2%"));
 for (const n of [36, 64, 100, 144]) {

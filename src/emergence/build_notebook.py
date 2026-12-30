@@ -4,10 +4,14 @@ from __future__ import annotations
 from collections import defaultdict
 from html import escape as h
 import json
+import re
 from pathlib import Path
 
+from emergence.film_data import script
 from emergence.notebook_figures import illustration
 
+HOME_FILMS = ("cover", "a04-split", "a05-recovery", "exp048-n64-burgers-scaling", "exp026-highq-fragmentation",
+              "exp022-3d-causal-wave", "exp020b-disk-echo")
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ROOT / "reports/notebook"
 OUT = ROOT / "docs/notebook"
@@ -92,7 +96,7 @@ def link(n):
     return f"{n:03}.html"
 
 
-def page(title, description, body, *, nav=""):
+def page(title, description, body, *, nav="", folio=""):
     return f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -100,11 +104,11 @@ def page(title, description, body, *, nav=""):
 <title>{h(title)} · Project Emergence</title>
 <meta name="author" content="Aleksandr Safronov">
 <meta name="description" content="{h(description)}">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="notebook.css">
 </head><body>
 <header class="mast-wrap"><div class="mast">
-<a class="brand" href="../index.html">Project <span>Emergence</span></a>
+<a class="brand" href="../index.html">emergence</a>{folio}
 <nav class="nav-links" aria-label="Primary">
 <a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
 <a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
@@ -123,15 +127,16 @@ def article(note, notes):
     nav = f'<nav class="turn" aria-label="Read in order">{prev}<a href="index.html#n{n}">All entries</a>{nxt}</nav>'
     evidence = "".join(f'<li><a href="{h(url)}">{h(label)}</a></li>' for label, url in note["links"])
     paragraphs = [f'<p class="{"opening" if i == 0 else "text"}">{h(p)}</p>' for i, p in enumerate(note["body"])]
-    paragraphs.insert(1, note["figure"])
+    scripts = '<script src="figures.js"></script><script>openFilms();</script>' if 'class="film"' in note["figure"] else ""
     body = f"""<div class="spread">
 <article>
 <div class="rubric"><a href="index.html#n{n}">Notebook № {n}</a> &nbsp;·&nbsp; {note["day"]} December 2026</div>
 <h1>{h(title)}</h1>
 <p class="deck">{h(lead)}</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-{"".join(paragraphs)}
-<h2><span class="sec-num">§</span> Where the evidence ends</h2>
+{note["figure"]}
+<div class="columns">{"".join(paragraphs)}</div>
+<h2>Where the evidence ends</h2>
 <p>{h(note["limit"])}</p>
 </article>
 <aside>
@@ -141,8 +146,8 @@ def article(note, notes):
 <p>Retrospective account based on the original records. The date belongs to the research session.</p>
 <a href="{GH}reports/notebook/README.md">How entries are numbered ↗</a>
 </aside></div>
-<script src="notebook.js"></script>"""
-    return page(f"Notebook № {n} · {title}", lead, body, nav=nav)
+<script src="notebook.js"></script>{scripts}"""
+    return page(f"Notebook № {n} · {title}", lead, body, nav=nav, folio=f'<a class="folio-no" href="index.html#n{n}">{n}</a>')
 
 
 def archive(notes):
@@ -178,8 +183,16 @@ def build(count, dashboard_html, out=OUT):
     styles = dashboard_html.split("<style>", 1)[1].split("/* Clickable inline glossary", 1)[0].strip()
     if "</style>" in styles or ".spread" not in styles:
         raise ValueError("Check shared magazine styles")
-    (out/"notebook.css").write_text(styles + "\n" + (SOURCES/"notebook.css").read_text(encoding="utf-8"), encoding="utf-8")
-    (out/"notebook.js").write_text((SOURCES/"notebook.js").read_text(encoding="utf-8"), encoding="utf-8")
+    (out/"notebook.css").write_text(styles + "\n" + (SOURCES/"film.css").read_text(encoding="utf-8") + (SOURCES/"notebook.css").read_text(encoding="utf-8"), encoding="utf-8")
+    for name in ("notebook.js", "figures.js"):
+        (out/name).write_text((SOURCES/name).read_text(encoding="utf-8"), encoding="utf-8")
+    (out/"data").mkdir(exist_ok=True)
+    wanted = {name for note in notes for name in re.findall(r'data-film="(.*?)"', note["figure"])} | set(HOME_FILMS)
+    for old in (out/"data").glob("*.js"):
+        if old.stem not in wanted:
+            old.unlink()
+    for name in sorted(wanted):
+        (out/"data"/f"{name}.js").write_text(script(name), encoding="utf-8", newline="\n")
     (out/"index.html").write_text(archive(notes), encoding="utf-8")
     for note in notes:
         (out/link(note["n"])).write_text(article(note, notes), encoding="utf-8")

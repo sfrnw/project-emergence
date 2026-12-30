@@ -1,6 +1,6 @@
 ---
 name: print-magazine-ui
-description: "Maintains the warm uncoated-paper print-science magazine aesthetic, topic-first organization, volumetric 3D figures, animated GIFs, ascending Notebook archive, and reader-first plain-English clarity across README.md, START_HERE.md, docs/index.html, sub-pages, and assets/emergence-progress.png. Use when editing public pages, banners, or visualizations in Project Emergence. Do not use for formal AMS/LaTeX proof PDFs."
+description: "Maintains the light print retrofuturism of the public pages, topic-first organization, interactive figures drawn from recorded data, ascending Notebook archive, and reader-first plain-English clarity across README.md, START_HERE.md, docs/index.html, sub-pages, and assets/emergence-progress.png. Use when editing public pages, banners, or visualizations in Project Emergence. Do not use for formal AMS/LaTeX proof PDFs."
 metadata:
   standard: agentskills-v1
   repository: sfrnw/project-emergence
@@ -16,17 +16,30 @@ Keep every public surface of **Project Emergence** immediately clear to a curiou
 - Keep the chronological **Notebook № 1..N** archive accessible in the exact same print-magazine layout.
 - Preserve legacy paths only as archival provenance / redirects so existing URLs never break.
 
-## 2. Warm Uncoated-Paper Visual System
+## 2. Light Print Retrofuturism (owner's choice, 30 December 2026)
 
-- **Palette**: paper `#FAF7F0`, warm tint `#F3EEE1`, plate `#F5F1E6`, hairline rules `#DCD4C2`, ink `#1C1A17` / `#4A453D` / `#6E685C`, vermilion `#C83E2B` (drop cap, section numbers, footnotes, defects/refutations), Prussian cobalt `#1B4D89` (links, inline glossary terms, flat torus edges, `+1` spins), pencil ochre `#C98A1E` (diagram highlights only).
-- **Zero SaaS / dark-neon clichés**: no cards inside cards, no colored pill badges, no header KPI strips, and **zero dark `#0f172a` / `#080e1c` backgrounds** on any public HTML page or GIF.
-- **Typography & tables**: editorial serif (`Newsreader` / `Georgia`) for headlines & prose, clean sans (`IBM Plex Sans` / `Segoe UI`) for UI/sidenotes, tabular monospace (`IBM Plex Mono`) for numbers, and LaTeX `booktabs` tables (horizontal rules only, zero vertical borders).
+The look comes from 1970s popular science magazines: flat inks, one large geometric figure, a big issue number, and no ornament. Pick the mode by what the figure has to do.
 
-## 3. Show It Moving & Reader-First Prose
+| Mode | Use it for | Means |
+| --- | --- | --- |
+| **Tiles** | Covers, recorded networks, first contact with an idea | Flat colors with ink outlines. Every recorded square is shared by its four dots, so a checkerboard appears only where the data are flat |
+| **Drawing** | Proofs, schemes, exact structure, articles | Thin ink lines on paper with one or two spot colors |
+| **Stripes** | Distances and waves, and only in motion | Bands of equal distance that visibly spread from a dot. A still stripe pattern explains too little |
 
-- **Volumetric open-air 3D figures & GIFs**: draw directly on `#FAF7F0` paper with translucent Lambert-lit 4-cycle plaquettes, soft radial ground shadow, depth-cued edges, shaded 3D nodes, and synchronized bottom telemetry sparklines (`2x` supersampling + TrueType fonts).
-- **Embed new animations everywhere**: feature verified real-data GIFs in `README.md`, `docs/index.html`, and daily reports (run `python research/astra/link_daily.py` after adding daily reports). Use relative links inside `docs/` so deployment works portably across mirrors.
-- **Give every Notebook entry a figure**: draw it from the archived run data in `src/emergence/notebook_figures.py`, or replay a recorded film prepared by `assets/notebook_films.py`. Hand-typed values belong in `reports/notebook/charts.json` and need an independent check against the original report. `tests/test_notebook.py` rejects an entry without a figure.
+- **Paper** `#FBF9F3`, ink `#1B1A18`, hairline `#CFC8B8`.
+- **Color carries meaning.** Red `#D8402B` and blue `#1F56A5` are the two signs. Teal `#2F8F83` is a network without signs. Yellow `#F3C63F` is the thing to look at (a changed dot, a kept link, a path). Pink `#D6338A` and cyan `#1C8FCB` are two quantities being compared. Black dots are particles.
+- **Type**: `Zilla Slab` bold italic for the wordmark and bold for the issue number, `Newsreader` for headings and prose, `IBM Plex Sans` 600 for the lead and 400 for captions, `IBM Plex Mono` for numbers.
+- **Section heads** sit between two rules, red over blue on the front page and pink over cyan inside articles. Article text runs in two columns under the figure.
+- **Never** dark backgrounds, glow, gradients, cards in cards, pills, KPI strips or a decorative pattern without data behind it.
+
+## 3. Interactive Figures from Recorded Data
+
+- **Every figure moves and answers.** Networks turn, play, pause, scrub and switch between Tiles and Drawing. Bars grow, round-by-round tables play. `reports/notebook/figures.js` is the only network engine. Do not add a second one.
+- **Draw the data, never a film of it.** `src/emergence/film_data.py` turns an archived run into `docs/notebook/data/<name>.js`. A new study registers its panels there with plain titles. Positions may glide between snapshots for display. Links, signs and marks change only at a recorded moment, and the caption says what positions mean.
+- **GIFs only where scripts cannot run**, such as the GitHub README. Film them from the same engine with `assets/film_figures.py`. Older GIFs stay in `assets/` as linked records.
+- **Give every Notebook entry a figure** through `src/emergence/notebook_figures.py`. Hand-typed values belong in `reports/notebook/charts.json` and need an independent check. `tests/test_notebook.py` compares published figure data with the archives.
+- Respect `prefers-reduced-motion`, keep text readable without scripts, and check a phone width of 390 px.
+- Run `python research/astra/link_daily.py` after adding daily reports. Use relative links inside `docs/`.
 - **Answer first, gloss jargon on the spot**: open every section with a concrete 1–2 sentence takeaway, translate technical terms at first use, pair every positive highlight with its honest audited catch, and link every claim to its spec, proof, or audit. Zero `...` truncation in `assets/emergence-progress.png`.
 
 ## 4. Verification Checklist

@@ -46,8 +46,8 @@ PASSAGE_HTML = """
         aria-label="Chance of having reached slot zero by each round for fixed and alternating orders"></svg>
       <div class="fig-aside">
         <h3 id="passTitle"></h3>
-        <p id="passFixed" style="color:#1B4D89"></p>
-        <p id="passAlt" style="color:#C83E2B"></p>
+        <p id="passFixed" style="color:#1C8FCB"></p>
+        <p id="passAlt" style="color:#D6338A"></p>
         <p>Both rules begin by offering trades to slots 1 and 2, then to 0 and 1.
           The fixed order repeats that pattern. The alternating order reverses it every other round.</p>
         <div class="source-links"><a href="notebook/080.html">Read the findings ↗</a>
@@ -82,7 +82,7 @@ function drawPass(force=false) {
     svg+='<path stroke="#dfd5c1" d="M56 '+y(v)+'h420"/><text text-anchor="end" x="46" y="'+(y(v)+4)+'">'+(v*100)+'%</text>';
   }
   for (let r=0;r<10;r++) svg+='<text x="'+x(r)+'" text-anchor="middle" y="259">'+(r+1)+'</text>';
-  for (const [mode,color,name,id] of [['FIX','#1B4D89','Fixed','passFixed'],['ALT','#C83E2B','Alternating','passAlt']]) {
+  for (const [mode,color,name,id] of [['FIX','#1C8FCB','Fixed','passFixed'],['ALT','#D6338A','Alternating','passAlt']]) {
     const values=DATA.passage[[n,p,mode,start].join(':')].slice(0,t+1);
     el(id).textContent=name+' order · '+(100*values[t]).toFixed(2)+'%';
     svg+='<polyline stroke="'+color+'" stroke-width="2.4" points="'+values.map((v,i)=>x(i)+','+y(v)).join(' ')+'" fill="none"/>';

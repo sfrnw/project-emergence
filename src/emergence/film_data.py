@@ -1,0 +1,273 @@
+"""Recorded snapshots for the interactive figures. Every frame comes from an archived run.
+
+Positions are for drawing only. Each frame is centered, scaled to a unit ball and turned to
+match the frame before it, so that a reader can follow the dots. No measurement uses them.
+"""
+from __future__ import annotations
+
+import base64
+import json
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+SAMPLE = 300  # Dense wirings are drawn with this many evenly spaced links.
+
+OFF = "Signs switched off"
+# gif stem: (folder, file, [(arm, panel title, show signs)], extra sentence for the figure)
+NETS = {
+    "exp024-coevolving-spin-graph": ("EXP-024", "coevolving_movie_data.json", [
+        ("ferro_soft_deg", "Same signs attract", True), ("antiferro_soft_deg", "Opposite signs attract", True),
+        ("antiferro_cn2_soft_deg", "Opposite signs, shared neighbors capped", True)]),
+    "exp026-highq-fragmentation": ("EXP-026", "coevolving_movie_data.json", [
+        ("ferro_q384", "Same signs attract", False), ("antiferro_q384", "Opposite signs attract", False),
+        ("antiferro_q384_cn2", "Opposite signs, shared neighbors capped", False)]),
+    "exp028-ccm-vs-ricci-flat": ("EXP-028", "ccm_movie_data.json", [
+        ("ccm_lamas_no_hastings", "Odds of undoing ignored", False), ("ccm_lamas_exact_mh", "Odds of undoing included", False),
+        ("ricci_flat_exact_mh", "Flat links favored", False)]),
+    "exp030-af-ricci-flat": ("EXP-030", "af_ricci_movie_data.json", [
+        ("af_only_null", "Signs only", True), ("pure_ricci_flat", "Flat links only", False), ("af_ricci_flat", "Signs and flat links", True)]),
+    "exp032-q1-deep-ricci-flat": ("EXP-032", "q1_deep_movie_data.json", [
+        ("af_q1_only_null", "Signs only", True), ("pure_deep_ricci_flat", "Flat links only", False), ("af_q1_deep_ricci_flat", "Signs and flat links", True)]),
+    "exp034-pt-wolff-ricci-flat": ("EXP-034", "pt_wolff_movie_data.json", [
+        ("sa_af_ricci_ctrl", "A single cooling copy", True), ("pt_wolff_af_ricci", "Copies exchange places", True),
+        ("pt_wolff_balanced", "Copies exchange, stronger signs", True)]),
+    "exp036-cn2-ricci-crystallization": ("EXP-036", "cn2_ricci_movie_data.json", [
+        ("no_cn2_af_ricci_sa_wolff", "Shared neighbors uncapped", True), ("cn2_pure_ricci_sa", OFF, False),
+        ("cn2_af_ricci_sa_wolff", "All three terms", True)]),
+    "exp038-gentle-cn2-crystallization": ("EXP-038", "gentle_cn2_movie_data.json", [
+        ("no_spin_eta05_null", OFF, False), ("pure_3term_eta00", "Shared neighbors uncapped", True),
+        ("gentle_cn2_eta05", "Gentle cap on shared neighbors", True)]),
+    "exp040-cyclic-warm-crystallization": ("EXP-040", "cyclic_warm_movie_data.json", [
+        ("no_spin_cyclic_null", OFF, False), ("cyclic_warm_eta10", "Stronger cap", True), ("cyclic_warm_eta05", "Gentle cap", True)]),
+    "exp042-phase0-cyclic-warm-n48": ("EXP-042", "phase0_movie_data.json", [
+        ("no_spin_phase0_null", OFF, False), ("phase0_cyclic_eta05", "Opposite signs attract", True)]),
+    "exp044-local-zswitch-crystallization": ("EXP-044", "zsw_movie_data.json", [
+        ("no_spin_zsw_null", OFF, False), ("local_zsw_eta30", "Opposite signs attract", True)]),
+    "exp046-8wave-local-zswitch": ("EXP-046", "wave8_movie_data.json", [
+        ("no_spin_8w_null", OFF, False), ("local_zsw_8w_eta20", "Opposite signs attract", True)]),
+    "exp048-n64-burgers-scaling": ("EXP-048", "burgers8_movie_data.json", [
+        ("edge_reward_j0_ctrl", "Links rewarded, signs off", False), ("local_zsw_b8w_eta20", "Opposite signs attract", True)]),
+    "exp050-free-topology-n64": ("EXP-050", "free_movie_data.json", [
+        ("free_conn_edge_ctrl", "Links rewarded, signs off", False), ("free_conn_b8w_eta20", "Opposite signs attract", True)]),
+    "exp052-macro-fusion-vs-two-tori": ("EXP-052", "pt_fusion_movie_data.json", [
+        ("pt_from_two_lobe_er", "Start from two random pieces", True), ("pt_from_two_tori", "Start from two finished sheets", True)]),
+    "exp054-1d-2d-3d-staircase": ("EXP-054", "staircase_movie_data.json", [
+        ("dim1_r3_N36", "Reward ratio 3", True), ("dim2_r7_N36", "Reward ratio 7", True),
+        ("odd_r575_g60_N36", "Ratio 5.75, strong flatness term", True), ("dim3_r11_N38", "Reward ratio 11", True)]),
+    "exp056-strictly-local-crystallization": ("EXP-056", "movie_trajectories.json", [
+        ("strictly_local_j65_N36_s0", "One sign at a time", True), ("local_plus_wolff_j65_N36_s0", "Groups of signs too", True),
+        ("strictly_local_j3_barrier_N36_s0", "Weaker sign rule", True), ("strictly_local_edge_ctrl_N36_s0", OFF, False)]),
+    "exp060-all-to-all-self-wiring": ("EXP-060", "movie_data.json", [
+        ("af_info_ricci", "Opposite signs and flat links", True), ("hebb_pos_ricci", "Same signs and flat links", True),
+        ("hebb_pos_pure", "Same signs only", True)]),
+    "exp062-matter-curvature-backreaction": ("EXP-062", "movie_trajectories.json", [
+        ("coupled_2p_N36_s0", "Two particles sense curvature", False), ("null_g0_2p_N36_s0", "Curvature ignored", False),
+        ("frozen_flat_g65_2p_N36_s0", "Network frozen flat", False), ("coupled_1p_halo_N36_s0", "One particle", False)]),
+    "exp062b-pt-gravity-binding": ("EXP-062b", "movie_trajectories.json", [
+        ("coupled_2p_N36_s0", "Two particles sense curvature", False), ("null_g0_2p_N36_s0", "Curvature ignored", False),
+        ("frozen_flat_g395_2p_N36_s0", "Network frozen flat", False), ("coupled_1p_halo_N36_s0", "One particle", False)]),
+    "exp062c-ghremd-gravity-binding": ("EXP-062c", "movie_trajectories.json", [
+        ("coupled_2p_N36_s0", "Two particles sense curvature", False), ("null_g0_2p_N36_s0", "Curvature ignored", False),
+        ("frozen_flat_g475_2p_N36_s0", "Network frozen flat", False), ("coupled_1p_halo_N36_s0", "One particle", False)]),
+    "exp064-wedge-local-crystallization": ("EXP-064", "movie_trajectories.json", [
+        ("unified_wedge_local_2d_N36_s0", "Cost per pair of links", True), ("target4_barrier_local_ref_N36_s0", "Four neighbors requested", True),
+        ("unified_wedge_local_ctrl_N36_s0", OFF, False)]),
+    "exp066-all-to-all-phase1-to-2d": ("EXP-066", "movie_data.json", [
+        ("af_plaq_local", "Opposite signs and squares", True), ("af_ablate_b0", "Squares not rewarded", True),
+        ("hebb_pos_plaq", "Same signs and squares", True)]),
+    "exp068-hremd-crystallization": ("EXP-068", "movie_trajectories.json", [
+        ("hremd_wedge_local_2d_N36_s0", "Copies exchange places", True), ("single_replica_wedge_local_ref_N36_s0", "A single cooling copy", True),
+        ("hremd_wedge_spinless_ctrl_N36_s0", "Copies exchange, signs off", False)]),
+}
+
+
+def load(folder, name):
+    return json.loads((ROOT/"results"/folder/name).read_text(encoding="utf-8"))
+
+
+def settle(x, before=None):
+    x = np.asarray(x, float)
+    x = x-x.mean(0)
+    x /= np.sqrt((x**2).sum(1)).max() or 1
+    if before is not None and before.shape == x.shape:
+        u, _, vt = np.linalg.svd(x.T @ before)
+        x = x @ (u @ vt)
+    return x
+
+
+def pack(x):
+    return [int(v) for v in np.round(100*x).ravel()]
+
+
+def pieces(n, links):
+    group = list(range(n))
+    def top(v):
+        while group[v] != v:
+            v = group[v]
+        return v
+    for a, b, *_ in links:
+        group[top(a)] = top(b)
+    return len({top(v) for v in range(n)})
+
+
+def moment(fr, k, total):
+    for key, word in (("step", "steps"), ("sweep", "sweeps"), ("round", "rounds")):
+        if key in fr:
+            return f"{fr[key]:,} {word}" if fr[key] else "start"
+    if k == 0:
+        return "start"
+    warm = f" · temperature {fr['T']:.2f}" if "T" in fr else ""
+    return f"snapshot {k+1} of {total}{warm}"
+
+
+def network_panel(frames, title, signs):
+    out, before = [], None
+    for fr in frames:
+        x = settle(fr.get("positions") or fr["pts"], before)
+        before = x
+        n = len(x)
+        if "edge_flat" in fr:
+            links = [(a, b, int(bool(f))) for (a, b, *_), f in zip(fr["edges"], fr["edge_flat"])]
+        elif len(fr["edges"][0]) == 3:
+            links = [(a, b, int(abs(c) < 1e-9)) for a, b, c in fr["edges"]]
+        else:
+            links = [(a, b, 1) for a, b in fr["edges"]]
+        if len({tuple(sorted(q[:2])) for q in links}) != len(links) or max(max(q[:2]) for q in links) >= n:
+            raise ValueError(f"Bad links in {title}")
+        judged = "edge_flat" in fr or len(fr["edges"][0]) == 3
+        count, flat, parts = len(links), sum(q[2] for q in links), pieces(n, links)
+        if "edge_retained" in fr:
+            links = [(a, b, 2 if keep else f) for (a, b, f), keep in zip(links, fr["edge_retained"])]
+        note = f"{count} links"
+        if judged:
+            note += f" · {100*flat/count:.0f}% flat"
+        if parts > 1:
+            note += f" · {parts} pieces"
+        if "phi" in fr:
+            own = [i for i, v in enumerate(fr["phi"]) if v]
+            note = f"particles {fr['d12']} step{'s' if fr['d12'] != 1 else ''} apart" if len(own) == 2 else note
+        if count > SAMPLE:
+            links = [links[int(i)] for i in np.linspace(0, count-1, SAMPLE)]
+            note += f" ({SAMPLE} drawn)"
+        item = dict(x=pack(x), l=[v for q in links for v in q], s=note)
+        spin = fr.get("spin0") or fr.get("spins")
+        if signs:
+            if set(spin) - {-1, 1}:
+                raise ValueError("Unexpected sign")
+            item["g"] = [int(v > 0) for v in spin]
+        elif "comp_id" in fr:
+            item["g"] = [int(v) % 4 for v in fr["comp_id"]]
+        if "phi" in fr:
+            item["m"] = own
+            item["h"] = [i for i, v in enumerate(fr["R"]) if v > 1e-9]
+        out.append(item)
+    return dict(title=title, n=n, f=out, kind="sign" if signs else "piece" if "comp_id" in frames[0] else "none")
+
+
+def still_panel(title, positions, edges, items, groups=None):
+    """A fixed network with changing marks. The geometry is stored once."""
+    x = settle(positions)
+    links = [v for e in edges for v in (e[0], e[1], 1 if len(e) < 3 or not e[2] else 0)]
+    frames = [dict(it) for it in items]
+    frames[0].update(x=pack(x), l=links)
+    if groups:
+        frames[0]["g"] = groups
+    return dict(title=title, n=len(x), f=frames, kind="sign" if groups else "none")
+
+
+def bits(cells, side):
+    a = np.zeros(side*side, np.uint8)
+    a[np.asarray(cells, int)] = 1
+    return base64.b64encode(np.packbits(a).tobytes()).decode()
+
+
+def film(stem):
+    """Return panels, one label per frame and the archived source."""
+    if stem in NETS:
+        folder, name, arms = NETS[stem]
+        data = load(folder, name)
+        data = data.get("arms", data)
+        runs = [data[a]["frames"] if isinstance(data[a], dict) else data[a] for a, _, _ in arms]
+        longest = max(runs, key=len)
+        panels = [network_panel(fr, title, signs) for fr, (_, title, signs) in zip(runs, arms)]
+        labels = [moment(fr, k, len(longest)) for k, fr in enumerate(longest)]
+        return dict(panels=panels, labels=labels, source=f"results/{folder}/{name}")
+    if stem == "closing-torus":
+        from emergence.build_public_dashboard import closing_panel
+        panels, before = [], None
+        run = closing_panel()[0]
+        frames = []
+        for fr in run["f"]:
+            before = settle(fr["x"], before)
+            frames.append(dict(x=pack(before), l=[v for q in fr["e"] for v in q], s=fr["k"]))
+        return dict(panels=[dict(title="80 dots, 160 links", n=run["n"], f=frames, kind="none")],
+                    labels=[f"{fr['t']:,} sweeps" if fr["t"] else "start" for fr in run["f"]], source="results/EXP-017/film.npz")
+    if stem == "exp019-sphere-vs-sheet":
+        d = load("EXP-019", "crossover_movie_data.json")
+        # Some rungs of the ladder kept no visit counts. Show only the measured ones.
+        curve = [r for r in d["curve"] if r["total"]]
+        def share(row, key):
+            return dict(s=f"{100*row[key]/row['total']:.1f}% of visits")
+        panels = [still_panel("Flat sheet", d["torus"]["positions"], d["torus"]["edges"], [share(r, "flat") for r in curve]),
+                  still_panel("Closed ball", d["sphere"]["positions"], d["sphere"]["edges"], [share(r, "sphere") for r in curve])]
+        return dict(panels=panels, labels=[f"cooling strength {r['beta']:.2f}" for r in curve], source="results/EXP-019/crossover_movie_data.json")
+    if stem == "exp022-3d-causal-wave":
+        d = load("EXP-022", "causal_wave_3d_data.json")["graphs"]
+        panels = [still_panel(title, g["positions"], g["edges"], [dict(h=f["damaged"], s=f"{f['n_damaged']} of {g['n']} dots differ") for f in g["frames"]])
+                  for g, title in ((d["surface_80"], "Surface"), (d["rrg4_80"], "Random wiring"))]
+        return dict(panels=panels, labels=[f"step {f['t']}" for f in d["surface_80"]["frames"]], source="results/EXP-022/causal_wave_3d_data.json")
+    if stem == "exp047-single-rule-causal-wave":
+        d = load("EXP-047", "wave_movie_data.json")["traces"]
+        panels, labels = [], None
+        for key, title in (("local_zsw_8w_eta20_N48_s5", "Surface grown by the rule"), ("matched_bip_rrg4_N48_s5", "Random wiring")):
+            g = d[key]
+            items = [dict(h=[i for i, v in enumerate(f["diff"]) if v], s=f"{f['mass']} of {g['n']} dots differ") for f in g["frames"]]
+            if any(len(i["h"]) != f["mass"] for i, f in zip(items, g["frames"])):
+                raise ValueError("Damage count differs")
+            panels.append(still_panel(title, g["positions"], g["edges"], items))
+            labels = [f"step {f['t']}" for f in g["frames"]]
+        return dict(panels=panels, labels=labels, source="results/EXP-047/wave_movie_data.json")
+    if stem == "exp058-unified-reality-wave":
+        d = load("EXP-058", "wave_movie_data.json")["panels"]
+        panels = []
+        for key, title in (("torus_N64", "Torus"), ("axial_N64", "Klein bottle, straight twist"), ("diag_N64", "Klein bottle, diagonal twist"), ("ctrl_N64", "Shuffled wiring")):
+            g = d[key]
+            items = [dict(m=[f["u"], f["v"]], s=f"pair {f['dist']} step{'s' if f['dist'] != 1 else ''} apart") for f in g["sol_frames"]]
+            panels.append(still_panel(title, g["positions"], g["edges"], items))
+        return dict(panels=panels, labels=[f"step {f['t']}" for f in g["sol_frames"]], source="results/EXP-058/wave_movie_data.json")
+    if stem == "cover":
+        full = film("exp052-macro-fusion-vs-two-tori")
+        return dict(full, panels=full["panels"][:1])
+    if stem in ("a04-split", "a05-recovery"):
+        folder = "A04" if stem == "a04-split" else "A05"
+        page = (ROOT/"research/astra"/folder/"replay.html").read_text(encoding="utf-8")
+        data = json.JSONDecoder().raw_decode(page[page.index("const data=")+11:])[0]
+        if folder == "A04":
+            g = data[0]
+            arms, titles = g["reps"][0]["arms"], ("Routes follow the network", "Balanced routes")
+        else:
+            g = next(q for q in data["graphs"] if q["n"] == 48)
+            arms, titles = g["runs"]["D12I"], ("Routes follow the network", "Random routes")
+        panels = []
+        for arm, title in zip(arms, titles):
+            rows = [[int(v) for v in row] for row in arm]
+            panels.append(still_panel(title, g["xyz"], g["edges"], [dict(h=[i for i, v in enumerate(r) if v],
+                          s=f"{sum(r)} changed bit{'s' if sum(r) != 1 else ''}") for r in rows]))
+        word = "tick {} of the rewind" if folder == "A04" else "tick {}"
+        return dict(panels=panels, labels=[word.format(t) for t in range(len(arms[0]))], source=f"research/astra/{folder}/replay.html")
+    if stem in ("exp020-loschmidt-echo", "exp020b-disk-echo"):
+        folder, name = (("EXP-020", "echo_animation_data.json") if "020-" in stem else ("EXP-020b", "disk_echo_animation_data.json"))
+        d = load(folder, name)
+        titles = dict(critters="Critters", c4comp_1_1_0_3="Second reversible rule", margolus_gas="Colliding gas", free_shift_null="Free motion")
+        panels = [dict(title=titles[k], side=d["L"], kind="grid", f=[dict(a=bits(f["live"], d["L"]), d=bits(f["diff"], d["L"]),
+                       s=f"{f['damage_bits']:,} cells differ") for f in r["frames"]]) for k, r in d["rules"].items()]
+        first = next(iter(d["rules"].values()))["frames"]
+        labels = [f"{f['phase'].split('_')[-1]} · step {f['t_display']}" for f in first]
+        return dict(panels=panels, labels=labels, source=f"results/{folder}/{name}")
+    raise KeyError(stem)
+
+
+def script(stem):
+    return "(window.FILMS=window.FILMS||{})["+json.dumps(stem)+"]="+json.dumps(film(stem), separators=(",", ":"), ensure_ascii=False)+";\n"

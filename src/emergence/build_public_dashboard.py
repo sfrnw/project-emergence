@@ -1,8 +1,8 @@
 """Build the zero-install public interactive web dashboard (docs/index.html) for GitHub Pages.
 
-Designed as a living print science magazine: warm uncoated book paper (#FAF7F0), editorial serif
-typography (Newsreader + IBM Plex Sans/Mono), two-ink offset print accents (vermilion #C83E2B &
-cobalt #1B4D89 + pencil ochre #C98A1E), clickable inline glossary terms, numbered margin sidenotes,
+Designed as a living print science magazine: warm uncoated book paper (#FBF9F3), editorial serif
+typography (Newsreader + IBM Plex Sans/Mono), two-ink offset print accents (vermilion #D8402B &
+blue #1F56A5, yellow and teal; pink and cyan for compared quantities), clickable inline glossary terms, numbered margin sidenotes,
 open-air interactive 3D figures, quiet expandable technical drawers, and LaTeX booktabs tables.
 """
 
@@ -287,6 +287,8 @@ def gravity_panel():
 
 
 def build_dashboard() -> Path:
+    FIGURES_JS = (ROOT / 'reports/notebook/figures.js').read_text(encoding='utf-8')
+    FILM_CSS = (ROOT / 'reports/notebook/film.css').read_text(encoding='utf-8')
     from emergence.passage_panel import passage_panel, PASSAGE_HTML, PASSAGE_JS
     from emergence.walker_panel import walker_panel, WALKER_HTML, WALKER_JS
     from emergence.occupancy_panel import occupancy_panel, crossed_panel, marked_panel, OCCUPANCY_HTML, OCCUPANCY_JS
@@ -414,21 +416,26 @@ def build_dashboard() -> Path:
   <meta name="description" content="A living computational physics notebook testing whether flat 2D space, an arrow of time, and lasting particles can emerge from simple bits—with interactive 3D models, {stats['proved_theorems']} proofs, and {stats['role6_audits']} skeptic audits." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Zilla+Slab:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <style>
     :root {{
-      --paper: #FAF7F0;
-      --paper-tint: #F3EEE1;
+      --paper: #FBF9F3;
+      --paper-tint: #F4EFE2;
       --paper-plate: #F5F1E6;
-      --ink: #1C1A17;
+      --ink: #1B1A18;
       --ink-soft: #4A453D;
       --muted: #6E685C;
       --rule: #DCD4C2;
       --rule-light: #E8E1D1;
-      --red: #C83E2B;
-      --blue: #1B4D89;
-      --ochre: #C98A1E;
+      --red: #D8402B;
+      --blue: #1F56A5;
+      --ochre: #D9A41E;
+      --teal: #2F8F83;
+      --yellow: #F3C63F;
+      --pink: #D6338A;
+      --cyan: #1C8FCB;
+      --slab: "Zilla Slab", Rockwell, "Roboto Slab", Georgia, serif;
       --serif: "Newsreader", Georgia, "Palatino Linotype", serif;
       --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --mono: "IBM Plex Mono", Consolas, Menlo, monospace;
@@ -447,7 +454,7 @@ def build_dashboard() -> Path:
     a {{
       color: var(--blue);
       text-decoration: none;
-      border-bottom: 1px solid rgba(27, 77, 137, 0.32);
+      border-bottom: 1px solid rgba(31, 86, 165, 0.32);
       transition: border-color 0.15s;
     }}
     a:hover {{ border-bottom-color: var(--blue); }}
@@ -455,22 +462,22 @@ def build_dashboard() -> Path:
     /* Quiet sticky print masthead */
     .mast-wrap {{
       position: sticky; top: 0; z-index: 40;
-      background: rgba(250, 247, 240, 0.96);
+      background: rgba(251, 249, 243, 0.96);
       backdrop-filter: blur(6px);
       border-bottom: 2px solid var(--ink);
     }}
     .mast-wrap::after {{
-      content: ""; display: block; height: 1px; background: var(--red); margin-top: 2px;
+      content: none;
     }}
     .mast {{
       max-width: 1060px; margin: 0 auto; padding: 11px 24px 9px;
       display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: baseline; justify-content: space-between;
     }}
     .brand {{
-      font-family: var(--serif); font-size: 1.24rem; font-weight: 700; font-style: italic;
-      color: var(--ink); border-bottom: none; letter-spacing: -0.01em;
+      font: italic 700 1.62rem/1 var(--slab); letter-spacing: -0.035em;
+      color: var(--ink); border-bottom: none;
     }}
-    .brand span {{ color: var(--red); font-style: normal; }}
+    .brand:hover {{ color: var(--red); }}
     .nav-links {{
       display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline;
       font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
@@ -478,6 +485,9 @@ def build_dashboard() -> Path:
     .nav-links a {{ color: var(--ink-soft); border-bottom: 1px solid transparent; }}
     .nav-links a:hover {{ color: var(--red); border-bottom-color: var(--red); }}
 
+    @media (max-width: 880px) {{
+      .nav-links {{ flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; max-width: 100%; }}
+    }}
     .page {{ max-width: 1060px; margin: 0 auto; padding: 34px 24px 80px; }}
 
     /* Two-column print magazine spread: prose + right marginalia */
@@ -503,19 +513,15 @@ def build_dashboard() -> Path:
       margin: 0 0 14px; color: #141210;
     }}
     .deck {{
-      font-family: var(--serif); font-size: 1.2rem; font-style: italic; line-height: 1.48;
-      color: var(--ink-soft); margin: 0 0 24px;
+      font-family: var(--sans); font-size: 1rem; font-weight: 600; line-height: 1.52;
+      color: var(--ink); margin: 0 0 22px;
     }}
     p {{ margin: 0 0 16px; color: #22201C; }}
-    p.opening::first-letter {{
-      float: left; font-size: 3.7rem; line-height: 0.84;
-      padding: 6px 11px 2px 0; font-weight: 700; color: var(--red);
-    }}
-
     h2 {{
-      font-family: var(--serif); font-size: 1.65rem; font-weight: 700;
-      line-height: 1.2; margin: 46px 0 10px; color: #141210;
-      scroll-margin-top: 74px;
+      font-family: var(--serif); font-size: 1.5rem; font-weight: 700;
+      line-height: 1.2; margin: 52px 0 16px; padding: 9px 0; color: #141210;
+      border-top: 4px solid var(--red); border-bottom: 4px solid var(--blue);
+      scroll-margin-top: 62px;
     }}
     h2 .sec-num {{ color: var(--red); font-style: italic; margin-right: 8px; font-weight: 600; }}
     h3 {{
@@ -533,7 +539,7 @@ def build_dashboard() -> Path:
       border-bottom: 1.5px dotted var(--blue);
       transition: background 0.15s;
     }}
-    button.term:hover, button.term.active {{ background: rgba(27, 77, 137, 0.09); }}
+    button.term:hover, button.term.active {{ background: rgba(31, 86, 165, 0.09); }}
     button.fn {{
       all: unset; cursor: pointer;
       font-family: var(--sans); font-size: 0.72rem; font-weight: 700;
@@ -572,9 +578,33 @@ def build_dashboard() -> Path:
       color: var(--red);
     }}
     .score-cap {{ font-size: 0.78rem; color: var(--ink-soft); margin: 4px 0 8px; font-weight: 600; }}
-    .seg-bar {{ display: grid; grid-template-columns: repeat(28, 1fr); gap: 2px; margin: 8px 0 10px; }}
-    .seg {{ height: 6px; background: #E4DCCB; }}
-    .seg.on {{ background: var(--blue); }}
+    .chapters {{ display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin: 6px 0 14px; }}
+    .chapter {{ border: none; color: var(--ink); font-family: var(--sans); font-size: 0.84rem; line-height: 1.35; }}
+    .chapter:hover {{ color: var(--red); }}
+    .chapter .tile {{ display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 76px; border: 1.5px solid var(--ink); margin-bottom: 7px; }}
+    .chapter .seg {{ aspect-ratio: 1; }}
+    .chapter .seg:nth-child(even) {{ border-left: 1.5px solid var(--ink); }}
+    .chapter .seg:nth-child(n+3) {{ border-top: 1.5px solid var(--ink); }}
+    .chapter .seg.on:nth-child(1), .chapter .seg.on:nth-child(4) {{ background: var(--red); }}
+    .chapter .seg.on:nth-child(2), .chapter .seg.on:nth-child(3) {{ background: var(--blue); }}
+    .chapter small {{ display: block; color: var(--muted); font-family: var(--mono); font-size: 0.74rem; }}
+    @media (max-width: 640px) {{ .chapters {{ grid-template-columns: repeat(4, 1fr); }} }}
+
+    /* Cover */
+    .cover-head {{ display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; border-bottom: 2px solid var(--ink); padding-bottom: 14px; }}
+    .cover-word {{ font: italic 700 clamp(3.1rem, 9vw, 5.4rem)/.8 var(--slab); letter-spacing: -0.04em; margin: 6px 0 14px; }}
+    .cover-tag {{ font-style: italic; font-size: 1.06rem; line-height: 1.3; }}
+    .cover-no {{ text-align: right; border: none; color: var(--red); font: 700 clamp(2.8rem, 8vw, 4.6rem)/.8 var(--slab); }}
+    .cover-no:hover {{ color: var(--blue); }}
+    .cover-no small {{ display: block; margin-top: 12px; font: 500 0.82rem/1.3 var(--sans); color: var(--ink); white-space: nowrap; }}
+    .cover {{ display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: 38px; margin: 26px 0 12px; align-items: start; }}
+    .cover h1 {{ font-size: clamp(2.1rem, 4.4vw, 3rem); line-height: 1.02; margin-bottom: 14px; }}
+    .kinds {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; font: 0.81rem/1.42 var(--sans); color: var(--ink-soft); }}
+    .kinds svg {{ display: block; width: 100%; height: auto; margin-bottom: 6px; }}
+    @media (max-width: 860px) {{ .cover {{ grid-template-columns: 1fr; gap: 20px; }} }}
+
+    /* Interactive figures shared with the notebook */
+{FILM_CSS}
     .frontier-line {{ font-size: 0.78rem; color: var(--red); font-weight: 600; line-height: 1.45; }}
 
     .colophon-list {{
@@ -611,6 +641,9 @@ def build_dashboard() -> Path:
     .fig-canvas {{
       touch-action: pan-y; cursor: grab; display: block; background: transparent;
     }}
+    .net-wrap {{ width: min(100%, 480px); }}
+    .net-wrap canvas {{ width: 100% !important; }}
+    .view-switch {{ border: none; padding: 0; justify-content: center; width: 100%; }}
     .fig-aside {{ flex: 1; min-width: 240px; }}
     .fig-cap {{
       margin-top: 12px; font-family: var(--sans); font-size: 0.81rem; color: var(--muted); line-height: 1.55;
@@ -790,7 +823,7 @@ def build_dashboard() -> Path:
 
 <header class="mast-wrap">
   <div class="mast">
-    <a class="brand" href="#top">Project <span>Emergence</span></a>
+    <a class="brand" href="#top">emergence</a>
     <nav class="nav-links" aria-label="Primary navigation">
       <a href="notebook/index.html">Notebook</a>
       <a href="#watch-space">§ 1 Space</a>
@@ -809,20 +842,37 @@ def build_dashboard() -> Path:
 
 <div class="page" id="top">
 
-  <!-- OPENING MAGAZINE SPREAD -->
+  <!-- COVER -->
+  <header class="cover-head">
+    <div><div class="cover-word">emergence</div><div class="cover-tag">An open notebook on space, time and particles built from simple bits</div></div>
+    <a class="cover-no" href="notebook/{stats['sessions']:03}.html" aria-label="Latest notebook entry">{stats['sessions']}<small>December 2026</small></a>
+  </header>
+  <section class="cover">
+    <div>
+      <div class="film cover-film" data-film="cover" data-src="notebook/data/cover.js" data-ground="1" data-pitch="0.8"></div>
+      <div class="fig-cap"><b>On the cover.</b> A recorded run. Two random pieces with 48 dots in total join and close into one flat sheet. Each tile belongs to a dot. Red and blue are its two signs, −1 and +1.
+        <a href="notebook/060.html">Read the entry</a></div>
+    </div>
+    <div>
+      <h1>Can space, time and particles grow out of simple bits?</h1>
+      <p class="deck">Take away the grid, the ruler and every coordinate. Leave dots that flip between +1 and −1, and links between them. We test whether one local rule can fold them into flat space. So far {count.replace('/', ' of ')} checks have passed.</p>
+      <p><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
+      <h3>Three kinds of link</h3>
+      <div class="kinds">
+        <div><svg viewBox="0 0 150 124" role="img" aria-label="Triangle"><path d="M75 10L132 108H18Z" fill="#D8402B" stroke="#1B1A18" stroke-width="2.4"/></svg><b>Clump.</b> Neighbors crowd together. Curvature is positive.</div>
+        <div><svg viewBox="0 0 150 124" role="img" aria-label="Square"><path d="M26 10h98v98h-98z" fill="#1F56A5" stroke="#1B1A18" stroke-width="2.4"/></svg><b>Flat.</b> Neighbors pair up in squares. Curvature is zero.</div>
+        <div><svg viewBox="0 0 150 124" role="img" aria-label="Bridge between two triangles"><path d="M10 12L52 59L10 106Z" fill="#2F8F83" stroke="#1B1A18" stroke-width="2.4"/><path d="M140 12L98 59L140 106Z" fill="#F3C63F" stroke="#1B1A18" stroke-width="2.4"/><path d="M52 59h46" stroke="#1B1A18" stroke-width="4"/></svg><b>Shortcut.</b> One link joins two far regions. Curvature is negative.</div>
+      </div>
+    </div>
+  </section>
+
+  <h2 id="so-far">What we know so far</h2>
+  <div class="chapters" id="segBar"></div>
   <div class="spread">
     <main>
-      <div class="rubric"><a href="notebook/{stats['sessions']:03}.html" style="color:inherit">Notebook № {stats['sessions']}</a> &nbsp;·&nbsp; <a href="notebook/index.html">Read all entries from № 1 →</a></div>
-      <h1>Can Space, Time, and Particles Grow Out of Simple Bits?</h1>
-      <p style="font:0.94rem var(--sans);margin-bottom:14px"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-      <p class="deck">
-        Take away the grid, the ruler, and every (x, y) coordinate. Leave only dots flipping between +1 and −1—and watch where flat space crystallizes, and where it snaps.
+      <p>
+        Imagine a video game with no screen. There are no pixels, no left or right, and no positions stored anywhere. There is only a bag of dots wired together by links, and each dot can flip between two signs. Can one simple rule make those dots arrange themselves into flat space, give time a direction, and hold lasting patterns that behave like particles?
       </p>
-
-      <p class="opening">
-        Imagine building a video game with no screen. There are no pixels, no left or right, and no coordinates stored anywhere in memory—only a bag of dots wired together by links, where each dot can flip between <code style="font-family:var(--mono);font-size:0.9em">+1</code> and <code style="font-family:var(--mono);font-size:0.9em">−1</code>. This project tests whether <em>one</em> simple local rule can make those dots self-organize into flat 2D space, a one-way arrow of time, and lasting particle-like patterns.
-      </p>
-
       <p>
         Right now the grand question is <strong>still open</strong> (<a href="#binding">Reality now has one of four checks</a> for a particle effect in a finite model). Along the way, we have certified <strong>{stats['proved_theorems']} mathematical proofs</strong> and archived <strong>{stats['refuted_hypotheses']} failed hypotheses</strong> caught by independent <button class="term" onclick="togglePop('pop-role6', this)">AI skeptics</button>.<button class="fn" onclick="focusNote('mn1')">[1]</button>
         Earlier tests needed a crutch—explicitly asking for two squares per link, which sneaks 2D geometry in by hand. In our single-rule runs (<strong>EXP-040 &amp; EXP-044</strong>), we threw out square counting and fixed degree-4, keeping only opposite-spin neighbors and <button class="term" onclick="togglePop('pop-orc', this)">Ollivier–Ricci flatness</button>. Random networks of 36 and 48 dots crystallized into exact defect-free flat tori and <button class="term" onclick="togglePop('pop-klein', this)">Klein bottles</button>—while turning spins off produced <strong>0 of 24</strong>.<button class="fn" onclick="focusNote('mn2')">[2]</button>
@@ -838,39 +888,13 @@ def build_dashboard() -> Path:
         <strong>Klein bottle:</strong> Take a flat square sheet, glue top to bottom like a Pac-Man screen, and glue left to right with a half-twist. Locally, every tiny neighborhood is an ordinary flat 2D grid.
       </div>
     </main>
-
-    <!-- RIGHT MARGIN: COLOPHON SCORE + INK DOODLE + NUMBERED NOTES -->
     <aside class="margin">
       <div class="score-colophon">
         <div class="score-big" id="pctNum">{count}</div>
         <div class="score-cap" id="pctSub">audited evidence checks</div>
-        <div class="seg-bar" id="segBar"></div>
         <div class="frontier-line" id="frontierNote"></div>
         <div class="colophon-list" id="statsRow"></div>
       </div>
-
-      <div class="doodle">
-        <svg width="100%" height="76" viewBox="0 0 220 76" role="img" aria-label="Three tiny diagrams: triangle clump, flat square, and stretched shortcut bridge">
-          <polygon points="32,14 14,50 50,50" fill="none" stroke="#C83E2B" stroke-width="1.6"/>
-          <circle cx="32" cy="14" r="3" fill="#C83E2B"/><circle cx="14" cy="50" r="3" fill="#C83E2B"/><circle cx="50" cy="50" r="3" fill="#C83E2B"/>
-          <text x="32" y="68" text-anchor="middle" font-size="10.5" fill="#C83E2B" font-family="IBM Plex Sans, sans-serif">clump (κ &gt; 0)</text>
-
-          <rect x="92" y="16" width="34" height="34" fill="none" stroke="#1B4D89" stroke-width="1.7"/>
-          <circle cx="92" cy="16" r="3" fill="#1B4D89"/><circle cx="126" cy="16" r="3" fill="#1B4D89"/>
-          <circle cx="92" cy="50" r="3" fill="#1B4D89"/><circle cx="126" cy="50" r="3" fill="#1B4D89"/>
-          <text x="109" y="68" text-anchor="middle" font-size="10.5" fill="#1B4D89" font-family="IBM Plex Sans, sans-serif">flat (κ = 0)</text>
-
-          <line x1="162" y1="33" x2="202" y2="33" stroke="#C98A1E" stroke-width="2" stroke-dasharray="4 2"/>
-          <line x1="152" y1="18" x2="162" y2="33" stroke="#6E685C" stroke-width="1.3"/>
-          <line x1="152" y1="48" x2="162" y2="33" stroke="#6E685C" stroke-width="1.3"/>
-          <line x1="212" y1="18" x2="202" y2="33" stroke="#6E685C" stroke-width="1.3"/>
-          <line x1="212" y1="48" x2="202" y2="33" stroke="#6E685C" stroke-width="1.3"/>
-          <circle cx="162" cy="33" r="3" fill="#C98A1E"/><circle cx="202" cy="33" r="3" fill="#C98A1E"/>
-          <text x="182" y="68" text-anchor="middle" font-size="10.5" fill="#9A6812" font-family="IBM Plex Sans, sans-serif">shortcut (κ &lt; 0)</text>
-        </svg>
-        <div class="doodle-cap">How a blind network tells a flat grid apart from clumps and shortcuts—without a single coordinate.</div>
-      </div>
-
       <div class="mnote" id="mn1">
         <span class="mnum">1.</span> <strong>Why only {count}?</strong> Independent cross-model audits actively downgrade overclaimed results. In <a href="{GH}/blob/main/reports/negative_results/cross_model_audit_astra_week1.md" target="_blank">Week 1 Audit #1</a>, a rival model cut our score from 19 to 10 after catching hidden shortcuts.
       </div>
@@ -909,8 +933,8 @@ def build_dashboard() -> Path:
         <div id="closeStats" aria-live="off" style="font-family:var(--mono);font-size:0.8rem;color:var(--blue);margin-bottom:10px"></div>
         <svg viewBox="0 0 320 74" style="width:100%;max-width:400px" id="closeTrace" role="img" aria-label="Energy over time"></svg>
         <div class="legend-inline">
-          <span><i class="line-sw" style="background:#1B4D89"></i>flat link (in 2 squares)</span>
-          <span><i class="line-sw" style="background:#C83E2B"></i>defect link</span>
+          <span><i class="dot-sw" style="background:#2F8F83;border-radius:0"></i>closed square, shared by its four dots</span>
+          <span><i class="line-sw" style="background:#1B1A18"></i>link outside every square</span>
         </div>
         <div class="catch-line">
           <strong>The catch:</strong> Asking for "2 squares per link" and fixing 4 links per dot puts 2D geometry in by hand—so our AI skeptic blocked stage credit. Can we throw those 2D crutches away? See Figure 2 right below.
@@ -949,10 +973,9 @@ def build_dashboard() -> Path:
         <div id="crystalStats" style="font-family:var(--mono);font-size:0.8rem;color:var(--blue);margin-bottom:8px"></div>
         <p id="crystalCaption" style="font-family:var(--sans);font-size:0.88rem;color:var(--ink-soft);margin-bottom:10px"></p>
         <div class="legend-inline">
-          <span><i class="dot-sw" style="background:#1B4D89"></i>spin +1</span>
-          <span><i class="dot-sw" style="background:#C83E2B"></i>spin −1</span>
-          <span><i class="line-sw" style="background:#1B4D89"></i>flat link</span>
-          <span><i class="line-sw" style="background:#C98A1E"></i>curved defect</span>
+          <span><i class="dot-sw" style="background:#1F56A5"></i>spin +1</span>
+          <span><i class="dot-sw" style="background:#D8402B"></i>spin −1</span>
+          <span><i class="line-sw" style="background:#D6338A"></i>curved link (in Drawing)</span>
         </div>
         <details class="dig">
           <summary>Read how EXP-046 broke through at N = 48 &amp; earned Space 3/4</summary>
@@ -965,7 +988,7 @@ def build_dashboard() -> Path:
         <div class="source-links">
           <a href="{GH}/blob/main/reports/daily/2026-12-28_exp046_technical.md" target="_blank">EXP-046 Report ↗</a>
           <a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp046.md" target="_blank">Role 6 Audit (3/4) ↗</a>
-          <a href="{GH}/blob/main/assets/exp046-8wave-local-zswitch.gif" target="_blank">N=48 3D Crystal GIF ↗</a>
+          <a href="notebook/055.html">Recorded run ↗</a>
           <a href="{GH}/blob/main/reports/daily/2026-12-28_exp040_technical.md" target="_blank">EXP-040 Report ↗</a>
         </div>
       </div>
@@ -988,7 +1011,7 @@ def build_dashboard() -> Path:
       <div class="fig-aside">
         <h3 id="exchangeShape"></h3>
         <p id="exchangeStats"></p>
-        <p>Blue and red mark opposite spins. Gold dots have no spin. The drawing places close neighbors near
+        <p>Blue and red mark opposite spins. Teal tiles have no spin. The drawing places close neighbors near
         one another using graph distances. Drag to turn it. Flatness is measured on links, independently of this view.</p>
         <div class="source-links">
           <a id="exchangeSpec" href="{GH}/blob/main/experiments/EXP-070/SPECIFICATION.md">Test criteria ↗</a>
@@ -1013,7 +1036,7 @@ def build_dashboard() -> Path:
     </div>
     <div class="fig-stage">
       <canvas class="fig-canvas" id="gravityLinks" width="880" height="700" style="width:min(100%,450px)"
-        role="img" aria-label="Rotating network with red particles and a shortest path in gold"></canvas>
+        role="img" aria-label="Rotating network with black particles and a shortest path in yellow"></canvas>
       <div class="fig-aside">
         <h3 id="gravityShape"></h3>
         <p id="gravityStats"></p>
@@ -1104,9 +1127,7 @@ def build_dashboard() -> Path:
   <h3 id="geometry">Geometry and scaling</h3>
   <div class="plates-2">
     <article class="plate-item">
-      <a href="{GH}/blob/main/assets/exp048-n64-burgers-scaling.gif" target="_blank" style="border:none">
-        <img src="{RAW}/assets/exp048-n64-burgers-scaling.gif" onerror="this.onerror=null;this.src='../assets/exp048-n64-burgers-scaling.gif'" alt="Single-rule Burgers-resetting annealing scaling to N=64 vs matched -3|E| control in EXP-048" loading="lazy" />
-      </a>
+      <div class="film" data-film="exp048-n64-burgers-scaling" data-src="notebook/data/exp048-n64-burgers-scaling.js"></div>
       <h4>Scaling to N = 64 &amp; refuting the −3|E| edge-reward confound (EXP-048)</h4>
       <p>The same constant single rule crystallizes <strong>11/12 (91.7%) at N = 48</strong> and our <strong>first prospective 3/12 compact L = 8 surfaces at N = 64</strong> (0/14 thin) vs <strong>0/24</strong> when spins are replaced by an exact matched <code>−3|E|</code> edge reward (p = 6.10×10⁻⁵).</p>
       <div class="source-links">
@@ -1116,9 +1137,7 @@ def build_dashboard() -> Path:
       </div>
     </article>
     <article class="plate-item">
-      <a href="{GH}/blob/main/assets/exp026-highq-fragmentation.gif" target="_blank" style="border:none">
-        <img src="{RAW}/assets/exp026-highq-fragmentation.gif" onerror="this.onerror=null;this.src='../assets/exp026-highq-fragmentation.gif'" alt="High-q spin-graph fragmentation into K5 cliques, K4,4 bicliques, and Q4 hypercubes" loading="lazy" />
-      </a>
+      <div class="film" data-film="exp026-highq-fragmentation" data-src="notebook/data/exp026-highq-fragmentation.js"></div>
       <h4>Why too many spin copies shatter space into tiny gems (EXP-026)</h4>
       <p>Couple 384 spin copies to a graph: ferromagnetic spins break it into 5-dot K₅ islands; antiferromagnetic spins build 100% exact K₄,₄ bicliques (32/32)—confirming our fragmentation theorem.</p>
       <div class="source-links">
@@ -1132,9 +1151,7 @@ def build_dashboard() -> Path:
   <h3 id="transport">Transport and locality</h3>
   <div class="plates-2">
     <article class="plate-item">
-      <a href="{GH}/blob/main/assets/exp022-3d-causal-wave.gif" target="_blank" style="border:none">
-        <img src="{RAW}/assets/exp022-3d-causal-wave.gif" onerror="this.onerror=null;this.src='../assets/exp022-3d-causal-wave.gif'" alt="3D reversible causal wave spreading across a crystallized flat surface" loading="lazy" />
-      </a>
+      <div class="film" data-film="exp022-3d-causal-wave" data-src="notebook/data/exp022-3d-causal-wave.js"></div>
       <h4>A reversible light-cone wave on a crystallized surface (EXP-022b)</h4>
       <p>Run a coordinate-free reversible wave across an EXP-017 surface: zero rewind errors (0/2,128), zero light-cone leaks, and slower wave speed than a shortcut-filled random web.</p>
       <div class="source-links">
@@ -1143,9 +1160,7 @@ def build_dashboard() -> Path:
       </div>
     </article>
     <article class="plate-item">
-      <a href="transport/split.html" style="border:none">
-        <img src="{RAW}/research/astra/A04/preview.gif" onerror="this.onerror=null;this.src='../research/astra/A04/preview.gif'" alt="Three errors on a 48-vertex surface under two routing rules" loading="lazy" />
-      </a>
+      <div class="film" data-film="a04-split" data-src="notebook/data/a04-split.js"></div>
       <h4>After the split &middot; Which routes limit the spread?</h4>
       <p>Start both panels with the same three differences. On 480-vertex surfaces, changing the preparation reversed which route kept more bits intact. The replay shows one 48-vertex example.</p>
       <div class="source-links">
@@ -1161,9 +1176,7 @@ def build_dashboard() -> Path:
   <h3 id="time">Time and reversibility</h3>
   <div class="plates-2">
     <article class="plate-item">
-      <a href="{GH}/blob/main/assets/exp020b-disk-echo.gif" target="_blank" style="border:none">
-        <img src="{RAW}/assets/exp020b-disk-echo.gif" onerror="this.onerror=null;this.src='../assets/exp020b-disk-echo.gif'" alt="1-bit Loschmidt echo showing why breaking line symmetries creates an arrow of time" loading="lazy" />
-      </a>
+      <div class="film" data-film="exp020b-disk-echo" data-src="notebook/data/exp020b-disk-echo.js"></div>
       <h4>Flip 1 bit, rewind time, watch chaos erupt (EXP-020c)</h4>
       <p>Every rule here is 100% bit-reversible (0/480 rewind errors untouched). Flip one bit before rewinding: rules that break hidden diagonal line symmetries scramble <strong>12×–21×</strong> harder.</p>
       <div class="source-links">
@@ -1172,9 +1185,7 @@ def build_dashboard() -> Path:
       </div>
     </article>
     <article class="plate-item">
-      <a href="time/recovery.html" style="border:none">
-        <img src="{RAW}/research/astra/A05/preview.gif" onerror="this.onerror=null;this.src='../research/astra/A05/preview.gif'" alt="Two rewinds and the measured recovery and damage curves" loading="lazy" />
-      </a>
+      <div class="film" data-film="a05-recovery" data-src="notebook/data/a05-recovery.js"></div>
       <h4>When does a gas remember its start?</h4>
       <p>Run the gas for 6, 12 or 18 ticks. Across 15 crystals the recovery advantage peaked at the correct rewind time in all 12 comparisons. Damage reduction peaked there in just one of six disk tests.</p>
       <div class="source-links">
@@ -1472,6 +1483,7 @@ Fork the repo, push a branch, and open a Pull Request with exact reproduction co
 </div>
 
 <script>
+{FIGURES_JS}
 const DATA = {payload_json};
 const GH = "{GH}";
 let currentHypFilter = "ALL";
@@ -1508,7 +1520,7 @@ function renderPulse() {{
   document.getElementById('pulseRows').innerHTML = rows.map(([label,path]) => {{
     const cells = [path[0], path[1], path[2], path[3], path[path.length-1]].map(g =>
       g === undefined ? '<td>—</td>' :
-        `<td style="color:${{g ? '#C83E2B' : '#1B4D89'}};font-weight:600">47–${{g ? 41:14}}</td>`
+        `<td style="color:${{g ? '#D8402B' : '#1F56A5'}};font-weight:600">47–${{g ? 41:14}}</td>`
     ).join('');
     return `<tr><th scope="row">${{label}}</th>${{cells}}</tr>`;
   }}).join('');
@@ -1527,7 +1539,7 @@ function renderBackbone() {{
   const sizes = ids.map(i => groups.filter(g => g === i).length);
   const largest = sizes.indexOf(Math.max(...sizes));
   const xy = ids.map(i => [Math.cos(i*Math.PI/32)*142,Math.sin(i*Math.PI/32)*142]);
-  const color = i => groups[i] === largest ? '#1B4D89' : '#B5AC9B';
+  const color = i => groups[i] === largest ? '#1F56A5' : '#B5AC9B';
   el('links').innerHTML = edges.map(([i,j]) =>
     `<line x1="${{xy[i][0]}}" y1="${{xy[i][1]}}" x2="${{xy[j][0]}}" y2="${{xy[j][1]}}" stroke="${{color(i)}}" stroke-width="1.2" opacity=".7"/>`
   ).join('') + ids.map(i =>
@@ -1570,7 +1582,7 @@ function _getQuads(n, links) {{
             colMap.get(Math.min(a,w)*1000+Math.max(a,w)),
             colMap.get(Math.min(w,c)*1000+Math.max(w,c)),
             colMap.get(Math.min(c,u)*1000+Math.max(c,u)),
-          ].filter(k => k === '#1B4D89').length;
+          ].filter(k => k === '#1F56A5').length;
           quads.push([u, a, w, c, blueCount >= 3]);
         }}
       }}
@@ -1581,9 +1593,21 @@ function _getQuads(n, links) {{
   return quads;
 }}
 
+// Recorded networks with signs or particles use the shared tile engine.
+const SIGNED = new Set(['closeLinks', 'crystalLinks', 'exchangeLinks', 'gravityLinks', 'bindingLinks']);
+const flatLinks = new Map();
 function drawNet(id, points, links, nodeColors, marked = []) {{
   const el = document.getElementById(id), c = el && el.getContext && el.getContext('2d');
   if (!c) return {{ points: points.length, links: links.length }};
+  if (SIGNED.has(id)) {{
+    const kept = links.filter(q => q[3] >= .5 || q[2] === '#D9A41E');
+    const sig = kept.map(q => q[0] + ',' + q[1] + ',' + q[2]).join(';'), last = flatLinks.get(id);
+    if (!last || last.sig !== sig) flatLinks.set(id, {{sig, l: kept.flatMap(q => [q[0], q[1], q[2] === '#D9A41E' && marked.length ? 2 : q[2] === '#1F56A5' ? 1 : 0])}});
+    const signs = nodeColors && nodeColors.some(q => q === '#D8402B') && id !== 'bindingLinks' && id !== 'gravityLinks';
+    Net.draw(c, el.width, el.height, {{p: points, l: flatLinks.get(id).l, g: signs ? nodeColors.map(q => q === '#D8402B' ? 0 : 1) : null,
+      m: marked, kind: 'sign', yaw: stage.turn[id] || 0, pitch: .62, view: stage.view || 'tiles', scale: .47}});
+    return {{ points: points.length, links: links.length }};
+  }}
   const W = el.width, H = el.height, a = stage.turn[id] || 0, tilt = .42, R = Math.min(W, H)*.43;
   const ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tilt), st = Math.sin(tilt);
   const p = points.map(([x,y,z]) => {{
@@ -1621,7 +1645,7 @@ function drawNet(id, points, links, nodeColors, marked = []) {{
     for (const [wm, a0, b0, c0, d0, isBlue, lamb] of faces) {{
       const front = 1 - (wm - wMin)/wSpan;
       const alpha = (.04 + .13*lamb) * (.42 + .65*front);
-      c.fillStyle = isBlue ? `rgba(27,77,137,${{alpha.toFixed(3)}})` : `rgba(200,62,43,${{(alpha*.82).toFixed(3)}})`;
+      c.fillStyle = isBlue ? `rgba(31,86,165,${{alpha.toFixed(3)}})` : `rgba(216,64,43,${{(alpha*.82).toFixed(3)}})`;
       c.beginPath();
       c.moveTo(p[a0][0], p[a0][1]); c.lineTo(p[b0][0], p[b0][1]);
       c.lineTo(p[c0][0], p[c0][1]); c.lineTo(p[d0][0], p[d0][1]);
@@ -1633,7 +1657,7 @@ function drawNet(id, points, links, nodeColors, marked = []) {{
   c.lineCap = 'round';
   for (const [i,j,color,strength,d] of links.map(q => [...q, (p[q[0]][2] + p[q[1]][2])/2]).sort((q,r) => r[4] - q[4])) {{
     const front = 1 - (d - wMin)/wSpan;
-    const onPath = marked.length && color === '#C98A1E';
+    const onPath = marked.length && color === '#D9A41E';
     c.globalAlpha = onPath ? 1 : strength*(.18 + .80*front);
     c.strokeStyle = color;
     c.lineWidth = (W/320)*(onPath ? 2.1 : .62 + 1.05*front);
@@ -1646,17 +1670,17 @@ function drawNet(id, points, links, nodeColors, marked = []) {{
     const [x, y, d] = p[idx];
     const front = 1 - (d - wMin)/wSpan;
     const rad = marked.includes(idx) ? W/84 : (W/215)*(.72 + .62*front);
-    const col = nodeColors ? nodeColors[idx] : '#1C1A17';
+    const col = nodeColors ? nodeColors[idx] : '#1B1A18';
     c.globalAlpha = 1;
-    c.fillStyle = '#FAF7F0';
+    c.fillStyle = '#FBF9F3';
     c.beginPath(); c.arc(x, y, rad + W/520, 0, 7); c.fill();
     c.globalAlpha = marked.includes(idx) ? 1 : .46 + .54*front;
     if (c.createRadialGradient) {{
-      const hi = col === '#1B4D89' ? '#79AEE2' : (col === '#C83E2B' ? '#F09482' : '#7D766B');
+      const hi = col === '#1F56A5' ? '#79AEE2' : (col === '#D8402B' ? '#F09482' : '#7D766B');
       const g = c.createRadialGradient(x - rad*.32, y - rad*.32, rad*.1, x, y, rad);
       g.addColorStop(0, hi);
       g.addColorStop(0.58, col);
-      g.addColorStop(1, col === '#1B4D89' ? '#103159' : (col === '#C83E2B' ? '#8C2719' : '#12100E'));
+      g.addColorStop(1, col === '#1F56A5' ? '#103159' : (col === '#D8402B' ? '#8C2719' : '#12100E'));
       c.fillStyle = g;
     }} else {{
       c.fillStyle = col;
@@ -1689,6 +1713,29 @@ function startStage() {{
   if (window.IntersectionObserver) new IntersectionObserver(q => {{ stage.shown.timeChart = q[0].isIntersecting; }}).observe(document.getElementById('timeChart'));
   stage.shown.walkChart = true;
   if (window.IntersectionObserver) new IntersectionObserver(q => {{ stage.shown.walkChart = q[0].isIntersecting; }}).observe(document.getElementById('walkChart'));
+  if (document.querySelectorAll) {{
+    // One switch for every network on the page.
+    const tools = [...SIGNED].map(id => {{
+      const el = document.getElementById(id), box = document.createElement('div');
+      box.className = 'view-switch';
+      box.setAttribute('role', 'group');
+      box.setAttribute('aria-label', 'Style');
+      box.innerHTML = '<button type="button" data-v="tiles">Tiles</button><button type="button" data-v="drawing">Drawing</button>';
+      const wrap = document.createElement('div');
+      wrap.className = 'net-wrap';
+      el.replaceWith(wrap);
+      wrap.append(el, box);
+      return box;
+    }});
+    const show = v => {{
+      stage.view = v;
+      tools.forEach(b => b.querySelectorAll('button').forEach(q => q.setAttribute('aria-pressed', String(q.dataset.v === v))));
+      ids.forEach(id => stage.draw[id] && stage.draw[id]());
+    }};
+    tools.forEach(b => b.querySelectorAll('button').forEach(q => {{ q.onclick = () => show(q.dataset.v); }}));
+    show('tiles');
+    openFilms();
+  }}
   let last = 0;
   const tick = now => {{
     const dt = Math.min(.05, (now - last)/1000 || 0);
@@ -1732,7 +1779,7 @@ function renderClosing() {{
   const raw = Math.max(0, (at - k - .45)/.55), u = raw*raw*(3 - 2*raw);
   const A = run.f[k], B = run.f[next], now = u > .5 ? B : A;
   const points = A.x.map((q,i) => q.map((v,d) => v + (B.x[i][d] - v)*u));
-  const ink = ok => ok ? '#1B4D89' : '#C83E2B', links = [];
+  const ink = ok => ok ? '#1F56A5' : '#D8402B', links = [];
   const later = new Map(B.e.map(q => [q[0]*1000 + q[1], q[2]]));
   for (const [i,j,ok] of A.e) {{
     const key = i*1000 + j;
@@ -1751,8 +1798,8 @@ function renderClosing() {{
   const tr = run.trace, hi = Math.max(...tr, 1), x = i => 10 + 300*i/(tr.length - 1), y = v => 60 - 48*v/hi;
   const cx = x(Math.min(tr.length - 1, now.t / run.step)), cy = y(tr[Math.min(tr.length - 1, Math.round(now.t / run.step))]);
   el('closeTrace').innerHTML = `<line x1="10" x2="310" y1="60" y2="60" stroke="#DCD4C2"/>`
-    + `<path d="${{tr.map((v,i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('')}}" fill="none" stroke="#1B4D89" stroke-width="1.8"/>`
-    + `<circle cx="${{cx.toFixed(1)}}" cy="${{cy.toFixed(1)}}" r="4" fill="#C83E2B"/>`
+    + `<path d="${{tr.map((v,i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join('')}}" fill="none" stroke="#1F56A5" stroke-width="1.8"/>`
+    + `<circle cx="${{cx.toFixed(1)}}" cy="${{cy.toFixed(1)}}" r="4" fill="#D8402B"/>`
     + `<text x="10" y="72" fill="#6E685C" font-size="10" font-family="IBM Plex Sans, sans-serif">0</text><text x="310" y="72" text-anchor="end" fill="#6E685C" font-size="10" font-family="IBM Plex Sans, sans-serif">${{((tr.length - 1)*run.step).toLocaleString()}} sweeps</text>`;
   return {{ ...drawn, good, all }};
 }}
@@ -1763,8 +1810,8 @@ function renderCrystal() {{
   if (!keys.length) return {{ points: 0, links: 0 }};
   const key = (el('crystalArm') && el('crystalArm').value) || keys[0];
   const item = DATA.crystals[key] || DATA.crystals[keys[0]];
-  const nodeColors = item.s.map(v => v > 0 ? '#1B4D89' : '#C83E2B');
-  const links = item.e.map(([i,j,ok]) => [i, j, ok ? '#1B4D89' : '#C98A1E', ok ? 0.92 : 0.96]);
+  const nodeColors = item.s.map(v => v > 0 ? '#1F56A5' : '#D8402B');
+  const links = item.e.map(([i,j,ok]) => [i, j, ok ? '#1F56A5' : '#D9A41E', ok ? 0.92 : 0.96]);
   stage.draw.crystalLinks = () => drawNet('crystalLinks', item.p, links, nodeColors);
   const drawn = stage.draw.crystalLinks();
   el('crystalTitle').textContent = item.label;
@@ -1776,8 +1823,8 @@ function renderCrystal() {{
 function renderExchange() {{
   const el = id => document.getElementById(id);
   const item = DATA.exchange[Number(el('exchangeRun').value || 0)];
-  const colors = item.p.map((_, i) => !item.s.length ? '#C98A1E' : item.s[i] > 0 ? '#1B4D89' : '#C83E2B');
-  const edges = item.e.map(([i,j]) => [i,j,'#1C1A17',0.85]);
+  const colors = item.p.map((_, i) => !item.s.length ? '#D9A41E' : item.s[i] > 0 ? '#1F56A5' : '#D8402B');
+  const edges = item.e.map(([i,j]) => [i,j,'#1B1A18',0.85]);
   const plus = item.s.filter(x => x > 0).length;
   const balance = item.s.length ? `${{plus}} blue · ${{item.s.length-plus}} red` : 'No spins';
   el('exchangeShape').textContent = item.shape ? 'Flat crystal · '+item.shape : 'No flat crystal';
@@ -1795,11 +1842,11 @@ function renderGravity() {{
   el('gravityPlay').textContent = gravity.play ? 'Pause' : 'Play';
   if (gravity.frame === frame) return gravity.draw();
   const pair = frame.marked.length === 2;
-  const colors = frame.p.map((_, i) => frame.marked.includes(i) ? '#C83E2B' : '#1B4D89');
+  const colors = frame.p.map((_, i) => frame.marked.includes(i) ? '#D8402B' : '#1F56A5');
   const edges = frame.e.map(([i, j]) => {{
     const a = frame.path.indexOf(i), b = frame.path.indexOf(j);
     const onPath = a >= 0 && b >= 0 && Math.abs(a - b) === 1;
-    return [i, j, onPath ? '#C98A1E' : '#1B4D89', onPath ? 1 : .65];
+    return [i, j, onPath ? '#D9A41E' : '#1F56A5', onPath ? 1 : .65];
   }});
   el('gravityStep').value = String(k);
   el('gravityShape').textContent = pair
@@ -1807,15 +1854,15 @@ function renderGravity() {{
     : 'One particle · local curvature ' + frame.curvature.toFixed(3);
   el('gravityStats').textContent = frame.phase + ' · temperature ' + frame.T.toFixed(2) + ' · snapshot ' + (k+1) + ' of ' + run.frames.length;
   el('gravityLegend').textContent = pair
-    ? 'Red dots mark particles. Gold marks a shortest path. Bars show its length on a scale of 0 to 6 links.'
-    : 'The red dot marks the particle. Each bar sums the curvature of its links. Higher values mean stronger positive bending.';
+    ? 'Black dots mark particles. Yellow marks a shortest path. Bars show its length on a scale of 0 to 6 links.'
+    : 'The black dot marks the particle. Each bar sums the curvature of its links. Higher values mean stronger positive bending.';
   const values = run.frames.map(f => pair ? f.path.length - 1 : f.curvature);
   // Use one scale for the three pair movies, even if a run never reaches six links.
   const hi = pair ? 6 : Math.max(...values, 1), lo = Math.min(...values, 0);
   const y = v => 52 - (v-lo) * 46 / (hi-lo);
   el('gravityTrace').innerHTML = '<path stroke="#BDB39C" d="M4 '+y(0)+' H316"/>' +
     values.map((v, i) => '<rect x="'+(8 + 17*i)+'" y="'+Math.min(y(v), y(0))+'" width="11" height="'+
-      Math.max(1, Math.abs(y(v)-y(0)))+'" fill="'+(i === k ? '#C83E2B' : '#1B4D89')+'"/>').join('') +
+      Math.max(1, Math.abs(y(v)-y(0)))+'" fill="'+(i === k ? '#D8402B' : '#1F56A5')+'"/>').join('') +
     '<g fill="#6E685C" font-size="10" font-family="sans-serif"><text x="8" y="69">Start</text>'+
     '<text x="308" y="69" text-anchor="end">Sample 30</text></g>';
   gravity.frame = frame;
@@ -1828,7 +1875,7 @@ function renderCurvature() {{
   const el = id => document.getElementById(id);
   const kind = el('curvKind').value || 'grid', run = Number(el('curvRun').value || 0);
   const g = DATA.curvature.graphs[kind][run];
-  const ink = kind === 'chance' ? '#C83E2B' : '#1B4D89';
+  const ink = kind === 'chance' ? '#D8402B' : '#1F56A5';
   stage.draw.curvLinks = () => drawNet('curvLinks', g.p, g.e.map(([i,j]) => [i, j, ink, 1]));
   const drawn = stage.draw.curvLinks();
   el('curvRunValue').textContent = (run + 1) + ' of 6';
@@ -1849,15 +1896,15 @@ function renderCurvature() {{
   const line = f => sizes.map((m,i) => (i ? 'L' : 'M') + X(m).toFixed(1) + ' ' + Y(f(m)).toFixed(1)).join('');
   const grid = Array.from({{length: Math.floor(top/2)+1}}, (_,i) => 2*i);
   const dots = (arm,color,name) => rows.filter(r => r[0] === arm).map(r =>
-    `<circle cx="${{X(r[1])}}" cy="${{Y(r[2]).toFixed(1)}}" r="3.8" fill="${{color}}" stroke="#FAF7F0" stroke-width="1.5"><title>${{name}}, ${{r[1]}} vertices: ${{r[2].toFixed(2)}} steps</title></circle>`).join('');
+    `<circle cx="${{X(r[1])}}" cy="${{Y(r[2]).toFixed(1)}}" r="3.8" fill="${{color}}" stroke="#FBF9F3" stroke-width="1.5"><title>${{name}}, ${{r[1]}} vertices: ${{r[2].toFixed(2)}} steps</title></circle>`).join('');
   const label = (y,t,col) => `<text x="350" y="${{y}}" fill="${{col}}" font-size="11" font-family="IBM Plex Sans, sans-serif">${{t}}</text>`;
   el('curvChart').innerHTML = grid.map(d => `<line x1="44" x2="344" y1="${{Y(d)}}" y2="${{Y(d)}}" stroke="#E6DFCE"/><text x="38" y="${{Y(d)+4}}" text-anchor="end" fill="#6E685C" font-size="11" font-family="IBM Plex Sans, sans-serif">${{d}}</text>`).join('')
     + sizes.map(m => `<text x="${{X(m)}}" y="230" text-anchor="middle" fill="#6E685C" font-size="11" font-family="IBM Plex Sans, sans-serif">${{m}}</text>`).join('')
     + `<text x="194" y="246" text-anchor="middle" fill="#6E685C" font-size="11" font-family="IBM Plex Sans, sans-serif">Vertices</text><text x="44" y="12" fill="#4A453D" font-size="11" font-family="IBM Plex Sans, sans-serif">Average steps between two dots</text>`
     + `<path d="${{line(torus)}}" fill="none" stroke="#6E685C" stroke-width="1.5" stroke-dasharray="5 4"/>`
-    + `<path d="${{line(m => median('R',m))}}" fill="none" stroke="#C83E2B" stroke-width="2"/><path d="${{line(m => median('T',m))}}" fill="none" stroke="#1B4D89" stroke-width="2"/>`
-    + dots('R','#C83E2B','Curvature off') + dots('T','#1B4D89','Curvature on')
-    + label(Y(median('T',196))+16,'Curvature on','#1B4D89') + label(Y(torus(196))-4,'Square torus','#6E685C') + label(Y(median('R',196))+4,'Curvature off','#C83E2B');
+    + `<path d="${{line(m => median('R',m))}}" fill="none" stroke="#D8402B" stroke-width="2"/><path d="${{line(m => median('T',m))}}" fill="none" stroke="#1F56A5" stroke-width="2"/>`
+    + dots('R','#D8402B','Curvature off') + dots('T','#1F56A5','Curvature on')
+    + label(Y(median('T',196))+16,'Curvature on','#1F56A5') + label(Y(torus(196))-4,'Square torus','#6E685C') + label(Y(median('R',196))+4,'Curvature off','#D8402B');
   el('curvTable').innerHTML = sizes.map(m => `<tr><td>${{m}}</td><td>${{median('T',m).toFixed(2)}}</td><td>${{median('R',m).toFixed(2)}}</td><td>${{torus(m).toFixed(2)}}</td></tr>`).join('');
   return drawn;
 }}
@@ -1874,7 +1921,7 @@ function renderCapacity() {{
   }}
   const sizes = ids.map(i => groups.filter(g => g === i).length);
   const largest = sizes.indexOf(Math.max(...sizes));
-  const color = i => groups[i] === largest ? '#1B4D89' : '#B5AC9B';
+  const color = i => groups[i] === largest ? '#1F56A5' : '#B5AC9B';
   stage.draw.capLinks = () => drawNet('capLinks', run.p, run.e.map(([i,j]) => [i, j, color(i), 1]));
   const drawn = stage.draw.capLinks();
   el('capSeedValue').textContent = (seed + 1) + ' of 12';
@@ -1905,12 +1952,9 @@ function renderHeader() {{
   document.getElementById("frontierNote").textContent = p.frontier_note;
 
   const sb = document.getElementById("segBar");
-  sb.innerHTML = "";
-  for (let i = 0; i < total; i++) {{
-    const d = document.createElement("div");
-    d.className = "seg" + (i < passed ? " on" : "");
-    sb.appendChild(d);
-  }}
+  sb.innerHTML = p.stages.map(s => '<a class="chapter" href="#scoreboard"><span class="tile">' +
+    [0, 1, 2, 3].map(i => '<i class="seg' + (i < s.level ? ' on' : '') + '"></i>').join('') +
+    '</span>' + s.name[0] + s.name.slice(1).toLowerCase() + '<small>' + s.level + ' of 4</small></a>').join('');
 
   const st = p.stats;
   const items = [
@@ -1955,7 +1999,7 @@ function renderStages() {{
           <div class="st-chev">▸</div>
         </div>
         <div class="stage-detail">
-          <p style="margin:0 0 8px"><strong style="color:#1C1A17">What worked:</strong> ${{s.note}}</p>
+          <p style="margin:0 0 8px"><strong style="color:#1B1A18">What worked:</strong> ${{s.note}}</p>
           ${{s.plain_caveat ? `<p style="margin:0 0 8px;color:#6B2A1F"><strong>The honest catch:</strong> ${{s.plain_caveat}}</p>` : ''}}
           <details class="dig" onclick="event.stopPropagation()" style="margin:4px 0 8px">
             <summary>Technical audit log</summary>
@@ -1970,7 +2014,7 @@ function renderStages() {{
 function renderPlots() {{
   const layoutBase = {{
     paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "#F5F1E6",
-    font: {{ color: "#1C1A17", size: 11, family: "IBM Plex Sans, sans-serif" }},
+    font: {{ color: "#1B1A18", size: 11, family: "IBM Plex Sans, sans-serif" }},
     margin: {{ l: 48, r: 14, t: 14, b: 48 }},
     xaxis: {{ gridcolor: "#E3DCCB", linecolor: "#BDB5A3", zerolinecolor: "#D5CCB8" }},
     yaxis: {{ gridcolor: "#E3DCCB", linecolor: "#BDB5A3", zerolinecolor: "#D5CCB8" }},
@@ -1981,12 +2025,12 @@ function renderPlots() {{
   const bp3 = bp78.filter(r => r.p === 3).sort((a,b) => a.depth - b.depth);
   const bp2 = bp78.filter(r => r.p === 2).sort((a,b) => a.depth - b.depth);
   Plotly.newPlot("plot1", [
-    {{ x: bp3.map(r => r.depth), y: bp3.map(r => r.bp_root_mi_bits), name: "3 children/node (above limit)", mode: "lines+markers", line: {{ color: "#1B4D89", width: 2.5 }} }},
-    {{ x: bp2.map(r => r.depth), y: bp2.map(r => r.bp_root_mi_bits), name: "2 children/node (fades out)", mode: "lines+markers", line: {{ color: "#C98A1E", width: 2.5 }} }},
-    {{ x: bp3.map(r => r.depth), y: bp3.map(r => r.single_leaf_mi_bits), name: "Single leaf only", mode: "lines+markers", line: {{ color: "#C83E2B", dash: "dot", width: 2.0 }} }}
+    {{ x: bp3.map(r => r.depth), y: bp3.map(r => r.bp_root_mi_bits), name: "3 children/node (above limit)", mode: "lines+markers", line: {{ color: "#1F56A5", width: 2.5 }} }},
+    {{ x: bp2.map(r => r.depth), y: bp2.map(r => r.bp_root_mi_bits), name: "2 children/node (fades out)", mode: "lines+markers", line: {{ color: "#D9A41E", width: 2.5 }} }},
+    {{ x: bp3.map(r => r.depth), y: bp3.map(r => r.single_leaf_mi_bits), name: "Single leaf only", mode: "lines+markers", line: {{ color: "#D8402B", dash: "dot", width: 2.0 }} }}
   ], {{ ...layoutBase, xaxis: {{ ...layoutBase.xaxis, title: "Tree Depth" }}, yaxis: {{ ...layoutBase.yaxis, title: "Memory of Root (bits)" }} }}, {{ responsive: true }});
 
-  const palette = ["#1B4D89", "#C83E2B", "#C98A1E", "#1F6B52", "#6E685C", "#8A4F7D"];
+  const palette = ["#1F56A5", "#D8402B", "#D9A41E", "#1F6B52", "#6E685C", "#8A4F7D"];
   const modes = [...new Set(DATA.exp008g.map(x => x.mode))];
   Plotly.newPlot("plot2", modes.map((m, i) => {{
     const sub = DATA.exp008g.filter(x => x.mode === m).sort((a,b) => a.N - b.N);
@@ -1996,13 +2040,13 @@ function renderPlots() {{
   const r7d = ["margolus_critters", "conway_life", "highlife", "margolus_gas", "random_bs_null", "iid_white_noise_null"];
   const g7d = (r, reg) => (DATA.exp007f.find(x => x.rule === r && x.regime === reg) || {{}}).n_active_coherent ?? null;
   Plotly.newPlot("plot3", [
-    {{ x: r7d, y: r7d.map(r => g7d(r, "vacuum_droplet")), name: "Vacuum droplet", type: "bar", marker: {{ color: "#C83E2B" }} }},
-    {{ x: r7d, y: r7d.map(r => g7d(r, "uniform_soup_d12")), name: "Uniform soup", type: "bar", marker: {{ color: "#1B4D89" }} }}
+    {{ x: r7d, y: r7d.map(r => g7d(r, "vacuum_droplet")), name: "Vacuum droplet", type: "bar", marker: {{ color: "#D8402B" }} }},
+    {{ x: r7d, y: r7d.map(r => g7d(r, "uniform_soup_d12")), name: "Uniform soup", type: "bar", marker: {{ color: "#1F56A5" }} }}
   ], {{ ...layoutBase, barmode: "group", yaxis: {{ ...layoutBase.yaxis, title: "Detected candidates" }} }}, {{ responsive: true }});
 
   Plotly.newPlot("plot4", [
-    {{ x: DATA.exp003b.map(r => r.rule), y: DATA.exp003b.map(r => r.loschmidt_1bit_hamming_t200), name: "1-Bit Flip Scramble", type: "bar", marker: {{ color: "#1B4D89" }} }},
-    {{ x: DATA.exp003b.map(r => r.rule), y: DATA.exp003b.map(r => r.echo_entropy_irreversibility), name: "Rewind Entropy Gap (bits)", type: "bar", marker: {{ color: "#C83E2B" }} }}
+    {{ x: DATA.exp003b.map(r => r.rule), y: DATA.exp003b.map(r => r.loschmidt_1bit_hamming_t200), name: "1-Bit Flip Scramble", type: "bar", marker: {{ color: "#1F56A5" }} }},
+    {{ x: DATA.exp003b.map(r => r.rule), y: DATA.exp003b.map(r => r.echo_entropy_irreversibility), name: "Rewind Entropy Gap (bits)", type: "bar", marker: {{ color: "#D8402B" }} }}
   ], {{ ...layoutBase, barmode: "group", yaxis: {{ ...layoutBase.yaxis, title: "Scramble / Entropy Gap" }} }}, {{ responsive: true }});
 }}
 

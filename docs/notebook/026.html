@@ -5,11 +5,11 @@
 <title>Notebook № 26 · When the measurements stay still · Project Emergence</title>
 <meta name="author" content="Aleksandr Safronov">
 <meta name="description" content="All 18 networks kept every selected link through the last 40 updates when we reused the same measurements.">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="notebook.css">
 </head><body>
 <header class="mast-wrap"><div class="mast">
-<a class="brand" href="../index.html">Project <span>Emergence</span></a>
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n26">26</a>
 <nav class="nav-links" aria-label="Primary">
 <a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
 <a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
@@ -20,12 +20,13 @@
 <h1>When the measurements stay still</h1>
 <p class="deck">All 18 networks kept every selected link through the last 40 updates when we reused the same measurements.</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-<p class="opening">Each link has a local shape, measured by how easily its endpoints can reach each other’s neighbors. This measure, called curvature, can change as links appear and disappear. Could that feedback alone keep the network rearranging itself even if we gave it the same observations every time?</p><figure class="plate">
+<figure class="plate">
 <h3>Networks with no more link changes in the final 40 updates</h3>
 <div class="measure "><span>Shape recalculated</span><span aria-hidden="true" class="track"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>6/6</b></div><div class="measure "><span>Shape fixed</span><span aria-hidden="true" class="track"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>6/6</b></div><div class="measure "><span>Shape ignored</span><span aria-hidden="true" class="track"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>6/6</b></div>
 <figcaption>The three versions could settle on different links. All stayed put when the measurements were reused. <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/negative_results/adversarial_review_session26.md">Source ↗</a></figcaption>
-</figure><p class="text">We took six saved networks and ran each for 100 steps in three ways. We recalculated curvature, kept its initial value, or removed its influence. Recalculating it changed the outcome by 12 to 16 links compared with keeping it fixed. All three groups eventually settled into stable choices.</p>
-<h2><span class="sec-num">§</span> Where the evidence ends</h2>
+</figure>
+<div class="columns"><p class="opening">Each link has a local shape, measured by how easily its endpoints can reach each other’s neighbors. This measure, called curvature, can change as links appear and disappear. Could that feedback alone keep the network rearranging itself even if we gave it the same observations every time?</p><p class="text">We took six saved networks and ran each for 100 steps in three ways. We recalculated curvature, kept its initial value, or removed its influence. Recalculating it changed the outcome by 12 to 16 links compared with keeping it fixed. All three groups eventually settled into stable choices.</p></div>
+<h2>Where the evidence ends</h2>
 <p>A stable network can still be far from flat. At most 10.4% of links had curvature near zero, well below our earlier target of 45%.</p>
 </article>
 <aside>

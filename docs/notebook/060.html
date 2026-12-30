@@ -5,11 +5,11 @@
 <title>Notebook № 60 · Random halves merge while tori stay apart · Project Emergence</title>
 <meta name="author" content="Aleksandr Safronov">
 <meta name="description" content="All twelve pairs of random networks merged. All twelve pairs of already flat tori stayed separate.">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="notebook.css">
 </head><body>
 <header class="mast-wrap"><div class="mast">
-<a class="brand" href="../index.html">Project <span>Emergence</span></a>
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n60">60</a>
 <nav class="nav-links" aria-label="Primary">
 <a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
 <a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
@@ -20,12 +20,13 @@
 <h1>Random halves merge while tori stay apart</h1>
 <p class="deck">All twelve pairs of random networks merged. All twelve pairs of already flat tori stayed separate.</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-<p class="opening">Each trial began with two disconnected halves, either random networks or perfect doughnut-shaped grids. Copies at twelve temperatures could exchange configurations while links changed. The difference between the two starting conditions persisted through the runs at both 48 and 64 dots.</p><figure class="plate">
-<h3>Recorded simulation</h3>
-<video controls loop muted playsinline preload="metadata" aria-label="Compare the gap between the two initial pieces as the networks evolve. Only links count as bridges." src="../films/exp052-macro-fusion-vs-two-tori.webm"></video>
-<figcaption>Compare the gap between the two initial pieces as the networks evolve. Only links count as bridges. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/assets/exp052-macro-fusion-vs-two-tori.gif">Original GIF ↗</a></figcaption>
-</figure><p class="text">A separate calculation counted the ways to arrange perfectly flat networks with alternating signs. Among these lowest-energy states, the share with a single connected piece was about 85% at 48 dots and 62% at 64. By 96 dots it had dropped to 36%.</p>
-<h2><span class="sec-num">§</span> Where the evidence ends</h2>
+<figure class="plate">
+<h3>Recorded run</h3>
+<div class="film" data-film="exp052-macro-fusion-vs-two-tori" data-src="data/exp052-macro-fusion-vs-two-tori.js"></div>
+<figcaption>Compare the gap between the two initial pieces as the networks evolve. Only links count as bridges. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/results/EXP-052/pt_fusion_movie_data.json">Recorded data ↗</a></figcaption>
+</figure>
+<div class="columns"><p class="opening">Each trial began with two disconnected halves, either random networks or perfect doughnut-shaped grids. Copies at twelve temperatures could exchange configurations while links changed. The difference between the two starting conditions persisted through the runs at both 48 and 64 dots.</p><p class="text">A separate calculation counted the ways to arrange perfectly flat networks with alternating signs. Among these lowest-energy states, the share with a single connected piece was about 85% at 48 dots and 62% at 64. By 96 dots it had dropped to 36%.</p></div>
+<h2>Where the evidence ends</h2>
 <p>The counts concern only the lowest-energy states. The simulation kept a strong memory of its starting shape, so its ending frequencies cannot substitute for those counts.</p>
 </article>
 <aside>
@@ -35,7 +36,7 @@
 <p>Retrospective account based on the original records. The date belongs to the research session.</p>
 <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
 </aside></div>
-<script src="notebook.js"></script>
+<script src="notebook.js"></script><script src="figures.js"></script><script>openFilms();</script>
 <nav class="turn" aria-label="Read in order"><a rel="prev" href="059.html">← № 59 <span>A narrow neck between two flat regions</span></a><a href="index.html#n60">All entries</a><a rel="next" href="061.html">№ 61 → <span>Choosing the number of neighbors</span></a></nav>
 <footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
 </main></body></html>

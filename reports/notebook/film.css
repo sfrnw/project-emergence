@@ -1,0 +1,29 @@
+.film {margin: 0;}
+.film-panels {display: grid; gap: 14px 16px; grid-template-columns: repeat(2, minmax(0, 1fr));}
+.film-panels[data-count="1"] {grid-template-columns: minmax(0, 1fr);}
+.film-panels[data-count="3"] {grid-template-columns: repeat(3, minmax(0, 1fr));}
+.film-panel {min-width: 0; text-align: center; font: .84rem/1.35 var(--sans);}
+.film-panel strong {display: flex; min-height: 2.7em; align-items: end; justify-content: center; font-weight: 600;}
+.film-panel canvas {display: block; width: 100%; touch-action: pan-y; cursor: grab; outline-offset: 2px;}
+.film-panel canvas:active {cursor: grabbing;}
+.film-panel span {color: var(--muted); font-variant-numeric: tabular-nums;}
+.film-bar, .round-bar {display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 7px 0; border-block: 1px solid var(--rule); font: .84rem/1.3 var(--sans);}
+.film-bar button, .round-bar button, .view-switch button {font: 500 .84rem/1 var(--sans); color: var(--ink); background: none; border: 0; padding: 7px 2px; cursor: pointer; border-bottom: 2px solid transparent;}
+.film-bar button:hover, .round-bar button:hover, .view-switch button:hover {color: var(--red);}
+.film-play, .round-play {min-width: 3.2em; text-align: left; font-weight: 600 !important;}
+.film-bar input, .round-bar input {flex: 1; min-width: 60px; accent-color: var(--red); cursor: pointer;}
+.film-bar output, .round-bar output {white-space: nowrap; color: var(--ink-soft); font-variant-numeric: tabular-nums;}
+.film-view, .view-switch {display: inline-flex; gap: 12px; padding-left: 12px; border-left: 1px solid var(--rule);}
+.film-view button[aria-pressed="true"], .view-switch button[aria-pressed="true"] {border-bottom-color: var(--red);}
+.film-read {min-height: 1.5em; margin: 6px 0 0 !important; color: var(--muted) !important; font: .82rem/1.5 var(--sans) !important;}
+.cover-film .film-panel {border: 1.5px solid var(--ink); padding: 9px; background: var(--paper);}
+.cover-film .film-panel strong {display: none;}
+.cover-film .film-panel span {display: block; margin-top: 7px;}
+@media (max-width: 560px) {
+  .film-panels[data-count="3"] {grid-template-columns: minmax(0, 1fr);}
+  .film-panels[data-count="3"] .film-panel {max-width: 330px; margin: 0 auto; width: 100%;}
+  .film-panel strong {min-height: 0;}
+  .film-bar {flex-wrap: wrap; gap: 6px 12px;}
+  .film-bar input {flex-basis: 45%;}
+}
+@media print {.film-bar, .film-read, .round-bar {display: none;}}

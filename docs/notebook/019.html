@@ -5,11 +5,11 @@
 <title>Notebook № 19 · A slow signal can invent neighbors · Project Emergence</title>
 <meta name="author" content="Aleksandr Safronov">
 <meta name="description" content="An older test found false links in every one of 30 runs where independent sites each had a long memory.">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="notebook.css">
 </head><body>
 <header class="mast-wrap"><div class="mast">
-<a class="brand" href="../index.html">Project <span>Emergence</span></a>
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n19">19</a>
 <nav class="nav-links" aria-label="Primary">
 <a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
 <a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
@@ -20,12 +20,13 @@
 <h1>A slow signal can invent neighbors</h1>
 <p class="deck">An older test found false links in every one of 30 runs where independent sites each had a long memory.</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-<p class="opening">If each switch tends to hold its state, two unrelated switches may agree for long stretches. Correcting only for the previous step can make that coincidence look significant. We tried a correction that looked farther back and a second method that shifted whole histories relative to one another.</p><figure class="plate">
+<figure class="plate">
 <h3>False alarms in the 30 long-memory runs</h3>
 <div class="measure accent"><span>Previous step only</span><span aria-hidden="true" class="track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>30/30</b></div><div class="measure "><span>Longer history</span><span aria-hidden="true" class="track"><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i></span><b>0/30</b></div><div class="measure "><span>Shifted histories</span><span aria-hidden="true" class="track"><i></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i></span><b>1/30</b></div>
 <figcaption>All the sites were independent. Each filled mark counts a run with at least one invented link. <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/negative_results/adversarial_review_session19.md">Source ↗</a></figcaption>
-</figure><p class="text">Across 120 runs with no true links, the first method made at least one false connection in three runs and the second in four. On the 30 long-memory cases that defeated the old method, the first method made no false links and the second made an error in one run.</p>
-<h2><span class="sec-num">§</span> Where the evidence ends</h2>
+</figure>
+<div class="columns"><p class="opening">If each switch tends to hold its state, two unrelated switches may agree for long stretches. Correcting only for the previous step can make that coincidence look significant. We tried a correction that looked farther back and a second method that shifted whole histories relative to one another.</p><p class="text">Across 120 runs with no true links, the first method made at least one false connection in three runs and the second in four. On the 30 long-memory cases that defeated the old method, the first method made no false links and the second made an error in one run.</p></div>
+<h2>Where the evidence ends</h2>
 <p>A separate stress test found slower, noisier signals that fooled the first correction. The shifting method sometimes missed real links when two histories shifted by the same amount.</p>
 </article>
 <aside>

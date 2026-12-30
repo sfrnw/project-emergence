@@ -5,11 +5,11 @@
 <title>Notebook № 69 · Square loops help the network remember · Project Emergence</title>
 <meta name="author" content="Aleksandr Safronov">
 <meta name="description" content="A rule that rewarded arrangements of squares left roughly half the first links in place after local rewiring.">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="notebook.css">
 </head><body>
 <header class="mast-wrap"><div class="mast">
-<a class="brand" href="../index.html">Project <span>Emergence</span></a>
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n69">69</a>
 <nav class="nav-links" aria-label="Primary">
 <a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
 <a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
@@ -20,12 +20,13 @@
 <h1>Square loops help the network remember</h1>
 <p class="deck">A rule that rewarded arrangements of squares left roughly half the first links in place after local rewiring.</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-<p class="opening">Every pair of dots began with a variable connection strength. The first stage counted routes that take three steps between two dots without revisiting a dot. Adding a direct link would close each route into a square. The energy favored two such routes around a surviving link.</p><figure class="plate">
-<h3>Recorded simulation</h3>
-<video controls loop muted playsinline preload="metadata" aria-label="Watch the dense wiring thin out, then look for early links that survive local changes. Only a sample of links is drawn in dense frames." src="../films/exp066-all-to-all-phase1-to-2d.webm"></video>
-<figcaption>Watch the dense wiring thin out, then look for early links that survive local changes. Only a sample of links is drawn in dense frames. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/assets/exp066-all-to-all-phase1-to-2d.gif">Original GIF ↗</a></figcaption>
-</figure><p class="text">The second stage changed connections within small neighborhoods. On average, 55% of the first links survived at 48 dots and 47% at 64. One larger network kept only 43 of its original 127 links. That falls just below the minimum of 35% set for every run.</p>
-<h2><span class="sec-num">§</span> Where the evidence ends</h2>
+<figure class="plate">
+<h3>Recorded run</h3>
+<div class="film" data-film="exp066-all-to-all-phase1-to-2d" data-src="data/exp066-all-to-all-phase1-to-2d.js"></div>
+<figcaption>Watch the dense wiring thin out, then look for yellow links. They were already strong at the start and survived the local changes. Only a sample of links is drawn in dense moments. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/results/EXP-066/movie_data.json">Recorded data ↗</a></figcaption>
+</figure>
+<div class="columns"><p class="opening">Every pair of dots began with a variable connection strength. The first stage counted routes that take three steps between two dots without revisiting a dot. Adding a direct link would close each route into a square. The energy favored two such routes around a surviving link.</p><p class="text">The second stage changed connections within small neighborhoods. On average, 55% of the first links survived at 48 dots and 47% at 64. One larger network kept only 43 of its original 127 links. That falls just below the minimum of 35% set for every run.</p></div>
+<h2>Where the evidence ends</h2>
 <p>Several calculations also ran out of time. Later checks settled those calculations, while the low retention in one network remained a genuine miss.</p>
 </article>
 <aside>
@@ -35,7 +36,7 @@
 <p>Retrospective account based on the original records. The date belongs to the research session.</p>
 <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
 </aside></div>
-<script src="notebook.js"></script>
+<script src="notebook.js"></script><script src="figures.js"></script><script>openFilms();</script>
 <nav class="turn" aria-label="Read in order"><a rel="prev" href="068.html">← № 68 <span>Frequent swaps can leave the balance unchanged</span></a><a href="index.html#n69">All entries</a><a rel="next" href="070.html">№ 70 → <span>More than half the early links survived on average</span></a></nav>
 <footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
 </main></body></html>

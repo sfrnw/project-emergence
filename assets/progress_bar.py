@@ -1,7 +1,7 @@
 """Render the editorial print-magazine progress banner (assets/emergence-progress.png) from assets/progress.json.
 
-Warm uncoated book paper (#FAF7F0), ink-black serif typography, two-ink vermilion (#C83E2B) &
-cobalt (#1B4D89) accents, booktabs rules, zero neon boxes, and strict zero-truncation pixel checks.
+Warm uncoated book paper (#FBF9F3), ink-black serif typography, two-ink vermilion (#D8402B) &
+cobalt (#1F56A5) accents, booktabs rules, zero neon boxes, and strict zero-truncation pixel checks.
 """
 
 from __future__ import annotations
@@ -14,15 +14,15 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 
-PAPER = (250, 247, 240)
+PAPER = (251, 249, 243)
 PAPER_ALT = (244, 239, 227)
 INK = (28, 26, 23)
 INK_SOFT = (78, 72, 62)
 MUTED = (118, 111, 98)
 RULE = (224, 217, 200)
-VERMILION = (200, 62, 43)
-COBALT = (27, 77, 137)
-OCHRE = (212, 148, 42)
+VERMILION = (216, 64, 43)
+COBALT = (31, 86, 165)
+OCHRE = (243, 198, 63)
 OFF_SQ = (226, 219, 202)
 
 

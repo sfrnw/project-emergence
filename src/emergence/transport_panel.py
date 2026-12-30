@@ -82,7 +82,7 @@ TRANSPORT_HTML = """
     </div>
     <div class="fig-stage">
       <svg id="walkChart" viewBox="0 0 530 290" style="width:min(100%,575px);height:auto" role="img"
-        aria-label="Slot occupied after each round, with exchange enabled. Blue follows the network that started in the top slot."></svg>
+        aria-label="Slot occupied after each round, with exchange enabled. Cyan follows the network that started in the top slot."></svg>
       <div class="fig-aside">
         <h3>Sum of signs in the top slot</h3>
         <p id="walkOn"></p><p id="walkOther" hidden></p><p id="walkOff"></p>
@@ -93,7 +93,7 @@ TRANSPORT_HTML = """
       </div>
     </div>
     <div class="fig-cap"><b>Fig. 2e.</b> Each line joins recorded positions after a round.
-      Blue follows the copy that started at the top. With exchanges disabled, copies stay put
+      Cyan follows the copy that started at the top. With exchanges disabled, copies stay put
       while signs and links can change. Start numbers refer to different networks across studies.</div>
   </section>
 """
@@ -124,7 +124,7 @@ function drawWalk(force=false) {
   el('walkArrival').textContent = 'Qualifying arrivals so far · '+frames.filter(f=>f[2]).length+
     (follow?' · Repairs · '+frames.filter(f=>f[4]).length:'');
   el('walkKey').textContent = follow ?
-    'Gold marks a balanced arrival with no like-sign links. Red marks one that fixed a failed check. A full trip goes from top to bottom and back.' :
+    'Gold marks a balanced arrival with no like-sign links. Pink marks one that fixed a failed check. A full trip goes from top to bottom and back.' :
     'Gold marks an arrival with balanced signs, no like-sign links and a sum of squared deviations from four links per dot of at most four.';
   el('walkStory').href = follow ? 'notebook/076.html' : 'notebook/075.html';
   el('walkRead').href = (window.location && window.location.protocol === 'file:' ? '../' : GH+'/blob/main/')+
@@ -137,11 +137,11 @@ function drawWalk(force=false) {
   for (let r=0; r<=75; r+=15) svg += '<text x="'+x(r)+'" text-anchor="middle" y="277">'+(r || 'Start')+'</text>';
   for (let id=k-1; id>=0; id--) {
     const points = [x(0)+','+y(id), ...frames.map((f,r)=>x(r+1)+','+y(f[0].indexOf(id)))];
-    const c = id===0 ? '#1B4D89' : '#9d9180';
+    const c = id===0 ? '#1C8FCB' : '#9d9180';
     svg += '<polyline stroke="'+c+'" stroke-width="'+(id===0?2.8:1.2)+'" fill="none" points="'+points.join(' ')+'"/>';
     svg += '<circle cx="'+x(t+1)+'" cy="'+y(frames[t][0].indexOf(id))+'" r="4" fill="'+c+'"/>';
   }
-  frames.forEach((f,i)=>{ if(f[2]) svg+='<circle cx="'+x(i+1)+'" cy="25" r="3" fill="'+(f[4]?'#c83e2b':'#c98a1e')+'"/>'; });
+  frames.forEach((f,i)=>{ if(f[2]) svg+='<circle cx="'+x(i+1)+'" cy="25" r="3" fill="'+(f[4]?'#D6338A':'#c98a1e')+'"/>'; });
   el('walkChart').innerHTML = svg+'</g>';
 }
 function chooseWalk() {

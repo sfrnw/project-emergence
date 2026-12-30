@@ -53,15 +53,14 @@ li:target,.entry:hover {background:var(--paper-tint)}
 details .plate h3::before {content:"Fig. 2  "}
 .plate figcaption {margin-top:16px;color:var(--ink-soft);line-height:1.55}
 .plate figcaption a {white-space:nowrap;margin-left:.25em}
-.plate video {display:block;width:100%;height:auto;max-height:68vh;object-fit:contain}
 article details {margin-bottom:20px}
 article summary {font:500 1rem var(--sans);cursor:pointer;color:var(--blue)}
 .measure {display:grid;grid-template-columns:32% 1fr 5.3em;align-items:center;gap:12px;padding:7px 0}
 .measure + .measure {border-top:1px solid var(--rule-light)}
 .measure b {text-align:right;font:500 .92rem var(--mono)}
 .track {display:flex;gap:3px;height:13px;background:var(--paper-tint)}
-.track i {display:block;height:100%;background:var(--blue)}
-.accent i {background:var(--red)}
+.track i {display:block;height:100%;background:var(--cyan)}
+.accent i {background:var(--pink)}
 .reference i {background:var(--muted)}
 .track i:only-child {flex:none}
 .track i:not(:only-child) {flex:1}
@@ -89,25 +88,25 @@ article summary {font:500 1rem var(--sans);cursor:pointer;color:var(--blue)}
   background:linear-gradient(transparent calc(var(--zero) - .5px),var(--ink) calc(var(--zero) - .5px) calc(var(--zero) + .5px),transparent calc(var(--zero) + .5px))}
 .changes span {position:relative;flex:1}
 .changes span::before,.changes b {position:absolute;left:0;right:0}
-.changes span::before {content:"";height:var(--height);margin:0 16%;background:var(--blue);bottom:calc(100% - var(--zero))}
-.changes .loss::before {top:var(--zero);background:var(--red)}
-.changes b {bottom:calc(100% - var(--zero) + var(--height));font:500 .8rem/1.6 var(--mono);color:var(--blue)}
-.changes .loss b {top:calc(var(--zero) + var(--height));bottom:auto;color:var(--red)}
+.changes span::before {content:"";height:var(--height);margin:0 16%;background:var(--cyan);bottom:calc(100% - var(--zero))}
+.changes .loss::before {top:var(--zero);background:var(--pink)}
+.changes b {bottom:calc(100% - var(--zero) + var(--height));font:500 .8rem/1.6 var(--mono);color:#12699A}
+.changes .loss b {top:calc(var(--zero) + var(--height));bottom:auto;color:#B0246F}
 .changes .tie b {color:var(--muted)}
 .changes .tie::before {height:4px;background:var(--muted);bottom:calc(100% - var(--zero) - 2px);margin:0 35%}
 .history .paired {gap:12px;font-size:.81rem;margin-top:8px}
 .matrix {margin-top:8px}
 .matrix div {display:flex;gap:2px;margin:2px 0}
 .matrix i {flex:1;aspect-ratio:1;background:var(--rule)}
-.matrix .bit1 {background:var(--blue)}
-.matrix .bit2 {background:#C98A1E}
+.matrix .bit1 {background:var(--cyan)}
+.matrix .bit2 {background:var(--yellow)}
 .lines {display:block;width:100%;max-width:600px;height:auto;margin:0 auto;font:13px var(--sans);fill:var(--ink-soft)}
 .lines .rule {stroke:var(--rule)}
 .lines polyline {fill:none;stroke-width:2.4}
-.lines .fix {fill:var(--blue)}
-.lines .fix polyline {stroke:var(--blue)}
-.lines .alt {fill:var(--red)}
-.lines .alt polyline {stroke:var(--red)}
+.lines .fix {fill:var(--cyan)}
+.lines .fix polyline {stroke:var(--cyan)}
+.lines .alt {fill:var(--pink)}
+.lines .alt polyline {stroke:var(--pink)}
 .lines g text {font-weight:600}
 .walks .lines text {fill:var(--muted);font-weight:400;font-size:10px}
 .walks .lines .miss {stroke-width:1;opacity:.4}
@@ -122,16 +121,38 @@ article summary {font:500 1rem var(--sans);cursor:pointer;color:var(--blue)}
   .bits {font-size:.8rem;gap:10px}
   .plate figcaption a {white-space:normal}
 }
-@media print{.plate{print-color-adjust:exact}.plate video{max-height:350px}.plate figcaption a{white-space:normal}}
+@media print{.plate{print-color-adjust:exact}.plate figcaption a{white-space:normal}}
 
-.plate video {cursor:pointer}
-.playback {display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}
-.playback button {font:500 .92rem var(--sans);color:var(--blue);cursor:pointer;padding:7px 0;
-  background:none;border:0;text-decoration:underline;text-underline-offset:4px}
-.playback button:first-child {min-width:3em;text-align:left}
-.playback input {min-width:0;flex:1;margin:0;padding:0;accent-color:var(--blue);cursor:pointer;border:0}
-.playback span {font: .8rem var(--mono)}
 .distance .changes {--zero:78%;height:164px}
 .distance .changes b {font-size:clamp(.65rem,2.95vw,.74rem);letter-spacing:-.04em}
-@media(max-width:440px){.playback span{display:none}}
-@media print{.playback{display:none}}
+
+/* Textbook spread. Two spot inks mark sections, and compared quantities share them. */
+article h1 {font-size:clamp(2.1rem,4.6vw,3.1rem);line-height:1.02}
+article h2 {border-top:2.5px solid var(--pink);border-bottom:2.5px solid var(--cyan);font-size:1.25rem;padding:7px 0;margin:30px 0 12px}
+.columns {columns:2 280px;column-gap:34px}
+.columns p {margin:0 0 .5em;break-inside:avoid-column}
+.plate {border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule);padding:16px 0 14px}
+.plate h3::before {color:var(--pink)}
+.folio-no {margin-left:auto;order:3;font:700 1.62rem/1 var(--slab);color:var(--red);border:none}
+.measure {transition:background .15s}
+.measure:hover {background:var(--paper-tint)}
+@media(prefers-reduced-motion:no-preference){
+  .track i {transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .3s;transform-origin:left}
+  .wait .track i {transform:scaleX(0)}
+  .wait .track i:not(:only-child) {transform:none;opacity:0}
+  .changes span::before {transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-origin:bottom}
+  .changes .loss::before {transform-origin:top}
+  .wait .changes span::before {transform:scaleY(0)}
+}
+.matrix i {transition:background .2s}
+.matrix i.later {background:none;box-shadow:inset 0 0 0 1px var(--rule)}
+.xor {display:flex;justify-content:center;align-items:center;gap:14px;margin:4px 0 20px;font:500 1.5rem var(--mono)}
+.xor button {font:inherit;width:2.4em;height:2.4em;border:1.5px solid var(--ink);background:none;cursor:pointer;color:var(--ink)}
+.xor button.on {background:var(--red);color:#fff}
+.xor b {display:grid;place-items:center;width:2.4em;height:2.4em;border:1.5px solid var(--ink);border-radius:50%}
+.xor b.on {background:var(--yellow)}
+.bits div {opacity:.45;transition:opacity .2s}
+.bits div.now {opacity:1}
+.plate .film-bar input,.plate .round-bar input {width:auto;margin:0;padding:0;border:0}
+.plate .film-bar output,.plate .round-bar output {display:inline;margin:0}
+@media(max-width:600px){.folio-no{order:0}.nav-links{width:100%}}

@@ -118,7 +118,7 @@ BINDING_HTML = """
     </div>
     <div class="fig-stage">
       <canvas class="fig-canvas" id="bindingLinks" width="880" height="700" style="width:min(100%,450px)"
-        role="img" aria-label="Final network with two red particles and a shortest path in gold"></canvas>
+        role="img" aria-label="Final network with two black particles and a shortest path in yellow"></canvas>
       <div class="fig-aside">
         <h3 id="bindingShape" aria-live="polite"></h3>
         <p id="bindingStats"></p>
@@ -133,8 +133,8 @@ BINDING_HTML = """
         </div>
       </div>
     </div>
-    <div class="fig-cap"><b>Fig. 2d.</b> Only the view turns. Red dots mark the two particles at the
-      final observation. Gold marks a shortest path between them. The drawing uses path lengths to
+    <div class="fig-cap"><b>Fig. 2d.</b> Only the view turns. Black dots mark the two particles at the
+      final observation. Yellow marks a shortest path between them. The drawing uses path lengths to
       place dots in three dimensions. Drag to rotate. Each run has its own changing network except
       in the fixed comparison. Seeds are run labels within each condition.</div>
   </section>
@@ -169,7 +169,7 @@ function renderBinding() {
   const bars = Object.entries(labels).map(([key, title], i) => {
     const group = records.filter(r => r.arm === key);
     const share = group.reduce((s, r) => s + r.contact, 0) / group.length;
-    const color = key === arm ? '#C83E2B' : '#1B4D89';
+    const color = key === arm ? '#D8402B' : '#1F56A5';
     return '<g transform="translate(0 ' + (i*25) + ')"><text x="0" y="16" fill="' + color + '">' + title +
       '</text><rect x="126" y="7" width="158" height="8" fill="#E8E1D1"/>' +
       '<rect x="126" y="7" width="' + (share*158).toFixed(2) + '" height="8" fill="' + color + '"/>' +
@@ -184,11 +184,11 @@ function renderBinding() {
   el('bindingSpec').href = base + '/experiments/EXP-062' + study + '/SPECIFICATION.md';
   el('bindingRows').href = base + '/results/EXP-062' + study + '/runs.csv';
   el('bindingArchive').href = base + '/results/EXP-062' + study + '/final_graphs.npz';
-  const colors = run.p.map((_, i) => run.marked.includes(i) ? '#C83E2B' : '#1B4D89');
+  const colors = run.p.map((_, i) => run.marked.includes(i) ? '#D8402B' : '#1F56A5');
   const edges = run.e.map(([i, j]) => {
     const a = run.path.indexOf(i), b = run.path.indexOf(j);
     const gold = a >= 0 && b >= 0 && Math.abs(a - b) === 1;
-    return [i, j, gold ? '#C98A1E' : '#1B4D89', gold ? 1 : .65];
+    return [i, j, gold ? '#D9A41E' : '#1F56A5', gold ? 1 : .65];
   });
   stage.draw.bindingLinks = () => drawNet('bindingLinks', run.p, edges, colors, run.marked);
   return stage.draw.bindingLinks();
