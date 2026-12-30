@@ -108,7 +108,7 @@ theorem dimer_beats_both_in_window
 /-- Exact certified stabilization witness at the frozen EXP-062d primary parameters
     (gamma = 5, alpha_+ = 3, B = 16, t = 2/3):
     dimer = -9/4 < 0 (beats flat vacuum), dimer < saddle = -5/6 (margin +17/12),
-    and Q4 = +2 > 0 (forbids Q4 hypercube pinch-off altogether, margin +17/4). -/
+    and Q4 = +2 > 0 (Q4 lies above the dimer by 17/4 at this point). -/
 theorem stabilized_witness_exact :
     energyDimer 5 3 16 (2 / 3) = -(9 / 4) ∧
     energySaddle 5 3 16 (2 / 3) = -(5 / 6) ∧

@@ -137,6 +137,13 @@ PAPERS_SPEC: list[dict[str, str]] = [
         "lean": "LambdaScaleHremdPumping.lean",
         "lean_count": "7",
     },
+    {
+        "file": "paper_13_positive_curvature_stabilization_emergent_gravity.md",
+        "num": "XIII",
+        "topic": "Curvature Averaging",
+        "lean": "Q4PinchOffNoGo.lean",
+        "lean_count": "7",
+    },
 ]
 
 LEAN_COUNT = sum(int(spec["lean_count"]) for spec in PAPERS_SPEC)
@@ -251,7 +258,7 @@ table {
   border-collapse: collapse;
   margin: 10pt 0 12pt 0;
   font-size: 8.9pt;
-  line-height: 1.34;
+  line-height: 1.26;
 }
 thead { display: table-header-group; }
 tr { page-break-inside: avoid; break-inside: avoid; }
@@ -263,7 +270,7 @@ th {
   font-weight: 700;
 }
 td {
-  padding: 3.8pt 5pt;
+  padding: 2.45pt 4pt;
   border-bottom: 0.35pt solid #d9dee3;
   vertical-align: top;
 }

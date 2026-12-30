@@ -4,10 +4,11 @@ Pure **Lean 4.37.1** (zero external dependencies, zero `sorry`, zero `native_dec
 
 The [exchange statement checks](CheckExchange.lean) require all seven replica-exchange proofs to have the types recorded at `de42805`. Run `lake env lean CheckExchange.lean` after building the library. These checks use the imported definitions.
 
-## Verified Modules (`73` Core Theorems Across `14` Modules)
+## Verified Modules (`80` Core Theorems Across `15` Modules)
 
 | Module | Linked Prose Proof | Machine-Verified Claims (`[FORMALLY VERIFIED]`) |
 |---|---|---|
+| [Q4PinchOffNoGo.lean](EmergenceProofs/Q4PinchOffNoGo.lean) | [Three curvature configurations](../papers/manuscripts/paper_13_positive_curvature_stabilization_emergent_gravity.md) | Seven rational statements for three specified energy rows, including a per-edge zero criterion. [Graph checks](../../reports/verification/q4_review.md) are separate. |
 | [`GHremdCancellation.lean`](EmergenceProofs/GHremdCancellation.lean) | [Curvature and exchange](../papers/manuscripts/paper_10_discrete_einstein_hilbert_backreaction.md) | Six rational identities and inequalities for constant-temperature coupling swaps. |
 | [`LambdaScaleHremdPumping.lean`](EmergenceProofs/LambdaScaleHremdPumping.lean) | [Replica exchange](../papers/manuscripts/paper_12_replica_exchange.md) | Seven integer statements covering cancellation, degree and energy bounds, conditional swap bias and the frustration-only comparison. |
 | [`SymmetricBinaryMetric.lean`](EmergenceProofs/SymmetricBinaryMetric.lean) | [Theorem #2](../proofs/symmetric_binary_correlation_metric_theorem.md) | Fair-bit Hamming/TV triangle inequality & symmetry over arbitrary finite sample spaces; exact `5/27` (`15/81`) `Bern(2/3)` AND-collider triangle-inequality counterexample. |
@@ -36,3 +37,7 @@ Or run the automated test suite from the repository root:
 ```bash
 pytest -v tests/test_lean_proofs.py
 ```
+
+## Frozen Q4 comparison
+
+The [challenge template](challenges/Q4PinchOffChallenge.lean.in) preserves the unproved specification from 9f07027 byte for byte under Git line-ending normalization. It stays outside the library. The [test](../../tests/test_lean_proofs.py) checks its digest, the shared definitions and all seven types against compiled proofs. To repeat the original comparison in a fresh scratch directory, copy the Lean project without build artifacts, place a copy of the template at `EmergenceProofs/Q4PinchOffChallenge.lean` there and run `lake comparator --config comparator_q4.json` in the scratch copy with Lean 4.37.1 on Linux. Only the solution enters the library. The number of modules above counts files contributing audited theorems.

@@ -48,7 +48,7 @@ def _assert_valid_pdf(path: Path, min_bytes: int = 10_000) -> None:
 
 def test_manuscripts_strictly_academic_and_have_valid_pdfs() -> None:
     md_files = sorted(MANUSCRIPTS_DIR.glob("paper_*.md"))
-    assert len(md_files) >= 12
+    assert len(md_files) >= 13
     for md in md_files:
         txt = md.read_text(encoding="utf-8")
         assert "**Abstract.**" in txt, f"Missing Abstract in {md.name}"

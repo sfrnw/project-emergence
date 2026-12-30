@@ -1,72 +1,67 @@
-# Positive-Curvature Stabilization of Emergent Gravitational Binding on Discrete Graphs
+# Curvature Averaging and the Energy of Three Finite Graph Configurations
 
 **Aleksandr Safronov** · *in collaboration with AI*
 
-**Abstract.** We analyze two-particle gravitational attraction mediated by half-lazy Ollivier–Ricci curvature on finite four-regular bipartite graphs with no direct particle–particle interaction. Under pure point-scalar curvature coupling, a thirteen-vertex bipartite shared-saddle at graph distance four strictly beats the localized adjacent dimer by a quarter of the quadratic curvature stiffness for every coupling strength. Replacing point curvature by any linear combination of vertex curvature and its one-ball neighbor mean encounters a second exact obstruction: at sizes thirty-six and forty-eight, the disjoint union of a four-dimensional hypercube and a Ricci-flat bipartite torus combines convexly with the shared-saddle to undercut the localized dimer by three twenty-eighths of the quadratic stiffness for all linear coupling weights. We prove that adding a strictly local positive-curvature stiffness preserves the Ricci-flat vacuum as the unique zero-particle minimizer, leaves the dimer-to-saddle gap invariant, and opens a sharp open parameter window in which the localized dimer simultaneously beats the flat vacuum, the separated shared-saddle, and the four-dimensional hypercube pinch-off. All seven algebraic and order-theoretic claims are machine-checked in Lean 4.37.1 against a frozen challenge specification using only standard axioms.
+**Abstract.** We compare three placements of two particles on four-regular bipartite graphs with 36 vertices. The particle energy depends linearly on the curvature at each occupied vertex and on the mean curvature of its neighbors. With a quadratic curvature cost, the specified adjacent pair always loses to at least one of two competitors. Adding a penalty for positive curvature gives an exact interval in which the adjacent pair beats both. One competitor is disconnected. The comparison therefore applies to a state space admitting disconnected graphs. We distinguish the interval for these three configurations from the additional condition for beating a flat graph, and give two nonisomorphic flat minimizers of the curvature cost.
 
-## 1. Discrete gravitational action and one-ball coupling
+## 1. Energy and curvature
 
-Let $G = (V, E)$ be a finite simple graph on $N$ vertices with degrees $d_v$, half-lazy Ollivier–Ricci edge curvatures $\kappa(e) := \kappa_{\mathrm{OR}}^{(1/2)}(e)$, and vertex scalar curvatures $R_v(G) := \sum_{w \in N_G(v)} \kappa(v, w)$. For a mixing fraction $t \in [0, 1]$, define the normalized one-ball curvature field
-$$\bar{R}_v^{(t)}(G) := (1 - t) R_v(G) + t \cdot \frac{1}{d_v} \sum_{w \in N_G(v)} R_w(G),$$
-with the neighbor average taken to be zero if $d_v = 0$. Let $\phi \in \{0, 1\}^V$ be a two-particle occupation vector ($\sum_v \phi_v = 2$) and $S \in \{-1, +1\}^V$ a bipartite spin configuration with zero frustrated edges. On four-regular bipartite graphs free of non-edge congestion ($c(u, v) \le 2$ for every $\{u, v\} \notin E$), the energy relative to a Ricci-flat bipartite four-regular torus vacuum ($\kappa \equiv 0$, $E_{\mathrm{vac}} = 0$) is
-$$E(G, \phi; \gamma, \alpha_+, B, t) = \gamma K_2(G) + \alpha_+ S_+(G) - B \bigl((1 - t)\Phi_R(G, \phi) + t\,\Phi_{R_{\mathrm{nbr}}}(G, \phi)\bigr),$$
-where $\gamma > 0$ is the quadratic curvature stiffness, $\alpha_+ \ge 0$ is the positive-curvature stiffness, $B \in \mathbb{R}$ is the total matter–curvature coupling weight, and
-$$K_2(G) := \sum_{e \in E} \kappa(e)^2, \qquad S_+(G) := \sum_{e \in E} \max\!\bigl(0, \kappa(e)\bigr), \qquad \Phi_R := \sum_{v \in V} \phi_v R_v, \qquad \Phi_{R_{\mathrm{nbr}}} := \sum_{v \in V} \phi_v \frac{1}{d_v}\sum_{w \in N_G(v)} R_w.$$
-Because the matter term is additive in $\phi_v$, any two-particle attraction arises purely through geometric back-reaction of $G$.
+Consider a finite simple four-regular bipartite graph $G$ in which no two distinct vertices have more than two common neighbors. Put unit length on every edge. For each vertex $u$, put mass $1/2$ at $u$ and $1/8$ at each neighbor to form the measure $\mu_u$. For an edge $uv$ in one component define $\kappa_{uv}=1-W_1(\mu_u,\mu_v)$ using graph distance in that component [1]. Write
+$$R_u=\sum_{v\sim u}\kappa_{uv},\qquad \bar R_u=\frac14\sum_{v\sim u} R_v,\qquad K=\sum_e\kappa_e^2,\qquad P=\sum_e\max(0,\kappa_e).$$
 
-## 2. Explicit finite witnesses at $N = 36$ and $N = 48$
+Two distinct vertices form the occupied set $U$. Let $X=\sum_{u\in U}R_u$ and $Y=\sum_{u\in U}\bar R_u$. For $\gamma>0$, $\alpha\ge 0$, field weight $B\ge0$ and mixing fraction $0\le t\le1$, we study the energy
+$$E=\gamma K+\alpha P-B\big((1-t)X+tY\big).$$
+The spin assignment alternates on each component. The common spin and degree terms at fixed size cancel in comparisons, and the common-neighbor penalty vanishes. A graph with all edge curvatures zero has reference energy zero for every placement. At fixed geometry the field term is additive across the two sites.
 
-Three explicit four-regular, bipartite, congestion-free graph-particle states govern the ground-state competition:
+**Lemma 1.** If the edge $uv$ belongs to $m$ squares, then $\kappa_{uv}=(m-2)/4$.
 
-1. **Separated shared-saddle ($A$).** A connected bipartite four-regular graph on $N = 36$ vertices with two occupied vertices at graph distance $d_{12} = 4$, ten edges of curvature $+1/4$, and six edges of curvature $-1/4$, yielding exact invariants
-   $$(K_2, S_+, \Phi_R, \Phi_{R_{\mathrm{nbr}}})_A = \left(1,\; \frac{5}{2},\; 2,\; \frac{1}{4}\right).$$
-2. **Localized adjacent dimer ($B$).** A connected bipartite four-regular graph on $N = 36$ vertices with two adjacent occupied vertices ($d_{12} = 1$), ten edges of curvature $+1/4$, and ten edges of curvature $-1/4$ (zero total curvature $\sum_e \kappa(e) = 0$), yielding exact invariants
-   $$(K_2, S_+, \Phi_R, \Phi_{R_{\mathrm{nbr}}})_B = \left(\frac{5}{4},\; \frac{5}{2},\; 2,\; \frac{1}{2}\right).$$
-3. **Hypercube pinch-off ($C$).** The disjoint union $Q_4 \sqcup T_{N-16}$, where $Q_4$ is the 16-vertex four-dimensional hypercube and $T_{N-16}$ is an exact Ricci-flat bipartite square-lattice torus—specifically $T_{20} = \mathbb{Z}^2 / \langle(4, 2), (-2, 4)\rangle$ at $N = 36$ and $T_{32} = \mathbb{Z}^2 / \langle(4, 4), (-4, 4)\rangle$ at $N = 48$. Every edge of $Q_4$ has $\kappa = +1/4$, so every vertex of $Q_4$ satisfies $R_v = 1$ and $\bar{R}_v^{\mathrm{nbr}} = 1$, while every edge of $T_{N-16}$ has $\kappa = 0$. Placing both particles anywhere in $Q_4$ (at any distance $d_{12} \in \{1, 2, 3, 4\}$) gives
-   $$(K_2, S_+, \Phi_R, \Phi_{R_{\mathrm{nbr}}})_C = \bigl(2,\; 8,\; 2,\; 2\bigr).$$
+**Proof.** Write $L=N(u)\setminus\{v\}$ and $H=N(v)\setminus\{u\}$. The edges between $L$ and $H$ form a matching by the common-neighbor bound. Its size is $m$. In eighths of mass keep one unit at each endpoint and move three from $u$ to $v$. Send one along each matched edge and pair the remaining sites at distance three. The cost is $(12-2m)/8$. Set a function to $0$ at $u$, $1$ at $v$, $-1$ on $L$, $0$ on matched sites in $H$ and $2$ on unmatched sites in $H$. This is 1-Lipschitz on the support. In particular every unmatched site in $H$ lies at distance three from $L$. Each move increases the function by exactly its cost, so no transport plan costs less. $\square$
 
-## 3. Three-point convexity obstruction under pure quadratic curvature
+## 2. Three configurations
 
-**Theorem 1 (Convexity Obstruction).** *When $\alpha_+ = 0$, for every $\gamma > 0$ and every $(B, t) \in \mathbb{R}^2$,*
-$$\frac{6}{7} E(A; \gamma, 0, B, t) + \frac{1}{7} E(C; \gamma, 0, B, t) = E(B; \gamma, 0, B, t) - \frac{3}{28}\gamma < E(B; \gamma, 0, B, t).$$
-*In particular, $\min\bigl(E(A; \gamma, 0, B, t),\, E(C; \gamma, 0, B, t)\bigr) < E(B; \gamma, 0, B, t)$ unconditionally. No linear combination of $R_v$ and $\bar{R}_v^{\mathrm{nbr}}$ makes the localized adjacent dimer $B$ strictly lower in energy than both the separated shared-saddle $A$ and the four-dimensional hypercube pinch-off $C$.*
+We use the following data. Configurations $A$ and $D$ are connected. In $C$ both sites lie in a hypercube component.
+$$\begin{array}{c|c|rrrr}
+\text{Configuration}&\text{Distance}&K&P&X&Y\\\hline
+A&4&1&5/2&2&1/4\\
+D&1&5/4&5/2&2&1/2\\
+C&1,2,3,4&2&8&2&2
+\end{array}$$
 
-**Proof.** Evaluating the convex combination with weights $6/7$ and $1/7$ on the witness invariants gives
-$$\frac{6}{7}(1) + \frac{1}{7}(2) = \frac{8}{7} = \frac{5}{4} - \frac{3}{28}, \qquad \frac{6}{7}(2) + \frac{1}{7}(2) = 2, \qquad \frac{6}{7}\!\left(\frac{1}{4}\right) + \frac{1}{7}(2) = \frac{6 + 8}{28} = \frac{1}{2}.$$
-Because $E(\cdot; \gamma, 0, B, t)$ is affine in $(K_2, \Phi_R, \Phi_{R_{\mathrm{nbr}}})$, the matter-coupling terms cancel identically for all $B$ and $t$, leaving $-\frac{3}{28}\gamma < 0$. A strict convex combination of two real numbers cannot be strictly smaller than a third unless at least one of the two is strictly smaller. $\square$
+The accompanying data [2] specify $A$ with sites $19,33$ and $D$ with sites $6,24$ in zero-based numbering. For $A$ the respective counts of edges of curvature $1/4,0,-1/4$ are $10,56,6$. For $D$ they are $10,52,10$. Lemma 1 gives the first two energy columns by summation. The two occupied vertices have total curvature two in each case. The sum of the curvatures of their neighbors, counting multiplicity, is one for $A$ and two for $D$.
 
-**Remark.** Geometrically, the obstruction reflects the sharp mismatch between localized two-dimensional curvature dimples (whose positive and negative curvature shells balance to near-zero net curvature) and the positively curved four-dimensional hypercube $Q_4$ (whose 32 edges are uniformly positive, generating four times the neighbor-averaged curvature of $B$ at only $8/5$ the quadratic cost).
+For $C$ take $Q_4$ disjoint from the quotient of the square grid by the lattice generated by $(4,2)$ and $(-2,4)$. Its determinant is 20 and the shortest nonzero lattice vector has Manhattan length six. Thus no new cycles of length four occur in the quotient. Each torus edge lies in two squares and each hypercube edge in three. The 32 hypercube edges contribute $K=2$ and $P=8$. Every hypercube vertex has $R_u=\bar R_u=1$. The row for $C$ therefore holds at all four possible distances. Replacing the periods by $(4,4)$ and $(-4,4)$ also realizes $C$ at size 48. We use only size 36 for the joint comparison.
 
-## 4. Positive-curvature stabilization
+## 3. Exact comparisons
 
-We now restore the strictly local radius-at-most-three positive-curvature stiffness $\alpha_+ S_+(G) = \alpha_+ \sum_{e \in E} \max(0, \kappa(e))$.
+**Theorem 2.** For $\alpha=0$ and every admissible pair $(B,t)$, $\min(E_A,E_C)<E_D$.
 
-**Proposition 2 (Vacuum Stability).** *For all $\gamma > 0$, $\alpha_+ \ge 0$, and $\kappa \in \mathbb{R}$, the per-edge gravitational energy $f(\kappa) := \gamma \kappa^2 + \alpha_+ \max(0, \kappa)$ satisfies $f(\kappa) \ge 0$, with $f(\kappa) = 0$ if and only if $\kappa = 0$.*
+**Proof.** The weighted average of $(X,Y)$ for $A,C$ with weights $6/7,1/7$ equals $(2,1/2)$, the value for $D$. The corresponding average of $K$ is $8/7=5/4-3/28$. Thus
+$$\frac67 E_A+\frac17 E_C=E_D-\frac3{28}\gamma<E_D.$$
+At least one of the two energies is below $E_D$. The winning competitor can depend on the parameters. $\square$
 
-**Proof.** Both summands are nonnegative because $\gamma > 0$, $\kappa^2 \ge 0$, $\alpha_+ \ge 0$, and $\max(0, \kappa) \ge 0$. If $\kappa \ne 0$, then $\gamma \kappa^2 > 0$ and hence $f(\kappa) > 0$; conversely $f(0) = 0$. $\square$
+**Theorem 3.** Configuration $D$ beats both competitors strictly if and only if
+$$\gamma<Bt<\frac{\gamma}{2}+\frac{11}{3}\alpha.$$
+This interval is nonempty precisely when $\alpha>3\gamma/22$.
 
-**Theorem 3 (Stabilization Window).** *For all $\gamma > 0$, $\alpha_+ \ge 0$, and $(B, t) \in \mathbb{R}^2$:*
-1. *The dimer-to-saddle gap is independent of $\alpha_+$:*
-   $$E(A) - E(B) = \frac{1}{4}(B t - \gamma).$$
-2. *The hypercube-to-dimer gap increases linearly with $\alpha_+$:*
-   $$E(C) - E(B) = \frac{3}{4}\gamma + \frac{11}{2}\alpha_+ - \frac{3}{2} B t.$$
-3. *Whenever $\alpha_+ > \frac{3}{22}\gamma$ and $\gamma < B t < \frac{1}{2}\gamma + \frac{11}{3}\alpha_+$, the localized adjacent dimer strictly beats both competing states: $E(B) < E(A)$ and $E(B) < E(C)$.*
-4. *At the explicit rational point $(\gamma, \alpha_+, B, t) = (5, 3, 16, 2/3)$,*
-   $$E(B) = -\frac{9}{4} < E(A) = -\frac{5}{6} < 0 = E_{\mathrm{vac}} < +2 = E(C),$$
-   *so the localized adjacent dimer lies strictly below both the flat vacuum and the separated shared-saddle while the four-dimensional hypercube pinch-off lies strictly above the flat vacuum.*
+**Proof.** Subtraction gives
+$$E_A-E_D=\frac{Bt-\gamma}{4},\qquad E_C-E_D=\frac34\gamma+\frac{11}{2}\alpha-\frac32Bt.$$
+Both must be positive. The stated interval follows, with equality at either endpoint giving a tie. $\square$
 
-**Proof.** Parts 1 and 2 follow by subtracting the affine energy expressions using $S_+(A) = S_+(B) = 5/2$ and $S_+(C) - S_+(B) = 8 - 5/2 = 11/2$. Part 3 follows immediately from positivity of the two right-hand sides; the interval is nonempty precisely when $\gamma < \frac{1}{2}\gamma + \frac{11}{3}\alpha_+$, i.e. $\alpha_+ > \frac{3}{22}\gamma$. Part 4 is direct rational evaluation: $E(B) = 25/4 + 15/2 - 16 = -9/4$, $E(A) = 5 + 15/2 - 40/3 = -5/6$, and $E(C) = 10 + 24 - 32 = 2$. $\square$
+**Comparison with a flat graph.** One further inequality, $B(2-3t/2)>5\gamma/4+5\alpha/2$, is necessary and sufficient for $E_D<0$. For $(\gamma,\alpha,B,t)=(5,3,6,1)$ the interval holds but $E_D=43/4$. For $(5,3,16,2/3)$ direct substitution yields
+$$E_D=-9/4<E_A=-5/6<0<E_C=2.$$
 
-**Scope.** Theorem 1 and Theorem 3 are exact finite-witness ground-state statements on four-regular bipartite congestion-free graphs. Proposition 2 guarantees exact zero-particle vacuum stability across all finite simple graphs. Finite-temperature equilibrium dominance, connectivity, bulk flatness, and dynamic back-reaction over the full state space are evaluated separately by strictly local constant-temperature replica-exchange Monte Carlo with exact $O(N)$ bulk cancellation.
+## 4. Degeneracy and scope
+
+With no particles the curvature cost is a sum of nonnegative terms. Each term vanishes precisely at zero curvature. This condition permits multiple graph shapes. For example, take the square grid modulo the periods $(6,0),(s,6)$ with $s=0$ or $2$. Both quotients have 36 vertices, are bipartite, and have two squares per edge. For $s=0$ the diameter is six. For $s=2$ vertices up to two rows away require at most five steps. At row difference three, the two choices of vertical direction shift the horizontal coordinate by two relative to one another. One choice has horizontal distance at most two. The vertex represented by $(3,2)$ requires five steps. Thus the diameter is five and the graphs are nonisomorphic.
+
+Theorem 2 uses a disconnected competitor. A process preserving connectedness cannot reach $C$ from $D$. Theorem 3 orders three configurations without optimizing over every graph. Indeed, another connected placement in [2] has $(K,P,X,Y)=(13/8,9/4,2,5/8)$. At the same parameters its energy is $-59/24$, below $E_D$ by $5/24$. Neither result determines equilibrium contact frequencies or relaxation times.
 
 ## 5. Formal verification
 
-All seven core rational identities and inequalities—the convexity identity, the unconditional no-go disjunction, per-edge vacuum stability, both exact gap formulas, the open stabilization window, and the exact rational witness at $(5, 3, 16, 2/3)$—are machine-verified in Lean 4.37.1 in the self-contained module **Q4PinchOffNoGo** (sharing definitions via **Q4PinchOffDefs** and matched against the frozen challenge specification **Q4PinchOffChallenge**). Independent axiom auditing confirms zero unproven obligations and dependence solely on the standard axioms `[propext, Classical.choice, Quot.sound]`.
+Lean 4.37.1 checks seven rational statements in the module **Q4PinchOffNoGo**. These comprise the weighted identity, the alternative of two strict inequalities, the per-edge zero criterion, two energy differences, sufficiency of the interval and the exact numerical witness. The graph constructions and transport calculation are separate mathematical arguments. The real-variable comparisons follow directly from the displayed formulas.
 
 ## References
 
-[1] Y. Ollivier. *Ricci curvature of Markov chains on metric spaces*. Journal of Functional Analysis, 256(3):810–864, 2009.
+[1] Y. Ollivier. Ricci curvature of Markov chains on metric spaces. *Journal of Functional Analysis* **256** (2009), 810–864.
 
-[2] A. Safronov. *Discrete Einstein–Hilbert Back-Reaction and Local Curvature Bounds on Finite Graphs*, Paper X, 2026.
-
-[3] A. Safronov. *Magnetization Bias in Replica Exchange on Finite Graphs*, Paper XII, 2026.
+[2] A. Safronov. [Finite graph data and verification of the three configurations](https://github.com/sfrnw/project-emergence/blob/main/reports/verification/q4_review.md). Project Emergence, 2026.

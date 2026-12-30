@@ -99,7 +99,7 @@ def test_lean_lake_build_and_axiom_audit() -> None:
         assert not disallowed, f"Disallowed axioms {disallowed} in {thm_name}"
     requested = re.findall(r"^#print axioms (\S+)", (LEAN_DIR / "CheckAxioms.lean").read_text(encoding="utf-8"), re.M)
     reported = re.findall(r"'([^']+)' (?:does not depend on any|depends on) axioms", ax_res.stdout)
-    assert len(set(requested)) == len(requested) == checked >= 73
+    assert len(set(requested)) == len(requested) == checked >= 80
     assert sorted(reported) == sorted(requested)
     assert sum(name.startswith("Emergence.LambdaScaleHremdPumping.") for name in reported) == 7
 
@@ -113,3 +113,34 @@ def test_lean_lake_build_and_axiom_audit() -> None:
     )
     subprocess.run([lake, "env", "lean", "CheckExchange.lean"], cwd=LEAN_DIR, env=env,
                    timeout=120, check=True)
+
+
+def test_q4_types_from_archived_challenge():
+    """Check all seven frozen signatures against the actual proof terms."""
+    import hashlib
+    import json
+    challenge = (LEAN_DIR / "challenges/Q4PinchOffChallenge.lean.in").read_text(encoding="utf-8")
+    definitions = (LEAN_DIR / "EmergenceProofs/Q4PinchOffDefs.lean").read_text(encoding="utf-8")
+    assert hashlib.sha256(challenge.encode()).hexdigest() == "c7c9ad3395024567c70d2a8c8a0456d8f1bb071802865cce5f6b0483275493c5"
+    assert hashlib.sha256(definitions.encode()).hexdigest() == "ae226a4a6fd9fe267f2ae375401d0d1716314e65ee5b9324da6126ef3042ba1f"
+    cfg = json.loads((LEAN_DIR / "comparator_q4.json").read_text())
+    prefix = "EmergenceProofs.Q4PinchOffNoGo"
+    checks = ["import " + prefix, "open " + prefix]
+    names = []
+    for name, signature in re.findall(r"^theorem (\w+)(.*?) := sorry", challenge, re.M | re.S):
+        binders, goal = signature.split(" :\n", 1)
+        if binders.strip():
+            goal = "∀ " + binders.strip() + ",\n" + goal
+        checks.append("example : " + goal + " := @" + name)
+        names.append(prefix + "." + name)
+    assert len(names) == 7 and names == cfg["theorem_names"]
+    audited = (LEAN_DIR / "CheckAxioms.lean").read_text(encoding="utf-8")
+    assert all(("#print axioms " + n) in audited.splitlines() for n in names)
+    lake = _find_lake()
+    if lake is None:
+        pytest.skip("Lean 4 is unavailable")
+    env = os.environ.copy()
+    env["PATH"] = str(Path(lake).parent) + os.pathsep + env.get("PATH", "")
+    subprocess.run([lake, "build", prefix], cwd=LEAN_DIR, env=env, timeout=180, check=True)
+    subprocess.run([lake, "env", "lean", "--stdin"], cwd=LEAN_DIR, env=env, timeout=120,
+                   input="\n\n".join(checks).encode("utf-8"), check=True)
