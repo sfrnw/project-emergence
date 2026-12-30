@@ -38,7 +38,10 @@ def test_notebook_reproduces_from_sources(tmp_path):
         assert (tmp_path/name).read_text(encoding="utf-8") == (OUT/name).read_text(encoding="utf-8"), name
     sources = "".join(p.read_text(encoding="utf-8") for p in OUT.glob("*.html"))
     for source in (ROOT/"reports/daily").glob("*.md"):
-        assert source.name in sources
+        if source.name.endswith("_ru.md"):
+            assert source.name not in sources
+        else:
+            assert source.name in sources
 
 
 def test_every_entry_shows_a_figure():
