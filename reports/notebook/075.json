@@ -1,0 +1,12 @@
+[
+  {
+    "n": 75,
+    "title": "Seven balanced networks either way",
+    "lead": "With the same number of steps, exchanging networks helped in three pairs, hurt in three and left ten outcomes unchanged.",
+    "body": [
+      "Give each dot a plus or minus sign. A network is balanced when the signs cancel. Several copies of the network evolve side by side, each with a different cost for joining like signs. In one run, neighboring slots can exchange whole networks. In its paired run they stay put. We check the slot that charges the most for joining like signs.",
+      "In just one of the sixteen exchange runs, a copy outside the top slot had balanced signs and met both link rules. Every link joined opposite signs and nearly every dot had four neighbors. During the last seven rounds, two copies took turns at the top. Each incoming copy replaced one that already met all the rules."
+    ],
+    "limit": "Neither group had a clear advantage. The tie in the totals leaves room for differences on other starts. No copy traveled from the top to the bottom and back. A balance of signs alone cannot tell us whether the network is a flat surface."
+  }
+]

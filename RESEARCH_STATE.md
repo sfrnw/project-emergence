@@ -1,6 +1,8 @@
-# Project Emergence after the equal-weight particle comparison
+# Project Emergence after matched replica exchange
 
-29 December 2026 · 104 suites · 26 certified theorems · 80 Lean statements · 81 reviews · [Local dashboard](docs/index.html#binding)
+30 December 2026 · 105 suites · 26 certified theorems · 80 Lean statements · 82 reviews · [Local dashboard](docs/index.html#transport)
+
+[EXP-070b](reports/daily/2026-12-30_exp070b_summary.md) finished with balanced signs in 7/16 runs per arm. The [independent review](reports/negative_results/adversarial_review_exp070b.md) rejected both registered criteria. One trajectory supplied all seven qualifying arrivals. Every one replaced an already qualifying state. SPACE remains at 3/4.
 
 [EXP-062e](reports/daily/2026-12-29_exp062e_summary.md) earned [independent approval](reports/negative_results/adversarial_review_exp062e.md) for a finite-model effect. REALITY advances to 1/4, bringing the ledger to 16/28. Equal-weight comparisons passed at both sizes. The broader [EXP-062d](reports/daily/2026-12-29_exp062d_summary.md) failed against the weaker point control. The earlier [EXP-062c](reports/daily/2026-12-29_exp062c_summary.md) failed the mean-distance comparison with the uncoupled arm. The [three-configuration paper](mathematics/papers/paper_13_positive_curvature_stabilization_emergent_gravity.pdf) makes no claim of a global minimum.
 

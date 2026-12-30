@@ -136,6 +136,19 @@ for (const [i, run] of gravityRuns.entries()) {
   }
   if (run.key.startsWith("frozen")) assert.equal(run.frames[7].phase, "Warm-up round 80");
 }
+for (const n of [36,48]) for (let j=0; j<8; j++) {
+  document.getElementById("walkN").value = String(n);
+  document.getElementById("walkSeed").value = String(j);
+  const walk = vm.runInContext("walk", context);
+  for (let t=0; t<75; t++) {
+    walk.at = t;
+    context.drawWalk(true);
+    const graph = document.getElementById("walkChart").innerHTML;
+    assert.equal(graph.match(/<polyline/g).length, n===36 ? 7 : 8);
+    assert.doesNotMatch(graph, /undefined|NaN/);
+    assert.equal(document.getElementById("walkStep").value, String(t+1));
+  }
+}
 require('./check_binding.cjs')(context, document, script);
 // Run the animation clock by hand. Shapes must turn and the film must advance, and Pause must hold the film.
 {
@@ -158,6 +171,17 @@ require('./check_binding.cjs')(context, document, script);
   play(5);
   assert.ok(film.at > 2, "The film stands still");
   for (const id of ["closeLinks", "crystalLinks", "exchangeLinks", "gravityLinks", "capLinks", "curvLinks"]) assert.ok(stage.turn[id] > .5, id + " does not turn");
+  const walk = vm.runInContext("walk", live);
+  assert.ok(walk.frame >= 18, "Exchange paths did not play");
+  const frame = walk.frame;
+  walk.play = false;
+  play(1);
+  assert.equal(walk.frame, frame);
+  walk.play = true;
+  stage.shown.walkChart = false;
+  play(1);
+  assert.equal(walk.frame, frame);
+  stage.shown.walkChart = true;
   const gravityFilm = vm.runInContext("gravity", live);
   assert.ok(gravityFilm.at > 2 && Number(parts.get("gravityStep").value) > 2, "Gravity snapshots stand still");
   const paused = gravityFilm.at;

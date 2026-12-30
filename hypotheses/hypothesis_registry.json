@@ -2884,6 +2884,32 @@
         "RQ08",
         "RQ14"
       ]
+    },
+    {
+      "id": "H104a",
+      "title": "The matched exchange advantage failed. Both arms ended balanced in 7/16 runs with three gains, three losses and ten ties.",
+      "experiment": "EXP-070b",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H104b",
+      "title": "Only one exchange run supplied and delivered a qualifying state. All seven qualifying arrivals occurred in the same 36-vertex run.",
+      "experiment": "EXP-070b",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

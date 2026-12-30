@@ -297,3 +297,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 29 December 2026 — Averaged curvature at equal weight
 
 [EXP-062d](reports/daily/2026-12-29_exp062d_technical.md) failed two of ten checks. [EXP-062e](reports/daily/2026-12-29_exp062e_technical.md) passed ten checks after changing the flat sampling plan and making weight 8 secondary. The [independent review](reports/negative_results/adversarial_review_exp062e.md) approved one REALITY check for the finite equal-weight effect. The score is now 16/28. The [graph audit](reports/verification/q4_review.md) limits the three-configuration comparison to 36 vertices.
+
+## 30 December 2026 — Exchange at equal local effort
+
+[EXP-070b](reports/daily/2026-12-30_exp070b_technical.md) failed both registered criteria. [Independent review](reports/negative_results/adversarial_review_exp070b.md) checked 18,000 snapshots and found no repair among seven qualifying arrivals. Four replays matched bit for bit. SPACE stays at 3/4 and the ledger at 16/28. [Watch the recorded paths](docs/index.html#transport).

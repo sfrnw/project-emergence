@@ -89,6 +89,15 @@ for (const [study, size, arm] of [["d", "36", "coupled_2p"], ["e", "48", "ctrl_p
   await shot("binding-" + study + ".png");
 }
 if (await run("stage.turn.bindingLinks") < beforeBinding + .12) throw new Error("Binding view did not rotate");
+await run("document.getElementById('transport').scrollIntoView({block:'center'})");
+await sleep(550);
+const priorWalk = await run("walk.frame");
+await sleep(1050);
+if (priorWalk === await run("walk.frame")) throw new Error("Exchange paths did not advance");
+await run("document.getElementById('walkSeed').value='3'; walk.play=false; walk.at=74; drawWalk(true)");
+await sleep(350);
+if (await run("walk.frame") !== 74) throw new Error("Transport did not pause");
+await shot("transport.png");
 socket.close();
 child.kill();
 process.exit(0);

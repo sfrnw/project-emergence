@@ -287,6 +287,7 @@ def gravity_panel():
 
 
 def build_dashboard() -> Path:
+    from emergence.transport_panel import transport_panel, TRANSPORT_HTML, TRANSPORT_JS
     from emergence.binding_panel import binding_panel, BINDING_HTML, BINDING_JS
     progress = _load("assets/progress.json")
     hyps = _load("hypotheses/hypothesis_registry.json").get("hypotheses", [])
@@ -342,6 +343,7 @@ def build_dashboard() -> Path:
         "exchange": exchange_panel(),
         "gravity": gravity_panel(),
         "binding": binding_panel(ROOT),
+        "transport": transport_panel(ROOT),
         "massCurve": mass_curve(),
         "backbones": backbone_panel(),
         "capacity": capacity_panel(),
@@ -1023,6 +1025,7 @@ def build_dashboard() -> Path:
   </section>
 
 {BINDING_HTML}
+{TRANSPORT_HTML}
 
   <!-- § 2 · 7-CHAPTER SCOREBOARD -->
   <h2 id="scoreboard"><span class="sec-num">§ 2</span> The Seven-Chapter Scoreboard</h2>
@@ -1666,10 +1669,16 @@ function startStage() {{
     for (const name of ['pointerup', 'pointercancel']) el.addEventListener(name, () => {{ from = null; }});
     el.dragging = () => from !== null;
   }}
+  stage.shown.walkChart = true;
+  if (window.IntersectionObserver) new IntersectionObserver(q => {{ stage.shown.walkChart = q[0].isIntersecting; }}).observe(document.getElementById('walkChart'));
   let last = 0;
   const tick = now => {{
     const dt = Math.min(.05, (now - last)/1000 || 0);
     last = now;
+    if (walk.play && stage.shown.walkChart) {{
+      walk.at = (walk.at + dt*4) % 76;
+      if (walk.at < 75) drawWalk();
+    }}
     for (const id of ids) if (stage.shown[id] && (!stage.calm || (id === 'gravityLinks' && gravity.play))) {{
       const el = document.getElementById(id);
       if (!el || !el.dragging) continue;
@@ -2015,6 +2024,7 @@ if (window.location && window.location.protocol === 'file:') {{
 document.getElementById('freshJoint').textContent = DATA.fresh.joint;
 renderPulse();
 {BINDING_JS}
+{TRANSPORT_JS}
 startStage();
 renderClosing();
 renderCrystal();
