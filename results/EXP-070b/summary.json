@@ -1,0 +1,357 @@
+{
+  "runs": [
+    {
+      "n": 36,
+      "seed": 0,
+      "arm": "on",
+      "final_M": 0,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 0,
+      "arm": "off",
+      "final_M": 2,
+      "supply": true,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 1,
+      "arm": "on",
+      "final_M": -2,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 1,
+      "arm": "off",
+      "final_M": -4,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 2,
+      "arm": "on",
+      "final_M": 0,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 2,
+      "arm": "off",
+      "final_M": 0,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 3,
+      "arm": "on",
+      "final_M": 0,
+      "supply": true,
+      "delivery": true,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 3,
+      "arm": "off",
+      "final_M": 2,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 4,
+      "arm": "on",
+      "final_M": -2,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 4,
+      "arm": "off",
+      "final_M": -2,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 5,
+      "arm": "on",
+      "final_M": 2,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 5,
+      "arm": "off",
+      "final_M": 0,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 6,
+      "arm": "on",
+      "final_M": 0,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 6,
+      "arm": "off",
+      "final_M": 0,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 7,
+      "arm": "on",
+      "final_M": 2,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 7,
+      "arm": "off",
+      "final_M": 2,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 0,
+      "arm": "on",
+      "final_M": 2,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 0,
+      "arm": "off",
+      "final_M": -2,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 1,
+      "arm": "on",
+      "final_M": -2,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 1,
+      "arm": "off",
+      "final_M": 2,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 2,
+      "arm": "on",
+      "final_M": -2,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 2,
+      "arm": "off",
+      "final_M": 0,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 3,
+      "arm": "on",
+      "final_M": -2,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 3,
+      "arm": "off",
+      "final_M": 2,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 4,
+      "arm": "on",
+      "final_M": 0,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 4,
+      "arm": "off",
+      "final_M": 0,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 5,
+      "arm": "on",
+      "final_M": 2,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 5,
+      "arm": "off",
+      "final_M": 0,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 6,
+      "arm": "on",
+      "final_M": 0,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 6,
+      "arm": "off",
+      "final_M": -2,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 7,
+      "arm": "on",
+      "final_M": 0,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 7,
+      "arm": "off",
+      "final_M": 0,
+      "supply": false,
+      "delivery": false,
+      "trips": 0
+    }
+  ],
+  "sizes": {
+    "36": {
+      "wins": 2,
+      "losses": 1,
+      "ties": 5,
+      "p": 0.5,
+      "win_ci": [
+        0.09429932405024613,
+        0.9915962413403874
+      ],
+      "supply": 1,
+      "supply_ci": [
+        0.0031597235312519093,
+        0.5265096708752065
+      ],
+      "delivery": 1,
+      "delivery_ci": [
+        0.0031597235312519093,
+        0.5265096708752065
+      ]
+    },
+    "48": {
+      "wins": 1,
+      "losses": 2,
+      "ties": 5,
+      "p": 0.875,
+      "win_ci": [
+        0.008403758659612647,
+        0.9057006759497537
+      ],
+      "supply": 0,
+      "supply_ci": [
+        0.0,
+        0.3694166475528192
+      ],
+      "delivery": 0,
+      "delivery_ci": [
+        0.0,
+        0.3694166475528192
+      ]
+    },
+    "pooled": {
+      "wins": 3,
+      "losses": 3,
+      "ties": 10,
+      "p": 0.65625,
+      "win_ci": [
+        0.11811724875702526,
+        0.8818827512429748
+      ],
+      "supply": 1,
+      "supply_ci": [
+        0.0015811117227658884,
+        0.30232073843453183
+      ],
+      "delivery": 1,
+      "delivery_ci": [
+        0.0015811117227658884,
+        0.30232073843453183
+      ]
+    }
+  },
+  "H104a": false,
+  "H104b": false,
+  "seconds": 343.8618969999952
+}
