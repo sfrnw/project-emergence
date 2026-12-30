@@ -1595,17 +1595,28 @@ function _getQuads(n, links) {{
 
 // Recorded networks with signs or particles use the shared tile engine.
 const SIGNED = new Set(['closeLinks', 'crystalLinks', 'exchangeLinks', 'gravityLinks', 'bindingLinks']);
-const flatLinks = new Map();
-function drawNet(id, points, links, nodeColors, marked = []) {{
+const scenes = new WeakMap();
+function netScene(id, points, links, nodeColors, marked, mix) {{
+  if (mix) {{
+    // The two recorded snapshots stay the same while the clock moves between them.
+    const kept = scenes.get(mix.a) || new Map();
+    if (!kept.has(mix.b)) kept.set(mix.b, Net.scene(mix.a, mix.b, 'none'));
+    scenes.set(mix.a, kept);
+    return kept.get(mix.b);
+  }}
+  if (!scenes.has(links)) {{
+    const signs = nodeColors && nodeColors.some(q => q === '#D8402B') && id !== 'bindingLinks' && id !== 'gravityLinks';
+    scenes.set(links, Net.scene({{p: points, m: marked, g: signs ? nodeColors.map(q => q === '#D8402B' ? 0 : 1) : null,
+      l: links.flatMap(q => [q[0], q[1], q[2] === '#D9A41E' && marked.length ? 2 : q[2] === '#1F56A5' ? 1 : 0])}}, null, 'sign'));
+  }}
+  return scenes.get(links);
+}}
+function drawNet(id, points, links, nodeColors, marked = [], mix = null) {{
   const el = document.getElementById(id), c = el && el.getContext && el.getContext('2d');
   if (!c) return {{ points: points.length, links: links.length }};
   if (SIGNED.has(id)) {{
-    const kept = links.filter(q => q[3] >= .5 || q[2] === '#D9A41E');
-    const sig = kept.map(q => q[0] + ',' + q[1] + ',' + q[2]).join(';'), last = flatLinks.get(id);
-    if (!last || last.sig !== sig) flatLinks.set(id, {{sig, l: kept.flatMap(q => [q[0], q[1], q[2] === '#D9A41E' && marked.length ? 2 : q[2] === '#1F56A5' ? 1 : 0])}});
-    const signs = nodeColors && nodeColors.some(q => q === '#D8402B') && id !== 'bindingLinks' && id !== 'gravityLinks';
-    Net.draw(c, el.width, el.height, {{p: points, l: flatLinks.get(id).l, g: signs ? nodeColors.map(q => q === '#D8402B' ? 0 : 1) : null,
-      m: marked, kind: 'sign', yaw: stage.turn[id] || 0, pitch: .62, view: stage.view || 'tiles', scale: .47}});
+    Net.draw(c, el.width, el.height, netScene(id, points, links, nodeColors, marked, mix),
+      {{t: mix ? mix.t : 0, yaw: stage.turn[id] || 0, pitch: .62, view: stage.view || 'tiles', scale: .45}});
     return {{ points: points.length, links: links.length }};
   }}
   const W = el.width, H = el.height, a = stage.turn[id] || 0, tilt = .42, R = Math.min(W, H)*.43;
@@ -1761,7 +1772,7 @@ function startStage() {{
       if (!el || !el.dragging) continue;
       const still = el.dragging();
       if (id === 'gravityLinks' && gravity.play && !still) gravity.at += dt / 1.1;
-      if (!still && !stage.calm) stage.turn[id] = (stage.turn[id] || 0) + .35*dt;
+      if (!still && !stage.calm) stage.turn[id] = (stage.turn[id] || 0) + .2*dt;
       if (id === 'closeLinks' && closing.play && !still) closing.at += dt/1.15;
       if (stage.draw[id]) stage.draw[id]();
     }}
@@ -1787,11 +1798,16 @@ function renderClosing() {{
     else if (u < 1) links.push([i, j, ink(ok), 1 - u]);
   }}
   if (u > 0) for (const [key,ok] of later) links.push([Math.floor(key/1000), key%1000, ink(ok), u]);
-  stage.draw.closeLinks = () => drawNet('closeLinks', points, links);
+  const shot = f => f.shot || (f.shot = {{p: f.x, l: f.e.flatMap(q => [q[0], q[1], q[2]])}});
+  stage.draw.closeLinks = () => drawNet('closeLinks', points, links, null, [], {{a: shot(A), b: shot(B), t: u}});
   const drawn = stage.draw.closeLinks();
   const good = now.e.filter(q => q[2]).length, all = now.e.length;
   el('closeStep').max = top;
   el('closeStep').value = at.toFixed(2);
+  // The text and the curve change only with the recorded snapshot.
+  const told = [el('closeRun').value, now.t, closing.play].join();
+  if (closing.told === told) return {{ ...drawn, good, all }};
+  closing.told = told;
   el('closePlay').textContent = closing.play ? 'Pause' : 'Play';
   el('closeKind').textContent = now.k[0].toUpperCase() + now.k.slice(1);
   el('closeStats').textContent = `${{run.n}} dots · sweep ${{now.t.toLocaleString()}} · energy ${{now.w === null ? '—' : now.w.toFixed(0)}} · ${{good}} of ${{all}} links in two squares`;

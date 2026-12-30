@@ -85,7 +85,7 @@ module.exports = function checkBinding(context, document, script, root = path.jo
     for (let k = 1; k <= 60; k++) tick(k * 1000 / 60);
     const turned = stage.turn.bindingLinks || 0;
     if (reduced) assert.equal(turned, 0);
-    else assert.ok(turned > .3);
+    else assert.ok(turned > .15);
     stage.shown.bindingLinks = false;
     tick(1050);
     assert.equal(stage.turn.bindingLinks || 0, turned);

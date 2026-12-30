@@ -27,6 +27,6 @@
   "66": "Compare the signs at the ends of each link. Perfect alternation and four neighbors per dot impose a counting constraint.",
   "67": "Watch the particles and the surrounding network together. Yellow marks dots with positive curvature. A peak that attracts one particle can leave two particles separated. The test for attraction between two particles fell short.",
   "68": "One network can trade places with its copies. Another cools alone. The third has no signs. A successful swap can leave the sign balance unchanged.",
-  "69": "Watch the dense wiring thin out, then look for yellow links. They were already strong at the start and survived the local changes. Only a sample of links is drawn in dense moments.",
+  "69": "Watch the dense wiring thin out, then look for yellow links. The first stage chose them and they survived the local changes that followed. Only a sample of links is drawn in dense moments.",
   "72": "Count the links along the shortest path between the particles. A few long trips can raise the average distance. The test for attraction between two particles fell short."
 }

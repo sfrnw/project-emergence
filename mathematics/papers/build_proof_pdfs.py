@@ -151,7 +151,7 @@ LEAN_COUNT = sum(int(spec["lean_count"]) for spec in PAPERS_SPEC)
 AMS_CSS = """
 @page {
   size: letter;
-  margin: 0.92in 1.00in 0.94in 1.00in;
+  margin: 0.92in 0.93in 0.94in 0.93in;
   @bottom-center {
     content: counter(page);
     font-family: 'KaTeX_Main', 'Latin Modern Roman', Georgia, serif;
@@ -166,7 +166,8 @@ body {
   line-height: 1.44;
   color: #111;
   margin: 0;
-  padding: 0;
+  /* Slanted letters lean past the end of a line. The page area would cut them off without this room. */
+  padding: 0 0.07in;
   text-rendering: optimizeLegibility;
 }
 h1.paper-title {
@@ -252,6 +253,10 @@ code {
 }
 .math-disp .katex-display { margin: 0; }
 .katex { font-size: 1.01em; }
+/* End of proof. A small filled mark at the right margin cannot be mistaken for a missing character. */
+.qed { float: right; margin-left: 1.2em; font-size: 0; }
+.qed::after { content: ""; display: inline-block; width: 5.2pt; height: 5.2pt; background: #111; margin-top: 4.6pt; }
+.hold { white-space: nowrap; }
 .katex-error { color: #b91c1c; font-weight: bold; }
 table {
   width: 100%;
@@ -393,9 +398,18 @@ def md_to_html_with_math(
 
         s = re.sub(
             r"@@MATHINL_(\d+)@@",
-            lambda m: f'<span class="math-inl" data-m="{m.group(1)}"></span>',
+            lambda m: '<span class="qed"></span>' if math_store[int(m.group(1))][1] == r"\square"
+            else f'<span class="math-inl" data-m="{m.group(1)}"></span>',
             s,
         )
+        # Keep brackets and punctuation on the same line as the short formula they belong to.
+        def _hold(m: re.Match[str]) -> str:
+            left, span, idx, right = m.groups()
+            if not (left or right) or len(math_store[int(idx)][1]) > 34:
+                return m.group(0)
+            return f'<span class="hold">{left}{span}{right}</span>'
+
+        s = re.sub(r'([(\[]?)(<span class="math-inl" data-m="(\d+)"></span>)([)\].,;:?!]*)', _hold, s)
         return s
 
     out: list[str] = []
@@ -533,7 +547,7 @@ function renderAllMath() {{
     }}
   }});
   if (!document.querySelector('.katex-error') &&
-      document.querySelectorAll('[data-m] .katex').length === __MATH__.length) {{
+      document.querySelectorAll('[data-m] .katex').length + document.querySelectorAll('.qed').length === __MATH__.length) {{
     document.getElementById('math-status').remove();
   }}
 }}

@@ -32,7 +32,9 @@ $$\Delta_{\mathrm{swap}}(X_0, X_1) := -\beta_0\Bigl(H_0(X_1) + H_1(X_0) - H_0(X_
 **Proof of Theorem 1.** By the bipartite handshake identity, $\sum_{v \in V_+} d_v = |E| = \sum_{v \in V_-} d_v$. Subtracting $k N_+$ and $k N_-$ respectively gives
 $$\sum_{v \in V_+} (d_v - k) - \sum_{v \in V_-} (d_v - k) = -k(N_+ - N_-) = -kM.$$
 Taking absolute values and applying the triangle inequality yields
-$$k|M| = \left|\sum_{v \in V_+} (d_v - k) - \sum_{v \in V_-} (d_v - k)\right| \le \sum_{v \in V_+} |d_v - k| + \sum_{v \in V_-} |d_v - k| = \sum_{v \in V} |d_v - k|. \quad \square$$
+$$k|M| = \left|\sum_{v \in V_+} (d_v - k) - \sum_{v \in V_-} (d_v - k)\right| \le \sum_{v \in V_+} |d_v - k| + \sum_{v \in V_-} |d_v - k| = \sum_{v \in V} |d_v - k|.$$
+
+$\square$
 
 **Proof of Theorem 2.** Writing $-J \sum_e S_u S_v = -|J|(E_{\mathrm{opp}} - E_{\mathrm{frust}}) = -|J||E| + 2|J|E_{\mathrm{frust}}$ and $2|E| = \sum_v d_v$ gives the exact decomposition
 $$H_{\mathrm{ws}}(G, S) - N f(4) = \sum_{v \in V} \bigl(f(d_v) - f(4)\bigr) + 2|J| E_{\mathrm{frust}}.$$

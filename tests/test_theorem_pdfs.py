@@ -67,3 +67,25 @@ def test_collected_monograph_pdf_and_docs_copy() -> None:
     assert mono.read_bytes() == DOCS_MONOGRAPH.read_bytes(), "docs/papers monograph copy is out of sync"
     assert (PAPERS_DIR / "README.md").exists()
     assert not (PAPERS_DIR / "proofs").exists(), "Legacy raw proof dump directory should stay removed"
+
+
+def test_no_missing_characters_and_proofs_end_with_a_filled_mark():
+    """An empty box after a sentence reads as a broken character. Proofs close with a drawn mark instead."""
+    import importlib.util
+
+    from pypdf import PdfReader
+
+    folder = Path(__file__).resolve().parents[1] / "mathematics/papers"
+    for path in folder.glob("*.pdf"):
+        assert all("\ufffd" not in page.extract_text() for page in PdfReader(path).pages), path.name
+    spec = importlib.util.spec_from_file_location("build_proof_pdfs", folder / "build_proof_pdfs.py")
+    build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build)
+    for paper in (folder / "manuscripts").glob("*.md"):
+        math = []
+        page = build.md_to_html_with_math(paper.read_text(encoding="utf-8"), math)
+        marks = [tex for _, tex in math if tex == r"\square"]
+        assert len(marks) == page.count('class="qed"') > 0, paper.name
+        for _, tex in math:
+            # The box stays legal as a subscript for the number of squares and as a graph product.
+            assert tex == r"\square" or not tex.rstrip().endswith(r"\square") or tex.rstrip().endswith(r"_\square"), tex
