@@ -36,6 +36,28 @@ def crossed_panel(root):
                      for j in range(20, 32)] for n in (36, 48)}
 
 
+def marked_panel(root):
+    data = json.loads((root / "results/EXP-070f/summary.json").read_text(encoding="utf-8"))
+    rows = {(r["n"], r["seed"], r["arm"]): r for r in data["runs"]}
+    if len(rows) != len(data["runs"]) or len(rows) != 64:
+        raise ValueError("Incomplete marked histories")
+    result = {}
+    for n in (36, 48):
+        group = []
+        for j in range(32, 48):
+            a, b = rows[n,j,"OA"], rows[n,j,"OO"]
+            if a["eligible"] != b["eligible"] or a["marked"] != b["marked"]:
+                raise ValueError("Mismatched pre-offer selection")
+            if any(len(r["post"]) != 10 or sum(r["post"]) != r["count"] for r in (a, b)):
+                raise ValueError("Bad status history")
+            trace = [int(i in a["marked"]) for i in a["occupants"]]
+            if sum(v*t for v,t in zip(a["post"],trace)) != a["marked_count"]:
+                raise ValueError("Bad marked occupancy")
+            group.append(dict(eligible=a["eligible"], trace=trace, OA=a["post"], OO=b["post"]))
+        result[str(n)] = group
+    return result
+
+
 OCCUPANCY_HTML = """
   <section class="figure" id="occupancy">
     <div class="fig-kicker" id="crossed" style="scroll-margin-top:100px">Figure 2f · The last ten rounds</div>
@@ -44,9 +66,10 @@ OCCUPANCY_HTML = """
       A blue or red square means equal numbers of plus and minus signs and no link between like signs.
       Both runs use the same number of steps. In the follow-up we switch exchanges on or off
       separately during the first 65 rounds and the last ten.</p>
-    <div class="controls">
+    <div class="controls" id="marked" style="scroll-margin-top:220px">
       <label>Compare <select id="timeStudy" onchange="drawTime(true)">
         <option value="first">Original · all rounds or none</option>
+        <option value="marked">Track marked copies</option>
         <option value="AA-AO">Late effect · started on</option>
         <option value="OA-OO">Late effect · started off</option>
         <option value="AA-OA">Early effect · finished on</option>
@@ -69,7 +92,7 @@ OCCUPANCY_HTML = """
       <div class="fig-aside">
         <h3 id="timeHeading"></h3>
         <p id="timeScore"></p><p id="timePairs"></p>
-        <p>Compare the number of colored squares on each side. The follow-up test combines both comparisons for each stage.
+        <p id="timeGuide">Compare the number of colored squares on each side. The follow-up test combines both comparisons for each stage.
           Empty outlines mark rounds that have yet to play.</p>
         <div class="source-links"><a id="timeStory" href="notebook/077.html">Results for all 24 starts ↗</a>
           <a id="timeRead">Recorded sequences ↗</a></div>
@@ -94,12 +117,20 @@ function drawTime(force=false) {
   el('timePhase').disabled = follow;
   if (follow) el('timePhase').value = '1';
   const phase = el('timePhase').value === '0' ? 0 : 1;
-  const arms = view.split('-');
+  const marked = view === 'marked';
+  const arms = marked ? ['OA','OO'] : view.split('-');
   const names = {AA:'On throughout', AO:'Early only', OA:'Late only', OO:'Off throughout'};
   const labels = follow ? arms.map(k=>names[k]) : ['Exchanges on','Exchanges off'];
-  const rows = follow ? DATA.crossed[n].map(row=>arms.map(k=>[null,row[k]])) : DATA.occupancy[n];
-  el('timeStory').href = follow?'notebook/078.html':'notebook/077.html';
-  el('timeRead').href = (window.location && window.location.protocol === 'file:' ? '../' : GH+'/blob/main/')+'results/EXP-070'+(follow?'e':'d')+'/summary.json';
+  const series = marked ? DATA.marked[n] : DATA.crossed[n];
+  const rows = follow ? series.map(row=>arms.map(k=>[null,row[k]])) : DATA.occupancy[n];
+  el('timeChart').setAttribute?.('viewBox',marked?'0 0 510 412':'0 0 510 324');
+  el('timeChart').setAttribute?.('aria-label',(marked?'Sixteen':'Twelve')+' matched starts. Colored squares mark passing rounds.');
+  el('timeGuide').textContent = marked ?
+    'Stars show the pairs selected before the first exchange. Only these enter the counts. Gold dots identify copies that passed both checks at the start of round 66 after local updates. Gray with a dot means the copy no longer passes.' :
+    'Compare the number of colored squares on each side. The follow-up test combines both comparisons for each stage. Empty outlines mark rounds that have yet to play.';
+  el('timeStory').textContent = marked?'Results for all 32 starts ↗':'Results for all 24 starts ↗';
+  el('timeStory').href = marked?'notebook/079.html':follow?'notebook/078.html':'notebook/077.html';
+  el('timeRead').href = (window.location && window.location.protocol === 'file:' ? '../' : GH+'/blob/main/')+'results/EXP-070'+(marked?'f':follow?'e':'d')+'/summary.json';
   el('timeStep').value = String(t+66);
   el('timeRound').textContent = (66+t)+' / 75';
   el('timePlay').textContent = timing.play?'Pause':'Play';
@@ -112,32 +143,39 @@ function drawTime(force=false) {
     for (let r=0;r<10;r++) svg+='<text x="'+(50+22*r+240*a)+'" y="44" font-weight="'+
       (r===t?'bold':'normal')+'">'+(66+r)+'</text>';
   }
-  let wins=0, losses=0;
+  let wins=0, losses=0, total=0;
   const current = [0,0];
   rows.forEach((pair,j)=>{
     const y = 55+22*j;
-    svg+='<text x="21" y="'+(y+13)+'">'+((follow?20:8)+j)+'</text>';
+    const included = !marked || series[j].eligible;
+    total += Number(included);
+    svg+='<text x="21" y="'+(y+13)+'">'+((marked?32:follow?20:8)+j)+(marked && included?'*':'')+'</text>';
     const counts = [0,0];
     for (let a=0;a<2;a++) {
-      current[a] += pair[a][phase][t];
+      if (included) current[a] += pair[a][phase][t];
       pair[a][phase].forEach((value,r)=>{
         const fill = r>t?'none':value?(a?'#c83e2b':'#1b4d89'):'#d5ccc0';
         if (r<=t) counts[a]+=value;
         svg+='<rect x="'+(42+22*r+240*a)+'" y="'+y+'" width="16" height="16" fill="'+fill+
           '" stroke="'+(r===t?'#1c1a17':'#e4dbcb')+'"/>';
+        if (marked && a===0 && r<=t && series[j].trace[r]) {
+          svg+='<circle cx="'+(50+22*r)+'" cy="'+(y+8)+'" r="3.6" fill="#ecaf35" stroke="#67461b" stroke-width=".7"/>';
+        }
       });
     }
+    if (!included) return;
     wins += Number(counts[0]>counts[1]);
     losses += Number(counts[0]<counts[1]);
   });
   el('timeChart').innerHTML = svg+'</g>';
-  el('timeScore').textContent = 'Both checks hold in '+current[0]+' of 12 runs on the left and '+
-    current[1]+' of 12 on the right in this round.';
+  el('timeScore').textContent = 'Both checks hold in '+current[0]+' of '+total+' runs on the left and '+
+    current[1]+' of '+total+' on the right in this round.';
   el('timePairs').textContent = 'Through this round, the runs on the left lead in '+wins+' pairs, trail in '+
-    losses+' and tie in '+(12-wins-losses)+'.';
+    losses+' and tie in '+(total-wins-losses)+'.';
 }
 function chooseTime() {
   const view = document.getElementById('timeStudy');
+  if (window.location && window.location.hash === '#marked') view.value = 'marked';
   if (window.location && window.location.hash === '#crossed') view.value = 'AA-AO';
   if (window.location && window.location.hash === '#occupancy') view.value = 'first';
   drawTime(true);
