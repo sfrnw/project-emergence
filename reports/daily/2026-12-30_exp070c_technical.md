@@ -47,3 +47,17 @@ The [timing audit](../negative_results/adversarial_review_exp070c.md) found 9 wi
 The [independent verifier](../verification/check_070c.py) checked 27,000 graph and sign snapshots and 23,400 exchange decisions. It reconstructed the initial draws, signs, costs and connectivity, used log uniforms and integer ladder spacings, checked half-round walker histories, and independently inverted exact tails. Matching whole slot histories imply identical local outcomes. These checks covered 483 ALT–FIX, 243 ALT–OFF and 201 FIX–OFF snapshot comparisons. Local counters are bounded by graph edits and scheduled steps. [Seed-zero replays](../verification/replay_070c.py) in all six size and arm combinations reproduced the 13 saved arrays in each archive bit for bit. [Archive tests](../../tests/test_exp070c_archive.py) also compare every plotted frame with the raw states.
 
 The theoretical schedule limit and mathematical sign tests address different questions. Computational replay and information checks preserve matched histories. The systems diagnosis tracks repeated arrivals separately from repairs. Historical comparison keeps the two endpoint definitions distinct. The independent review and decision leave the stage score unchanged. No equilibrium, crystal, size 64 or physical inference follows.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

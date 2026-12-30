@@ -43,3 +43,17 @@ Every start contributes once per comparison. Ties are omitted from sign tails. I
 The [independent verifier](../verification/check_070e.py) checked 54,000 archived snapshots, 46,800 exchange offers and matching prefixes through the round-66 local updates. It found 64 distinct initial graphs and 36,000 distinct slot seeds across the three studies using one arm per start. The [unbranched replays](../verification/replay_070e.py) reproduced all 13 arrays on eight index-20 paths. Four more comparisons to the unchanged predecessor also matched for AA and OO. The [archive tests](../../tests/test_exp070e_archive.py) reconstruct each plotted status directly from packed edges, spins and walker labels.
 
 The [independent review](../negative_results/adversarial_review_exp070e.md) found a potential difference in the supply of qualifying states outside the target before the first late exchange. It also found that no qualifying observation had degree four everywhere. The system-level question is whether a pre-existing qualifying state can reach the target. Timing and identities matter for that question. The matched sign comparison does not certify mixing, geometry or larger sizes. SPACE stays at 3/4 and the ledger at 16/28.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

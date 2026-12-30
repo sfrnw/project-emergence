@@ -39,3 +39,17 @@ Only two full cold–warm–cold trips occurred across the 20 spin exchange runs
 The complete suite collected and passed 339 tests in 351.43 seconds on this checkout. We use this measured count for the dashboard. The previous banner reported 431 checks without a matching collection in this worktree. The registry contains 100 entries tagged REFUTED after this update. The first test run had 17 Windows file errors from long temporary Numba cache names. Moving the test cache to a short temporary directory fixed all of them. The 14 focused checks for the experiment, archive, papers, Lean and dashboard also passed.
 
 Run `python reports/verification/check_070.py` and `python -m pytest -q tests/test_exp070.py tests/test_exp070_archive.py tests/test_lean_proofs.py tests/test_theorem_pdfs.py` from the repository root. The [source review of gln](../verification/constantterm_gln.md) explains the additional check on named Lean statements.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

@@ -10,6 +10,15 @@ The [square surface census](../astra/A01/REPORT.md) counts shapes and weights th
 
 [Flatness criterion](../../mathematics/proofs/cn2_ricci_flat_surface_theorem.md) | [Width law](../../mathematics/proofs/flat_torus_shape_law.md) | [Entropy bound](../../mathematics/proofs/flat_sheets_need_growing_beta.md)
 
+## How often do pieces join, and how high is the climb?
+
+These studies are exact calculations and proofs. They describe counts and energies, and none of them earns a stage check.
+
+- [How the largest sheet shrinks](../astra/valence/giant/REPORT.md) as the network grows, and [what an extra-piece penalty must be](../astra/valence/penalty/REPORT.md) to keep it whole.
+- [The lowest pass](../astra/valence/flip/REPORT.md) for flipping one sign on any connected network, with [a legal route](../astra/valence/path/REPORT.md) that reaches it.
+- [The same climb with curvature costs](../astra/valence/grids/REPORT.md) on square tori. Every even side from eight onward gives the same height. Side six is lower because it wraps around too soon.
+- [One change elsewhere](../astra/valence/mobile/REPORT.md) did not lower that height in a limited search.
+
 Next, [follow an error on the resulting surfaces](../transport/).
 
 [All research topics](../) | [Interactive notebook](https://sfrnw.github.io/project-emergence/)

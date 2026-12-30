@@ -39,3 +39,17 @@ The [run records](../../results/EXP-070f/summary.json) give each first round and
 The [independent verifier](../verification/check_070f.py) checked 36,000 archived snapshots, 31,200 exchange offers, the identical prefixes and 16,220 common-history comparisons. Registration across four related experiments identified 96 distinct starting graphs and 54,000 distinct slot seeds taking one condition per start. [Unbranched replays](../verification/replay_070f.py) matched all 13 arrays on both index-32 arms at both sizes. Two further comparisons to the original disabled trajectory matched. [Archive checks](../../tests/test_exp070f_archive.py) cover corrupted labels and all replay marks.
 
 The physical model distinguishes movement of a walker from unchanged geometry. The statistical test uses starts as units. Computational and information checks validate the copied state and histories. The systems diagnosis tracks entry and subsequent qualification separately. Historical evidence is kept outside the fresh comparison. Independent review leaves SPACE at 3/4 and the ledger at 16/28. No flat-space, scaling or mixing claim follows.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

@@ -37,3 +37,17 @@ At p = 0 no arrival is possible. At p = 1 the ALT schedule undoes its own first 
 The [reverse verifier](../verification/check_070g.py) counts integer-weighted paths avoiding zero at each horizon. It separately tracks all labels under deterministic swaps. It reproduced 1,300 rational values, covering 13 starting positions across both sizes, two orders, five probabilities and ten horizons. [Archive tests](../../tests/test_exp070g_archive.py) guard against a changed intermediate value and compare every plotted entry. The probabilities have no sampling uncertainty. Values outside this grid remain untested.
 
 The systems question concerns the role of schedule alone. The mathematical control removes energies and local updates, retaining only an absorbing visit indicator. The computation and its reverse check are independent. The historical comparison preserves the different offer phases. Independent review leaves the overall ledger at 16/28. No flat-space, mixing or physical claim follows.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

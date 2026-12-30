@@ -38,3 +38,17 @@ At round 65, ALT already led 10 to 3. The [post hoc split](../negative_results/a
 The [independent audit](../verification/check_070d.py) reconstructed the sign and edge criteria from 27,000 packed states and checked all 23,400 offers. It independently reconstructed incoming slot identities, stage boundaries, streaks and paired tails. It checked 355 common-history snapshots, 40 distinct initial graphs and 22,500 distinct slot seeds across this study and its predecessor, taking one arm per start. [Four replays](../verification/replay_070d.py) at index eight matched all 13 arrays per trajectory bit for bit. [Archive checks](../../tests/test_exp070d_archive.py) cover corruption and plotted frames.
 
 The mathematical comparison uses starts as independent units. The physical interpretation is confined to this spin model. Computational and information checks preserve the histories. The systems diagnosis separates gains from persistence. The historical comparison preserves the prior endpoint criterion. The independent review and decision keep SPACE at 3/4 and the ledger at 16/28. No continuous-time persistence, equilibration or crystallization is inferred.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

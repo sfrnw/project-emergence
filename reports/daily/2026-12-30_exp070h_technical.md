@@ -38,3 +38,17 @@ The observed 4/32 has an individual 95% interval of 3.5% to 29.0%. The FIX predi
 The [checker](../verification/check_070h.py) imports no experiment code. It recomputed every energy, sign check, draw, exchange decision and walker history in the 64 archived paths, confirmed identical paths through the exchanges of round 66 and the local updates of round 67, and reproduced all statistics. The [replay](../verification/replay_070h.py) of index 48 matched all 13 arrays at both sizes under both orders without branching. ALT also matched the unmodified OA schedule of EXP-070e. All 128 starts across EXP-070c, d, e, f and h are distinct.
 
 The systems question is whether an ordering advantage survives acceptance that depends on state. The mathematical control states when an advantage should be large. The computation finds too few discordant pairs to detect a small one. A larger run of the same design is a poor use of effort, since a gap of roughly one percentage point, as the independent-offer model suggests, would require about 2,400 to 4,200 pairs for 80% power. No equivalence, geometry, mixing or larger-size claim follows. The ledger stays at 16/28.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

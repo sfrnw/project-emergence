@@ -28,3 +28,17 @@ The sampling unit is the paired seed. Each two-particle arm used ten seeds at 36
 The [verifier](../verification/check_062c.py) reproduced all 84 terminal states' diagnostics using independent transport LPs, 138 aggregate entries and two bit-exact seed replays. Maximum scalar-curvature discrepancy was 4.45 × 10⁻¹⁶ or less. Four separate movie replays at 36 vertices and seed 0 reproduced all 72 frame records and their terminal arrays. Distances are shortest paths in each graph. The drawing coordinates have no physical units.
 
 The registered metrics support curvature feedback in this finite model. They do not identify a force law, prove global equilibration, or establish which attractors dominate at other sizes. The [later archive analysis](../verification/062d_screen/README.md) tests a proposed change to the energy. Its evidence is conditional on selected terminal graphs and cannot alter the primary verdict.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

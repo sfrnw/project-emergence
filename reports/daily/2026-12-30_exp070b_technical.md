@@ -41,3 +41,17 @@ If every swap succeeds, the even-edge and odd-edge half sweeps are involutions. 
 [Independent reconstruction](../verification/check_070b.py) covered 18,000 graph and sign snapshots and 15,600 attempted exchanges. It rebuilt initial graphs, checked connectivity, reconstructed energy from edge signs and degree counts, validated random draws and labels, traced complete trips, inverted exact binomial tails and reproduced both decisions. At round resolution local proposal counts can be bounded. The [four original-kernel replays](../verification/replay_070b.py) for seed zero at each size in each condition separately matched all 13 arrays per trajectory bit for bit. [Archive tests](../../tests/test_exp070b_archive.py) include corruption checks and chart consistency.
 
 The theoretical and mathematical checks separated energy preference from actual transport. Computation and information checks tracked individual histories and used pairs as the observational units. The systems diagnosis distinguished supply from movement. Historical comparison preserved the previous protocol. Independent review and the final decision hold the score unchanged.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

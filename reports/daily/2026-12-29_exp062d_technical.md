@@ -29,3 +29,17 @@ The 48-site fixed network had mean distance 3.8292 against 3.5745 expected, just
 The [terminal verifier](../verification/check_062d.py) examined 120 terminal graphs. The [full replay check](../verification/062de_replay/REPORT.md) subsequently compared the two selected runs byte for byte, including spins, adjacency, occupancy and both curvature fields. The [independent review](../negative_results/adversarial_review_exp062d.md) recomputed the statistical criteria from seed rows. The [three-configuration comparison](../verification/q4_review.md) concerns finite energies on specified graphs. Its disconnected competitor is unreachable from a connected initial state under the component-preserving moves.
 
 Transport through the exchange ladder is a diagnostic. It does not establish equilibrium. Graph coordinates in the [viewer](../../docs/index.html#binding) come from terminal graph distances. No intermediate configurations are inferred. All claims concern these simulations.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

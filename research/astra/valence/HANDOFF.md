@@ -1,6 +1,6 @@
-# Astra local handoff
+# Valence and reversal studies · handoff
 
-Updated 30 December 2026. **16/28 is the reviewed count** at origin/main 931a39c. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Keep local theory commits when main moves. Central integration stays with the designated maintainer. No pushes or new weekly audit.
+Updated 30 December 2026. **16/28 is the reviewed count** at origin/main 931a39c. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
 
 ## 28 December · Width cycle completed
 
@@ -44,18 +44,18 @@ The [all-neighbor study](star/REPORT.md), protocol ba5b750 and reversal screen f
 
 ## 30 December · Larger even tori completed
 
-The [side-length study](grids/REPORT.md), protocol 6f36e2a, refutes persistence of 751/10. For every even side from eight onward the least full peak is 13559/180 and the wedge and spin peak is 72. The cheaper reversal at side six uses two equal paths halfway around the torus. Exact tables cover sides 6, 8, 10 and 12, a test covers 14, and a locality proof covers the rest. Six tests and skeptical review passed after one constant and one proof step were corrected. No stage credit. This cycle ran in thread thr_ykybugg6yr while the scheduled thread was out of quota.
+The [side-length study](grids/REPORT.md), protocol 6f36e2a, refutes persistence of 751/10. For every even side from eight onward the least full peak is 13559/180 and the wedge and spin peak is 72. The cheaper reversal at side six uses two equal paths halfway around the torus. Exact tables cover sides 6, 8, 10 and 12, a test covers 14, and a locality proof covers the rest. Six tests and skeptical review passed after one constant and one proof step were corrected. No stage credit.
 
 ## 30 December · One-move search with a mobile core
 
-The [search](mobile/REPORT.md), protocol 9934745, found no reversal below 13559/180 among 6,985 graphs one slide or exchange away from the best state at side eight. An independent enumeration exposed 112 missed exchanges in the first version, and the corrected full rerun gave the same optimum. **Skeptical review is still pending.** No stage credit. Thread thr_ykybugg6yr ran this cycle.
+The [search](mobile/REPORT.md), protocol 9934745, found no reversal below 13559/180 among 6,985 graphs one slide or exchange away from the best state at side eight. An independent enumeration exposed 112 missed exchanges in the first version, and the corrected full rerun gave the same optimum. Skeptical review recomputed all of them and accepted the result. No stage credit.
 
 ## Next bounded cycle
 
-First review the mobile search. Then choose between two directions. Either allow two coordinated changes near site 0, since the curvature term is concentrated there, or prove a positive lower bound on 10K + 2C for any state in the equality case of the [single-flip bound](flip/PROOF.md). A bound of that kind would settle the open range from 72 to 13559/180 for every graph. A state with zero curvature and congestion cost would refute it, so look first at which edges at a vertex of degree two must be curved.
+Choose between two directions. Either allow two coordinated changes near site 0, since the curvature term is concentrated there, or prove a positive lower bound on 10K + 2C for any state in the equality case of the [single-flip bound](flip/PROOF.md). A bound of that kind would settle the open range from 72 to 13559/180 for every graph. A state with zero curvature and congestion cost would refute it, so look first at which edges at a vertex of degree two must be curved.
 
 Separate idea from the user-supplied wave video, for later consideration only. Test whether a specified microscopic pairing law actually induces the signed four-port scattering response. Compare the mean perturbation to disjoint-pair and Grover scattering controls before testing any two-source pattern. The clip alone does not specify a reproducible microscopic scheduler. No new experiment was run for this idea.
 
 ## Recurring workflow
 
-Use this thread and one bounded cycle per scheduled pass. No new automations. The owner authorizes use of the full available quota. Save partial results for resumption after interruption. Preserve the existing work of other threads, especially EXP-019. Stay inside this local subtree for new statements, tests, outputs, reviewer notes and handoffs. Read older work and competing branches before selecting a question. Keep labelled equilibrium, annealing trajectories and first hitting times separate. Freeze the statement before proof or implementation, independently check every reported result, and seek skeptical review. No credit from passing a new post hoc diagnostic. Append outcomes and replace the next action when it is complete. Pause if cancelled or all reviewed evidence checks are complete.
+Run one bounded cycle at a time. Save partial results for resumption after interruption. Preserve the existing work of other threads, especially EXP-019. Stay inside this local subtree for new statements, tests, outputs, reviewer notes and handoffs. Read older work and competing branches before selecting a question. Keep labelled equilibrium, annealing trajectories and first hitting times separate. Freeze the statement before proof or implementation, independently check every reported result, and seek skeptical review. No credit from passing a new post hoc diagnostic. Append outcomes and replace the next action when it is complete. Pause if cancelled or all reviewed evidence checks are complete.
