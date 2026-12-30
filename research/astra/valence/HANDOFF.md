@@ -42,9 +42,13 @@ The [fixed torus calculation](torus/REPORT.md), protocol 345a3ad, archive 933b1d
 
 The [all-neighbor study](star/REPORT.md), protocol ba5b750 and reversal screen f49f957, refutes invariance of the full peak. Four cheaper reversals exist. All 56 starts have verified legal paths attaining 751/10, down by 41/180. The wedge and spin peak remains 72. This is exhaustive at a single site on the fixed 36-vertex torus core. Five tests and skeptical review passed. Lean checks the count inequality and comparison only. No stage credit. The separate exchange work at e6ea695 studies marked trajectories.
 
+## 30 December · Larger even tori completed
+
+The [side-length study](grids/REPORT.md), protocol 6f36e2a, refutes persistence of 751/10. For every even side from eight onward the least full peak is 13559/180 and the wedge and spin peak is 72. The cheaper reversal at side six uses two equal paths halfway around the torus. Exact tables cover sides 6, 8, 10 and 12, a test covers 14, and a locality proof covers the rest. Six tests and skeptical review passed after one constant and one proof step were corrected. No stage credit. This cycle ran in thread thr_ykybugg6yr while the scheduled thread was out of quota.
+
 ## Next bounded cycle
 
-**Does the single-site optimum persist on other even square tori?** Check current branches first. Preselect a small size series and retain the same local prescription for the starts, with all possible neighbors of the marked vertex. Use the same exact sign-change screen and require certified legal paths. Separate a possible finite periodic effect at side six from any stable local pattern. No new trajectory run or asymptotic claim from a finite series.
+**Does the peak survive when a second site may move?** Everything so far fixes the rest of the torus. Check current branches first. Allow one grid neighbor of the marked site to change its links or sign as well, on a fixed side of eight or more. Freeze whether spin changes at the second site are allowed. Look first for a two-site route below 72 in wedge and spin energy, since such a route would refute the single-site height as a barrier. Use the endpoint counting argument before any search. No claim about rates.
 
 Separate idea from the user-supplied wave video, for later consideration only. Test whether a specified microscopic pairing law actually induces the signed four-port scattering response. Compare the mean perturbation to disjoint-pair and Grover scattering controls before testing any two-source pattern. The clip alone does not specify a reproducible microscopic scheduler. No new experiment was run for this idea.
 
