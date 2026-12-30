@@ -36,6 +36,9 @@ The look comes from 1970s popular science magazines: flat inks, one large geomet
 
 - **Every figure moves and answers.** Networks turn, play, pause, scrub and switch between Tiles and Drawing. Bars grow, round-by-round tables play. `reports/notebook/figures.js` is the only network engine. Do not add a second one.
 - **Draw the data, never a film of it.** `src/emergence/film_data.py` turns an archived run into `docs/notebook/data/<name>.js`. A new study registers its panels there with plain titles. Positions may glide between snapshots for display. Links, signs and marks change only at a recorded moment, and the caption says what positions mean.
+- **Clear before beautiful.** A tangle stays transparent, with dots and links in view. Tiles turn solid only as the links close into a sheet. Networks that carry particles always stay see-through, and particles and paths are drawn on top.
+- **Smooth on a phone.** The graphics card does the turning, blending and lighting. A picture may cost the main thread about 10 ms on a processor slowed four times. Upload a snapshot once and prepare the next ones in idle time. Never rebuild geometry or page text for every picture.
+- **Layouts** come from `python -m emergence.film_layouts <name>`, which uses the recorded links alone. Run it for each new film.
 - **GIFs only where scripts cannot run**, such as the GitHub README. Film them from the same engine with `assets/film_figures.py`. Older GIFs stay in `assets/` as linked records.
 - **Give every Notebook entry a figure** through `src/emergence/notebook_figures.py`. Hand-typed values belong in `reports/notebook/charts.json` and need an independent check. `tests/test_notebook.py` compares published figure data with the archives.
 - Respect `prefers-reduced-motion`, keep text readable without scripts, and check a phone width of 390 px.

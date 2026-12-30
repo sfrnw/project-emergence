@@ -4,6 +4,7 @@ import json
 import re
 
 from emergence import build_notebook as notebook
+from emergence import film_data
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/notebook"
@@ -83,6 +84,11 @@ def test_interactive_films_repeat_the_archived_networks():
         assert len(shown["l"]) == 3*len(saved["edges"])
     raw = archived("EXP-022", "causal_wave_3d_data.json")["graphs"]["surface_80"]["frames"]
     assert [f["h"] for f in published("exp022-3d-causal-wave")["panels"][0]["f"]] == [f["damaged"] for f in raw]
+    # Layouts are for display only, but each one must belong to its network.
+    for name in film_data.networks():
+        for panel in published(name)["panels"] if (OUT/"data"/f"{name}.js").exists() else []:
+            first = panel["f"][0]
+            assert len(first["x"]) == 3*panel["n"] and max(first["l"][0::3] + first["l"][1::3]) < panel["n"]
     dense = published("exp060-all-to-all-self-wiring")["panels"][0]["f"][0]
     assert "300 drawn" in dense["s"] and len(dense["l"]) == 900
 

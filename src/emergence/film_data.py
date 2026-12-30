@@ -1,7 +1,7 @@
 """Recorded snapshots for the interactive figures. Every frame comes from an archived run.
 
-Positions are for drawing only. Each frame is centered, scaled to a unit ball and turned to
-match the frame before it, so that a reader can follow the dots. No measurement uses them.
+Positions are for drawing only and no measurement uses them. They come from film_layouts.py,
+which places the dots from the recorded links alone.
 """
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
+LAYOUTS = ROOT/"reports/notebook/layouts"
 SAMPLE = 300  # Dense wirings are drawn with this many evenly spaced links.
 
 OFF = "Signs switched off"
@@ -183,8 +184,29 @@ def bits(cells, side):
     return base64.b64encode(np.packbits(a).tobytes()).decode()
 
 
-def film(stem):
+def networks():
+    return [*NETS, "closing-torus", "exp019-sphere-vs-sheet", "exp022-3d-causal-wave", "exp047-single-rule-causal-wave",
+            "exp058-unified-reality-wave", "a04-split", "a05-recovery"]
+
+
+def film(stem, raw=False):
     """Return panels, one label per frame and the archived source."""
+    if stem == "cover":
+        full = film("exp052-macro-fusion-vs-two-tori")
+        return dict(full, panels=full["panels"][:1])
+    data = record(stem)
+    if raw or stem not in networks():
+        return data
+    saved = json.loads((LAYOUTS/f"{stem}.json").read_text(encoding="utf-8"))
+    for panel, rows in zip(data["panels"], saved, strict=True):
+        for f, x in zip([f for f in panel["f"] if "l" in f], rows, strict=True):
+            if len(x) != 3*panel["n"]:
+                raise ValueError(f"Run film_layouts for {stem}")
+            f["x"] = x
+    return data
+
+
+def record(stem):
     if stem in NETS:
         folder, name, arms = NETS[stem]
         data = load(folder, name)
@@ -237,9 +259,6 @@ def film(stem):
             items = [dict(m=[f["u"], f["v"]], s=f"pair {f['dist']} step{'s' if f['dist'] != 1 else ''} apart") for f in g["sol_frames"]]
             panels.append(still_panel(title, g["positions"], g["edges"], items))
         return dict(panels=panels, labels=[f"step {f['t']}" for f in g["sol_frames"]], source="results/EXP-058/wave_movie_data.json")
-    if stem == "cover":
-        full = film("exp052-macro-fusion-vs-two-tori")
-        return dict(full, panels=full["panels"][:1])
     if stem in ("a04-split", "a05-recovery"):
         folder = "A04" if stem == "a04-split" else "A05"
         page = (ROOT/"research/astra"/folder/"replay.html").read_text(encoding="utf-8")

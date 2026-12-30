@@ -16,7 +16,7 @@ page = f"""<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="not
 <style>body{{background:#FBF9F3;margin:0;width:560px;padding:12px}} .film-read,.film-bar{{display:none}} #when{{text-align:center;font:600 15px 'IBM Plex Sans','Segoe UI';margin-top:4px}}</style>
 <div class="film {'cover-film' if cover else ''}" data-film="{name}" data-src="data/{name}.js" {'data-ground="1" data-pitch="0.8"' if cover else ''}></div><div id="when"></div>
 <script src="figures.js"></script><script>openFilms()</script>"""
-host = ROOT/"docs/notebook/_film.html"
+host = ROOT/f"docs/notebook/_film_{name}.html"
 try:
     host.write_text(page, encoding="utf-8")
     with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
@@ -34,7 +34,7 @@ try:
             tab.locator("body").screenshot(path=f"{tmp}/{i:03}.png")
         chrome.close()
         subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-framerate", "11", "-i", f"{tmp}/%03d.png", "-vf",
-                        "split[a][b];[a]palettegen=stats_mode=full:max_colors=96[p];[b][p]paletteuse=dither=none:diff_mode=rectangle", str(target)], check=True)
+                        "split[a][b];[a]palettegen=stats_mode=full:max_colors=200[p];[b][p]paletteuse=dither=none:diff_mode=rectangle", str(target)], check=True)
 finally:
     host.unlink(missing_ok=True)
 print(target, f"{target.stat().st_size/1e6:.1f} MB")
