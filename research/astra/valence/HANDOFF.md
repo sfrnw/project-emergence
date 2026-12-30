@@ -1,6 +1,6 @@
 # Astra local handoff
 
-Updated 29 December 2026. **15/28 is the reviewed count** at origin/main 7d4a951. EXP-066b raised LOCALITY to 3/4. EXP-070 at 6951b8a held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Keep local theory commits when main moves. Central integration stays with the designated maintainer. No pushes or new weekly audit.
+Updated 30 December 2026. **15/28 is the reviewed count** at origin/main 17f5812. EXP-066b raised LOCALITY to 3/4. EXP-070 held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Keep local theory commits when main moves. Central integration stays with the designated maintainer. No pushes or new weekly audit.
 
 ## 28 December · Width cycle completed
 
@@ -30,9 +30,13 @@ The [sector calculation](sectors/REPORT.md), protocol 8b99f11, refutes a unit-pr
 
 The [minimum endpoint calculation](flip/REPORT.md), protocol 3319095, on branch astra/valence-flip from 0e9e166 gives a sharp common-graph level of 18 for all even N from eight, with exceptions 23 and 21 at N=4,6. The flip itself costs zero at the optimum. The vertex has one neighbor of each sign and there is no other frustration. At unit wedge cost and coupling magnitude seven this uses zero geometric terms. The lower bound survives nonnegative geometry relative to the original floor. Five tests, five independent mixed-integer solves, a local Lean check of the integer inequalities and skeptical review passed. Two draft leaf entries and initial Lean compilation issues were corrected. The full graph proof remains on paper. Keep this isolated branch and the earlier local main commits. No stage credit. The latest inspected exchange branch at 76d9a2a retains 15/28.
 
+## 30 December · Legal path completed
+
+The [local path calculation](path/REPORT.md), protocol b818cb0 and proof 2d69731, attains the endpoint bound with seven L2/L3 toggles and a single spin reversal from some M=+2 minimum to some balanced minimum at every even N from eight onward. The peak is 18, a rise of 14. Eight steps are shortest only in the restricted class. The endpoint sets are empty at four and six. Independent search with a fixed core matched the peak at 8, 10 and 18. Five tests and skeptical review passed. A Lean induction syntax issue was repaired. Lean covers trace arithmetic under explicit assumptions. No time, generic accessibility or geometric conclusion. Keep branch astra/valence-flip isolated. No stage credit.
+
 ## Next bounded cycle
 
-**Is the lower bound of 18 reachable along a legal local path?** Check competing branches and the precise L2, L3, LS and spin moves in Theorem 20 first. Freeze a minimum over paths from some connected M=+2 minimum of excess four to some balanced connected minimum of excess zero at the same parameters as the endpoint study. Try constructing a path for every sufficiently large even size and independently verify every proposal has nonzero probability in both directions. Report small exceptions and distinguish existence from typical escape time or accessibility from every minimizer. No simulation sweep or inference at positive curvature coupling.
+**What does a single-site route cost at a flat endpoint with geometric terms restored?** Check competing branches first. Consider one fixed balanced 6 by 6 square torus and one designated site at N=36. Read the actual curvature and congestion definitions and cold coefficients from EXP-070. Freeze a bounded family of site-incident edges and the signed spin endpoints before computing. Compare the minimum peak with and without geometry over the same legal L2/L3 paths. Independently validate the transport costs and support. Keep the start defined by its wedge and spin excess unless full sector minimality is separately proven. A restricted family gives an upper bound on the best route, with no inference about mixing or actual trajectories. No rerun of tempering or blanket classification.
 
 ## Recurring workflow
 
