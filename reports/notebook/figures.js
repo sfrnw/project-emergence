@@ -89,6 +89,14 @@ const Net = (() => {
   const loaded = new Set();
   function open() {
     if (gl || failed) return gl;
+    try { return createGL(); }
+    catch (error) {
+      console.warn('Using canvas drawing for the recorded network.', error);
+      failed = true; gl = null; kit = {};
+      return null;
+    }
+  }
+  function createGL() {
     screen = document.createElement('canvas');
     gl = screen.getContext && screen.getContext('webgl', {antialias: true, alpha: true, premultipliedAlpha: true});
     if (!gl) { failed = true; return null; }
@@ -102,6 +110,7 @@ const Net = (() => {
         gl.attachShader(p, s);
       }
       gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(name + ': ' + gl.getProgramInfoLog(p));
       const u = {};
       for (const q of ['turn', 'fit', 't', 'solid', 'px', 'tiles', 'size', 'paper', 'mode', 'pick']) u[q] = gl.getUniformLocation(p, q);
       kit[name] = {p, u, at: shape[name].map(([q, n]) => [gl.getAttribLocation(p, q), n]), step: 4*shape[name].reduce((v, q) => v + q[1], 0)};
@@ -186,6 +195,45 @@ const Net = (() => {
     const c = Math.cos(yaw), s = Math.sin(yaw), a = Math.cos(pitch), b = Math.sin(pitch);
     return [[c, -s, 0], [s*b, c*b, a], [s*a, c*a, -b]];
   }
+  // A browser may disable WebGL or reject the shaders. Use the same positions and
+  // recorded signs in a simpler projection. Never substitute a different run.
+  function canvasFrame(c, W, H, s, o) {
+    const points = where(W, H, s, o), {now, kind, n} = s;
+    const hot = new Set(now.h || []), own = new Set(now.m || []);
+    const color = i => hot.has(i) ? Ink.yellow[1] : !now.g ? Ink.teal[1] :
+      kind === 'piece' ? [Ink.red[1], Ink.blue[1], Ink.yellow[1], Ink.teal[1]][now.g[i]] :
+      now.g[i] ? Ink.blue[1] : Ink.red[1];
+    const px = Math.max(.7, Math.min(W, H)/360);
+    c.save();
+    if (o.view !== 'drawing') {
+      const tiles = study(n, now.l);
+      c.globalAlpha = .14 + .5*tiles.closed;
+      for (const q of tiles.q) {
+        const center = [0, 1].map(k => q.reduce((a, i) => a + points[i][k], 0)/4);
+        const mid = q.map((i, j) => points[i].map((v, k) => (v + points[q[(j+1)%4]][k])/2));
+        for (let j = 0; j < 4; j++) {
+          c.fillStyle = color(q[j]); c.beginPath(); c.moveTo(...points[q[j]]);
+          c.lineTo(...mid[j]); c.lineTo(...center); c.lineTo(...mid[(j+3)%4]); c.fill();
+        }
+      }
+    }
+    for (const kept of [false, true]) {
+      c.beginPath();
+      for (let j = 0; j < now.l.length; j += 3) {
+        if ((now.l[j+2] === 2) !== kept) continue;
+        c.moveTo(...points[now.l[j]]); c.lineTo(...points[now.l[j+1]]);
+      }
+      c.lineWidth = (kept ? 3 : 1)*px; c.globalAlpha = kept ? 1 : .55;
+      c.strokeStyle = kept ? Ink.yellow[1] : Ink.ink; c.stroke();
+    }
+    c.globalAlpha = 1; c.lineWidth = px; c.strokeStyle = Ink.ink;
+    for (const i of [...points.keys()].filter(i => !own.has(i)).concat([...own])) {
+      const radius = own.has(i) ? 7 : i === o.pick || hot.has(i) ? 5 : 3.5;
+      c.fillStyle = own.has(i) ? Ink.ink : color(i);
+      c.beginPath(); c.arc(...points[i], radius*px, 0, Math.PI*2); c.fill(); c.stroke();
+    }
+    c.restore();
+  }
   function draw(c, W, H, s, o) {
     const R = Math.min(W, H)*(o.scale || .46), level = o.level || .5, t = o.t || 0;
     c.clearRect(0, 0, W, H);
@@ -194,7 +242,7 @@ const Net = (() => {
       c.fillStyle = Ink.teal[1]; c.fillRect(0, H*.67, W, H);
       c.fillStyle = Ink.teal[0]; c.beginPath(); c.ellipse(W/2, H*.79, R*.92, R*.2, 0, 0, 7); c.fill();
     }
-    if (!open()) return;
+    if (!open()) return canvasFrame(c, W, H, s, o);
     if (!s.gpu) upload(s);
     s.used = ++age;
     if (screen.width < W || screen.height < H) { screen.width = Math.max(screen.width, W); screen.height = Math.max(screen.height, H); }
@@ -309,7 +357,7 @@ class Film {
       this.paint();
     };
     c.onpointerup = c.onpointercancel = () => { p.drag = null; };
-    c.onpointerleave = () => { p.pick = null; this.read.textContent = this.hint; };
+    c.onpointerleave = () => { p.pick = null; this.read.textContent = this.hint; if (!this.play) this.paint(); };
     c.onkeydown = e => {
       const step = {ArrowLeft: [-.15, 0], ArrowRight: [.15, 0], ArrowUp: [0, -.12], ArrowDown: [0, .12]}[e.key];
       if (!step) return;
@@ -385,27 +433,28 @@ class Film {
     c.drawImage(p.cells[i], 0, 0, W, W);
     c.strokeStyle = Ink.ink; c.lineWidth = 2; c.strokeRect(1, 1, W-2, W-2);
   }
-  // Prepare every moment in idle time, nearest first, so that no picture has to wait for its data.
+  // Bound idle uploads. Loading an entire long film can evict its own next frame.
   prepare() {
-    if (this.busy) return;
+    const current = Math.floor(this.at + 1e-6);
+    if (this.busy || this.prepared === current || !this.play) return;
     this.busy = true;
     const wait = window.requestIdleCallback || (f => setTimeout(() => f({timeRemaining: () => 6}), 60));
     const step = spare => {
-      if (!this.shown) { this.busy = false; return; }
+      if (!this.shown || !this.play) { this.busy = false; return; }
       const k = Math.floor(this.at + 1e-6), last = this.data.labels.length;
       do {
         let next = null;
-        for (let d = 0; d < last && !next; d++) next = this.panels.map(p => p.scenes && this.scene(p, (k + d)%last)).find(q => q && !q.gpu);
-        if (!next) { this.busy = false; return; }
+        for (let d = 0; d < Math.min(4, last) && !next; d++) next = this.panels.map(p => p.scenes && this.scene(p, (k + d)%last)).find(q => q && !q.gpu);
+        if (!next) { this.prepared = k; this.busy = false; return; }
         Net.ready(next);
-        if (!next.gpu) { this.busy = false; return; }
+        if (!next.gpu) { this.prepared = k; this.busy = false; return; }
       } while (spare.timeRemaining() > 9);
       wait(step);
     };
     wait(step);
   }
   tick(dt) {
-    if (!this.shown || Calm && !this.play) return;
+    if (!this.shown || !this.play) return;
     const busy = this.panels.some(p => p.drag);
     if (this.play && !busy) {
       const last = this.data.labels.length - 1;

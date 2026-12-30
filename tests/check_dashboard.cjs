@@ -29,6 +29,17 @@ vm.runInContext(script, context);
   for (let x=0;x<4;x++) for (let y=0;y<4;y++) l.push(id(x,y), id(x+1,y), 1, id(x,y), id(x,y+1), 1);
   assert.equal(net.find(16, l).length, 24, "A closed 4 by 4 grid has 16 faces and 8 loops of length four");
   assert.equal(net.find(3, [0,1,1, 1,2,1, 0,2,1]).length, 0);
+  // No WebGL in this test document. A disabled graphics context must still show every dot.
+  const positions = Array.from({length: 16}, (_, i) => [(i%4-1.5)/4, (Math.floor(i/4)-1.5)/4, 0]);
+  const frame = net.scene({p: positions, l, m: [0]}, null, "none");
+  const dots = [];
+  const pen = new Proxy({arc(x, y) { dots.push([x, y]); }}, {
+    get(target, key) { return target[key] || (() => {}); }
+  });
+  const pose = {yaw: .6, pitch: .4, view: "tiles"};
+  net.draw(pen, 500, 400, frame, pose);
+  assert.equal(dots.length, 16);
+  assert.equal(JSON.stringify(dots.at(-1)), JSON.stringify(net.where(500, 400, frame, pose)[0]));
 }
 const table = document.getElementById("curves");
 assert.ok(table.innerHTML.includes("33.2%"));
