@@ -1,7 +1,7 @@
 """Audit all boundaries with the independent EXP-070h checker. No runner imports."""
 from collections import Counter
 import json
-from math import comb, fsum
+from math import fsum
 from pathlib import Path
 import numpy as np
 from scipy.stats import binom
@@ -19,7 +19,7 @@ check = audit.check
 
 
 def power(d, q):
-    # Independent conditional calculation via hypergeometric splitting of pooled wins.
+    # Independent conditional calculation via hypergeometric splitting of pooled discordances.
     from scipy.stats import hypergeom
     gates = []
     for k in range(193):
@@ -52,6 +52,9 @@ def main():
                     data = dict(f)
                 for key in ("A0","S0","seeds","uniforms"):
                     check(audit.same(starts.setdefault(key, data[key]), data[key]), n,j,arm,key)
+                for key in ("graphs", "spins", "M", "W", "F", "accepted", "proposals"):
+                    fixed = data[key][:66, [0, *range(5, len(RESIZED[n]))]]
+                    check(audit.same(starts.setdefault(key, fixed), fixed), "untouched slots", n,j,key)
                 original = audit.base.LADDERS[n]
                 try:
                     if arm == "NEW":
