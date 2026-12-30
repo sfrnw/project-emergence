@@ -17,7 +17,7 @@ SOURCES = ROOT / "reports/notebook"
 OUT = ROOT / "docs/notebook"
 GH = "https://github.com/sfrnw/project-emergence/blob/main/"
 EXPERIMENTS = """020+020b+020c 022b 024 026 028 030 032 034 036 038
-040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072""".split()
+040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073""".split()
 
 
 def sources(n):
@@ -55,6 +55,9 @@ def sources(n):
         add("Pre-run clarification", "experiments/EXP-071/ADDENDUM.md")
         add("Independent replay", "reports/verification/check_071.py")
         add("All draws and exclusions", "results/EXP-071/summary.json")
+    if n == 85:
+        add("Separate check", "reports/verification/check_073.py")
+        add("Every estimate", "results/EXP-073/summary.json")
     if n == 84:
         add("Separate simulation", "reports/verification/check_072.py")
         add("Every estimate", "results/EXP-072/summary.json")

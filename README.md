@@ -2,6 +2,8 @@
 
 **Aleksandr Safronov** · *in collaboration with AI* · [Read the notebook in order](https://sfrnw.github.io/project-emergence/notebook/)
 
+[Is a self-grown network still a sheet at 144 dots?](https://sfrnw.github.io/project-emergence/notebook/085.html) · Order spreads as on a sheet, but trips are too short. [Why shortcuts are suspected](reports/negative_results/adversarial_review_exp073.md)
+
 [Do three rules turn at the same place?](https://sfrnw.github.io/project-emergence/notebook/084.html) · On networks that grew by themselves they turned within 3 percent of the value for a square grid. [What the sizes cannot show](reports/negative_results/adversarial_review_exp072.md)
 
 [How much comes back after one mistake?](https://sfrnw.github.io/project-emergence/notebook/083.html) · A reversible gas restored about half the contrast on average after one bit changed. [Why some trials fell below half](reports/negative_results/adversarial_review_exp071.md)
@@ -25,7 +27,7 @@
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 13 Academic Papers</b></a> ·
   <a href="mathematics/lean/"><b>⚡ 80 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 91 AI Skeptic Audits</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 92 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
@@ -129,7 +131,7 @@ Follow the project in eight self-contained plates: distance from bits (Plate 1),
 | **LOCALITY**<br><sub>Self-wiring space</sub> | **3/4** | EXP-066b (3/3 PASS, 22/22 checks, Role 6 promoted 2/4 -> 3/4) self-wired 2D sheets from dense all-to-all weights: continuous Phase 1 beat bip-shuf 8W/0L MILP (p=0.0039) & local Phase 2 retained 56.8%/52.8% edges (16/16 W0 memory) with 48/48 opt=True MILP wins (8W/0L bip, 7W/0L gen). | [EXP-066b (LOCALITY 3/4)](reports/daily/2026-12-29_exp066b_technical.md) · [Role 6 promotion audit](reports/negative_results/adversarial_review_exp066b.md) |
 | **TIME**<br><sub>Arrow of time</sub> | **3/4** | The gas rewound exactly on 40 eligible graphs. After one error the mean return was 50 to 53 percent. The inverse law also mixed from the special start. | [Time on grown surfaces](reports/daily/2026-12-30_exp071_summary.md) · [Replay and limits](reports/negative_results/adversarial_review_exp071.md) |
 | **OBJECTS**<br><sub>Lasting particles</sub> | **2/4** | Two independent detectors agreed on all 900 collision tests: Critters kept a glider pair in 5/9 classes, Conway's Life in 0/71. | [EXP-007l report](reports/daily/2026-12-24_session23_technical.md) · [Role 6 replay](reports/negative_results/adversarial_review_session23.md) |
-| **SCALE**<br><sub>Universal laws</sub> | **2/4** | On 84 self-grown networks three rules had their turning point within 3 percent of the square-grid value. Shuffled networks turned 13 to 21 percent below it. | [Three rules on grown networks](reports/daily/2026-12-30_exp072_summary.md) · [Independent review](reports/negative_results/adversarial_review_exp072.md) |
+| **SCALE**<br><sub>Universal laws</sub> | **2/4** | On 72 self-grown networks order grew with size almost as on a flat grid, up to 144 dots. Distances grew nearly as slowly as in a solid. | [A sheet with shortcuts](reports/daily/2026-12-30_exp073_summary.md) · [Review of the larger networks](reports/negative_results/adversarial_review_exp073.md) |
 | **REALITY**<br><sub>One unified rule</sub> | **1/4** | The two particles stayed closer in all 18 comparisons against a site-only rule of equal weight. The weaker control remained competitive. | [Follow-up comparison](reports/daily/2026-12-29_exp062e_summary.md) · [Decision and limits](reports/negative_results/adversarial_review_exp062e.md) |
 <!-- evidence:end -->
 
@@ -154,7 +156,7 @@ Every credited score is governed by our independent cross-model audits ([Week 1 
 - [`mathematics/papers/`](mathematics/papers/) — 13 publication-grade AMS/arXiv-style academic papers (strict mathematical prose, zero internal lab jargon) + the collected monograph [`project_emergence_theorems.pdf`](mathematics/papers/project_emergence_theorems.pdf) covering all 80 Lean 4.37.1 proofs (rebuilt via `python mathematics/papers/build_proof_pdfs.py`).
 - [`mathematics/proofs/`](mathematics/proofs/) — 26 certified lemmas, propositions, and no-go theorems (`[DERIVED]`).
 - [`mathematics/lean/`](mathematics/lean/) — 80 pure Lean 4.37.1 kernel-verified core proofs across 15 modules (zero `sorry`, zero custom axioms).
-- [`reports/negative_results/`](reports/negative_results/) — 91 adversarial Role 6 reviews & rival-model referee audits.
+- [`reports/negative_results/`](reports/negative_results/) — 92 adversarial Role 6 reviews & rival-model referee audits.
 - [`reports/daily/`](reports/daily/) — Session-by-session technical reports and plain summaries.
 - [`reports/verification/`](reports/verification/) — Independent kernel replays and numerical corrections (post-hoc repairs never overwrite primary `results/`).
 - [Research by topic](research/) covers geometry, transport, time, measurements, proofs and controls.

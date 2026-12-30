@@ -1,6 +1,8 @@
-# Project Emergence after testing three spin rules on grown networks
+# Project Emergence after testing larger grown networks
 
-30 December 2026 · 114 suites · 26 certified theorems · 80 Lean statements · 91 reviews · [Latest figure](docs/notebook/084.html)
+30 December 2026 · 115 suites · 26 certified theorems · 80 Lean statements · 92 reviews · [Latest figure](docs/notebook/085.html)
+
+[EXP-073](reports/daily/2026-12-30_exp073_summary.md) passed its gates between 64 and 144 vertices, and SCALE stays at 2/4. The growth exponents of order lie close to a flat grid, while the mean distance grows nearly as slowly as in a solid. The [independent review](reports/negative_results/adversarial_review_exp073.md) shows that a flat grid with a fixed density of shortcuts behaves alike, and that poorly cooled networks of 256 vertices drift away from the sheet.
 
 [EXP-072](reports/daily/2026-12-30_exp072_summary.md) leaves SCALE at 2/4 and the total at 17/28. Three spin rules crossed within 3 percent of their square-lattice couplings on all 84 self-grown networks, while degree-matched shuffles crossed lower. The [independent review](reports/negative_results/adversarial_review_exp072.md) shows that the exponent cannot separate two from three dimensions at 36 to 64 vertices.
 

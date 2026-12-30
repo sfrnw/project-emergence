@@ -108,6 +108,7 @@ article summary {font:500 1rem var(--sans);cursor:pointer;color:var(--blue)}
 .lines .alt {fill:var(--pink)}
 .lines .alt polyline {stroke:var(--pink)}
 .lines g text {font-weight:600}
+.rule-name {margin:18px 0 6px;font:600 1rem/1.3 var(--sans)}
 .lines .known {stroke:var(--ink-soft);stroke-dasharray:3 4;fill:none}
 .lines circle.zero {fill:#F3C63F;stroke:var(--ink-soft);stroke-width:1.5}
 .walks .lines text {fill:var(--muted);font-weight:400;font-size:10px}

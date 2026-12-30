@@ -248,6 +248,29 @@ def one_law(gh):
     return spins + law
 
 
+def growth(gh):
+    """The recorded growth of one large network and the growth exponent against flat and solid references."""
+    import numpy as np
+    report = json.loads((ROOT/"results/EXP-073/summary.json").read_text(encoding="utf-8"))
+    solid = np.array(report["rivals"], float)[..., 1]
+    film_box = figure("Watch 144 dots wire themselves", '<div class="film" data-film="exp073-growth" data-src="data/exp073-growth.js"></div>',
+                      "One recorded run. Red and blue are the two signs that steer the growth. Tiles appear where four dots close a square. "
+                      "Positions help display the links.", gh+"reports/verification/growth_073.json", "Recorded run")
+    parts = []
+    for r, name in enumerate(("Two-state magnet", "Noisy majority", "Three-state magnet")):
+        rows = [("Flat grid", f"{report['flat'][0][r][1]:.2f}"), ("Grown network", f"{report['estimate'][r][1]:.2f}", "accent"),
+                ("Solid crystal, highest of 12", f"{np.nanmax(solid[..., r]):.2f}"),
+                ("Shuffled links", f"{report['twin'][r][1]:.2f}")]
+        parts.append(f'<h4 class="rule-name">{name}</h4>' + "".join(bar(1, *q) for q in rows))
+    d = json.loads((ROOT/"reports/verification/distances_073.json").read_text(encoding="utf-8"))
+    parts.append('<h4 class="rule-name">Average distance between dots</h4>' + "".join(
+        bar(1, name, f"{d[key]:.2f}", style) for name, key, style in (("Flat grid", "flat", ""), ("Grown network", "grown", "accent"),
+                                                                    ("Solid crystal, same sizes", "solid", ""), ("Shuffled links", "shuffled", ""))))
+    return film_box + figure("Order grows as on a sheet, distance does not", "".join(parts),
+                             "The numbers are growth exponents between 64 and 144 dots. For the magnets a higher number means that order spreads faster with size. "
+                             "In the last group a lower number means more shortcuts.", gh+"results/EXP-073/summary.json", "Every estimate")
+
+
 def arrival(url):
     """Exact chance of a first visit from slot 5 of seven, by round."""
     grid = passage_panel(ROOT)
@@ -336,6 +359,8 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
+    if n == 85:
+        return growth(gh)
     if n == 84:
         return one_law(gh)
     if n == 83:

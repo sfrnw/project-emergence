@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-30T22:01:33.487942+00:00",
-  "node_count": 489,
-  "edge_count": 317,
+  "generated_utc": "2026-12-30T23:15:11.665321+00:00",
+  "node_count": 493,
+  "edge_count": 320,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2477,6 +2477,24 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H114a",
+      "type": "Hypothesis",
+      "label": "H114a: Between 64 and 144 vertices the growth exponents of three spin rules lay within 0.06 of 7/8 and above twelve compact diamond pairs. A diamond slab would exceed them.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H114b",
+      "type": "Hypothesis",
+      "label": "H114b: The order measure at the crossing lay within 0.05 of 0.611 and above the diamond pair of equal size.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H114c",
+      "type": "Hypothesis",
+      "label": "H114c: Both bands and the comparison of exponents held on 33 and 36 new distinct graphs.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -3116,6 +3134,12 @@
       "id": "exp:EXP-072",
       "type": "Experiment",
       "label": "Three spin rules on every self-grown network",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-073",
+      "type": "Experiment",
+      "label": "Growth of order on networks of 64 and 144 vertices",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -6299,6 +6323,36 @@
       "evidence": "Degree-matched shuffled networks crossed at lower couplings with smaller exponents for all three rules.",
       "confidence": 1.0,
       "source_ref": "results/EXP-072/summary.json",
+      "date": "2026-12-30",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-073",
+      "target": "hyp:H114a",
+      "type": "Supports",
+      "evidence": "Between 64 and 144 vertices the growth exponents of three spin rules lay within 0.06 of 7/8 and above twelve compact diamond pairs. A diamond slab would exceed them.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-073/summary.json",
+      "date": "2026-12-30",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-073",
+      "target": "hyp:H114b",
+      "type": "Supports",
+      "evidence": "The order measure at the crossing lay within 0.05 of 0.611 and above the diamond pair of equal size.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-073/summary.json",
+      "date": "2026-12-30",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-073",
+      "target": "hyp:H114c",
+      "type": "Supports",
+      "evidence": "Both bands and the comparison of exponents held on 33 and 36 new distinct graphs.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-073/summary.json",
       "date": "2026-12-30",
       "epistemic_status": "OBSERVED"
     }

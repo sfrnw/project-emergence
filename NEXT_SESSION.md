@@ -1,10 +1,10 @@
-# Next steps after three spin rules on grown networks
+# Next steps after larger grown networks
 
 30 December 2026 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · SCALE 2/4 · REALITY 1/4 · Total 17/28
 
-## A law at large scale
+## Do shortcuts vanish with longer cooling?
 
-[EXP-072](reports/daily/2026-12-30_exp072_technical.md) passed its gates and earned no credit. The growth exponent cannot separate two from three dimensions below 65 vertices. Next find a universal quantity that does, calibrate it on flat sheets of matched proportions and on the diamond lattice, compute power, and register the three-dimensional rival before growing fresh networks at both sizes. The value of U at the crossing is a candidate. Drop the test if the rivals overlap.
+[EXP-073](reports/daily/2026-12-30_exp073_technical.md) leaves one question that decides both SCALE and the size limit of SPACE. Grow 64, 144 and 256 vertices under schedules of 1, 2, 4 and 8 times the registered length. Follow the mean distance, the share of flat links and the two-colorable share. Compare sizes at equal density of defects or after convergence. Register the distance slope and the exponent y as gates for the largest pair, and tori with a fixed density of shortcuts as rivals. Start with a pilot at 144, since one network takes about 90 seconds at the registered length. Call `emergence.compute.full_speed()` in every worker, otherwise Windows slows background processes to a fifth of a core.
 
 ## Time and the geometry control
 

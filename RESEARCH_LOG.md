@@ -337,3 +337,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 30 December 2026 — Session 84 · Three spin rules on grown networks
 
 [EXP-072](reports/daily/2026-12-30_exp072_technical.md) met H113a–c on all 84 networks of EXP-071 without a classifier. The pilot had exposed a first design without power against shuffled networks, and it was dropped before freezing. [Independent review](reports/negative_results/adversarial_review_exp072.md) held SCALE at 2/4, so the total stays at 17/28. [Notebook 84](docs/notebook/084.html) shows the crossings and one recorded spin replay.
+
+## 30 December 2026 — Session 85 · Larger grown networks
+
+[EXP-073](reports/daily/2026-12-30_exp073_technical.md) grew 72 networks of 64 and 144 vertices with the unchanged law and met H114a–c against twelve compact diamond pairs. The mean distance grew with slope .361, nearer to a solid than to a sheet. [Independent review](reports/negative_results/adversarial_review_exp073.md) held SCALE at 2/4 and found a drift at 256 vertices under short cooling. The total stays at 17/28. [Notebook 85](docs/notebook/085.html) replays the growth of one network.

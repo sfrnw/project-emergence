@@ -154,7 +154,6 @@ def main():
                 z = abs(d.mean(0))/(d.std(0, ddof=1)/6)
             else:
                 z = abs(x.mean(0)-y.mean(0))/np.sqrt(x.var(0, ddof=1)/len(x)+y.var(0, ddof=1)/len(y))
-                z = z/2
             worst = max(worst, z.max())
     check(worst < 5, "simulations disagree", worst)
     second = [table(news[k], news[k+1], 64, 144, T[WINDOW]).round(3).tolist() for k in (0, 2)]

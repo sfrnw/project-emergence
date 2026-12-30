@@ -3109,6 +3109,39 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H114a",
+      "title": "Between 64 and 144 vertices the growth exponents of three spin rules lay within 0.06 of 7/8 and above twelve compact diamond pairs. A diamond slab would exceed them.",
+      "experiment": "EXP-073",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H114b",
+      "title": "The order measure at the crossing lay within 0.05 of 0.611 and above the diamond pair of equal size.",
+      "experiment": "EXP-073",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H114c",
+      "title": "Both bands and the comparison of exponents held on 33 and 36 new distinct graphs.",
+      "experiment": "EXP-073",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

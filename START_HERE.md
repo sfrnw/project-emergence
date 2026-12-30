@@ -80,7 +80,8 @@ Each study starts with a prediction and a way to disprove it. The public record 
 ### Stage 6 · SCALE (`2/4`) — *Do different micro-rules share the same big-picture physics?*
 - **What worked:** Three totally different 2D micro-rules (`Wolff`, `Glauber`, and non-equilibrium `Noisy Majority`) collapsed onto the exact same critical law across `160/160` converged runs ([`EXP-006d`](reports/daily/2026-12-24_session20_technical.md)), cleanly separate from mean-field networks.
 - On [84 networks that grew their own links](reports/daily/2026-12-30_exp072_summary.md), three rules turned from noise to order within 3 percent of the grid value. Shuffled links moved the turn. [Slide the coupling](https://sfrnw.github.io/project-emergence/notebook/084.html).
-- **The catch:** At 64 dots our measure of growth cannot tell a flat sheet from a three-dimensional crystal. A shared law on grown networks is not shown, so the score stays at `2/4`.
+- On [72 larger networks](reports/daily/2026-12-30_exp073_summary.md), up to 144 dots, order grew with size almost as on a sheet. [Watch one wire itself](https://sfrnw.github.io/project-emergence/notebook/085.html).
+- **The catch:** The average trip between dots stays almost as short as in a solid. A sheet with a few shortcuts would look the same, so a shared law at large scale is not shown and the score stays at `2/4`.
 
 ### Stage 7 · REALITY (`1/4`, One finite-model effect) — *One unified rule for everything*
 - [Which neighbors accept trades?](reports/daily/2026-12-30_exp070i_summary.md) The busiest pair changed at both sizes. [Compare the counts](https://sfrnw.github.io/project-emergence/notebook/082.html).
