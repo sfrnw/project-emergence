@@ -1,6 +1,6 @@
 # Astra local handoff
 
-Updated 30 December 2026. **15/28 is the reviewed count** at origin/main 17f5812. EXP-066b raised LOCALITY to 3/4. EXP-070 held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Keep local theory commits when main moves. Central integration stays with the designated maintainer. No pushes or new weekly audit.
+Updated 30 December 2026. **16/28 is the reviewed count** at origin/main 9b4f861. EXP-062e raised REALITY to 1/4. EXP-070c held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Keep local theory commits when main moves. Central integration stays with the designated maintainer. No pushes or new weekly audit.
 
 ## 28 December · Width cycle completed
 
@@ -34,9 +34,13 @@ The [minimum endpoint calculation](flip/REPORT.md), protocol 3319095, on branch 
 
 The [local path calculation](path/REPORT.md), protocol b818cb0 and proof 2d69731, attains the endpoint bound with seven L2/L3 toggles and a single spin reversal from some M=+2 minimum to some balanced minimum at every even N from eight onward. The peak is 18, a rise of 14. Eight steps are shortest only in the restricted class. The endpoint sets are empty at four and six. Independent search with a fixed core matched the peak at 8, 10 and 18. Five tests and skeptical review passed. A Lean induction syntax issue was repaired. Lean covers trace arithmetic under explicit assumptions. No time, generic accessibility or geometric conclusion. Keep branch astra/valence-flip isolated. No stage credit.
 
+## 30 December · Cold geometry cycle completed
+
+The [fixed torus calculation](torus/REPORT.md), protocol 345a3ad, archive 933b1d4, covers 8190 states on the periodic 6 by 6 grid. All 56 prescribed starts shared a minimum peak of 72 without geometry and 13559/180 with geometry in cold EXP-070 units. The predicted increase in rise from the start failed for all 56. The primary rise fell from 56 to 4867/90. Independent transport and threshold checks, six tests and static skeptical review passed. Local Lean checks the general cut argument and comparison arithmetic only. The set of 12 possible neighbors is a restriction. No general mixing, sector minimality with geometry, or spontaneous emergence claim. The active exchange track at 548070a concerns sustained occupancy. No overlap or ledger change.
+
 ## Next bounded cycle
 
-**What does a single-site route cost at a flat endpoint with geometric terms restored?** Check competing branches first. Consider one fixed balanced 6 by 6 square torus and one designated site at N=36. Read the actual curvature and congestion definitions and cold coefficients from EXP-070. Freeze a bounded family of site-incident edges and the signed spin endpoints before computing. Compare the minimum peak with and without geometry over the same legal L2/L3 paths. Independently validate the transport costs and support. Keep the start defined by its wedge and spin excess unless full sector minimality is separately proven. A restricted family gives an upper bound on the best route, with no inference about mixing or actual trajectories. No rerun of tempering or blanket classification.
+**Does allowing every possible neighbor of the marked site lower the cold peak?** Check competing work first. Keep the same torus core, signs, endpoints and legal moves, but remove the distance-two restriction on the eligible neighbors. Freeze the proposed threshold before computation. Use the mandatory reversal and nonnegative geometry to bound which neighbor sets could possibly improve it. Independently check all surviving candidates by exact transport. If a cheaper reversal exists, test actual reachability below the old threshold before claiming improvement. Avoid brute force over all subsets. This question still fixes the graph away from the single site and says nothing about typical dynamics.
 
 ## Recurring workflow
 
