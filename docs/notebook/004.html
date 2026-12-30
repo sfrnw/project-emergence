@@ -20,7 +20,11 @@
 <h1>Finding every wire in a grid</h1>
 <p class="deck">On a hidden 256-point grid the revised method recovered all 480 links in each of five runs.</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-<p class="opening">A first attempt to reconstruct a network appeared to fail as the network grew. An audit found that we were taking snapshots after too few changes. In larger systems successive pictures looked much too similar, which threw off the test for a direct link.</p><p class="text">We allowed more updates between snapshots and estimated how much two switches still agreed after accounting for the others. Across four kinds of network with 256 points, the reconstruction got the entire set of links right in 15 of 20 runs. The grid was perfect in all five.</p>
+<p class="opening">A first attempt to reconstruct a network appeared to fail as the network grew. An audit found that we were taking snapshots after too few changes. In larger systems successive pictures looked much too similar, which threw off the test for a direct link.</p><figure class="plate">
+<h3>Runs that recovered every link</h3>
+<div class="measure "><span>Grid</span><span aria-hidden="true" class="track"><i></i><i></i><i></i><i></i><i></i></span><b>5/5</b></div><div class="measure "><span>All four network types</span><span aria-hidden="true" class="track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i><i class=empty></i></span><b>15/20</b></div>
+<figcaption>The five grid runs are part of the full set of twenty. <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/negative_results/adversarial_review_session4.md">Source ↗</a></figcaption>
+</figure><p class="text">We allowed more updates between snapshots and estimated how much two switches still agreed after accounting for the others. Across four kinds of network with 256 points, the reconstruction got the entire set of links right in 15 of 20 runs. The grid was perfect in all five.</p>
 <h2><span class="sec-num">§</span> Where the evidence ends</h2>
 <p>All the test networks were connected, and the observation budget grew with size. Performance with a fixed budget was still unknown.</p>
 </article>
@@ -31,6 +35,7 @@
 <p>Retrospective account based on the original records. The date belongs to the research session.</p>
 <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
 </aside></div>
+<script src="notebook.js"></script>
 <nav class="turn" aria-label="Read in order"><a rel="prev" href="003.html">← № 3 <span>A tracker finds motion in static</span></a><a href="index.html#n4">All entries</a><a rel="next" href="005.html">№ 5 → <span>One bit spoils the rewind</span></a></nav>
 <footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
 </main></body></html>

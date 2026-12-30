@@ -201,11 +201,11 @@
   },
   {
     "n": 21,
-    "title": "A collision on the far side",
-    "lead": "Fast fragments wrapped around the grid and met again before we finished measuring their first collision.",
+    "title": "A second meeting on the far side",
+    "lead": "Fast patterns wrapped around the grid and met again before we finished measuring what happened after they first passed.",
     "body": [
-      "On a board with opposite edges joined, a pattern leaving the right edge comes back on the left. Two fragments moving apart by one cell each per step close the distance around the other side twice as quickly as either travels alone.",
-      "On the 128-by-128 board, a second encounter occurred around steps 86 to 88. Our observation window ran to step 96. Two ways of counting the outgoing patterns disagreed in eight placements under one rule and six under another. Enlarging the board removed the discrepancy in a follow-up check."
+      "On a board with opposite edges joined, a pattern leaving the right edge comes back on the left. Two patterns moving apart by one cell each per step close the distance around the other side twice as quickly as either travels alone.",
+      "On the 128-by-128 board, two patterns that had passed without touching met again at steps 86 to 88. Our observation window ran to step 96. Two ways of counting the outgoing patterns disagreed in eight placements under one rule and six under another. Enlarging the board removed the discrepancy in a follow-up check."
     ],
     "limit": "The diagonal sweep also skipped every other offset. A fresh comparison needed both a larger board and a more complete set of starting positions."
   },

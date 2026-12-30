@@ -1,0 +1,76 @@
+{
+  "2": ["How closely did the inferred distances rank the paths?", 1, "The target was 0.85 at 144 points. A perfect ranking scores 1.", [
+    ["Grid", 0.402], ["Tree", 0.044], ["Target", 0.85, "reference"]]],
+  "3": ["Tracks found in random frames", 266, "The tracker called about seven in ten long tracks mobile, even in noise.", [
+    ["Lasted 16 steps or more", 266], ["Also classed as mobile", 188, "accent"]]],
+  "4": ["Runs that recovered every link", 1, "The five grid runs are part of the full set of twenty.", [
+    ["Grid", "5/5"], ["All four network types", "15/20"]]],
+  "5": ["Cells that differed after the rewind", 100, "One flipped bit spread further under the Critters rule. Bars show mean shares of the grid.", [
+    ["Critters · no flip", "0%"], ["Critters · one flip", "26.5%", "accent"], ["Gas · one flip", "6.4%"]]],
+  "6": ["Networks passing all the checks", 1, "These checks measure wiring and connectivity. Shortcuts could still survive.", [
+    ["36 sites", "12/15"], ["64 sites", "8/8"]]],
+  "7": ["Share of sites in the largest group", 100, "Following the 100-site networks for longer changed the picture. Values are rounded averages.", [
+    ["Round 40", "≈97%"], ["Round 160", "≈24%", "accent"]]],
+  "8": ["How much of the map stays connected?", 100, "Only the cutoff changed. Bars show the largest group at 144 sites.", [
+    ["4% cutoff", "99.7%"], ["8% cutoff", "4.7%", "accent"]]],
+  "9": ["Neighbors needed to carry 90% of the weight", 50, "The smaller map split into pieces. Connecting the larger one took many more links per site.", [
+    ["100 sites", 3.84], ["144 sites", 44.83], ["Target ceiling", 6, "reference"]]],
+  "10": ["Links shared by the two snapshots", 100, "At 100 sites, only about a quarter of the links seen at either check appeared at both.", [
+    ["Mean overlap", "27%"], ["Target", "50%", "reference"]]],
+  "11": ["Glider recoveries after each intervention", 1, "These are repeated placements of a known glider. The sixteen block hits describe one collision up to symmetry and timing.", [
+    ["No change", "16/16"], ["Distant obstacle", "16/16"], ["Lone cell", "16/16"], ["Cell deleted", "0/16"], ["Block in path", "0/16"]]],
+  "12": ["How much weight did the lasting links carry?", 100, "A link had to appear at all five checks. The percentages refer to weight, so a strong link counts more.", [
+    ["Steady reward", "45%"], ["Original rule", "91%"]]],
+  "13": ["When did the mapmaker invent a link?", 1, "The ten persistent signals were a separate stress test of the one-step correction.", [
+    ["Independent noise · each method", "3/60"], ["Persistent signals · one-step correction", "10/10", "accent"]]],
+  "15": ["Gain in predicting unseen data, in bits", 0.018, "The corrected replay gives a mean. The experiment set its target for each individual run.", [
+    ["100 sites · mean", 0.0136], ["Per-run target", 0.015, "reference"]]],
+  "16": ["Largest group connected by lasting links", 100, "Even with cheaper bridges, the group held fewer than fifteen of the hundred sites on average.", [
+    ["Equal penalty", "1.8%"], ["Cheaper bridges", "14.5%"]]],
+  "17": ["Starting patterns that yielded a track", 1, "The corrected search found 40 tracks across the fifteen successful patches.", [
+    ["Localized patches", "15/20"], ["Scattered cells", "0/20"]]],
+  "18": ["Impacts leaving two intact travellers", 1, "Both rules could run backward. Only one preserved a pair in these collisions.", [
+    ["Critters", "5/9"], ["Second rule", "0/6"]]],
+  "19": ["False alarms in the 30 long-memory runs", 1, "All the sites were independent. Each filled mark counts a run with at least one invented link.", [
+    ["Previous step only", "30/30", "accent"], ["Longer history", "0/30"], ["Shifted histories", "1/30"]]],
+  "20": ["How fast did fluctuations grow with grid width?", 2, "The first three estimates cluster near the square-grid benchmark. Similar estimates alone cannot establish one universal law.", [
+    ["Cluster updates", 1.754], ["Individual updates", 1.725], ["Majority vote", 1.789], ["Grid benchmark", 1.75, "reference"], ["All sites linked", "1.020", "accent"]]],
+  "21": ["A second meeting inside the observation window", 96, "On the smaller board, two patterns moving apart met again on the far side before the count ended. They did not change each other, but one detector lost track of them.", [
+    ["Second meeting · step", [86,88], "accent"], ["Last observed step", 96]]],
+  "22": ["The two steps that split the detectors", 60, "The window opened two steps before the new glider appeared. Only one detector required it to be there from the start.", [
+    ["Window opens", 56], ["Glider appears", 58, "accent"]]],
+  "23": ["Distinct collisions leaving both patterns intact", 1, "Counts group equivalent placements into a single collision type.", [
+    ["Critters", "5/9"], ["Life", "0/71"], ["HighLife", "0/71"]]],
+  "24": ["Were there enough lasting links for 58 sites?", 64, "Even the best of six runs lacked ten links. The minimum assumes every link reaches a new site.", [
+    ["Observed range", [41,47]], ["Minimum needed", 57, "reference"]]],
+  "25": ["How often did two selections disagree?", 100, "Ranges show the share of links chosen only once, with the initial strengths held fixed.", [
+    ["350 observations", [28,32,"%"]], ["3,500 observations", [2,5,"%"]]]],
+  "26": ["Networks with no more link changes in the final 40 updates", 1, "The three versions could settle on different links. All stayed put when the measurements were reused.", [
+    ["Shape recalculated", "6/6"], ["Shape fixed", "6/6"], ["Shape ignored", "6/6"]]],
+  "27": ["What changed under a 1% nudge?", 1, "A point can change its ranking without changing a shared link. Both ends must agree.", [
+    ["Mutual link changed", "1/6"], ["Mutual links unchanged", "5/6"]]],
+  "30": ["Pairs that remembered the switch", 1, "The two sample sizes succeeded on different trials. The prediction applied to the longer measurement.", [
+    ["350 samples", "1/32"], ["3,500 samples", "1/32"], ["Predicted minimum", "24/32", "reference"]]],
+  "31": ["Pairs that kept the difference", 1, "The upper prediction applied to the 1% mixture. Replacing the whole measurement was the earlier test.", [
+    ["All fresh", "1/32"], ["1% fresh", "26/32"], ["Predicted maximum", "8/32", "reference"]]],
+  "32": ["How many strong links survived?", 100, "The longer window gives a lower bound across twelve networks. Strong links alone still formed small islands.", [
+    ["350 observations", [53,74,"%"]], ["3,500 observations", "≥95%"]]],
+  "33": ["Sites joined by strong links", 1, "All twelve trials reached at least this many sites. The short routes between them still resembled random wiring.", [
+    ["Lower bound across runs", "62/64"]]],
+  "34": ["Runs reaching the best shape under each rule", 1, "The first rule allowed separate pieces, and six copies of one ten-point piece scored best. The second required one connected network, and a ring of those pieces scored best.", [
+    ["Separate pieces allowed", "18/20"], ["Connected network required", "15/20"]]],
+  "35": ["Points reachable in four moves", 70, "The average hides the spread across starting points. Only 54 of 1,176 starts matched all four grid counts.", [
+    ["Individual starts", [19,67]], ["Average", "41.0"], ["Square grid", 41, "reference"], ["Ten times the attempts · mean", 35.3]]],
+  "36": ["Squares per point across the whole network", 1.5, "Maximizing the square count favors small closed pieces. Each square counts once.", [
+    ["Wrapped square grid", 1], ["Maximum", 1.5]]],
+  "37": ["Points within eight steps on a 400-point network", 240, "The middle schedule came closest to the grid. The slowest schedule fell below it.", [
+    ["Fast", "≈210"], ["Middle", "≈149"], ["Slow", "≈100"], ["Square grid", 145, "reference"]]],
+  "38": ["Two shapes with perfect local scores", 100, "Approximate shares among labeled solutions near 1,000 points. Other shapes make up the rest.", [
+    ["Thin chains", "≈45%"], ["Wide surfaces", "≈15%"]]],
+  "39": ["Tori at least half as wide as a square torus", 100, "The measured share averages exact counts for even sizes from 16,000 to 16,038.", [
+    ["Limiting formula", "84.8%", "reference"], ["Exact counts", "85.0%"]]],
+  "41": ["When did flat surfaces lose?", 1, "Two losses in the original search suffice to rule out a guarantee at finite strength. The wider review found more.", [
+    ["Losses in the original comparisons", "2/24", "accent"]]],
+  "71": ["What did the sixteen matched runs produce?", 1, "Balance improved in six pairs, got worse in one and tied in nine. That is too few to rule out chance. Each method produced three flat sheets.", [
+    ["Balanced · exchanges", "12/16"], ["Balanced · single copy", "7/16", "accent"], ["Flat · exchanges", "3/16"], ["Flat · single copy", "3/16", "accent"]]]
+}

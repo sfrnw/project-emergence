@@ -6,6 +6,8 @@ from html import escape as h
 import json
 from pathlib import Path
 
+from emergence.notebook_figures import illustration
+
 ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ROOT / "reports/notebook"
 OUT = ROOT / "docs/notebook"
@@ -45,6 +47,8 @@ def sources(n):
         add("Week one review", "reports/negative_results/cross_model_audit_astra_week1.md")
     if n in (15, 16, 17):
         add("Numerical corrections", "reports/verification/README.md")
+    if n == 40:
+        add("Recorded animation", "assets/closing-torus.gif")
     if n == 43:
         add("Wave animation", "assets/exp022-3d-causal-wave.gif")
     if n == 72:
@@ -74,9 +78,12 @@ def entries(count):
         notes.extend(json.loads(path.read_text(encoding="utf-8")))
     if [r["n"] for r in notes] != list(range(1, count+1)):
         raise ValueError(f"Notebook must cover each number from 1 through {count} in order")
+    charts = json.loads((SOURCES/"charts.json").read_text(encoding="utf-8"))
+    movies = json.loads((SOURCES/"films.json").read_text(encoding="utf-8"))
     for r in notes:
         day, links, ref = sources(r["n"])
         r.update(day=day, links=links, ref=ref)
+        r['figure'] = illustration(r, GH, charts, movies)
     return notes
 
 
@@ -114,14 +121,15 @@ def article(note, notes):
     nxt = f'<a rel="next" href="{link(n+1)}">№ {n+1} → <span>{h(notes[n]["title"])}</span></a>' if n < len(notes) else "<span></span>"
     nav = f'<nav class="turn" aria-label="Read in order">{prev}<a href="index.html#n{n}">All entries</a>{nxt}</nav>'
     evidence = "".join(f'<li><a href="{h(url)}">{h(label)}</a></li>' for label, url in note["links"])
-    paragraphs = "".join(f'<p class="{"opening" if i == 0 else "text"}">{h(p)}</p>' for i, p in enumerate(note["body"]))
+    paragraphs = [f'<p class="{"opening" if i == 0 else "text"}">{h(p)}</p>' for i, p in enumerate(note["body"])]
+    paragraphs.insert(1, note["figure"])
     body = f"""<div class="spread">
 <article>
 <div class="rubric"><a href="index.html#n{n}">Notebook № {n}</a> &nbsp;·&nbsp; {note["day"]} December 2026</div>
 <h1>{h(title)}</h1>
 <p class="deck">{h(lead)}</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-{paragraphs}
+{"".join(paragraphs)}
 <h2><span class="sec-num">§</span> Where the evidence ends</h2>
 <p>{h(note["limit"])}</p>
 </article>
@@ -131,7 +139,8 @@ def article(note, notes):
 <ul>{evidence}</ul>
 <p>Retrospective account based on the original records. The date belongs to the research session.</p>
 <a href="{GH}reports/notebook/README.md">How entries are numbered ↗</a>
-</aside></div>"""
+</aside></div>
+<script src="notebook.js"></script>"""
     return page(f"Notebook № {n} · {title}", lead, body, nav=nav)
 
 

@@ -20,7 +20,11 @@
 <h1>A width measurement that always returned one</h1>
 <p class="deck">Three 64-dot networks formed flat sheets. A bug gave every network in the main group the same width.</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
-<p class="opening">The test compared networks that favor links between opposite signs with networks that simply reward each link. The first rule produced eleven flat surfaces in twelve runs at 48 dots and three in twelve at 64 dots. The second produced none at either size.</p><p class="text">To measure width, the code grouped dots by their distance from a starting point. It then searched for direct links within each group. In a network that admits alternating colors, all dots in a group have the same color. No such link can exist.</p>
+<p class="opening">The test compared networks that favor links between opposite signs with networks that simply reward each link. The first rule produced eleven flat surfaces in twelve runs at 48 dots and three in twelve at 64 dots. The second produced none at either size.</p><figure class="plate">
+<h3>Recorded simulation</h3>
+<video controls loop muted playsinline preload="metadata" aria-label="Follow the wiring and the share of flat links during cooling. The last frame calls this network a torus, but about 8% of its links are still curved. It is not one of the three finished sheets." src="../films/exp048-n64-burgers-scaling.webm"></video>
+<figcaption>Follow the wiring and the share of flat links during cooling. The last frame calls this network a torus, but about 8% of its links are still curved. It is not one of the three finished sheets. Dot positions help display the links. They do not measure physical distance. <a href="https://github.com/sfrnw/project-emergence/blob/main/assets/exp048-n64-burgers-scaling.gif">Original GIF ↗</a></figcaption>
+</figure><p class="text">To measure width, the code grouped dots by their distance from a starting point. It then searched for direct links within each group. In a network that admits alternating colors, all dots in a group have the same color. No such link can exist.</p>
 <h2><span class="sec-num">§</span> Where the evidence ends</h2>
 <p>A later calculation allowing two-step connections gave average widths of 5.83 and 6.50. The original width test remains a failure.</p>
 </article>
@@ -31,6 +35,7 @@
 <p>Retrospective account based on the original records. The date belongs to the research session.</p>
 <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
 </aside></div>
+<script src="notebook.js"></script>
 <nav class="turn" aria-label="Read in order"><a rel="prev" href="057.html">← № 57 <span>Recovering hidden links from changing signs</span></a><a href="index.html#n58">All entries</a><a rel="next" href="059.html">№ 59 → <span>A narrow neck between two flat regions</span></a></nav>
 <footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
 </main></body></html>

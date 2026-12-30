@@ -37,3 +37,34 @@ def test_notebook_reproduces_from_sources(tmp_path):
     sources = "".join(p.read_text(encoding="utf-8") for p in OUT.glob("*.html"))
     for source in (ROOT/"reports/daily").glob("*.md"):
         assert source.name in sources
+
+
+def test_every_entry_shows_a_figure():
+    films = OUT.parent/"films"
+    used = set()
+    for n in range(1, TOTAL+1):
+        text = (OUT/notebook.link(n)).read_text(encoding="utf-8")
+        plates = re.findall('<figure class="plate">(.*?)</figure>', text, re.S)
+        assert plates, f"Entry {n} has no figure"
+        for plate in plates:
+            assert re.search('<h3>.+?</h3>', plate) and re.search('<figcaption>.+?<a href="http', plate, re.S)
+        for name in re.findall(r'src="\.\./films/(.*?)"', text):
+            data = (films/name).read_bytes()
+            assert data[:4] == b"\x1a\x45\xdf\xa3", f"{name} is not a WebM file"
+            used.add(name)
+    assert used == {p.name for p in films.iterdir()}
+
+
+def test_new_figures_match_the_archives():
+    marked = (OUT/"079.html").read_text(encoding="utf-8")
+    runs = json.loads((ROOT/"results/EXP-070f/summary.json").read_text(encoding="utf-8"))["runs"]
+    chosen = [r for r in runs if r["eligible"]]
+    own = sum(ok and i in r["marked"] for r in chosen for ok, i in zip(r["post"], r["occupants"]))
+    assert marked.count('class="bit1"') == own
+    assert marked.count('class="bit2"') == sum(r["count"] for r in chosen) - own
+    lines = (OUT/"080.html").read_text(encoding="utf-8")
+    table = json.loads((ROOT/"results/EXP-070g/summary.json").read_text(encoding="utf-8"))["rows"]
+    for row in table:
+        if (row["k"], row["p"], row["start"]) == (7, "4/5", 5):
+            a, b = map(int, row["cdf"][-1].split("/"))
+            assert f"{100*a/b:.2f}%</text>" in lines

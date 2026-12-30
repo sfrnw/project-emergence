@@ -1,0 +1,275 @@
+"""Inline notebook illustrations. Keep the measurements readable without scripts."""
+from __future__ import annotations
+
+import csv
+from html import escape as h
+import json
+from pathlib import Path
+
+from emergence.occupancy_panel import crossed_panel, marked_panel, occupancy_panel
+from emergence.passage_panel import passage_panel
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def figure(title, graphic, caption, url, link="Source"):
+    return f"""<figure class="plate">
+<h3>{h(title)}</h3>
+{graphic}
+<figcaption>{h(caption)} <a href="{h(url)}">{h(link)} ↗</a></figcaption>
+</figure>"""
+
+
+def bar(scale, label, value, style=""):
+    """Zero-based bars, floating ranges or counts with one mark per trial."""
+    marks = ""
+    if isinstance(value, list):
+        low, high, *unit = value
+        shown = f"{low}–{high}" + "".join(unit)
+    else:
+        shown = str(value)
+        low = 0
+        if "/" in shown:
+            a, b = map(int, shown.split("/"))
+            if not 0 <= a <= b:
+                raise ValueError(shown)
+            high = a / b
+            if b <= 32:
+                marks = "".join("<i></i>" if j < a else "<i class=empty></i>" for j in range(b))
+        else:
+            high = float(shown.lstrip("≈≥").rstrip("%"))
+    if not 0 <= low <= high <= scale:
+        raise ValueError((label, value, scale))
+    if not marks:
+        marks = f'<i style="margin-left:{100*low/scale:.4f}%;width:{100*(high-low)/scale:.4f}%"></i>'
+    return (f'<div class="measure {style}"><span>{h(label)}</span>'
+            f'<span aria-hidden="true" class="track">{marks}</span><b>{h(shown)}</b></div>')
+
+
+def chart(spec, url):
+    title, scale, caption, rows = spec
+    return figure(title, "".join(bar(scale, *r) for r in rows), caption, url)
+
+
+def diagram(n, url):
+    if n == 14:
+        rows = "".join(f'<div><span>{a}</span> ⊕ <span>{b}</span> = <b>{a ^ b}</b></div>'
+                       for a in range(2) for b in range(2))
+        return figure("When the first two bits differ, the third lights up",
+                      f'<div class="bits">{rows}</div>',
+                      "All four inputs are equally likely. Cover either input and the output becomes a coin toss.", url)
+    fixed = n == 28
+    cases = ([("Fixed shape", 14), ("Updated shape", 41)] if fixed else
+             [("Old link only", 41), ("New link only", 41), ("Other 31 only", 14), ("No updates", 14)])
+    parts = []
+    for label, other in cases:
+        parts.append(f'<div><span>{label}</span><b>47</b><i></i><b>{other}</b></div>')
+    return figure("Which neighbor did point 47 keep?", '<div class="wires">' + "".join(parts) + '</div>',
+                  "The line shows the final choice between 14 and 41 after the pulse. Other neighbors are omitted.", url)
+
+
+def films(note, caption):
+    links = [url for _, url in note["links"] if url.endswith(".gif")]
+    parts = []
+    for i, url in enumerate(links):
+        name = Path(url).with_suffix(".webm").name
+        if not (ROOT / "docs/films" / name).is_file():
+            raise FileNotFoundError(f"Run assets/notebook_films.py to prepare {name}")
+        title = "Disk starting pattern" if i else "Recorded simulation"
+        video = (f'<video controls loop muted playsinline preload="metadata" aria-label="{h(caption)}" '
+                 f'src="../films/{h(name)}"></video>')
+        text = caption
+        if note["n"] != 42:
+            text += " Dot positions help display the links. They do not measure physical distance."
+        plate = figure(title, video, text, url, "Original GIF")
+        if i:
+            plate = f'<details><summary>Watch the second starting pattern</summary>{plate}</details>'
+        parts.append(plate)
+    if not parts:
+        raise ValueError(f"No film for {note['n']}")
+    return "".join(parts)
+
+
+def csv_rows(rel):
+    with (ROOT / rel).open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def signed_plot(groups, scale, baseline=65):
+    """Keep archived start order and a common vertical scale across panels."""
+    panels = []
+    for size, values in groups.items():
+        cols = []
+        for v in values:
+            label = f"{v:+}" if v else "0"
+            side = "loss" if v < 0 else "gain" if v > 0 else "tie"
+            if abs(v) > scale:
+                raise ValueError(v)
+            cols.append(f'<span class="{side}" style="--height:{abs(v)*baseline/scale:.4f}%">'
+                        f'<b>{label}</b></span>')
+        panels.append(f'<div><strong>{size} dots</strong><div class="changes">{"".join(cols)}</div></div>')
+    return '<div class="paired">' + "".join(panels) + '</div>'
+
+
+def late_exchange(url):
+    rows = crossed_panel(ROOT)
+    panels = []
+    modes = [
+        ("Combined", [("AA", "AO"), ("OA", "OO")]),
+        ("Early off", [("OA", "OO")]),
+        ("Early on", [("AA", "AO")]),
+    ]
+    for i, (title, pairs) in enumerate(modes):
+        groups = {n: [sum(sum(r[a])-sum(r[b]) for a, b in pairs) for r in runs]
+                  for n, runs in rows.items()}
+        values = [v for group in groups.values() for v in group]
+        wins, losses = sum(v > 0 for v in values), sum(v < 0 for v in values)
+        score = (f'<div class="result"><b>{sum(values):+} passes</b> · {wins} better · '
+                 f'{losses} worse · {values.count(0)} tied</div>')
+        checked = " checked" if i == 0 else ""
+        panels.append(f'<input type="radio" name="early" id="view{i}"{checked}>'
+                      f'<label for="view{i}">{title}</label>'
+                      f'<div class="view">{score}{signed_plot(groups, 16)}</div>')
+    return figure("What changed in the last ten rounds?",
+                  '<fieldset class="switch"><legend>Exchanges during the first 65 rounds</legend>' + "".join(panels) + '</fieldset>',
+                  "Each bar shows the change in passing rounds for one start when late exchanges were switched on. Blue rises for more passes, red drops for fewer. "
+                  "Combined adds both ten-round comparisons. The statistical test covered only that total.", url, "All 96 records")
+
+
+def matrix(title, rows):
+    grid = "".join('<div>' + "".join(f'<i class="bit{bit}"></i>' for bit in row) + '</div>' for row in rows)
+    return f'<div><strong>{h(title)}</strong><div class="matrix" aria-hidden="true">{grid}</div></div>'
+
+
+def history(url):
+    parts = []
+    for n, runs in occupancy_panel(ROOT).items():
+        sides = []
+        for i, name in enumerate(("Exchanges on", "Exchanges off")):
+            rows = [run[i][1] for run in runs]
+            sides.append(matrix(f"{name} · {sum(map(sum, rows))}", rows))
+        parts.append(f'<div><b>{n} dots</b><div class="paired">{"".join(sides)}</div></div>')
+    return figure("Which rounds passed both checks?", '<div class="paired history">' + "".join(parts) + '</div>',
+                  "Read each row from round 66 to 75. Blue marks a pass after the exchange step. "
+                  "Compare matching rows across the two runs from each start.", url, "Recorded sequences")
+
+
+def marked_history(url):
+    """Passing rounds in the selected pairs, split by whether a marked copy held the top slot."""
+    parts = []
+    totals = {"on": 0, "marked": 0, "off": 0}
+    for n, runs in marked_panel(ROOT).items():
+        runs = [r for r in runs if r["eligible"]]
+        on = [[0 if not ok else 1 if own else 2 for ok, own in zip(r["OA"], r["trace"])] for r in runs]
+        # Without exchanges the marked copies never leave their lower slots.
+        off = [[2*ok for ok in r["OO"]] for r in runs]
+        counts = [sum(v > 0 for row in side for v in row) for side in (on, off)]
+        totals["on"] += counts[0]
+        totals["off"] += counts[1]
+        totals["marked"] += sum(v == 1 for row in on for v in row)
+        sides = matrix(f"Exchanges on · {counts[0]}", on) + matrix(f"Exchanges off · {counts[1]}", off)
+        parts.append(f'<div><b>{n} dots · {len(runs)} starts</b><div class="paired">{sides}</div></div>')
+    if totals != {"on": 103, "marked": 99, "off": 5}:
+        raise ValueError(f"Update the caption for note 79: {totals}")
+    return figure("Who held the top slot when it passed?", '<div class="paired history">' + "".join(parts) + '</div>',
+                  "Read each row from round 66 to 75. Blue marks a pass by a copy we had marked. "
+                  "Ochre marks a pass by any other copy. Marked copies account for 99 of the 103 passes with exchanges on.",
+                  url, "Recorded sequences")
+
+
+def arrival(url):
+    """Exact chance of a first visit from slot 5 of seven, by round."""
+    grid = passage_panel(ROOT)
+    def x(i):
+        return 52 + 44*i
+    def y(v):
+        return 222 - 200*v
+    svg = "".join(f'<path class="rule" d="M52 {y(v):g}h396"/><text x="44" y="{y(v)+4:g}" text-anchor="end">{100*v:g}%</text>'
+                  for v in (0, .25, .5, .75))
+    svg += "".join(f'<text x="{x(i)}" y="246" text-anchor="middle">{i+1}</text>' for i in range(10))
+    for order, name in (("FIX", "Same order"), ("ALT", "Changing order")):
+        values = grid[f"7:4/5:{order}:5"]
+        points = " ".join(f"{x(i)},{y(v):.2f}" for i, v in enumerate(values))
+        svg += (f'<g class="{order.lower()}"><polyline points="{points}"/>'
+                + "".join(f'<circle cx="{x(i)}" cy="{y(v):.2f}" r="4"/>' for i, v in enumerate(values))
+                + f'<text x="{x(9)}" y="{y(values[-1])-12:.2f}" text-anchor="end">{name} · {100*values[-1]:.2f}%</text></g>')
+    plot = (f'<svg class="lines" viewBox="0 36 470 220" role="img" aria-label="Chance of arrival by round. '
+            f'The same order each round reaches {100*grid["7:4/5:FIX:5"][-1]:.2f}% by round ten and the changing order '
+            f'{100*grid["7:4/5:ALT:5"][-1]:.2f}%.">{svg}</svg>')
+    return figure("How likely was a visit to slot zero by each round?", plot,
+                  "The label starts in slot 5 of seven and each trade succeeds four times in five. "
+                  "The two rules differ only in the order of the offers. Dots give calculated probabilities by round.",
+                  url, "Exact fractions")
+
+
+def differences(n, rel, gh):
+    control = "ctrl_pt_B8_2p" if n == 73 else "ctrl_pt_B16_2p"
+    rows = csv_rows(rel)
+    d = {(int(r["n"]), int(r["seed_idx"]), r["arm"]): float(r["mean_d12"])
+         for r in rows if r["arm"] in (control, "coupled_2p")}
+    groups = {size: [round(d[size, j, control]-d[size, j, "coupled_2p"], 2) for j in range(count)]
+              for size, count in [(36, 10), (48, 8)]}
+    weight = "half" if n == 73 else "equal"
+    return figure("How many steps closer did the particles get?", '<div class="distance">' + signed_plot(groups, 4.5, 78) + '</div>',
+                  f"Each bar compares one pair of runs. Blue means the neighborhood rule shortened the mean path. "
+                  f"Red means it lengthened it. The site-only rule used {weight} weight.", gh+rel, "Run data")
+
+
+def illustration(note, gh, charts, movies):
+    n = note["n"]
+    review = next(url for label, url in note["links"] if label.startswith("Independent review"))
+    if n == 7:
+        review = dict(note["links"])["Week one review"]
+    if n in (15, 16, 17):
+        review = dict(note["links"])["Numerical corrections"]
+    if n == 1:
+        rel = "results/EXP-001/main_summary.csv"
+        names = {"lattice_2d":"Grid", "tree":"Tree", "regular":"Equal degree", "small_world":"Small world",
+                 "scale_free":"Scale free", "erdos_renyi":"Random", "dynamic_rewiring":"Changing links"}
+        rows = [(names[r["family"]], f'{float(r["spearman_geo_mean"]):.3f}')
+                for r in csv_rows(rel) if r["metric"] == "d_NVI"]
+        return chart(("How well did the distance rankings agree?", 1,
+                      "Each score averages 30 starts using normalized variation of information. A score of 1 means perfect agreement.",
+                      sorted(rows, key=lambda x: x[1], reverse=True)), gh+rel)
+    if n in (14, 28, 29):
+        return diagram(n, review)
+    if str(n) in charts:
+        return chart(charts[str(n)], review)
+    data = gh + "results/" + note["ref"] + "/"
+    if n == 80:
+        return arrival(data + "summary.json")
+    if n == 79:
+        return marked_history(data + "summary.json")
+    if n == 78:
+        return late_exchange(data + "summary.json")
+    if n == 77:
+        return history(data + "summary.json")
+    if n in (73, 74):
+        return differences(n, f"results/{note['ref']}/runs.csv", gh)
+    if n in (75, 76):
+        path = ROOT / "results" / note["ref"] / "summary.json"
+        rows = json.loads(path.read_text(encoding="utf-8"))["runs"]
+        arms = ("on" if n == 75 else "alt", "off")
+        series = []
+        for size in (36, 48):
+            for arm in arms:
+                runs = [r for r in rows if r["n"] == size and r["arm"] == arm]
+                passes = sum(r["final_M"] == 0 and (n == 75 or r["final_F"] == 0) for r in runs)
+                label = {"alt":"alternating", "on":"on", "off":"off"}[arm]
+                series.append((f"{size} dots · {label}", f"{passes}/{len(runs)}", "accent" if arm == "off" else ""))
+        title = "Balanced at the finish" if n == 75 else "Passing both sign checks at round 75"
+        return chart((title, 1, "Each mark counts one run. Filled marks show successes, grouped by outcome.", series),
+                     data + "summary.json")
+    if n == 70:
+        rel = "results/EXP-066b/runs.csv"
+        rows = [r for r in csv_rows(rel) if r["arm"] == "af_plaq_local"]
+        groups = []
+        for size in ("48", "64"):
+            values = [float(r["edge_retention"])*100 for r in rows if r["n"] == size]
+            groups.extend([(size+" dots · mean", f"{sum(values)/len(values):.1f}%"),
+                           (size+" dots · lowest", f"{min(values):.1f}%", "accent")])
+        return chart(("Which early links survived?", 100, "Each size had eight runs. Even the lowest share exceeded 42%.", groups), gh+rel)
+    if str(n) in movies:
+        return films(note, movies[str(n)])
+    raise ValueError(f"Choose a figure for notebook entry {n}")
+
