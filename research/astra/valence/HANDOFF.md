@@ -48,7 +48,7 @@ The [side-length study](grids/REPORT.md), protocol 6f36e2a, refutes persistence 
 
 ## Next bounded cycle
 
-**Does the peak survive when a second site may move?** Everything so far fixes the rest of the torus. Check current branches first. Allow one grid neighbor of the marked site to change its links or sign as well, on a fixed side of eight or more. Freeze whether spin changes at the second site are allowed. Look first for a two-site route below 72 in wedge and spin energy, since such a route would refute the single-site height as a barrier. Use the endpoint counting argument before any search. No claim about rates.
+**Can changes elsewhere in the graph lower the full peak below 13559/180?** The wedge and spin part is closed. The [single-flip bound](flip/PROOF.md) of 18 holds for every connected graph and equals 72 in the cold units, so no rearrangement can beat it. A state with wedge and spin level 72 is also the only possible reversal below 76. The open range for the full peak is therefore from 72 to 13559/180, and the question is how small the curvature and congestion terms can be at such a reversal. See the [mobile protocol](mobile/SPECIFICATION.md).
 
 Separate idea from the user-supplied wave video, for later consideration only. Test whether a specified microscopic pairing law actually induces the signed four-port scattering response. Compare the mean perturbation to disjoint-pair and Grover scattering controls before testing any two-source pattern. The clip alone does not specify a reproducible microscopic scheduler. No new experiment was run for this idea.
 
