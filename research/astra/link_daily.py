@@ -45,7 +45,7 @@ SECTIONS = {
     "Exchange between copies": "exp068 exp070 exp070b exp070c exp070d exp070e exp070f exp070g exp070h exp070i",
     "Matter and curvature": "exp062 exp062b exp062c exp062d exp062e",
     "Combined tests": "exp058",
-    "Time and reversibility": "exp020 exp020b exp020c",
+    "Time and reversibility": "exp020 exp020b exp020c exp071",
 }
 
 

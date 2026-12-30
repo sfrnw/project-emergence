@@ -2,6 +2,8 @@
 
 **Aleksandr Safronov** · *in collaboration with AI* · [Read the notebook in order](https://sfrnw.github.io/project-emergence/notebook/)
 
+[How much comes back after one mistake?](https://sfrnw.github.io/project-emergence/notebook/083.html) · A reversible gas restored about half the contrast on average after one bit changed. [Why some trials fell below half](reports/negative_results/adversarial_review_exp071.md)
+
 [Which neighbors traded least often?](https://sfrnw.github.io/project-emergence/notebook/082.html) · The ranking reversed at 36 sites. [See the counts](reports/daily/2026-12-30_exp070i_technical.md)
 
 [Try the scheduling control](https://sfrnw.github.io/project-emergence/#passage) · In a line of slots, a label one step away can miss the target forever when every trade succeeds. [When this happens](reports/negative_results/adversarial_review_exp070g.md)
@@ -9,7 +11,7 @@
 <!-- progress-cover:start -->
 <p align="center">
   <a href="https://sfrnw.github.io/project-emergence/">
-    <img src="assets/emergence-progress.png" width="920" alt="Project Emergence audited scoreboard: 16/28 evidence checks across 7 stages." />
+    <img src="assets/emergence-progress.png" width="920" alt="Project Emergence audited scoreboard: 17/28 evidence checks across 7 stages." />
   </a>
 </p>
 <!-- progress-cover:end -->
@@ -21,7 +23,7 @@
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 13 Academic Papers</b></a> ·
   <a href="mathematics/lean/"><b>⚡ 80 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 89 AI Skeptic Audits</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 90 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
@@ -35,7 +37,7 @@ Imagine a universe with **no grid, no (x, y) coordinates, and no ruler**—just 
 
 **Our question:** Can *one* simple local rule make those dots self-organize into flat 2D space, a one-way arrow of time, and lasting particle-like patterns?
 
-**Honest answer right now:** **Still open** (`16/28` audited checks; `METRIC: 3/4`, `SPACE: 3/4`, `LOCALITY: 3/4`, `REALITY: 1/4`). In [a finite simulation](reports/daily/2026-12-29_exp062e_summary.md), two particles stayed closer when they sensed neighboring sites. A [broader test](reports/negative_results/adversarial_review_exp062d.md) failed against a weaker control. Every failed guess and counterexample stays on the record—read the **[3-minute plain-English tour (`START_HERE.md`)](START_HERE.md)**, browse the **[Collected Theorem Monograph PDF](https://sfrnw.github.io/project-emergence/papers/project_emergence_theorems.pdf)**, or spin the live 3D networks on the **[Interactive Dashboard](https://sfrnw.github.io/project-emergence/)**.
+**Honest answer right now:** **Still open** (`17/28` audited checks, including `TIME 3/4` for [reversible motion on grown surfaces](reports/daily/2026-12-30_exp071_summary.md)). In [a finite simulation](reports/daily/2026-12-29_exp062e_summary.md), two particles stayed closer when they sensed neighboring sites. A [broader test](reports/negative_results/adversarial_review_exp062d.md) failed against a weaker control. Every failed guess and counterexample stays on the record—read the **[3-minute plain-English tour (`START_HERE.md`)](START_HERE.md)**, browse the **[Collected Theorem Monograph PDF](https://sfrnw.github.io/project-emergence/papers/project_emergence_theorems.pdf)**, or spin the live 3D networks on the **[Interactive Dashboard](https://sfrnw.github.io/project-emergence/)**.
 
 ---
 
@@ -70,7 +72,7 @@ Imagine a universe with **no grid, no (x, y) coordinates, and no ruler**—just 
 
 [**How flat 2D space crystallizes from random bits (PDF)**](https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf) · Eight plates built directly from archived data
 
-Follow the project in eight self-contained plates: distance from bits (Plate 1), why naive local rules collapse (Plate 2), Theorem 1's coordinate-free energy (Plate 3), prospective crystallization at `N = 36, 48, 64` vs `-3|E|` control (Plate 4), removing the connectivity guard in `EXP-050` and its connected-sum dumbbell traps (Plate 5), local flatness vs global shape (Plate 6), reversible signal spread and single-snapshot timing (Plate 7), and the current `16/28` score (Plate 8).
+Follow the project in eight self-contained plates: distance from bits (Plate 1), why naive local rules collapse (Plate 2), Theorem 1's coordinate-free energy (Plate 3), prospective crystallization at `N = 36, 48, 64` vs `-3|E|` control (Plate 4), removing the connectivity guard in `EXP-050` and its connected-sum dumbbell traps (Plate 5), local flatness vs global shape (Plate 6), reversible signal spread and single-snapshot timing (Plate 7), and the earlier `16/28` score (Plate 8). The [live ledger](assets/progress.json) has since advanced to `17/28`.
 
 [![Cover: How flat 2D space crystallizes from random bits — 64 random bits in 3 disconnected pieces folding into an exact Ricci-flat 2D surface](visual_guide/pages/page-1.png)](https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf)
 
@@ -82,7 +84,7 @@ Follow the project in eight self-contained plates: distance from bits (Plate 1),
 <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=6"><img src="visual_guide/pages/page-6.png" width="104" alt="Plate 5: Removing hard global connectivity"></a>
 <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=7"><img src="visual_guide/pages/page-7.png" width="104" alt="Plate 6: Local flatness vs global shape"></a>
 <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=8"><img src="visual_guide/pages/page-8.png" width="104" alt="Plate 7: Signals, reversibility and time"></a>
-<a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=9"><img src="visual_guide/pages/page-9.png" width="104" alt="Plate 8: The current 16/28 score"></a>
+<a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=9"><img src="visual_guide/pages/page-9.png" width="104" alt="Plate 8: Historical 16/28 score"></a>
 </p>
 
 ### How does a disturbance travel? Can we tell how long it has travelled?
@@ -116,14 +118,14 @@ Follow the project in eight self-contained plates: distance from bits (Plate 1),
 ## Live audited scoreboard (7 stages)
 
 <!-- evidence:start -->
-**16/28 evidence checks** credited after hostile AI review *(measures audited coverage, not scientific completion)*.
+**17/28 evidence checks** credited after hostile AI review *(measures audited coverage, not scientific completion)*.
 
 | Stage | Checks | What We Found (Plain English) | Key Proof / Audit |
 |---|:---:|---|---|
 | **METRIC**<br><sub>Distance from bits</sub> | **3/4** | Proved distance lemma for fair bits; multi-lag null fix cut noisy false alarms from 30/30 to 0/30. | [Fair-bit lemma](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md) · [EXP-001f report](reports/daily/2026-12-24_session19_technical.md) |
 | **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | Exchange gave balanced spins in 12 of 16 starts versus 7 for single-copy cooling. Both produced three flat crystals. The paired difference in balance missed the pre-registered threshold (p = 0.0625). | [EXP-070d summary](reports/daily/2026-12-30_exp070d_summary.md) · [EXP-070d review](reports/negative_results/adversarial_review_exp070d.md) |
 | **LOCALITY**<br><sub>Self-wiring space</sub> | **3/4** | EXP-066b (3/3 PASS, 22/22 checks, Role 6 promoted 2/4 -> 3/4) self-wired 2D sheets from dense all-to-all weights: continuous Phase 1 beat bip-shuf 8W/0L MILP (p=0.0039) & local Phase 2 retained 56.8%/52.8% edges (16/16 W0 memory) with 48/48 opt=True MILP wins (8W/0L bip, 7W/0L gen). | [EXP-066b (LOCALITY 3/4)](reports/daily/2026-12-29_exp066b_technical.md) · [Role 6 promotion audit](reports/negative_results/adversarial_review_exp066b.md) |
-| **TIME**<br><sub>Arrow of time</sub> | **2/4** | Reversible rules with broken line-momentum symmetries separate 1-bit rewind chaos 12x-21x cleanly (10/10 gates; capped on fixed grids). | [EXP-020c report](reports/daily/2026-12-27_exp020c_technical.md) · [Line-invariant proof](mathematics/proofs/margolus_gas_line_invariants.md) |
+| **TIME**<br><sub>Arrow of time</sub> | **3/4** | The gas rewound exactly on 40 eligible graphs. After one error the mean return was 50 to 53 percent. The inverse law also mixed from the special start. | [Time on grown surfaces](reports/daily/2026-12-30_exp071_summary.md) · [Replay and limits](reports/negative_results/adversarial_review_exp071.md) |
 | **OBJECTS**<br><sub>Lasting particles</sub> | **2/4** | Two independent detectors agreed on all 900 collision tests: Critters kept a glider pair in 5/9 classes, Conway's Life in 0/71. | [EXP-007l report](reports/daily/2026-12-24_session23_technical.md) · [Role 6 replay](reports/negative_results/adversarial_review_session23.md) |
 | **SCALE**<br><sub>Universal laws</sub> | **2/4** | Three distinct 2D micro-rules collapsed onto the same critical scaling law (160/160 converged runs), cleanly separated from mean-field. | [EXP-006d report](reports/daily/2026-12-24_session20_technical.md) · [EXP-022b surfaces](reports/daily/2026-12-27_exp022b_technical.md) |
 | **REALITY**<br><sub>One unified rule</sub> | **1/4** | The two particles stayed closer in all 18 comparisons against a site-only rule of equal weight. The weaker control remained competitive. | [Follow-up comparison](reports/daily/2026-12-29_exp062e_summary.md) · [Decision and limits](reports/negative_results/adversarial_review_exp062e.md) |
@@ -150,7 +152,7 @@ Every credited score is governed by our independent cross-model audits ([Week 1 
 - [`mathematics/papers/`](mathematics/papers/) — 13 publication-grade AMS/arXiv-style academic papers (strict mathematical prose, zero internal lab jargon) + the collected monograph [`project_emergence_theorems.pdf`](mathematics/papers/project_emergence_theorems.pdf) covering all 80 Lean 4.37.1 proofs (rebuilt via `python mathematics/papers/build_proof_pdfs.py`).
 - [`mathematics/proofs/`](mathematics/proofs/) — 26 certified lemmas, propositions, and no-go theorems (`[DERIVED]`).
 - [`mathematics/lean/`](mathematics/lean/) — 80 pure Lean 4.37.1 kernel-verified core proofs across 15 modules (zero `sorry`, zero custom axioms).
-- [`reports/negative_results/`](reports/negative_results/) — 89 adversarial Role 6 reviews & rival-model referee audits.
+- [`reports/negative_results/`](reports/negative_results/) — 90 adversarial Role 6 reviews & rival-model referee audits.
 - [`reports/daily/`](reports/daily/) — Session-by-session technical reports and plain summaries.
 - [`reports/verification/`](reports/verification/) — Independent kernel replays and numerical corrections (post-hoc repairs never overwrite primary `results/`).
 - [Research by topic](research/) covers geometry, transport, time, measurements, proofs and controls.

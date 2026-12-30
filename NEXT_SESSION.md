@@ -1,6 +1,10 @@
-# Next steps after replica exchange
+# Next steps after reversible motion on grown surfaces
 
-30 December 2026 · SPACE 3/4 · LOCALITY 3/4 · REALITY 1/4 · Total 16/28
+30 December 2026 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · REALITY 1/4 · Total 17/28
+
+## Time and the geometry control
+
+[EXP-071](reports/daily/2026-12-30_exp071_technical.md) passed on 40 qualifying graphs. The two opposite-color flips act independently on disjoint classes and their contrast effects add. Do not count these as separate evidence of chaos. Next distinguish a parity effect from a geometry effect. Compare same-color and opposite-color interventions on matched grown surfaces with an independent perturbation control. Precompute power at the surface level and freeze before any fresh starts. An eventual non-flat control will need a reversible port pairing that does not import a lattice. No claim that time is intrinsic to the law.
 
 ## 1. Gravity
 

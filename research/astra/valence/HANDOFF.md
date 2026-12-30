@@ -1,6 +1,10 @@
 # Valence and reversal studies · handoff
 
-Updated 30 December 2026. **16/28 is the reviewed count** at the cff9025 baseline. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
+Updated 30 December 2026. **17/28 is the reviewed count** after EXP-071. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
+
+## 30 December · Interrupted motion study completed
+
+Collected the graphics, PDF and EXP-071 work through 679698f in merge 6dc686d. No need to collect those commits again. The pre-run correction at 5e6f029 distinguishes the two return estimators and the sample-size risk. Raw files at 7e42897 are immutable. [Review](../../../reports/negative_results/adversarial_review_exp071.md) approved TIME 3/4 and vetoed the individual half bound. The separate second-only replay shows exact additivity. The next open issue is same-color interference versus geometric confinement. See [next session](../../../NEXT_SESSION.md). The figure engine now limits background uploads and draws without WebGL.
 
 ## 30 December · Collection and archived exchange links
 

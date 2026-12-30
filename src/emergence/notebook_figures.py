@@ -177,6 +177,37 @@ def marked_history(url):
                   url, "Recorded sequences")
 
 
+def mixing(url):
+    """Signed contrasts of the two halves, averaged within start banks then over surfaces."""
+    import numpy as np
+    folder = ROOT / "results/EXP-071"
+    report = json.loads((folder/"summary.json").read_text(encoding="utf-8"))
+    plots = []
+    with np.load(folder/"curves.npz") as archive:
+        for n in (36, 48, 64):
+            keys = [f"{n}_{r['seed']}" for r in report["runs"] if r["n"] == n]
+            name = f"{n} sites · {len(keys)} surfaces"
+            svg = [f'<text x="40" y="16">{name}</text>']
+            for v in (0, .5, 1):
+                y = 124 - 96*v
+                svg.append(f'<path class="rule" d="M40 {y:g}h384"/><text x="33" y="{y+4:g}" text-anchor="end">{v:g}</text>')
+            for t in (0, 24, 48, 72, 96):
+                svg.append(f'<text x="{40+4*t}" y="168" text-anchor="middle">{t}</text>')
+            for rule, css, label, x in (("free", "alt", "Free", 270), ("main", "fix", "With collisions", 315)):
+                a = np.mean([archive[key+"_"+rule] for key in keys], axis=0)
+                if a.shape != (97,) or not np.all((-0.25 <= a) & (a <= 1)):
+                    raise ValueError(f"Check axis range for {name}")
+                points = " ".join(f"{40+4*t},{124-96*v:.3f}" for t, v in enumerate(a))
+                svg.append(f'<g class="{css}"><text x="{x}" y="16">{label}</text><polyline points="{points}"/></g>')
+            plots.append(f'<svg class="lines" data-reveal="40 424 96" viewBox="0 0 448 178" role="img" '
+                         f'aria-label="{name}. The initial contrast repeatedly returns under free motion. '
+                         f'With collisions it stays near zero after mixing.">{"".join(svg)}</svg>')
+    return figure("Does the original contrast come back?", "".join(plots),
+                  "The curves show the average filling difference between the two halves over 96 rounds. "
+                  "Pink shows free motion. Blue shows collisions. Each surface contributes 64 starts. "
+                  "These are forward runs, before any deliberate reversal.", url, "Recorded curves")
+
+
 def arrival(url):
     """Exact chance of a first visit from slot 5 of seven, by round."""
     grid = passage_panel(ROOT)
@@ -265,6 +296,8 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
+    if n == 83:
+        return mixing(data + "curves.npz")
     if n == 81:
         return walker_paths(data + "summary.json")
     if n == 80:

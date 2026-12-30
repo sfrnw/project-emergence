@@ -119,7 +119,7 @@ def ports(A):
     return order
 
 
-def examine(A, rng):
+def initial(A, rng):
     n, L, D, order = len(A), Links(A), distances(A), ports(A)
     dot = rng.integers(n, size=64)
     side = np.zeros((64, n), bool)
@@ -138,7 +138,12 @@ def examine(A, rng):
     p1 = np.array([at[int(d), order[d][i]] for d, i in zip(dot, first)])
     mates = [order[d][i] for d, i in zip(dot, toward)]
     p2 = np.array([at[m, order[m][i]] for m, i in zip(mates, second)])
-    near = side[:, L.home]
+    return L, D, dot, x0, p1, p2, side[:, L.home]
+
+
+def examine(A, rng):
+    n = len(A)
+    L, D, dot, x0, p1, p2, near = initial(A, rng)
     def split(x):
         return ((x & near).sum(1)-(x & ~near).sum(1))/(2*n)
     start, r = split(x0), np.arange(64)

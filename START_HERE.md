@@ -49,29 +49,29 @@ Each study starts with a prediction and a way to disprove it. The public record 
 - **What worked:** We proved a clean mathematical lemma ([symmetric binary pseudometric](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md)) showing fair flipping bits define a valid distance—no coordinates needed. In [`EXP-001f`](reports/daily/2026-12-24_session19_technical.md), fixing our statistical null cut false-alarm edges on pure noisy chains from `30/30` down to `0/30`.
 - **The catch:** When bits get "sticky" and flip very slowly, finite recordings lose statistical power—so it stays at `3/4`.
 
-### Stage 2 · SPACE (`2/4`) — *Can random links fold into a flat 2D sheet?*
+### Stage 2 · SPACE (`3/4`) — *Can random links fold into a flat 2D sheet?*
 - **What worked:**
   - First, in [`EXP-017`](reports/daily/2026-12-24_session40_technical.md), random 4-link networks folded into defect-free flat tori (donuts) and Klein bottles (`24/24` at `N=36`; `3/12` at `N=80`). **Catch:** the rule asked for "2 squares per link", smuggling 2D in by hand.
   - Next, in [`EXP-040`](reports/daily/2026-12-28_exp040_technical.md), we removed square counting, fixed degree-4, and forced two-coloring. Keeping only alternating spins + local flatness under 3 warm-up cooling waves crystallized **`10/16` (`62.5%`) exact defect-free flat tori and Klein bottles at `N=36`** vs **`0/8`** when spins were switched off!
 - **Two honest catches:**
-  1. At `N=48`, the cooling schedule froze early (`0/16`), so `SPACE` stays at `2/4` until `N=48` passes prospectively.
+  1. The original 48-site schedule froze early (0/16). [Later cooling runs](reports/negative_results/adversarial_review_exp046.md) earned the third check. The [64-site test](reports/negative_results/adversarial_review_exp048.md) had mixed results.
   2. Counting flat square surfaces at selected sizes up to `N=480` ([`A01` Census](research/astra/A01/REPORT.md)) uncovered a surprise: low-symmetry **Klein bottles hijack `63.8%` of the labeled graph mass into skinny tubes!**
 
 <p align="center">
   <img src="assets/cards/klein-bottle-surprise.png" width="760" alt="Why random flat space collapses into skinny Klein bottle tubes" />
 </p>
 
-### Stage 3 · LOCALITY (`2/4`, Active Frontier) — *If everyone talks to everyone, do neighborhoods form?*
+### Stage 3 · LOCALITY (`3/4`) — *If everyone talks to everyone, do neighborhoods form?*
 - **What worked:** Starting from noisy all-to-all links (`EXP-008v`), a network stays connected and keeps its links in `22/22` runs.
-- **The catch:** Distances match a randomly shuffled shortcut web—not a 2D map. Tuning local curvature (`EXP-008k/l`) traps networks between tight disconnected islands and shortcut webs; the "flat" middle is a mirage (`16%` truly flat), and penalizing both snaps all bridges (`0/18`).
+- [Later runs](reports/negative_results/adversarial_review_exp066b.md) retained early links while growing sheets from dense weights. Reliable defect-free surfaces with that memory remain an open problem.
 
 <p align="center">
   <img src="assets/cards/ollivier-ricci-dilemma.png" width="760" alt="Why local Ollivier-Ricci curvature traps networks between islands and shortcut webs" />
 </p>
 
-### Stage 4 · TIME (`2/4`, Capped) — *How can a reversible rule still feel one-way?*
+### Stage 4 · TIME (`3/4`) — *How can a reversible rule still feel one-way?*
 - **What worked:** Every microscopic rule tested in [`EXP-020c`](reports/daily/2026-12-27_exp020c_technical.md) rewinds with `0/480` errors when untouched. Flip **one single bit** before rewinding: rules that break hidden diagonal line symmetries ([exact proof](mathematics/proofs/margolus_gas_line_invariants.md)) scramble **`12x–21x` harder** than integrable gas rules (`10/10` gates passed).
-- **The catch:** Hard-capped at `2/4` because these runs live on a supplied grid instead of self-emergent space.
+- [The gas on grown surfaces](reports/daily/2026-12-30_exp071_summary.md) rewound exactly in all 2,560 main trials. Changing one bit before rewinding left about half the initial contrast on average. Only 40 of 84 graphs qualified and the links stayed fixed during motion. [Watch the comparison](https://sfrnw.github.io/project-emergence/notebook/083.html).
 
 ### Stage 5 · OBJECTS (`2/4`, Capped) — *Can moving patterns survive collisions?*
 - **What worked:** Two independent period-verified detectors agreed across all `900` collision tests ([`EXP-007l`](reports/daily/2026-12-24_session23_technical.md)): reversible `Critters` kept a surviving glider pair in `5/9` collision classes, while `Conway's Life` kept `0/71`.

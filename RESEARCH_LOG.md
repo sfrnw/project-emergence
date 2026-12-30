@@ -329,3 +329,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 30 December 2026 — Exchange links on archived starts
 
 [EXP-070i](reports/daily/2026-12-30_exp070i_technical.md) failed H111a on the internal split. The early leader lost nine of twelve comparisons at 36 sites. [Independent review](reports/negative_results/adversarial_review_exp070i.md) confirmed all 4,160 decisions. [Notebook 82](docs/notebook/082.html) shows both comparisons. Entry 15 now rounds the corrected replay directly to 0.01355 bits. The total remains 16/28.
+
+## 30 December 2026 — Session 83 · Reversible motion on grown surfaces
+
+[EXP-071](reports/daily/2026-12-30_exp071_technical.md) met H112a–c after a [pre-run clarification](experiments/EXP-071/ADDENDUM.md) of averaging and power. [Independent review](reports/negative_results/adversarial_review_exp071.md) approved TIME 3/4, bringing the total to 17/28. The individual half-return bound failed in 977 of 2,560 trials. [Notebook 83](docs/notebook/083.html) plots 97 time points for both rules at three sizes. The collision law operates after the graph has stopped changing.

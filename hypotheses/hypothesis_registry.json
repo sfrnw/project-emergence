@@ -3040,6 +3040,42 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H112a",
+      "title": "The reversible gas passed the finite rewind, particle count, propagation and relabeling checks on 40 eligible grown graphs.",
+      "experiment": "EXP-071",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H112b",
+      "title": "The forward and inverse laws mixed a concentrated start on the selected surfaces while free motion revived.",
+      "experiment": "EXP-071",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H112c",
+      "title": "Mean one-flip and two-flip returns met the specified bands. The individual half-return bound failed in 977 of 2,560 starts.",
+      "experiment": "EXP-071",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ15"
+      ]
     }
   ]
 }

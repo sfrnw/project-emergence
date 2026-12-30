@@ -41,7 +41,7 @@
         const k = Math.floor(at + 1e-6);
         grids.forEach(g => [...g.children].forEach(row => [...row.children].forEach((cell, j) => cell.classList.toggle("later", j >= k))));
         covers.forEach(c => {
-          c.rect.setAttribute("width", c.x0 + (c.x1 - c.x0)*at/last + 7);
+          c.rect.setAttribute("width", c.x0 + (c.x1 - c.x0)*at/last + (last > 30 ? 1 : 7));
           c.marks.forEach(m => { m.style.opacity = at >= last ? 1 : 0; });
         });
         range.value = at;
@@ -54,7 +54,7 @@
       const step = now => {
         const dt = Math.min(.1, (now - then)/1000 || 0); then = now;
         if (on && seen) {
-          if (at >= last) { hold += dt; if (hold > 3) { at = 0; hold = 0; } } else at = Math.min(last, at + 1.5*dt);
+          if (at >= last) { hold += dt; if (hold > 3) { at = 0; hold = 0; } } else at = Math.min(last, at + Math.max(1.5, last/10)*dt);
           paint();
         }
         requestAnimationFrame(step);

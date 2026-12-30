@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-30T19:15:55.342405+00:00",
-  "node_count": 481,
-  "edge_count": 311,
+  "generated_utc": "2026-12-30T20:43:29.937273+00:00",
+  "node_count": 485,
+  "edge_count": 314,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2441,6 +2441,24 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H112a",
+      "type": "Hypothesis",
+      "label": "H112a: The reversible gas passed the finite rewind, particle count, propagation and relabeling checks on 40 eligible grown graphs.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H112b",
+      "type": "Hypothesis",
+      "label": "H112b: The forward and inverse laws mixed a concentrated start on the selected surfaces while free motion revived.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H112c",
+      "type": "Hypothesis",
+      "label": "H112c: Mean one-flip and two-flip returns met the specified bands. The individual half-return bound failed in 977 of 2,560 starts.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -3068,6 +3086,12 @@
       "id": "exp:EXP-070i",
       "type": "Experiment",
       "label": "Exchange link comparison on archived starts",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-071",
+      "type": "Experiment",
+      "label": "Reversible mixing on self-grown surfaces",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -6191,6 +6215,36 @@
       "evidence": "The selected exchange links failed the test on the remaining starts. The early leader lost nine of twelve comparisons at 36 sites and won six with five ties at 48.",
       "confidence": 1.0,
       "source_ref": "reports/verification/070h_links/summary.json",
+      "date": "2026-12-30",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-071",
+      "target": "hyp:H112a",
+      "type": "Supports",
+      "evidence": "The reversible gas passed the finite rewind, particle count, propagation and relabeling checks on 40 eligible grown graphs.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-071/summary.json",
+      "date": "2026-12-30",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-071",
+      "target": "hyp:H112b",
+      "type": "Supports",
+      "evidence": "The forward and inverse laws mixed a concentrated start on the selected surfaces while free motion revived.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-071/summary.json",
+      "date": "2026-12-30",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-071",
+      "target": "hyp:H112c",
+      "type": "Supports",
+      "evidence": "Mean one-flip and two-flip returns met the specified bands. The individual half-return bound failed in 977 of 2,560 starts.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-071/summary.json",
       "date": "2026-12-30",
       "epistemic_status": "OBSERVED"
     }
