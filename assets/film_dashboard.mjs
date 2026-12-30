@@ -127,6 +127,15 @@ for (const size of [36,48]) {
   await sleep(220);
   await shot("marked-" + size + ".png");
 }
+await run("document.getElementById('passage').scrollIntoView({block:'center'})");
+await sleep(550);
+const priorPass = await run("passage.frame");
+await sleep(1550);
+if (priorPass === await run("passage.frame")) throw new Error("First-passage chart did not advance");
+await run("passage.play=false; passage.at=9; drawPass(true)");
+await sleep(270);
+if (await run("passage.frame") !== 9) throw new Error("First-passage pause failed");
+await shot("passage.png");
 socket.close();
 child.kill();
 process.exit(0);

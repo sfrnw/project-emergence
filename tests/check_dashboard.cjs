@@ -205,6 +205,21 @@ for (const n of [36,48]) {
     assert.ok(document.getElementById('timeScore').textContent.includes('of '+(n===36?11:4)+' runs'));
   }
 }
+for (const n of [7,8]) for (const p of ['0','1/5','1/2','4/5','1']) for (let start=1;start<n;start++) {
+  for (const [id,value] of Object.entries({passN:n,passP:p,passStart:start})) document.getElementById(id).value = String(value);
+  const passage = vm.runInContext('passage',context);
+  for (let t=0;t<10;t++) {
+    passage.at = t;
+    context.drawPass(true);
+    const chart = document.getElementById('passChart').innerHTML;
+    assert.equal(chart.match(/<circle /g).length,2*(t+1));
+    assert.doesNotMatch(chart,/undefined|NaN/);
+    if (p==='1' && t===9) {
+      assert.equal(document.getElementById('passAlt').textContent, 'Alternating order · '+(start===2?'100.00':'0.00')+'%');
+      assert.equal(document.getElementById('passFixed').textContent,'Fixed order · 100.00%');
+    }
+  }
+}
 require('./check_binding.cjs')(context, document, script);
 // Run the animation clock by hand. Shapes must turn and the film must advance, and Pause must hold the film.
 {
@@ -227,6 +242,16 @@ require('./check_binding.cjs')(context, document, script);
   play(5);
   assert.ok(film.at > 2, "The film stands still");
   for (const id of ["closeLinks", "crystalLinks", "exchangeLinks", "gravityLinks", "capLinks", "curvLinks"]) assert.ok(stage.turn[id] > .5, id + " does not turn");
+  const passage = vm.runInContext('passage',live);
+  assert.ok(passage.frame>=5);
+  const fixed = passage.at;
+  passage.play = false;
+  play(1);
+  assert.equal(passage.at,fixed);
+  passage.play = true;
+  stage.shown.passChart=false;
+  play(1);
+  assert.equal(passage.at,fixed);
   const timing = vm.runInContext("timing",live);
   assert.ok(timing.frame >= 5, "Final rounds did not advance");
   const frozen = timing.at;

@@ -1601,15 +1601,19 @@ if __name__ == "__main__":
         "id": "exp:EXP-070f", "type": "Experiment",
         "label": "Marked walker delivery with pre-offer selection", "epistemic_status": "OBSERVED",
     })
+    s1_nodes.append({
+        "id": "exp:EXP-070g", "type": "Experiment",
+        "label": "Exact first visits under independent offers", "epistemic_status": "DERIVED",
+    })
     for h in registry["hypotheses"]:
-        if h["experiment"] in {"EXP-070", "EXP-062c", "EXP-062d", "EXP-062e", "EXP-070b", "EXP-070c", "EXP-070d", "EXP-070e", "EXP-070f"}:
+        if h["experiment"] in {"EXP-070", "EXP-062c", "EXP-062d", "EXP-062e", "EXP-070b", "EXP-070c", "EXP-070d", "EXP-070e", "EXP-070f", "EXP-070g"}:
             exp = h["experiment"]
             s1_edges.append({
                 "source": "exp:" + exp, "target": "hyp:" + h["id"],
                 "type": "Supports" if h["status"] == "supported" else "Contradicts",
                 "evidence": h["title"], "confidence": 1.0,
                 "source_ref": f"results/{exp}/summary.json",
-                "date": "2026-12-30" if exp in {"EXP-070b", "EXP-070c", "EXP-070d", "EXP-070e", "EXP-070f"} else "2026-12-29",
-                "epistemic_status": "OBSERVED",
+                "date": "2026-12-30" if exp in {"EXP-070b", "EXP-070c", "EXP-070d", "EXP-070e", "EXP-070f", "EXP-070g"} else "2026-12-29",
+                "epistemic_status": "DERIVED" if exp == "EXP-070g" else "OBSERVED",
             })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

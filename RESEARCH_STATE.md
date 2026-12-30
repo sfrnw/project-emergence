@@ -1,6 +1,8 @@
-# Project Emergence after following marked copies
+# Project Emergence after isolating the exchange schedule
 
-30 December 2026 · 109 suites · 26 certified theorems · 80 Lean statements · 86 reviews · [Local dashboard](docs/index.html#marked)
+30 December 2026 · 110 suites · 26 certified theorems · 80 Lean statements · 87 reviews · [Local dashboard](docs/index.html#passage)
+
+[EXP-070g](reports/daily/2026-12-30_exp070g_summary.md) passed the two finite tests of first-visit probability. The [independent audit](reports/negative_results/adversarial_review_exp070g.md) limits the result to independent offers on the specified grid. SPACE stays at 3/4.
 
 [EXP-070f](reports/daily/2026-12-30_exp070f_summary.md) passed in the preselected subgroup. [Independent review](reports/negative_results/adversarial_review_exp070f.md) traced 99 of 103 qualifying observations to marked walkers. All exact graph and sign matches occurred on the first round. SPACE stays at 3/4.
 

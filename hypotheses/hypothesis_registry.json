@@ -2988,6 +2988,32 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H109a",
+      "title": "In the independent-offer calculation, the mean arrival probability from slots 1 to 3 exceeded that from slot 5 in all twelve interior comparisons.",
+      "experiment": "EXP-070g",
+      "status": "supported",
+      "epistemic_tag": "DERIVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H109b",
+      "title": "For a label starting in slot 5, fixed odd-first offers beat alternating order in all six interior comparisons in the scheduling control.",
+      "experiment": "EXP-070g",
+      "status": "supported",
+      "epistemic_tag": "DERIVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

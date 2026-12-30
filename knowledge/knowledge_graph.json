@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-30T10:35:46.008760+00:00",
-  "node_count": 474,
-  "edge_count": 307,
+  "generated_utc": "2026-12-30T13:43:04.070564+00:00",
+  "node_count": 477,
+  "edge_count": 309,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2417,6 +2417,18 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H109a",
+      "type": "Hypothesis",
+      "label": "H109a: In the independent-offer calculation, the mean arrival probability from slots 1 to 3 exceeded that from slot 5 in all twelve interior comparisons.",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "hyp:H109b",
+      "type": "Hypothesis",
+      "label": "H109b: For a label starting in slot 5, fixed odd-first offers beat alternating order in all six interior comparisons in the scheduling control.",
+      "epistemic_status": "DERIVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -3027,6 +3039,12 @@
       "type": "Experiment",
       "label": "Marked walker delivery with pre-offer selection",
       "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-070g",
+      "type": "Experiment",
+      "label": "Exact first visits under independent offers",
+      "epistemic_status": "DERIVED"
     }
   ],
   "edges": [
@@ -6111,6 +6129,26 @@
       "source_ref": "results/EXP-070f/summary.json",
       "date": "2026-12-30",
       "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-070g",
+      "target": "hyp:H109a",
+      "type": "Supports",
+      "evidence": "In the independent-offer calculation, the mean arrival probability from slots 1 to 3 exceeded that from slot 5 in all twelve interior comparisons.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-070g/summary.json",
+      "date": "2026-12-30",
+      "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "exp:EXP-070g",
+      "target": "hyp:H109b",
+      "type": "Supports",
+      "evidence": "For a label starting in slot 5, fixed odd-first offers beat alternating order in all six interior comparisons in the scheduling control.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-070g/summary.json",
+      "date": "2026-12-30",
+      "epistemic_status": "DERIVED"
     }
   ]
 }

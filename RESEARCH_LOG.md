@@ -317,3 +317,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 30 December 2026 — Following marked copies
 
 [EXP-070f](reports/daily/2026-12-30_exp070f_technical.md) passed H108a in the selected subgroup. The [independent review](reports/negative_results/adversarial_review_exp070f.md) traced all twelve first successes to marked copies. All six exact matches occurred in the first exchange round. [View all 32 starts](docs/index.html#marked). The total remains 16/28.
+
+## 30 December 2026 — Exact scheduling control
+
+[EXP-070g](reports/daily/2026-12-30_exp070g_technical.md) passed both finite grid tests. [Independent review](reports/negative_results/adversarial_review_exp070g.md) checked 1,300 exact fractions and found that slot 2 can outperform slot 1. This control omits network dynamics. [Try the calculated probabilities](docs/index.html#passage). The total remains 16/28.

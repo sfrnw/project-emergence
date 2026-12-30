@@ -287,6 +287,7 @@ def gravity_panel():
 
 
 def build_dashboard() -> Path:
+    from emergence.passage_panel import passage_panel, PASSAGE_HTML, PASSAGE_JS
     from emergence.occupancy_panel import occupancy_panel, crossed_panel, marked_panel, OCCUPANCY_HTML, OCCUPANCY_JS
     from emergence.transport_panel import transport_panel, TRANSPORT_HTML, TRANSPORT_JS
     from emergence.binding_panel import binding_panel, BINDING_HTML, BINDING_JS
@@ -347,6 +348,7 @@ def build_dashboard() -> Path:
         "transport": transport_panel(ROOT),
         "orders": transport_panel(ROOT, "070c"),
         "occupancy": occupancy_panel(ROOT),
+        "passage": passage_panel(ROOT),
         "crossed": crossed_panel(ROOT),
         "marked": marked_panel(ROOT),
         "massCurve": mass_curve(),
@@ -1032,6 +1034,7 @@ def build_dashboard() -> Path:
 {BINDING_HTML}
 {TRANSPORT_HTML}
 {OCCUPANCY_HTML}
+{PASSAGE_HTML}
 
   <!-- § 2 · 7-CHAPTER SCOREBOARD -->
   <h2 id="scoreboard"><span class="sec-num">§ 2</span> The Seven-Chapter Scoreboard</h2>
@@ -1675,6 +1678,8 @@ function startStage() {{
     for (const name of ['pointerup', 'pointercancel']) el.addEventListener(name, () => {{ from = null; }});
     el.dragging = () => from !== null;
   }}
+  stage.shown.passChart = true;
+  if (window.IntersectionObserver) new IntersectionObserver(q => {{ stage.shown.passChart = q[0].isIntersecting; }}).observe(document.getElementById('passChart'));
   stage.shown.timeChart = true;
   if (window.IntersectionObserver) new IntersectionObserver(q => {{ stage.shown.timeChart = q[0].isIntersecting; }}).observe(document.getElementById('timeChart'));
   stage.shown.walkChart = true;
@@ -1683,6 +1688,10 @@ function startStage() {{
   const tick = now => {{
     const dt = Math.min(.05, (now - last)/1000 || 0);
     last = now;
+    if (passage.play && stage.shown.passChart) {{
+      passage.at = (passage.at + dt*1.35) % 12;
+      drawPass();
+    }}
     if (timing.play && stage.shown.timeChart) {{
       timing.at = (timing.at + dt*1.35) % 12;
       drawTime();
@@ -2038,6 +2047,7 @@ renderPulse();
 {BINDING_JS}
 {TRANSPORT_JS}
 {OCCUPANCY_JS}
+{PASSAGE_JS}
 startStage();
 renderClosing();
 renderCrystal();

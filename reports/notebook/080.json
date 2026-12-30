@@ -1,0 +1,12 @@
+[
+  {
+    "n": 80,
+    "title": "When every trade succeeds, a label can still get stuck",
+    "lead": "In a line of seven slots, a label starting in slot 5 reached the target with a 71.21% chance under a fixed order and a 1.98% chance under a changing order when each trade had an 80% chance.",
+    "body": [
+      "We stripped away the network and followed just one label. Every neighboring pair got one chance to trade per round. Both rules started with the same pairs. One repeated the order each round. The other reversed it every other round. We calculated the exact chance of a visit to slot zero within ten rounds.",
+      "Try a 100% chance of trading. Under the changing order a label in slot 1 goes to 2, then 3, then back to 2 and 1. The next two rounds repeat the same loop. A label starting in slot 2 visits zero in the first round. Starting closer did not always help."
+    ],
+    "limit": "In the earlier network experiments, how likely a trade was depended on the networks themselves. This calculation shows what order can do in a simplified model. It cannot say which schedule will deliver a balanced network."
+  }
+]
