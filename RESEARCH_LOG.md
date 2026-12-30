@@ -301,3 +301,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 30 December 2026 — Exchange at equal local effort
 
 [EXP-070b](reports/daily/2026-12-30_exp070b_technical.md) failed both registered criteria. [Independent review](reports/negative_results/adversarial_review_exp070b.md) checked 18,000 snapshots and found no repair among seven qualifying arrivals. Four replays matched bit for bit. SPACE stays at 3/4 and the ledger at 16/28. [Watch the recorded paths](docs/index.html#transport).
+
+## 30 December 2026 — Exchange order and joint endpoints
+
+[EXP-070c](reports/daily/2026-12-30_exp070c_technical.md) passed H105b on fresh starts. The joint endpoint occurred in 11/16 ALT versus 2/16 OFF runs. FIX made one full trip. H105a failed. The [independent review](reports/negative_results/adversarial_review_exp070c.md) limits the result to the registered endpoint. [Follow the recorded slots](docs/index.html#orders). No score change.

@@ -11,7 +11,7 @@ SOURCES = ROOT / "reports/notebook"
 OUT = ROOT / "docs/notebook"
 GH = "https://github.com/sfrnw/project-emergence/blob/main/"
 EXPERIMENTS = """020+020b+020c 022b 024 026 028 030 032 034 036 038
-040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b""".split()
+040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c""".split()
 
 
 def sources(n):
@@ -57,6 +57,7 @@ def sources(n):
         73: ("binding", "Compare the final networks"),
         74: ("binding", "Explore both studies"),
         75: ("transport", "Watch all 16 pairs"),
+        76: ("orders", "Compare the two exchange orders"),
     }.items():
         if n == number:
             links.insert(0, (caption, "../index.html#" + anchor))

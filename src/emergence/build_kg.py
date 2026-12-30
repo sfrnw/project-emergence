@@ -1585,15 +1585,19 @@ if __name__ == "__main__":
         "id": "exp:EXP-070b", "type": "Experiment",
         "label": "Replica exchange at equal local effort", "epistemic_status": "OBSERVED",
     })
+    s1_nodes.append({
+        "id": "exp:EXP-070c", "type": "Experiment",
+        "label": "Swap order and balanced endpoints without like-sign edges", "epistemic_status": "OBSERVED",
+    })
     for h in registry["hypotheses"]:
-        if h["experiment"] in {"EXP-070", "EXP-062c", "EXP-062d", "EXP-062e", "EXP-070b"}:
+        if h["experiment"] in {"EXP-070", "EXP-062c", "EXP-062d", "EXP-062e", "EXP-070b", "EXP-070c"}:
             exp = h["experiment"]
             s1_edges.append({
                 "source": "exp:" + exp, "target": "hyp:" + h["id"],
                 "type": "Supports" if h["status"] == "supported" else "Contradicts",
                 "evidence": h["title"], "confidence": 1.0,
                 "source_ref": f"results/{exp}/summary.json",
-                "date": "2026-12-30" if exp == "EXP-070b" else "2026-12-29",
+                "date": "2026-12-30" if exp in {"EXP-070b", "EXP-070c"} else "2026-12-29",
                 "epistemic_status": "OBSERVED",
             })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

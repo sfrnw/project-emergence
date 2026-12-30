@@ -136,7 +136,8 @@ for (const [i, run] of gravityRuns.entries()) {
   }
   if (run.key.startsWith("frozen")) assert.equal(run.frames[7].phase, "Warm-up round 80");
 }
-for (const n of [36,48]) for (let j=0; j<8; j++) {
+for (const arm of ['on','alt','fix']) for (const n of [36,48]) for (let j=0; j<8; j++) {
+  document.getElementById("walkArm").value = arm;
   document.getElementById("walkN").value = String(n);
   document.getElementById("walkSeed").value = String(j);
   const walk = vm.runInContext("walk", context);
@@ -147,6 +148,11 @@ for (const n of [36,48]) for (let j=0; j<8; j++) {
     assert.equal(graph.match(/<polyline/g).length, n===36 ? 7 : 8);
     assert.doesNotMatch(graph, /undefined|NaN/);
     assert.equal(document.getElementById("walkStep").value, String(t+1));
+    assert.equal(document.getElementById("walkOther").hidden, arm==='on');
+    assert.equal(document.getElementById("walkStory").href, arm==='on'?'notebook/075.html':'notebook/076.html');
+    for (const id of ['walkArrival','walkOn','walkOff']) {
+      assert.doesNotMatch(document.getElementById(id).textContent, /undefined|NaN/);
+    }
   }
 }
 require('./check_binding.cjs')(context, document, script);

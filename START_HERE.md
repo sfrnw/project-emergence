@@ -82,6 +82,7 @@ Each study starts with a prediction and a way to disprove it. The public record 
 - **The catch:** Hard-capped at `2/4` until it runs inside a single co-evolving rule rather than a supplied or frozen substrate.
 
 ### Stage 7 · REALITY (`1/4`, One finite-model effect) — *One unified rule for everything*
+- [Checking the links as well as the signs](reports/daily/2026-12-30_exp070c_summary.md) gave 11 successes in 16 runs with alternating exchanges versus two with exchanges disabled. [Replay the three conditions](https://sfrnw.github.io/project-emergence/#orders).
 - [Trading whole networks](reports/daily/2026-12-30_exp070b_summary.md) gave no clear advantage in balancing plus and minus signs. [Follow the copies](https://sfrnw.github.io/project-emergence/#transport).
 - [Two particles stayed closer](reports/daily/2026-12-29_exp062e_summary.md) when they sensed nearby sites. A simpler rule at half strength remained competitive. [Compare the saved graphs](https://sfrnw.github.io/project-emergence/#binding).
 - No single coordinate-free rule has produced smooth 2D space, locality, an arrow of time, and interacting particles together. That is the real frontier.

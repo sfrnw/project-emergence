@@ -98,6 +98,12 @@ await run("document.getElementById('walkSeed').value='3'; walk.play=false; walk.
 await sleep(350);
 if (await run("walk.frame") !== 74) throw new Error("Transport did not pause");
 await shot("transport.png");
+for (const arm of ["fix","alt"]) {
+  const reading = await run("document.getElementById('walkSeed').value='0'; document.getElementById('walkArm').value='" + arm + "'; drawWalk(true); document.getElementById('walkOn').textContent");
+  if (!reading.includes("full trips")) throw new Error(reading);
+  await sleep(250);
+  await shot("walk-" + arm + ".png");
+}
 socket.close();
 child.kill();
 process.exit(0);

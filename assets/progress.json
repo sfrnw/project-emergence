@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 75,
-    "experiments": 105,
-    "tests_passed": 366,
+    "sessions": 76,
+    "experiments": 106,
+    "tests_passed": 373,
     "verified_papers": 46,
-    "refuted_hypotheses": 105,
+    "refuted_hypotheses": 106,
     "proved_theorems": 26,
-    "role6_audits": 82,
-    "kg_nodes": 464
+    "role6_audits": 83,
+    "kg_nodes": 467
   },
   "checks": [
     {
@@ -63,6 +63,8 @@
       "note": "Exchange gave balanced spins in 12 of 16 starts versus 7 for single-copy cooling. Both produced three flat crystals. The paired difference in balance missed the pre-registered threshold (p = 0.0625).",
       "plain_caveat": "At 64 dots, one of four graphs still had a link between like spins. None formed a flat crystal.",
       "key_links": [
+        { "label": "Order and like-sign links", "path": "reports/daily/2026-12-30_exp070c_summary.md" },
+        { "label": "Order review", "path": "reports/negative_results/adversarial_review_exp070c.md" },
         { "label": "Equal steps, exchanges on or off", "path": "reports/daily/2026-12-30_exp070b_summary.md" },
         { "label": "Exchange review", "path": "reports/negative_results/adversarial_review_exp070b.md" },
         { "label": "Replica exchange", "path": "reports/daily/2026-12-29_exp070_summary.md" },

@@ -2,7 +2,7 @@
 
 **Aleksandr Safronov** · *in collaboration with AI* · [Read the notebook in order](https://sfrnw.github.io/project-emergence/notebook/)
 
-[Watch the 16 paired runs](https://sfrnw.github.io/project-emergence/#transport) · Both groups ended with balanced signs in 7 of 16 runs. [What the comparison leaves open](reports/negative_results/adversarial_review_exp070b.md)
+[Compare the exchange schedules](https://sfrnw.github.io/project-emergence/#orders) · With alternating exchanges, 11 of 16 networks finished balanced with every link joining opposite signs. With exchanges off, two did. [Scope of the result](reports/negative_results/adversarial_review_exp070c.md)
 
 <!-- progress-cover:start -->
 <p align="center">
@@ -19,7 +19,7 @@
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 13 Academic Papers</b></a> ·
   <a href="mathematics/lean/"><b>⚡ 80 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 82 AI Skeptic Audits</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 83 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
@@ -119,7 +119,7 @@ Follow the project in eight self-contained plates: distance from bits (Plate 1),
 | Stage | Checks | What We Found (Plain English) | Key Proof / Audit |
 |---|:---:|---|---|
 | **METRIC**<br><sub>Distance from bits</sub> | **3/4** | Proved distance lemma for fair bits; multi-lag null fix cut noisy false alarms from 30/30 to 0/30. | [Fair-bit lemma](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md) · [EXP-001f report](reports/daily/2026-12-24_session19_technical.md) |
-| **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | Exchange gave balanced spins in 12 of 16 starts versus 7 for single-copy cooling. Both produced three flat crystals. The paired difference in balance missed the pre-registered threshold (p = 0.0625). | [Equal steps, exchanges on or off](reports/daily/2026-12-30_exp070b_summary.md) · [Exchange review](reports/negative_results/adversarial_review_exp070b.md) |
+| **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | Exchange gave balanced spins in 12 of 16 starts versus 7 for single-copy cooling. Both produced three flat crystals. The paired difference in balance missed the pre-registered threshold (p = 0.0625). | [Order and like-sign links](reports/daily/2026-12-30_exp070c_summary.md) · [Order review](reports/negative_results/adversarial_review_exp070c.md) |
 | **LOCALITY**<br><sub>Self-wiring space</sub> | **3/4** | EXP-066b (3/3 PASS, 22/22 checks, Role 6 promoted 2/4 -> 3/4) self-wired 2D sheets from dense all-to-all weights: continuous Phase 1 beat bip-shuf 8W/0L MILP (p=0.0039) & local Phase 2 retained 56.8%/52.8% edges (16/16 W0 memory) with 48/48 opt=True MILP wins (8W/0L bip, 7W/0L gen). | [EXP-066b (LOCALITY 3/4)](reports/daily/2026-12-29_exp066b_technical.md) · [Role 6 promotion audit](reports/negative_results/adversarial_review_exp066b.md) |
 | **TIME**<br><sub>Arrow of time</sub> | **2/4** | Reversible rules with broken line-momentum symmetries separate 1-bit rewind chaos 12x-21x cleanly (10/10 gates; capped on fixed grids). | [EXP-020c report](reports/daily/2026-12-27_exp020c_technical.md) · [Line-invariant proof](mathematics/proofs/margolus_gas_line_invariants.md) |
 | **OBJECTS**<br><sub>Lasting particles</sub> | **2/4** | Two independent detectors agreed on all 900 collision tests: Critters kept a glider pair in 5/9 classes, Conway's Life in 0/71. | [EXP-007l report](reports/daily/2026-12-24_session23_technical.md) · [Role 6 replay](reports/negative_results/adversarial_review_session23.md) |
@@ -148,7 +148,7 @@ Every credited score is governed by our independent cross-model audits ([Week 1 
 - [`mathematics/papers/`](mathematics/papers/) — 13 publication-grade AMS/arXiv-style academic papers (strict mathematical prose, zero internal lab jargon) + the collected monograph [`project_emergence_theorems.pdf`](mathematics/papers/project_emergence_theorems.pdf) covering all 80 Lean 4.37.1 proofs (rebuilt via `python mathematics/papers/build_proof_pdfs.py`).
 - [`mathematics/proofs/`](mathematics/proofs/) — 26 certified lemmas, propositions, and no-go theorems (`[DERIVED]`).
 - [`mathematics/lean/`](mathematics/lean/) — 80 pure Lean 4.37.1 kernel-verified core proofs across 15 modules (zero `sorry`, zero custom axioms).
-- [`reports/negative_results/`](reports/negative_results/) — 82 adversarial Role 6 reviews & rival-model referee audits.
+- [`reports/negative_results/`](reports/negative_results/) — 83 adversarial Role 6 reviews & rival-model referee audits.
 - [`reports/daily/`](reports/daily/) — Session-by-session technical reports and plain summaries.
 - [`reports/verification/`](reports/verification/) — Independent kernel replays and numerical corrections (post-hoc repairs never overwrite primary `results/`).
 - [Research by topic](research/) covers geometry, transport, time, measurements, proofs and controls.

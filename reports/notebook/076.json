@@ -1,0 +1,12 @@
+[
+  {
+    "n": 76,
+    "title": "Balanced networks with opposite signs across every link",
+    "lead": "With alternating exchanges, 11 of 16 networks finished balanced with every link joining opposite signs. Without exchanges, two did.",
+    "body": [
+      "Imagine marking every dot plus or minus. A network passes two checks if the signs split evenly and no two dots with the same sign share a link. The last experiment suggested this combination might be worth testing. We wrote down both checks before running a new set of networks.",
+      "Each run lined up copies of the same network. Neighbors could trade places. In the alternating version, the first pair to get a turn shifted down one slot every other round. At 36 dots this version passed six times against two with exchanges off. At 48 dots it passed five times against zero."
+    ],
+    "limit": "We chose round 75 in advance. Three rounds earlier the advantage was still too small to pass the statistical test. None of the eleven successes had four neighbors at every dot. A fixed exchange order produced just one full trip down the line and back."
+  }
+]

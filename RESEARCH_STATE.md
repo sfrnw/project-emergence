@@ -1,6 +1,8 @@
-# Project Emergence after matched replica exchange
+# Project Emergence after changing the order of exchanges
 
-30 December 2026 · 105 suites · 26 certified theorems · 80 Lean statements · 82 reviews · [Local dashboard](docs/index.html#transport)
+30 December 2026 · 106 suites · 26 certified theorems · 80 Lean statements · 83 reviews · [Local dashboard](docs/index.html#orders)
+
+[EXP-070c](reports/daily/2026-12-30_exp070c_summary.md) observed 11/16 balanced endpoints without like-sign edges under alternating exchange versus 2/16 with exchanges disabled. Only one fixed-order run completed a full trip. The [independent review](reports/negative_results/adversarial_review_exp070c.md) limits the claim to the finite endpoint. No stage change.
 
 [EXP-070b](reports/daily/2026-12-30_exp070b_summary.md) finished with balanced signs in 7/16 runs per arm. The [independent review](reports/negative_results/adversarial_review_exp070b.md) rejected both registered criteria. One trajectory supplied all seven qualifying arrivals. Every one replaced an already qualifying state. SPACE remains at 3/4.
 

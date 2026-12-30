@@ -2910,6 +2910,32 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H105a",
+      "title": "One full trip with fixed order versus none with alternating order missed the registered threshold.",
+      "experiment": "EXP-070c",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H105b",
+      "title": "Alternating exchange produced balanced endpoints with no like-sign edges in 11/16 fresh runs versus 2/16 with exchanges disabled.",
+      "experiment": "EXP-070c",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

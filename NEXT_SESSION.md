@@ -8,7 +8,7 @@
 
 ## 2. Space
 
-[EXP-070b](reports/daily/2026-12-30_exp070b_technical.md) found 7/16 balanced endpoints per arm and zero full trips. Every qualifying arrival replaced an already qualifying state. In a separate pre-registration compare constant even-then-odd exchange order with alternating order. Test the order effect on same-walker trips with fresh paired seeds. Include a disabled arm to test the exploratory 7/16 vs 2/16 contrast on balance without same-sign edges. Count repairs separately from repeated deliveries. Keep the 64-vertex comparison separate. The [gln source review](reports/verification/constantterm_gln.md) identifies a separate Lean target for reversible block updates.
+[EXP-070c](reports/daily/2026-12-30_exp070c_technical.md) passed the joint endpoint at round 75. The decision depended on late changes. Before sampling again, freeze a time-window comparison over fresh ALT and OFF pairs. Treat each independent start as one observation. Log pre- and post-exchange qualification, dwell time, losses and the final sustained gains. Separate local changes from direct deliveries and keep the original endpoint secondary. No size 64 inference. The [gln source review](reports/verification/constantterm_gln.md) identifies a separate Lean target for reversible block updates.
 
 ## 3. Toward `LOCALITY 4/4` (`settled`) & Unified Co-Evolving Reality
 Simultaneously achieve exact defect-free `rms_kappa == 0` closed flat 2D crystals alongside Phase-1 edge/$W_0$ memory retention from dense all-to-all weights, scale beyond `N = 64`, and schedule an independent cross-model audit of `EXP-066/066b` + Theorem #26.

@@ -344,6 +344,7 @@ def build_dashboard() -> Path:
         "gravity": gravity_panel(),
         "binding": binding_panel(ROOT),
         "transport": transport_panel(ROOT),
+        "orders": transport_panel(ROOT, "070c"),
         "massCurve": mass_curve(),
         "backbones": backbone_panel(),
         "capacity": capacity_panel(),
