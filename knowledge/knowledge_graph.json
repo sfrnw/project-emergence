@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-30T20:43:29.937273+00:00",
-  "node_count": 485,
-  "edge_count": 314,
+  "generated_utc": "2026-12-30T22:01:33.487942+00:00",
+  "node_count": 489,
+  "edge_count": 317,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2459,6 +2459,24 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H113a",
+      "type": "Hypothesis",
+      "label": "H113a: Three spin rules crossed within 6 percent of their square-lattice couplings on all 84 self-grown networks of 36 to 64 vertices.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H113b",
+      "type": "Hypothesis",
+      "label": "H113b: At those crossings the susceptibility growth exponents lay within 0.08 of 7/8 and of each other. A three-dimensional lattice also passes this gate at these sizes.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H113c",
+      "type": "Hypothesis",
+      "label": "H113c: Degree-matched shuffled networks crossed at lower couplings with smaller exponents for all three rules.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -3092,6 +3110,12 @@
       "id": "exp:EXP-071",
       "type": "Experiment",
       "label": "Reversible mixing on self-grown surfaces",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-072",
+      "type": "Experiment",
+      "label": "Three spin rules on every self-grown network",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -6245,6 +6269,36 @@
       "evidence": "Mean one-flip and two-flip returns met the specified bands. The individual half-return bound failed in 977 of 2,560 starts.",
       "confidence": 1.0,
       "source_ref": "results/EXP-071/summary.json",
+      "date": "2026-12-30",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-072",
+      "target": "hyp:H113a",
+      "type": "Supports",
+      "evidence": "Three spin rules crossed within 6 percent of their square-lattice couplings on all 84 self-grown networks of 36 to 64 vertices.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-072/summary.json",
+      "date": "2026-12-30",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-072",
+      "target": "hyp:H113b",
+      "type": "Supports",
+      "evidence": "At those crossings the susceptibility growth exponents lay within 0.08 of 7/8 and of each other. A three-dimensional lattice also passes this gate at these sizes.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-072/summary.json",
+      "date": "2026-12-30",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-072",
+      "target": "hyp:H113c",
+      "type": "Supports",
+      "evidence": "Degree-matched shuffled networks crossed at lower couplings with smaller exponents for all three rules.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-072/summary.json",
       "date": "2026-12-30",
       "epistemic_status": "OBSERVED"
     }

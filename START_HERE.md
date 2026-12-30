@@ -77,9 +77,10 @@ Each study starts with a prediction and a way to disprove it. The public record 
 - **What worked:** Two independent period-verified detectors agreed across all `900` collision tests ([`EXP-007l`](reports/daily/2026-12-24_session23_technical.md)): reversible `Critters` kept a surviving glider pair in `5/9` collision classes, while `Conway's Life` kept `0/71`.
 - **The catch:** Measured over 41 frames on fixed grids; particle identity on emergent graphs is still open.
 
-### Stage 6 · SCALE (`2/4`, Capped) — *Do different micro-rules share the same big-picture physics?*
+### Stage 6 · SCALE (`2/4`) — *Do different micro-rules share the same big-picture physics?*
 - **What worked:** Three totally different 2D micro-rules (`Wolff`, `Glauber`, and non-equilibrium `Noisy Majority`) collapsed onto the exact same critical law across `160/160` converged runs ([`EXP-006d`](reports/daily/2026-12-24_session20_technical.md)), cleanly separate from mean-field networks.
-- **The catch:** Hard-capped at `2/4` until it runs inside a single co-evolving rule rather than a supplied or frozen substrate.
+- On [84 networks that grew their own links](reports/daily/2026-12-30_exp072_summary.md), three rules turned from noise to order within 3 percent of the grid value. Shuffled links moved the turn. [Slide the coupling](https://sfrnw.github.io/project-emergence/notebook/084.html).
+- **The catch:** At 64 dots our measure of growth cannot tell a flat sheet from a three-dimensional crystal. A shared law on grown networks is not shown, so the score stays at `2/4`.
 
 ### Stage 7 · REALITY (`1/4`, One finite-model effect) — *One unified rule for everything*
 - [Which neighbors accept trades?](reports/daily/2026-12-30_exp070i_summary.md) The busiest pair changed at both sizes. [Compare the counts](https://sfrnw.github.io/project-emergence/notebook/082.html).

@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 83,
-    "experiments": 113,
-    "tests_passed": 426,
+    "sessions": 84,
+    "experiments": 114,
+    "tests_passed": 437,
     "verified_papers": 46,
     "refuted_hypotheses": 109,
     "proved_theorems": 26,
-    "role6_audits": 90,
-    "kg_nodes": 485
+    "role6_audits": 91,
+    "kg_nodes": 489
   },
   "checks": [
     {
@@ -146,16 +146,18 @@
       "plain_question": "Do different micro-rules obey the same large-scale physics?",
       "goal": "Confirm cross-substrate critical universality & bounded-observer effective laws.",
       "level": 2,
-      "verdict": "HELD (CAPPED)",
-      "plain_note": "3 different 2D rules matched the same critical law (160/160 runs)",
-      "note": "Three distinct 2D micro-rules collapsed onto the same critical scaling law (160/160 converged runs), cleanly separated from mean-field.",
-      "plain_caveat": "Capped at 2/4 because the 2D lattice is supplied up front (though EXP-022b also saw 2D Ising scaling on frozen EXP-017 surfaces).",
+      "verdict": "HELD",
+      "plain_note": "Three rules turned within 3% of the grid value on 84 self-grown networks.",
+      "note": "On 84 self-grown networks three rules had their turning point within 3 percent of the square-grid value. Shuffled networks turned 13 to 21 percent below it.",
+      "plain_caveat": "Held at 2/4. At 64 dots the measured growth with size looks nearly the same in three dimensions, so a shared large-scale law is not shown.",
       "key_links": [
+        { "label": "Three rules on grown networks", "path": "reports/daily/2026-12-30_exp072_summary.md" },
+        { "label": "Independent review", "path": "reports/negative_results/adversarial_review_exp072.md" },
         { "label": "EXP-006d report", "path": "reports/daily/2026-12-24_session20_technical.md" },
         { "label": "EXP-022b surfaces", "path": "reports/daily/2026-12-27_exp022b_technical.md" },
         { "label": "Role 6 audit", "path": "reports/negative_results/adversarial_review_session20.md" }
       ],
-      "status": "EXP-006d (H044a/H044b OBSERVED, audited by Role 6) passed all 7 pre-registered gates with 160/160 chains clearing first-zero Sokal T_eff>=80 (min 137.3, verified conservatively against Sokal c=5): 2D Wolff (g/nu=1.754, U4=0.6119), 2D Glauber (1.725, 0.6113), and non-equilibrium 2D Noisy Majority at numerical q_c=0.0750 (1.789, 0.6167) collapsed cleanly while separating from disordered Ising (-0.016, -0.0101) and exact-Z_N-verified critical Mean-Field Curie-Weiss (1.020, 0.2800). Historical EXP-006c miss preserved; SCALE is hard-capped at 2/4 on supplied lattices/complete graphs."
+      "status": "The independent review found that the exponent gate also passes for a three-dimensional lattice at these sizes, so the third check is withheld. EXP-072 passed H113a-c on all 84 networks of EXP-071 without a classifier. The crossings of three spin rules between 36 and 64 vertices lie at 1.028, 1.014 and 1.003 of the square-lattice couplings. Degree-matched shuffles cross at 0.850, 0.789 and 0.868. EXP-006d earlier passed all seven gates on supplied lattices up to 40 by 40. Two sizes below 65 vertices cannot establish a universality class."
     },
     {
       "name": "REALITY",

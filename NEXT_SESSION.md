@@ -1,6 +1,10 @@
-# Next steps after reversible motion on grown surfaces
+# Next steps after three spin rules on grown networks
 
-30 December 2026 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · REALITY 1/4 · Total 17/28
+30 December 2026 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · SCALE 2/4 · REALITY 1/4 · Total 17/28
+
+## A law at large scale
+
+[EXP-072](reports/daily/2026-12-30_exp072_technical.md) passed its gates and earned no credit. The growth exponent cannot separate two from three dimensions below 65 vertices. Next find a universal quantity that does, calibrate it on flat sheets of matched proportions and on the diamond lattice, compute power, and register the three-dimensional rival before growing fresh networks at both sizes. The value of U at the crossing is a candidate. Drop the test if the rivals overlap.
 
 ## Time and the geometry control
 

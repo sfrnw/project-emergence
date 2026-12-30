@@ -36,6 +36,8 @@
       plate.querySelector("figcaption").before(bar);
       const [play, range, out] = bar.children;
       range.max = last;
+      const unit = plots.length && plots[0].dataset.unit, ends = unit && plots[0].dataset.values.split(" ").map(Number);
+      if (unit) range.setAttribute("aria-label", unit);
       let at = calm ? last : 0, on = !calm, seen = false, hold = 0, then = 0;
       function paint() {
         const k = Math.floor(at + 1e-6);
@@ -46,7 +48,7 @@
         });
         range.value = at;
         play.textContent = on ? "Pause" : "Play";
-        out.textContent = k ? "round " + (first ? first + k - 1 : k) : "before the first round";
+        out.textContent = unit ? unit + " " + (ends[0] + (ends[1] - ends[0])*at/last).toFixed(2) : k ? "round " + (first ? first + k - 1 : k) : "before the first round";
       }
       play.onclick = () => { if (!on && at >= last) at = 0; on = !on; paint(); };
       range.oninput = () => { on = false; at = Number(range.value); paint(); };

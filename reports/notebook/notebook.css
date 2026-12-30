@@ -50,7 +50,7 @@ li:target,.entry:hover {background:var(--paper-tint)}
   font: .9rem/1.4 var(--sans);font-variant-numeric:tabular-nums}
 .plate h3 {margin:0 0 16px;font:600 1.35rem/1.25 var(--serif)}
 .plate h3::before {content:"Fig. 1  ";color:var(--red);margin-right:.35em;font-style:italic}
-details .plate h3::before {content:"Fig. 2  "}
+details .plate h3::before, .plate ~ .plate h3::before {content:"Fig. 2  "}
 .plate figcaption {margin-top:16px;color:var(--ink-soft);line-height:1.55}
 .plate figcaption a {white-space:nowrap;margin-left:.25em}
 article details {margin-bottom:20px}
@@ -108,6 +108,8 @@ article summary {font:500 1rem var(--sans);cursor:pointer;color:var(--blue)}
 .lines .alt {fill:var(--pink)}
 .lines .alt polyline {stroke:var(--pink)}
 .lines g text {font-weight:600}
+.lines .known {stroke:var(--ink-soft);stroke-dasharray:3 4;fill:none}
+.lines circle.zero {fill:#F3C63F;stroke:var(--ink-soft);stroke-width:1.5}
 .walks .lines text {fill:var(--muted);font-weight:400;font-size:10px}
 .walks .lines .miss {stroke-width:1;opacity:.4}
 .walks .lines .hit {stroke-width:2.8}

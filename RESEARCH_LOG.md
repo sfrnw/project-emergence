@@ -333,3 +333,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 30 December 2026 — Session 83 · Reversible motion on grown surfaces
 
 [EXP-071](reports/daily/2026-12-30_exp071_technical.md) met H112a–c after a [pre-run clarification](experiments/EXP-071/ADDENDUM.md) of averaging and power. [Independent review](reports/negative_results/adversarial_review_exp071.md) approved TIME 3/4, bringing the total to 17/28. The individual half-return bound failed in 977 of 2,560 trials. [Notebook 83](docs/notebook/083.html) plots 97 time points for both rules at three sizes. The collision law operates after the graph has stopped changing.
+
+## 30 December 2026 — Session 84 · Three spin rules on grown networks
+
+[EXP-072](reports/daily/2026-12-30_exp072_technical.md) met H113a–c on all 84 networks of EXP-071 without a classifier. The pilot had exposed a first design without power against shuffled networks, and it was dropped before freezing. [Independent review](reports/negative_results/adversarial_review_exp072.md) held SCALE at 2/4, so the total stays at 17/28. [Notebook 84](docs/notebook/084.html) shows the crossings and one recorded spin replay.

@@ -186,7 +186,7 @@ def bits(cells, side):
 
 def networks():
     return [*NETS, "closing-torus", "exp019-sphere-vs-sheet", "exp022-3d-causal-wave", "exp047-single-rule-causal-wave",
-            "exp058-unified-reality-wave", "a04-split", "a05-recovery"]
+            "exp058-unified-reality-wave", "exp072-spins", "a04-split", "a05-recovery"]
 
 
 def film(stem, raw=False):
@@ -259,6 +259,15 @@ def record(stem):
             items = [dict(m=[f["u"], f["v"]], s=f"pair {f['dist']} step{'s' if f['dist'] != 1 else ''} apart") for f in g["sol_frames"]]
             panels.append(still_panel(title, g["positions"], g["edges"], items))
         return dict(panels=panels, labels=[f"step {f['t']}" for f in g["sol_frames"]], source="results/EXP-058/wave_movie_data.json")
+    if stem == "exp072-spins":
+        d = json.loads((ROOT/"reports/verification/snapshots_072.json").read_text(encoding="utf-8"))["panels"]
+        panels = []
+        for g, title in zip(d, ("Grown by the rule", "Same dots, shuffled links"), strict=True):
+            rows = [set(f["up"]) for f in g["frames"]]
+            items = [dict(g=[int(v in up) for v in range(g["n"])], s=f"{max(len(up), g['n']-len(up))} of {g['n']} dots agree") for up in rows]
+            # The layout replaces these points before anything is drawn.
+            panels.append(still_panel(title, np.eye(g["n"], 3), g["edges"], items, items[0]["g"]))
+        return dict(panels=panels, labels=[f"coupling {f['t']:.2f}" for f in d[0]["frames"]], source="reports/verification/snapshots_072.json")
     if stem in ("a04-split", "a05-recovery"):
         folder = "A04" if stem == "a04-split" else "A05"
         page = (ROOT/"research/astra"/folder/"replay.html").read_text(encoding="utf-8")

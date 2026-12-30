@@ -208,6 +208,46 @@ def mixing(url):
                   "These are forward runs, before any deliberate reversal.", url, "Recorded curves")
 
 
+def one_law(gh):
+    """Difference of the order measure between large and small networks for three rules, with its zeros."""
+    import numpy as np
+    folder = ROOT / "results/EXP-072"
+    report = json.loads((folder/"summary.json").read_text(encoding="utf-8"))
+    census = json.loads((ROOT/"results/EXP-071/summary.json").read_text(encoding="utf-8"))["census"]
+    size, plots = np.array([c["n"] for c in census]), []
+    with np.load(folder/"moments.npz") as archive:
+        m = archive["moments"].mean(-2)
+    order = 1 - m[..., 2]/(3*m[..., 1]**2)
+    def x(t):
+        return 40 + 960*(t - .68)
+    def y(v):
+        return 92 - 520*v
+    for r, name in enumerate(("Two-state magnet", "Noisy majority", "Three-state magnet")):
+        svg = [f'<text x="40" y="16">{name}</text>', f'<path class="rule" d="M40 {y(0):g}h384"/>', f'<path class="known" d="M{x(1):g} 26V150"/>']
+        svg += [f'<text x="33" y="{y(v)+4:g}" text-anchor="end">{label}</text>' for v, label in ((-.1, "−0.1"), (0, "0"), (.05, "+0.05"))]
+        svg += [f'<text x="{x(t):g}" y="168" text-anchor="middle">{t:.2f}</text>' for t in report["t"]]
+        for g, css, label, at in ((1, "alt", "Shuffled", 250), (0, "fix", "Grown", 330)):
+            block = order[84*g:84*(g+1), r]
+            gap = block[size == 64].mean(0) - block[size == 36].mean(0)
+            if not ((-.12 <= gap) & (gap <= .07)).all():
+                raise ValueError("Check axis range")
+            points = [(x(t), y(v)) for t, v in zip(report["t"], gap)]
+            zero = report["estimate"][g][r][0]
+            svg.append(f'<g class="{css}"><text x="{at}" y="16">{label}</text><polyline points="' + " ".join(f"{a:.2f},{b:.3f}" for a, b in points) + '"/>'
+                       + f'<circle class="zero" data-zero="{zero:.4f}" cx="{x(zero):.2f}" cy="{y(0):g}" r="6"/></g>')
+        plots.append(f'<svg class="lines" data-reveal="40 424 100" data-values="0.68 1.08" data-unit="coupling" viewBox="0 0 448 178" role="img" '
+                     f'aria-label="{name}. The curve for grown networks crosses zero near coupling 1. The curve for shuffled networks crosses earlier.">{"".join(svg)}</svg>')
+    law = figure("Where does size stop mattering?", "".join(plots),
+                 "Each curve compares order on 64 dots with order on 36 dots. At the circle the two sizes agree. "
+                 "Coupling 1 marks the known turning point of an endless square grid. We did not fit it.",
+                 gh+"results/EXP-072/moments.npz", "Recorded averages")
+    spins = figure("Raise the coupling on one network", '<div class="film" data-film="exp072-spins" data-src="data/exp072-spins.js"></div>',
+                   "Red and blue are the two states of the two-state magnet. One recorded replay on a grown network and its shuffled twin. "
+                   "It illustrates the rule and enters no average. Positions help display the links.",
+                   gh+"reports/verification/snapshots_072.json", "Recorded replay")
+    return spins + law
+
+
 def arrival(url):
     """Exact chance of a first visit from slot 5 of seven, by round."""
     grid = passage_panel(ROOT)
@@ -296,6 +336,8 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
+    if n == 84:
+        return one_law(gh)
     if n == 83:
         return mixing(data + "curves.npz")
     if n == 81:

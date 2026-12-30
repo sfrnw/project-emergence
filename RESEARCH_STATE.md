@@ -1,8 +1,10 @@
-# Project Emergence after testing reversible motion on grown surfaces
+# Project Emergence after testing three spin rules on grown networks
 
-30 December 2026 · 113 suites · 26 certified theorems · 80 Lean statements · 90 reviews · [Latest figure](docs/notebook/083.html)
+30 December 2026 · 114 suites · 26 certified theorems · 80 Lean statements · 91 reviews · [Latest figure](docs/notebook/084.html)
 
-[EXP-071](reports/daily/2026-12-30_exp071_summary.md) raises TIME to 3/4 and the total to 17/28. All 2,560 unperturbed main-rule rewinds succeeded across 40 qualifying networks. The [independent review](reports/negative_results/adversarial_review_exp071.md) rejects the individual half-return bound. The initial density contrast supplies the apparent direction and the graph is fixed during motion.
+[EXP-072](reports/daily/2026-12-30_exp072_summary.md) leaves SCALE at 2/4 and the total at 17/28. Three spin rules crossed within 3 percent of their square-lattice couplings on all 84 self-grown networks, while degree-matched shuffles crossed lower. The [independent review](reports/negative_results/adversarial_review_exp072.md) shows that the exponent cannot separate two from three dimensions at 36 to 64 vertices.
+
+[EXP-071](reports/daily/2026-12-30_exp071_summary.md) raised TIME to 3/4 and the total to 17/28. All 2,560 unperturbed main-rule rewinds succeeded across 40 qualifying networks. The [independent review](reports/negative_results/adversarial_review_exp071.md) rejects the individual half-return bound. The initial density contrast supplies the apparent direction and the graph is fixed during motion.
 
 [EXP-070i](reports/daily/2026-12-30_exp070i_summary.md) failed the comparison of selected links on archived starts. The direction reversed at 36 sites. [Independent review](reports/negative_results/adversarial_review_exp070i.md) found no basis for a spacing recommendation. SPACE stayed at 3/4 and the total was then 16/28.
 

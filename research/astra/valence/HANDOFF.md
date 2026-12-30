@@ -1,6 +1,6 @@
 # Valence and reversal studies · handoff
 
-Updated 30 December 2026. **17/28 is the reviewed count** after EXP-071. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
+Updated 30 December 2026. **17/28 is the reviewed count** after EXP-072. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
 
 ## 30 December · Interrupted motion study completed
 

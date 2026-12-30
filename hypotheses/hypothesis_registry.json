@@ -3076,6 +3076,39 @@
         "RQ06",
         "RQ15"
       ]
+    },
+    {
+      "id": "H113a",
+      "title": "Three spin rules crossed within 6 percent of their square-lattice couplings on all 84 self-grown networks of 36 to 64 vertices.",
+      "experiment": "EXP-072",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H113b",
+      "title": "At those crossings the susceptibility growth exponents lay within 0.08 of 7/8 and of each other. A three-dimensional lattice also passes this gate at these sizes.",
+      "experiment": "EXP-072",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H113c",
+      "title": "Degree-matched shuffled networks crossed at lower couplings with smaller exponents for all three rules.",
+      "experiment": "EXP-072",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }
