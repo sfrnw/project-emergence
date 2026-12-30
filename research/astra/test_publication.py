@@ -44,7 +44,8 @@ def test_online_viewer_and_gif(name):
 
 
 def test_a04_report_reach():
-    reports = list((ROOT/"reports"/"daily").glob("20??-??-??_*.md"))
+    from link_daily import public_reports
+    reports = public_reports()
     reports.extend(HERE.glob("A*/REPORT.md"))
     reports.extend([HERE/"A04"/"TRANSFER_040.md", HERE/"README.md"])
     assert len(reports) >= 104
@@ -77,9 +78,11 @@ def test_topic_navigation():
 
 
 def test_report_index():
-    from link_daily import DAILY, index
-    files = sorted(DAILY.glob("20??-??-??_*.md"))
+    from link_daily import DAILY, index, public_reports
+    files = public_reports()
+    assert set(files) == set(DAILY.glob("20??-??-??_*.md")) - set(DAILY.glob("20??-??-??_*_ru.md"))
     published = (DAILY.parent/"README.md").read_text("utf8")
+    assert "_ru.md" not in published
     assert published == index(files)
     for path in files:
         assert published.count("](daily/"+path.name+")") == 1

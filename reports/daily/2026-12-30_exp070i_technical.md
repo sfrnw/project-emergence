@@ -43,3 +43,17 @@ From the repository root, run the following with the project environment. The fi
 ```
 
 [Analysis](../verification/070h_links/analyze.py) · [Comparator](../verification/070h_links/verify.py) · [Figure](../../docs/notebook/082.html)
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)
