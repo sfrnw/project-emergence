@@ -119,7 +119,7 @@ function drawWalk(force=false) {
   for (const [name,id] of compare) {
     const [,m,,f,,trips] = pair[name][t];
     el(id).textContent = labels[name]+' · '+(m>0?'+':'')+m+(follow ?
-      ' · '+f+' like-sign links · '+trips+' full trips' : m===0?' · balanced':' · uneven');
+      ' · '+f+' like-sign link'+(f===1?'':'s')+' · '+trips+' full trip'+(trips===1?'':'s') : m===0?' · balanced':' · uneven');
   }
   el('walkArrival').textContent = 'Qualifying arrivals so far · '+frames.filter(f=>f[2]).length+
     (follow?' · Repairs · '+frames.filter(f=>f[4]).length:'');
