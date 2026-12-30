@@ -2936,6 +2936,19 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H106a",
+      "title": "During rounds 66 to 75, alternating exchanges gave more balanced rounds without like-sign edges in 12 matched pairs and fewer in one. Eleven tied.",
+      "experiment": "EXP-070d",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

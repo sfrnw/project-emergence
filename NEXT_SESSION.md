@@ -8,7 +8,7 @@
 
 ## 2. Space
 
-[EXP-070c](reports/daily/2026-12-30_exp070c_technical.md) passed the joint endpoint at round 75. The decision depended on late changes. Before sampling again, freeze a time-window comparison over fresh ALT and OFF pairs. Treat each independent start as one observation. Log pre- and post-exchange qualification, dwell time, losses and the final sustained gains. Separate local changes from direct deliveries and keep the original endpoint secondary. No size 64 inference. The [gln source review](reports/verification/constantterm_gln.md) identifies a separate Lean target for reversible block updates.
+[EXP-070d](reports/daily/2026-12-30_exp070d_technical.md) passed the ten-round comparison but 67 of 88 excess observations came from pairs discordant at round 65. Freeze a crossed comparison of early and late exchanges on fresh starts. Keep the entire state, including local caches and adjacency order, identical when splitting at round 65. Distinguish the effect of late exchanges from advantages inherited from earlier rounds. No size 64 inference. The [gln source review](reports/verification/constantterm_gln.md) identifies a separate Lean target for reversible block updates.
 
 ## 3. Toward `LOCALITY 4/4` (`settled`) & Unified Co-Evolving Reality
 Simultaneously achieve exact defect-free `rms_kappa == 0` closed flat 2D crystals alongside Phase-1 edge/$W_0$ memory retention from dense all-to-all weights, scale beyond `N = 64`, and schedule an independent cross-model audit of `EXP-066/066b` + Theorem #26.

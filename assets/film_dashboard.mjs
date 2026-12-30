@@ -104,6 +104,17 @@ for (const arm of ["fix","alt"]) {
   await sleep(250);
   await shot("walk-" + arm + ".png");
 }
+await run("document.getElementById('occupancy').scrollIntoView({block:'center'})");
+await sleep(550);
+const priorTime = await run("timing.frame");
+await sleep(1550);
+if (priorTime === await run("timing.frame")) throw new Error("Final rounds did not advance");
+for (const n of [36,48]) {
+  await run("document.getElementById('timeN').value='" + n + "'; timing.play=false; timing.at=9; drawTime(true)");
+  await sleep(250);
+  if (await run("timing.frame") !== 9) throw new Error("Final rounds did not pause");
+  await shot("time-" + n + ".png");
+}
 socket.close();
 child.kill();
 process.exit(0);

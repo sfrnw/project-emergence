@@ -1,0 +1,12 @@
+[
+  {
+    "n": 77,
+    "title": "The advantage was visible before the final ten rounds",
+    "lead": "With exchanges, networks passed both sign checks in 123 of 240 observations. With exchanges off, they passed in 35.",
+    "body": [
+      "The last experiment scored one moment. This time we followed each network for ten rounds and asked how often plus and minus signs split evenly with every link joining opposite signs. We tried 24 fresh starts, each with and without exchanges.",
+      "With exchanges, the network passed more often in twelve pairs and less often in one. Eleven pairs tied. These pairs give us 24 comparisons. Watching the same network ten times cannot give us ten independent trials."
+    ],
+    "limit": "By the start of those ten rounds, ten networks already passed with exchanges and three without. We still need to learn whether keeping exchanges on during the final rounds helps once the starting state is identical."
+  }
+]

@@ -305,3 +305,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 30 December 2026 — Exchange order and joint endpoints
 
 [EXP-070c](reports/daily/2026-12-30_exp070c_technical.md) passed H105b on fresh starts. The joint endpoint occurred in 11/16 ALT versus 2/16 OFF runs. FIX made one full trip. H105a failed. The [independent review](reports/negative_results/adversarial_review_exp070c.md) limits the result to the registered endpoint. [Follow the recorded slots](docs/index.html#orders). No score change.
+
+## 30 December 2026 — Occupancy in the final ten rounds
+
+[EXP-070d](reports/daily/2026-12-30_exp070d_technical.md) passed H106a on 24 fresh pairs, with 12 wins, 1 loss and 11 ties. The [independent review](reports/negative_results/adversarial_review_exp070d.md) found that seven already discordant pairs accounted for 67 of 88 extra qualifying observations. [Replay the final stage](docs/index.html#occupancy). The total remains 16/28.

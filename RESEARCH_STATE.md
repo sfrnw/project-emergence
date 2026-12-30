@@ -1,6 +1,8 @@
-# Project Emergence after changing the order of exchanges
+# Project Emergence after the final-stage comparison
 
-30 December 2026 · 106 suites · 26 certified theorems · 80 Lean statements · 83 reviews · [Local dashboard](docs/index.html#orders)
+30 December 2026 · 107 suites · 26 certified theorems · 80 Lean statements · 84 reviews · [Local dashboard](docs/index.html#occupancy)
+
+[EXP-070d](reports/daily/2026-12-30_exp070d_summary.md) passed the final-stage occupancy test. [Independent review](reports/negative_results/adversarial_review_exp070d.md) found an advantage already present after round 65. The marginal effect of keeping exchanges enabled remains open.
 
 [EXP-070c](reports/daily/2026-12-30_exp070c_summary.md) observed 11/16 balanced endpoints without like-sign edges under alternating exchange versus 2/16 with exchanges disabled. Only one fixed-order run completed a full trip. The [independent review](reports/negative_results/adversarial_review_exp070c.md) limits the claim to the finite endpoint. No stage change.
 
