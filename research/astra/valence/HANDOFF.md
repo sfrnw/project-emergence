@@ -1,0 +1,61 @@
+# Astra local handoff
+
+Updated 30 December 2026. **16/28 is the reviewed count** at origin/main 931a39c. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Keep local theory commits when main moves. Central integration stays with the designated maintainer. No pushes or new weekly audit.
+
+## 28 December · Width cycle completed
+
+The [return diagnostic](returns/REPORT.md) was frozen at 42e7cba. Exact truncated grid excess reproduced all 1,048 A01 labels on certified quotients. The proposed single-time order reversed at two eligible bipartite sizes and the absolute floor changed 87 labels overall. Both failures were independently checked. No damaged-graph or selection inference. Origin/main at 732531b still credited 13/28. EXP-044 missed H082a. A04 and the EXP-040 transfer are already recorded on other branches. Neon is working on EXP-046. Preserve the diverged local commits and the untracked EXP-019 files.
+
+## 28 December · Exact equilibrium order
+
+The [defect count](defects/REPORT.md) was frozen at a5cad99. For the connected EXP-038 ensemble on witness sizes, a sufficiently large fixed multiple of log n in inverse temperature forces exact ground-state probability to one in the limit. The constant is very loose. The [rerouting argument](defects/PROOF.md) supersedes the earlier distance claim in SHARP §3 and preserves its costs. Independent review passed after repair. Five tests passed. No stage credit. A05 studies echo timing, Opus/Antigravity EXP-047 studied unified probes, and Neon is working on EXP-050 with free topology.
+
+## 28 December · Largest component cycle completed
+
+EXP-052 already established asymptotic loss of complete connectivity. The [largest-component study](giant/REPORT.md), protocol 35d018c, goes further. In the exact labelled zero-gap ensemble the largest fraction vanishes and the rescaled maximum has a Gumbel limit. The exact strict-majority probability is 0.759230 at N=120 and 0.016880 at N=960. The limiting law is still a poor finite-size approximation there. Three tests and independent proof and numerical review passed. The reference ledger at e00f7f3 remains 14/28. The local and remote branches diverge. Keep the local commits and avoid changing the central files.
+
+## 29 December · Component penalty cycle completed
+
+The [connectivity threshold](penalty/REPORT.md), protocol eb66c6f, sharpens Theorem 18 part 4 in the labelled exact sector. For eventually nondecreasing penalties across all even sizes, connectivity tends to one iff the dimensionless penalty per extra component exceeds log N by a diverging amount. The old sufficient bound survives. Its suggested necessity fails. At log(N/2) there is no universal limiting probability. At N=1006 and 1008 the probabilities are 0.721288 and 0.933950. Independent review passed conditional on A01. All 14,196 exact coefficient checks and five tests passed. Full integer verification exceeded its five-minute wall budget by about 73 seconds. The global penalty supplies no stage credit. Ledger 602700a remains 14/28. Other work includes Neon EXP-066 and EXP-068.
+
+## 29 December · Two-component arithmetic completed
+
+The [two-component study](pair/REPORT.md), protocol 4dd9d0b, proves that the ordered convolution divided by m has liminf 0.107063 along primes and limsup 0.179109 along factorials, with mean 0.129370. These are masses before division by two for component order and probability normalization. At m=120 the factorial value still lies below the mean. A sieve cutoff error was caught at j=15 and repaired before export. All 362,880 integer weight comparisons and five tests passed. Independent review accepted the proof conditional on A01. Theorem 18's interpretation was already patched at 5f1b228. No ledger change. Neon EXP-066, EXP-070 and EXP-062c are separate tracks.
+
+## 29 December · Signed magnetic sectors completed
+
+The [sector calculation](sectors/REPORT.md), protocol 8b99f11, refutes a unit-prefactor reading of the final suppression sentence of Theorem 25 part 3 item 3. At unit wedge cost, coupling magnitude seven and zero geometric penalties, every even N from ten admits a finite-temperature violation for both the signed +2 sector odds against zero and the absolute probability. At N=18 the exact low-temperature multiplier is about 10,596. N=8 reverses the inequality at the tested temperature. The energy theorem and swap identities stand. Independent skeptical review and all four tests passed. No statement about working simulation temperatures, mixing or stage promotion. Preserve the diverged commits.
+
+## 29 December · Single-spin endpoint cycle completed
+
+The [minimum endpoint calculation](flip/REPORT.md), protocol 3319095, on branch astra/valence-flip from 0e9e166 gives a sharp common-graph level of 18 for all even N from eight, with exceptions 23 and 21 at N=4,6. The flip itself costs zero at the optimum. The vertex has one neighbor of each sign and there is no other frustration. At unit wedge cost and coupling magnitude seven this uses zero geometric terms. The lower bound survives nonnegative geometry relative to the original floor. Five tests, five independent mixed-integer solves, a local Lean check of the integer inequalities and skeptical review passed. Two draft leaf entries and initial Lean compilation issues were corrected. The full graph proof remains on paper. Keep this isolated branch and the earlier local main commits. No stage credit. The latest inspected exchange branch at 76d9a2a retains 15/28.
+
+## 30 December · Legal path completed
+
+The [local path calculation](path/REPORT.md), protocol b818cb0 and proof 2d69731, attains the endpoint bound with seven L2/L3 toggles and a single spin reversal from some M=+2 minimum to some balanced minimum at every even N from eight onward. The peak is 18, a rise of 14. Eight steps are shortest only in the restricted class. The endpoint sets are empty at four and six. Independent search with a fixed core matched the peak at 8, 10 and 18. Five tests and skeptical review passed. A Lean induction syntax issue was repaired. Lean covers trace arithmetic under explicit assumptions. No time, generic accessibility or geometric conclusion. Keep branch astra/valence-flip isolated. No stage credit.
+
+## 30 December · Cold geometry cycle completed
+
+The [fixed torus calculation](torus/REPORT.md), protocol 345a3ad, archive 933b1d4, covers 8190 states on the periodic 6 by 6 grid. All 56 prescribed starts shared a minimum peak of 72 without geometry and 13559/180 with geometry in cold EXP-070 units. The predicted increase in rise from the start failed for all 56. The primary rise fell from 56 to 4867/90. Independent transport and threshold checks, six tests and static skeptical review passed. Local Lean checks the general cut argument and comparison arithmetic only. The set of 12 possible neighbors is a restriction. No general mixing, sector minimality with geometry, or spontaneous emergence claim. The active exchange track at 548070a concerns sustained occupancy. No overlap or ledger change.
+
+## 30 December · Incident distance cutoff removed
+
+The [all-neighbor study](star/REPORT.md), protocol ba5b750 and reversal screen f49f957, refutes invariance of the full peak. Four cheaper reversals exist. All 56 starts have verified legal paths attaining 751/10, down by 41/180. The wedge and spin peak remains 72. This is exhaustive at a single site on the fixed 36-vertex torus core. Five tests and skeptical review passed. Lean checks the count inequality and comparison only. No stage credit. The separate exchange work at e6ea695 studies marked trajectories.
+
+## 30 December · Larger even tori completed
+
+The [side-length study](grids/REPORT.md), protocol 6f36e2a, refutes persistence of 751/10. For every even side from eight onward the least full peak is 13559/180 and the wedge and spin peak is 72. The cheaper reversal at side six uses two equal paths halfway around the torus. Exact tables cover sides 6, 8, 10 and 12, a test covers 14, and a locality proof covers the rest. Six tests and skeptical review passed after one constant and one proof step were corrected. No stage credit. This cycle ran in thread thr_ykybugg6yr while the scheduled thread was out of quota.
+
+## 30 December · One-move search with a mobile core
+
+The [search](mobile/REPORT.md), protocol 9934745, found no reversal below 13559/180 among 6,985 graphs one slide or exchange away from the best state at side eight. An independent enumeration exposed 112 missed exchanges in the first version, and the corrected full rerun gave the same optimum. **Skeptical review is still pending.** No stage credit. Thread thr_ykybugg6yr ran this cycle.
+
+## Next bounded cycle
+
+First review the mobile search. Then choose between two directions. Either allow two coordinated changes near site 0, since the curvature term is concentrated there, or prove a positive lower bound on 10K + 2C for any state in the equality case of the [single-flip bound](flip/PROOF.md). A bound of that kind would settle the open range from 72 to 13559/180 for every graph. A state with zero curvature and congestion cost would refute it, so look first at which edges at a vertex of degree two must be curved.
+
+Separate idea from the user-supplied wave video, for later consideration only. Test whether a specified microscopic pairing law actually induces the signed four-port scattering response. Compare the mean perturbation to disjoint-pair and Grover scattering controls before testing any two-source pattern. The clip alone does not specify a reproducible microscopic scheduler. No new experiment was run for this idea.
+
+## Recurring workflow
+
+Use this thread and one bounded cycle per scheduled pass. No new automations. The owner authorizes use of the full available quota. Save partial results for resumption after interruption. Preserve the existing work of other threads, especially EXP-019. Stay inside this local subtree for new statements, tests, outputs, reviewer notes and handoffs. Read older work and competing branches before selecting a question. Keep labelled equilibrium, annealing trajectories and first hitting times separate. Freeze the statement before proof or implementation, independently check every reported result, and seek skeptical review. No credit from passing a new post hoc diagnostic. Append outcomes and replace the next action when it is complete. Pause if cancelled or all reviewed evidence checks are complete.

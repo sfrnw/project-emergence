@@ -1,0 +1,222 @@
+[
+  {
+    "N": 8,
+    "D0": 70,
+    "D2": 56,
+    "ratio": "4/5",
+    "beta_over_log2": 37,
+    "scaled_lower": "112/141",
+    "scaled_upper": "113/140",
+    "details": [
+      {
+        "M": 0,
+        "a": 0,
+        "b": 0,
+        "assignments": 70,
+        "matrices": 1,
+        "connected": 1
+      },
+      {
+        "M": 2,
+        "a": 5,
+        "b": 3,
+        "assignments": 56,
+        "matrices": 1,
+        "connected": 1
+      }
+    ]
+  },
+  {
+    "N": 10,
+    "D0": 30240,
+    "D2": 604800,
+    "ratio": "20",
+    "beta_over_log2": 56,
+    "scaled_lower": "1209600/60481",
+    "scaled_upper": "1209601/60480",
+    "details": [
+      {
+        "M": 0,
+        "a": 0,
+        "b": 0,
+        "assignments": 252,
+        "matrices": 120,
+        "connected": 120
+      },
+      {
+        "M": 2,
+        "a": 4,
+        "b": 4,
+        "assignments": 3150,
+        "matrices": 24,
+        "connected": 24
+      },
+      {
+        "M": 2,
+        "a": 5,
+        "b": 3,
+        "assignments": 5040,
+        "matrices": 60,
+        "connected": 60
+      },
+      {
+        "M": 2,
+        "a": 6,
+        "b": 2,
+        "assignments": 1260,
+        "matrices": 180,
+        "connected": 180
+      }
+    ]
+  },
+  {
+    "N": 12,
+    "D0": 62785800,
+    "D2": 9587516400,
+    "ratio": "23058/151",
+    "beta_over_log2": 79,
+    "scaled_lower": "19175032800/125571601",
+    "scaled_upper": "19175032801/125571600",
+    "details": [
+      {
+        "M": 0,
+        "a": 0,
+        "b": 0,
+        "assignments": 924,
+        "matrices": 67950,
+        "connected": 67950
+      },
+      {
+        "M": 2,
+        "a": 3,
+        "b": 5,
+        "assignments": 27720,
+        "matrices": 10080,
+        "connected": 10080
+      },
+      {
+        "M": 2,
+        "a": 4,
+        "b": 4,
+        "assignments": 138600,
+        "matrices": 15282,
+        "connected": 15282
+      },
+      {
+        "M": 2,
+        "a": 5,
+        "b": 3,
+        "assignments": 166320,
+        "matrices": 25470,
+        "connected": 25470
+      },
+      {
+        "M": 2,
+        "a": 6,
+        "b": 2,
+        "assignments": 55440,
+        "matrices": 46620,
+        "connected": 46620
+      },
+      {
+        "M": 2,
+        "a": 7,
+        "b": 1,
+        "assignments": 3960,
+        "matrices": 93240,
+        "connected": 93240
+      }
+    ]
+  },
+  {
+    "N": 18,
+    "D0": 15316826614401312000,
+    "D2": 162293781354445313773200,
+    "ratio": "42050951785647/3968649520",
+    "beta_over_log2": 172,
+    "scaled_lower": "324587562708890627546400/30633653228802624001",
+    "scaled_upper": "324587562708890627546401/30633653228802624000",
+    "details": [
+      {
+        "M": 0,
+        "a": 0,
+        "b": 0,
+        "assignments": 48620,
+        "matrices": 315031400802720,
+        "connected": 315031398897600
+      },
+      {
+        "M": 2,
+        "a": 0,
+        "b": 8,
+        "assignments": 43758,
+        "matrices": 273957842462220,
+        "connected": 273957842453400
+      },
+      {
+        "M": 2,
+        "a": 1,
+        "b": 7,
+        "assignments": 3500640,
+        "matrices": 194573403572310,
+        "connected": 194573403567900
+      },
+      {
+        "M": 2,
+        "a": 2,
+        "b": 6,
+        "assignments": 55135080,
+        "matrices": 143671752316680,
+        "connected": 143671752312200
+      },
+      {
+        "M": 2,
+        "a": 3,
+        "b": 5,
+        "assignments": 294053760,
+        "matrices": 110386356876180,
+        "connected": 110386356869250
+      },
+      {
+        "M": 2,
+        "a": 4,
+        "b": 4,
+        "assignments": 643242600,
+        "matrices": 88309085500944,
+        "connected": 88309085484600
+      },
+      {
+        "M": 2,
+        "a": 5,
+        "b": 3,
+        "assignments": 617512896,
+        "matrices": 73590904584120,
+        "connected": 73590904515000
+      },
+      {
+        "M": 2,
+        "a": 6,
+        "b": 2,
+        "assignments": 257297040,
+        "matrices": 63888607718100,
+        "connected": 63888607283400
+      },
+      {
+        "M": 2,
+        "a": 7,
+        "b": 1,
+        "assignments": 42007680,
+        "matrices": 57771545693400,
+        "connected": 57771542694600
+      },
+      {
+        "M": 2,
+        "a": 8,
+        "b": 0,
+        "assignments": 1969110,
+        "matrices": 54384428112000,
+        "connected": 54384407532000
+      }
+    ]
+  }
+]

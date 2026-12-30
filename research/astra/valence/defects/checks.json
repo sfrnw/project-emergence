@@ -1,0 +1,2755 @@
+{
+ "pairs": [
+  {
+   "m": 1,
+   "labelled": 1,
+   "classes": 1,
+   "commuting": 1,
+   "strata": [
+    {
+     "errors": 0,
+     "orbits": 1,
+     "classes": 1,
+     "pairs": 1
+    }
+   ]
+  },
+  {
+   "m": 2,
+   "labelled": 4,
+   "classes": 4,
+   "commuting": 4,
+   "strata": [
+    {
+     "errors": 0,
+     "orbits": 1,
+     "classes": 3,
+     "pairs": 3
+    },
+    {
+     "errors": 0,
+     "orbits": 2,
+     "classes": 1,
+     "pairs": 1
+    }
+   ]
+  },
+  {
+   "m": 3,
+   "labelled": 36,
+   "classes": 11,
+   "commuting": 8,
+   "strata": [
+    {
+     "errors": 0,
+     "orbits": 1,
+     "classes": 4,
+     "pairs": 8
+    },
+    {
+     "errors": 0,
+     "orbits": 2,
+     "classes": 3,
+     "pairs": 9
+    },
+    {
+     "errors": 0,
+     "orbits": 3,
+     "classes": 1,
+     "pairs": 1
+    },
+    {
+     "errors": 3,
+     "orbits": 1,
+     "classes": 3,
+     "pairs": 18
+    }
+   ]
+  },
+  {
+   "m": 4,
+   "labelled": 576,
+   "classes": 43,
+   "commuting": 21,
+   "strata": [
+    {
+     "errors": 0,
+     "orbits": 1,
+     "classes": 7,
+     "pairs": 42
+    },
+    {
+     "errors": 0,
+     "orbits": 2,
+     "classes": 10,
+     "pairs": 59
+    },
+    {
+     "errors": 0,
+     "orbits": 3,
+     "classes": 3,
+     "pairs": 18
+    },
+    {
+     "errors": 0,
+     "orbits": 4,
+     "classes": 1,
+     "pairs": 1
+    },
+    {
+     "errors": 3,
+     "orbits": 1,
+     "classes": 9,
+     "pairs": 216
+    },
+    {
+     "errors": 3,
+     "orbits": 2,
+     "classes": 3,
+     "pairs": 72
+    },
+    {
+     "errors": 4,
+     "orbits": 1,
+     "classes": 10,
+     "pairs": 168
+    }
+   ]
+  },
+  {
+   "m": 5,
+   "labelled": 14400,
+   "classes": 161,
+   "commuting": 39,
+   "strata": [
+    {
+     "errors": 0,
+     "orbits": 1,
+     "classes": 6,
+     "pairs": 144
+    },
+    {
+     "errors": 0,
+     "orbits": 2,
+     "classes": 19,
+     "pairs": 450
+    },
+    {
+     "errors": 0,
+     "orbits": 3,
+     "classes": 10,
+     "pairs": 215
+    },
+    {
+     "errors": 0,
+     "orbits": 4,
+     "classes": 3,
+     "pairs": 30
+    },
+    {
+     "errors": 0,
+     "orbits": 5,
+     "classes": 1,
+     "pairs": 1
+    },
+    {
+     "errors": 3,
+     "orbits": 1,
+     "classes": 27,
+     "pairs": 3240
+    },
+    {
+     "errors": 3,
+     "orbits": 2,
+     "classes": 18,
+     "pairs": 1620
+    },
+    {
+     "errors": 3,
+     "orbits": 3,
+     "classes": 3,
+     "pairs": 180
+    },
+    {
+     "errors": 4,
+     "orbits": 1,
+     "classes": 24,
+     "pairs": 2880
+    },
+    {
+     "errors": 4,
+     "orbits": 2,
+     "classes": 10,
+     "pairs": 840
+    },
+    {
+     "errors": 5,
+     "orbits": 1,
+     "classes": 40,
+     "pairs": 4800
+    }
+   ]
+  }
+ ],
+ "transport": [
+  {
+   "cross_pairs": 0,
+   "cost_eighths": 12
+  },
+  {
+   "cross_pairs": 1,
+   "cost_eighths": 10
+  },
+  {
+   "cross_pairs": 2,
+   "cost_eighths": 8
+  },
+  {
+   "cross_pairs": 3,
+   "cost_eighths": 6
+  }
+ ],
+ "graphs": [
+  {
+   "name": "thin_grid",
+   "n": 288,
+   "gap": "0",
+   "bad_vertices": 0,
+   "good_components": 1,
+   "holes": 0,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "errors": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "spin_flip",
+   "n": 288,
+   "gap": "24",
+   "bad_vertices": 0,
+   "good_components": 1,
+   "holes": 0,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "errors": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "deleted_edge",
+   "n": 288,
+   "gap": "22",
+   "bad_vertices": 6,
+   "good_components": 1,
+   "holes": 40,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    48,
+    48,
+    48,
+    48
+   ]
+  },
+  {
+   "name": "star",
+   "n": 32,
+   "gap": "237445/31",
+   "bad_vertices": 32,
+   "good_components": 0,
+   "holes": 0,
+   "partial_orbits": 0,
+   "completed_orbits": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "errors": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "excess",
+   "n": 8,
+   "gap": "40",
+   "bad_vertices": 8,
+   "good_components": 0,
+   "holes": 0,
+   "partial_orbits": 0,
+   "completed_orbits": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "errors": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "extra_square",
+   "n": 24,
+   "gap": "24",
+   "bad_vertices": 24,
+   "good_components": 0,
+   "holes": 0,
+   "partial_orbits": 0,
+   "completed_orbits": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "errors": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "girth_six",
+   "n": 26,
+   "gap": "208",
+   "bad_vertices": 26,
+   "good_components": 0,
+   "holes": 0,
+   "partial_orbits": 0,
+   "completed_orbits": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "errors": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "bridge_6",
+   "n": 72,
+   "gap": "516/25",
+   "bad_vertices": 2,
+   "good_components": 2,
+   "holes": 32,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    48,
+    48,
+    48,
+    48
+   ]
+  },
+  {
+   "name": "bridge_12",
+   "n": 288,
+   "gap": "516/25",
+   "bad_vertices": 2,
+   "good_components": 2,
+   "holes": 32,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    48,
+    48,
+    48,
+    48
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_pt_wolff_N36_s0",
+   "n": 36,
+   "gap": "24",
+   "bad_vertices": 24,
+   "good_components": 2,
+   "holes": 80,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    1,
+    3,
+    1
+   ],
+   "errors": [
+    61,
+    63,
+    61,
+    63
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_pt_wolff_N36_s1",
+   "n": 36,
+   "gap": "16",
+   "bad_vertices": 16,
+   "good_components": 1,
+   "holes": 96,
+   "partial_orbits": 2,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    104,
+    104,
+    102,
+    103
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_pt_wolff_N36_s2",
+   "n": 36,
+   "gap": "14",
+   "bad_vertices": 14,
+   "good_components": 1,
+   "holes": 96,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    94,
+    95,
+    95,
+    95
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_pt_wolff_N36_s3",
+   "n": 36,
+   "gap": "18",
+   "bad_vertices": 14,
+   "good_components": 1,
+   "holes": 80,
+   "partial_orbits": 1,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    88,
+    86,
+    88,
+    86
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_pt_wolff_N36_s4",
+   "n": 36,
+   "gap": "14",
+   "bad_vertices": 14,
+   "good_components": 1,
+   "holes": 72,
+   "partial_orbits": 2,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    79,
+    79,
+    78,
+    76
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_pt_wolff_N36_s5",
+   "n": 36,
+   "gap": "18",
+   "bad_vertices": 14,
+   "good_components": 1,
+   "holes": 104,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    103,
+    102,
+    103,
+    104
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_pt_wolff_N36_s6",
+   "n": 36,
+   "gap": "101/4",
+   "bad_vertices": 20,
+   "good_components": 1,
+   "holes": 96,
+   "partial_orbits": 2,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    94,
+    95,
+    96,
+    94
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_pt_wolff_N36_s7",
+   "n": 36,
+   "gap": "105/4",
+   "bad_vertices": 22,
+   "good_components": 2,
+   "holes": 104,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    1,
+    2,
+    1
+   ],
+   "errors": [
+    88,
+    87,
+    86,
+    86
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_pt_wolff_N48_s0",
+   "n": 48,
+   "gap": "163/3",
+   "bad_vertices": 30,
+   "good_components": 3,
+   "holes": 160,
+   "partial_orbits": 24,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    133,
+    136,
+    130,
+    136
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_pt_wolff_N48_s1",
+   "n": 48,
+   "gap": "163/4",
+   "bad_vertices": 30,
+   "good_components": 2,
+   "holes": 128,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    1,
+    2,
+    1
+   ],
+   "errors": [
+    118,
+    119,
+    119,
+    118
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_pt_wolff_N48_s2",
+   "n": 48,
+   "gap": "85/2",
+   "bad_vertices": 33,
+   "good_components": 2,
+   "holes": 120,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    100,
+    103,
+    102,
+    102
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_pt_wolff_N48_s3",
+   "n": 48,
+   "gap": "89/2",
+   "bad_vertices": 34,
+   "good_components": 4,
+   "holes": 136,
+   "partial_orbits": 32,
+   "completed_orbits": [
+    1,
+    1,
+    3,
+    1
+   ],
+   "errors": [
+    103,
+    100,
+    97,
+    104
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_pt_wolff_N48_s4",
+   "n": 48,
+   "gap": "213/4",
+   "bad_vertices": 37,
+   "good_components": 5,
+   "holes": 128,
+   "partial_orbits": 40,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    76,
+    88,
+    78,
+    86
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_pt_wolff_N48_s5",
+   "n": 48,
+   "gap": "34",
+   "bad_vertices": 31,
+   "good_components": 5,
+   "holes": 144,
+   "partial_orbits": 34,
+   "completed_orbits": [
+    3,
+    1,
+    3,
+    1
+   ],
+   "errors": [
+    106,
+    111,
+    107,
+    109
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_pt_wolff_N48_s6",
+   "n": 48,
+   "gap": "2453/50",
+   "bad_vertices": 31,
+   "good_components": 2,
+   "holes": 112,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    95,
+    93,
+    96,
+    95
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_pt_wolff_N48_s7",
+   "n": 48,
+   "gap": "52",
+   "bad_vertices": 34,
+   "good_components": 1,
+   "holes": 88,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    80,
+    79,
+    79,
+    79
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_sa_wolff_N36_s0",
+   "n": 36,
+   "gap": "15",
+   "bad_vertices": 12,
+   "good_components": 1,
+   "holes": 72,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    79,
+    80,
+    80,
+    80
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_sa_wolff_N36_s1",
+   "n": 36,
+   "gap": "12",
+   "bad_vertices": 8,
+   "good_components": 1,
+   "holes": 80,
+   "partial_orbits": 2,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    102,
+    104,
+    104,
+    104
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_sa_wolff_N36_s2",
+   "n": 36,
+   "gap": "10",
+   "bad_vertices": 10,
+   "good_components": 1,
+   "holes": 64,
+   "partial_orbits": 2,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    71,
+    72,
+    72,
+    72
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_sa_wolff_N36_s3",
+   "n": 36,
+   "gap": "6",
+   "bad_vertices": 6,
+   "good_components": 1,
+   "holes": 48,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    56,
+    56,
+    56,
+    56
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_sa_wolff_N36_s4",
+   "n": 36,
+   "gap": "14",
+   "bad_vertices": 14,
+   "good_components": 1,
+   "holes": 96,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    94,
+    94,
+    95,
+    96
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_sa_wolff_N36_s5",
+   "n": 36,
+   "gap": "39/2",
+   "bad_vertices": 13,
+   "good_components": 1,
+   "holes": 80,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    79,
+    78,
+    79,
+    80
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_sa_wolff_N36_s6",
+   "n": 36,
+   "gap": "8",
+   "bad_vertices": 8,
+   "good_components": 1,
+   "holes": 64,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    70,
+    72,
+    71,
+    71
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_sa_wolff_N36_s7",
+   "n": 36,
+   "gap": "8",
+   "bad_vertices": 8,
+   "good_components": 1,
+   "holes": 64,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    68,
+    71,
+    72,
+    71
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_sa_wolff_N48_s0",
+   "n": 48,
+   "gap": "22",
+   "bad_vertices": 21,
+   "good_components": 2,
+   "holes": 136,
+   "partial_orbits": 12,
+   "completed_orbits": [
+    1,
+    1,
+    3,
+    1
+   ],
+   "errors": [
+    127,
+    126,
+    123,
+    127
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_sa_wolff_N48_s1",
+   "n": 48,
+   "gap": "24",
+   "bad_vertices": 24,
+   "good_components": 1,
+   "holes": 136,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    128,
+    127,
+    128,
+    127
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_sa_wolff_N48_s2",
+   "n": 48,
+   "gap": "141/4",
+   "bad_vertices": 27,
+   "good_components": 1,
+   "holes": 120,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    110,
+    112,
+    111,
+    112
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_sa_wolff_N48_s3",
+   "n": 48,
+   "gap": "26",
+   "bad_vertices": 25,
+   "good_components": 1,
+   "holes": 112,
+   "partial_orbits": 2,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    112,
+    111,
+    112,
+    110
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_sa_wolff_N48_s4",
+   "n": 48,
+   "gap": "763/20",
+   "bad_vertices": 25,
+   "good_components": 2,
+   "holes": 128,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    108,
+    112,
+    112,
+    111
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_sa_wolff_N48_s5",
+   "n": 48,
+   "gap": "808/25",
+   "bad_vertices": 20,
+   "good_components": 1,
+   "holes": 136,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    133,
+    136,
+    135,
+    136
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_sa_wolff_N48_s6",
+   "n": 48,
+   "gap": "18",
+   "bad_vertices": 18,
+   "good_components": 1,
+   "holes": 112,
+   "partial_orbits": 2,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    119,
+    120,
+    119,
+    118
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_af_ricci_sa_wolff_N48_s7",
+   "n": 48,
+   "gap": "18",
+   "bad_vertices": 14,
+   "good_components": 1,
+   "holes": 96,
+   "partial_orbits": 1,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    111,
+    112,
+    112,
+    112
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_pure_ricci_sa_N36_s0",
+   "n": 36,
+   "gap": "1005/4",
+   "bad_vertices": 35,
+   "good_components": 1,
+   "holes": 16,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    8,
+    4,
+    8,
+    4
+   ],
+   "errors": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_pure_ricci_sa_N36_s1",
+   "n": 36,
+   "gap": "543/2",
+   "bad_vertices": 24,
+   "good_components": 1,
+   "holes": 72,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    63,
+    62,
+    61,
+    62
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_pure_ricci_sa_N36_s2",
+   "n": 36,
+   "gap": "427/2",
+   "bad_vertices": 32,
+   "good_components": 4,
+   "holes": 64,
+   "partial_orbits": 32,
+   "completed_orbits": [
+    32,
+    16,
+    32,
+    16
+   ],
+   "errors": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_pure_ricci_sa_N36_s3",
+   "n": 36,
+   "gap": "213",
+   "bad_vertices": 30,
+   "good_components": 2,
+   "holes": 64,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    38,
+    48,
+    43,
+    47
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_pure_ricci_sa_N36_s4",
+   "n": 36,
+   "gap": "1053/4",
+   "bad_vertices": 34,
+   "good_components": 2,
+   "holes": 32,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    16,
+    8,
+    16,
+    8
+   ],
+   "errors": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_pure_ricci_sa_N36_s5",
+   "n": 36,
+   "gap": "897/4",
+   "bad_vertices": 28,
+   "good_components": 4,
+   "holes": 96,
+   "partial_orbits": 32,
+   "completed_orbits": [
+    1,
+    1,
+    2,
+    1
+   ],
+   "errors": [
+    58,
+    64,
+    60,
+    64
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_pure_ricci_sa_N36_s6",
+   "n": 36,
+   "gap": "759/4",
+   "bad_vertices": 36,
+   "good_components": 0,
+   "holes": 0,
+   "partial_orbits": 0,
+   "completed_orbits": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "errors": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_pure_ricci_sa_N36_s7",
+   "n": 36,
+   "gap": "943/4",
+   "bad_vertices": 27,
+   "good_components": 2,
+   "holes": 80,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    1,
+    2,
+    1
+   ],
+   "errors": [
+    63,
+    63,
+    63,
+    64
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_pure_ricci_sa_N48_s0",
+   "n": 48,
+   "gap": "579/2",
+   "bad_vertices": 37,
+   "good_components": 2,
+   "holes": 96,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    78,
+    79,
+    78,
+    76
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_pure_ricci_sa_N48_s1",
+   "n": 48,
+   "gap": "1219/4",
+   "bad_vertices": 44,
+   "good_components": 2,
+   "holes": 48,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    2,
+    1,
+    3,
+    1
+   ],
+   "errors": [
+    26,
+    31,
+    27,
+    31
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_pure_ricci_sa_N48_s2",
+   "n": 48,
+   "gap": "325",
+   "bad_vertices": 42,
+   "good_components": 4,
+   "holes": 80,
+   "partial_orbits": 32,
+   "completed_orbits": [
+    2,
+    2,
+    4,
+    1
+   ],
+   "errors": [
+    29,
+    45,
+    26,
+    41
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_pure_ricci_sa_N48_s3",
+   "n": 48,
+   "gap": "647/2",
+   "bad_vertices": 41,
+   "good_components": 2,
+   "holes": 72,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    55,
+    56,
+    53,
+    55
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_pure_ricci_sa_N48_s4",
+   "n": 48,
+   "gap": "1259/4",
+   "bad_vertices": 40,
+   "good_components": 2,
+   "holes": 80,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    58,
+    62,
+    62,
+    63
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_pure_ricci_sa_N48_s5",
+   "n": 48,
+   "gap": "1251/4",
+   "bad_vertices": 41,
+   "good_components": 3,
+   "holes": 80,
+   "partial_orbits": 24,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    51,
+    54,
+    54,
+    55
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_pure_ricci_sa_N48_s6",
+   "n": 48,
+   "gap": "1353/4",
+   "bad_vertices": 44,
+   "good_components": 3,
+   "holes": 56,
+   "partial_orbits": 24,
+   "completed_orbits": [
+    2,
+    1,
+    4,
+    1
+   ],
+   "errors": [
+    16,
+    31,
+    17,
+    32
+   ]
+  },
+  {
+   "name": "EXP-036/cn2_pure_ricci_sa_N48_s7",
+   "n": 48,
+   "gap": "701/2",
+   "bad_vertices": 38,
+   "good_components": 2,
+   "holes": 88,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    70,
+    71,
+    72,
+    71
+   ]
+  },
+  {
+   "name": "EXP-036/no_cn2_af_ricci_sa_wolff_N36_s0",
+   "n": 36,
+   "gap": "41/2",
+   "bad_vertices": 25,
+   "good_components": 1,
+   "holes": 64,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    63,
+    61,
+    63,
+    63
+   ]
+  },
+  {
+   "name": "EXP-036/no_cn2_af_ricci_sa_wolff_N36_s1",
+   "n": 36,
+   "gap": "0",
+   "bad_vertices": 0,
+   "good_components": 1,
+   "holes": 0,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "errors": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "EXP-036/no_cn2_af_ricci_sa_wolff_N36_s2",
+   "n": 36,
+   "gap": "9",
+   "bad_vertices": 12,
+   "good_components": 1,
+   "holes": 80,
+   "partial_orbits": 2,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    95,
+    96,
+    95,
+    96
+   ]
+  },
+  {
+   "name": "EXP-036/no_cn2_af_ricci_sa_wolff_N36_s3",
+   "n": 36,
+   "gap": "17",
+   "bad_vertices": 20,
+   "good_components": 1,
+   "holes": 72,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    70,
+    70,
+    71,
+    70
+   ]
+  },
+  {
+   "name": "EXP-036/no_cn2_af_ricci_sa_wolff_N36_s4",
+   "n": 36,
+   "gap": "0",
+   "bad_vertices": 0,
+   "good_components": 1,
+   "holes": 0,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "errors": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "EXP-036/no_cn2_af_ricci_sa_wolff_N36_s5",
+   "n": 36,
+   "gap": "19",
+   "bad_vertices": 28,
+   "good_components": 1,
+   "holes": 72,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    60,
+    63,
+    62,
+    64
+   ]
+  },
+  {
+   "name": "EXP-036/no_cn2_af_ricci_sa_wolff_N36_s6",
+   "n": 36,
+   "gap": "10",
+   "bad_vertices": 16,
+   "good_components": 1,
+   "holes": 80,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    77,
+    80,
+    79,
+    79
+   ]
+  },
+  {
+   "name": "EXP-036/no_cn2_af_ricci_sa_wolff_N36_s7",
+   "n": 36,
+   "gap": "10",
+   "bad_vertices": 18,
+   "good_components": 1,
+   "holes": 96,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    111,
+    111,
+    107,
+    112
+   ]
+  },
+  {
+   "name": "EXP-036/no_cn2_af_ricci_sa_wolff_N48_s0",
+   "n": 48,
+   "gap": "1829/50",
+   "bad_vertices": 31,
+   "good_components": 2,
+   "holes": 128,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    111,
+    111,
+    111,
+    112
+   ]
+  },
+  {
+   "name": "EXP-036/no_cn2_af_ricci_sa_wolff_N48_s1",
+   "n": 48,
+   "gap": "53/2",
+   "bad_vertices": 27,
+   "good_components": 1,
+   "holes": 104,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    104,
+    102,
+    104,
+    103
+   ]
+  },
+  {
+   "name": "EXP-036/no_cn2_af_ricci_sa_wolff_N48_s2",
+   "n": 48,
+   "gap": "4293/100",
+   "bad_vertices": 28,
+   "good_components": 2,
+   "holes": 144,
+   "partial_orbits": 10,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    134,
+    136,
+    135,
+    136
+   ]
+  },
+  {
+   "name": "EXP-036/no_cn2_af_ricci_sa_wolff_N48_s3",
+   "n": 48,
+   "gap": "17",
+   "bad_vertices": 20,
+   "good_components": 1,
+   "holes": 120,
+   "partial_orbits": 1,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    135,
+    136,
+    136,
+    136
+   ]
+  },
+  {
+   "name": "EXP-036/no_cn2_af_ricci_sa_wolff_N48_s4",
+   "n": 48,
+   "gap": "12",
+   "bad_vertices": 24,
+   "good_components": 2,
+   "holes": 112,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    94,
+    96,
+    96,
+    95
+   ]
+  },
+  {
+   "name": "EXP-036/no_cn2_af_ricci_sa_wolff_N48_s5",
+   "n": 48,
+   "gap": "12",
+   "bad_vertices": 12,
+   "good_components": 1,
+   "holes": 88,
+   "partial_orbits": 1,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    104,
+    102,
+    104,
+    104
+   ]
+  },
+  {
+   "name": "EXP-036/no_cn2_af_ricci_sa_wolff_N48_s6",
+   "n": 48,
+   "gap": "1447/50",
+   "bad_vertices": 22,
+   "good_components": 1,
+   "holes": 136,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    135,
+    133,
+    134,
+    135
+   ]
+  },
+  {
+   "name": "EXP-036/no_cn2_af_ricci_sa_wolff_N48_s7",
+   "n": 48,
+   "gap": "19",
+   "bad_vertices": 21,
+   "good_components": 1,
+   "holes": 104,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    104,
+    99,
+    102,
+    102
+   ]
+  },
+  {
+   "name": "EXP-038/gentle_cn2_eta05_N36_s0",
+   "n": 36,
+   "gap": "7",
+   "bad_vertices": 10,
+   "good_components": 1,
+   "holes": 56,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    63,
+    63,
+    63,
+    64
+   ]
+  },
+  {
+   "name": "EXP-038/gentle_cn2_eta05_N36_s1",
+   "n": 36,
+   "gap": "12",
+   "bad_vertices": 12,
+   "good_components": 1,
+   "holes": 88,
+   "partial_orbits": 2,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    95,
+    96,
+    95,
+    96
+   ]
+  },
+  {
+   "name": "EXP-038/gentle_cn2_eta05_N36_s2",
+   "n": 36,
+   "gap": "11",
+   "bad_vertices": 21,
+   "good_components": 1,
+   "holes": 80,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    71,
+    71,
+    70,
+    72
+   ]
+  },
+  {
+   "name": "EXP-038/gentle_cn2_eta05_N36_s3",
+   "n": 36,
+   "gap": "9",
+   "bad_vertices": 12,
+   "good_components": 1,
+   "holes": 64,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    71,
+    72,
+    72,
+    71
+   ]
+  },
+  {
+   "name": "EXP-038/gentle_cn2_eta05_N36_s4",
+   "n": 36,
+   "gap": "21/2",
+   "bad_vertices": 12,
+   "good_components": 1,
+   "holes": 64,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    64,
+    62,
+    64,
+    63
+   ]
+  },
+  {
+   "name": "EXP-038/gentle_cn2_eta05_N36_s5",
+   "n": 36,
+   "gap": "5",
+   "bad_vertices": 9,
+   "good_components": 1,
+   "holes": 48,
+   "partial_orbits": 2,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    55,
+    56,
+    54,
+    56
+   ]
+  },
+  {
+   "name": "EXP-038/gentle_cn2_eta05_N36_s6",
+   "n": 36,
+   "gap": "8",
+   "bad_vertices": 8,
+   "good_components": 1,
+   "holes": 64,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    72,
+    70,
+    72,
+    72
+   ]
+  },
+  {
+   "name": "EXP-038/gentle_cn2_eta05_N36_s7",
+   "n": 36,
+   "gap": "8",
+   "bad_vertices": 8,
+   "good_components": 1,
+   "holes": 64,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    79,
+    80,
+    80,
+    79
+   ]
+  },
+  {
+   "name": "EXP-038/gentle_cn2_eta05_N48_s0",
+   "n": 48,
+   "gap": "18",
+   "bad_vertices": 16,
+   "good_components": 1,
+   "holes": 136,
+   "partial_orbits": 1,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    160,
+    159,
+    160,
+    159
+   ]
+  },
+  {
+   "name": "EXP-038/gentle_cn2_eta05_N48_s1",
+   "n": 48,
+   "gap": "22",
+   "bad_vertices": 22,
+   "good_components": 1,
+   "holes": 152,
+   "partial_orbits": 1,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    158,
+    160,
+    159,
+    158
+   ]
+  },
+  {
+   "name": "EXP-038/gentle_cn2_eta05_N48_s2",
+   "n": 48,
+   "gap": "29/2",
+   "bad_vertices": 22,
+   "good_components": 1,
+   "holes": 104,
+   "partial_orbits": 2,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    106,
+    112,
+    108,
+    110
+   ]
+  },
+  {
+   "name": "EXP-038/gentle_cn2_eta05_N48_s3",
+   "n": 48,
+   "gap": "31/2",
+   "bad_vertices": 17,
+   "good_components": 1,
+   "holes": 104,
+   "partial_orbits": 2,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    112,
+    111,
+    112,
+    111
+   ]
+  },
+  {
+   "name": "EXP-038/gentle_cn2_eta05_N48_s4",
+   "n": 48,
+   "gap": "18",
+   "bad_vertices": 18,
+   "good_components": 1,
+   "holes": 120,
+   "partial_orbits": 1,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    135,
+    136,
+    135,
+    136
+   ]
+  },
+  {
+   "name": "EXP-038/gentle_cn2_eta05_N48_s5",
+   "n": 48,
+   "gap": "35/2",
+   "bad_vertices": 24,
+   "good_components": 1,
+   "holes": 104,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    103,
+    103,
+    102,
+    103
+   ]
+  },
+  {
+   "name": "EXP-038/gentle_cn2_eta05_N48_s6",
+   "n": 48,
+   "gap": "25/2",
+   "bad_vertices": 14,
+   "good_components": 1,
+   "holes": 80,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    87,
+    88,
+    88,
+    88
+   ]
+  },
+  {
+   "name": "EXP-038/gentle_cn2_eta05_N48_s7",
+   "n": 48,
+   "gap": "33/2",
+   "bad_vertices": 17,
+   "good_components": 1,
+   "holes": 112,
+   "partial_orbits": 1,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    134,
+    136,
+    135,
+    136
+   ]
+  },
+  {
+   "name": "EXP-038/no_spin_eta05_null_N36_s0",
+   "n": 36,
+   "gap": "941/4",
+   "bad_vertices": 27,
+   "good_components": 1,
+   "holes": 72,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    71,
+    71,
+    70,
+    72
+   ]
+  },
+  {
+   "name": "EXP-038/no_spin_eta05_null_N36_s1",
+   "n": 36,
+   "gap": "991/4",
+   "bad_vertices": 30,
+   "good_components": 3,
+   "holes": 72,
+   "partial_orbits": 24,
+   "completed_orbits": [
+    8,
+    3,
+    1,
+    1
+   ],
+   "errors": [
+    37,
+    42,
+    43,
+    46
+   ]
+  },
+  {
+   "name": "EXP-038/no_spin_eta05_null_N36_s2",
+   "n": 36,
+   "gap": "797/4",
+   "bad_vertices": 23,
+   "good_components": 1,
+   "holes": 72,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    71,
+    71,
+    72,
+    72
+   ]
+  },
+  {
+   "name": "EXP-038/no_spin_eta05_null_N36_s3",
+   "n": 36,
+   "gap": "272",
+   "bad_vertices": 27,
+   "good_components": 2,
+   "holes": 72,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    1,
+    3,
+    1
+   ],
+   "errors": [
+    54,
+    55,
+    53,
+    55
+   ]
+  },
+  {
+   "name": "EXP-038/no_spin_eta05_null_N36_s4",
+   "n": 36,
+   "gap": "901/4",
+   "bad_vertices": 35,
+   "good_components": 1,
+   "holes": 16,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    8,
+    4,
+    8,
+    4
+   ],
+   "errors": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "EXP-038/no_spin_eta05_null_N36_s5",
+   "n": 36,
+   "gap": "269",
+   "bad_vertices": 20,
+   "good_components": 1,
+   "holes": 80,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    78,
+    80,
+    79,
+    79
+   ]
+  },
+  {
+   "name": "EXP-038/no_spin_eta05_null_N36_s6",
+   "n": 36,
+   "gap": "497/2",
+   "bad_vertices": 33,
+   "good_components": 2,
+   "holes": 40,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    2,
+    3,
+    1
+   ],
+   "errors": [
+    16,
+    15,
+    18,
+    23
+   ]
+  },
+  {
+   "name": "EXP-038/no_spin_eta05_null_N36_s7",
+   "n": 36,
+   "gap": "497/2",
+   "bad_vertices": 29,
+   "good_components": 2,
+   "holes": 72,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    54,
+    53,
+    50,
+    56
+   ]
+  },
+  {
+   "name": "EXP-038/no_spin_eta05_null_N48_s0",
+   "n": 48,
+   "gap": "1033/4",
+   "bad_vertices": 48,
+   "good_components": 0,
+   "holes": 0,
+   "partial_orbits": 0,
+   "completed_orbits": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "errors": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "EXP-038/no_spin_eta05_null_N48_s1",
+   "n": 48,
+   "gap": "359",
+   "bad_vertices": 40,
+   "good_components": 5,
+   "holes": 104,
+   "partial_orbits": 40,
+   "completed_orbits": [
+    2,
+    1,
+    2,
+    1
+   ],
+   "errors": [
+    49,
+    61,
+    51,
+    63
+   ]
+  },
+  {
+   "name": "EXP-038/no_spin_eta05_null_N48_s2",
+   "n": 48,
+   "gap": "1239/4",
+   "bad_vertices": 35,
+   "good_components": 2,
+   "holes": 112,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    95,
+    94,
+    93,
+    96
+   ]
+  },
+  {
+   "name": "EXP-038/no_spin_eta05_null_N48_s3",
+   "n": 48,
+   "gap": "277",
+   "bad_vertices": 39,
+   "good_components": 3,
+   "holes": 96,
+   "partial_orbits": 24,
+   "completed_orbits": [
+    1,
+    1,
+    3,
+    1
+   ],
+   "errors": [
+    63,
+    70,
+    61,
+    71
+   ]
+  },
+  {
+   "name": "EXP-038/no_spin_eta05_null_N48_s4",
+   "n": 48,
+   "gap": "1089/4",
+   "bad_vertices": 29,
+   "good_components": 2,
+   "holes": 104,
+   "partial_orbits": 12,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    95,
+    96,
+    94,
+    96
+   ]
+  },
+  {
+   "name": "EXP-038/no_spin_eta05_null_N48_s5",
+   "n": 48,
+   "gap": "308",
+   "bad_vertices": 30,
+   "good_components": 1,
+   "holes": 112,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    104,
+    101,
+    103,
+    103
+   ]
+  },
+  {
+   "name": "EXP-038/no_spin_eta05_null_N48_s6",
+   "n": 48,
+   "gap": "1103/4",
+   "bad_vertices": 36,
+   "good_components": 2,
+   "holes": 96,
+   "partial_orbits": 16,
+   "completed_orbits": [
+    1,
+    1,
+    2,
+    1
+   ],
+   "errors": [
+    76,
+    79,
+    77,
+    78
+   ]
+  },
+  {
+   "name": "EXP-038/no_spin_eta05_null_N48_s7",
+   "n": 48,
+   "gap": "1109/4",
+   "bad_vertices": 45,
+   "good_components": 1,
+   "holes": 32,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    19,
+    23,
+    24,
+    22
+   ]
+  },
+  {
+   "name": "EXP-038/pure_3term_eta00_N36_s0",
+   "n": 36,
+   "gap": "0",
+   "bad_vertices": 0,
+   "good_components": 1,
+   "holes": 0,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "errors": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "EXP-038/pure_3term_eta00_N36_s1",
+   "n": 36,
+   "gap": "15",
+   "bad_vertices": 24,
+   "good_components": 1,
+   "holes": 80,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    71,
+    72,
+    71,
+    69
+   ]
+  },
+  {
+   "name": "EXP-038/pure_3term_eta00_N36_s2",
+   "n": 36,
+   "gap": "7",
+   "bad_vertices": 10,
+   "good_components": 1,
+   "holes": 64,
+   "partial_orbits": 2,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    70,
+    70,
+    72,
+    72
+   ]
+  },
+  {
+   "name": "EXP-038/pure_3term_eta00_N36_s3",
+   "n": 36,
+   "gap": "0",
+   "bad_vertices": 0,
+   "good_components": 1,
+   "holes": 0,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "errors": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "EXP-038/pure_3term_eta00_N36_s4",
+   "n": 36,
+   "gap": "25/2",
+   "bad_vertices": 18,
+   "good_components": 1,
+   "holes": 88,
+   "partial_orbits": 2,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    95,
+    96,
+    95,
+    95
+   ]
+  },
+  {
+   "name": "EXP-038/pure_3term_eta00_N36_s5",
+   "n": 36,
+   "gap": "10",
+   "bad_vertices": 16,
+   "good_components": 1,
+   "holes": 88,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    95,
+    95,
+    94,
+    96
+   ]
+  },
+  {
+   "name": "EXP-038/pure_3term_eta00_N36_s6",
+   "n": 36,
+   "gap": "31/2",
+   "bad_vertices": 25,
+   "good_components": 1,
+   "holes": 64,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    55,
+    56,
+    55,
+    56
+   ]
+  },
+  {
+   "name": "EXP-038/pure_3term_eta00_N36_s7",
+   "n": 36,
+   "gap": "11",
+   "bad_vertices": 21,
+   "good_components": 1,
+   "holes": 112,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    115,
+    120,
+    97,
+    120
+   ]
+  },
+  {
+   "name": "EXP-038/pure_3term_eta00_N48_s0",
+   "n": 48,
+   "gap": "1709/50",
+   "bad_vertices": 26,
+   "good_components": 1,
+   "holes": 96,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    104,
+    104,
+    103,
+    103
+   ]
+  },
+  {
+   "name": "EXP-038/pure_3term_eta00_N48_s1",
+   "n": 48,
+   "gap": "29/2",
+   "bad_vertices": 21,
+   "good_components": 1,
+   "holes": 96,
+   "partial_orbits": 2,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    102,
+    103,
+    103,
+    104
+   ]
+  },
+  {
+   "name": "EXP-038/pure_3term_eta00_N48_s2",
+   "n": 48,
+   "gap": "17",
+   "bad_vertices": 23,
+   "good_components": 1,
+   "holes": 96,
+   "partial_orbits": 4,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    100,
+    103,
+    102,
+    104
+   ]
+  },
+  {
+   "name": "EXP-038/pure_3term_eta00_N48_s3",
+   "n": 48,
+   "gap": "23/2",
+   "bad_vertices": 16,
+   "good_components": 1,
+   "holes": 88,
+   "partial_orbits": 2,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    96,
+    96,
+    96,
+    95
+   ]
+  },
+  {
+   "name": "EXP-038/pure_3term_eta00_N48_s4",
+   "n": 48,
+   "gap": "13",
+   "bad_vertices": 16,
+   "good_components": 1,
+   "holes": 96,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    94,
+    95,
+    94,
+    96
+   ]
+  },
+  {
+   "name": "EXP-038/pure_3term_eta00_N48_s5",
+   "n": 48,
+   "gap": "724/25",
+   "bad_vertices": 17,
+   "good_components": 1,
+   "holes": 120,
+   "partial_orbits": 1,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    135,
+    135,
+    136,
+    133
+   ]
+  },
+  {
+   "name": "EXP-038/pure_3term_eta00_N48_s6",
+   "n": 48,
+   "gap": "4507/100",
+   "bad_vertices": 31,
+   "good_components": 2,
+   "holes": 96,
+   "partial_orbits": 12,
+   "completed_orbits": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    87,
+    88,
+    84,
+    87
+   ]
+  },
+  {
+   "name": "EXP-038/pure_3term_eta00_N48_s7",
+   "n": 48,
+   "gap": "11",
+   "bad_vertices": 21,
+   "good_components": 1,
+   "holes": 64,
+   "partial_orbits": 8,
+   "completed_orbits": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "errors": [
+    62,
+    63,
+    63,
+    63
+   ]
+  }
+ ]
+}
