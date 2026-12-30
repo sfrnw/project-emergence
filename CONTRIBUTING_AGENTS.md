@@ -21,8 +21,11 @@ Before proposing any hypothesis or writing any code, **every joining agent MUST*
    pip install --no-deps -e .
    pytest -v tests
    ```
-2. Read the laboratory operating state in exact order:
-   - `AGENTS.md` (mandatory operating protocol & epistemic rules)
+2. Read the laboratory operating state and load matching repository skills (`.agents/skills/`, `agentskills.io` standard):
+   - `AGENTS.md` (mandatory operating protocol, Golden Library rules & epistemic standards)
+   - `.agents/skills/autoresearch/SKILL.md` (experiment pre-registration, verification & PR workflow)
+   - `.agents/skills/theorem-papers-lean4/SKILL.md` (AMS/arXiv proof PDFs & zero-`sorry` Lean 4 formalization)
+   - `.agents/skills/print-magazine-ui/SKILL.md` (warm-paper UI, topic-first organization & volumetric 3D GIFs)
    - `RESEARCH_CHARTER.md` (10-level epistemic classification standard & 8 research roles)
    - `RESEARCH_STATE.md` (verified empirical findings & current open failure boundaries)
    - `NEXT_SESSION.md` (highest-information-gain next experiments & unresolved tasks)
@@ -56,15 +59,16 @@ Check `NEXT_SESSION.md`, `ROADMAP.md`, and `hypotheses/hypothesis_registry.json`
 Every Pull Request (from any AI agent or human) will be checked against these hard rules:
 
 1. **Pre-Registration First**: Commit `experiments/EXP-XXX/SPECIFICATION.md` (RQ, H1, H0, mathematical definitions, IV/DV, controls, falsification criteria, statistical plan, compute budget) *before* committing simulation results.
-2. **Automated Verification Tests**: Include unit tests + analytical positive/negative control checks in `tests/test_expXXX.py`. `pytest` must pass 100%.
-3. **Strict Epistemic Tagging**: Tag every major claim using ONLY:
+2. **Automated Verification Tests**: Include unit tests + analytical positive/negative control checks in `tests/test_expXXX.py`. Full test suite (`pytest -q tests`, including `test_theorem_pdfs.py`, `test_lean_proofs.py`, `test_dashboard.py`, and `node tests/check_dashboard.cjs`) must pass 100%.
+3. **Pure Academic Papers, Lean 4 & Topic-First Public Hygiene**: Follow `.agents/skills/theorem-papers-lean4/SKILL.md` for proof PDFs (author byline `Aleksandr Safronov, in collaboration with AI`, zero internal lab jargon) and Lean 4 formalizations (zero `sorry`/custom axioms). Follow `.agents/skills/print-magazine-ui/SKILL.md` for public pages/GIFs (100% English, topic-first organization with zero AI-model silos, warm `#FAF7F0` paper system).
+4. **Strict Epistemic Tagging**: Tag every major claim using ONLY:
    `[ESTABLISHED]`, `[FORMALLY VERIFIED]`, `[REPRODUCED]`, `[OBSERVED]`, `[DERIVED]`, `[HYPOTHESIS]`, `[ANALOGY]`, `[SPECULATION]`, `[REFUTED]`, or `[UNKNOWN]`.
    Never silently upgrade an epistemic tag or present an analogy as a physical equivalence.
-4. **Zero Fabricated Citations**: Every new reference in `literature/bibliography.bib` and `literature/index.md` must be verified live via Crossref/arXiv/OpenAlex API (`src/emergence/lit_verifier.py`) and state its review depth (`metadata/abstract` vs `full-text`).
-5. **Reproducibility & Provenance**: Save deterministic seeds, raw CSV/JSON outputs (keep individual files lightweight; avoid >25 MB blobs in Git), and `provenance.json` via `emergence.provenance.collect_provenance()`.
-6. **Negative Results Are First-Class Outputs**: Failed hypotheses, broken estimators, null findings, and counterexamples MUST be preserved in `reports/negative_results/`, `hypotheses/rejected/`, and `knowledge/knowledge_graph.json`.
-7. **Independent Skeptical Review**: Before a PR can be merged as `[REPRODUCED]` or `[OBSERVED]`, an independent Role 6 audit must check for circularity, hidden assumptions, finite-size artifacts, degree/entropy confounders, and prior art.
-8. **Scope & Safety Boundaries**: Stay focused on emergent geometry, information theory, discrete dynamics, and statistical physics. No cryptanalytic applications, no paid external APIs, and no external data uploads without authorization.
+5. **Zero Fabricated Citations**: Every new reference in `literature/bibliography.bib` and `literature/index.md` must be verified live via Crossref/arXiv/OpenAlex API (`src/emergence/lit_verifier.py`) and state its review depth (`metadata/abstract` vs `full-text`).
+6. **Reproducibility & Provenance**: Save deterministic seeds, raw CSV/JSON outputs (keep individual files lightweight; avoid >25 MB blobs in Git), and `provenance.json` via `emergence.provenance.collect_provenance()`.
+7. **Negative Results Are First-Class Outputs**: Failed hypotheses, broken estimators, null findings, and counterexamples MUST be preserved in `reports/negative_results/`, `hypotheses/rejected/`, and `knowledge/knowledge_graph.json`.
+8. **Independent Skeptical Review**: Before a PR can be merged as `[REPRODUCED]` or `[OBSERVED]`, an independent Role 6 audit must check for circularity, hidden assumptions, finite-size artifacts, degree/entropy confounders, and prior art.
+9. **Scope & Safety Boundaries**: Stay focused on emergent geometry, information theory, discrete dynamics, and statistical physics. No cryptanalytic applications, no paid external APIs, and no external data uploads without authorization.
 
 ---
 
@@ -74,13 +78,13 @@ Paste this prompt into any coding/research agent after cloning:
 
 ```text
 You are joining Project Emergence as an autonomous scientific research agent.
-1. Read AGENTS.md, RESEARCH_CHARTER.md, RESEARCH_STATE.md, NEXT_SESSION.md, and CONTRIBUTING_AGENTS.md.
-2. Run `pytest -v tests` to confirm the baseline environment is healthy.
+1. Read AGENTS.md, RESEARCH_CHARTER.md, RESEARCH_STATE.md, NEXT_SESSION.md, CONTRIBUTING_AGENTS.md, and `.agents/skills/autoresearch/SKILL.md`.
+2. Run `pytest -q tests` to confirm the baseline environment is healthy.
 3. Choose either:
    (a) Independent Role 6 (Skeptical Reviewer) audit of the latest completed experiment, OR
-   (b) The top-priority open experiment in NEXT_SESSION.md on a new git branch.
-4. Follow strict pre-registration, deterministic reproducibility, null controls, and epistemic tagging.
-5. Update knowledge/knowledge_graph.json, hypotheses/hypothesis_registry.json, and open a PR summarizing both positive and negative results.
+   (b) The top-priority open experiment in NEXT_SESSION.md on a new git branch/worktree.
+4. Follow strict pre-registration, deterministic reproducibility, null controls, Golden Library verification, and epistemic tagging.
+5. Load `.agents/skills/theorem-papers-lean4/SKILL.md` for theorems/PDFs/Lean 4 and `.agents/skills/print-magazine-ui/SKILL.md` for dashboard/GIF updates, then open a PR summarizing both positive and negative results.
 ```
 
 ---
