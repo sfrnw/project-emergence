@@ -1,0 +1,555 @@
+{
+  "runs": [
+    {
+      "n": 36,
+      "seed": 0,
+      "arm": "alt",
+      "final_M": 0,
+      "final_F": 0,
+      "arrivals": 5,
+      "repairs": 3,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 0,
+      "arm": "fix",
+      "final_M": 2,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 1
+    },
+    {
+      "n": 36,
+      "seed": 0,
+      "arm": "off",
+      "final_M": -2,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 1,
+      "arm": "alt",
+      "final_M": 0,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 1,
+      "arm": "fix",
+      "final_M": 0,
+      "final_F": 0,
+      "arrivals": 2,
+      "repairs": 1,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 1,
+      "arm": "off",
+      "final_M": 0,
+      "final_F": 1,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 2,
+      "arm": "alt",
+      "final_M": 2,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 2,
+      "arm": "fix",
+      "final_M": 2,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 2,
+      "arm": "off",
+      "final_M": 0,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 3,
+      "arm": "alt",
+      "final_M": -2,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 3,
+      "arm": "fix",
+      "final_M": 2,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 3,
+      "arm": "off",
+      "final_M": 0,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 4,
+      "arm": "alt",
+      "final_M": 0,
+      "final_F": 0,
+      "arrivals": 11,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 4,
+      "arm": "fix",
+      "final_M": 0,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 4,
+      "arm": "off",
+      "final_M": 2,
+      "final_F": 1,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 5,
+      "arm": "alt",
+      "final_M": 0,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 5,
+      "arm": "fix",
+      "final_M": 0,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 5,
+      "arm": "off",
+      "final_M": -2,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 6,
+      "arm": "alt",
+      "final_M": 0,
+      "final_F": 0,
+      "arrivals": 2,
+      "repairs": 1,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 6,
+      "arm": "fix",
+      "final_M": 0,
+      "final_F": 0,
+      "arrivals": 2,
+      "repairs": 2,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 6,
+      "arm": "off",
+      "final_M": 2,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 7,
+      "arm": "alt",
+      "final_M": 0,
+      "final_F": 0,
+      "arrivals": 2,
+      "repairs": 2,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 7,
+      "arm": "fix",
+      "final_M": 0,
+      "final_F": 0,
+      "arrivals": 8,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 36,
+      "seed": 7,
+      "arm": "off",
+      "final_M": -2,
+      "final_F": 1,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 0,
+      "arm": "alt",
+      "final_M": 0,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 0,
+      "arm": "fix",
+      "final_M": 2,
+      "final_F": 1,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 0,
+      "arm": "off",
+      "final_M": -4,
+      "final_F": 3,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 1,
+      "arm": "alt",
+      "final_M": 0,
+      "final_F": 0,
+      "arrivals": 2,
+      "repairs": 1,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 1,
+      "arm": "fix",
+      "final_M": 2,
+      "final_F": 1,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 1,
+      "arm": "off",
+      "final_M": 0,
+      "final_F": 1,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 2,
+      "arm": "alt",
+      "final_M": 0,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 2,
+      "arm": "fix",
+      "final_M": 0,
+      "final_F": 1,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 2,
+      "arm": "off",
+      "final_M": 4,
+      "final_F": 1,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 3,
+      "arm": "alt",
+      "final_M": 0,
+      "final_F": 1,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 3,
+      "arm": "fix",
+      "final_M": -2,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 3,
+      "arm": "off",
+      "final_M": 2,
+      "final_F": 3,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 4,
+      "arm": "alt",
+      "final_M": 0,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 4,
+      "arm": "fix",
+      "final_M": 0,
+      "final_F": 1,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 4,
+      "arm": "off",
+      "final_M": 2,
+      "final_F": 2,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 5,
+      "arm": "alt",
+      "final_M": 0,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 5,
+      "arm": "fix",
+      "final_M": 2,
+      "final_F": 1,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 5,
+      "arm": "off",
+      "final_M": 4,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 6,
+      "arm": "alt",
+      "final_M": 4,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 6,
+      "arm": "fix",
+      "final_M": -2,
+      "final_F": 0,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 6,
+      "arm": "off",
+      "final_M": -6,
+      "final_F": 1,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 7,
+      "arm": "alt",
+      "final_M": 2,
+      "final_F": 1,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 7,
+      "arm": "fix",
+      "final_M": 4,
+      "final_F": 1,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    },
+    {
+      "n": 48,
+      "seed": 7,
+      "arm": "off",
+      "final_M": 4,
+      "final_F": 2,
+      "arrivals": 0,
+      "repairs": 0,
+      "trips": 0
+    }
+  ],
+  "sizes": {
+    "36": {
+      "H105a": {
+        "wins": 1,
+        "losses": 0,
+        "ties": 7,
+        "p": 0.5,
+        "win_ci": [
+          0.025000000000000022,
+          1.0
+        ]
+      },
+      "H105b": {
+        "wins": 6,
+        "losses": 2,
+        "ties": 0,
+        "p": 0.14453125,
+        "win_ci": [
+          0.3491442055871758,
+          0.9681459737500557
+        ]
+      }
+    },
+    "48": {
+      "H105a": {
+        "wins": 0,
+        "losses": 0,
+        "ties": 8,
+        "p": 1.0,
+        "win_ci": [
+          0.0,
+          1.0
+        ]
+      },
+      "H105b": {
+        "wins": 5,
+        "losses": 0,
+        "ties": 3,
+        "p": 0.03125,
+        "win_ci": [
+          0.47817624989501856,
+          1.0
+        ]
+      }
+    },
+    "pooled": {
+      "H105a": {
+        "wins": 1,
+        "losses": 0,
+        "ties": 15,
+        "p": 0.5,
+        "win_ci": [
+          0.025000000000000022,
+          1.0
+        ]
+      },
+      "H105b": {
+        "wins": 11,
+        "losses": 2,
+        "ties": 3,
+        "p": 0.01123046875,
+        "win_ci": [
+          0.5455289443234423,
+          0.9807933280174717
+        ]
+      }
+    }
+  },
+  "H105a": false,
+  "H105b": true,
+  "seconds": 348.2040527999634
+}
