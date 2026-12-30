@@ -121,6 +121,12 @@ for (const mode of ["AA-OA","OA-OO"]) {
   await sleep(220);
   await shot("time-" + mode + ".png");
 }
+for (const size of [36,48]) {
+  const count = await run("document.getElementById('timeN').value='"+size+"'; document.getElementById('timeStudy').value='marked'; drawTime(true); document.querySelectorAll('#timeChart circle').length");
+  if (count < 1) throw new Error("Missing walker marks");
+  await sleep(220);
+  await shot("marked-" + size + ".png");
+}
 socket.close();
 child.kill();
 process.exit(0);

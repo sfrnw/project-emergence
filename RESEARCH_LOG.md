@@ -313,3 +313,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 30 December 2026 — Separating early and late exchange
 
 [EXP-070e](reports/daily/2026-12-30_exp070e_technical.md) passed H107b and failed H107a. The [independent review](reports/negative_results/adversarial_review_exp070e.md) found that 79 of 81 additional qualifying rounds occurred after an early stage without exchanges. This interaction remains descriptive. [Compare the four schedules](docs/index.html#crossed). The total remains 16/28.
+
+## 30 December 2026 — Following marked copies
+
+[EXP-070f](reports/daily/2026-12-30_exp070f_technical.md) passed H108a in the selected subgroup. The [independent review](reports/negative_results/adversarial_review_exp070f.md) traced all twelve first successes to marked copies. All six exact matches occurred in the first exchange round. [View all 32 starts](docs/index.html#marked). The total remains 16/28.

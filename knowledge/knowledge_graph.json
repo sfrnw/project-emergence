@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-30T08:41:48.635772+00:00",
-  "node_count": 472,
-  "edge_count": 306,
+  "generated_utc": "2026-12-30T10:35:46.008760+00:00",
+  "node_count": 474,
+  "edge_count": 307,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2411,6 +2411,12 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H108a",
+      "type": "Hypothesis",
+      "label": "H108a: Among 15 eligible pairs, enabling late exchanges improved occupancy in 12 and produced three ties. A marked walker supplied every first success.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -3014,6 +3020,12 @@
       "id": "exp:EXP-070e",
       "type": "Experiment",
       "label": "Early and late exchanges from identical checkpoints",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-070f",
+      "type": "Experiment",
+      "label": "Marked walker delivery with pre-offer selection",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -6087,6 +6099,16 @@
       "evidence": "Late exchanges improved the paired score in 14 of 24 starts and reduced it in three. The comparison averages both early schedules.",
       "confidence": 1.0,
       "source_ref": "results/EXP-070e/summary.json",
+      "date": "2026-12-30",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-070f",
+      "target": "hyp:H108a",
+      "type": "Supports",
+      "evidence": "Among 15 eligible pairs, enabling late exchanges improved occupancy in 12 and produced three ties. A marked walker supplied every first success.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-070f/summary.json",
       "date": "2026-12-30",
       "epistemic_status": "OBSERVED"
     }

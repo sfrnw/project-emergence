@@ -190,6 +190,21 @@ for (const n of [36,48]) for (const mode of ['AA-AO','OA-OO','AA-OA','AO-OO']) {
     assert.equal(document.getElementById('timeStory').href,'notebook/078.html');
   }
 }
+for (const n of [36,48]) {
+  document.getElementById('timeStudy').value = 'marked';
+  document.getElementById('timeN').value = String(n);
+  const timing = vm.runInContext('timing',context), rows = vm.runInContext('DATA.marked',context)[n];
+  for (let t=0;t<10;t++) {
+    timing.at = t;
+    context.drawTime(true);
+    const chart = document.getElementById('timeChart').innerHTML;
+    assert.equal(chart.match(/<rect /g).length,320);
+    assert.equal((chart.match(/<circle /g)||[]).length,rows.reduce((v,r)=>v+r.trace.slice(0,t+1).filter(Boolean).length,0));
+    assert.equal((chart.match(/[*]</g)||[]).length,n===36?11:4);
+    assert.equal(document.getElementById('timeStory').href,'notebook/079.html');
+    assert.ok(document.getElementById('timeScore').textContent.includes('of '+(n===36?11:4)+' runs'));
+  }
+}
 require('./check_binding.cjs')(context, document, script);
 // Run the animation clock by hand. Shapes must turn and the film must advance, and Pause must hold the film.
 {

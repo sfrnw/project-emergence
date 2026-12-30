@@ -2,7 +2,7 @@
 
 **Aleksandr Safronov** · *in collaboration with AI* · [Read the notebook in order](https://sfrnw.github.io/project-emergence/notebook/)
 
-[Compare early and late exchanges](https://sfrnw.github.io/project-emergence/#crossed) · Enabling exchanges in the last ten rounds improved the combined score on 14 of 24 starts. Three scores fell and seven tied. [Limits of the comparison](reports/negative_results/adversarial_review_exp070e.md)
+[Follow the marked copies](https://sfrnw.github.io/project-emergence/#marked) · Late exchanges improved the score on 12 of 15 selected starts. Three tied. [How we chose those starts](reports/negative_results/adversarial_review_exp070f.md)
 
 <!-- progress-cover:start -->
 <p align="center">
@@ -19,7 +19,7 @@
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 13 Academic Papers</b></a> ·
   <a href="mathematics/lean/"><b>⚡ 80 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 85 AI Skeptic Audits</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 86 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
@@ -148,7 +148,7 @@ Every credited score is governed by our independent cross-model audits ([Week 1 
 - [`mathematics/papers/`](mathematics/papers/) — 13 publication-grade AMS/arXiv-style academic papers (strict mathematical prose, zero internal lab jargon) + the collected monograph [`project_emergence_theorems.pdf`](mathematics/papers/project_emergence_theorems.pdf) covering all 80 Lean 4.37.1 proofs (rebuilt via `python mathematics/papers/build_proof_pdfs.py`).
 - [`mathematics/proofs/`](mathematics/proofs/) — 26 certified lemmas, propositions, and no-go theorems (`[DERIVED]`).
 - [`mathematics/lean/`](mathematics/lean/) — 80 pure Lean 4.37.1 kernel-verified core proofs across 15 modules (zero `sorry`, zero custom axioms).
-- [`reports/negative_results/`](reports/negative_results/) — 85 adversarial Role 6 reviews & rival-model referee audits.
+- [`reports/negative_results/`](reports/negative_results/) — 86 adversarial Role 6 reviews & rival-model referee audits.
 - [`reports/daily/`](reports/daily/) — Session-by-session technical reports and plain summaries.
 - [`reports/verification/`](reports/verification/) — Independent kernel replays and numerical corrections (post-hoc repairs never overwrite primary `results/`).
 - [Research by topic](research/) covers geometry, transport, time, measurements, proofs and controls.

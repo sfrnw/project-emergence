@@ -1,6 +1,8 @@
-# Project Emergence after separating early and late exchanges
+# Project Emergence after following marked copies
 
-30 December 2026 · 108 suites · 26 certified theorems · 80 Lean statements · 85 reviews · [Local dashboard](docs/index.html#crossed)
+30 December 2026 · 109 suites · 26 certified theorems · 80 Lean statements · 86 reviews · [Local dashboard](docs/index.html#marked)
+
+[EXP-070f](reports/daily/2026-12-30_exp070f_summary.md) passed in the preselected subgroup. [Independent review](reports/negative_results/adversarial_review_exp070f.md) traced 99 of 103 qualifying observations to marked walkers. All exact graph and sign matches occurred on the first round. SPACE stays at 3/4.
 
 [EXP-070e](reports/daily/2026-12-30_exp070e_summary.md) passed the late-exchange criterion while the early test fell short. [Independent review](reports/negative_results/adversarial_review_exp070e.md) found no qualifying observation with degree four throughout. The ledger remains unchanged.
 

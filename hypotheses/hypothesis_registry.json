@@ -2975,6 +2975,19 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H108a",
+      "title": "Among 15 eligible pairs, enabling late exchanges improved occupancy in 12 and produced three ties. A marked walker supplied every first success.",
+      "experiment": "EXP-070f",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }
