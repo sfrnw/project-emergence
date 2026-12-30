@@ -2,6 +2,10 @@
 
 Updated 30 December 2026. **17/28 is the reviewed count** after EXP-072. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
 
+## 30 December · Replica spacing handoff
+
+The released edition at 27abd02 includes EXP-071, the figure and paper repairs, EXP-072 and EXP-073. The separate cooling series owns EXP-074. Do not duplicate those studies. EXP-070j is locked at ed2e6bd with runner 7cfe60e and comparator extension 54534d3. Resume from the existing files using the same runner only if the previous process has stopped and no summary exists. The runner verifies matching streams and skips complete trajectories. Ignore temporary .part files. Never overwrite the archive. Check all boundaries with the comparator and both complete pairs with the separate replay. Return to the valence question below once the spacing study is published.
+
 ## 30 December · Interrupted motion study completed
 
 Collected the graphics, PDF and EXP-071 work through 679698f in merge 6dc686d. No need to collect those commits again. The pre-run correction at 5e6f029 distinguishes the two return estimators and the sample-size risk. Raw files at 7e42897 are immutable. [Review](../../../reports/negative_results/adversarial_review_exp071.md) approved TIME 3/4 and vetoed the individual half bound. The separate second-only replay shows exact additivity. The next open issue is same-color interference versus geometric confinement. See [next session](../../../NEXT_SESSION.md). The figure engine now limits background uploads and draws without WebGL.
