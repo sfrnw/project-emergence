@@ -162,8 +162,9 @@ def examine(A, rng):
             bad = (plain != one) & ((gap > t) | ((gap+t) % 2 == 1))
             check(not bad.any(), "cone or class", rule, t)
         check((plain == x0).all(), "rewind", rule)
-        out[rule] = dict(peak=abs(m[33:]).max(0).mean(), drift=abs(m[33:].mean(1)).max(), one=split(one).mean()/start.mean(),
-                         two=split(two).mean()/start.mean(), changed_one=(one != x0).mean(), changed_two=(two != x0).mean(), curve=m.mean(1))
+        out[rule] = dict(peak=abs(m[33:]).max(0).mean(), drift=abs(m[33:].mean(1)).max(), one=np.mean(split(one)/start),
+                         two=np.mean(split(two)/start), legacy_one=split(one).mean()/start.mean(),
+                         legacy_two=split(two).mean()/start.mean(), changed_one=(one != x0).mean(), changed_two=(two != x0).mean(), curve=m.mean(1))
     x, m = x0, []
     for _ in range(96):
         x = L.back(x, "main")
@@ -188,6 +189,8 @@ def main():
         if not fine:
             continue
         got, saved = examine(A, np.random.default_rng(seq)), rows[n, j]
+        parity = distances(A)[0] % 2
+        check(bool((parity[:, None] != parity[None, :])[A.astype(bool)].all()) == saved["bipartite"], "color")
         check(abs(got["m0"]-saved["m0"]) < 1e-12, "start", n, j)
         for rule, entry in got.items():
             if rule == "m0":

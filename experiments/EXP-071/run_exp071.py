@@ -114,9 +114,12 @@ def study(A, rng):
             cone += int((changed & (gap > t)).sum())
             mixed += int((changed & ((gap+t) % 2 == 1)).sum())
         start = split(x0, side)
+        if (start == 0).any():
+            raise ArithmeticError("Undefined initial contrast ratio")
         row[rule] = dict(
             peak=float(np.abs(m[33:]).max(0).mean()), drift=float(np.abs(m[33:].mean(1)).max()),
-            one=float(split(one, side).mean()/start.mean()), two=float(split(two, side).mean()/start.mean()),
+            one=float((split(one, side)/start).mean()), two=float((split(two, side)/start).mean()),
+            legacy_one=float(split(one, side).mean()/start.mean()), legacy_two=float(split(two, side).mean()/start.mean()),
             changed_one=float((one != x0).mean()), changed_two=float((two != x0).mean()),
             rewind=int((plain != x0).sum()), number=held, cone=cone, classes=mixed)
         curves[rule] = m.mean(1)
@@ -194,13 +197,20 @@ def main():
         reason = "" if flat else "not a closed flat surface"
         if flat:
             try:
-                row, lines = study(A, np.random.default_rng(seq))
-                rows.append(dict(n=n, seed=j, **row))
-                curves.update({f"{name}_{k}": v for k, v in lines.items()})
+                Motion(A)
             except ValueError as error:
+                if str(error) != "straight partner":
+                    raise
                 reason = str(error)
+            else:
+                row, lines = study(A, np.random.default_rng(seq))
+                rows.append(dict(n=n, seed=j, bipartite=nx.is_bipartite(nx.from_numpy_array(A)), **row))
+                curves.update({f"{name}_{k}": v for k, v in lines.items()})
         census.append(dict(n=n, seed=j, used=not reason, reason=reason))
-    report = dict(census=census, runs=rows, **summarize(rows), seconds=time.perf_counter()-begin)
+    legacy = [{**r, **{law: dict(r[law], one=r[law]["legacy_one"], two=r[law]["legacy_two"])
+                        for law in RULES}} for r in rows]
+    report = dict(census=census, runs=rows, **summarize(rows), legacy=summarize(legacy),
+                  seconds=time.perf_counter()-begin)
     np.savez_compressed(OUT/"graphs.npz", **saved)
     np.savez_compressed(OUT/"curves.npz", **curves)
     (OUT/"summary.json").write_text(json.dumps(report, indent=1)+"\n", encoding="utf-8")
