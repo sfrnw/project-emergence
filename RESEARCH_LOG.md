@@ -325,3 +325,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 30 December 2026 — Offer order in the networks
 
 [EXP-070h](reports/daily/2026-12-30_exp070h_technical.md) refuted H110a. Each order brought 4 of 32 slot-five walkers to the target. [Independent review](reports/negative_results/adversarial_review_exp070h.md) limits the result. At the observed acceptance rate the scheduling control predicts a gap of only about one percentage point, so 32 pairs had almost no power. [Watch the paths](docs/index.html#walker). Every notebook entry now has a [checked figure or film](reports/verification/notebook_figures.md). The total remains 16/28.
+
+## 30 December 2026 — Exchange links on archived starts
+
+[EXP-070i](reports/daily/2026-12-30_exp070i_technical.md) failed H111a on the internal split. The early leader lost nine of twelve comparisons at 36 sites. [Independent review](reports/negative_results/adversarial_review_exp070i.md) confirmed all 4,160 decisions. [Notebook 82](docs/notebook/082.html) shows both comparisons. Entry 15 now rounds the corrected replay directly to 0.01355 bits. The total remains 16/28.

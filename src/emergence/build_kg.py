@@ -1609,15 +1609,20 @@ if __name__ == "__main__":
         "id": "exp:EXP-070h", "type": "Experiment",
         "label": "Offer order from slot five in networks", "epistemic_status": "OBSERVED",
     })
+    s1_nodes.append({
+        "id": "exp:EXP-070i", "type": "Experiment",
+        "label": "Exchange link comparison on archived starts", "epistemic_status": "OBSERVED",
+    })
     for h in registry["hypotheses"]:
-        if h["experiment"] in {"EXP-070", "EXP-062c", "EXP-062d", "EXP-062e", "EXP-070b", "EXP-070c", "EXP-070d", "EXP-070e", "EXP-070f", "EXP-070g", "EXP-070h"}:
+        if h["experiment"] in {"EXP-070", "EXP-062c", "EXP-062d", "EXP-062e", "EXP-070b", "EXP-070c", "EXP-070d", "EXP-070e", "EXP-070f", "EXP-070g", "EXP-070h", "EXP-070i"}:
             exp = h["experiment"]
             s1_edges.append({
                 "source": "exp:" + exp, "target": "hyp:" + h["id"],
                 "type": "Supports" if h["status"] == "supported" else "Contradicts",
                 "evidence": h["title"], "confidence": 1.0,
-                "source_ref": f"results/{exp}/summary.json",
-                "date": "2026-12-30" if exp in {"EXP-070b", "EXP-070c", "EXP-070d", "EXP-070e", "EXP-070f", "EXP-070g", "EXP-070h"} else "2026-12-29",
+                "source_ref": ("reports/verification/070h_links/summary.json" if exp == "EXP-070i"
+                               else f"results/{exp}/summary.json"),
+                "date": "2026-12-30" if exp in {"EXP-070b", "EXP-070c", "EXP-070d", "EXP-070e", "EXP-070f", "EXP-070g", "EXP-070h", "EXP-070i"} else "2026-12-29",
                 "epistemic_status": "DERIVED" if exp == "EXP-070g" else "OBSERVED",
             })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

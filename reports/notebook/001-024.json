@@ -145,7 +145,7 @@
     "lead": "A rule that favored bridges kept a connected set of links through all five checks in all 18 original trials.",
     "body": [
       "Some links connect neighborhoods that already overlap. Others bridge groups with few routes between them. We scored each link by the cost of moving a distribution of weight from one neighborhood to the other. The strongest version of the rule rewarded links that spanned difficult crossings.",
-      "In a later replay with a corrected calculation, lasting links in the 100-site networks carried about 91% of the weight on average. Yet the gain in predicting unseen data averaged only 0.0136 bits, below the target of 0.015 for an individual run."
+      "In a later replay with a corrected calculation, lasting links in the 100-site networks carried about 91% of the weight on average. Yet the gain in predicting unseen data averaged only 0.01355 bits, below the target of 0.015 for an individual run."
     ],
     "limit": "The combined test failed. Selecting the strongest links across the entire network also required information beyond each neighborhood."
   },

@@ -82,6 +82,7 @@ Each study starts with a prediction and a way to disprove it. The public record 
 - **The catch:** Hard-capped at `2/4` until it runs inside a single co-evolving rule rather than a supplied or frozen substrate.
 
 ### Stage 7 · REALITY (`1/4`, One finite-model effect) — *One unified rule for everything*
+- [Which neighbors accept trades?](reports/daily/2026-12-30_exp070i_summary.md) The busiest pair changed at both sizes. [Compare the counts](https://sfrnw.github.io/project-emergence/notebook/082.html).
 - [Repeating the same order of trades](reports/daily/2026-12-30_exp070h_summary.md) gave no detectable advantage in the full simulation. [Watch the paths](https://sfrnw.github.io/project-emergence/#walker).
 - [Changing the order of offers](reports/daily/2026-12-30_exp070g_summary.md) can change the chance of arrival even if all offers have the same odds. [Try the exact probabilities](https://sfrnw.github.io/project-emergence/#passage).
 - [Following which copy arrived](reports/daily/2026-12-30_exp070f_summary.md) showed that all twelve first successes came from previously marked copies. [Follow the marks](https://sfrnw.github.io/project-emergence/#marked).

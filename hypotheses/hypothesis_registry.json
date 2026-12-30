@@ -3027,6 +3027,19 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H111a",
+      "title": "The selected exchange links failed the test on the remaining starts. The early leader lost nine of twelve comparisons at 36 sites and won six with five ties at 48.",
+      "experiment": "EXP-070i",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

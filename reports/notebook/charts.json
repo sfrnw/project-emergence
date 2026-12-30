@@ -24,7 +24,7 @@
   "13": ["When did the mapmaker invent a link?", 1, "The ten persistent signals were a separate stress test of the one-step correction.", [
     ["Independent noise · each method", "3/60"], ["Persistent signals · one-step correction", "10/10", "accent"]]],
   "15": ["Gain in predicting unseen data, in bits", 0.018, "The corrected replay gives a mean. The experiment set its target for each individual run.", [
-    ["100 sites · mean", 0.0136], ["Per-run target", 0.015, "reference"]]],
+    ["100 sites · mean", 0.01355], ["Per-run target", 0.015, "reference"]]],
   "16": ["Largest group connected by lasting links", 100, "Even with cheaper bridges, the group held fewer than fifteen of the hundred sites on average.", [
     ["Equal penalty", "1.8%"], ["Cheaper bridges", "14.5%"]]],
   "17": ["Starting patterns that yielded a track", 1, "The corrected search found 40 tracks across the fifteen successful patches.", [
@@ -72,5 +72,8 @@
   "41": ["When did flat surfaces lose?", 1, "Two losses in the original search suffice to rule out a guarantee at finite strength. The wider review found more.", [
     ["Losses in the original comparisons", "2/24", "accent"]]],
   "71": ["What did the sixteen matched runs produce?", 1, "Balance improved in six pairs, got worse in one and tied in nine. That is too few to rule out chance. Each method produced three flat sheets.", [
-    ["Balanced · exchanges", "12/16"], ["Balanced · single copy", "7/16", "accent"], ["Flat · exchanges", "3/16"], ["Flat · single copy", "3/16", "accent"]]]
+    ["Balanced · exchanges", "12/16"], ["Balanced · single copy", "7/16", "accent"], ["Flat · exchanges", "3/16"], ["Flat · single copy", "3/16", "accent"]]],
+  "82": ["How many trades went through on the next twelve starts?", 1, "Each link had 240 offers across two schedules. The first bar at each size shows the early leader. The order reversed at 36 sites.", [
+    ["36 sites · slots 1–2", "56/240"], ["36 sites · slots 3–4", "75/240", "accent"],
+    ["48 sites · slots 3–4", "48/240"], ["48 sites · slots 6–7", "20/240", "accent"]]]
 }

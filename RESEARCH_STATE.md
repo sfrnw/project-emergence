@@ -1,6 +1,8 @@
-# Project Emergence after testing the offer order in networks
+# Project Emergence after comparing exchange links
 
-30 December 2026 · 111 suites · 26 certified theorems · 80 Lean statements · 88 reviews · [Local dashboard](docs/index.html#walker)
+30 December 2026 · 112 suites · 26 certified theorems · 80 Lean statements · 89 reviews · [Latest figure](docs/notebook/082.html)
+
+[EXP-070i](reports/daily/2026-12-30_exp070i_summary.md) failed the comparison of selected links on archived starts. The direction reversed at 36 sites. [Independent review](reports/negative_results/adversarial_review_exp070i.md) found no basis for a spacing recommendation. SPACE stays at 3/4 and the total at 16/28.
 
 [EXP-070h](reports/daily/2026-12-30_exp070h_summary.md) did not detect an advantage for the fixed order from slot five, with 4 of 32 arrivals under each order. The [independent audit](reports/negative_results/adversarial_review_exp070h.md) notes the low power. SPACE stays at 3/4.
 

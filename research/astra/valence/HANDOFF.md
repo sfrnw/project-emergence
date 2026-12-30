@@ -1,6 +1,12 @@
 # Valence and reversal studies · handoff
 
-Updated 30 December 2026. **16/28 is the reviewed count** at origin/main 931a39c. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
+Updated 30 December 2026. **16/28 is the reviewed count** at the cff9025 baseline. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
+
+## 30 December · Collection and archived exchange links
+
+Collected both handoffs through cff9025. The proof byline, EXP-070g/h, notebook figures through 81 and earlier valence cycles were already integrated. The design proposal stays separate. Entry 15 now uses the direct replay mean rounded to five places. Do not collect these items again.
+
+[EXP-070i](../../../reports/daily/2026-12-30_exp070i_technical.md) froze at e1cf1a1 and failed with nine wins, ten losses and five ties. Independent review confirmed all decisions. The weakest 48-site link lies beyond slot five. No credit. See [next session](../../../NEXT_SESSION.md) for a future powered spacing comparison with untouched evaluation starts.
 
 ## 28 December · Width cycle completed
 
