@@ -1,0 +1,1941 @@
+{
+  "runs": [
+    {
+      "n": 36,
+      "seed": 48,
+      "arm": "FIX",
+      "first": [
+        null,
+        66,
+        73,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 5,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "count": 3
+    },
+    {
+      "n": 36,
+      "seed": 48,
+      "arm": "ALT",
+      "first": [
+        null,
+        66,
+        74,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 5,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "count": 2
+    },
+    {
+      "n": 36,
+      "seed": 49,
+      "arm": "FIX",
+      "first": [
+        null,
+        66,
+        null,
+        null,
+        68,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 3,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 36,
+      "seed": 49,
+      "arm": "ALT",
+      "first": [
+        null,
+        66,
+        null,
+        null,
+        68,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 3,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 36,
+      "seed": 50,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        66,
+        67,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 4,
+      "post": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 9
+    },
+    {
+      "n": 36,
+      "seed": 50,
+      "arm": "ALT",
+      "first": [
+        null,
+        null,
+        66,
+        68,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 3,
+      "post": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 8
+    },
+    {
+      "n": 36,
+      "seed": 51,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        66,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 2,
+      "post": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 10
+    },
+    {
+      "n": 36,
+      "seed": 51,
+      "arm": "ALT",
+      "first": [
+        null,
+        72,
+        66,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 2,
+      "post": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 10
+    },
+    {
+      "n": 36,
+      "seed": 52,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 5,
+      "post": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 10
+    },
+    {
+      "n": 36,
+      "seed": 52,
+      "arm": "ALT",
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 5,
+      "post": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 10
+    },
+    {
+      "n": 36,
+      "seed": 53,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        66,
+        null,
+        null,
+        74,
+        null
+      ],
+      "visited": 1,
+      "closest": 0,
+      "post": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 10
+    },
+    {
+      "n": 36,
+      "seed": 53,
+      "arm": "ALT",
+      "first": [
+        null,
+        null,
+        66,
+        null,
+        null,
+        74,
+        null
+      ],
+      "visited": 1,
+      "closest": 0,
+      "post": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 10
+    },
+    {
+      "n": 36,
+      "seed": 54,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 3,
+      "post": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 10
+    },
+    {
+      "n": 36,
+      "seed": 54,
+      "arm": "ALT",
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 3,
+      "post": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 10
+    },
+    {
+      "n": 36,
+      "seed": 55,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        null,
+        67,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 1,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 36,
+      "seed": 55,
+      "arm": "ALT",
+      "first": [
+        null,
+        null,
+        null,
+        68,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 1,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 36,
+      "seed": 56,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 4,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 36,
+      "seed": 56,
+      "arm": "ALT",
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 4,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 36,
+      "seed": 57,
+      "arm": "FIX",
+      "first": [
+        null,
+        66,
+        null,
+        null,
+        67,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 1,
+      "post": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 9
+    },
+    {
+      "n": 36,
+      "seed": 57,
+      "arm": "ALT",
+      "first": [
+        null,
+        66,
+        null,
+        null,
+        68,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 1,
+      "post": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 8
+    },
+    {
+      "n": 36,
+      "seed": 58,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        71,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 5,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "count": 3
+    },
+    {
+      "n": 36,
+      "seed": 58,
+      "arm": "ALT",
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        71,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 5,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "count": 3
+    },
+    {
+      "n": 36,
+      "seed": 59,
+      "arm": "FIX",
+      "first": [
+        null,
+        70,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 2,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 36,
+      "seed": 59,
+      "arm": "ALT",
+      "first": [
+        null,
+        70,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 2,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 36,
+      "seed": 60,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        66,
+        67,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 3,
+      "post": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 9
+    },
+    {
+      "n": 36,
+      "seed": 60,
+      "arm": "ALT",
+      "first": [
+        null,
+        null,
+        66,
+        68,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 4,
+      "post": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 8
+    },
+    {
+      "n": 36,
+      "seed": 61,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 3,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 36,
+      "seed": 61,
+      "arm": "ALT",
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 2,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 36,
+      "seed": 62,
+      "arm": "FIX",
+      "first": [
+        null,
+        72,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 2,
+      "post": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 10
+    },
+    {
+      "n": 36,
+      "seed": 62,
+      "arm": "ALT",
+      "first": [
+        null,
+        72,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 3,
+      "post": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 10
+    },
+    {
+      "n": 36,
+      "seed": 63,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        null,
+        67,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 3,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 36,
+      "seed": 63,
+      "arm": "ALT",
+      "first": [
+        null,
+        null,
+        null,
+        68,
+        74,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 2,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "count": 2
+    },
+    {
+      "n": 48,
+      "seed": 48,
+      "arm": "FIX",
+      "first": [
+        null,
+        66,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 3,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 48,
+      "seed": 48,
+      "arm": "ALT",
+      "first": [
+        null,
+        66,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 3,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 48,
+      "seed": 49,
+      "arm": "FIX",
+      "first": [
+        null,
+        66,
+        null,
+        67,
+        null,
+        null,
+        68,
+        null
+      ],
+      "visited": 0,
+      "closest": 5,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 48,
+      "seed": 49,
+      "arm": "ALT",
+      "first": [
+        null,
+        66,
+        null,
+        68,
+        null,
+        null,
+        70,
+        null
+      ],
+      "visited": 0,
+      "closest": 5,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 48,
+      "seed": 50,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 5,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 4
+    },
+    {
+      "n": 48,
+      "seed": 50,
+      "arm": "ALT",
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 5,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 4
+    },
+    {
+      "n": 48,
+      "seed": 51,
+      "arm": "FIX",
+      "first": [
+        null,
+        66,
+        null,
+        null,
+        null,
+        68,
+        null,
+        null
+      ],
+      "visited": 1,
+      "closest": 0,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 48,
+      "seed": 51,
+      "arm": "ALT",
+      "first": [
+        null,
+        66,
+        69,
+        null,
+        null,
+        70,
+        null,
+        null
+      ],
+      "visited": 1,
+      "closest": 0,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 48,
+      "seed": 52,
+      "arm": "FIX",
+      "first": [
+        null,
+        67,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 4,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 48,
+      "seed": 52,
+      "arm": "ALT",
+      "first": [
+        null,
+        67,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 4,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 48,
+      "seed": 53,
+      "arm": "FIX",
+      "first": [
+        null,
+        70,
+        null,
+        73,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 4,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 48,
+      "seed": 53,
+      "arm": "ALT",
+      "first": [
+        null,
+        70,
+        null,
+        74,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 4,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 48,
+      "seed": 54,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 4,
+      "post": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 10
+    },
+    {
+      "n": 48,
+      "seed": 54,
+      "arm": "ALT",
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 4,
+      "post": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 10
+    },
+    {
+      "n": 48,
+      "seed": 55,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        67,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 5,
+      "post": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 9
+    },
+    {
+      "n": 48,
+      "seed": 55,
+      "arm": "ALT",
+      "first": [
+        null,
+        null,
+        67,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 5,
+      "post": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 9
+    },
+    {
+      "n": 48,
+      "seed": 56,
+      "arm": "FIX",
+      "first": [
+        null,
+        67,
+        66,
+        null,
+        null,
+        68,
+        null,
+        null
+      ],
+      "visited": 1,
+      "closest": 0,
+      "post": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 8
+    },
+    {
+      "n": 48,
+      "seed": 56,
+      "arm": "ALT",
+      "first": [
+        null,
+        null,
+        66,
+        68,
+        null,
+        71,
+        null,
+        null
+      ],
+      "visited": 1,
+      "closest": 0,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 5
+    },
+    {
+      "n": 48,
+      "seed": 57,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        67,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 3,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 48,
+      "seed": 57,
+      "arm": "ALT",
+      "first": [
+        null,
+        67,
+        null,
+        null,
+        68,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 3,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 48,
+      "seed": 58,
+      "arm": "FIX",
+      "first": [
+        null,
+        66,
+        null,
+        67,
+        71,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 1,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 48,
+      "seed": 58,
+      "arm": "ALT",
+      "first": [
+        null,
+        66,
+        null,
+        68,
+        null,
+        72,
+        null,
+        null
+      ],
+      "visited": 1,
+      "closest": 0,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "count": 2
+    },
+    {
+      "n": 48,
+      "seed": 59,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        66,
+        72,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 5,
+      "post": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 10
+    },
+    {
+      "n": 48,
+      "seed": 59,
+      "arm": "ALT",
+      "first": [
+        null,
+        null,
+        66,
+        72,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 5,
+      "post": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 10
+    },
+    {
+      "n": 48,
+      "seed": 60,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        66,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 2,
+      "post": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 10
+    },
+    {
+      "n": 48,
+      "seed": 60,
+      "arm": "ALT",
+      "first": [
+        null,
+        null,
+        66,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 2,
+      "post": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 10
+    },
+    {
+      "n": 48,
+      "seed": 61,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        null,
+        67,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 2,
+      "post": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 7
+    },
+    {
+      "n": 48,
+      "seed": 61,
+      "arm": "ALT",
+      "first": [
+        null,
+        null,
+        null,
+        68,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 4,
+      "post": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "count": 8
+    },
+    {
+      "n": 48,
+      "seed": 62,
+      "arm": "FIX",
+      "first": [
+        null,
+        66,
+        68,
+        null,
+        null,
+        75,
+        null,
+        null
+      ],
+      "visited": 1,
+      "closest": 0,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 48,
+      "seed": 62,
+      "arm": "ALT",
+      "first": [
+        null,
+        66,
+        68,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "visited": 0,
+      "closest": 4,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 48,
+      "seed": 63,
+      "arm": "FIX",
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        70,
+        null
+      ],
+      "visited": 0,
+      "closest": 5,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    },
+    {
+      "n": 48,
+      "seed": 63,
+      "arm": "ALT",
+      "first": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        70,
+        null
+      ],
+      "visited": 0,
+      "closest": 5,
+      "post": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "count": 0
+    }
+  ],
+  "sizes": {
+    "36": {
+      "wins": 0,
+      "losses": 0,
+      "ties": 16,
+      "p": 1.0,
+      "win_ci": [
+        0.0,
+        1.0
+      ],
+      "fix_visits": 1,
+      "fix_quality": 0.51875,
+      "alt_visits": 1,
+      "alt_quality": 0.50625,
+      "n_pairs": 16
+    },
+    "48": {
+      "wins": 1,
+      "losses": 1,
+      "ties": 14,
+      "p": 0.75,
+      "win_ci": [
+        0.01257911709342506,
+        0.9874208829065749
+      ],
+      "fix_visits": 3,
+      "fix_quality": 0.3625,
+      "alt_visits": 3,
+      "alt_quality": 0.3625,
+      "n_pairs": 16
+    },
+    "pooled": {
+      "wins": 1,
+      "losses": 1,
+      "ties": 30,
+      "p": 0.75,
+      "win_ci": [
+        0.01257911709342506,
+        0.9874208829065749
+      ],
+      "fix_visits": 4,
+      "fix_quality": 0.440625,
+      "alt_visits": 4,
+      "alt_quality": 0.434375,
+      "n_pairs": 32
+    }
+  },
+  "H110a": false,
+  "seconds": 146.35060449992307
+}
