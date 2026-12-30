@@ -83,7 +83,8 @@ def test_no_missing_characters_and_proofs_end_with_a_filled_mark():
     spec.loader.exec_module(build)
     for paper in (folder / "manuscripts").glob("*.md"):
         math = []
-        page = build.md_to_html_with_math(paper.read_text(encoding="utf-8"), math)
+        parts = build.split_manuscript(paper.read_text(encoding="utf-8"))
+        page = "".join(build.md_to_html_with_math(part, math) for part in parts)
         marks = [tex for _, tex in math if tex == r"\square"]
         assert len(marks) == page.count('class="qed"') > 0, paper.name
         for _, tex in math:
