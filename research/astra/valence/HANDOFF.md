@@ -1,6 +1,6 @@
 # Astra local handoff
 
-Updated 30 December 2026. **16/28 is the reviewed count** at origin/main 9b4f861. EXP-062e raised REALITY to 1/4. EXP-070c held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Keep local theory commits when main moves. Central integration stays with the designated maintainer. No pushes or new weekly audit.
+Updated 30 December 2026. **16/28 is the reviewed count** at origin/main 931a39c. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Keep local theory commits when main moves. Central integration stays with the designated maintainer. No pushes or new weekly audit.
 
 ## 28 December · Width cycle completed
 
@@ -38,9 +38,15 @@ The [local path calculation](path/REPORT.md), protocol b818cb0 and proof 2d69731
 
 The [fixed torus calculation](torus/REPORT.md), protocol 345a3ad, archive 933b1d4, covers 8190 states on the periodic 6 by 6 grid. All 56 prescribed starts shared a minimum peak of 72 without geometry and 13559/180 with geometry in cold EXP-070 units. The predicted increase in rise from the start failed for all 56. The primary rise fell from 56 to 4867/90. Independent transport and threshold checks, six tests and static skeptical review passed. Local Lean checks the general cut argument and comparison arithmetic only. The set of 12 possible neighbors is a restriction. No general mixing, sector minimality with geometry, or spontaneous emergence claim. The active exchange track at 548070a concerns sustained occupancy. No overlap or ledger change.
 
+## 30 December · Incident distance cutoff removed
+
+The [all-neighbor study](star/REPORT.md), protocol ba5b750 and reversal screen f49f957, refutes invariance of the full peak. Four cheaper reversals exist. All 56 starts have verified legal paths attaining 751/10, down by 41/180. The wedge and spin peak remains 72. This is exhaustive at a single site on the fixed 36-vertex torus core. Five tests and skeptical review passed. Lean checks the count inequality and comparison only. No stage credit. The separate exchange work at e6ea695 studies marked trajectories.
+
 ## Next bounded cycle
 
-**Does allowing every possible neighbor of the marked site lower the cold peak?** Check competing work first. Keep the same torus core, signs, endpoints and legal moves, but remove the distance-two restriction on the eligible neighbors. Freeze the proposed threshold before computation. Use the mandatory reversal and nonnegative geometry to bound which neighbor sets could possibly improve it. Independently check all surviving candidates by exact transport. If a cheaper reversal exists, test actual reachability below the old threshold before claiming improvement. Avoid brute force over all subsets. This question still fixes the graph away from the single site and says nothing about typical dynamics.
+**Does the single-site optimum persist on other even square tori?** Check current branches first. Preselect a small size series and retain the same local prescription for the starts, with all possible neighbors of the marked vertex. Use the same exact sign-change screen and require certified legal paths. Separate a possible finite periodic effect at side six from any stable local pattern. No new trajectory run or asymptotic claim from a finite series.
+
+Separate idea from the user-supplied wave video, for later consideration only. Test whether a specified microscopic pairing law actually induces the signed four-port scattering response. Compare the mean perturbation to disjoint-pair and Grover scattering controls before testing any two-source pattern. The clip alone does not specify a reproducible microscopic scheduler. No new experiment was run for this idea.
 
 ## Recurring workflow
 
