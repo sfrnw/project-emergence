@@ -1,6 +1,8 @@
-# Project Emergence after the final-stage comparison
+# Project Emergence after separating early and late exchanges
 
-30 December 2026 · 107 suites · 26 certified theorems · 80 Lean statements · 84 reviews · [Local dashboard](docs/index.html#occupancy)
+30 December 2026 · 108 suites · 26 certified theorems · 80 Lean statements · 85 reviews · [Local dashboard](docs/index.html#crossed)
+
+[EXP-070e](reports/daily/2026-12-30_exp070e_summary.md) passed the late-exchange criterion while the early test fell short. [Independent review](reports/negative_results/adversarial_review_exp070e.md) found no qualifying observation with degree four throughout. The ledger remains unchanged.
 
 [EXP-070d](reports/daily/2026-12-30_exp070d_summary.md) passed the final-stage occupancy test. [Independent review](reports/negative_results/adversarial_review_exp070d.md) found an advantage already present after round 65. The marginal effect of keeping exchanges enabled remains open.
 

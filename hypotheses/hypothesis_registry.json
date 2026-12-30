@@ -2949,6 +2949,32 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H107a",
+      "title": "Early exchanges raised mean occupancy but lost the directional test. They led in 12 starts, trailed in 9 and tied in 3.",
+      "experiment": "EXP-070e",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H107b",
+      "title": "Late exchanges improved the paired score in 14 of 24 starts and reduced it in three. The comparison averages both early schedules.",
+      "experiment": "EXP-070e",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

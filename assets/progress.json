@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 77,
-    "experiments": 107,
-    "tests_passed": 379,
+    "sessions": 78,
+    "experiments": 108,
+    "tests_passed": 386,
     "verified_papers": 46,
-    "refuted_hypotheses": 106,
+    "refuted_hypotheses": 107,
     "proved_theorems": 26,
-    "role6_audits": 84,
-    "kg_nodes": 469
+    "role6_audits": 85,
+    "kg_nodes": 472
   },
   "checks": [
     {
@@ -65,6 +65,8 @@
       "key_links": [
         { "label": "EXP-070d summary", "path": "reports/daily/2026-12-30_exp070d_summary.md" },
         { "label": "EXP-070d review", "path": "reports/negative_results/adversarial_review_exp070d.md" },
+        { "label": "EXP-070e summary", "path": "reports/daily/2026-12-30_exp070e_summary.md" },
+        { "label": "EXP-070e review", "path": "reports/negative_results/adversarial_review_exp070e.md" },
         { "label": "Order and like-sign links", "path": "reports/daily/2026-12-30_exp070c_summary.md" },
         { "label": "Order review", "path": "reports/negative_results/adversarial_review_exp070c.md" },
         { "label": "Equal steps, exchanges on or off", "path": "reports/daily/2026-12-30_exp070b_summary.md" },

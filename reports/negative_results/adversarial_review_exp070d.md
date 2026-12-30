@@ -1,6 +1,6 @@
 # Independent review of EXP-070d
 
-30 December 2026 ? [Protocol](../../experiments/EXP-070d/SPECIFICATION.md) at `b03a5a7` ? [Runner](../../experiments/EXP-070d/run_exp070d.py) at `548070a` ? [Archive](../../results/EXP-070d/) at `efc9d33`
+30 December 2026 · [Protocol](../../experiments/EXP-070d/SPECIFICATION.md) at `b03a5a7` · [Runner](../../experiments/EXP-070d/run_exp070d.py) at `548070a` · [Archive](../../results/EXP-070d/) at `efc9d33`
 
 **Accept H106a [OBSERVED] for occupancy in the registered window. Keep SPACE at 3/4.** Alternating exchange (ALT) produced more qualifying rounds in 12 matched pairs and fewer in one. Eleven pairs tied. Much of the advantage was already visible before the window opened. This comparison cannot isolate the effect of exchanges during the final ten rounds.
 
@@ -16,11 +16,11 @@ I also reconstructed the histories directly from unpacked adjacency matrices and
 
 | Vertices | ALT qualifying rounds | OFF qualifying rounds | Wins / losses / ties | Exact upper tail | 95% interval for a win given a discordance |
 |---|---:|---:|---:|---:|---:|
-| 36 | 94/120 | 31/120 | 7 / 0 / 5 | 0.0078125 | 0.590?1 |
-| 48 | 29/120 | 4/120 | 5 / 1 / 6 | 0.109375 | 0.359?0.996 |
-| Combined | 123/240 | 35/240 | 12 / 1 / 11 | 0.001708984375 | 0.640?0.998 |
+| 36 | 94/120 | 31/120 | 7 / 0 / 5 | 0.0078125 | 0.590–1 |
+| 48 | 29/120 | 4/120 | 5 / 1 / 6 | 0.109375 | 0.359–0.996 |
+| Combined | 123/240 | 35/240 | 12 / 1 / 11 | 0.001708984375 | 0.640–0.998 |
 
-The independent units are the 24 starts. Only 13 pairs supplied a direction. The fair-sign tail is (13 + 1)/8192. Both sizes had more wins than losses, and the pooled tail clears 0.05. The 48-vertex comparison alone remains uncertain. The pooled Clopper?Pearson interval assumes a common conditional win probability. The observed mean occupancy difference of 36.67 percentage points is descriptive. The test addresses direction among discordant pairs. Treating the 240 rounds per arm as independent trials would inflate precision.
+The independent units are the 24 starts. Only 13 pairs supplied a direction. The fair-sign tail is (13 + 1)/8192. Both sizes had more wins than losses, and the pooled tail clears 0.05. The 48-vertex comparison alone remains uncertain. The pooled Clopper–Pearson interval assumes a common conditional win probability. The observed mean occupancy difference of 36.67 percentage points is descriptive. The test addresses direction among discordant pairs. Treating the 240 rounds per arm as independent trials would inflate precision.
 
 ## Timing and rival explanations
 

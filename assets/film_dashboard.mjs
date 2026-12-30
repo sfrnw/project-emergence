@@ -115,6 +115,12 @@ for (const n of [36,48]) {
   if (await run("timing.frame") !== 9) throw new Error("Final rounds did not pause");
   await shot("time-" + n + ".png");
 }
+for (const mode of ["AA-OA","OA-OO"]) {
+  const reading = await run("document.getElementById('timeStudy').value='" + mode + "'; drawTime(true); document.getElementById('timePhase').disabled");
+  if (!reading) throw new Error("Unmeasured pre-exchange mode");
+  await sleep(220);
+  await shot("time-" + mode + ".png");
+}
 socket.close();
 child.kill();
 process.exit(0);

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-30T08:33:07.218631+00:00",
-  "node_count": 469,
-  "edge_count": 304,
+  "generated_utc": "2026-12-30T08:41:48.635772+00:00",
+  "node_count": 472,
+  "edge_count": 306,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2399,6 +2399,18 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H107a",
+      "type": "Hypothesis",
+      "label": "H107a: Early exchanges raised mean occupancy but lost the directional test. They led in 12 starts, trailed in 9 and tied in 3.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H107b",
+      "type": "Hypothesis",
+      "label": "H107b: Late exchanges improved the paired score in 14 of 24 starts and reduced it in three. The comparison averages both early schedules.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2996,6 +3008,12 @@
       "id": "exp:EXP-070d",
       "type": "Experiment",
       "label": "Time spent balanced without like-sign edges",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-070e",
+      "type": "Experiment",
+      "label": "Early and late exchanges from identical checkpoints",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -6049,6 +6067,26 @@
       "evidence": "During rounds 66 to 75, alternating exchanges gave more balanced rounds without like-sign edges in 12 matched pairs and fewer in one. Eleven tied.",
       "confidence": 1.0,
       "source_ref": "results/EXP-070d/summary.json",
+      "date": "2026-12-30",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-070e",
+      "target": "hyp:H107a",
+      "type": "Contradicts",
+      "evidence": "Early exchanges raised mean occupancy but lost the directional test. They led in 12 starts, trailed in 9 and tied in 3.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-070e/summary.json",
+      "date": "2026-12-30",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-070e",
+      "target": "hyp:H107b",
+      "type": "Supports",
+      "evidence": "Late exchanges improved the paired score in 14 of 24 starts and reduced it in three. The comparison averages both early schedules.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-070e/summary.json",
       "date": "2026-12-30",
       "epistemic_status": "OBSERVED"
     }

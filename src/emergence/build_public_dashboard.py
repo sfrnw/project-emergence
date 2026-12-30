@@ -287,7 +287,7 @@ def gravity_panel():
 
 
 def build_dashboard() -> Path:
-    from emergence.occupancy_panel import occupancy_panel, OCCUPANCY_HTML, OCCUPANCY_JS
+    from emergence.occupancy_panel import occupancy_panel, crossed_panel, OCCUPANCY_HTML, OCCUPANCY_JS
     from emergence.transport_panel import transport_panel, TRANSPORT_HTML, TRANSPORT_JS
     from emergence.binding_panel import binding_panel, BINDING_HTML, BINDING_JS
     progress = _load("assets/progress.json")
@@ -347,6 +347,7 @@ def build_dashboard() -> Path:
         "transport": transport_panel(ROOT),
         "orders": transport_panel(ROOT, "070c"),
         "occupancy": occupancy_panel(ROOT),
+        "crossed": crossed_panel(ROOT),
         "massCurve": mass_curve(),
         "backbones": backbone_panel(),
         "capacity": capacity_panel(),

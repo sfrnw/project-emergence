@@ -173,6 +173,23 @@ for (const n of [36,48]) for (const phase of ['0','1']) {
     }
   }
 }
+for (const n of [36,48]) for (const mode of ['AA-AO','OA-OO','AA-OA','AO-OO']) {
+  document.getElementById('timeStudy').value = mode;
+  document.getElementById('timeN').value = String(n);
+  const timing = vm.runInContext('timing',context);
+  const groups = vm.runInContext('DATA.crossed',context)[n];
+  for (let t=0;t<10;t++) {
+    timing.at = t;
+    context.drawTime(true);
+    assert.ok(document.getElementById('timePhase').disabled);
+    const chart = document.getElementById('timeChart').innerHTML;
+    assert.equal(chart.match(/<rect /g).length,240);
+    const totals = mode.split('-').map(a=>groups.reduce((v,r)=>v+r[a][t],0));
+    const message = document.getElementById('timeScore').textContent;
+    assert.ok(message.includes(totals[0]+' of 12 runs on the left and '+totals[1]+' of 12 on the right'));
+    assert.equal(document.getElementById('timeStory').href,'notebook/078.html');
+  }
+}
 require('./check_binding.cjs')(context, document, script);
 // Run the animation clock by hand. Shapes must turn and the film must advance, and Pause must hold the film.
 {

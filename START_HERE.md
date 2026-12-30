@@ -82,6 +82,7 @@ Each study starts with a prediction and a way to disprove it. The public record 
 - **The catch:** Hard-capped at `2/4` until it runs inside a single co-evolving rule rather than a supplied or frozen substrate.
 
 ### Stage 7 · REALITY (`1/4`, One finite-model effect) — *One unified rule for everything*
+- [Switching exchanges on or off](reports/daily/2026-12-30_exp070e_summary.md) after round 65 showed a late benefit when we combined both early schedules. [Compare the four schedules](https://sfrnw.github.io/project-emergence/#crossed).
 - [Counting the last ten rounds](reports/daily/2026-12-30_exp070d_summary.md) showed an advantage that was already visible at the start of those rounds. [See the paired histories](https://sfrnw.github.io/project-emergence/#occupancy).
 - [Checking the links as well as the signs](reports/daily/2026-12-30_exp070c_summary.md) gave 11 successes in 16 runs with alternating exchanges versus two with exchanges disabled. [Replay the three conditions](https://sfrnw.github.io/project-emergence/#orders).
 - [Trading whole networks](reports/daily/2026-12-30_exp070b_summary.md) gave no clear advantage in balancing plus and minus signs. [Follow the copies](https://sfrnw.github.io/project-emergence/#transport).
