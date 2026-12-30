@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-29T22:27:51.791908+00:00",
-  "node_count": 453,
-  "edge_count": 293,
+  "generated_utc": "2026-12-29T22:40:13.230612+00:00",
+  "node_count": 461,
+  "edge_count": 299,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2333,6 +2333,42 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H102a",
+      "type": "Hypothesis",
+      "label": "H102a: Particle sites had higher curvature in 18/18 pairs. Dynamic integrity and single-particle profiles passed.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H102b",
+      "type": "Hypothesis",
+      "label": "H102b: A probe found the curvature peak but the 48-vertex flat comparison missed the distance tolerance by 0.0047.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H102c",
+      "type": "Hypothesis",
+      "label": "H102c: The mixed field beat the weight-16 control in 18/18 pairs but shortened distance against weight 8 in only eight.",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H103a",
+      "type": "Hypothesis",
+      "label": "H103a: Curvature feedback passed the registered profile, graph integrity and bulk checks in the follow-up.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H103b",
+      "type": "Hypothesis",
+      "label": "H103b: Probes favored peaks in 10/10 pairs and the longer flat-network control passed both distance and contact bounds.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H103c",
+      "type": "Hypothesis",
+      "label": "H103c: In the follow-up, average separation decreased in all 18 pairs against the equal-weight site-only control. The weight-8 comparison became secondary.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -2900,6 +2936,18 @@
       "id": "exp:EXP-062c",
       "type": "Experiment",
       "label": "EXP-062c curvature coupling at a common temperature",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-062d",
+      "type": "Experiment",
+      "label": "Curvature feedback against two point controls",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-062e",
+      "type": "Experiment",
+      "label": "Follow-up at equal field weight",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -5843,6 +5891,66 @@
       "evidence": "With spins, exchange produced bipartite graphs in all ten matched pairs versus none without spins and lowered RMS curvature in nine pairs.",
       "confidence": 1.0,
       "source_ref": "results/EXP-070/summary.json",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-062d",
+      "target": "hyp:H102a",
+      "type": "Supports",
+      "evidence": "Particle sites had higher curvature in 18/18 pairs. Dynamic integrity and single-particle profiles passed.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-062d/summary.json",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-062d",
+      "target": "hyp:H102b",
+      "type": "Contradicts",
+      "evidence": "A probe found the curvature peak but the 48-vertex flat comparison missed the distance tolerance by 0.0047.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-062d/summary.json",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-062d",
+      "target": "hyp:H102c",
+      "type": "Contradicts",
+      "evidence": "The mixed field beat the weight-16 control in 18/18 pairs but shortened distance against weight 8 in only eight.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-062d/summary.json",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-062e",
+      "target": "hyp:H103a",
+      "type": "Supports",
+      "evidence": "Curvature feedback passed the registered profile, graph integrity and bulk checks in the follow-up.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-062e/summary.json",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-062e",
+      "target": "hyp:H103b",
+      "type": "Supports",
+      "evidence": "Probes favored peaks in 10/10 pairs and the longer flat-network control passed both distance and contact bounds.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-062e/summary.json",
+      "date": "2026-12-29",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-062e",
+      "target": "hyp:H103c",
+      "type": "Supports",
+      "evidence": "In the follow-up, average separation decreased in all 18 pairs against the equal-weight site-only control. The weight-8 comparison became secondary.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-062e/summary.json",
       "date": "2026-12-29",
       "epistemic_status": "OBSERVED"
     }

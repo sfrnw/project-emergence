@@ -1575,8 +1575,14 @@ if __name__ == "__main__":
         "confidence": 1.0, "source_ref": "mathematics/lean/EmergenceProofs/GHremdCancellation.lean",
         "date": "2026-12-29", "epistemic_status": "DERIVED",
     })
+    for suffix, title in (("d", "Curvature feedback against two point controls"),
+                          ("e", "Follow-up at equal field weight")):
+        s1_nodes.append({
+            "id": "exp:EXP-062" + suffix, "type": "Experiment",
+            "label": title, "epistemic_status": "OBSERVED",
+        })
     for h in registry["hypotheses"]:
-        if h["experiment"] in {"EXP-070", "EXP-062c"}:
+        if h["experiment"] in {"EXP-070", "EXP-062c", "EXP-062d", "EXP-062e"}:
             exp = h["experiment"]
             s1_edges.append({
                 "source": "exp:" + exp, "target": "hyp:" + h["id"],

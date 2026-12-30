@@ -23,7 +23,7 @@ Can *one* simple local rule make those dots do four things by themselves?
 3. **Create a one-way arrow of time** even though every microscopic move is 100% reversible (`TIME`).
 4. **Support moving particle-like patterns** that survive collisions (`OBJECTS` & `SCALE`).
 
-If one single rule ever produces all of these together without cheating, Stage 7 (`REALITY`) unlocks. **Right now `REALITY` is honestly `0/4`.**
+The [first REALITY check](reports/daily/2026-12-29_exp062e_summary.md) comes from an observed interaction in a finite model. A common rule for all these effects remains open.
 
 ---
 
@@ -81,7 +81,8 @@ Each study starts with a prediction and a way to disprove it. The public record 
 - **What worked:** Three totally different 2D micro-rules (`Wolff`, `Glauber`, and non-equilibrium `Noisy Majority`) collapsed onto the exact same critical law across `160/160` converged runs ([`EXP-006d`](reports/daily/2026-12-24_session20_technical.md)), cleanly separate from mean-field networks.
 - **The catch:** Hard-capped at `2/4` until it runs inside a single co-evolving rule rather than a supplied or frozen substrate.
 
-### Stage 7 · REALITY (`0/4`, Open Summit) — *One unified rule for everything*
+### Stage 7 · REALITY (`1/4`, One finite-model effect) — *One unified rule for everything*
+- [Two particles stayed closer](reports/daily/2026-12-29_exp062e_summary.md) when they sensed nearby sites. A simpler rule at half strength remained competitive. [Compare the saved graphs](https://sfrnw.github.io/project-emergence/#binding).
 - No single coordinate-free rule has produced smooth 2D space, locality, an arrow of time, and interacting particles together. That is the real frontier.
 
 ---

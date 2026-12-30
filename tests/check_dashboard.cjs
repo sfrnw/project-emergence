@@ -136,6 +136,7 @@ for (const [i, run] of gravityRuns.entries()) {
   }
   if (run.key.startsWith("frozen")) assert.equal(run.frames[7].phase, "Warm-up round 80");
 }
+require('./check_binding.cjs')(context, document, script);
 // Run the animation clock by hand. Shapes must turn and the film must advance, and Pause must hold the film.
 {
   let tick = null, now = 0;

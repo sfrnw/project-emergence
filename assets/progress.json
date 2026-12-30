@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 72,
-    "experiments": 102,
-    "tests_passed": 349,
+    "sessions": 74,
+    "experiments": 104,
+    "tests_passed": 359,
     "verified_papers": 46,
-    "refuted_hypotheses": 101,
+    "refuted_hypotheses": 103,
     "proved_theorems": 26,
-    "role6_audits": 79,
-    "kg_nodes": 453
+    "role6_audits": 81,
+    "kg_nodes": 461
   },
   "checks": [
     {
@@ -66,7 +66,7 @@
         { "label": "Replica exchange", "path": "reports/daily/2026-12-29_exp070_summary.md" },
         { "label": "Independent review", "path": "reports/negative_results/adversarial_review_exp070.md" },
         { "label": "EXP-068 & Theorem 25", "path": "reports/daily/2026-12-29_exp068_technical.md" },
-        { "label": "Lean 4 Proofs (73)", "path": "mathematics/lean/README.md" },
+        { "label": "Lean 4 Proofs (80)", "path": "mathematics/lean/README.md" },
         { "label": "EXP-064 & Theorem 24", "path": "reports/daily/2026-12-28_exp064_technical.md" },
         { "label": "Flat surface census", "path": "research/astra/A01/REPORT.md" }
       ],
@@ -144,21 +144,24 @@
       "plain_title": "One unified rule",
       "plain_question": "Has one single rule produced space, time, and particles together?",
       "goal": "Unify geometry, locality, time, curvature, and objects in one coordinate-free rule.",
-      "level": 0,
-      "verdict": "OPEN",
-      "plain_note": "Particles met more often. Average distance was inconclusive.",
-      "note": "Two particles spent more time next to each other, but the test for shorter mean distance against the uncoupled control failed (13 of 18 wins, p = 0.0963).",
-      "plain_caveat": "A higher chance of contact alone cannot establish a general attraction law.",
+      "level": 1,
+      "verdict": "FOUND",
+      "plain_note": "Pairs stayed closer in 18/18 equal-weight comparisons.",
+      "note": "The two particles stayed closer in all 18 comparisons against a site-only rule of equal weight. The weaker control remained competitive.",
+      "plain_caveat": "The effect was measured on 36 and 48 vertices. A single rule for space, time and particles is still missing.",
       "key_links": [
+        { "label": "Follow-up comparison", "path": "reports/daily/2026-12-29_exp062e_summary.md" },
+        { "label": "Decision and limits", "path": "reports/negative_results/adversarial_review_exp062e.md" },
+        { "label": "Earlier failed test", "path": "reports/negative_results/adversarial_review_exp062d.md" },
         { "label": "Curvature results", "path": "reports/daily/2026-12-29_exp062c_summary.md" },
         { "label": "Independent review", "path": "reports/negative_results/adversarial_review_exp062c.md" },
         { "label": "Contact controls", "path": "reports/verification/062d_screen/README.md" },
         { "label": "EXP-062b report", "path": "reports/daily/2026-12-29_exp062b_technical.md" },
         { "label": "Role 6 audit (EXP-062b)", "path": "reports/negative_results/adversarial_review_exp062b.md" },
         { "label": "EXP-062 & Theorem 23", "path": "reports/daily/2026-12-28_exp062_technical.md" },
-        { "label": "Lean 4 Proofs (73)", "path": "mathematics/lean/README.md" }
+        { "label": "Lean 4 Proofs (80)", "path": "mathematics/lean/README.md" }
       ],
-      "status": "Curvature profiles and capture passed. Pair attraction failed the specified test. REALITY remains at 0/4."
+      "status": "The equal-weight result earns one check. The stronger two-control prediction failed."
     }
   ]
 }

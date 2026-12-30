@@ -79,6 +79,16 @@ for (const [arm, frame] of [[0, 5], [0, 17], [1, 17], [2, 14], [3, 7]]) {
   await sleep(120);
   await shot("gravity-" + arm + "-" + frame + ".png");
 }
+await run("document.getElementById('binding').scrollIntoView({block:'center'})");
+await sleep(650);
+const beforeBinding = await run("stage.turn.bindingLinks");
+for (const [study, size, arm] of [["d", "36", "coupled_2p"], ["e", "48", "ctrl_pt_B16_2p"]]) {
+  const values = JSON.stringify({bindingStudy: study, bindingSize: size, bindingArm: arm});
+  await run("Object.entries(" + values + ").forEach(([id, value]) => {document.getElementById(id).value=value;}); renderBinding(); 0");
+  await sleep(600);
+  await shot("binding-" + study + ".png");
+}
+if (await run("stage.turn.bindingLinks") < beforeBinding + .12) throw new Error("Binding view did not rotate");
 socket.close();
 child.kill();
 process.exit(0);

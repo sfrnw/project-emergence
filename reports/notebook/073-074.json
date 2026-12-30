@@ -1,0 +1,22 @@
+[
+  {
+    "n": 73,
+    "title": "A weaker rule nearly matched the pair",
+    "lead": "Two particles shared an edge in over 95% of observations at both sizes. A simpler rule came close on the larger networks.",
+    "body": [
+      "Each particle responds to the curvature of its own site and to the average curvature of nearby sites. A separate penalty makes positive curvature costly. The question was whether this combination would keep the particles close as the network changed around them.",
+      "On networks of 48 dots, the particles touched in 95.4% of observations. A rule using only the occupied sites at half the total weight reached 91.3%. Across the two sizes the neighborhood rule shortened average distances in only eight of eighteen comparisons against this weaker rule."
+    ],
+    "limit": "A second check also failed. On a fixed flat network the measured average distance missed the allowed range by about 0.005 of a link. The study earned no new credit."
+  },
+  {
+    "n": 74,
+    "title": "Neighboring sites matter at equal field strength",
+    "lead": "At the same total weight, considering nearby sites shortened the average distance between two particles in all 18 comparisons.",
+    "body": [
+      "A particle can react to its own site or share that attention with its neighbors. This time both rules had the same total weight of 16 in the main comparison. The new protocol also called for four times as many observations on a fixed flat network to check the distance measurement.",
+      "On 36 dots, the particles shared a link in 95% of observations with the neighborhood rule and 54% with the site-only rule. On 48 dots those figures were 97% and 41%. Across both sizes, ten starting conditions at the smaller size and eight at the larger contributed one average each."
+    ],
+    "limit": "The weaker site-only rule from the previous test remained competitive. It was a secondary comparison here. This result earns one check for a finite model. It leaves the origin of physical gravity open."
+  }
+]

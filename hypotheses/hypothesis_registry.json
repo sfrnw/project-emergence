@@ -1,6 +1,6 @@
 {
   "schema_version": "1.3",
-  "updated_utc": "2026-12-24T14:06:08+00:00",
+  "updated_utc": "2026-12-29T22:39:37+00:00",
   "hypotheses": [
     {
       "id": "H001",
@@ -2744,7 +2744,12 @@
       "experiment": "EXP-070",
       "status": "rejected",
       "epistemic_tag": "REFUTED",
-      "linked_rqs": ["RQ02", "RQ03", "RQ05", "RQ15"]
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     },
     {
       "id": "H099b",
@@ -2752,7 +2757,12 @@
       "experiment": "EXP-070",
       "status": "rejected",
       "epistemic_tag": "REFUTED",
-      "linked_rqs": ["RQ02", "RQ03", "RQ05", "RQ15"]
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     },
     {
       "id": "H099c",
@@ -2760,7 +2770,12 @@
       "experiment": "EXP-070",
       "status": "supported",
       "epistemic_tag": "OBSERVED",
-      "linked_rqs": ["RQ02", "RQ03", "RQ05", "RQ15"]
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     },
     {
       "id": "H100a",
@@ -2796,6 +2811,78 @@
         "RQ03",
         "RQ05",
         "RQ09"
+      ]
+    },
+    {
+      "id": "H102a",
+      "title": "Particle sites had higher curvature in 18/18 pairs. Dynamic integrity and single-particle profiles passed.",
+      "experiment": "EXP-062d",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ07",
+        "RQ08",
+        "RQ14"
+      ]
+    },
+    {
+      "id": "H102b",
+      "title": "A probe found the curvature peak but the 48-vertex flat comparison missed the distance tolerance by 0.0047.",
+      "experiment": "EXP-062d",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ07",
+        "RQ08",
+        "RQ14"
+      ]
+    },
+    {
+      "id": "H102c",
+      "title": "The mixed field beat the weight-16 control in 18/18 pairs but shortened distance against weight 8 in only eight.",
+      "experiment": "EXP-062d",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ07",
+        "RQ08",
+        "RQ14"
+      ]
+    },
+    {
+      "id": "H103a",
+      "title": "Curvature feedback passed the registered profile, graph integrity and bulk checks in the follow-up.",
+      "experiment": "EXP-062e",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ07",
+        "RQ08",
+        "RQ14"
+      ]
+    },
+    {
+      "id": "H103b",
+      "title": "Probes favored peaks in 10/10 pairs and the longer flat-network control passed both distance and contact bounds.",
+      "experiment": "EXP-062e",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ07",
+        "RQ08",
+        "RQ14"
+      ]
+    },
+    {
+      "id": "H103c",
+      "title": "In the follow-up, average separation decreased in all 18 pairs against the equal-weight site-only control. The weight-8 comparison became secondary.",
+      "experiment": "EXP-062e",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ07",
+        "RQ08",
+        "RQ14"
       ]
     }
   ]

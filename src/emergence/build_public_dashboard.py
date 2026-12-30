@@ -287,6 +287,7 @@ def gravity_panel():
 
 
 def build_dashboard() -> Path:
+    from emergence.binding_panel import binding_panel, BINDING_HTML, BINDING_JS
     progress = _load("assets/progress.json")
     hyps = _load("hypotheses/hypothesis_registry.json").get("hypotheses", [])
     # Keep historical records intact and use subject labels in the public view.
@@ -340,6 +341,7 @@ def build_dashboard() -> Path:
         "crystals": crystal_panel(),
         "exchange": exchange_panel(),
         "gravity": gravity_panel(),
+        "binding": binding_panel(ROOT),
         "massCurve": mass_curve(),
         "backbones": backbone_panel(),
         "capacity": capacity_panel(),
@@ -811,7 +813,7 @@ def build_dashboard() -> Path:
       </p>
 
       <p>
-        Right now the grand question is <strong>still open</strong> (Stage 7 <em>Reality</em> sits honestly at 0/4). Along the way, we have certified <strong>{stats['proved_theorems']} mathematical proofs</strong> and archived <strong>{stats['refuted_hypotheses']} failed hypotheses</strong> caught by independent <button class="term" onclick="togglePop('pop-role6', this)">AI skeptics</button>.<button class="fn" onclick="focusNote('mn1')">[1]</button>
+        Right now the grand question is <strong>still open</strong> (<a href="#binding">Reality now has one of four checks</a> for a particle effect in a finite model). Along the way, we have certified <strong>{stats['proved_theorems']} mathematical proofs</strong> and archived <strong>{stats['refuted_hypotheses']} failed hypotheses</strong> caught by independent <button class="term" onclick="togglePop('pop-role6', this)">AI skeptics</button>.<button class="fn" onclick="focusNote('mn1')">[1]</button>
         Earlier tests needed a crutch—explicitly asking for two squares per link, which sneaks 2D geometry in by hand. In our single-rule runs (<strong>EXP-040 &amp; EXP-044</strong>), we threw out square counting and fixed degree-4, keeping only opposite-spin neighbors and <button class="term" onclick="togglePop('pop-orc', this)">Ollivier–Ricci flatness</button>. Random networks of 36 and 48 dots crystallized into exact defect-free flat tori and <button class="term" onclick="togglePop('pop-klein', this)">Klein bottles</button>—while turning spins off produced <strong>0 of 24</strong>.<button class="fn" onclick="focusNote('mn2')">[2]</button>
       </p>
 
@@ -1019,6 +1021,8 @@ def build_dashboard() -> Path:
       spaced in simulation time. Copies can exchange entire states. Each drawing places nearby dots together
       using the links at that moment. Drag to rotate. The percentages above use all 10 starts at 36 dots.</div>
   </section>
+
+{BINDING_HTML}
 
   <!-- § 2 · 7-CHAPTER SCOREBOARD -->
   <h2 id="scoreboard"><span class="sec-num">§ 2</span> The Seven-Chapter Scoreboard</h2>
@@ -1649,7 +1653,7 @@ function drawNet(id, points, links, nodeColors, marked = []) {{
 }}
 
 function startStage() {{
-  const ids = ['closeLinks', 'crystalLinks', 'exchangeLinks', 'gravityLinks', 'capLinks', 'curvLinks'];
+  const ids = ['closeLinks', 'crystalLinks', 'exchangeLinks', 'gravityLinks', 'bindingLinks', 'capLinks', 'curvLinks'];
   if (!window.requestAnimationFrame) return;
   for (const id of ids) {{
     const el = document.getElementById(id);
@@ -2010,6 +2014,7 @@ if (window.location && window.location.protocol === 'file:') {{
 }}
 document.getElementById('freshJoint').textContent = DATA.fresh.joint;
 renderPulse();
+{BINDING_JS}
 startStage();
 renderClosing();
 renderCrystal();

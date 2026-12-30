@@ -1,10 +1,10 @@
 # Next steps after replica exchange
 
-29 December 2026 · SPACE 3/4 · LOCALITY 3/4 · REALITY 0/4 · Total 15/28
+29 December 2026 · SPACE 3/4 · LOCALITY 3/4 · REALITY 1/4 · Total 16/28
 
 ## 1. Gravity
 
-[EXP-062c](reports/daily/2026-12-29_exp062c_technical.md) and [the fixed-weight comparison](reports/verification/062d_screen/README.md) are integrated. Independently check the frozen EXP-062d and EXP-062e series, the three-energy comparison and the domain of allowed graphs. Keep archived post-hoc controls separate from fresh runs. Do not promote REALITY before independent review.
+[EXP-062e](reports/negative_results/adversarial_review_exp062e.md) earned the first REALITY check for the finite equal-weight contrast. Preserve the failed stronger [EXP-062d comparison](reports/negative_results/adversarial_review_exp062d.md). A new experiment would have to separate the positive-curvature cost from averaging with a crossed design, explicitly log complete same-walker trips and assess coarsening and seed dependence. Use disjoint development and evaluation seeds. The two candidate arguments called 27 still need separate numbering. No global ground-state result follows from Paper XIII.
 
 ## 2. Space
 

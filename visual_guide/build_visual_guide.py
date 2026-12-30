@@ -56,7 +56,7 @@ SOURCES = [
     [("Surface census", "research/astra/A01/totals.csv"), ("EXP-050 runs", "results/EXP-050/runs.csv")],
     [("Signal study", "research/astra/A04/REPORT.md"), ("Timing study", "research/astra/A05/REPORT.md")],
     [("Progress", "assets/progress.json"), ("EXP-070", "reports/daily/2026-12-29_exp070_summary.md"),
-     ("EXP-062c", "reports/negative_results/adversarial_review_exp062c.md")],
+     ("EXP-062e", "reports/negative_results/adversarial_review_exp062e.md")],
 ]
 
 # Unified warm print-magazine palette
@@ -766,7 +766,7 @@ def _make_plate8() -> plt.Figure:
         ("Local wiring", "The square reward helped preserve links. None of\nits 16 runs reached exact flatness (plate 2)."),
         ("Flat surfaces", "Exchanging graphs during cooling and ordinary\ncooling each gave 3 flat surfaces in 16 runs (EXP-070)."),
         ("Time", "The snapshot test assumes a clock and a choice of\nthree durations. The origin of the clock is open."),
-        ("Attraction", "Pairs spent more time together, yet mean separation\nmissed the target at both sizes (EXP-062c)."),
+        ("Attraction", "Pairs stayed closer at equal field weight. The weaker\ncontrol remained competitive (EXP-062e)."),
     ]
     yy = 0.79
     for h, b in items:

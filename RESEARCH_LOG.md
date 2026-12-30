@@ -293,3 +293,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 29 December 2026 — Curvature and contact
 
 [EXP-062c](reports/daily/2026-12-29_exp062c_technical.md) passed H098a and H098b. H098c failed against the uncoupled control. The [fixed-weight tests](reports/verification/062d_screen/README.md) ruled out the proposed common contact preference on the saved states at weight 19/4. The REALITY score remains at zero.
+
+## 29 December 2026 — Averaged curvature at equal weight
+
+[EXP-062d](reports/daily/2026-12-29_exp062d_technical.md) failed two of ten checks. [EXP-062e](reports/daily/2026-12-29_exp062e_technical.md) passed ten checks after changing the flat sampling plan and making weight 8 secondary. The [independent review](reports/negative_results/adversarial_review_exp062e.md) approved one REALITY check for the finite equal-weight effect. The score is now 16/28. The [graph audit](reports/verification/q4_review.md) limits the three-configuration comparison to 36 vertices.

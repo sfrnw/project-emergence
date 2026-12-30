@@ -102,3 +102,5 @@ Read the summary for the finding and the technical report for the controls. Earl
 - exp068 | [technical](daily/2026-12-29_exp068_technical.md)
 
 - exp062c | [summary](daily/2026-12-29_exp062c_summary.md) | [technical](daily/2026-12-29_exp062c_technical.md) | [exact comparisons](verification/062d_screen/README.md)
+- exp062d | [summary](daily/2026-12-29_exp062d_summary.md) | [technical](daily/2026-12-29_exp062d_technical.md) | [review](negative_results/adversarial_review_exp062d.md)
+- exp062e | [summary](daily/2026-12-29_exp062e_summary.md) | [technical](daily/2026-12-29_exp062e_technical.md) | [review](negative_results/adversarial_review_exp062e.md)
