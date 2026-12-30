@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 80,
-    "experiments": 110,
-    "tests_passed": 401,
+    "sessions": 81,
+    "experiments": 111,
+    "tests_passed": 409,
     "verified_papers": 46,
-    "refuted_hypotheses": 107,
+    "refuted_hypotheses": 108,
     "proved_theorems": 26,
-    "role6_audits": 87,
-    "kg_nodes": 477
+    "role6_audits": 88,
+    "kg_nodes": 479
   },
   "checks": [
     {
@@ -67,6 +67,8 @@
         { "label": "EXP-070d review", "path": "reports/negative_results/adversarial_review_exp070d.md" },
         { "label": "EXP-070e summary", "path": "reports/daily/2026-12-30_exp070e_summary.md" },
         { "label": "EXP-070e review", "path": "reports/negative_results/adversarial_review_exp070e.md" },
+        { "label": "Offer order in networks", "path": "reports/daily/2026-12-30_exp070h_summary.md" },
+        { "label": "Offer order review", "path": "reports/negative_results/adversarial_review_exp070h.md" },
         { "label": "Arrival probabilities", "path": "reports/daily/2026-12-30_exp070g_summary.md" },
         { "label": "Schedule review", "path": "reports/negative_results/adversarial_review_exp070g.md" },
         { "label": "EXP-070f summary", "path": "reports/daily/2026-12-30_exp070f_summary.md" },

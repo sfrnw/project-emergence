@@ -110,3 +110,4 @@ Read the summary for the finding and the technical report for the controls. Earl
 - exp070e | [summary](daily/2026-12-30_exp070e_summary.md) | [technical](daily/2026-12-30_exp070e_technical.md) | [review](negative_results/adversarial_review_exp070e.md)
 - exp070f | [summary](daily/2026-12-30_exp070f_summary.md) | [technical](daily/2026-12-30_exp070f_technical.md) | [review](negative_results/adversarial_review_exp070f.md)
 - exp070g | [summary](daily/2026-12-30_exp070g_summary.md) | [technical](daily/2026-12-30_exp070g_technical.md) | [review](negative_results/adversarial_review_exp070g.md)
+- exp070h | [summary](daily/2026-12-30_exp070h_summary.md) | [technical](daily/2026-12-30_exp070h_technical.md) | [review](negative_results/adversarial_review_exp070h.md)

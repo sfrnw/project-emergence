@@ -3014,6 +3014,19 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H110a",
+      "title": "Repeating the odd-first offer order did not raise arrivals from slot five. Each order had 4 of 32, with one pair favoring each order and 30 ties.",
+      "experiment": "EXP-070h",
+      "status": "rejected",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

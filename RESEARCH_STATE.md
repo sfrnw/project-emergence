@@ -1,6 +1,8 @@
-# Project Emergence after isolating the exchange schedule
+# Project Emergence after testing the offer order in networks
 
-30 December 2026 · 110 suites · 26 certified theorems · 80 Lean statements · 87 reviews · [Local dashboard](docs/index.html#passage)
+30 December 2026 · 111 suites · 26 certified theorems · 80 Lean statements · 88 reviews · [Local dashboard](docs/index.html#walker)
+
+[EXP-070h](reports/daily/2026-12-30_exp070h_summary.md) did not detect an advantage for the fixed order from slot five, with 4 of 32 arrivals under each order. The [independent audit](reports/negative_results/adversarial_review_exp070h.md) notes the low power. SPACE stays at 3/4.
 
 [EXP-070g](reports/daily/2026-12-30_exp070g_summary.md) passed the two finite tests of first-visit probability. The [independent audit](reports/negative_results/adversarial_review_exp070g.md) limits the result to independent offers on the specified grid. SPACE stays at 3/4.
 

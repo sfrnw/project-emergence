@@ -8,6 +8,7 @@ from pathlib import Path
 
 from emergence.occupancy_panel import crossed_panel, marked_panel, occupancy_panel
 from emergence.passage_panel import passage_panel
+from emergence.walker_panel import walker_panel
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -202,6 +203,35 @@ def arrival(url):
                   url, "Exact fractions")
 
 
+def walker_paths(url):
+    """Slot of the followed copy before the first trade and after each of ten rounds."""
+    parts = []
+    total = {"FIX": 0, "ALT": 0}
+    for n, arms in walker_panel(ROOT).items():
+        slots = 7 if n == "36" else 8
+        sides = []
+        for arm, name in (("FIX", "Fixed order"), ("ALT", "Changing order")):
+            def y(s):
+                return 12 + s*150/(slots-1)
+            svg = "".join(f'<path class="rule" d="M16 {y(s):.1f}h200"/><text x="10" y="{y(s)+4:.1f}" text-anchor="end">{s}</text>'
+                          for s in range(slots))
+            hits = 0
+            for j, run in enumerate(arms[arm]):
+                hits += run["arrival"] is not None
+                points = " ".join(f"{16+20*i},{y(s)+(j-7.5)*.6:.1f}" for i, s in enumerate(run["path"]))
+                svg += f'<polyline class="{"hit" if run["arrival"] else "miss"}" points="{points}"/>'
+            total[arm] += hits
+            sides.append(f'<div><strong>{name} · {hits} of 16</strong><svg class="lines" viewBox="0 0 222 174" aria-hidden="true">'
+                         f'<g class="{arm.lower()}">{svg}</g></svg></div>')
+        parts.append(f'<div><b>{n} dots</b><div class="paired">{"".join(sides)}</div></div>')
+    if total != {"FIX": 4, "ALT": 4}:
+        raise ValueError(f"Update note 81: {total}")
+    return figure("Which copies reached slot zero?", '<div class="paired history walks">' + "".join(parts) + '</div>',
+                  "Each line follows one copy from slot five through ten rounds, left to right. Slot zero is at the top. "
+                  "Bold lines arrived. Lines are shifted slightly so that they do not hide one another.",
+                  url, "Recorded runs")
+
+
 def differences(n, rel, gh):
     control = "ctrl_pt_B8_2p" if n == 73 else "ctrl_pt_B16_2p"
     rows = csv_rows(rel)
@@ -236,6 +266,8 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
+    if n == 81:
+        return walker_paths(data + "summary.json")
     if n == 80:
         return arrival(data + "summary.json")
     if n == 79:

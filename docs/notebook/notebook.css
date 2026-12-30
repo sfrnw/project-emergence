@@ -218,6 +218,9 @@ article summary {font:500 1rem var(--sans);cursor:pointer;color:var(--blue)}
 .lines .alt {fill:var(--red)}
 .lines .alt polyline {stroke:var(--red)}
 .lines g text {font-weight:600}
+.walks .lines text {fill:var(--muted);font-weight:400;font-size:10px}
+.walks .lines .miss {stroke-width:1;opacity:.4}
+.walks .lines .hit {stroke-width:2.8}
 @media(max-width:680px){
   .paired:not(.history .paired) {grid-template-columns:1fr;gap:16px}
   .measure {grid-template-columns:1fr auto;gap:4px}

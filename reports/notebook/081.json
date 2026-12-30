@@ -1,0 +1,12 @@
+[
+  {
+    "n": 81,
+    "title": "The advantage we could no longer see",
+    "lead": "In the full simulation, four of 32 copies reached the target whether the order of trades stayed fixed or changed.",
+    "body": [
+      "In the last entry, a simple calculation favored repeating the same order of trades. Now the energies of the simulated networks decide whether a trade goes through. We followed the copy that began in slot five and gave it ten rounds to reach slot zero. Each start ran twice, once with each order.",
+      "In 30 of the 32 pairs, both versions ended the same way. The other two pairs split evenly. The networks accepted only about one trade in four. At that rate, the calculation itself predicts a gap of only about one percentage point."
+    ],
+    "limit": "A gap that small would take thousands of pairs to detect. This test failed to find an advantage, and it cannot show that the two orders work equally well."
+  }
+]

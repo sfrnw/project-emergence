@@ -220,6 +220,18 @@ for (const n of [7,8]) for (const p of ['0','1/5','1/2','4/5','1']) for (let sta
     }
   }
 }
+for (const n of ['36','48']) {
+  document.getElementById('walkerN').value = n;
+  const walker = vm.runInContext('walker',context);
+  for (let t=0;t<=10;t++) {
+    walker.at = t;
+    context.drawWalker(true);
+    const chart = document.getElementById('walkerChart').innerHTML;
+    assert.equal(chart.match(/<polyline /g).length,32);
+    assert.doesNotMatch(chart,/undefined|NaN/);
+  }
+  for (const arm of ['FIX','ALT']) assert.ok(document.getElementById('walker'+arm).textContent.endsWith((n==='36'?1:3)+' of 16 arrived'));
+}
 require('./check_binding.cjs')(context, document, script);
 // Run the animation clock by hand. Shapes must turn and the film must advance, and Pause must hold the film.
 {
@@ -242,6 +254,12 @@ require('./check_binding.cjs')(context, document, script);
   play(5);
   assert.ok(film.at > 2, "The film stands still");
   for (const id of ["closeLinks", "crystalLinks", "exchangeLinks", "gravityLinks", "capLinks", "curvLinks"]) assert.ok(stage.turn[id] > .5, id + " does not turn");
+  const walker = vm.runInContext('walker',live);
+  assert.ok(walker.frame>=5, 'Walker paths stand still');
+  const heldWalk = walker.at;
+  walker.play = false;
+  play(1);
+  assert.equal(walker.at,heldWalk);
   const passage = vm.runInContext('passage',live);
   assert.ok(passage.frame>=5);
   const fixed = passage.at;

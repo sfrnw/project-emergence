@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-30T13:43:04.070564+00:00",
-  "node_count": 477,
-  "edge_count": 309,
+  "generated_utc": "2026-12-30T14:30:14.031033+00:00",
+  "node_count": 479,
+  "edge_count": 310,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2429,6 +2429,12 @@
       "epistemic_status": "DERIVED"
     },
     {
+      "id": "hyp:H110a",
+      "type": "Hypothesis",
+      "label": "H110a: Repeating the odd-first offer order did not raise arrivals from slot five. Each order had 4 of 32, with one pair favoring each order and 30 ties.",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -3045,6 +3051,12 @@
       "type": "Experiment",
       "label": "Exact first visits under independent offers",
       "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "exp:EXP-070h",
+      "type": "Experiment",
+      "label": "Offer order from slot five in networks",
+      "epistemic_status": "OBSERVED"
     }
   ],
   "edges": [
@@ -6149,6 +6161,16 @@
       "source_ref": "results/EXP-070g/summary.json",
       "date": "2026-12-30",
       "epistemic_status": "DERIVED"
+    },
+    {
+      "source": "exp:EXP-070h",
+      "target": "hyp:H110a",
+      "type": "Contradicts",
+      "evidence": "Repeating the odd-first offer order did not raise arrivals from slot five. Each order had 4 of 32, with one pair favoring each order and 30 ties.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-070h/summary.json",
+      "date": "2026-12-30",
+      "epistemic_status": "OBSERVED"
     }
   ]
 }

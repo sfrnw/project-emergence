@@ -321,3 +321,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 30 December 2026 — Exact scheduling control
 
 [EXP-070g](reports/daily/2026-12-30_exp070g_technical.md) passed both finite grid tests. [Independent review](reports/negative_results/adversarial_review_exp070g.md) checked 1,300 exact fractions and found that slot 2 can outperform slot 1. This control omits network dynamics. [Try the calculated probabilities](docs/index.html#passage). The total remains 16/28.
+
+## 30 December 2026 — Offer order in the networks
+
+[EXP-070h](reports/daily/2026-12-30_exp070h_technical.md) refuted H110a. Each order brought 4 of 32 slot-five walkers to the target. [Independent review](reports/negative_results/adversarial_review_exp070h.md) limits the result. At the observed acceptance rate the scheduling control predicts a gap of only about one percentage point, so 32 pairs had almost no power. [Watch the paths](docs/index.html#walker). Every notebook entry now has a [checked figure or film](reports/verification/notebook_figures.md). The total remains 16/28.

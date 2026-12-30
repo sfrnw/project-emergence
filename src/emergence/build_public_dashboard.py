@@ -288,6 +288,7 @@ def gravity_panel():
 
 def build_dashboard() -> Path:
     from emergence.passage_panel import passage_panel, PASSAGE_HTML, PASSAGE_JS
+    from emergence.walker_panel import walker_panel, WALKER_HTML, WALKER_JS
     from emergence.occupancy_panel import occupancy_panel, crossed_panel, marked_panel, OCCUPANCY_HTML, OCCUPANCY_JS
     from emergence.transport_panel import transport_panel, TRANSPORT_HTML, TRANSPORT_JS
     from emergence.binding_panel import binding_panel, BINDING_HTML, BINDING_JS
@@ -349,6 +350,7 @@ def build_dashboard() -> Path:
         "orders": transport_panel(ROOT, "070c"),
         "occupancy": occupancy_panel(ROOT),
         "passage": passage_panel(ROOT),
+        "walker": walker_panel(ROOT),
         "crossed": crossed_panel(ROOT),
         "marked": marked_panel(ROOT),
         "massCurve": mass_curve(),
@@ -1035,6 +1037,7 @@ def build_dashboard() -> Path:
 {TRANSPORT_HTML}
 {OCCUPANCY_HTML}
 {PASSAGE_HTML}
+{WALKER_HTML}
 
   <!-- § 2 · 7-CHAPTER SCOREBOARD -->
   <h2 id="scoreboard"><span class="sec-num">§ 2</span> The Seven-Chapter Scoreboard</h2>
@@ -1678,6 +1681,8 @@ function startStage() {{
     for (const name of ['pointerup', 'pointercancel']) el.addEventListener(name, () => {{ from = null; }});
     el.dragging = () => from !== null;
   }}
+  stage.shown.walkerChart = true;
+  if (window.IntersectionObserver) new IntersectionObserver(q => {{ stage.shown.walkerChart = q[0].isIntersecting; }}).observe(document.getElementById('walkerChart'));
   stage.shown.passChart = true;
   if (window.IntersectionObserver) new IntersectionObserver(q => {{ stage.shown.passChart = q[0].isIntersecting; }}).observe(document.getElementById('passChart'));
   stage.shown.timeChart = true;
@@ -1688,6 +1693,10 @@ function startStage() {{
   const tick = now => {{
     const dt = Math.min(.05, (now - last)/1000 || 0);
     last = now;
+    if (walker.play && stage.shown.walkerChart) {{
+      walker.at = (walker.at + dt*1.35) % 13;
+      drawWalker();
+    }}
     if (passage.play && stage.shown.passChart) {{
       passage.at = (passage.at + dt*1.35) % 12;
       drawPass();
@@ -2048,6 +2057,7 @@ renderPulse();
 {TRANSPORT_JS}
 {OCCUPANCY_JS}
 {PASSAGE_JS}
+{WALKER_JS}
 startStage();
 renderClosing();
 renderCrystal();
