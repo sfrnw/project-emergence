@@ -46,9 +46,13 @@ The [all-neighbor study](star/REPORT.md), protocol ba5b750 and reversal screen f
 
 The [side-length study](grids/REPORT.md), protocol 6f36e2a, refutes persistence of 751/10. For every even side from eight onward the least full peak is 13559/180 and the wedge and spin peak is 72. The cheaper reversal at side six uses two equal paths halfway around the torus. Exact tables cover sides 6, 8, 10 and 12, a test covers 14, and a locality proof covers the rest. Six tests and skeptical review passed after one constant and one proof step were corrected. No stage credit. This cycle ran in thread thr_ykybugg6yr while the scheduled thread was out of quota.
 
+## 30 December · One-move search with a mobile core
+
+The [search](mobile/REPORT.md), protocol 9934745, found no reversal below 13559/180 among 6,985 graphs one slide or exchange away from the best state at side eight. An independent enumeration exposed 112 missed exchanges in the first version, and the corrected full rerun gave the same optimum. **Skeptical review is still pending.** No stage credit. Thread thr_ykybugg6yr ran this cycle.
+
 ## Next bounded cycle
 
-**Can changes elsewhere in the graph lower the full peak below 13559/180?** The wedge and spin part is closed. The [single-flip bound](flip/PROOF.md) of 18 holds for every connected graph and equals 72 in the cold units, so no rearrangement can beat it. A state with wedge and spin level 72 is also the only possible reversal below 76. The open range for the full peak is therefore from 72 to 13559/180, and the question is how small the curvature and congestion terms can be at such a reversal. See the [mobile protocol](mobile/SPECIFICATION.md).
+First review the mobile search. Then choose between two directions. Either allow two coordinated changes near site 0, since the curvature term is concentrated there, or prove a positive lower bound on 10K + 2C for any state in the equality case of the [single-flip bound](flip/PROOF.md). A bound of that kind would settle the open range from 72 to 13559/180 for every graph. A state with zero curvature and congestion cost would refute it, so look first at which edges at a vertex of degree two must be curved.
 
 Separate idea from the user-supplied wave video, for later consideration only. Test whether a specified microscopic pairing law actually induces the signed four-port scattering response. Compare the mean perturbation to disjoint-pair and Grover scattering controls before testing any two-source pattern. The clip alone does not specify a reproducible microscopic scheduler. No new experiment was run for this idea.
 
