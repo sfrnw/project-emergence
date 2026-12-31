@@ -1,0 +1,12 @@
+[
+  {
+    "n": 90,
+    "title": "Why thirteen rules out a pattern",
+    "lead": "Requiring both ends of a link to agree on the squares it belongs to raises the energy bound for a single sign change to 72.5.",
+    "body": [
+      "A square is a loop of four different dots. Take one dot and write on each of its links the number of squares that use that link. Add the numbers. Each square through the dot contributes twice, once on the way in and once on the way out. The sum must be even.",
+      "We used that rule to check the cheapest patterns from the last calculation. Of 816 candidates below the new target, 168 passed the first check. Renaming dots reduced those to three cases. Two demanded a sum of thirteen at a dot with five links. In the third, a dot needed five neighbors but could find at most two without breaking the same rule."
+    ],
+    "limit": "The bound applies to the higher of the two energies when one flip balances the signs on a connected simple network with an even number of at least eight dots. We have yet to find the cheapest network that works, or a sequence of allowed moves that reaches it."
+  }
+]

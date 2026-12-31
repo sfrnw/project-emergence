@@ -357,3 +357,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 31 December 2026 — Session 89 · Cooling time
 
 [EXP-074](reports/daily/2026-12-31_exp074_technical.md) kept the growth law and changed the number of steps. Eight times more steps raised the yield at 64 vertices from 1 to 17 of 24 (H115a). A control without signs closed none (H115b). At 100 vertices none of 36 closed, so H115c failed. [Independent review](reports/negative_results/adversarial_review_exp074.md) found that cold steps do the work and that fixed signs suffice. The total stays at 17/28. [Notebook 89](docs/notebook/089.html) replays one pair.
+
+## 31 December 2026 — Session 90 · Compatible square counts
+
+[The proof](research/astra/valence/squares/PROOF.md) gives H at least 72.5. Of 816 candidates only 168 passed the first filter. A parity argument eliminated all three remaining families. [Notebook 90](docs/notebook/090.html) shows one contradiction. [Review](reports/negative_results/adversarial_review_session90.md) · Total unchanged at 17/28.

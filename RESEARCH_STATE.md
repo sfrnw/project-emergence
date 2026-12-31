@@ -1,6 +1,8 @@
-# Project Emergence after testing cooling time
+# Project Emergence after checking square counts
 
-31 December 2026 · 117 suites · 26 certified theorems · 80 Lean statements · 96 reviews · [Latest figure](docs/notebook/089.html)
+31 December 2026 · 117 suites · 26 certified theorems · 80 Lean statements · 97 reviews · [Latest figure](docs/notebook/090.html)
+
+[Square counts](research/astra/valence/squares/REPORT.md) raise the single-reversal bound to 72.5. All 816 cheaper patterns fail. The exact minimum remains unknown. [Review](reports/negative_results/adversarial_review_session90.md) · Total 17/28.
 
 [EXP-074](reports/daily/2026-12-31_exp074_summary.md) closed 17 of 24 networks of 64 vertices with eight times more steps, against 1 of 24 with the usual schedule. At 100 vertices none of 36 closed, so H115c failed. The [independent review](reports/negative_results/adversarial_review_exp074.md) traces the gain to the cold stages and shows that signs may stay fixed. SPACE stays at 3/4 and the total at 17/28.
 

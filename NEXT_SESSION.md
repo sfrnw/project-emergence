@@ -1,4 +1,4 @@
-# Next steps after the test of cooling time
+# Next steps after checking square counts
 
 31 December 2026 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · SCALE 2/4 · REALITY 1/4 · Total 17/28
 
@@ -8,7 +8,7 @@
 
 ## Single spin reversal
 
-[Notebook 88](docs/notebook/088.html) raises the endpoint bound to 72.3375. A known constrained path reaches about 75.328 on even square grids from side eight. Next test whether the minimum patterns can use consistent square partners and still avoid the shared-neighbor penalty. See the [handoff](research/astra/valence/HANDOFF.md).
+[Notebook 90](docs/notebook/090.html) raises the endpoint bound to 72.5. A known constrained path reaches about 75.328 on even square grids from side eight. Next test whether coordinated local changes lower that upper bound. See the [handoff](research/astra/valence/HANDOFF.md).
 
 ## Time and the geometry control
 

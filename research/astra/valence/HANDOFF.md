@@ -76,9 +76,13 @@ The [search](mobile/REPORT.md), protocol 9934745, found no reversal below 13559/
 
 [Local enumeration](shell/REPORT.md), protocol eaeb3dd. The target 72.25 passed. The lower bound is 72.3375. All 140,485 relaxed patterns agree between formula and assignment, with a third dual check by the reviewer. Six patterns at 486 units are permutations. The upper construction on even grids from side eight remains 13559/180. No stage credit.
 
+## 31 December · Square counts
+
+[Compatibility](squares/REPORT.md), protocol f66c3bc. Both solvers and a separate atlas check retained 168 of 816 candidate assignments. Three parity contradictions exclude them all, giving H at least 72.5. The six 486-unit minima are impossible. The 496-unit records failed the initial filter. No stage credit. Notebook 90 follows the separate cooling publication in 89.
+
 ## Next bounded cycle
 
-Test if any six minimum records admit compatible square partners on the three links out of q while keeping the exterior debit and C zero. The reviewer suspected that sharing the exterior five would prevent the remaining column from using either square. Examine the next cost of 496 separately before extrapolating. No change to prior records.
+Try to lower the constructive upper value 13559/180 via two coordinated local changes to the side-eight reversal in the [mobile search](mobile/REPORT.md). Keep a static candidate separate from a path. Test connectivity, exact costs, availability of reverse moves and at least one independent solver. EXP-074 and the waiting-time series belong to the separate cooling track.
 
 Separate idea from the user-supplied wave video, for later consideration only. Test whether a specified microscopic pairing law actually induces the signed four-port scattering response. Compare the mean perturbation to disjoint-pair and Grover scattering controls before testing any two-source pattern. The clip alone does not specify a reproducible microscopic scheduler. No new experiment was run for this idea.
 

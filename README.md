@@ -4,7 +4,7 @@
 
 [Does patience close the sheet?](https://sfrnw.github.io/project-emergence/notebook/089.html) · With eight times more steps 17 of 24 networks of 64 dots became perfect sheets. At 100 dots none did. [Which steps matter](reports/negative_results/adversarial_review_exp074.md)
 
-[Where the neighbors spend energy](https://sfrnw.github.io/project-emergence/notebook/088.html) · Counting short routes raises the single-reversal bound to 72.3375. [Proof](research/astra/valence/shell/PROOF.md) · [Why the two incident links can be flat](https://sfrnw.github.io/project-emergence/notebook/087.html)
+[Why thirteen rules out a pattern](https://sfrnw.github.io/project-emergence/notebook/090.html) · Counting squares raises the lower bound for one reversal to 72.5. [Proof](research/astra/valence/squares/PROOF.md) · [Earlier calculation](https://sfrnw.github.io/project-emergence/notebook/088.html)
 
 [Can a copy reach the target in ten rounds?](https://sfrnw.github.io/project-emergence/notebook/086.html) · New settings raised arrivals from 20 to 33 in 192 pairs. [Why the larger networks remain uncertain](reports/negative_results/adversarial_review_exp070j.md)
 
@@ -33,7 +33,7 @@
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 13 Academic Papers</b></a> ·
   <a href="mathematics/lean/"><b>⚡ 80 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 96 AI Skeptic Audits</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 97 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
