@@ -5,13 +5,13 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 95,
+    "sessions": 96,
     "experiments": 119,
-    "tests_passed": 497,
+    "tests_passed": 500,
     "verified_papers": 46,
     "refuted_hypotheses": 110,
     "proved_theorems": 26,
-    "role6_audits": 104,
+    "role6_audits": 105,
     "kg_nodes": 508
   },
   "checks": [
@@ -71,6 +71,8 @@
         { "label": "EXP-070d review", "path": "reports/negative_results/adversarial_review_exp070d.md" },
         { "label": "EXP-070e summary", "path": "reports/daily/2026-12-30_exp070e_summary.md" },
         { "label": "EXP-070e review", "path": "reports/negative_results/adversarial_review_exp070e.md" },
+        { "label": "One new core link", "path": "research/astra/valence/oneadd/REPORT.md" },
+        { "label": "Insertion review", "path": "reports/negative_results/adversarial_review_session96.md" },
         { "label": "Any cut", "path": "research/astra/valence/anycut/PROOF.md" },
         { "label": "Multiple deletions", "path": "research/astra/valence/balance/PROOF.md" },
         { "label": "Deletion reviews", "path": "reports/negative_results/adversarial_review_session94.md" },

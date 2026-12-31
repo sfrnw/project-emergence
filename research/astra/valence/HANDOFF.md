@@ -96,9 +96,13 @@ The [search](mobile/REPORT.md), protocol 9934745, found no reversal below 13559/
 
 [All cuts](anycut/REPORT.md), protocol d59c86a, and [the degree balance](balance/REPORT.md), protocol f67a4aa. The peak 2687/36 is exact if only site 0 may flip and no new core links are present at reversal. Eight symmetric choices attain the minimum. Both reviews passed. No stage credit.
 
+## 31 December · One new core link
+
+[Notebook 96](oneadd/REPORT.md), protocol 87dd566. At most one insertion leaves the optimum at 2687/36 for all 56 side-eight starts. The extra class had 293,864 states, minimum 3631/48, and no improvement. The cheapest eight require cuts meeting at a negative vertex. The review and a third raw sweep confirmed every price. No stage credit. The study was prepared under number 95, which EXP-076 took first.
+
 ## Next bounded cycle
 
-A cheaper reversal needs an inserted core edge. With one insertion, at most two deletions are possible below 76. The [side-eight census](paired/REPORT.md) already included no deletions and one deletion with one insertion. Test two deletions with one insertion, separating a static improvement from a legal path. Use the fact that net loss one forces every negative vertex to end at degree four. EXP-074 and the waiting-time series belong to the separate cooling track.
+A cheaper reversal on side eight needs at least two inserted core links. Avoid a blind expansion to two insertions until a more selective bound or construction is available. EXP-074, EXP-075 and the acceleration work belong to the separate cooling track.
 
 Separate idea from the user-supplied wave video, for later consideration only. Test whether a specified microscopic pairing law actually induces the signed four-port scattering response. Compare the mean perturbation to disjoint-pair and Grover scattering controls before testing any two-source pattern. The clip alone does not specify a reproducible microscopic scheduler. No new experiment was run for this idea.
 
