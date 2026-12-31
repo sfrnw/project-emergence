@@ -21,6 +21,18 @@ example (s : State (Int × Int)) : FinitePattern s ↔
     (∃ L : List (Int × Int), ∀ v, s.prev v = true → v ∈ L) ∧
     (∃ L : List (Int × Int), ∀ v, s.now v = true → v ∈ L) := Iff.rfl
 
+example (s : State (Int × Int)) : Nonempty s ↔ ∃ v, s.prev v = true ∨ s.now v = true := Iff.rfl
+example (h : Int × Int → Int) (q : Int × Int → Bool) (a : Int) : Top h q a ↔
+    (∀ v, q v = true → h v ≤ a) ∧ ∃ v, q v = true ∧ h v = a := Iff.rfl
+example (x₀ x₁ y₀ y₁ : Int) (s : State (Int × Int)) : InBox x₀ x₁ y₀ y₁ s ↔
+    ∀ x y : Int, s.prev (x, y) = true ∨ s.now (x, y) = true →
+      x₀ ≤ x ∧ x ≤ x₁ ∧ y₀ ≤ y ∧ y ≤ y₁ := Iff.rfl
+example {V : Type} (R : (V → Bool) → V → Bool) (s : State V) (t : Nat) :
+    run R s 0 = s ∧ run R s (t + 1) = step R (run R s t) := ⟨rfl, rfl⟩
+example (d : Nat) (u v : Fin d → Int) : u ∈ (cube d).nbr v ↔
+    ∃ i c, (c = 1 ∨ c = -1) ∧ u = fun j => if j = i then v j + c else v j := mem_cubeNbr u v
+example (x : Int) : line.nbr x = [x + 1, x - 1] := rfl
+
 example : ∀ (F : Bool → Nat → Bool), F false 0 = false →
     ∀ s : State (Int × Int), FinitePattern s → Nonempty s →
     ∀ T : Nat, 0 < T → ∀ a b : Int,
@@ -49,10 +61,73 @@ example : ∀ (F : Bool → Nat → Bool), F false 0 = false → F false 1 = tru
       Top (fun v => v.2) q (n + k) ∧ Top (fun v => -v.2) q (o + k) :=
   @grid_growth
 
+example : ∀ (F : Bool → Nat → Bool), F false 0 = false → F false 1 = false →
+    ∀ (s : State (Int × Int)) (x₀ x₁ y₀ y₁ : Int), InBox x₀ x₁ y₀ y₁ s →
+    ∀ t : Nat, InBox x₀ x₁ y₀ y₁ (run (counting grid F) s t) :=
+  @grid_confined
+
+example : ∀ (F : Bool → Nat → Bool), F false 0 = false → F false 1 = false →
+    ∀ (s : State (Int × Int)) (x₀ y₀ : Int) (m k : Nat), InBox x₀ (x₀ + m - 1) y₀ (y₀ + k - 1) s →
+    ∃ T, 0 < T ∧ T ≤ 4 ^ (m * k) ∧ run (counting grid F) s T = s :=
+  @grid_periodic
+
+example : ∀ (t : Nat) (x : Int),
+    let s : State Int := ⟨fun x => decide (x = 0), fun x => decide (x = 1)⟩
+    parity false 0 = false ∧ (run (counting line parity) s t).prev x = decide (x = t) ∧
+    (run (counting line parity) s t).now x = decide (x = t + 1) :=
+  @line_has_traveler
+
 end Travelers
 
 section Dominoes
 open Emergence.SecondOrderTravelers Emergence.DominoRuns
+
+example (live : Bool) (c : Nat) : table23567 live c =
+    (!live && (c == 2 || c == 3 || c == 5 || c == 6 || c == 7)) := rfl
+example {V : Type} (N : V → List V) (F : Bool → Nat → Bool) (q : V → Bool) (v : V) :
+    countingOver N F q v = F (q v) ((N v).countP q) := rfl
+example {V : Type} [DecidableEq V] (a b v : V) : pair a b v = decide (v = a ∨ v = b) := rfl
+example {V : Type} [DecidableEq V] (G : Graph V) (u v : V) : u ∈ closeList G v ↔
+    u ≠ v ∧ (u ∈ G.nbr v ∨ 2 ≤ (G.nbr u).countP (fun w => decide (w ∈ G.nbr v))) :=
+  mem_closeList G u v
+example (u v : Int × Int) : u ∈ closeList grid v ↔ u ∈ moore v := close_on_grid u v
+example (F : Bool → Nat → Bool) : DominoTable F ↔ F false 0 = false ∧
+    F false 1 = false ∧ F false 2 = true ∧ F true 0 = false ∧ F true 1 = false :=
+  ⟨fun h => ⟨h.1, h.2, h.3, h.4, h.5⟩, fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩⟩
+example {V : Type} (G : Graph V) (a b c d : V) : Square G a b c d ↔ b ∈ G.nbr a ∧ c ∈ G.nbr a ∧
+    d ∈ G.nbr b ∧ d ∈ G.nbr c ∧ c ≠ b ∧ d ≠ a :=
+  ⟨fun h => ⟨h.1, h.2, h.3, h.4, h.5, h.6⟩,
+   fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2⟩⟩
+example {V : Type} [DecidableEq V] (G : Graph V) (am bm a b ap bp : V) :
+    GridLike G am bm a b ap bp ↔ Square G a b am bm ∧ Square G a b ap bp ∧ am ≠ ap ∧ bm ≠ bp ∧
+      (∀ c d, Square G a b c d → (c = am ∧ d = bm) ∨ (c = ap ∧ d = bp)) ∧
+      (∀ v, ¬ (v ∈ G.nbr a ∧ v ∈ G.nbr b)) ∧
+      (∀ v, v ∉ G.nbr a → v ∉ G.nbr b → ¬ (2 ≤ shared G a v ∧ 2 ≤ shared G b v)) :=
+  ⟨fun h => ⟨h.1, h.2, h.3, h.4, h.5, h.6, h.7⟩, fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1,
+    h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2⟩⟩
+example {V : Type} (G : Graph V) : Bipartite G ↔
+    ∃ color : V → Bool, ∀ u v, u ∈ G.nbr v → color u ≠ color v := Iff.rfl
+example {V : Type} (G : Graph V) : RingTest G ↔
+    (∀ u v w p q, v ∈ G.nbr u → w ∈ G.nbr u → v ≠ w → p ≠ u → q ≠ u →
+      p ∈ G.nbr v → p ∈ G.nbr w → q ∈ G.nbr v → q ∈ G.nbr w → p = q) ∧
+    (∀ u v, v ∈ G.nbr u → ∃ w w', w ≠ w' ∧ ∀ z, (z = w ∨ z = w') ↔
+      (z ∈ G.nbr u ∧ z ≠ v ∧ ∃ p, p ≠ u ∧ p ∈ G.nbr v ∧ p ∈ G.nbr z)) := Iff.rfl
+
+example : ∀ {V : Type} [DecidableEq V] (N : V → List V), (∀ v, (N v).Nodup) → (∀ v, v ∉ N v) →
+    ∀ F : Bool → Nat → Bool, DominoTable F → ∀ am bm a b ap bp : V, a ≠ b →
+    (step (countingOver N F) ⟨pair am bm, pair a b⟩ = ⟨pair a b, pair ap bp⟩ ↔
+      ∀ v, (a ∈ N v ∧ b ∈ N v) ↔ ¬ ((v = am ∨ v = bm) ↔ (v = ap ∨ v = bp))) :=
+  @pair_step_iff
+
+example : ∀ {V : Type} [DecidableEq V] (G : Graph V), Bipartite G →
+    (∀ a b, b ∈ G.nbr a → ∃ c d c' d', Square G a b c d ∧ Square G a b c' d' ∧ c ≠ c' ∧ d ≠ d' ∧
+      ∀ x y, Square G a b x y → (x = c ∧ y = d) ∨ (x = c' ∧ y = d')) →
+    ∀ F : Bool → Nat → Bool, DominoTable F → ∀ a₀ b₀ a₁ b₁ : V, Square G a₁ b₁ a₀ b₀ →
+    ∃ a b : Nat → V, a 0 = a₀ ∧ b 0 = b₀ ∧ a 1 = a₁ ∧ b 1 = b₁ ∧
+      (∀ t, GridLike G (a t) (b t) (a (t + 1)) (b (t + 1)) (a (t + 2)) (b (t + 2))) ∧
+      ∀ t, run (countingOver (closeList G) F) ⟨pair a₀ b₀, pair a₁ b₁⟩ t =
+        ⟨pair (a t) (b t), pair (a (t + 1)) (b (t + 1))⟩ :=
+  @every_domino_runs_forever
 
 example : ∀ (F : Bool → Nat → Bool), DominoTable F → ∀ x y dx dy fx fy : Int,
     ((dx = 1 ∨ dx = -1) ∧ dy = 0 ∧ fx = 0 ∧ (fy = 1 ∨ fy = -1)) ∨
@@ -101,17 +176,85 @@ example : ∀ {S : Type} (Φ : S → S → S), (∀ q p, Φ q (Φ q p) = p) →
     ∀ m : Int, (∀ t, x (2 * m - t) = x t) ↔ Φ (x m) (x (m - 1)) = x (m - 1) :=
   @mirror_at_tick_iff
 
+example : ∀ {S : Type} (Φ : S → S → S), (∀ q p, Φ q (Φ q p) = p) →
+    ∀ x : Int → S, (∀ t, x (t + 1) = Φ (x t) (x (t - 1))) →
+    ∀ m : Int, (∀ t, x (2 * m + 1 - t) = x t) ↔ x (m + 1) = x m :=
+  @mirror_between_ticks_iff
+
+example : ∀ {V : Type} (R : (V → Bool) → V → Bool) (x : Int → V → Bool),
+    (∀ t, x (t + 1) = fun v => xor (R (x t) v) (x (t - 1) v)) →
+    ∀ m : Int, (∀ t, x (2 * m - t) = x t) ↔ ∀ v, R (x m) v = false :=
+  @xor_mirror_at_tick_iff
+
+example : ∀ {S : Type} (x : Int → S) (n n' : Int), (∀ t, x (n - t) = x t) →
+    ((∀ t, x (n' - t) = x t) ↔ ∀ t, x (t + (n' - n)) = x t) :=
+  @second_mirror_iff_period
+
+example : ∀ (F : Bool → Nat → Bool), F false 0 = false → F false 1 = true →
+    ∀ q : Int × Int → Bool, FiniteSupport q →
+    ((∀ v, counting grid F q v = false) ↔ ∀ v, q v = false) :=
+  @grid_silent_iff_empty
+
+example : ∀ (F : Bool → Nat → Bool), F false 0 = false → F false 1 = true →
+    ∀ x : Int → Int × Int → Bool, (∀ t, x (t + 1) = fun v => xor (counting grid F (x t) v) (x (t - 1) v)) →
+    FiniteSupport (x 0) ∧ FiniteSupport (x 1) → (∃ v, x 0 v = true ∨ x 1 v = true) →
+    ∀ n n' : Int, (∀ t, x (n - t) = x t) → (∀ t, x (n' - t) = x t) → n = n' :=
+  @grid_mirror_unique
+
 end Reversal
 
 section Shapes
 open Emergence.ShapeCounting
 
+example {n : Nat} (g : Relabeling n) (G : LabelledGraph n) (i j : Fin n) :
+    (relabel g G).adj i j = G.adj (g.inv i) (g.inv j) := rfl
+example {n : Nat} (G H : LabelledGraph n) : SameShape (relabelings n) G H ↔
+    ∃ g : Relabeling n, ∀ i j, G.adj i j = H.adj (g.to i) (g.to j) := sameShape_iff_isomorphic G H
+example {n : Nat} (g : Relabeling n) : g ∈ (relabelings n).elems := mem_allRelabelings g
+example (n : Nat) : (relabelings n).elems.Nodup ∧ (relabelings n).elems.length = factorial n :=
+  ⟨allRelabelings_nodup n, relabelings_count n⟩
+open Classical in
+example {n : Nat} (G : LabelledGraph n) : autCount (relabelings n) G =
+    (relabelings n).elems.countP (fun g => decide (relabel g G = G)) := rfl
+open Classical in
+example {n : Nat} (A : List (LabelledGraph n)) (μ : LabelledGraph n → Rat) (G : LabelledGraph n) :
+    shapeWeight (relabelings n) A μ G =
+      ((A.filter fun H => decide (SameShape (relabelings n) G H)).map μ).sum := rfl
+example {X : Type} (Ω : List X) (p : X → X → Rat) (μ : X → Rat) : Stationary Ω p μ ↔
+    ∀ y, y ∈ Ω → (Ω.map fun x => μ x * p x y).sum = μ y := Iff.rfl
+example {X : Type} (Ω : List X) (w : X → Rat) (p : X → X → Rat) : ReversibleChain Ω w p ↔
+    (∀ x, x ∈ Ω → 0 < w x) ∧ (∀ x y, x ∈ Ω → y ∈ Ω → 0 ≤ p x y) ∧
+    (∀ x, x ∈ Ω → (Ω.map (p x)).sum = 1) ∧
+    (∀ x y, x ∈ Ω → y ∈ Ω → w x * p x y = w y * p y x) ∧
+    (∀ x y, x ∈ Ω → y ∈ Ω → Reaches Ω p x y) :=
+  ⟨fun h => ⟨h.1, h.2, h.3, h.4, h.5⟩, fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩⟩
+example {X : Type} (Ω : List X) (w : X → Rat) (h : ∀ x, x ∈ Ω → 0 < w x) :
+    ReversibleChain Ω w (fun _ y => w y * (total Ω w)⁻¹) := heat_bath_chain Ω w h
+
 example : ∀ (n : Nat) (Ω A : List (LabelledGraph n)), A.Nodup → (∀ G, G ∈ A → G ∈ Ω) →
     (∀ g G, G ∈ A → relabel g G ∈ A) →
-    ∀ (E : LabelledGraph n → Int) (b : Int → Rat) (p : LabelledGraph n → LabelledGraph n → Rat),
+    ∀ {Energy : Type} (E : LabelledGraph n → Energy) (b : Energy → Rat)
+      (p : LabelledGraph n → LabelledGraph n → Rat),
+    ReversibleChain Ω (fun G => b (E G)) p →
+    ∀ μ : LabelledGraph n → Rat, Stationary Ω p μ → (Ω.map μ).sum = 1 →
+    ∀ e : Energy, (∀ G, G ∈ A → E G = e) → ∀ G : LabelledGraph n, G ∈ A →
+    0 < total A μ ∧ shapeWeight (relabelings n) A μ G / total A μ =
+      (factorial n : Rat) / ((A.length : Rat) * (autCount (relabelings n) G : Rat)) :=
+  @tied_graphs_conditional_probability
+
+example : ∀ {P X : Type} (Γ : FiniteAction P X) (Ω : List X), Ω.Nodup →
+    (∀ g x, x ∈ Ω → Γ.act g x ∈ Ω) → ∀ w : X → Rat, (∀ g x, w (Γ.act g x) = w x) →
+    ∀ p : X → X → Rat, ReversibleChain Ω w p → ∀ μ : X → Rat, Stationary Ω p μ →
+    ∃ c, ∀ x, x ∈ Ω →
+      shapeWeight Γ Ω μ x * (autCount Γ x : Rat) = c * (Γ.elems.length : Rat) * w x :=
+  @equilibrium_shape_weight
+
+example : ∀ (n : Nat) (Ω A : List (LabelledGraph n)), A.Nodup → (∀ G, G ∈ A → G ∈ Ω) →
+    (∀ g G, G ∈ A → relabel g G ∈ A) →
+    ∀ {Energy : Type} (E : LabelledGraph n → Energy) (b : Energy → Rat) (p : LabelledGraph n → LabelledGraph n → Rat),
     ReversibleChain Ω (fun G => b (E G)) p →
     ∀ μ : LabelledGraph n → Rat, Stationary Ω p μ →
-    ∀ e : Int, (∀ G, G ∈ A → E G = e) → ∀ G : LabelledGraph n, G ∈ A →
+    ∀ e : Energy, (∀ G, G ∈ A → E G = e) → ∀ G : LabelledGraph n, G ∈ A →
     shapeWeight (relabelings n) A μ G * ((A.length : Rat) * (autCount (relabelings n) G : Rat)) =
       (factorial n : Rat) * total A μ :=
   @tied_graphs_weigh_inverse_symmetry
@@ -160,4 +303,5 @@ end Shapes
 #print axioms Emergence.ShapeCounting.relabelings_count
 #print axioms Emergence.ShapeCounting.sameShape_iff_isomorphic
 #print axioms Emergence.ShapeCounting.tied_graphs_weigh_inverse_symmetry
+#print axioms Emergence.ShapeCounting.tied_graphs_conditional_probability
 #print axioms Emergence.ShapeCounting.tied_graphs_ratio
