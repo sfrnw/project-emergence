@@ -2,6 +2,8 @@
 
 **Aleksandr Safronov** · *in collaboration with AI* · [Read the notebook in order](https://sfrnw.github.io/project-emergence/notebook/)
 
+[Hold still and wait](https://sfrnw.github.io/project-emergence/notebook/093.html) · At one temperature 23 of 36 networks of 100 dots closed into perfect sheets, and one of 24 with 144 dots. [What the wait does not show](reports/negative_results/adversarial_review_exp075.md)
+
 [Eight places to open a link](https://sfrnw.github.io/project-emergence/notebook/094.html) · With deletions alone outside dot 0, the minimum peak stays at 2687/36 on every even square grid from side six. [Proof](research/astra/valence/balance/PROOF.md) · [See how the 56 starts connect](https://sfrnw.github.io/project-emergence/notebook/092.html)
 
 [Does patience close the sheet?](https://sfrnw.github.io/project-emergence/notebook/089.html) · With eight times more steps 17 of 24 networks of 64 dots became perfect sheets. At 100 dots none did. [Which steps matter](reports/negative_results/adversarial_review_exp074.md)
@@ -35,7 +37,7 @@
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 13 Academic Papers</b></a> ·
   <a href="mathematics/lean/"><b>⚡ 80 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 102 AI Skeptic Audits</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 103 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
@@ -135,7 +137,7 @@ Follow the project in eight self-contained plates: distance from bits (Plate 1),
 | Stage | Checks | What We Found (Plain English) | Key Proof / Audit |
 |---|:---:|---|---|
 | **METRIC**<br><sub>Distance from bits</sub> | **3/4** | Proved distance lemma for fair bits; multi-lag null fix cut noisy false alarms from 30/30 to 0/30. | [Fair-bit lemma](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md) · [EXP-001f report](reports/daily/2026-12-24_session19_technical.md) |
-| **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | With eight times more cooling steps 17 of 24 networks of 64 dots closed into perfect flat sheets, against 1 of 24 before. At 100 dots none of 36 closed. | [Cooling time](reports/daily/2026-12-31_exp074_summary.md) · [Review of cooling time](reports/negative_results/adversarial_review_exp074.md) |
+| **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | Held at one temperature, 23 of 36 networks of 100 dots closed into perfect flat sheets. With signs fixed for good 15 of 36 did. At 144 dots 1 of 24 closed. | [Waiting for the sheet](reports/daily/2026-12-31_exp075_summary.md) · [Review of waiting](reports/negative_results/adversarial_review_exp075.md) |
 | **LOCALITY**<br><sub>Self-wiring space</sub> | **3/4** | EXP-066b (3/3 PASS, 22/22 checks, Role 6 promoted 2/4 -> 3/4) self-wired 2D sheets from dense all-to-all weights: continuous Phase 1 beat bip-shuf 8W/0L MILP (p=0.0039) & local Phase 2 retained 56.8%/52.8% edges (16/16 W0 memory) with 48/48 opt=True MILP wins (8W/0L bip, 7W/0L gen). | [EXP-066b (LOCALITY 3/4)](reports/daily/2026-12-29_exp066b_technical.md) · [Role 6 promotion audit](reports/negative_results/adversarial_review_exp066b.md) |
 | **TIME**<br><sub>Arrow of time</sub> | **3/4** | The gas rewound exactly on 40 eligible graphs. After one error the mean return was 50 to 53 percent. The inverse law also mixed from the special start. | [Time on grown surfaces](reports/daily/2026-12-30_exp071_summary.md) · [Replay and limits](reports/negative_results/adversarial_review_exp071.md) |
 | **OBJECTS**<br><sub>Lasting particles</sub> | **2/4** | Two independent detectors agreed on all 900 collision tests: Critters kept a glider pair in 5/9 classes, Conway's Life in 0/71. | [EXP-007l report](reports/daily/2026-12-24_session23_technical.md) · [Role 6 replay](reports/negative_results/adversarial_review_session23.md) |

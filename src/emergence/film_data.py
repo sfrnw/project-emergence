@@ -186,7 +186,7 @@ def bits(cells, side):
 
 def networks():
     return [*NETS, "closing-torus", "exp019-sphere-vs-sheet", "exp022-3d-causal-wave", "exp047-single-rule-causal-wave",
-            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
+            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
 
 
 def film(stem, raw=False):
@@ -287,6 +287,11 @@ def record(stem):
             items = [dict(m=[f["u"], f["v"]], s=f"pair {f['dist']} step{'s' if f['dist'] != 1 else ''} apart") for f in g["sol_frames"]]
             panels.append(still_panel(title, g["positions"], g["edges"], items))
         return dict(panels=panels, labels=[f"step {f['t']}" for f in g["sol_frames"]], source="results/EXP-058/wave_movie_data.json")
+    if stem == "exp075-waiting":
+        run = json.loads((ROOT/"reports/verification/growth_075.json").read_text(encoding="utf-8"))
+        words = dict(start="start", hot="after the hot stage")
+        return dict(panels=[network_panel([dict(f, pts=np.eye(run["n"], 3)) for f in run["frames"]], "144 dots", True)],
+                    labels=[words.get(f["stage"]) or f"{f['step']/1e6:.0f} million steps" for f in run["frames"]], source="reports/verification/growth_075.json")
     if stem == "exp074-patience":
         runs = json.loads((ROOT/"reports/verification/growth_074.json").read_text(encoding="utf-8"))
         titles = dict(short="Usual cooling", long="Eight times longer")

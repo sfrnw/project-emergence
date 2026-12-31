@@ -48,7 +48,8 @@
         });
         range.value = at;
         play.textContent = on ? "Pause" : "Play";
-        out.textContent = unit ? unit + " " + (ends[0] + (ends[1] - ends[0])*at/last).toFixed(2) : k ? "round " + (first ? first + k - 1 : k) : "before the first round";
+        const now = unit && ends[0] + (ends[1] - ends[0])*at/last;
+        out.textContent = unit ? ends[1] > 10 ? now.toFixed(0) + " " + unit : unit + " " + now.toFixed(2) : k ? "round " + (first ? first + k - 1 : k) : "before the first round";
       }
       play.onclick = () => { if (!on && at >= last) at = 0; on = !on; paint(); };
       range.oninput = () => { on = false; at = Number(range.value); paint(); };

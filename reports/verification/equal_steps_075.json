@@ -1,0 +1,220 @@
+{
+ "note": "Exploratory runs by the independent reviewer after the outcome. The wave runs can be repeated with equal_steps_075.py.",
+ "steps": 50400000,
+ "closed_within_steps": {
+  "constant_moving": 9,
+  "constant_fixed": 5,
+  "waves": 1
+ },
+ "wave_first_closure": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  {
+   "step": 14228000,
+   "stage": "w2_g5",
+   "temperature": 0.26
+  },
+  null,
+  null,
+  null
+ ],
+ "sheets_of_100_held_30_million_more_steps": {
+  "runs": 38,
+  "open_at_end": [
+   [
+    "fixed",
+    9
+   ]
+  ],
+  "left_flatness": [
+   {
+    "run": [
+     "fixed",
+     9
+    ],
+    "after_million_steps": 27.25,
+    "bent_share_at_end": 0.17
+   },
+   {
+    "run": [
+     "fixed",
+     22
+    ],
+    "after_million_steps": 17.85,
+    "bent_share_at_end": 0.0
+   }
+  ]
+ },
+ "sheet_of_144_held_30_million_more_steps": {
+  "runs": 6,
+  "left_flatness": 0
+ },
+ "replayed_with_tests_every_400_steps": [
+  {
+   "run": [
+    "moving",
+    14
+   ],
+   "recorded": 24200000,
+   "first_seen": 24197600
+  },
+  {
+   "run": [
+    "moving",
+    26
+   ],
+   "recorded": 28250000,
+   "first_seen": 28236000
+  },
+  {
+   "run": [
+    "moving",
+    1
+   ],
+   "recorded": 28100000,
+   "first_seen": 28062000
+  },
+  {
+   "run": [
+    "moving",
+    35
+   ],
+   "recorded": 35950000,
+   "first_seen": 35942000
+  },
+  {
+   "run": [
+    "fixed",
+    31
+   ],
+   "recorded": 41600000,
+   "first_seen": 41590400
+  },
+  {
+   "run": [
+    "fixed",
+    27
+   ],
+   "recorded": 43850000,
+   "first_seen": 43845600
+  },
+  {
+   "run": [
+    "moving",
+    33
+   ],
+   "recorded": 18900000,
+   "first_seen": 18892400
+  },
+  {
+   "run": [
+    "fixed",
+    1
+   ],
+   "recorded": 8600000,
+   "first_seen": 8569600
+  },
+  {
+   "run": [
+    "moving",
+    2
+   ],
+   "recorded": 20700000,
+   "first_seen": 20673200
+  },
+  {
+   "run": [
+    "fixed",
+    22
+   ],
+   "recorded": 26600000,
+   "first_seen": 26554000
+  },
+  {
+   "run": [
+    "moving",
+    23
+   ],
+   "recorded": 15350000,
+   "first_seen": 15328400
+  },
+  {
+   "run": [
+    "fixed",
+    34
+   ],
+   "recorded": 69100000,
+   "first_seen": 69060000
+  },
+  {
+   "run": [
+    "fixed",
+    29
+   ],
+   "recorded": 81200000,
+   "first_seen": 81155600
+  },
+  {
+   "run": [
+    "fixed",
+    28
+   ],
+   "recorded": null,
+   "first_seen": null
+  },
+  {
+   "run": [
+    "moving",
+    0
+   ],
+   "recorded": 95850000,
+   "first_seen": 95800800
+  },
+  {
+   "run": [
+    "moving",
+    10
+   ],
+   "recorded": null,
+   "first_seen": null
+  },
+  {
+   "run": [
+    "fixed",
+    30
+   ],
+   "recorded": null,
+   "first_seen": null
+  }
+ ]
+}

@@ -248,6 +248,31 @@ def one_law(gh):
     return spins + law
 
 
+def waiting(gh):
+    """The recorded growth of a closed sheet of 144 dots and the share closed by every moment."""
+    report = json.loads((ROOT/"results/EXP-075/summary.json").read_text(encoding="utf-8"))
+    movie = figure("How 144 dots became a perfect sheet", '<div class="film" data-film="exp075-waiting" data-src="data/exp075-waiting.js"></div>',
+                   "One recorded run, the only one of 24 that closed. The network was held at one temperature after a short hot start. "
+                   "Positions help display the links.", gh+"reports/verification/growth_075.json", "Recorded run")
+    plots = []
+    for title, arms in (("100 dots", (("moving", "fix", "Signs may change", 215), ("fixed", "alt", "Signs fixed", 345))), ("144 dots", (("large", "fix", "Signs may change", 215),))):
+        svg = [f'<text x="40" y="16">{title}</text>']
+        svg += [f'<path class="rule" d="M40 {150-120*v:g}h384"/><text x="33" y="{154-120*v:g}" text-anchor="end">{100*v:.0f}%</text>' for v in (0, .5, 1)]
+        svg += [f'<text x="{40+384*t/200:g}" y="172" text-anchor="middle">{t}</text>' for t in (0, 50, 100, 150, 200)]
+        for arm, css, label, at in arms:
+            runs, y, points = report["runs"][arm], 0, [(0., 0.)]
+            for t in sorted(r["closed"]/1e6 for r in runs if r["closed"]):
+                points += [(t, y), (t, y+1/len(runs))]
+                y += 1/len(runs)
+            points.append((report["limits"][arm]/1e6, y))
+            svg.append(f'<g class="{css}"><text x="{at}" y="16">{label}</text><polyline points="' + " ".join(f"{40+384*a/200:.2f},{150-120*b:.3f}" for a, b in points) + '"/></g>')
+        plots.append(f'<svg class="lines" data-reveal="40 424 100" data-values="0 200" data-unit="million steps" viewBox="0 0 448 182" role="img" '
+                     f'aria-label="{title}. Share of networks that had closed by each moment.">{"".join(svg)}</svg>')
+    return movie + figure("How many had closed by then?", "".join(plots),
+                          "Each step up is one network closing into a perfect sheet. The runs of 100 dots stopped at 120 million steps and those of 144 at 200 million.",
+                          gh+"results/EXP-075/summary.json", "Every run")
+
+
 def patience(gh):
     """A matched pair of recorded runs and the share of closed sheets in every arm."""
     report = json.loads((ROOT/"results/EXP-074/summary.json").read_text(encoding="utf-8"))
@@ -563,6 +588,8 @@ def illustration(note, gh, charts, movies):
         return curvature_map(gh)
     if note["ref"] == "EXP-070j":
         return spacing_visits(data + "summary.json")
+    if n == 93:
+        return waiting(gh)
     if n == 89:
         return patience(gh)
     if n == 85:
