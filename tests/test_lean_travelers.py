@@ -63,9 +63,9 @@ def test_growth_or_confinement_over_all_tables() -> None:
     for bits in product((False, True), repeat=9):
         react = {(False, 0): False} | dict(zip(keys, bits))
         cells = list(product(range(2), repeat=2))
-        start = [frozenset(v for v in cells if rng.random() < .5) for _ in range(2)]
-        if not (start[0] | start[1]):
-            continue
+        start = [frozenset(), frozenset()]
+        while not start[0] | start[1]:
+            start = [frozenset(v for v in cells if rng.random() < .5) for _ in range(2)]
         state, seen, sides = start, 0, []
         for t in range(1, 257 if not react[False, 1] else 17):
             state = tick(*state, react, LINKED)
@@ -148,7 +148,38 @@ def share_running(A, ticks=30):
     return kept/count, count
 
 
-def test_dominoes_need_every_hypothesis() -> None:
+def broken(A, a, b, c, d):
+    """How many dots are close to both a and b, and whether a pair follows {c, d}, {a, b}."""
+    before, now = np.zeros(len(A), bool), np.zeros(len(A), bool)
+    before[[c, d]] = now[[a, b]] = True
+    first = graph_rule(A)(before, now)[1]
+    return int(graph_rule(A)(np.zeros(len(A), bool), now)[1].sum()), first.sum() != 2
+
+
+def conditions(A, a, b):
+    """Squares at the link a-b, common neighbors, and far dots with two neighbors shared with each end."""
+    shared = A @ A
+    squares = [(c, d) for c in np.flatnonzero(A[a]) for d in np.flatnonzero(A[b] & A[c]) if c != b and d != a]
+    far = [v for v in range(len(A)) if not A[v, a] and not A[v, b] and v not in (a, b) and min(shared[v, a], shared[v, b]) >= 2]
+    return squares, int(shared[a, b]), far
+
+
+def test_no_triangle_and_no_far_dot_are_both_needed() -> None:
+    # A large torus stands in for the plane. The extra dot touches one link only.
+    plane = sheet(12, 12)
+    (c, d), (e, f) = conditions(plane, 0, 12)[0]
+    assert conditions(plane, 0, 12)[1:] == (0, []) and broken(plane, 0, 12, c, d) == (4, False)
+    extra = np.zeros((145, 145), int)
+    extra[:144, :144] = plane
+    extra[144, [0, 12]] = extra[[0, 12], 144] = 1
+    assert conditions(extra, 0, 12) == ([(c, d), (e, f)], 1, []) and broken(extra, 0, 12, c, d) == (5, True)
+    twisted = sheet(11, 3, 2)
+    squares, common, far = conditions(twisted, 0, 11)
+    assert len(squares) == 2 and len(set(sum(squares, ()))) == 4 and common == 0 and len(far) > 0
+    assert broken(twisted, 0, 11, *squares[0]) == (4+len(far), True)
+
+
+def test_dominoes_on_small_sheets() -> None:
     good = sheet(6, 6)
     assert ring_test(good) and bipartite(good) and share_running(good) == (1.0, 144)
     # Odd sheets can work as well. Bipartite is sufficient and not necessary.

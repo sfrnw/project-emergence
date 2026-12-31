@@ -22,7 +22,7 @@ A state **returns** after T ≥ 1 ticks with shift (a, b) if both of its configu
 
 *Let F(0, 1) = 1. No nonempty finite state ever returns, not even in place. From some tick on, each of the four sides of the live cells moves outward by exactly one row or column per tick.*
 
-So the single entry F(0, 1) decides. Either every finite pattern repeats in place or none does. The other eight entries do not matter.
+So the single entry F(0, 1) decides. Either every finite pattern repeats in place, or no nonempty one does. The other eight entries do not matter.
 
 ## Proof
 
@@ -48,7 +48,7 @@ We say that the side h **rises** in such a state. By Lemma C a rising side rises
 
 *Theorem 2 for c = 1.* It remains to show that each side starts to rise at some tick. Suppose the side x never does. By Lemma D all live cells of tick t have x ≤ B − t with a fixed B. By Lemma A they also satisfy −x ± y ≤ m + t. Adding the two gives ±y ≤ m + B for all ticks, so y stays bounded. But the side y either starts to rise and passes every bound, or it falls by one row per tick and passes every bound in the other direction. This is a contradiction. The other three sides follow by symmetry. QED.
 
-**Gap in the first version.** The argument in the experiment report compares the top rows of consecutive ticks. It is correct. It leaves open what happens to patterns without a shift and it does not show that the sides cannot fall forever in a pattern that never repeats. Lemma D and the last paragraph of the proof settle both.
+**What this adds to the first version.** The argument in the experiment report compares the top rows of consecutive ticks. It is correct, and for F(0, 1) = 1 it already excludes returns in place. Two questions stayed open there. Does every pattern repeat when F(0, 1) = 0? The counting argument for c = 0 in Theorem 2 answers yes. Must a pattern grow when F(0, 1) = 1? The last paragraph of the proof answers yes, since no side can fall forever.
 
 ## Theorem 3 (other dimensions)
 
@@ -64,7 +64,7 @@ We say that the side h **rises** in such a state. By Lemma C a rising side rises
 
 ## Checks
 
-[Tests](../../tests/test_lean_travelers.py) run all 512 tables on random starts with a separate program. The [Lean statements](../lean/CheckTravelers.lean) are compared with expected types.
+[Tests](../../tests/test_lean_travelers.py) run all 512 tables from random nonempty starts in a square of four cells with a separate program. The [Lean statements](../lean/CheckTravelers.lean) are compared with expected types.
 
 ## Prior art
 

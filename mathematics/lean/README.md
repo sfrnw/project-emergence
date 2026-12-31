@@ -30,10 +30,10 @@ These modules are built with the library. They are not part of the count above a
 
 | Module | Linked prose proof | Statements |
 |---|---|---|
-| [SecondOrderTravelers.lean](EmergenceProofs/SecondOrderTravelers.lean) | [No travelers under neighbor counts](../proofs/no_travelers_under_neighbor_counts.md) | No nonempty finite pattern of a second-order rule that counts linked neighbors, with `F(0,0) = 0`, returns with a nonzero shift on the grid in two or more dimensions. On the square grid every finite pattern repeats in place if `F(0,1) = 0`, and none does if `F(0,1) = 1`. A traveler exists on the line. |
+| [SecondOrderTravelers.lean](EmergenceProofs/SecondOrderTravelers.lean) | [No travelers under neighbor counts](../proofs/no_travelers_under_neighbor_counts.md) | No nonempty finite pattern of a second-order rule that counts linked neighbors, with `F(0,0) = 0`, returns with a nonzero shift on the grid in two or more dimensions. On the square grid every finite pattern repeats in place if `F(0,1) = 0`, and no nonempty one does if `F(0,1) = 1`. A traveler exists on the line. |
 | [DominoRuns.lean](EmergenceProofs/DominoRuns.lean) | [Dominoes on square surfaces](../proofs/domino_runs_on_square_surfaces.md) | A pair of live dots runs forever on the grid, along every path that looks like the grid, and on every bipartite graph that passes the ring test. |
 | [HistoryReversal.lean](EmergenceProofs/HistoryReversal.lean) | [When history runs backward](../proofs/when_history_runs_backward.md) | A history is its own mirror image exactly if some state does not react or two consecutive states coincide. |
-| [ShapeCounting.lean](EmergenceProofs/ShapeCounting.lean) | [Tied shapes weigh inverse symmetry](../proofs/tied_shapes_weigh_inverse_symmetry.md) | Equilibrium of a connected reversible chain on labelled graphs, conditioned on ties, gives each isomorphism class the probability `n! / (|A| |Aut|)`. |
+| [ShapeCounting.lean](EmergenceProofs/ShapeCounting.lean) | [Tied shapes weigh inverse symmetry](../proofs/tied_shapes_weigh_inverse_symmetry.md) | Equilibrium of a connected reversible chain on labelled graphs with rational weights, conditioned on ties, gives each isomorphism class the probability `n! / (|A| |Aut|)`. |
 
 ## How to Verify Locally
 

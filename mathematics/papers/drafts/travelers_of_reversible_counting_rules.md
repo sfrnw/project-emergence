@@ -8,7 +8,7 @@
 
 Fredkin turned an arbitrary rule into a reversible one by adding the previous state modulo two. The construction is described in [1, 2, 3]. It is a simple source of reversible dynamics on graphs, since a rule that only counts live neighbors needs neither directions nor coordinates. Our first question is which of these rules carry a localized pattern from place to place.
 
-Moving signals are known for rules of second order with eight neighbors. Vlasov [4] describes lines of three or more cells that advance by one cell per step, and uses them for logic gates. For ordinary rules of first order Eppstein [5] relates births from few neighbors to growth and confinement of patterns, and excludes spaceships when a bounding box cannot shrink. Our confinement lemma follows the same idea. We did not find Theorem 1 or Theorem 4 in the literature. The reversal statements of Section 5 are a special case of folklore on reversible maps, collected by Lamb and Roberts [6].
+Moving signals are known for rules of second order with eight neighbors. Vlasov [4] describes lines of three or more cells that advance by one cell per step, and uses them for logic gates. He also counts the live cells that grow from a single cell under related rules [7]. For ordinary rules of first order Eppstein [5] relates births from few neighbors to growth and confinement of patterns, and excludes spaceships when a bounding box cannot shrink. Our confinement lemma follows the same idea. We did not find Theorem 1 or Theorem 4 in the literature. The reversal statements of Section 5 are a special case of folklore on reversible maps, collected by Lamb and Roberts [6].
 
 ## 2. Definitions
 
@@ -71,9 +71,9 @@ A *square at the edge* $ab$ is a pair $(c, d)$ with edges $ac$, $bd$, $cd$ and $
 
 **Proof.** The ends of an edge have different colors, and vertices with a common neighbor have equal colors. This gives 2 and 3 at every edge. Let $(a_2, b_2)$ be the square at $a_1 b_1$ other than $(a_0, b_0)$. Then $(a_1, b_1)$ is a square at the edge $a_2 b_2$. Induction gives both sequences. $\square$
 
-The hypothesis holds for bipartite closed square surfaces, that is, for bipartite $4$-regular graphs in which any two neighbors of a vertex $u$ have at most one further common neighbor and each neighbor of $u$ has one with exactly two others. In particular it holds on $\mathbb{Z}^2$ and on its bipartite quotients of this kind. No coordinates enter the rule or the proof.
+The hypothesis holds for bipartite closed square surfaces, that is, for bipartite $4$-regular graphs in which any two neighbors of a vertex $u$ have at most one further common neighbor and each neighbor of $u$ has one with exactly two others. It also holds on $\mathbb{Z}^2$ itself. No coordinates enter the rule or the proof.
 
-**Remark (necessity).** Let the state $(\{a', b'\}, \{a, b\})$ with $a \ne b$ be given on any graph. The next configuration is a pair $\{a'', b''\}$ if and only if $C$ is the symmetric difference of $\{a', b'\}$ and $\{a'', b''\}$. On $\mathbb{Z}^2$ modulo the lattice spanned by $(3, 0)$ and $(0, 8)$ the pair $(0,0), (1,0)$ has a common neighbor, and it does not move on as a pair. Modulo the lattice spanned by $(2, -3)$ and $(11, 0)$ there is no triangle, but $(1, -1)$ and $(-1, 2)$ are the same vertex, which violates condition 3 for the pair $(0,0), (0,1)$. Conditions 2 and 3 can therefore not be dropped.
+**Remark (necessity).** Let the state $(\{a', b'\}, \{a, b\})$ with $a \ne b$ be given on any graph. The next configuration is a pair $\{a'', b''\}$ if and only if $C$ is the symmetric difference of $\{a', b'\}$ and $\{a'', b''\}$. Two pairs differ in at most four vertices, so no pair can follow if $C$ has five elements. This happens when a new vertex is joined to the vertices $(0, 0)$ and $(0, 1)$ of $\mathbb{Z}^2$ and to no other. For the pair $(0, 0), (0, 1)$ conditions 1 and 3 still hold, condition 2 fails, and the new vertex is close to both. It also happens on $\mathbb{Z}^2$ modulo the lattice spanned by $(2, -3)$ and $(11, 0)$. There $(1, -1)$ and $(-1, 2)$ are the same vertex, which is close to $(0, 0)$ and to $(0, 1)$. Conditions 1 and 2 hold and condition 3 fails. So neither condition 2 nor condition 3 can be dropped.
 
 ## 5. When the history runs backward
 
@@ -90,17 +90,18 @@ Let $x_t$, $t \in \mathbb{Z}$, be a sequence of configurations with $x_{t+1} = R
 
 An empty present configuration is the simplest instance of case 1. A pattern whose live vertices vanish for one step retraces its path exactly. For a counting rule on $\mathbb{Z}^2$ with $F(0, 0) = 0$ and $F(0, 1) = 1$ the empty configuration is the only finite one with $R(x) = 0$. By Theorem 1 and part 4, the history of a nonempty finite state then has at most one center of symmetry.
 
-In terms of the map $L(p, q) = (q, R(q) + p)$ and the exchange $S(p, q) = (q, p)$ we have $S L S = L^{-1}$. Proposition 6 is then an instance of [6, Theorem 4.2].
+In terms of the map $L(p, q) = (q, R(q) + p)$ and the exchange $S(p, q) = (q, p)$ we have $S L S = L^{-1}$. Fixed points of $S$ and of $LS$ on an orbit give its centers of symmetry. Proposition 6 follows the general pattern of [6, Theorem 4.2] for reversible maps.
 
 ## 6. Formal verification in Lean 4
 
-The statements are verified in Lean 4.37.1 without additional axioms and without external libraries. The module `SecondOrderTravelers.lean` contains Theorem 1 (`no_traveler_under_neighbor_counts`, `grid_confined`, `grid_periodic`, `grid_growth`), Corollary 2 (`repeats_in_place_iff`) and Proposition 3 (`no_traveler_in_dimension`, `line_has_traveler`). The module `DominoRuns.lean` contains Theorem 4 (`domino_runs_along_path`), Theorem 5 (`every_domino_runs_forever`, `dominoes_run_on_ring_tested_sheets`) and the criterion in the last remark of Section 4 (`pair_step_iff`). The module `HistoryReversal.lean` contains Proposition 6 (`xor_mirror_at_tick_iff`, `mirror_between_ticks_iff`, `reversed_pair_iff`, `second_mirror_iff_period`) and the two statements about $\mathbb{Z}^2$ after it (`grid_silent_iff_empty`, `grid_mirror_unique`). The remark on symmetric returns and the two quotient examples are proved here in prose only.
+The statements are verified in Lean 4.37.1 without additional axioms and without external libraries. The module `SecondOrderTravelers.lean` contains Theorem 1 (`no_traveler_under_neighbor_counts`, `grid_confined`, `grid_periodic`, `grid_growth`), Corollary 2 (`repeats_in_place_iff`) and Proposition 3 (`no_traveler_in_dimension`, `line_has_traveler`). The module `DominoRuns.lean` contains Theorem 4 (`domino_runs_along_path`), Theorem 5 (`every_domino_runs_forever`, `dominoes_run_on_ring_tested_sheets`) and the criterion in the last remark of Section 4 (`pair_step_iff`). The module `HistoryReversal.lean` contains Proposition 6 (`xor_mirror_at_tick_iff`, `mirror_between_ticks_iff`, `reversed_pair_iff`, `second_mirror_iff_period`) and the two statements about $\mathbb{Z}^2$ after it (`grid_silent_iff_empty`, `grid_mirror_unique`). It also contains the retracing after an empty configuration for runs with a beginning (`run_retraces`, `counting_run_retraces_at_empty`). The two remarks after Proposition 3, the examples in the remark on necessity and the relation $SLS = L^{-1}$ are proved here in prose only.
 
 ## References
 
 1. N. Margolus, *Physics-like models of computation*, Physica D **10** (1984), 81–95.
-2. E. Fredkin, *An informational process based on reversible universal cellular automata*, Physica D **45** (1990), 254–270.
+2. E. Fredkin, *Digital mechanics: an informational process based on reversible universal cellular automata*, Physica D **45** (1990), 254–270.
 3. T. Toffoli and N. Margolus, *Invertible cellular automata: a review*, Physica D **45** (1990), 229–253.
 4. A. Yu. Vlasov, *Modelling reliability of reversible circuits with 2D second-order cellular automata*, Physica D **464** (2024), 134186, arXiv:2312.13034.
 5. D. Eppstein, *Growth and decay in Life-like cellular automata*, in Game of Life Cellular Automata, Springer, 2010, 71–97, arXiv:0911.2890.
 6. J. S. W. Lamb and J. A. G. Roberts, *Time-reversal symmetry in dynamical systems: a survey*, Physica D **112** (1998), 1–39.
+7. A. Yu. Vlasov, *On number of nonzero cells in some two-dimensional reversible second-order cellular automata*, arXiv:1407.6553.

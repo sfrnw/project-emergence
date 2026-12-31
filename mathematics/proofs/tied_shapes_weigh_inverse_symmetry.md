@@ -1,12 +1,12 @@
 # In equilibrium, tied shapes weigh the inverse of their symmetry
 
-Status: [FORMALLY VERIFIED] in [ShapeCounting.lean](../lean/EmergenceProofs/ShapeCounting.lean), pending independent review. The ingredients are classical.
+Status: [FORMALLY VERIFIED] in [ShapeCounting.lean](../lean/EmergenceProofs/ShapeCounting.lean), pending independent review, for chains whose weights and transition probabilities are rational numbers. The proof below does not use this restriction. The ingredients are classical.
 
 ## Setting
 
 A labelled graph is a simple graph on the vertices 0, …, n − 1. A relabeling is a permutation of these labels, and there are n! of them. Two labelled graphs have the same **shape** if a relabeling carries one into the other, that is, if they are isomorphic. Let Aut(G) be the set of relabelings that leave G unchanged.
 
-A Markov chain moves on a finite set Ω of labelled graphs with transition probabilities P(G, H) ≥ 0 that sum to one in each row. It obeys detailed balance for the positive weight w(G) = b(E(G)), that is, w(G) P(G, H) = w(H) P(H, G). For temperature 1/β one has b(E) = exp(−βE). The energy E takes the same value on isomorphic graphs. Every graph of Ω can be reached from every other one by transitions of positive probability. The formal version uses rational numbers for all weights and probabilities.
+A Markov chain moves on a finite set Ω of labelled graphs with transition probabilities P(G, H) ≥ 0 that sum to one in each row. It obeys detailed balance for the positive weight w(G) = b(E(G)), that is, w(G) P(G, H) = w(H) P(H, G). For temperature 1/β one has b(E) = exp(−βE). The energy E takes the same value on isomorphic graphs. Every graph of Ω can be reached from every other one by transitions of positive probability. The formal version allows energies of any kind and asks for rational weights b(E) and rational probabilities. It does not cover irrational values of exp(−βE), because the core library has no real numbers.
 
 A set A of **ties** is a subset of Ω on which E is constant and which contains all relabelings of its members.
 
@@ -15,6 +15,8 @@ A set A of **ties** is a subset of Ω on which E is constant and which contains 
 *The chain has up to a factor one stationary distribution, namely w. Conditioned on A, the shape of a graph G in A has probability*
 
 n! / (|A| · |Aut(G)|).
+
+*Here A must contain at least one graph. It then has positive probability.*
 
 *Two tied shapes therefore occur in the inverse ratio of their numbers of symmetries.*
 
@@ -38,4 +40,4 @@ The theorem supplies the counting measure used in [the census of flat surfaces](
 
 ## Prior art
 
-The number n!/|Aut(G)| of labelings of a graph is standard, see F. Harary and E. M. Palmer, Graphical Enumeration, Academic Press 1973, Chapter 1. Uniqueness of the stationary distribution of an irreducible finite chain is standard as well. We claim no new mathematics here, only a checked statement with all hypotheses in the open.
+The number n!/|Aut(G)| of labelings of a graph is standard, see the chapter on labeled enumeration in F. Harary and E. M. Palmer, Graphical Enumeration, Academic Press 1973. Uniqueness of the stationary distribution of an irreducible finite chain is standard as well. We claim no new mathematics here, only a checked statement with all hypotheses in the open.

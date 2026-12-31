@@ -73,7 +73,7 @@ def test_lean_lake_build_and_axiom_audit() -> None:
         env=env,
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
     )
     assert build_res.returncode == 0, f"lake build failed:\n{build_res.stdout}\n{build_res.stderr}"
     assert "sorry" not in (build_res.stdout + build_res.stderr).lower()

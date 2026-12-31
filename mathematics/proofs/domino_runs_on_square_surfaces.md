@@ -1,6 +1,6 @@
 # A domino runs forever on every bipartite square surface
 
-Status: [FORMALLY VERIFIED] for Theorems 1 to 4 in [DominoRuns.lean](../lean/EmergenceProofs/DominoRuns.lean), pending independent review. The two examples of failure are proved here in prose and checked by [a test](../../tests/test_lean_travelers.py).
+Status: [FORMALLY VERIFIED] for Theorems 1 to 4 in [DominoRuns.lean](../lean/EmergenceProofs/DominoRuns.lean), pending independent review. The examples of failure are proved here in prose and checked by [a test](../../tests/test_lean_travelers.py).
 
 ## Setting
 
@@ -47,8 +47,11 @@ The ring test on a graph with four links at every dot is the test for closed squ
 
 ## What can go wrong
 
-* **A triangle.** On the torus with side lengths 3 and n ≥ 5 the ring test passes. Take a = (0, 0) and b = (1, 0). The dot (2, 0) is linked to both. It is close to both, so Theorem 1 excludes a pair at the next tick. Dominoes whose pair lies across the short loop run on.
-* **A loop of five links without a triangle.** Take the grid modulo the lattice spanned by (2, −3) and (11, 0). The ring test passes and there is no triangle. For a = (0, 0) and b = (0, 1) the cell (1, −1) is diagonal to a, and it is the same dot as (−1, 2), which is diagonal to b. It is an extra dot close to both and the domino breaks. So condition 4 cannot be dropped.
+Two pairs differ in at most four dots. By Theorem 1 a domino therefore breaks as soon as five dots are close to both of its members.
+
+* **One extra dot.** Join a new dot w to the two cells a = (0, 0) and b = (0, 1) of the infinite grid and to nothing else. For this link conditions 1, 2 and 4 still hold, and 3 fails. Besides the four corners of the squares, w is close to both a and b, so the domino breaks. Condition 3 cannot be dropped.
+* **A sheet with a triangle.** On the torus with side lengths 3 and n ≥ 5 the ring test passes, but the graph is not bipartite. Let the pair be a = (0, 0) and b = (1, 0) along the short loop. The dot (2, 0) is linked to both, and with the four corners (0, ±1) and (1, ±1) at least five dots are close to both. The domino breaks. In Theorem 4 the ring test alone is not enough. Dominoes whose pair lies along the side of length n run on.
+* **A loop of five links without a triangle.** Take the grid modulo the lattice spanned by (2, −3) and (11, 0). The ring test passes and there is no triangle. For a = (0, 0) and b = (0, 1) the cell (1, −1) is diagonal to a, and it is the same dot as (−1, 2), which is diagonal to b. It is a fifth dot close to both and the domino breaks. The other three conditions hold for this link. So condition 4 cannot be dropped.
 * **Odd surfaces can work.** On the torus with sides 5 and 7 all dominoes run. Being bipartite is sufficient and not necessary. Theorem 3 decides each case.
 
 ## Prior art
