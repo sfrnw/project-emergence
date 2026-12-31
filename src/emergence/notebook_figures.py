@@ -36,7 +36,7 @@ def bar(scale, label, value, style=""):
             if not 0 <= a <= b:
                 raise ValueError(shown)
             high = a / b
-            if b <= 32:
+            if b <= 36:
                 marks = "".join("<i></i>" if j < a else "<i class=empty></i>" for j in range(b))
         else:
             high = float(shown.lstrip("≈≥").rstrip("%"))
@@ -248,6 +248,24 @@ def one_law(gh):
     return spins + law
 
 
+def patience(gh):
+    """A matched pair of recorded runs and the share of closed sheets in every arm."""
+    report = json.loads((ROOT/"results/EXP-074/summary.json").read_text(encoding="utf-8"))
+    pair = figure("Same start, different patience", '<div class="film" data-film="exp074-patience" data-src="data/exp074-patience.js"></div>',
+                  "Two recorded runs from the same 64 dots and links. The usual cooling left bent links. The slow one closed. "
+                  "We chose the first start with this outcome. Positions help display the links.",
+                  gh+"reports/verification/growth_074.json", "Recorded runs")
+    rows = [(name, "{}/{}".format(*report["closed"][arm][:2]), style) for name, arm, style in (
+        ("64 dots, usual cooling", "short", ""), ("64 dots, 8 times longer", "long", "accent"), ("64 dots, 8 times longer, no signs", "control", ""),
+        ("100 dots, usual cooling", "large_short", ""), ("100 dots, 16 times longer", "large_long", "accent"))]
+    extra = json.loads((ROOT/"reports/verification/variants_074.json").read_text(encoding="utf-8"))["schedule_64"]
+    rows += [(name, "{closed}/{of}".format(**extra[key]), "") for name, key in (
+        ("Later test · signs fixed for good", "frozen_signs"), ("Later test · longer in the cold only", "coldonly"), ("Later test · longer in the heat only", "hotonly"))]
+    return pair + figure("How many networks closed into a perfect sheet?", "".join(bar(1, *q) for q in rows),
+                         "Every network counts. A perfect sheet has four squares around every dot and no edge or hole. The later tests used 64 dots and 8 times more steps after we knew the main result.",
+                         gh+"results/EXP-074/summary.json", "Every run")
+
+
 def growth(gh):
     """The recorded growth of one large network and the growth exponent against flat and solid references."""
     import numpy as np
@@ -451,6 +469,8 @@ def illustration(note, gh, charts, movies):
         return curvature_map(gh)
     if note["ref"] == "EXP-070j":
         return spacing_visits(data + "summary.json")
+    if n == 89:
+        return patience(gh)
     if n == 85:
         return growth(gh)
     if n == 84:

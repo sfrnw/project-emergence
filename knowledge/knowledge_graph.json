@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-31T00:03:57.935697+00:00",
-  "node_count": 495,
-  "edge_count": 321,
+  "generated_utc": "2026-12-31T01:44:53.649700+00:00",
+  "node_count": 499,
+  "edge_count": 324,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2501,6 +2501,24 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H115a",
+      "type": "Hypothesis",
+      "label": "H115a: Eight times more cooling steps closed at least 12 of 24 networks of 64 vertices and beat the usual schedule on paired starts.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H115b",
+      "type": "Hypothesis",
+      "label": "H115b: A control without signs and with equal steps closed at most 2 of 24. Fixed signs were not tested here and later proved sufficient.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H115c",
+      "type": "Hypothesis",
+      "label": "H115c: At least one of 36 networks of 100 vertices closes with sixteen times more steps.",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -3153,6 +3171,12 @@
       "type": "Experiment",
       "label": "Replica spacing and visits from slot five",
       "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-074",
+      "type": "Experiment",
+      "label": "Cooling time and flat surfaces of 64 and 100 vertices",
+      "epistemic_status": "OBSERVED"
     }
   ],
   "edges": [
@@ -3163,7 +3187,7 @@
       "evidence": "Proves VI satisfies non-negativity, symmetry, identity up to bijection, and triangle inequality.",
       "confidence": 0.99,
       "source_ref": "DOI:10.1016/j.jmva.2006.11.013",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "ESTABLISHED"
     },
     {
@@ -3173,7 +3197,7 @@
       "evidence": "Chain rule of Shannon entropy implies H(X|Z) <= H(X|Y) + H(Y|Z).",
       "confidence": 0.99,
       "source_ref": "paper:shannon1948mathematical; paper:meila2007comparing",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "ESTABLISHED"
     },
     {
@@ -3183,7 +3207,7 @@
       "evidence": "Demonstrates MDS reconstruction of lattice geometry from -log(I/I_0) in entanglement-area-law states.",
       "confidence": 0.75,
       "source_ref": "arXiv:1606.08444",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -3193,7 +3217,7 @@
       "evidence": "Classical graph distance recovery from binary state trajectories parallels graphical model structure learning (Chow-Liu, Santhanam-Wainwright, Bresler).",
       "confidence": 0.95,
       "source_ref": "paper:chow1968approximating; paper:santhanam2012information; paper:bresler2015efficiently",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "ESTABLISHED"
     },
     {
@@ -3203,7 +3227,7 @@
       "evidence": "Classical mutual-information geometry on graphs is only a conceptual analogy to holographic Ryu-Takayanagi duality, not an equivalence.",
       "confidence": 0.9,
       "source_ref": "paper:ryu2006holographic; paper:vanraamsdonk2010building",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "ANALOGY"
     },
     {
@@ -3213,7 +3237,7 @@
       "evidence": "Demonstrates conflict between local deterministic cellular-automaton threads and Bell inequality + special relativity constraints.",
       "confidence": 0.85,
       "source_ref": "arXiv:quant-ph/0206089",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -3223,7 +3247,7 @@
       "evidence": "Inactive expander-graph logic gate grids achieve unbounded Phi, challenging ontological claims of IIT.",
       "confidence": 0.85,
       "source_ref": "paper:mediano2022integrated",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "ESTABLISHED"
     },
     {
@@ -3233,7 +3257,7 @@
       "evidence": "Proves continuum Ricci curvature convergence only under strict mesoscopic random geometric graph scaling on smooth manifolds.",
       "confidence": 0.95,
       "source_ref": "arXiv:2008.01209",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "ESTABLISHED"
     },
     {
@@ -3243,7 +3267,7 @@
       "evidence": "Uses scale-dependent spectral dimension d_S(t) = -2 d ln P(t)/d ln t to diagnose emergent dimensionality in CDT.",
       "confidence": 0.95,
       "source_ref": "arXiv:hep-th/0505113",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "ESTABLISHED"
     },
     {
@@ -3253,7 +3277,7 @@
       "evidence": "1 - |rho| fails triangle inequality whenever rho_12=rho_23=0.6 and rho_13=0.",
       "confidence": 0.99,
       "source_ref": "mathematics/definitions/metric_and_information_distances.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "ESTABLISHED"
     },
     {
@@ -3263,7 +3287,7 @@
       "evidence": "Pre-registered metric axiom audit across 9 distance candidates and 7 graph families.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-001/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "HYPOTHESIS"
     },
     {
@@ -3273,7 +3297,7 @@
       "evidence": "Pre-registered comparison against shuffled histories and randomized graphs across 30 seeds.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-001/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "HYPOTHESIS"
     },
     {
@@ -3283,7 +3307,7 @@
       "evidence": "Cross-topology evaluation comparing lattice/tree controls against ER, regular, small-world, scale-free, and dynamic graphs.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-001/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "HYPOTHESIS"
     },
     {
@@ -3293,7 +3317,7 @@
       "evidence": "Coupling-strength sweep beta in [0.05, 1.0] testing noise floor and ferromagnetic freezing collapse.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-001/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "HYPOTHESIS"
     },
     {
@@ -3303,7 +3327,7 @@
       "evidence": "Multi-rule graph rewriting dimensionality survey measuring d_V(r) and d_S(t) without cherry-picking.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-002/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "HYPOTHESIS"
     },
     {
@@ -3313,7 +3337,7 @@
       "evidence": "Primary experiment for RQ01.",
       "confidence": 1.0,
       "source_ref": "OPEN_QUESTIONS.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "HYPOTHESIS"
     },
     {
@@ -3323,7 +3347,7 @@
       "evidence": "Primary experiment for RQ02.",
       "confidence": 1.0,
       "source_ref": "OPEN_QUESTIONS.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "HYPOTHESIS"
     },
     {
@@ -3333,7 +3357,7 @@
       "evidence": "0 violations across 5,670 trials + F1 for all 5 proven metrics.",
       "confidence": 0.99,
       "source_ref": "results/EXP-001/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "REPRODUCED"
     },
     {
@@ -3343,7 +3367,7 @@
       "evidence": "1-|rho| and d_TV_ind had 0 violations on ferromagnetic Ising due to Griffiths' 2nd inequality.",
       "confidence": 0.99,
       "source_ref": "reports/negative_results/adversarial_review_session1.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "ESTABLISHED"
     },
     {
@@ -3353,7 +3377,7 @@
       "evidence": "Finite-sample -log(I) and -log|rho| frequently violate triangle inequality (65.7%-99.7% of runs).",
       "confidence": 0.95,
       "source_ref": "results/EXP-001/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3363,7 +3387,7 @@
       "evidence": "d_JSD_prof acts as an observer-computable empirical diffusion metric on MI rows.",
       "confidence": 0.9,
       "source_ref": "results/EXP-001/main_summary.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3373,7 +3397,7 @@
       "evidence": "Unnormalized d_VI leaks hub degree on shuffled scale-free histories (AUROC=0.627).",
       "confidence": 0.98,
       "source_ref": "reports/negative_results/adversarial_review_session1.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3383,7 +3407,7 @@
       "evidence": "Trees have beta_c=inf and climb monotonically to rho_S=0.919 at beta=1.00, refuting universal collapse.",
       "confidence": 0.99,
       "source_ref": "results/EXP-001/beta_sweep.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3393,7 +3417,7 @@
       "evidence": "Documents finite correlation-length epistemic horizon as N grows at fixed beta.",
       "confidence": 0.95,
       "source_ref": "results/EXP-001/N_sweep.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3403,7 +3427,7 @@
       "evidence": "Finite-N ER random graph mimics 3D torus d_S; 6^3 3D torus failed +-0.35 pre-registered calibration.",
       "confidence": 0.98,
       "source_ref": "results/EXP-002/controls.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3413,7 +3437,7 @@
       "evidence": "Size scaling N=80->320 exposes R07/R09 as small-world hubs rather than finite manifolds.",
       "confidence": 0.95,
       "source_ref": "results/EXP-002/size_scaling.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3423,7 +3447,7 @@
       "evidence": "Wolff cluster sampling (T_eff ~ 660-1468) confirms high-beta saturation collapse on cyclic graphs.",
       "confidence": 0.95,
       "source_ref": "results/EXP-001b/h006_wolff_vs_glauber.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3433,7 +3457,7 @@
       "evidence": "Permutation MI threshold admits 1658 vs 264 edges on lattice_2d (N=144), collapsing stitched rho_S to 0.402.",
       "confidence": 0.99,
       "source_ref": "results/EXP-001b/h008_geodesic_stitching.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3443,7 +3467,7 @@
       "evidence": "Breaking GKS via AND-collider immediately triggers 20/20 failures in 1-|rho|.",
       "confidence": 0.99,
       "source_ref": "results/EXP-001b/h009_collider_metricity.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3453,7 +3477,7 @@
       "evidence": "d_S_rw calibrates to 0.995/2.002/3.052 on 1D/2D/3D large tori; 0/10 rewriting rules pass manifold criteria at N=1024.",
       "confidence": 0.95,
       "source_ref": "results/EXP-002b/manifold_discrimination.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3463,7 +3487,7 @@
       "evidence": "Non-confluent rules vary 1.5-5.7 dimensions across update schedules, proving dimensionality requires causal invariance.",
       "confidence": 0.98,
       "source_ref": "results/EXP-002b/update_order_invariance.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3473,7 +3497,7 @@
       "evidence": "0 reversal bit errors across 200 steps and p=1.5e-11 Boltzmann entropy growth vs equilibrium control.",
       "confidence": 0.99,
       "source_ref": "results/EXP-003/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "REPRODUCED"
     },
     {
@@ -3483,7 +3507,7 @@
       "evidence": "Demonstrates observer-dependent predictability, apparent randomness on reversible CA, and RG simplification.",
       "confidence": 0.95,
       "source_ref": "results/EXP-004/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3493,7 +3517,7 @@
       "evidence": "Strong degree-controlled partial correlation with edge MI (+0.702 SBM) and R_eff (-0.908 SW) driven by short-cycle redundancy.",
       "confidence": 0.94,
       "source_ref": "results/EXP-005/summary_table.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3503,7 +3527,7 @@
       "evidence": "Pure Hebbian plasticity + capacity conservation fails to produce sparse extended spatial geometry from all-to-all couplings.",
       "confidence": 0.96,
       "source_ref": "results/EXP-008/final_epoch_summary.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3513,7 +3537,7 @@
       "evidence": "Proves symmetric binary marginals P(X_i=1)=1/2 alone force exact pseudometricity of 1-|rho| and d_TV_ind without requiring Griffiths' inequality.",
       "confidence": 0.99,
       "source_ref": "mathematics/proofs/symmetric_binary_correlation_metric_theorem.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -3523,7 +3547,7 @@
       "evidence": "Asymmetric Bern(2/3) AND-collider shows that the conclusion can fail without symmetry: d_TV_ind fails triangle inequality by 5/27=18.52% (measured 18.45%).",
       "confidence": 0.99,
       "source_ref": "results/EXP-001d/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -3533,7 +3557,7 @@
       "evidence": "High F1 at N=256 on connected graphs. Stitching forces edges on independent noise.",
       "confidence": 0.97,
       "source_ref": "results/EXP-001d/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3543,7 +3567,7 @@
       "evidence": "High F1 at N=256 on connected graphs. Stitching forces edges on independent noise.",
       "confidence": 0.98,
       "source_ref": "reports/negative_results/adversarial_review_session4.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3553,7 +3577,7 @@
       "evidence": "A synchronous fixed two-terminal substitution bounds treewidth by max(tw(G0), tw(H+ab)) at all generations.",
       "confidence": 0.99,
       "source_ref": "mathematics/proofs/pure_edge_confluent_nogo_theorem.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -3563,7 +3587,7 @@
       "evidence": "Small-generation isomorphism checks only. Equal terminal degrees double old degrees in C04 and C05.",
       "confidence": 0.98,
       "source_ref": "results/EXP-002d/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3573,7 +3597,7 @@
       "evidence": "Demonstrates circularity trap of encoding 2D CW-complex faces inside graph rewriting rules.",
       "confidence": 0.99,
       "source_ref": "reports/negative_results/adversarial_review_session3.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "ESTABLISHED"
     },
     {
@@ -3583,7 +3607,7 @@
       "evidence": "2D Wolff Ising cleanly reproduces gamma/nu=1.776+-0.050, U4=0.608-0.611, and disordered LLR=-0.0269.",
       "confidence": 0.98,
       "source_ref": "results/EXP-006b/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "REPRODUCED"
     },
     {
@@ -3593,7 +3617,7 @@
       "evidence": "Local-sweep 2D Noisy Majority requires L^2-scaled equilibration to overcome Model-A critical slowing down (tau ~ L^2.17).",
       "confidence": 0.98,
       "source_ref": "reports/negative_results/adversarial_review_session4.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3603,7 +3627,7 @@
       "evidence": "Strict periodic rigid ballistic tracker found no false positives in the tested controls and isolates Conway/HighLife gliders.",
       "confidence": 0.97,
       "source_ref": "results/EXP-007b/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3613,7 +3637,7 @@
       "evidence": "Buggy k==2 inversion in reversible_ca.py invalidated Critters dynamics in EXP-003 and EXP-007b; must re-run in Session 5.",
       "confidence": 0.99,
       "source_ref": "reports/negative_results/adversarial_review_session4.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3623,7 +3647,7 @@
       "evidence": "All 4 coordinate-free plasticity rules (0/60 pass) collapse to isolated dimers under Sinkhorn + L1, beaten by random rewiring.",
       "confidence": 0.99,
       "source_ref": "results/EXP-008c/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3633,7 +3657,7 @@
       "evidence": "EXP-009 tests classical ultrametric / Gromov delta-hyperbolic information geometry on hierarchical Bruhat-Tits trees (RQ07).",
       "confidence": 0.9,
       "source_ref": "results/EXP-009/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "ANALOGY"
     },
     {
@@ -3643,7 +3667,7 @@
       "evidence": "True Critters (k==2 fixed) achieves 0 reversal errors, 0 light-cone violations, chaotic Loschmidt H=0.2651 & 107x stronger echo irreversibility than gas.",
       "confidence": 0.99,
       "source_ref": "results/EXP-003b/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "REPRODUCED"
     },
     {
@@ -3653,7 +3677,7 @@
       "evidence": "Majority Binder values near 0.608. The registered slope and effective sample checks miss.",
       "confidence": 0.96,
       "source_ref": "results/EXP-006c/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3663,7 +3687,7 @@
       "evidence": "More Critters tracks in droplets than soup in the tested conditions.",
       "confidence": 0.97,
       "source_ref": "reports/negative_results/adversarial_review_session5.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3673,7 +3697,7 @@
       "evidence": "All 3 concave entropy-homeostatic plasticity rules pass 0/45 trials by exploiting a bimodal 70%-dimer + 25%-background loophole.",
       "confidence": 0.99,
       "source_ref": "results/EXP-008d/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3683,7 +3707,7 @@
       "evidence": "Bounded d_NVI falsely marks Euclidean rings 100% ultrametric; sub-Kesten-Stigum beta=0.55 buries -log|rho| under noise (rescued above beta_c^KS=0.8814).",
       "confidence": 0.98,
       "source_ref": "reports/negative_results/adversarial_review_session5.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3693,7 +3717,7 @@
       "evidence": "UPGMA from boundary spins recovers 87.3% p=2 h=5 clades and 100% (12/12) exact recall of ternary p=3 h=3 hidden bulk clades.",
       "confidence": 0.97,
       "source_ref": "results/EXP-009/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3703,7 +3727,7 @@
       "evidence": "H026a passes at the tested horizon only. H026b misses.",
       "confidence": 0.99,
       "source_ref": "reports/negative_results/adversarial_review_session6.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3713,7 +3737,7 @@
       "evidence": "Renyi-2 homeostasis fails 0/15 via bimodal dimer+background loophole (p1=0.489 => k_2=4.05); only l_inf box cap closes it.",
       "confidence": 0.99,
       "source_ref": "reports/negative_results/adversarial_review_session6.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -3723,7 +3747,7 @@
       "evidence": "High-SNR unbounded -log|rho| cleanly separates p-adic trees from Euclidean boundaries via finite-depth SNR cutoff (not asymptotic KS).",
       "confidence": 0.98,
       "source_ref": "results/EXP-009b/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3733,7 +3757,7 @@
       "evidence": "The dual-phase tracker finds Critters tracks in droplets. Reverse evolution also produces tracks.",
       "confidence": 0.99,
       "source_ref": "results/EXP-007d/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3743,7 +3767,7 @@
       "evidence": "Plaquette rules fragment. Components in the long-run baseline cannot all be counted as isolated K5 cliques.",
       "confidence": 0.99,
       "source_ref": "reports/negative_results/adversarial_review_session7.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3753,7 +3777,7 @@
       "evidence": "Branching factors separate at finite depth. The depth-six binary target misses.",
       "confidence": 0.99,
       "source_ref": "results/EXP-009c/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3763,7 +3787,7 @@
       "evidence": "Many radius-three flips fail to reach the tracked object.",
       "confidence": 0.99,
       "source_ref": "reports/negative_results/adversarial_review_session7.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3773,7 +3797,7 @@
       "evidence": "All learned modes miss joint sparse coverage at 90% retained weight.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008h/summary_table.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3783,7 +3807,7 @@
       "evidence": "A 28-step glider candidate survives in independent noise.",
       "confidence": 1.0,
       "source_ref": "results/EXP-007f/census28/exp007f_trials.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3793,7 +3817,7 @@
       "evidence": "No tested spectral prior clears the joint criteria at epoch 120.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008g/exp008g_trials.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3803,7 +3827,7 @@
       "evidence": "Coverage and row criteria pass in 5, 6 and 6 runs. All rewires connect too.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008i/decisions.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3813,7 +3837,7 @@
       "evidence": "All six N=100 runs miss retained mass and edge overlap criteria.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008i/decisions.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3823,7 +3847,7 @@
       "evidence": "All 80 assignments match independent replay (16/16 block and internal contact, 0/16 sham/off-path/single); block tests 1 impact geometry across 4 time shifts x 4 rotations.",
       "confidence": 1.0,
       "source_ref": "results/EXP-007g/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3833,7 +3857,7 @@
       "evidence": "const_fiedler_mi passed only 2/6 at N=100 (CE_pers < 0.010 in 4/6 runs); apparent persistent MI/CE dominance is confounded by W120 weight magnitude.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008j/decisions.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3843,7 +3867,7 @@
       "evidence": "5-epoch persistent intersection fractured to mean LCC 0.760 (1/6) at N=64 and 0.547 (0/6) at N=100 with 34.3% edge retention.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008j/decisions.csv",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3853,7 +3877,7 @@
       "evidence": "iid FWER 0.050 (3/60), AR(1) phi=0.70 FWER 0.033 (2/60), and 20/20 exact disconnected Ising grids with 0 cross-component bridges; breaks on non-AR(1) HMM nulls.",
       "confidence": 1.0,
       "source_ref": "results/EXP-001e/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3863,7 +3887,7 @@
       "evidence": "Without MST, connected beta=0.30 Ising min-cell F1 0.992-0.999, geodesic rho_S 0.973-0.996, and strong FWER 0.062 (logistic) / 0.094 (precision).",
       "confidence": 1.0,
       "source_ref": "results/EXP-001e/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3873,7 +3897,7 @@
       "evidence": "Numerically passed pre-registered thresholds but Role 6 showed -ln(TC3) vs half-perimeter is a pairwise algebraic tautology and XOR O3=-0.9996 used oracle triple indices (blind hit 1/210).",
       "confidence": 1.0,
       "source_ref": "reports/negative_results/adversarial_review_session14.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3883,7 +3907,7 @@
       "evidence": "expander_4reg missed both hard thresholds (gamma=0.460 < 0.70, eta=0.459 < 0.55) on 10/10 runs; Wishart bias k(N-k)/(2T ln2) drove raw nulls to pass expander gates.",
       "confidence": 1.0,
       "source_ref": "results/EXP-010/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3893,7 +3917,7 @@
       "evidence": "Strong flow passes 3/6, 2/6 and 1/6 after transport correction.",
       "confidence": 1.0,
       "source_ref": "reports/verification/ricci/EXP-008k/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3903,7 +3927,7 @@
       "evidence": "Strong flow has diameter exponent 0.208 and eta 0.471. Neither arm passes H039a.",
       "confidence": 1.0,
       "source_ref": "reports/verification/ricci/EXP-008k/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3913,7 +3937,7 @@
       "evidence": "Each tested quadratic arm passes 0/18 after transport correction.",
       "confidence": 1.0,
       "source_ref": "reports/verification/ricci/EXP-008l/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3923,7 +3947,7 @@
       "evidence": "H040a fails. Intermediate monotonic flow has diameter exponent 0.315.",
       "confidence": 1.0,
       "source_ref": "reports/verification/ricci/EXP-008l/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3933,7 +3957,7 @@
       "evidence": "No C4 hits on four shared droplets per rule.",
       "confidence": 1.0,
       "source_ref": "reports/verification/objects/corrected/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3943,7 +3967,7 @@
       "evidence": "Post-hoc repaired replay audited by Role 6: 9/9 Critters (5/9 exact pairs) vs 1/19 Life (0/19 pairs) unique D4+exchange classes; held provisional pending EXP-007i.",
       "confidence": 1.0,
       "source_ref": "reports/verification/objects/corrected/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3953,7 +3977,7 @@
       "evidence": "0/120 independent-source null FPs and 6/128 C4-comp hits across 3 conjugacy classes (2 novel chiral classes), but HighLife uniform emission (0.10, p_holm=0.157) missed Gate 2.",
       "confidence": 1.0,
       "source_ref": "results/EXP-007i/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3963,7 +3987,7 @@
       "evidence": "58/58 multi-rule bystander immunity and zero-truncation census: Critters 9/9 (5/9 pairs) vs reversible counterexample c4comp_1_1_0_3 2/6 (0/6 pairs, open 1-cell photon radiation) and Life/HighLife 1/45 (0/45 pairs).",
       "confidence": 1.0,
       "source_ref": "results/EXP-007i/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3973,7 +3997,7 @@
       "evidence": "Politis-White flat-top HAC (3/120=0.025; 0/30 noisy HMM) and circular-shift Westfall-Young (4/120=0.033; 1/30 noisy HMM) beat legacy lag-1 Bartlett (30/30=1.000, 54.5 FPs/run).",
       "confidence": 1.0,
       "source_ref": "results/EXP-001f/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3983,7 +4007,7 @@
       "evidence": "flattop_pw clears 30/30 exact disconnected partitions and Ising F1>=0.9995, but fails connected_gauss_hmm_2d via exact T_eff=237 power barrier (r_min=0.311>2*r_X); circular_shift collapses on disjoint_4x via shift collisions.",
       "confidence": 1.0,
       "source_ref": "results/EXP-001f/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -3993,7 +4017,7 @@
       "evidence": "160/160 chains cleared first-zero Sokal T_eff>=80 (min 137.3); Wolff (1.754), Glauber (1.725), and Noisy Majority (1.789) collapsed to U4(40)=0.6113-0.6167 (spread 0.0054).",
       "confidence": 1.0,
       "source_ref": "results/EXP-006d/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4003,7 +4027,7 @@
       "evidence": "Clean non-overlapping 95% CI separation from disordered 2D Ising (-0.016, U4=-0.0101) and exact-Z_N-verified critical Mean-Field Curie-Weiss (1.020, U4=0.2800). Stage 6 SCALE -> 2/4 (capped).",
       "confidence": 1.0,
       "source_ref": "results/EXP-006d/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4013,7 +4037,7 @@
       "evidence": "Minimal-period single-count detector passed all 5 templates (4,2,2,4,4), 0/120 independent-source nulls, and 58/58 Gate B0+ bystanders.",
       "confidence": 1.0,
       "source_ref": "results/EXP-007j/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4023,7 +4047,7 @@
       "evidence": "Physical 1-cell radiation separation confirmed 100% (Critters 0/9 photons, 5/9 pairs vs c4comp 4/4 & 6/6 photons, 0/4 & 0/6 pairs), but failed gates g4/g6/g7 via 2c antipodal wrap on 128x128, diagonal half-lattice parity, and genuine r2d=0 head-on transparency.",
       "confidence": 1.0,
       "source_ref": "results/EXP-007j/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4033,7 +4057,7 @@
       "evidence": "Minimal-period single-count detector passed all 5 templates (4,2,2,4,4), 0/120 independent-source nulls, and 58/58 exact-size Gate B0+ bystanders including 12/12 Critters on 192x192.",
       "confidence": 1.0,
       "source_ref": "results/EXP-007k/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4043,7 +4067,7 @@
       "evidence": "All 3 physical gates passed 100% on 192x192 (Critters 9/9 any, 5/9 pairs, 0/9 photons; c4comp_1_0_0_3 4/4 photons, 0 head-on; c4comp_1_1_0_3 6/6 photons, 2 head-on; Life/HighLife 71 exact classes, 0/71 pairs; 0/161 unique-class disagreements), but failed g4 on 1/844 ordered placement (conway_life (90,3,1) t_birth=58 methuselah glider accepted by Classifier 1 without a t=56 precursor check).",
       "confidence": 1.0,
       "source_ref": "results/EXP-007k/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4053,7 +4077,7 @@
       "evidence": "Phase-preserving periods 4,2,2,4,4 recovered with zero raw detections in 120 nulls and 58/58 bystanders intact.",
       "confidence": 1.0,
       "source_ref": "results/EXP-007l/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4063,7 +4087,7 @@
       "evidence": "Full-window detectors agree on 900 placements across five rules. All 161 symmetry classes preserve outcomes and pass the registered channel gates.",
       "confidence": 1.0,
       "source_ref": "results/EXP-007l/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4073,7 +4097,7 @@
       "evidence": "Mutual selection meets endpoint, budget, calibration and snapshot checks given fixed histories on a supplied graph.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008m/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4083,7 +4107,7 @@
       "evidence": "Local selection rescues joint persistence and flatness with a five-point advantage over matched global selection. Zero of six seeds met either condition.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008m/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4093,7 +4117,7 @@
       "evidence": "Long histories at least halve one-step disagreement and add 15 points of persistence in five of six pairs. No pair reached the persistence threshold.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008n/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4103,7 +4127,7 @@
       "evidence": "Long histories restore joint stability and near-flat geometry on at least five starts. No start passed.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008n/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4113,7 +4137,7 @@
       "evidence": "Frozen and zero curvature follow the closed-form recurrence. The dynamic and frozen arms reproduce the archived first step.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008o/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4123,7 +4147,7 @@
       "evidence": "Curvature refresh alone sustains robust turnover with fixed information. Zero late changes occurred across all six dynamic runs.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008o/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4133,7 +4157,7 @@
       "evidence": "All six directed selections persist under arbitrary drive factors within 1e-8 of one, conditional on the stored coefficients and rational recurrence.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008p/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -4143,7 +4167,7 @@
       "evidence": "Single-drive perturbations of 1% switch mutual links in five or more starts. Only one of six starts switched.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008p/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4153,7 +4177,7 @@
       "evidence": "Frozen controls and rational conversion preserve both masks. Independent sampling and rank checks pass.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008s/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4163,7 +4187,7 @@
       "evidence": "At least 24 of 32 long paired histories preserve the selected pulse contrast after one update. Only one pair passed.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008s/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4173,7 +4197,7 @@
       "evidence": "Partial-renewal controls reproduce both endpoints, all 2,048 conditions and every rank decision.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008t/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4183,7 +4207,7 @@
       "evidence": "Replacing 1% of the information estimate leaves at most 8 of 32 long paired contrasts. 26 survived.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008t/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4193,7 +4217,7 @@
       "evidence": "With 3,500 samples, plug-in or conditional, saturated edges keep at least 90% of their identity from epoch 80 to 120 in at least 11 of 12 new supports.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008u/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4203,7 +4227,7 @@
       "evidence": "With 3,500 samples at least 95% of mutual top-six edge changes fall on vanished edges in at least 11 of 12 supports. Close to guaranteed by construction.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008u/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4213,7 +4237,7 @@
       "evidence": "The saturated graph stays fragmented. Its largest component has at most 16 of 64 vertices in at least 11 of 12 supports.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008u/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4223,7 +4247,7 @@
       "evidence": "From noisy all-to-all couplings on 64 agents, capacity 16 gives a sparse connected backbone with at least 90% retention in 11 of 12 seeds, and capacity 4 gives fragments of at most 16.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008v/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4233,7 +4257,7 @@
       "evidence": "The connected persistent backbone also appears at 128 and 256 agents.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008v/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4243,7 +4267,7 @@
       "evidence": "Without the curvature factor the largest component has at most 17 vertices in 11 of 12 seeds. All were complete graphs.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008v/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4253,7 +4277,7 @@
       "evidence": "The backbone shows distances no longer than rewired graphs and an obstruction index that keeps at least 85% of its value from N=64 to 256. The distance condition held in 22 of 22 seeds. The index kept 83%.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008v/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4263,7 +4287,7 @@
       "evidence": "With triangles allowed, annealed cubic graphs reach negative curvature action and never end as ladders. Bounds of -N/10 and, if connected, -N/15 hold in all 56 runs. The connected minimizer is a ring of tiles, again a circle at large scale.",
       "confidence": 1.0,
       "source_ref": "results/EXP-011/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4273,7 +4297,7 @@
       "evidence": "Bipartite connected runs give prisms at N=40 and Mobius ladders at N=42 in 40 of 40 cases.",
       "confidence": 1.0,
       "source_ref": "results/EXP-011/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4283,7 +4307,7 @@
       "evidence": "Without a parity constraint both ladder types appear at the same size when triangles are forbidden.",
       "confidence": 1.0,
       "source_ref": "results/EXP-011/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4293,7 +4317,7 @@
       "evidence": "Without the connectivity requirement at least 5 of 20 bipartite runs split into several circles. 14 did.",
       "confidence": 1.0,
       "source_ref": "results/EXP-011/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4303,7 +4327,7 @@
       "evidence": "Annealed bipartite graphs of degree four have mean distances at least 1.2 to 1.3 times those of a matched random control from N=64 to 196.",
       "confidence": 1.0,
       "source_ref": "results/EXP-012/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4313,7 +4337,7 @@
       "evidence": "The slope of log distance on log N lies between 0.40 and 0.75 with the action and is at most 0.30 without it. The value depends on N=36 and does not identify a dimension.",
       "confidence": 1.0,
       "source_ref": "results/EXP-012/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4323,7 +4347,7 @@
       "evidence": "At least 60% of edges lie in exactly two squares from N=64 up.",
       "confidence": 1.0,
       "source_ref": "results/EXP-012/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4333,7 +4357,7 @@
       "evidence": "The obstruction index falls to at most 0.6 of its value between N=36 and 196 with the action and stays above 0.95 without it. Thin tubes pass too.",
       "confidence": 1.0,
       "source_ref": "results/EXP-012/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4343,7 +4367,7 @@
       "evidence": "A square-counting action splits graphs into closed pieces of 14 or 16 vertices.",
       "confidence": 1.0,
       "source_ref": "results/EXP-013/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4353,7 +4377,7 @@
       "evidence": "With connection required the square action puts at least 45% of edges in three squares, the capped curvature action at most 35%.",
       "confidence": 1.0,
       "source_ref": "results/EXP-013/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4363,7 +4387,7 @@
       "evidence": "The exact Ising weight is within 0.25 of its square-counting limit at t=0.1. The error was 0.476, as the exact t^2 correction predicts.",
       "confidence": 1.0,
       "source_ref": "results/EXP-013/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4373,7 +4397,7 @@
       "evidence": "At least 10 of 12 runs with the exact Ising weight at t=0.3 end at the 4-cube. 8 did, close to the exact expectation.",
       "confidence": 1.0,
       "source_ref": "results/EXP-013/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4383,7 +4407,7 @@
       "evidence": "With slower annealing the number of vertices within radius 8 at N=400 falls below the value of a flat sheet.",
       "confidence": 1.0,
       "source_ref": "results/EXP-014/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4393,7 +4417,7 @@
       "evidence": "At 8,000 sweeps mean distances exceed 1.1 times those of a square torus at N=196 and 400.",
       "confidence": 1.0,
       "source_ref": "results/EXP-014/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4403,7 +4427,7 @@
       "evidence": "At 8,000 sweeps at least 70% of edges lie in exactly two squares while the action is lower than at 100 sweeps in every pair.",
       "confidence": 1.0,
       "source_ref": "results/EXP-014/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4413,7 +4437,7 @@
       "evidence": "Every zero-action graph visited by tempering at N=28, 32, 36 and 40 belongs to the exact list of tori, Klein bottles and chains.",
       "confidence": 1.0,
       "source_ref": "results/EXP-015/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4423,7 +4447,7 @@
       "evidence": "At N=28 sampled class frequencies agree with the exact weights within 4 ladder errors and total variation 0.08.",
       "confidence": 1.0,
       "source_ref": "results/EXP-015/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4433,7 +4457,7 @@
       "evidence": "At N=36 chains hold between 0.43 and 0.63 of sampled zero-action graphs and exceed tori.",
       "confidence": 1.0,
       "source_ref": "results/EXP-015/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4443,7 +4467,7 @@
       "evidence": "Exact torus counts follow the width law 1 - 6c^2/pi^2 within 0.015 near N=4,100 and 16,000.",
       "confidence": 1.0,
       "source_ref": "results/EXP-016/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4453,7 +4477,7 @@
       "evidence": "With a cost for third squares all zero-energy graphs visited at N=36 are closed flat surfaces and the torus share is within 0.08 of the exact value.",
       "confidence": 1.0,
       "source_ref": "results/EXP-016/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4463,7 +4487,7 @@
       "evidence": "After 8,000 sweeps the largest flat block is at most half of sqrt(N) and at most 2 of 18 runs reach energy zero. A damaged sheet passes the block gate too.",
       "confidence": 1.0,
       "source_ref": "results/EXP-016/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4473,7 +4497,7 @@
       "evidence": "The two-square rule leaves more flat vertices than the plain curvature action at N=196 and 400.",
       "confidence": 1.0,
       "source_ref": "results/EXP-016/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4483,7 +4507,7 @@
       "evidence": "Random graphs held under a two-square rule reach a defect-free flat torus or Klein bottle in at least 22 of 24 runs at N=36 and 18 of 24 at N=48. 24 and 23 did.",
       "confidence": 1.0,
       "source_ref": "results/EXP-017/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4493,7 +4517,7 @@
       "evidence": "At N=64 at least 10 of 24 runs reach a defect-free surface. 9 did.",
       "confidence": 1.0,
       "source_ref": "results/EXP-017/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4503,7 +4527,7 @@
       "evidence": "The median time to a perfect surface at N=64 is at least three times that at N=48.",
       "confidence": 1.0,
       "source_ref": "results/EXP-017/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4513,7 +4537,7 @@
       "evidence": "At N=64 at least 70% of the perfect surfaces have width at least 8. All nine did.",
       "confidence": 1.0,
       "source_ref": "results/EXP-017/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4523,7 +4547,7 @@
       "evidence": "Under the plain curvature rule at least 25% of first zero-energy graphs at N=48 are chains. 15 of 24 were.",
       "confidence": 1.0,
       "source_ref": "results/EXP-017/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4533,7 +4557,7 @@
       "evidence": "With edge bits a flat surface has the largest exact weight in all 24 tested cases at finite coupling. It lost 2 in our catalog and at least 8 after a wider search.",
       "confidence": 1.0,
       "source_ref": "results/EXP-018/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4543,7 +4567,7 @@
       "evidence": "At least 20 of 24 runs under the bit-induced energy end in an even state. 17 did. The identity long links = 2 chi held in all of them.",
       "confidence": 1.0,
       "source_ref": "results/EXP-018/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4553,7 +4577,7 @@
       "evidence": "Under the bit-induced energy the largest closed surface holds at most 15% of the vertices in at least 7 of 8 runs at N=196 and 400.",
       "confidence": 1.0,
       "source_ref": "results/EXP-018/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4563,7 +4587,7 @@
       "evidence": "At N=196 the median largest surface under the two-square rule is at least twice that under the bit rule.",
       "confidence": 1.0,
       "source_ref": "results/EXP-018/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4573,7 +4597,7 @@
       "evidence": "All 5 bijective 2x2 Margolus rules achieve 0/320 reversal errors, 0/160 superluminal light-cone violations, and T-symmetric (+T vs -T) droplet coarse-entropy growth (imbalance <=0.0043; rectangular refocusing caveat for margolus_gas noted).",
       "confidence": 1.0,
       "source_ref": "results/EXP-020/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4583,7 +4607,7 @@
       "evidence": "Classical OTOC butterfly velocity and 5x damage-mass separation of critters over margolus_gas at p=0.50, plus r2d=1 vs r2d=0 dilute chaos boost. Refuted on g5 (critters delayed-onset alpha=2.278 > 2.25 and margolus_gas reaches M(48)=2109.6 -> 1.57x < 5x); discovery sub-gate g6 (r2d=0->1 doubles dilute mass and boosts v_B +29%) observed.",
       "confidence": 1.0,
       "source_ref": "results/EXP-020/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4593,7 +4617,7 @@
       "evidence": "1-bit Loschmidt echo separates chaos from dispersion and correlates monotonically (rho_S>=0.80) with dilute butterfly mass across all 5 rules. Refuted on g9 (rho_S=0.300): margolus_gas combines fast microscopic spreading (M=1065) with exact Cartesian-envelope echo confinement (dS_echo=+0.0008, 0 exterior bits in 32/32 runs).",
       "confidence": 1.0,
       "source_ref": "results/EXP-020/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4603,7 +4627,7 @@
       "evidence": "Non-Cartesian circular disk achieves 0/480 reversal errors, 0/120 light-cone violations, exact line-momentum dichotomy, and non-reviving T-symmetric thermalization >=0.20 on [L/2, 2L]. Strictly refuted on g4 (slow-expanding critters climbs monotonically from +0.1498 at left edge t=48 to +0.2099 at t=96 and +0.2692 at t=192 with 0 revivals).",
       "confidence": 1.0,
       "source_ref": "results/EXP-020b/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4613,7 +4637,7 @@
       "evidence": "Wrap-free L=192 T=80 OTOC confirms delayed-onset 2D ballistic cone linearity sqrt(M)=s(t-t0) (R^2>=0.99925), critters alpha[40,80]=2.136, free_shift M==1, and prospective r2d=0->1 replication at both p=0.50 (2.59x mass) and p=0.20 (1.69x mass).",
       "confidence": 1.0,
       "source_ref": "results/EXP-020b/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4623,7 +4647,7 @@
       "evidence": "Across all 4 non-Cartesian disk (L,T) cells (64x80/96, 96x120/144), line-momentum-breaking thermalizers beat line-conserving margolus_gas by 12.1x-17.8x on dS_echo and 6.9x-7.9x on exterior escape f_out (AUROC=1.000), while free_shift keeps exact 1-bit echo.",
       "confidence": 1.0,
       "source_ref": "results/EXP-020b/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4633,7 +4657,7 @@
       "evidence": "Prospective [L, 2L] certification on fresh seeds [20203, 44]: 0/480 reversal errors, 0/120 light-cone violations, exact L non-trivial diagonal line-momentum dichotomy (0 vacuous parity, max|dP|=0 on 64/64 C_rules vs L1_L=3.32-3.49 on T_rules), and non-reviving T-symmetric thermalization >=0.206 vs periodic revivals in margolus_gas (+0.021) and free_shift (0.000).",
       "confidence": 1.0,
       "source_ref": "results/EXP-020c/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4643,7 +4667,7 @@
       "evidence": "Prospective L=192 T=80 OTOC replication on fresh seeds [20203, 44]: free_shift M==1 (24/24), sqrt(M) linearity R^2>=0.99961, critters alpha[40,80]=2.134, and r2d=0->1 chaos multiplier at both p=0.50 (2.45x mass, 1.54x v_B) and p=0.20 (1.96x mass, 1.18x v_B; P=1.0000).",
       "confidence": 1.0,
       "source_ref": "results/EXP-020c/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4653,7 +4677,7 @@
       "evidence": "Prospective multi-horizon non-Cartesian disk echo certification across all 4 (L,T) cells: line-momentum-breaking thermalizers beat line-conserving margolus_gas by 12.17x-21.11x on dS_echo and 6.66x-10.37x on f_out (trial-level AUROC=1.0000; exact rewind dS=0). Promoted Stage 4 TIME 1/4 -> 2/4 (hard-capped on supplied lattices).",
       "confidence": 1.0,
       "source_ref": "results/EXP-020c/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4663,7 +4687,7 @@
       "evidence": "Blind spin-correlation metric recovery on 59 archived EXP-017 crystallized surfaces vs matched RRG-4 and chains. Refuted on g1 via an un-permutation index bug (inv_perm instead of perm; label-invariant d_hat passed g2 cleanly); archived intact.",
       "confidence": 1.0,
       "source_ref": "results/EXP-022/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4673,7 +4697,7 @@
       "evidence": "Double critical crossover on archived EXP-017 crystallized surfaces vs matched RRG-4 controls (236 Wolff chains, min T_eff=4647). Refuted on finite-size N=64 thresholds (RRG U4=0.636 < 0.650, chi_conn ratio 2.02x < 2.5x; reached 3.19x at N=80).",
       "confidence": 1.0,
       "source_ref": "results/EXP-022/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4683,7 +4707,7 @@
       "evidence": "Coordinate-free bijective bipartite graph CA achieves 0/2128 reversal errors, 0/2128 light-cone violations, 1-bit Loschmidt echo shattering, and 3-way causal hierarchy. Refuted on early f_dmg(t=3) N=48 overlap while t_25 separated cleanly.",
       "confidence": 1.0,
       "source_ref": "results/EXP-022/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4693,7 +4717,7 @@
       "evidence": "Repaired un-permutation blind metric recovery on 59 archived EXP-017 surfaces achieves F1=0.9948 (0 FN across 133/133 graphs), overall rho_S=0.9739, and exact blind hierarchy (RRG < Surface < Chain, g2 PASS), but strictly refuted on g1 (surface_48 rho_S=0.9591 < 0.960) via lag-1 Bartlett autocorrelation under-correction on thin=2 Wolff chains (~60% FWER).",
       "confidence": 1.0,
       "source_ref": "results/EXP-022b/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4703,7 +4727,7 @@
       "evidence": "Prospectively verified finite-size (N=36..80) double critical crossover on archived EXP-017 crystallized surfaces vs matched RRG-4 (236/236 Wolff chains min T_eff=4744): at beta_c(2D)=0.4407 surfaces stay critical (U4=0.614..0.592, chi_conn growing 0.730->2.004, 3.16x above frozen RRG-4 at N=80) while at beta_c(RRG4)=0.3466 surfaces turn disordered (U4 0.414->0.269) below Bethe-critical RRG-4 (0.437->0.388). Role 6 kept SCALE/REALITY caps unchanged on frozen EXP-017 substrates.",
       "confidence": 1.0,
       "source_ref": "results/EXP-022b/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4713,7 +4737,7 @@
       "evidence": "Coordinate-free bijective bipartite graph CA achieves 0/2128 reversal errors, 0/2128 geodesic light-cone violations, exact 0.0 vs 0.50 Loschmidt echo separation, and clean 3-way t_25 arrival hierarchy (RRG < Surface < Chain at N=48; RRG < Surface at N=64, 80 with zero overlap). Strictly refuted on g6 early f_dmg(t=3) overlap at N=64, 80.",
       "confidence": 1.0,
       "source_ref": "results/EXP-022b/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4723,7 +4747,7 @@
       "evidence": "Ferromagnetic co-evolving spin-graph clique collapse (q=4, J=+0.6, lam=2.5, k=0, N=40, 64). Strictly refuted (lcc=1.000, tri/N=0.144/0.102, frust=0.0000): combinatorial graph entropy (~115-217 nats, requiring q*>28-32) and single-domain spin freezing trap finite-q dynamics in connected random expanders, while exact MAP/large-q K_{d0+1} maximization theorem was independently certified [DERIVED].",
       "confidence": 1.0,
       "source_ref": "results/EXP-024/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4733,7 +4757,7 @@
       "evidence": "Antiferromagnetic spontaneous bipartition + biclique fragmentation (q=4, J=-0.6, lam=2.5, k=0, N=40, 64). Passed g2 spontaneous bipartition 100% (24/24 strictly bipartite, tri/N=0.000, frust=0.0000 with zero hard constraints), but strictly refuted on g3 biclique collapse (lcc=1.000, sq/N=0.648/0.379 matching random bipartite rewires) due to fixed-q entropy barrier (~86-172 nats, q*>35-40) and single-domain Neel blindness; exact MAP/large-q K_{d0,d0} theorem certified [DERIVED].",
       "confidence": 1.0,
       "source_ref": "results/EXP-024/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4743,7 +4767,7 @@
       "evidence": "Open discovery test of local common-neighbor congestion (cn<=2, k=1.5) inside single-rule antiferromagnetic spin-graph co-evolution (N=40, 64). Achieved 24/24 strictly bipartite connected graphs (tri/N=0.000, lcc=1.000, frust=0.0000) with suppressed cn>2 pairs (0.08/run), but strictly refuted on g4/g5 spatial extension (dist_ratio=1.024/1.030 vs unconstrained rewires and 0.989/0.994 vs matched bipartite rewires).",
       "confidence": 1.0,
       "source_ref": "results/EXP-024/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4753,7 +4777,7 @@
       "evidence": "High-q (q=384) paramagnetic ferromagnetic co-evolving spin-graph clique collapse via exact Rao-Blackwellized Block-Gibbs sampler (J=+0.25, lam=16, k=0, N=32, 48). Dynamically confirmed Proposition 1: tri/N=1.926/1.682, lcc=0.281/0.328, 0/16 bipartite, exact census 31 K_5 + 5 K_6 (N=32) and 45 K_5 (N=48), mean_deg=4.12/4.01.",
       "confidence": 1.0,
       "source_ref": "results/EXP-026/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4763,7 +4787,7 @@
       "evidence": "High-q (q=384) paramagnetic antiferromagnetic co-evolving spin-graph biclique collapse (J=-0.25, lam=16, k=0, N=32, 48). Dynamically confirmed Proposition 2: 0.000 tri/N, 16/16 strictly bipartite, sq/N=4.500 (N=32, 32/32 exact K_{4,4} across 8/8 seeds, lcc=0.250) and sq/N=4.250 (N=48, 41/46 exact K_{4,4}, lcc=0.193), deg=4.00.",
       "confidence": 1.0,
       "source_ref": "results/EXP-026/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4773,7 +4797,7 @@
       "evidence": "High-q (q=384) paramagnetic antiferromagnetic + local cn<=2 condensation test of Theorem 3 (J=-0.25, lam=16, k=6, N=32, 48). Passed N=32 cleanly (8/8 bipartite, tri/N=0, sq/N=1.320=4.83x null, lcc=0.531, cn02=0.789; exact census 4 Heawood complements + 2 Q_4 hypercubes), but strictly refuted at N=48 (lcc=1.000, sq/N=0.586, sw_acc=0.092) where Theta(ln N) graph entropy deficit (2.735 nats/v vs 1.932 fluid-to-crystal gain) places q=384 on the connected fluid side; Theorem 3 certified [DERIVED].",
       "confidence": 1.0,
       "source_ref": "results/EXP-026/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4783,7 +4807,7 @@
       "evidence": "Exact equilibrium dense-clique collapse of Lamas's Coherence-Curvature Model (arXiv:2511.13423v3) upon restoring the exact Hastings factor (N=32, 48). Passed N=48 decisively (exact_mh <d>=25.56 vs no_hastings 4.74, H_ccm=-11.11 vs -1.24), but strictly refuted at N=32 where even no_hastings collapsed dense (<d>=11.67 > 7.0 vs exact_mh 18.73), confirming the N-dependent missing-Hastings bias.",
       "confidence": 1.0,
       "source_ref": "results/EXP-028/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4793,7 +4817,7 @@
       "evidence": "Small-world expander critique of Lamas's no-Hastings CCM protocol (arXiv:2511.13423v3). Confirmed zero spatial extension beyond degree-matched rewires (dist_ratio=0.998 at N=32, 0.988 at N=48, 8/8 < 1.000) and exposed fixed-window d_s[2..16] saturation artifacts (K_48 yields d_s=2.40; dense cliques yield 2.46), but strictly refuted on N=32 mean_kappa (+0.179) and N=48 zero-curvature distance gap (11.4% > 10%).",
       "confidence": 1.0,
       "source_ref": "results/EXP-028/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4803,7 +4827,7 @@
       "evidence": "Open discovery test of exact LP Ollivier-Ricci flatness (sum kappa^2 + soft degree-4) without hard degree, bipartition, or square rules (N=32, 48). Achieved <d>=4.01, rms_kappa=0.108 (N=32) / 0.135 (N=48), and N=48 dist_ratio=1.185 (CI [1.124, 1.283]), but strictly refuted on N=32 dist_ratio (1.035 < 1.15) and N=48 rms_kappa (0.135 > 0.120); Role 6 found N=48 outlier s2 (1.509) is a pinched 1-vertex dumbbell while the 7 non-pinched quasi-flat seeds average dist_ratio=1.139.",
       "confidence": 1.0,
       "source_ref": "results/EXP-028/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4813,7 +4837,7 @@
       "evidence": "Spontaneous antiferromagnetic bipartition (q=4, J=-0.60) coupled to exact LP Ollivier-Ricci flatness (gamma=24, lam=6) in 12,000 single MC steps (N=48, 64). Strictly refuted (0/16 bipartite, rms_kappa=0.141/0.149 worse than pure_ricci_flat 0.121/0.136): Role 6 diagnosed kinetic arrest plus q=4 inter-copy spin-glass domain misalignment (|S_a.S_b|/N=0.728) pinning curvature relaxation.",
       "confidence": 1.0,
       "source_ref": "results/EXP-030/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4823,7 +4847,7 @@
       "evidence": "Non-pinched 3-connected emergent spatial extension from single-rule AF + exact LP Ricci-flatness (N=48, 64). Achieved 32/32 strictly 3-connected runs (zero dumbbells, min bal_cut=10), growing spatial extension r3c=1.125->1.205 (pure 1.130->1.183 vs deg4_null 1.001->1.002) and non-saturated 2D-like d_s_loc(6)=2.11 (d_s_loc(15)=1.78/1.83 vs 1.22 tube), but strictly refuted on 0/16 bipartition and N=48 r3c=1.125 < 1.20.",
       "confidence": 1.0,
       "source_ref": "results/EXP-030/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4833,7 +4857,7 @@
       "evidence": "Single-copy (q=1, J=-2.40) AF spin + 6x deep-annealed (72,000 steps, T=8.00->0.08) exact LP Ricci-flatness unlocks spontaneous bipartition (>=6/8) and deeper rms_kappa (<=0.090) beating pure curvature (N=48, 64). Achieved dramatic flatness leap (frac_flat=0.635/0.533 vs pure 0.521/0.455; all_flat_v=0.313/0.213; squares/N=1.016/0.965), but strictly refuted (1/8 & 0/8 bipartite; rms_kappa=0.110/0.126 > pure 0.102/0.110): Role 6 discovered exact odd-(3,5)-free quarter-integer curvature quantization kappa=(M-2)/4 (3,508/3,508 edges) and exact q=1 magnetization lock |E++|-|E--|=2M trapping 8/15 runs at |M|=2.",
       "confidence": 1.0,
       "source_ref": "results/EXP-032/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4843,7 +4867,7 @@
       "evidence": "Single-rule q=1 AF + deep exact LP Ricci-flatness produces non-pinched, anti-tube, size-growing 2D spatial extension (N=48, 64). Passed 16/16 3-connected (15/16 4-connected), r3c=1.205->1.239, growing mean_dist (3.494->3.898), N=64 min_bal_cut=10, d_s_loc(15)=1.760 (vs 1.22 tube), p6N=6.95, and rw/diam=0.752, but strictly refuted on N=48 min_bal_cut=6 (one necked seed s5), N=64 dist_ratio_bip_3c=null (0/8 bipartite), and N=64 reeb_1width=5.875 < 6.0 (one elongated seed s4 while 7/8 hit 6).",
       "confidence": 1.0,
       "source_ref": "results/EXP-032/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4853,7 +4877,7 @@
       "evidence": "Matched-Hamiltonian causal test of R=10 geometric Parallel Tempering + exact AF Wolff cluster flips vs matched-compute SA (180,000 steps, J=-2.4, gamma=24, lam=6, N=36, 48). Strictly refuted: SA beat geometric PT-Wolff (bip 5/6 & 1/6 vs 1/6 & 0/6; H=-156.4/-186.0 vs -146.9/-180.4) because geometric spacing yielded 0 Hot->Cold round trips (upper swap bottlenecks 1.0%-3.7% across T in [1.19, 7.50]) while giving each replica 10x fewer steps.",
       "confidence": 1.0,
       "source_ref": "results/EXP-034/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4863,7 +4887,7 @@
       "evidence": "Balanced-ratio (J=-3.0, gamma=12, lam=7.5) PT + AF Wolff achieves high-rate spontaneous bipartition (>=5/6) and non-pinched, anti-1D 2D spatial extension (N=36, 48). Passed 11/12 bipartite (6/6 & 5/6), 12/12 |M|=0, 12/12 4-connected (min_bal_cut=10), flatE=0.836/0.690, growing mean_dist (3.015->3.394), and anti-1D d_s_loc(15)=1.72 & rw=5.67 (vs C24[2K1] 0.99 & 4), but strictly refuted on rms_kappa (0.107/0.136 > 0.090) and r3c_bip (1.099/1.129 < 1.15; ideal C6xC6 is 1.120) due to 19%-23% K_{2,3}-branched 3-square flat traps.",
       "confidence": 1.0,
       "source_ref": "results/EXP-034/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4873,7 +4897,7 @@
       "evidence": "Strong 2-hop local congestion (eta=4.0) eliminates K_{2,3} non-manifold traps and deepens Ricci flatness (<=0.075) & 2-square fraction (>=0.85) across N=36, 48. Strictly refuted: eta=4.0 eliminated 100% of cn>2 pairs (0/16) and raised N=48 d_s_loc_15 to 1.81 (1.82 in PT with 1.1 round trips), but blocked 5/7 downhill defect-healing switches across cn=3 transition states (rms=0.085/0.118, N=48 flatE=0.752).",
       "confidence": 1.0,
       "source_ref": "results/EXP-036/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4883,7 +4907,7 @@
       "evidence": "Single-rule coordinate-free crystallization into exact defect-free closed flat 2D manifolds (T^2 / K^2) under cn<=2 (eta=4.0) at N=36, 48. Strictly refuted on primary arm (0/16 perfect surfaces; N=36 s6 finished 1 switch away), while the eta=0.0 pure 3-term ablation (no_cn2_af_ricci_sa_wolff) achieved the lab's first coordinate-free crystallization of 2 exact defect-free flat 2D manifolds at N=36 (s1 twisted torus Cay(Z_36,{+-1,+-5}), s4 diagonal-glide Klein bottle; H=-216.0, rms_kappa=0.000, max_cn=2, 0 hard constraints). Theorem 1 (cn2_ricci_flat_surface_theorem.md) certified [DERIVED] (proved_theorems: 11->12).",
       "confidence": 1.0,
       "source_ref": "results/EXP-036/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4893,7 +4917,7 @@
       "evidence": "Gentle 2-hop congestion (eta=0.50) + 260k-step SA-Wolff with cold polish crystallizes exact defect-free closed flat 2D manifolds at both N=36 (>=4/8) and N=48 (>=2/8). Strictly refuted (0/8 at N=36, 0/8 at N=48; rms=0.082/0.102, 2sq=0.826/0.797, gt2sq=0.113/0.092 despite 16/16 bipartition & 4-connectivity): Role 6 proved premature freezing at T=0.34 (110k dead steps, only 19% budget in T in [0.35,0.90], 50% wasted cold add/del proposals, 28/30 runs strict 1-switch local minima), and demonstrated that 2-cycle cyclic warm annealing (T=0.80->0.08 x2, 2-switch moves) under the EXACT constant eta=0.5 Hamiltonian crystallizes 3/8 archived N=48 defect graphs to exact H=-288.0 flat 2D manifolds. Proof #12 (ricci_flat_quantization_and_k23_nonmanifolds.md) formally certified [DERIVED] (proved_theorems: 12->13).",
       "confidence": 1.0,
       "source_ref": "results/EXP-038/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4903,7 +4927,7 @@
       "evidence": "Non-pinched 2D spatial geometry (r3c_bip >= 1.11/1.14, d_s_loc_15 >= 1.68, rw >= 5.5) and prospective eta=0.0 crystallization replication on fresh seeds [38038, 73] (N=36, 48). Passed 16/16 4-connectivity (min_bal=12/10), growing mean_dist (2.982->3.399), N=48 d_s_loc_15=1.801 & rw=6.00 (8/8 runs at 6), AND prospective eta=0.0 replication of 2/8 exact N=36 flat 2D manifolds (s0 diagonal-glide K^2 + s3 new non-cyclic twisted torus Cay(Z_2 x Z_18, {+-(1,4),+-(0,1)})), but strictly refuted on r3c_bip (1.091/1.131 < 1.11/1.14).",
       "confidence": 1.0,
       "source_ref": "results/EXP-038/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4913,7 +4937,7 @@
       "evidence": "Constant single-rule Theorem 1 Hamiltonian (eta=0.50, 80/20 switch-weighted kernel, damped 3-wave cyclic warm annealing, 280k steps) crystallizes exact defect-free flat 2D manifolds at both N=36 (>=4/8) and N=48 (>=2/8). Passed 100% of N=36 sub-gates (5/8 perfect: 3 T^2 + 2 K^2, rms=0.028, flat=97%, 2sq=94%, gt2=4.7%, null=0/8; plus 5/8 in eta=1.00 incl. two maximally compact L_sys=8 tori), but strictly refuted at N=48 (0/8 perfect, 5/8 bip) due to Phase 0 add/del starvation (6k vs 55k draws locking 7/16 N=48 runs at |E|=97).",
       "confidence": 1.0,
       "source_ref": "results/EXP-040/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4923,7 +4947,7 @@
       "evidence": "Exact HiGHS MILP min-bisection (>=8), size-growing 2D geometry, anti-1D dimension/width at N=48, and single-quantum eta=1.0 robustness under EXP-040 Amendment 1. Passed 16/16 certified MILP bisection (min_bal_dual_lb=12/8), r3b_36=1.112, mean_dist growth, N=48 ds15=1.724 & rw=5.75, and eta=1.0 5/8 N=36 crystals, but strictly refuted on r3b_48 (1.128 < 1.14) and eta10_gt2sq_48 (0.0506 > 0.05).",
       "confidence": 1.0,
       "source_ref": "results/EXP-040/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4933,7 +4957,7 @@
       "evidence": "Astra Amendment 1 non-circular spin-blind flat-surface paired advantage of cyclic_warm_eta05 over J=0 null at each size (N=36, 48). Passed at N=36 (5/8 vs 0/8, paired advantage +0.625, exact one-sided sign-test p=0.03125), strictly refuted at N=48 (0/8 vs 0/8).",
       "confidence": 1.0,
       "source_ref": "results/EXP-040/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4943,7 +4967,7 @@
       "evidence": "Exact-sector uniform labelled mass of compact flat square surfaces (L^2>=N) exceeds thin surfaces (16L^2<=9N) at all eight admissible sizes N=36..480 (1,048 intrinsic classes, 526 bipartite). Strictly refuted at N=72, 144, 240, 480 (at N=480 thin=63.79% vs compact=22.62%); analytic Theorem #14 proves 3 bounded-systole L=6 Klein classes hold exact share (r+6)/(3r+4) -> 1/3 along N=6r for prime r>=5.",
       "confidence": 1.0,
       "source_ref": "results/A01/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4953,7 +4977,7 @@
       "evidence": "Labelled orbit weighting (1/|Aut|) increases compact flat-surface share relative to unweighted class counts across N=36..480. Strictly refuted at six sizes (N=48, 72, 96, 144, 240, 480) because low-symmetry Klein bottles (|Aut|=4p) dominate labelled weight.",
       "confidence": 1.0,
       "source_ref": "results/A01/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4963,7 +4987,7 @@
       "evidence": "Coordinate-free radius-one reversible transport on 526 bipartite A01 flat surfaces (12,624 matched trials, 57/57 tests) achieves exact reversibility, strict light-cone bounds, and localized-particle echo suppression vs matched degree-4 controls, while follow-up revealed initial-condition reversal at N=480 (-71% localized vs +67% shuffled).",
       "confidence": 1.0,
       "source_ref": "results/A02/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4973,7 +4997,7 @@
       "evidence": "Under balanced-circuit controls matching both conserved-current count and circuit lengths at N=480 (15/15 gates, 71/71 tests), intrinsic flat-surface routing suppresses localized-particle echo damage by 70% (15.88 vs 52.74 bits) and amplifies shuffled-particle damage by +62% (79.07 vs 48.80 bits), explained by exact unique-shortest-path survival Theorem #15 P_survival(k)=[1-p(1-p)]^k.",
       "confidence": 1.0,
       "source_ref": "results/A03/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4983,7 +5007,7 @@
       "evidence": "Exact replay matches both anchor arms and all controls on the selected network.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008r/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -4993,7 +5017,7 @@
       "evidence": "Refreshing the exchanged pair suffices for the selected switch. Without both updates the other 31 drives alone fail to preserve it. Either single exchange update also suffices.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008r/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5003,7 +5027,7 @@
       "evidence": "The single-step pulse panel reproduces all initial changes and the fixed-curvature controls return to the initial graph.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008q/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5013,7 +5037,7 @@
       "evidence": "Recomputed curvature maintains the same selected switch after withdrawal of all four pulses under exact conditional dynamics.",
       "confidence": 1.0,
       "source_ref": "results/EXP-008q/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5024,7 +5048,7 @@
       "source_ref": "experiments/EXP-008n/SPECIFICATION.md",
       "verifier": "reports/verification/check_008n.py",
       "confidence": 1.0,
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5035,7 +5059,7 @@
       "source_ref": "experiments/EXP-008o/SPECIFICATION.md",
       "verifier": "reports/verification/check_008o.py",
       "confidence": 1.0,
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5046,7 +5070,7 @@
       "source_ref": "experiments/EXP-008p/SPECIFICATION.md",
       "verifier": "reports/verification/check_008p.py",
       "confidence": 1.0,
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5057,7 +5081,7 @@
       "source_ref": "experiments/EXP-008q/SPECIFICATION.md",
       "verifier": "reports/verification/check_008q.py",
       "confidence": 1.0,
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5068,7 +5092,7 @@
       "source_ref": "experiments/EXP-008s/SPECIFICATION.md",
       "verifier": "reports/verification/check_008s.py",
       "confidence": 1.0,
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5079,7 +5103,7 @@
       "source_ref": "experiments/EXP-008s/SPECIFICATION.md",
       "verifier": "reports/verification/check_008s.py",
       "confidence": 1.0,
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5090,7 +5114,7 @@
       "source_ref": "experiments/EXP-008r/SPECIFICATION.md",
       "verifier": "reports/verification/check_008r.py",
       "confidence": 1.0,
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5101,7 +5125,7 @@
       "source_ref": "experiments/EXP-008t/SPECIFICATION.md",
       "verifier": "reports/verification/check_008t.py",
       "confidence": 1.0,
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5112,7 +5136,7 @@
       "source_ref": "experiments/EXP-008t/SPECIFICATION.md",
       "verifier": "reports/verification/check_008t.py",
       "confidence": 1.0,
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5123,7 +5147,7 @@
       "source_ref": "experiments/EXP-008u/SPECIFICATION.md",
       "verifier": "reports/verification/check_008u.py",
       "confidence": 1.0,
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5134,7 +5158,7 @@
       "source_ref": "experiments/EXP-008v/SPECIFICATION.md",
       "verifier": "reports/verification/check_008v.py",
       "confidence": 1.0,
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5145,7 +5169,7 @@
       "source_ref": "experiments/EXP-008v/SPECIFICATION.md",
       "verifier": "reports/verification/check_008v.py",
       "confidence": 1.0,
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5155,7 +5179,7 @@
       "evidence": "Explains why margolus_gas revives periodically and suppresses macroscopic echo irreversibility 12x-21x despite fast microscopic butterfly spreading.",
       "confidence": 1.0,
       "source_ref": "mathematics/proofs/margolus_gas_line_invariants.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5165,7 +5189,7 @@
       "evidence": "Replaces rectangular droplet with non-Cartesian circular disk and extends OTOC to L=192 T=80.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-020b/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5175,7 +5199,7 @@
       "evidence": "Evaluates post-relaxation [L, 2L] window and exact L non-trivial line momenta on fresh seeds [20203, 44].",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-020c/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5185,7 +5209,7 @@
       "evidence": "Runs blind metric recovery, Ising criticality, and bijective bipartite CA directly on archived EXP-017 crystallized surfaces.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-022/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5195,7 +5219,7 @@
       "evidence": "Fixes un-permutation indexing bug and confirms H071b double critical crossover on fresh seeds [22023, 46].",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-022b/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5205,7 +5229,7 @@
       "evidence": "Establishes exact MAP/large-q clique and biclique maximization while EXP-024 empirically maps the fixed-q=4 combinatorial entropy barrier and 100% spontaneous antiferromagnetic bipartition.",
       "confidence": 1.0,
       "source_ref": "mathematics/proofs/coevolving_spin_graph_fragmentation.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5215,7 +5239,7 @@
       "evidence": "Replaces frozen EXP-017 substrates with one single co-evolving spin-graph Hamiltonian without hard degree-4, bipartition, or square rules.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-024/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5225,7 +5249,7 @@
       "evidence": "Proves that local cn<=2 paramagnetic antiferromagnetic co-evolution uniquely maximizes O(tau^4) on <=16-vertex (0,2)-graphs (Heawood complement 14 and Q_4 16), dynamically confirmed at N=32 in EXP-026.",
       "confidence": 1.0,
       "source_ref": "mathematics/proofs/cn2_hypercube_fragmentation.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5235,7 +5259,7 @@
       "evidence": "Crosses EXP-024's q=Omega(ln N) entropy barrier inside the paramagnetic phase (q=384, |J|=0.25) via exact Rao-Blackwellized Block-Gibbs dynamics.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-026/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5245,7 +5269,7 @@
       "evidence": "Moves beyond pairwise spin-graph island collapse to stress-test Lamas (2026) Coherence-Curvature Model and exact LP Ollivier-Ricci flatness.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-028/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5255,7 +5279,7 @@
       "evidence": "Proves pairwise K_N < G_4 energy dominance across N in [10,187], exact 4-regular curvature examples, and repaired Proposition 1(3) local transition-odds suppression r/h (path non-independent); re-certified [DERIVED] by Astra High in research/astra/A01/proof_reaudit_ff09fd3.md.",
       "confidence": 1.0,
       "source_ref": "mathematics/proofs/ccm_hastings_and_flat_ricci.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5265,7 +5289,7 @@
       "evidence": "Couples spontaneous AF spins with exact incremental local LP Ollivier-Ricci flatness at N=48, 64 with strict 3-connectivity and non-saturated local spectral-dimension diagnostics.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-030/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5275,7 +5299,7 @@
       "evidence": "Replaces q=4 spin copies with q=1 (J=-2.40) and 6x deeper paramagnetic annealing (72,000 steps, T=8.00->0.08), revealing odd-(3,5)-free quarter-integer curvature quantization and the |E++|-|E--|=2M magnetization conservation lock.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-032/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5285,7 +5309,7 @@
       "evidence": "Tests R=10 Parallel Tempering + exact AF Wolff cluster flips vs matched-compute SA at N=36, 48; achieves 11/12 bipartite & 94.4% flat runs while exposing geometric PT swap bottlenecks and 19%-40% K_{2,3}-branched 3-square flat local minima.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-034/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5295,7 +5319,7 @@
       "evidence": "Proves H(S,G) >= -2|J|N with equality iff the 4-cycle complex K(G) is a closed flat Euclidean 2-torus or Klein bottle (zero square counting); Role 6 certified [DERIVED] in EXP-036.",
       "confidence": 1.0,
       "source_ref": "mathematics/proofs/cn2_ricci_flat_surface_theorem.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5305,7 +5329,7 @@
       "evidence": "Tests 2-hop congestion eta=4 vs eta=0 ablation; eta=0 pure 3-term AF+Ricci+soft-deg4 rule crystallized first 2 exact defect-free closed flat 2D manifolds at N=36 (twisted torus + diagonal-glide Klein bottle) while diagnosing eta=4 cn=3 transition-state blocking.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-036/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5315,7 +5339,7 @@
       "evidence": "Repaired Proposition 3(3) global minimum domain to 2*lam>|J| (or 4-regular graphs) after Astra Audit #2 K_{18,18} counterexample; formally re-certified [DERIVED] by Astra High in research/astra/A01/proof_reaudit_ff09fd3.md.",
       "confidence": 1.0,
       "source_ref": "mathematics/proofs/ricci_flat_quantization_and_k23_nonmanifolds.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5325,7 +5349,7 @@
       "evidence": "Tests gentle eta=0.5 2-hop congestion + 260k-step SA-Wolff on fresh seeds; prospectively replicates 2/8 exact N=36 flat 2D manifolds in pure eta=0.0 (s0 K^2 + s3 new twisted torus Cay(Z_2 x Z_18)) while diagnosing premature T=0.34 freezing and demonstrating 3/8 N=48 single-rule crystallization under cyclic warm annealing.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-038/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5335,7 +5359,7 @@
       "evidence": "Tests constant single-rule 80/20 switch-weighted damped 3-wave cyclic warm annealing (Amendment 1, exact HiGHS MILP bisection, spin-blind null gate): hits 10/16 (62.5%) exact N=36 flat 2D manifolds across 5 A01 classes (p=0.03125 vs 0/8 null) while diagnosing Phase 0 add/del starvation at N=48 and proving 6/32 fresh N=48 crystallization cure for EXP-042.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-040/AMENDMENT_1.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5345,7 +5369,7 @@
       "evidence": "Proves exact bipartite torus mass (r-1)/(12r) vs three L=6 Klein classes (r+6)/(3r+4) -> 1/3 along N=6r for prime r>=5, ruling out universal suppression of thin surfaces by labelling alone; independently verified [DERIVED] by Role 6 in adversarial_review_exp040.md.",
       "confidence": 1.0,
       "source_ref": "research/astra/A01/REPORT.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5355,7 +5379,7 @@
       "evidence": "Builds independent intrinsic all-square quotient classifier validated on EXP-036/038 crystals and enumerates all 1,048 flat square surfaces (526 bipartite) across N=36..480.",
       "confidence": 1.0,
       "source_ref": "research/astra/A01/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5365,7 +5389,7 @@
       "evidence": "Tests coordinate-free radius-one reversible transport across all 526 A01 bipartite flat surfaces (12,624 matched trials, 57/57 tests), exposing localized (-71%) vs shuffled (+67%) echo reversal.",
       "confidence": 1.0,
       "source_ref": "research/astra/A02/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5375,7 +5399,7 @@
       "evidence": "Proves exact non-branching survival probability [1-p(1-p)]^k along a unique shortest path plus fixed-mass generating function and sharp distinguished-port counterexample; independently verified [DERIVED] by Role 6 in adversarial_review_exp040.md.",
       "confidence": 1.0,
       "source_ref": "research/astra/A03/SURVIVAL.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5385,7 +5409,7 @@
       "evidence": "Isolates intrinsic flat-surface geometry under balanced-circuit controls matching both conserved-current count and circuit lengths (15/15 gates, 71/71 tests; -70% localized vs +62% shuffled damage at N=480).",
       "confidence": 1.0,
       "source_ref": "research/astra/A03/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5395,7 +5419,7 @@
       "evidence": "Tests 34-stage two-regime Phase-0 + 3-wave schedule (n=12 paired seeds, 48/48 integer-LP + MILP verified): hits 5/12 N=36 exact flat 2D manifolds incl. first-ever C_6 x C_6 (torus-6-0-6, p=0.03125 vs null) while diagnosing Phase-0 T>=1.30 crossover, eta=0.50 K_{2,3} trap, and ~96% global 2-switch waste at N=48; Role 6 exact local z-switch benchmark hits 5/12 (41.7%) fresh N=48 crystals across 5 distinct A01 classes.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-042/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5405,7 +5429,7 @@
       "evidence": "Proves conservation of signed circuit currents J(x) and mass M(x) under free ticks and head-on collisions, yielding exact Hamming-distance lower bound with 0 violations across 167,424 trajectories and ruling out 12,167 mass-1 returns independently.",
       "confidence": 1.0,
       "source_ref": "research/astra/A04/CURRENTS.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5415,7 +5439,7 @@
       "evidence": "Intervenes directly with an identical forced 3-port split across 109 A03 classes (8/8 preregistered comparisons passed, 86/86 tests A01-A04) and independently verifies all 48/48 EXP-040 terminal graphs (10 exact surfaces across 5 A01 classes).",
       "confidence": 1.0,
       "source_ref": "research/astra/A04/REPORT.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5425,7 +5449,7 @@
       "evidence": "Frozen A02 transfer on all 48 EXP-040 terminal graphs (research/astra/A04/TRANSFER_040.md) independently confirms all 10 exact surfaces across 5 A01 classes and identifies 3 E=1 false positives.",
       "confidence": 1.0,
       "source_ref": "research/astra/A04/TRANSFER_040.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5435,7 +5459,7 @@
       "evidence": "Eliminates 100% of |E|=97, K_{2,3}, and pinched-cut defects across 24/24 primary runs (48/48 standalone verified max_raw_diff=0.0): hits 7/12 (58.3%) N=36 compact crystals and first-ever prospective 2/12 N=48 crystals (torus-6-2-8 & diagonal-6-8-0, 0 thin), passing H082b & H082c cleanly while missing H082a by 1 crystal (2/12 < 3/12); Role 6 8-wave high-local benchmark jumps N=48 to 11/16 (68.8%) for EXP-046.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-044/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5445,7 +5469,7 @@
       "evidence": "Applies 63-stage 8-wave high-local (0.01,0.94,0.05) schedule (518k steps, eta=2.0, unweakened thresholds) and passes 3/3 pre-registered gates (H083a/b/c OBSERVED, 48/48 standalone verified max_raw_diff=0.0, bit-exact replay & Role 6 audited): 8/12 (66.7%, 6 compact classes, p=0.0039) at N=36 and 7/12 (58.3%, 3 compact L=8 + 4 intermediate L=6, 0 thin, p=0.0078) at N=48 vs 0/24 null (pooled p=3.05e-5; 24/24 MILP bal>=12), advancing Stage 2 SPACE 2/4 -> 3/4 (14/28).",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-046/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5455,7 +5479,7 @@
       "evidence": "Proves N=8K cube-foam weight exceeds all flat surfaces combined for fixed beta and beta(N) <= (3/4) ln N - C via Poisson limit E[B1]=4, E[B2]->4.5, P->exp(-8.5); Role 6 audited and certified as Theorem #17 (proved_theorems=17).",
       "confidence": 1.0,
       "source_ref": "mathematics/proofs/flat_sheets_need_growing_beta.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5465,7 +5489,7 @@
       "evidence": "Exact enumeration matches OEIS A111361 across n=8..34 squares (1,074 surfaces independently verified by check_019.py); 6-ladder tempering passes H066a/b/c (1.034-1.169x within 1.35x; 6/6 warm sphere vs 6/6 cold flat at N=36), while Role 6 exposes T(34,1,9) narrow-doorway flat deficit (0 visits in 5k replay), N=36 start split (1.220 vs 0.876), and two_projective non-ergodicity (0/6 at N=36).",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-019/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5475,7 +5499,7 @@
       "evidence": "Tests blind local AF heat-bath recovery (F1=0.9987, recall=1.0000, rho_S=0.9941), 144-chain Wolff double crossover (min T_eff=6236, chi48=1.80x RRG-4), and 768-run bijective bipartite CA (0 rev/lc errors, H084c PASS) on all 48 EXP-046 graphs + 24 RRG-4 controls: 13/13 crystal-vs-RRG-4 checks pass while H084a/b fail strictly vs J=0 null dumbbells (72/72 verified, Role 6 audited).",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-047/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5485,7 +5509,7 @@
       "evidence": "Role 6 proved 5/12 N=48 no_spin_8w_null 4-regular graphs pinch into 2-edge-cut dumbbells (node_conn=1-2, Fiedler~0.06), driving bimodal lobe decoupling (p=0.63 -> U4=0.462, chi_conn=2.611, r(U4,node_conn)=+0.9805 p=4.9e-17).",
       "confidence": 1.0,
       "source_ref": "reports/negative_results/adversarial_review_exp047.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5495,7 +5519,7 @@
       "evidence": "Scales constant Theorem 1 Hamiltonian (J=-3, g=10, lam=7.5, eta=2.0) to N=48,64 via 66-stage Burgers-resetting glide schedule (2.016M steps, exact equal-deg Birkhoff ORC verified 0.0 vs MCF across 97 graphs/2240 edges) against matched J=0 -3|E| edge-reward control: hits 11/12 (91.7%) N=48 and first-ever prospective 3/12 (25.0%, 3/3 compact L=8, 0 thin) N=64 crystals vs 0/24 -3|E| control (pooled p=6.104e-5; H084a/c OBSERVED, H084b REFUTED strictly due to bipartite-layer bug in compute_reeb_1width; post-hoc exact EXP-046 rw=6.500).",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-048/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5505,7 +5529,7 @@
       "evidence": "Removes hard global connectivity completely (0 Tarjan/BFS checks, unconstrained ER starts, all-1024-graph N=5 & all-64-graph N=4 Boltzmann verified) and cures |E|=129 & Reeb bug: 24/24 self-connect from 15/24 disconnected starts, 24/24 exact deg=4, 9/12 N=48 & 2/12 compact L=8 N=64 vs 0/24 -3|E| control (pooled p=4.883e-4, H086c PASS; H086a/b REFUTED strictly on N=64 yield 2/12<3/12 and pinched s4/s6 MILP lb=8,6<10; 48/48 max_raw_diff=0.0, 4/4 bit-exact replays).",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-050/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5515,7 +5539,7 @@
       "evidence": "Independent review dissected N=64 s6 (30+34 lobes, 4-edge umbilical collar, lam3/lam2=7.17x, 11/11 defects within d<=1 of collar, 100% Ricci-flat lobe interiors) and s4 (28+36 lobes, 6-edge collar, 19/21 defects on collar), proving free-topology cooling can trap incipient connected-sum surfaces M1#M2.",
       "confidence": 1.0,
       "source_ref": "reports/negative_results/adversarial_review_exp050.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5525,7 +5549,7 @@
       "evidence": "EXP-050 pre-registered gate H086a outcome independently verified on 48/48 graphs (max_raw_diff=0.0) and audited.",
       "confidence": 1.0,
       "source_ref": "results/EXP-050/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5535,7 +5559,7 @@
       "evidence": "EXP-050 pre-registered gate H086b outcome independently verified on 48/48 graphs (max_raw_diff=0.0) and audited.",
       "confidence": 1.0,
       "source_ref": "results/EXP-050/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5545,7 +5569,7 @@
       "evidence": "EXP-050 pre-registered gate H086c outcome independently verified on 48/48 graphs (max_raw_diff=0.0) and audited.",
       "confidence": 1.0,
       "source_ref": "results/EXP-050/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5555,7 +5579,7 @@
       "evidence": "Proves universal single-component upper bound a_N <= (5/2) sigma_1(N)/N, explicit exp(sqrt(N)/(3 sqrt(2))) multi-component growth via diagonal-6-q-0 (|Aut|=24), asymptotic fission P_eq(conn)->0 (crossing <50% at N=96: 36.08%, N=120: 24.50%), and sub-extensive cure beta*alpha(N) >= ln N + 2 ln(1+ln N) + omega(1); independently audited & certified [DERIVED] (proved_theorems=18).",
       "confidence": 1.0,
       "source_ref": "mathematics/proofs/unconstrained_flat_surface_fission_theorem.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5565,7 +5589,7 @@
       "evidence": "Unconstrained R=12 PT (T in [0.28, 1.35], zero connectivity guards, all-1024-graph N=5 PT Boltzmann verified) fuses 12/12 balanced two-lobe ER starts (9/12 combined N=48 flat crystals) while exact two-tori starts lock 12/12 in 2 components (paired p=2.441e-4, round trips 0.33/0.0 vs 4.0/5.5); 36/36 + EGF verified max_raw_diff=0.0, 2/2 bit-exact replays.",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-052/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5575,7 +5599,7 @@
       "evidence": "EXP-052 pre-registered gate H088a PASSED and independently audited (36/36 + EGF max_raw_diff=0.0, 2/2 bit-exact replays).",
       "confidence": 1.0,
       "source_ref": "results/EXP-052/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5585,7 +5609,7 @@
       "evidence": "EXP-052 pre-registered gate H088b PASSED and independently audited (36/36 + EGF max_raw_diff=0.0, 2/2 bit-exact replays).",
       "confidence": 1.0,
       "source_ref": "results/EXP-052/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5595,7 +5619,7 @@
       "evidence": "EXP-052 pre-registered gate H088c PASSED and independently audited (36/36 + EGF max_raw_diff=0.0, 2/2 bit-exact replays).",
       "confidence": 1.0,
       "source_ref": "results/EXP-052/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5605,7 +5629,7 @@
       "evidence": "Proves exact mixed-degree curvature formula (verified across 4,495 edges / 143 graphs to 4.44e-16), complete classification of flat bipartite (0,2)-graphs into 2D-regular cross-polytopal complexes & {2,4}-mixed diagonal-boundary strips, zero-target-degree staircase r in (4D-2,4D), and sharp discharging threshold gamma > 72(6-r)alpha for 3->4 valence jump; audited & certified [DERIVED] (proved_theorems=19).",
       "confidence": 1.0,
       "source_ref": "mathematics/proofs/dimension_free_wedge_ricci_quantization_theorem.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5615,7 +5639,7 @@
       "evidence": "Deletes explicit target degree 4 completely via pure 1-hop wedge cost alpha*C(d_i,2): 8/8 exact 1D cycles, 7/16 exact 2D crystals vs 0/16 spinless ctrl (p=0.0078), 8/8 paired curvature-forced 3->4 jumps at r=5.75 (d4: 11.1%->60.8%, p=0.0078, 4.06x rms drop), and 4/4 3D <d>=5.74 with octahedral links; all 3 gates strictly REFUTED on 1-run/metastability/sc=1 margins (60/60 verified max_raw_diff=6.22e-15, 2/2 replays).",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-054/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5625,7 +5649,7 @@
       "evidence": "Role 6 dissection of dim3_r11 N=38 s3 showed 4/6 exact K_{2,2,2} octahedral vertices lie in 0 3-cubes and only 1 total Q_3 exists (vs 38 cubes in Cay(Z_38,{+-1,+-7,+-11})), proving local 2-hop flatness is strictly weaker in 3D than 2D.",
       "confidence": 1.0,
       "source_ref": "reports/negative_results/adversarial_review_exp054.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5635,7 +5659,7 @@
       "evidence": "EXP-054 pre-registered gate H089a strictly REFUTED (zero goalpost moving; 60/60 verified max_raw_diff=6.22e-15, 2/2 bit-exact replays).",
       "confidence": 1.0,
       "source_ref": "results/EXP-054/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5645,7 +5669,7 @@
       "evidence": "EXP-054 pre-registered gate H089b strictly REFUTED (zero goalpost moving; 60/60 verified max_raw_diff=6.22e-15, 2/2 bit-exact replays).",
       "confidence": 1.0,
       "source_ref": "results/EXP-054/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5655,7 +5679,7 @@
       "evidence": "EXP-054 pre-registered gate H089c strictly REFUTED (zero goalpost moving; 60/60 verified max_raw_diff=6.22e-15, 2/2 bit-exact replays).",
       "confidence": 1.0,
       "source_ref": "results/EXP-054/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5665,7 +5689,7 @@
       "evidence": "Proves exact Q(G->G')=Q(G'->G) (Hastings=1, zero global |E|), exact component-partition conservation Pi(G')=Pi(G) (zero Tarjan/BFS), irreducibility & single-universe ergodicity on C_N for all N>=3, p_2>0, and necessity of L2 (K_{1,N-1} fixed point); brute-force verified in exact rational arithmetic across 16,127 transitions (0 errors) and certified [DERIVED] (proved_theorems=20).",
       "confidence": 1.0,
       "source_ref": "mathematics/proofs/strictly_local_topological_conservation_theorem.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5675,7 +5699,7 @@
       "evidence": "Dynamically bypasses Theorem 18 equilibrium fission via strictly local topological conservation (50/50 connected, 0 Tarjan/BFS, 0 global moves, 0 Wolff on primary): 6/10 N=36 & 2/6 N=48 exact flat 2D crystals (6/6 exact MILP optima 12..16), 10/10 vs 0/10 local barrier p=0.000977, 0/16 spinless ctrl; all 3 strict composite gates REFUTED (50/50 verified max_raw_diff=6.66e-16, 2/2 bit-exact replays).",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-056/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5685,7 +5709,7 @@
       "evidence": "EXP-056 pre-registered composite gate H090a strictly REFUTED (zero goalpost moving; 50/50 verified max_raw_diff=6.66e-16, 2/2 bit-exact replays).",
       "confidence": 1.0,
       "source_ref": "results/EXP-056/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5695,7 +5719,7 @@
       "evidence": "EXP-056 pre-registered composite gate H090b strictly REFUTED (zero goalpost moving; 50/50 verified max_raw_diff=6.66e-16, 2/2 bit-exact replays).",
       "confidence": 1.0,
       "source_ref": "results/EXP-056/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5705,7 +5729,7 @@
       "evidence": "EXP-056 pre-registered composite gate H090c strictly REFUTED (zero goalpost moving; 50/50 verified max_raw_diff=6.66e-16, 2/2 bit-exact replays).",
       "confidence": 1.0,
       "source_ref": "results/EXP-056/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5715,7 +5739,7 @@
       "evidence": "Proves exact bijectivity, R-involution symmetry, permutation equivariance, unit-speed Lieb-Robinson cones, dispersionless 2-particle parallel solitons, 6-half-step CF-Q2R square breathers, chiral obstruction on Klein bottles (w_1!=0), and exact 3-way holonomy trichotomy (mu_Mob=1/q on all axial Klein bottles); independently verified across all 1,048 A01 surfaces & 13 adversarial graphs (0 exceptions) and certified [DERIVED] (proved_theorems=21).",
       "confidence": 1.0,
       "source_ref": "mathematics/proofs/coordinate_free_emergent_surface_reversibility_theorem.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5725,7 +5749,7 @@
       "evidence": "Evaluates ISPG and CF-Q2R across all 47 archived self-grown flat 2D surfaces (EXP-046/048/050/054) + 6 canonical + 47 bip-RRG-4 controls: 0 reversibility/lightcone errors, 47/47 solitons vs 0.170 active R-PG control (p=7.11e-15), 47/47 breathers (41/41 non-tied, p=4.55e-13), CF-Q2R 2D cone suppression (46/47, p=3.41e-13), 53/53 holonomy trichotomy. REALITY held at 0/4 (static substrate).",
       "confidence": 1.0,
       "source_ref": "experiments/EXP-058/SPECIFICATION.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5735,7 +5759,7 @@
       "evidence": "EXP-058 pre-registered gate H091a: OBSERVED (100/100 verified max_num_diff=0.0, 4/4 bit-exact movie replays).",
       "confidence": 1.0,
       "source_ref": "results/EXP-058/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5745,7 +5769,7 @@
       "evidence": "EXP-058 pre-registered gate H091b: OBSERVED (100/100 verified max_num_diff=0.0, 4/4 bit-exact movie replays).",
       "confidence": 1.0,
       "source_ref": "results/EXP-058/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5755,7 +5779,7 @@
       "evidence": "EXP-058 pre-registered gate H091c: strictly REFUTED (4/5 sub-checks; control active_frac=0.363 vs <0.35) (100/100 verified max_num_diff=0.0, 4/4 bit-exact movie replays).",
       "confidence": 1.0,
       "source_ref": "results/EXP-058/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5765,7 +5789,7 @@
       "evidence": "Verified across 526/526 bipartite A01 surfaces, 189/189 even-N in [18,64], and 8/8 odd-q axial Klein bottles (0 counterexamples); certified [DERIVED] (proved_theorems=22).",
       "confidence": 1.0,
       "source_ref": "mathematics/proofs/all_to_all_emergent_locality_theorem.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5775,7 +5799,7 @@
       "evidence": "Sharp ORC upper bounds verified via SciPy HiGHS LP across 1,772 graphs / 22,845 edges (0 violations); core algebraic identities verified in Lean 4 DiscreteEinsteinHilbert.lean; certified [DERIVED] (proved_theorems=23).",
       "confidence": 1.0,
       "source_ref": "mathematics/proofs/discrete_einstein_hilbert_backreaction_theorem.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5785,7 +5809,7 @@
       "evidence": "Parts 1-2 machine-verified in Lean 4.37.1 (zero sorry, zero custom axioms); 8/8 imbalanced EXP-064 runs saturated sum|d_v-4|=4|M| with exact equality; certified [DERIVED] (proved_theorems=24).",
       "confidence": 1.0,
       "source_ref": "mathematics/proofs/barrier_free_wedge_local_dynamics_theorem.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5795,7 +5819,7 @@
       "evidence": "exp:EXP-060 pre-registered gate H092a: OBSERVED.",
       "confidence": 1.0,
       "source_ref": "results/EXP-060/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5805,7 +5829,7 @@
       "evidence": "exp:EXP-060 pre-registered gate H092b: strictly REFUTED (zero goalpost moving).",
       "confidence": 1.0,
       "source_ref": "results/EXP-060/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5815,7 +5839,7 @@
       "evidence": "exp:EXP-060 pre-registered gate H092c: OBSERVED.",
       "confidence": 1.0,
       "source_ref": "results/EXP-060/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5825,7 +5849,7 @@
       "evidence": "exp:EXP-062 pre-registered gate H093a: strictly REFUTED (zero goalpost moving).",
       "confidence": 1.0,
       "source_ref": "results/EXP-062/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5835,7 +5859,7 @@
       "evidence": "exp:EXP-062 pre-registered gate H093b: strictly REFUTED (zero goalpost moving).",
       "confidence": 1.0,
       "source_ref": "results/EXP-062/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5845,7 +5869,7 @@
       "evidence": "exp:EXP-062 pre-registered gate H093c: strictly REFUTED (zero goalpost moving).",
       "confidence": 1.0,
       "source_ref": "results/EXP-062/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5855,7 +5879,7 @@
       "evidence": "exp:EXP-064 pre-registered gate H094a: strictly REFUTED (zero goalpost moving).",
       "confidence": 1.0,
       "source_ref": "results/EXP-064/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5865,7 +5889,7 @@
       "evidence": "exp:EXP-064 pre-registered gate H094b: strictly REFUTED (zero goalpost moving).",
       "confidence": 1.0,
       "source_ref": "results/EXP-064/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5875,7 +5899,7 @@
       "evidence": "exp:EXP-064 pre-registered gate H094c: OBSERVED.",
       "confidence": 1.0,
       "source_ref": "results/EXP-064/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5885,7 +5909,7 @@
       "evidence": "7 new core theorems verified in Lean 4.37.1 MagnetizationEnergyGap.lean (31 total, zero sorry, zero custom axioms); 32,768 N=5 states verified with min_slack=0.0; 42/42 EXP-068 runs obeyed bound with 14/14 exact saturation; certified [DERIVED] (proved_theorems=25).",
       "confidence": 1.0,
       "source_ref": "mathematics/proofs/universal_magnetization_gap_pt_theorem.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5895,7 +5919,7 @@
       "evidence": "exp:EXP-062b pre-registered gate H095a: OBSERVED.",
       "confidence": 1.0,
       "source_ref": "results/EXP-062b/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5905,7 +5929,7 @@
       "evidence": "exp:EXP-062b pre-registered gate H095b: OBSERVED.",
       "confidence": 1.0,
       "source_ref": "results/EXP-062b/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5915,7 +5939,7 @@
       "evidence": "exp:EXP-062b pre-registered gate H095c: strictly REFUTED (zero goalpost moving).",
       "confidence": 1.0,
       "source_ref": "results/EXP-062b/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5925,7 +5949,7 @@
       "evidence": "exp:EXP-068 pre-registered gate H097a: strictly REFUTED (zero goalpost moving).",
       "confidence": 1.0,
       "source_ref": "results/EXP-068/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5935,7 +5959,7 @@
       "evidence": "exp:EXP-068 pre-registered gate H097b: strictly REFUTED (zero goalpost moving).",
       "confidence": 1.0,
       "source_ref": "results/EXP-068/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5945,7 +5969,7 @@
       "evidence": "exp:EXP-068 pre-registered gate H097c: strictly REFUTED (zero goalpost moving).",
       "confidence": 1.0,
       "source_ref": "results/EXP-068/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5955,7 +5979,7 @@
       "evidence": "6 new core theorems verified in Lean 4.37.1 ContinuousPlaquetteLocality.lean (50 total across 10 modules, zero sorry, zero custom axioms); certified [DERIVED] (proved_theorems=26) after Role 6 Part 2(c) revision; 48/48 EXP-066 runs obeyed Lean retention bound.",
       "confidence": 1.0,
       "source_ref": "mathematics/proofs/continuous_plaquette_locality_theorem.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "DERIVED"
     },
     {
@@ -5965,7 +5989,7 @@
       "evidence": "exp:EXP-066 pre-registered gate H096a: strictly REFUTED (zero goalpost moving).",
       "confidence": 1.0,
       "source_ref": "results/EXP-066/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5975,7 +5999,7 @@
       "evidence": "exp:EXP-066 pre-registered gate H096b: strictly REFUTED (zero goalpost moving).",
       "confidence": 1.0,
       "source_ref": "results/EXP-066/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5985,7 +6009,7 @@
       "evidence": "exp:EXP-066 pre-registered gate H096c: OBSERVED.",
       "confidence": 1.0,
       "source_ref": "results/EXP-066/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -5995,7 +6019,7 @@
       "evidence": "EXP-066b executed Theorem #26 in the strict interior band J1=-108 (r=7.714) on fresh seeds, passing 22/22 pre-registered checks (H100a/b/c OBSERVED), 48/48 opt=True MILP, 0 check_066b mismatches, and hostile Role 6 audit promoting LOCALITY 2/4 -> 3/4 (15/28).",
       "confidence": 1.0,
       "source_ref": "reports/negative_results/adversarial_review_exp066b.md",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -6005,7 +6029,7 @@
       "evidence": "exp:EXP-066b pre-registered gate H100a: OBSERVED (zero threshold relaxation; Role 6 audited).",
       "confidence": 1.0,
       "source_ref": "results/EXP-066b/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -6015,7 +6039,7 @@
       "evidence": "exp:EXP-066b pre-registered gate H100b: OBSERVED (zero threshold relaxation; Role 6 audited).",
       "confidence": 1.0,
       "source_ref": "results/EXP-066b/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -6025,7 +6049,7 @@
       "evidence": "exp:EXP-066b pre-registered gate H100c: OBSERVED (zero threshold relaxation; Role 6 audited).",
       "confidence": 1.0,
       "source_ref": "results/EXP-066b/summary.json",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     },
     {
@@ -6375,6 +6399,36 @@
       "evidence": "Adjusted replica spacing increased visits from slot five from 20 to 33 in 192 matched starts. Twelve of the thirteen extra visits came at 36 sites.",
       "confidence": 1.0,
       "source_ref": "results/EXP-070j/summary.json",
+      "date": "2026-12-31",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-074",
+      "target": "hyp:H115a",
+      "type": "Supports",
+      "evidence": "Eight times more cooling steps closed at least 12 of 24 networks of 64 vertices and beat the usual schedule on paired starts.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-074/summary.json",
+      "date": "2026-12-31",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-074",
+      "target": "hyp:H115b",
+      "type": "Supports",
+      "evidence": "A control without signs and with equal steps closed at most 2 of 24. Fixed signs were not tested here and later proved sufficient.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-074/summary.json",
+      "date": "2026-12-31",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-074",
+      "target": "hyp:H115c",
+      "type": "Contradicts",
+      "evidence": "At least one of 36 networks of 100 vertices closes with sixteen times more steps.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-074/summary.json",
       "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     }

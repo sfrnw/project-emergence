@@ -3155,6 +3155,39 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H115a",
+      "title": "Eight times more cooling steps closed at least 12 of 24 networks of 64 vertices and beat the usual schedule on paired starts.",
+      "experiment": "EXP-074",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H115b",
+      "title": "A control without signs and with equal steps closed at most 2 of 24. Fixed signs were not tested here and later proved sufficient.",
+      "experiment": "EXP-074",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H115c",
+      "title": "At least one of 36 networks of 100 vertices closes with sixteen times more steps.",
+      "experiment": "EXP-074",
+      "status": "refuted",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

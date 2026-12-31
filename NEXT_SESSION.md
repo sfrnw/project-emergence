@@ -1,10 +1,10 @@
-# Next steps after the reversal bound
+# Next steps after the test of cooling time
 
 31 December 2026 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · SCALE 2/4 · REALITY 1/4 · Total 17/28
 
-## Do shortcuts vanish with longer cooling?
+## How long does a perfect sheet take to appear?
 
-[EXP-073](reports/daily/2026-12-30_exp073_technical.md) leaves one question that decides both SCALE and the size limit of SPACE. Grow 64, 144 and 256 vertices under schedules of 1, 2, 4 and 8 times the registered length. Follow the mean distance, the share of flat links and the two-colorable share. Compare sizes at equal density of defects or after convergence. Register the distance slope and the exponent y as gates for the largest pair, and tori with a fixed density of shortcuts as rivals. Start with a pilot at 144, since one network takes about 90 seconds at the registered length. Call `emergence.compute.full_speed()` in every worker, otherwise Windows slows background processes to a fifth of a core.
+[EXP-074](reports/daily/2026-12-31_exp074_technical.md) closed 17 of 24 networks of 64 vertices and 0 of 36 of 100. Cold steps do the work, and every open network of 64 vertices closed when held at one temperature. Measure the time to first closure at fixed temperatures between .40 and .54 for 64, 80 and 100 vertices, starting from disorder. Treat open runs as censored and use fixed signs as the rival. This decides between slow nucleation and a size limit, and it tells which schedule larger sheets need before SCALE is tested again. The networks of [EXP-073](reports/daily/2026-12-30_exp073_technical.md) with 144 vertices kept bent links even with eight times more steps. Call `emergence.compute.full_speed()` in every worker.
 
 ## Single spin reversal
 

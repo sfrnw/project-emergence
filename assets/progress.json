@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 88,
-    "experiments": 116,
-    "tests_passed": 458,
+    "sessions": 89,
+    "experiments": 117,
+    "tests_passed": 465,
     "verified_papers": 46,
-    "refuted_hypotheses": 109,
+    "refuted_hypotheses": 110,
     "proved_theorems": 26,
-    "role6_audits": 95,
-    "kg_nodes": 495
+    "role6_audits": 96,
+    "kg_nodes": 499
   },
   "checks": [
     {
@@ -59,10 +59,12 @@
       "goal": "Grow a smooth bounded-degree 2D/3D manifold from pure coordinate-free rules.",
       "level": 3,
       "verdict": "NON-CIRCULAR",
-      "plain_note": "Both cooling methods made 3 flat crystals in 16 paired runs.",
-      "note": "Exchange gave balanced spins in 12 of 16 starts versus 7 for single-copy cooling. Both produced three flat crystals. The paired difference in balance missed the pre-registered threshold (p = 0.0625).",
-      "plain_caveat": "At 64 dots, one of four graphs still had a link between like spins. None formed a flat crystal.",
+      "plain_note": "With 8 times more steps 17 of 24 networks of 64 dots closed.",
+      "note": "With eight times more cooling steps 17 of 24 networks of 64 dots closed into perfect flat sheets, against 1 of 24 before. At 100 dots none of 36 closed.",
+      "plain_caveat": "The rule still prefers four links per dot and forbids moves that disconnect the network. A first perfect sheet of 100 dots appeared only in a trial run.",
       "key_links": [
+        { "label": "Cooling time", "path": "reports/daily/2026-12-31_exp074_summary.md" },
+        { "label": "Review of cooling time", "path": "reports/negative_results/adversarial_review_exp074.md" },
         { "label": "EXP-070d summary", "path": "reports/daily/2026-12-30_exp070d_summary.md" },
         { "label": "EXP-070d review", "path": "reports/negative_results/adversarial_review_exp070d.md" },
         { "label": "EXP-070e summary", "path": "reports/daily/2026-12-30_exp070e_summary.md" },
@@ -92,7 +94,7 @@
         { "label": "EXP-064 & Theorem 24", "path": "reports/daily/2026-12-28_exp064_technical.md" },
         { "label": "Flat surface census", "path": "research/astra/A01/REPORT.md" }
       ],
-      "status": "Earlier runs produced a flat crystal with 48 vertices. Joint spin and wedge scaling in EXP-070 gave three flat crystals in 16 paired runs, the same count as ordinary cooling. The spinless comparison passed. SPACE stays at 3/4."
+      "status": "EXP-074 passed H115a and H115b and failed H115c. Longer cooling from the same starts raised the yield at 64 vertices from 1 to 17 of 24. The control without signs closed 0 of 24. At 100 vertices 0 of 36 closed with sixteen times more steps. Later runs trace the effect to the cold stages and show that fixed signs suffice. Earlier runs produced a flat crystal with 48 vertices. Joint spin and wedge scaling in EXP-070 gave three flat crystals in 16 paired runs, the same count as ordinary cooling. The spinless comparison passed. SPACE stays at 3/4."
     },
     {
       "name": "LOCALITY",

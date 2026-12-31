@@ -1,0 +1,12 @@
+[
+  {
+    "n": 89,
+    "title": "Patience closes the sheet, up to a point",
+    "lead": "Cool a network of 64 dots eight times longer and it usually closes into a perfect flat sheet. At 100 dots even sixteen times longer was not enough.",
+    "body": [
+      "Our networks wire themselves while a temperature falls in waves. Earlier runs of 64 dots mostly ended with a few bent links, where the squares do not fit. We repeated them from the same starts with more steps and changed nothing else. One of 24 had closed with the usual cooling. With the slow one it was 17 of 24.",
+      "Slowness alone does not make a sheet. A rule without plus and minus signs had just as much time and closed none. The signs may stay fixed, though. When the reviewer painted half the dots plus and half minus for good, 11 of 16 networks closed. At 100 dots the slow runs mended almost half of the bent links, yet none of the 36 networks closed. We had bet on at least one and lost."
+    ],
+    "limit": "More time may still be the answer. Held at one low temperature, all seven unfinished networks of 64 dots closed in the end, and one of 16 with 100 dots. These extra runs came after the main test. The rule also prefers four links per dot, which gives the sheet a head start. The score for space stays at 3 of 4."
+  }
+]

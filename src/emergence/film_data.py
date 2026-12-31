@@ -186,7 +186,7 @@ def bits(cells, side):
 
 def networks():
     return [*NETS, "closing-torus", "exp019-sphere-vs-sheet", "exp022-3d-causal-wave", "exp047-single-rule-causal-wave",
-            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "a04-split", "a05-recovery"]
+            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "a04-split", "a05-recovery"]
 
 
 def film(stem, raw=False):
@@ -259,6 +259,13 @@ def record(stem):
             items = [dict(m=[f["u"], f["v"]], s=f"pair {f['dist']} step{'s' if f['dist'] != 1 else ''} apart") for f in g["sol_frames"]]
             panels.append(still_panel(title, g["positions"], g["edges"], items))
         return dict(panels=panels, labels=[f"step {f['t']}" for f in g["sol_frames"]], source="results/EXP-058/wave_movie_data.json")
+    if stem == "exp074-patience":
+        runs = json.loads((ROOT/"reports/verification/growth_074.json").read_text(encoding="utf-8"))
+        titles = dict(short="Usual cooling", long="Eight times longer")
+        panels = [network_panel([dict(f, pts=np.eye(r["n"], 3)) for f in r["frames"]], titles[r["arm"]], True) for r in runs]
+        words = dict(init="start", p0_7="after the hot stage", q_3="final cooling")
+        labels = [words.get(f["stage"]) or f"after wave {f['stage'][1]} of 8" for f in runs[0]["frames"]]
+        return dict(panels=panels, labels=labels, source="reports/verification/growth_074.json")
     if stem == "exp073-growth":
         run = json.loads((ROOT/"reports/verification/growth_073.json").read_text(encoding="utf-8"))
         # The layout replaces these points before anything is drawn.
