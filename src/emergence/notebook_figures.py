@@ -271,6 +271,43 @@ def growth(gh):
                              "In the last group a lower number means more shortcuts.", gh+"results/EXP-073/summary.json", "Every estimate")
 
 
+def curvature_map(gh):
+    """Static curvature values on the original grid coordinates, cut at row and column six."""
+    rel = "research/astra/valence/curvature/checked.json"
+    data = json.loads((ROOT / rel).read_text(encoding="utf-8"))["N64"]
+    values = {**data["nonzero"], **dict(zip(("0-1", "0-18"), data["incident"]))}
+    xy = {i: (25+40*((i%8+2)%8), 25+40*((i//8+2)%8)) for i in range(64)}
+    svg = ['<svg role="img" aria-label="Two flat links at site zero and nineteen curved links elsewhere" '
+           'viewBox="0 0 330 330" width="100%" style="max-width:31rem;display:block;margin:auto">']
+    for i, (x, y) in xy.items():
+        for j in (8*(i//8)+(i+1)%8, (i+8)%64):
+            a, b = xy[j]
+            pair = tuple(sorted((i, j)))
+            if (abs(x-a)+abs(y-b) == 40 and pair not in {(0, 7), (0, 8), (0, 56), (18, 26)}):
+                svg.append(f'<path stroke="#CFC8B8" fill="none" d="M{x} {y} L {a} {b}"/>')
+    for edge, k in values.items():
+        i, j = map(int, edge.split("-"))
+        x, y = xy[i]
+        a, b = xy[j]
+        segment = "Q105 185" if edge == "0-18" else "L"
+        ink = "#143B78" if k == "0" else "#A92A1C"
+        svg.append(f'<path data-edge="{edge}" data-curvature="{k}" stroke="{ink}" '
+                   f'stroke-width="4" fill="none" d="M{x} {y} {segment} {a} {b}">'
+                   f'<title>Link {i} to {j}, curvature {k}</title></path>')
+    for i, (x, y) in xy.items():
+        if i in (0, 1, 18):
+            svg.append(f'<circle cx="{x}" cy="{y}" r="11" fill="#143B78"/>'
+                       f'<text x="{x}" y="{y+4}" text-anchor="middle" fill="#fff" font-size="12">{i}</text>')
+        else:
+            svg.append(f'<circle cx="{x}" cy="{y}" r="3" fill="#1B1A18"/>')
+    svg.append("</svg>")
+    return figure("Where the curvature cost falls", "\n".join(svg),
+                  "The two blue links at dot 0 cost nothing in curvature. The 19 red links carry the "
+                  "entire cost. Positions follow the original square grid. Opposite sides join, with "
+                  "flat links across the cut omitted. Crossings without a dot are not junctions.",
+                  gh + rel, "Exact values")
+
+
 def spacing_visits(url):
     """Cumulative first visits in ten late exchange rounds. Repeated visits count once."""
     report = json.loads((ROOT/"results/EXP-070j/summary.json").read_text(encoding="utf-8"))
@@ -400,6 +437,8 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
+    if n == 87:
+        return curvature_map(gh)
     if note["ref"] == "EXP-070j":
         return spacing_visits(data + "summary.json")
     if n == 85:

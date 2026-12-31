@@ -1,10 +1,14 @@
-# Next steps after the replica spacing test
+# Next steps after the reversal bound
 
 31 December 2026 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · SCALE 2/4 · REALITY 1/4 · Total 17/28
 
 ## Do shortcuts vanish with longer cooling?
 
 [EXP-073](reports/daily/2026-12-30_exp073_technical.md) leaves one question that decides both SCALE and the size limit of SPACE. Grow 64, 144 and 256 vertices under schedules of 1, 2, 4 and 8 times the registered length. Follow the mean distance, the share of flat links and the two-colorable share. Compare sizes at equal density of defects or after convergence. Register the distance slope and the exponent y as gates for the largest pair, and tori with a fixed density of shortcuts as rivals. Start with a pilot at 144, since one network takes about 90 seconds at the registered length. Call `emergence.compute.full_speed()` in every worker, otherwise Windows slows background processes to a fifth of a core.
+
+## Single spin reversal
+
+[Notebook 87](docs/notebook/087.html) rules out a full endpoint cost of 72. The lower bound is 72.025, and a known constrained path reaches about 75.328 on even square grids from side eight. Next bound the total over all unequal-degree links without counting any twice. See the [handoff](research/astra/valence/HANDOFF.md).
 
 ## Time and the geometry control
 

@@ -1,6 +1,8 @@
-# Project Emergence after testing replica spacing
+# Project Emergence after bounding the cost of a spin reversal
 
-31 December 2026 · 116 suites · 26 certified theorems · 80 Lean statements · 93 reviews · [Latest figure](docs/notebook/086.html)
+31 December 2026 · 116 suites · 26 certified theorems · 80 Lean statements · 94 reviews · [Latest figure](docs/notebook/087.html)
+
+[The geometric correction](research/astra/valence/curvature/REPORT.md) raises the lower bound for a reversal into balance from 72 to 72.025. Both incident links can be flat. [Review](reports/negative_results/adversarial_review_session87.md) accepted the bound and rejected the incident-edge test. The optimum remains unknown. Total 17/28.
 
 [EXP-070j](reports/daily/2026-12-31_exp070j_summary.md) passed the finite arrival test. Changing four intermediate settings raised visits from 20 to 33 in 192 matched starts. [Independent review](reports/negative_results/adversarial_review_exp070j.md) found that twelve of the thirteen extra visits came at 36 sites. No stage credit. SPACE remains 3/4 and the total remains 17/28.
 

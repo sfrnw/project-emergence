@@ -345,3 +345,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 31 December 2026 — Session 86 · Replica spacing
 
 [EXP-070j](reports/daily/2026-12-31_exp070j_technical.md) passed H110j with 24 wins, 11 losses and 157 ties. [Independent review](reports/negative_results/adversarial_review_exp070j.md) confirmed all 384 histories. At 48 sites the difference was one arrival. [Notebook 86](docs/notebook/086.html) shows cumulative arrivals over ten rounds. No improvement in equilibration or crystallization follows. The total remains 17/28.
+
+## 31 December 2026 — Session 87 · A lower bound for one reversal
+
+[The proof](research/astra/valence/curvature/PROOF.md) gives H at least 72.025. The incident pair alone can be flat, even without excess common neighbors. [Independent review](reports/negative_results/adversarial_review_session87.md) reproduced the two small censuses and the [64-site example](docs/notebook/087.html). No stage change, 17/28.

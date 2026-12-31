@@ -61,6 +61,7 @@ Read the summary for the finding and the technical report for the controls. Earl
 - Session 40 | [summary](daily/2026-12-24_session40_summary.md) | [technical](daily/2026-12-24_session40_technical.md) | [review](negative_results/adversarial_review_session40.md)
 - Session 41 | [summary](daily/2026-12-24_session41_summary.md) | [technical](daily/2026-12-24_session41_technical.md) | [review](negative_results/adversarial_review_session41.md)
 - EXP-019 | [summary](daily/2026-12-28_exp019_summary.md) | [technical](daily/2026-12-28_exp019_technical.md) | [review](negative_results/adversarial_review_exp019.md)
+- Session 87 | [summary](daily/2026-12-31_session87_summary.md) | [technical](daily/2026-12-31_session87_technical.md) | [review](negative_results/adversarial_review_session87.md)
 
 ## Crystallization and scaling
 

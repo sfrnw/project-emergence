@@ -17,7 +17,7 @@ SOURCES = ROOT / "reports/notebook"
 OUT = ROOT / "docs/notebook"
 GH = "https://github.com/sfrnw/project-emergence/blob/main/"
 EXPERIMENTS = """020+020b+020c 022b 024 026 028 030 032 034 036 038
-040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j""".split()
+040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87""".split()
 
 
 def sources(n):
@@ -29,7 +29,8 @@ def sources(n):
 
     if n <= 6:
         add("Research log", "RESEARCH_LOG.md")
-    ids = [f"session{n}"] if n < 42 else ["exp"+s for s in EXPERIMENTS[n-42].split("+")]
+    record = f"session{n}" if n < 42 else EXPERIMENTS[n-42]
+    ids = [record] if record.startswith("session") else ["exp"+s for s in record.split("+")]
     day = 23
     for key in ids:
         suffix = "" if len(ids) == 1 else " · "+key.replace("exp", "EXP-")
@@ -51,6 +52,12 @@ def sources(n):
         add("Week one review", "reports/negative_results/cross_model_audit_astra_week1.md")
     if n in (15, 16, 17):
         add("Numerical corrections", "reports/verification/README.md")
+    if n == 87:
+        base = "research/astra/valence/curvature/"
+        for label, file in (("Frozen questions", "SPECIFICATION.md"), ("Proof", "PROOF.md"),
+                            ("Both solvers", "verify.py"), ("Arithmetic in Lean", "Gap.lean"),
+                            ("Curvatures", "checked.json")):
+            add(label, base + file)
     if ids == ["exp070j"]:
         add("Every trajectory", "results/EXP-070j/summary.json")
         add("Independent comparator", "reports/verification/check_070j.py")
