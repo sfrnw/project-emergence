@@ -34,15 +34,16 @@ def crossing(beta, value):
     return 1/(beta[k]+(beta[k+1]-beta[k])*value[k]/(value[k]-value[k+1]))
 
 
-def load(n):
-    for p in sorted((HERE/"histograms").glob(f"{n}_*.npz")):
+def load(n, folder="histograms"):
+    for p in sorted((HERE/folder).glob(f"{n}_*.npz")):
         with np.load(p) as z:
             yield p.stem, z["rows"], z["beta"]
 
 
 if __name__ == "__main__":
-    for n in map(int, sys.argv[1:]):
-        for name, rows, beta in load(n):
+    folder = "flawed" if "flawed" in sys.argv else "histograms"
+    for n in (int(a) for a in sys.argv[1:] if a.isdigit()):
+        for name, rows, beta in load(n, folder):
             v = curve(rows, beta, n)
             at = np.interp(1/.43, beta, v) if beta[-1] >= 1/.43 else None
             print(name, "start", round(v[0], 3), "last T", round(1/beta[-1], 3), "switch T", crossing(beta, v), "ln ratio at .43", at)

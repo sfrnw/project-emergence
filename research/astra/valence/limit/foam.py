@@ -86,8 +86,9 @@ def joined(nb, a, c, seen, stack, stamp):
     return count == len(nb)
 
 @njit
-def run(A, A2, nb, t, e, beta40, steps, far, T, seed, hist, mark, seen, stack, stamp, side):
-    """beta40 = 1/(40 T). A share far of the moves picks two links anywhere among those with t<2 (Hastings corrected)."""
+def run(A, A2, nb, t, e, beta40, steps, far, T, seed, hist, mark, seen, stack, stamp, side, flawed):
+    """beta40 = 1/(40 T). A share far of the moves picks two links anywhere among those with t<2 (Hastings corrected).
+    With flawed set, moves into a perfect sheet are refused."""
     n = len(A)
     if seed >= 0: np.random.seed(seed)
     eu = np.empty(64, np.int64); ev = np.empty(64, np.int64); enew = np.empty(64, np.int8)
@@ -157,7 +158,7 @@ def run(A, A2, nb, t, e, beta40, steps, far, T, seed, hist, mark, seen, stack, s
                 if ((u == a and v == d) or (u == b and v == c)) and enew[k] >= 2: newin = False
             ok = newin
             if ok: limit += np.log(corr/(float(m2)*m2))/beta40
-        ok = ok and de <= limit
+        ok = ok and de <= limit and not (flawed and e+de == 0)
         if ok and not joined(nb, a, c, seen, stack, stamp): ok = False
         if ok:
             e += de; acc += 1
@@ -185,6 +186,6 @@ class State:
             for w in self.nb[v]:
                 if self.side[w] < 0: self.side[w] = 1-self.side[v]; q.append(w)
                 assert self.side[w] != self.side[v]
-    def go(self, temp, steps, far, hist, seed=-1):
-        self.e, acc, self.stamp = run(self.A, self.A2, self.nb, self.t, self.e, 1/(40*temp), steps, far, TABLE, seed, hist, self.mark, self.seen, self.stack, self.stamp, self.side)
+    def go(self, temp, steps, far, hist, seed=-1, flawed=False):
+        self.e, acc, self.stamp = run(self.A, self.A2, self.nb, self.t, self.e, 1/(40*temp), steps, far, TABLE, seed, hist, self.mark, self.seen, self.stack, self.stamp, self.side, flawed)
         return acc
