@@ -16,7 +16,7 @@
 
 **Bent links do better.** The number of links that do not lie on exactly two squares predicts the mean distance more closely than h does, −.73 and −.70. The two counts are closely related. The comparison shows that flawed networks have shorter trips. It does not show that handles cause this.
 
-**Not every network was eligible.** Of 156 open networks without the control arm, 30 have a dot without four links and one is not two-colorable by dots. Sixteen of the 36 networks of 144 dots in EXP-073 fell out this way.
+**Not every network was eligible.** Of 171 open networks outside the control arm, 30 have a dot without four links and one is not two-colorable. Sixteen of the 36 networks of 144 dots in EXP-073 fell out this way.
 
 | Group | Networks | Mean h | Mean number of large faces |
 |---|---:|---:|---:|
