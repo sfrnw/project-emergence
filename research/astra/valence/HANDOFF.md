@@ -84,9 +84,13 @@ The [search](mobile/REPORT.md), protocol 9934745, found no reversal below 13559/
 
 [Ten-move path](paired/REPORT.md), protocol 921eea9, archive 8d131f6. Exactly eight of 126,640 reversal graphs beat 13559/180. One deleted core link lowers the peak to 2687/36 from the start 2,9,15 on side eight. Both solvers and review checked every representative. No benefit for insertion alone or simultaneous deletion and insertion. No stage credit.
 
+## 31 December · All starts
+
+[Uniform detour](lift/REPORT.md) under protocol 471b7a0. All triples reach the ten-step path with peak 2687/36 on every even side from eight by the local lift. Separate side-six check passes. The reviewer confirmed the bound, checked side sixteen and identified the isolated axial four-set in the prefix domain. No stage credit.
+
 ## Next bounded cycle
 
-Test whether all 56 prescribed starts can reach the same peak on every even grid from side eight. Use a finite local construction and a proof that no distance relevant to transport changes under unwrapping. Check the shortest periodic exceptions independently. Preserve the difference between a path upper bound and the restricted minimum. EXP-074 and the waiting-time series belong to the separate cooling track.
+Check a separate analytic lower bound for the single permitted cut by forcing both neighbors at a low flip using the degrees at the ends of the absent edge. Keep distinct from the upper-bound protocol and from arbitrary cuts. EXP-074 and the waiting-time series belong to the separate cooling track.
 
 Separate idea from the user-supplied wave video, for later consideration only. Test whether a specified microscopic pairing law actually induces the signed four-port scattering response. Compare the mean perturbation to disjoint-pair and Grover scattering controls before testing any two-source pattern. The clip alone does not specify a reproducible microscopic scheduler. No new experiment was run for this idea.
 
