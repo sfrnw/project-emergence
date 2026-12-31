@@ -650,28 +650,102 @@ theorem sameShape_iff_isomorphic {n : Nat} (G H : LabelledGraph n) :
 
 /-- **Tied graphs weigh the inverse of their symmetry.** A connected Markov chain on labelled graphs
 with `n` vertices obeys detailed balance for the weight `b (E G)`, where the energy `E` does not depend
-on the labels. Take a set `A` of its states with one common energy that contains all relabelings of its
+on the labels and may take values of any kind. The weights are rational. Take a set `A` of its states with one common energy that contains all relabelings of its
 members. In equilibrium conditioned on `A`, the isomorphism class of `G` has probability
 `n! / (|A| · |Aut G|)`. -/
 theorem tied_graphs_weigh_inverse_symmetry (n : Nat) (Ω A : List (LabelledGraph n)) (hA : A.Nodup)
     (hsub : ∀ G, G ∈ A → G ∈ Ω) (hc : ∀ g G, G ∈ A → relabel g G ∈ A)
-    (E : LabelledGraph n → Int) (b : Int → Rat) (p : LabelledGraph n → LabelledGraph n → Rat)
+    {Energy : Type} (E : LabelledGraph n → Energy) (b : Energy → Rat) (p : LabelledGraph n → LabelledGraph n → Rat)
     (hp : ReversibleChain Ω (fun G => b (E G)) p)
     (μ : LabelledGraph n → Rat) (hμ : Stationary Ω p μ)
-    (e : Int) (htie : ∀ G, G ∈ A → E G = e) (G : LabelledGraph n) (hG : G ∈ A) :
+    (e : Energy) (htie : ∀ G, G ∈ A → E G = e) (G : LabelledGraph n) (hG : G ∈ A) :
     shapeWeight (relabelings n) A μ G * ((A.length : Rat) * (autCount (relabelings n) G : Rat)) =
       (factorial n : Rat) * total A μ := by
   rw [← relabelings_count n]
   exact tied_shape_weight (relabelings n) Ω A hA hsub hc _ p hp μ hμ (b e)
     (fun x hx => by rw [htie x hx]) G hG
 
+theorem factorial_pos : ∀ n : Nat, 0 < factorial n
+  | 0 => Nat.one_pos
+  | n + 1 => Nat.mul_pos (Nat.succ_pos n) (factorial_pos n)
+
+/-- **Conditional probability of a tied shape.** If `μ` is a stationary distribution with total mass
+one, then the set `A` of ties has positive probability, and given `A` the isomorphism class of `G` has
+probability exactly `n! / (|A| · |Aut G|)`. -/
+theorem tied_graphs_conditional_probability (n : Nat) (Ω A : List (LabelledGraph n)) (hA : A.Nodup)
+    (hsub : ∀ G, G ∈ A → G ∈ Ω) (hc : ∀ g G, G ∈ A → relabel g G ∈ A)
+    {Energy : Type} (E : LabelledGraph n → Energy) (b : Energy → Rat)
+    (p : LabelledGraph n → LabelledGraph n → Rat)
+    (hp : ReversibleChain Ω (fun G => b (E G)) p)
+    (μ : LabelledGraph n → Rat) (hμ : Stationary Ω p μ) (hone : total Ω μ = 1)
+    (e : Energy) (htie : ∀ G, G ∈ A → E G = e) (G : LabelledGraph n) (hG : G ∈ A) :
+    0 < total A μ ∧
+    shapeWeight (relabelings n) A μ G / total A μ =
+      (factorial n : Rat) / ((A.length : Rat) * (autCount (relabelings n) G : Rat)) := by
+  have hmain := tied_graphs_weigh_inverse_symmetry n Ω A hA hsub hc E b p hp μ hμ e htie G hG
+  obtain ⟨c, hcw⟩ := stationary_is_weight Ω _ p hp μ hμ
+  have hwΩ : 0 ≤ total Ω (fun G => b (E G)) :=
+    total_nonneg _ Ω (fun x hx => by have := hp.weight_pos x hx; grind)
+  have hcpos : 0 < c := by
+    have h1 : c * total Ω (fun G => b (E G)) = 1 := by
+      rw [← total_mul_left, ← hone]
+      exact (total_congr _ _ Ω hcw).symm
+    apply Classical.byContradiction
+    intro hneg
+    have h2 : 0 ≤ (-c) * total Ω (fun G => b (E G)) := Rat.mul_nonneg (by grind) hwΩ
+    grind
+  have hlen : 0 < (A.length : Rat) := by
+    have : 0 < A.length := List.length_pos_of_mem hG
+    exact_mod_cast this
+  have hbe : 0 < b e := by
+    have := hp.weight_pos G (hsub G hG)
+    rwa [htie G hG] at this
+  have htot : total A μ = (A.length : Rat) * (c * b e) :=
+    total_const μ _ A (fun H hH => by rw [hcw H (hsub H hH), htie H hH])
+  have hpos : 0 < total A μ := by
+    rw [htot]
+    exact Rat.mul_pos hlen (Rat.mul_pos hcpos hbe)
+  have haut : 0 < (autCount (relabelings n) G : Rat) := by
+    have h1 := class_size_mul_aut (relabelings n) A hA hc G hG
+    have h2 : (relabelings n).elems.length = factorial n := relabelings_count n
+    rw [h2] at h1
+    have h3 : 0 < autCount (relabelings n) G := by
+      apply Nat.pos_of_ne_zero
+      intro h0
+      rw [h0, Nat.mul_zero] at h1
+      have := factorial_pos n
+      omega
+    exact_mod_cast h3
+  refine ⟨hpos, ?_⟩
+  have hden : 0 < (A.length : Rat) * (autCount (relabelings n) G : Rat) := Rat.mul_pos hlen haut
+  rw [Rat.div_def, Rat.div_def]
+  have h1 : total A μ * (total A μ)⁻¹ = 1 := Rat.mul_inv_cancel _ (by grind)
+  have h2 := Rat.mul_inv_cancel ((A.length : Rat) * (autCount (relabelings n) G : Rat)) (by grind)
+  calc shapeWeight (relabelings n) A μ G * (total A μ)⁻¹
+      = shapeWeight (relabelings n) A μ G * (total A μ)⁻¹ *
+          (((A.length : Rat) * (autCount (relabelings n) G : Rat)) *
+            ((A.length : Rat) * (autCount (relabelings n) G : Rat))⁻¹) := by rw [h2, Rat.mul_one]
+    _ = (shapeWeight (relabelings n) A μ G * ((A.length : Rat) * (autCount (relabelings n) G : Rat))) *
+          (total A μ)⁻¹ * ((A.length : Rat) * (autCount (relabelings n) G : Rat))⁻¹ := by
+        generalize ((A.length : Rat) * (autCount (relabelings n) G : Rat)) = d
+        generalize d⁻¹ = d'
+        generalize (total A μ)⁻¹ = m'
+        grind
+    _ = (factorial n : Rat) * (total A μ * (total A μ)⁻¹) *
+          ((A.length : Rat) * (autCount (relabelings n) G : Rat))⁻¹ := by
+        rw [hmain]
+        generalize ((A.length : Rat) * (autCount (relabelings n) G : Rat))⁻¹ = d'
+        generalize (total A μ)⁻¹ = m'
+        grind
+    _ = _ := by rw [h1, Rat.mul_one]
+
 /-- Two tied shapes compare by the inverse ratio of their symmetry counts. -/
 theorem tied_graphs_ratio (n : Nat) (Ω A : List (LabelledGraph n)) (hA : A.Nodup)
     (hsub : ∀ G, G ∈ A → G ∈ Ω) (hc : ∀ g G, G ∈ A → relabel g G ∈ A)
-    (E : LabelledGraph n → Int) (b : Int → Rat) (p : LabelledGraph n → LabelledGraph n → Rat)
+    {Energy : Type} (E : LabelledGraph n → Energy) (b : Energy → Rat) (p : LabelledGraph n → LabelledGraph n → Rat)
     (hp : ReversibleChain Ω (fun G => b (E G)) p)
     (μ : LabelledGraph n → Rat) (hμ : Stationary Ω p μ)
-    (e : Int) (htie : ∀ G, G ∈ A → E G = e) (G H : LabelledGraph n) (hG : G ∈ A) (hH : H ∈ A) :
+    (e : Energy) (htie : ∀ G, G ∈ A → E G = e) (G H : LabelledGraph n) (hG : G ∈ A) (hH : H ∈ A) :
     shapeWeight (relabelings n) A μ G * (autCount (relabelings n) G : Rat) =
       shapeWeight (relabelings n) A μ H * (autCount (relabelings n) H : Rat) := by
   have h1 := tied_graphs_weigh_inverse_symmetry n Ω A hA hsub hc E b p hp μ hμ e htie G hG
