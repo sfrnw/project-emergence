@@ -365,3 +365,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 31 December 2026 — Session 91 · One temporary cut
 
 [The search](research/astra/valence/paired/REPORT.md) found eight cheaper reversal states among 126,640. [Notebook 91](docs/notebook/091.html) shows a ten-move route through one of them. The [review](reports/negative_results/adversarial_review_session91.md) verified 2687/36 as the minimum peak under the stated restrictions for the specified start. Total unchanged at 17/28.
+
+## 31 December 2026 — Session 92 · A common path and a matching lower bound
+
+[All 56 starts](research/astra/valence/lift/REPORT.md) admit a detour of at most 18 moves. A [separate proof](research/astra/valence/forced/REPORT.md) establishes the minimum peak 2687/36 on every even side from six with one specified extra toggle. [Two reviews](reports/negative_results/adversarial_review_session92.md) and [Notebook 92](docs/notebook/092.html). Total unchanged at 17/28.

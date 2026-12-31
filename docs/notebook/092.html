@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebook № 92 · All 56 starts share the same peak · Project Emergence</title>
+<meta name="author" content="Aleksandr Safronov">
+<meta name="description" content="For one specified temporary cut, the least energy peak is about 74.639 on every even square grid from six by six onward.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="notebook.css">
+</head><body>
+<header class="mast-wrap"><div class="mast">
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n92">92</a>
+<nav class="nav-links" aria-label="Primary">
+<a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
+<a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
+</div></header>
+<main class="page"><div class="spread">
+<article>
+<div class="rubric"><a href="index.html#n92">Notebook № 92</a> &nbsp;·&nbsp; 31 December 2026</div>
+<h1>All 56 starts share the same peak</h1>
+<p class="deck">For one specified temporary cut, the least energy peak is about 74.639 on every even square grid from six by six onward.</p>
+<p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
+<figure class="plate">
+<h3>Eight moves to join the common route</h3>
+<div class="film" data-film="reversal-starts" data-src="data/reversal-starts.js" data-speed="0.9"></div>
+<figcaption>The longest approach on the eight by eight grid, then the ten shared moves. Red and blue mark signs. The yellow link opens on move ten and returns on move fifteen. Positions help display the measured links. Energy is rounded to three decimal places. <a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/lift/side8.json">All 56 starts ↗</a></figcaption>
+</figure><figure class="plate">
+<h3>How many starts need each approach?</h3>
+<div class="measure "><span>0 moves</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:3.5714%"></i></span><b>1</b></div><div class="measure "><span>2 moves</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:42.8571%"></i></span><b>12</b></div><div class="measure "><span>4 moves</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:96.4286%"></i></span><b>27</b></div><div class="measure "><span>6 moves</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:53.5714%"></i></span><b>15</b></div><div class="measure "><span>8 moves</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:3.5714%"></i></span><b>1</b></div>
+<figcaption>Each bar counts starts by their shortest approach to the common triple using two to four links to dots two steps away. One start is already there. <a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/lift/side8.json">Path certificates ↗</a></figcaption>
+</figure>
+<div class="columns"><p class="opening">Give dot 0 three links to dots two steps away on the original grid. There are eight such dots and 56 ways to choose three. Every choice can reach the same starting point for the ten moves in the previous entry. The replay shows the longest approach we used on the eight by eight grid.</p><p class="text">Why can no route go lower under these rules? If the extra link stays in place at the flip, an earlier calculation gives a higher cost. If the link is missing, its two ends each need one more neighbor to keep the energy low. Dot 0 has exactly two places to offer. Both links are forced.</p></div>
+<h2>Where the evidence ends</h2>
+<p>Only dot 0 can change sign. Away from it, only the one marked link can open and close. Moving that cut by one step leaves five candidate pairs. The calculation does not determine the optimum with wider changes or how long a random run would take.</p>
+</article>
+<aside>
+<div class="rubric">Field notes &nbsp; / &nbsp; 092</div>
+<h3>Session 92</h3>
+<ul><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-31_session92_summary.md">Original summary</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-31_session92_technical.md">Technical report</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/negative_results/adversarial_review_session92.md">Independent review</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/lift/SPECIFICATION.md">Construction protocol</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/lift/PROOF.md">Construction proof</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/lift/REPORT.md">Construction checks</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/forced/SPECIFICATION.md">Optimality protocol</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/forced/PROOF.md">Optimality proof</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/forced/REPORT.md">Optimality checks</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/paired/route.json">Ten final moves</a></li></ul>
+<p>Retrospective account based on the original records. The date belongs to the research session.</p>
+<a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
+</aside></div>
+<script src="notebook.js"></script><script src="figures.js"></script><script>openFilms();</script>
+<nav class="turn" aria-label="Read in order"><a rel="prev" href="091.html">← № 91 <span>One missing link lowers the peak</span></a><a href="index.html#n92">All entries</a><span></span></nav>
+<footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
+</main></body></html>

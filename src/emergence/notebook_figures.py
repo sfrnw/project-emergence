@@ -455,6 +455,20 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
+    if n == 92:
+        rel = "research/astra/valence/lift/side8.json"
+        routes = json.loads((ROOT / rel).read_text(encoding="utf-8"))["routes"]
+        lengths = [len(seq)-1 for seq in routes.values()]
+        counts = [bar(28, f"{k} moves", lengths.count(k)) for k in sorted(set(lengths))]
+        return figure("Eight moves to join the common route",
+                      '<div class="film" data-film="reversal-starts" data-src="data/reversal-starts.js" data-speed="0.9"></div>',
+                      "The longest approach on the eight by eight grid, then the ten shared moves. "
+                      "Red and blue mark signs. The yellow link opens on move ten and returns on move fifteen. "
+                      "Positions help display the measured links. Energy is rounded to three decimal places.",
+                      gh + rel, "All 56 starts") + figure("How many starts need each approach?",
+                      "".join(counts), "Each bar counts starts by their shortest approach to the common triple "
+                      "using two to four links to dots two steps away. One start is already there.",
+                      gh + rel, "Path certificates")
     if n == 91:
         return figure("Ten moves to a balanced grid",
                       '<div class="film" data-film="reversal-detour" data-src="data/reversal-detour.js"></div>',

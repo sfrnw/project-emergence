@@ -186,7 +186,7 @@ def bits(cells, side):
 
 def networks():
     return [*NETS, "closing-torus", "exp019-sphere-vs-sheet", "exp022-3d-causal-wave", "exp047-single-rule-causal-wave",
-            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "reversal-detour", "a04-split", "a05-recovery"]
+            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
 
 
 def film(stem, raw=False):
@@ -207,9 +207,21 @@ def film(stem, raw=False):
 
 
 def record(stem):
-    if stem == "reversal-detour":
+    if stem in ("reversal-detour", "reversal-starts"):
         source = "research/astra/valence/paired/route.json"
         route = json.loads((ROOT / source).read_text(encoding="utf-8"))
+        if stem == "reversal-starts":
+            source = "research/astra/valence/lift/side8.json"
+            paths = json.loads((ROOT / source).read_text(encoding="utf-8"))
+            ring = (2, 9, 16, 15, 6, 63, 48, 57)
+            prefix = []
+            for mask in max(paths["routes"].values(), key=len):
+                near = sorted(site for bit, site in enumerate(ring) if mask & (1 << bit))
+                w, k, c = paths["costs"][str(mask)]
+                prefix.append([near, False, True, 1440*(w+2*c)+k])
+            if prefix[-1] != route[0]:
+                raise ValueError("The route does not start at the common triple")
+            route = prefix[:-1]+route
         frames, labels = [], []
         grid = {tuple(sorted((8*x+y, 8*((x+dx)%8)+(y+dy)%8)))
                 for x in range(8) for y in range(8) for dx, dy in [(1, 0), (0, 1)]}

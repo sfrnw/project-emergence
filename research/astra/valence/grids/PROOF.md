@@ -45,7 +45,7 @@ For each $p$ there are 15 remaining negative sites, all with $|x|\le3$ and $-2\l
 | (0,−2) | 773/10 | 4 |
 | all others | 1551/20 | $2L^2-64$ |
 
-The least entry is $13559/180<76$. Every other reversal costs at least 76. This proves the lower bound, including for paths with several reversals.
+The least entry is $13559/180<76$. Every reversal outside the $W=72$ class costs at least 76. This proves the lower bound, including for paths with several reversals.
 
 ## 4. Upper bound
 

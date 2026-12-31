@@ -1,6 +1,8 @@
-# Project Emergence after opening one grid link
+# Project Emergence after checking every prescribed start
 
-31 December 2026 · 117 suites · 26 certified theorems · 80 Lean statements · 98 reviews · [Latest figure](docs/notebook/091.html)
+31 December 2026 · 117 suites · 26 certified theorems · 80 Lean statements · 100 reviews · [Latest figure](docs/notebook/092.html)
+
+[The common route](research/astra/valence/lift/REPORT.md) and [the lower bound](research/astra/valence/forced/REPORT.md) give the exact peak 2687/36 for all 56 starts at every even side from six with one specified extra toggle. [Two reviews](reports/negative_results/adversarial_review_session92.md) confirm the scope. Total 17/28.
 
 [One temporary cut](research/astra/valence/paired/REPORT.md) lowers the peak for one start on 64 vertices to 2687/36. [Independent review](reports/negative_results/adversarial_review_session91.md) verified all ten moves and all 16,041 representative costs. Unrestricted optimality remains open. Total 17/28.
 

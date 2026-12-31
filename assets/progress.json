@@ -5,13 +5,13 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 91,
+    "sessions": 92,
     "experiments": 117,
-    "tests_passed": 471,
+    "tests_passed": 474,
     "verified_papers": 46,
     "refuted_hypotheses": 110,
     "proved_theorems": 26,
-    "role6_audits": 98,
+    "role6_audits": 100,
     "kg_nodes": 499
   },
   "checks": [
@@ -69,6 +69,9 @@
         { "label": "EXP-070d review", "path": "reports/negative_results/adversarial_review_exp070d.md" },
         { "label": "EXP-070e summary", "path": "reports/daily/2026-12-30_exp070e_summary.md" },
         { "label": "EXP-070e review", "path": "reports/negative_results/adversarial_review_exp070e.md" },
+        { "label": "All 56 starts", "path": "research/astra/valence/lift/PROOF.md" },
+        { "label": "Specified cut minimum", "path": "research/astra/valence/forced/PROOF.md" },
+        { "label": "All-start reviews", "path": "reports/negative_results/adversarial_review_session92.md" },
         { "label": "Temporary cut", "path": "research/astra/valence/paired/REPORT.md" },
         { "label": "Detour review", "path": "reports/negative_results/adversarial_review_session91.md" },
         { "label": "Square counts", "path": "research/astra/valence/squares/PROOF.md" },
