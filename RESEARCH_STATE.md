@@ -1,6 +1,8 @@
-# Project Emergence after testing larger grown networks
+# Project Emergence after testing replica spacing
 
-30 December 2026 · 115 suites · 26 certified theorems · 80 Lean statements · 92 reviews · [Latest figure](docs/notebook/085.html)
+31 December 2026 · 116 suites · 26 certified theorems · 80 Lean statements · 93 reviews · [Latest figure](docs/notebook/086.html)
+
+[EXP-070j](reports/daily/2026-12-31_exp070j_summary.md) passed the finite arrival test. Changing four intermediate settings raised visits from 20 to 33 in 192 matched starts. [Independent review](reports/negative_results/adversarial_review_exp070j.md) found that twelve of the thirteen extra visits came at 36 sites. No stage credit. SPACE remains 3/4 and the total remains 17/28.
 
 [EXP-073](reports/daily/2026-12-30_exp073_summary.md) passed its gates between 64 and 144 vertices, and SCALE stays at 2/4. The growth exponents of order lie close to a flat grid, while the mean distance grows nearly as slowly as in a solid. The [independent review](reports/negative_results/adversarial_review_exp073.md) shows that a flat grid with a fixed density of shortcuts behaves alike, and that poorly cooled networks of 256 vertices drift away from the sheet.
 

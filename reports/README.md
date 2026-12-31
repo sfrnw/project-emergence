@@ -98,6 +98,7 @@ Read the summary for the finding and the technical report for the controls. Earl
 - EXP-070g | [summary](daily/2026-12-30_exp070g_summary.md) | [technical](daily/2026-12-30_exp070g_technical.md) | [review](negative_results/adversarial_review_exp070g.md)
 - EXP-070h | [summary](daily/2026-12-30_exp070h_summary.md) | [technical](daily/2026-12-30_exp070h_technical.md) | [review](negative_results/adversarial_review_exp070h.md)
 - EXP-070i | [summary](daily/2026-12-30_exp070i_summary.md) | [technical](daily/2026-12-30_exp070i_technical.md) | [review](negative_results/adversarial_review_exp070i.md)
+- EXP-070j | [summary](daily/2026-12-31_exp070j_summary.md) | [technical](daily/2026-12-31_exp070j_technical.md) | [review](negative_results/adversarial_review_exp070j.md)
 
 ## Matter and curvature
 

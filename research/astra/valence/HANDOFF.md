@@ -1,6 +1,10 @@
 # Valence and reversal studies · handoff
 
-Updated 30 December 2026. **17/28 is the reviewed count** after EXP-072. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
+Updated 31 December 2026. **17/28 is the reviewed count** after EXP-070j. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
+
+## 31 December · Replica spacing completed
+
+[EXP-070j](../../../reports/daily/2026-12-31_exp070j_technical.md) finished at fe0614b. Keep all 384 trajectories immutable. All boundaries, both pairs at index 1000, and all first visits were verified. H110j passed with 24 wins, 11 losses and 157 ties. Twelve net arrivals came at 36 sites and one at 48. [Independent review](../../../reports/negative_results/adversarial_review_exp070j.md) rules out claims of general improvement or faster equilibration. No credit. Return to the valence cycle below, testing the curvature cost forced at a degree-two reversal site. The cooling series remains separate.
 
 ## 30 December · Replica spacing handoff
 

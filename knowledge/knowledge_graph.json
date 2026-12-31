@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-30T23:15:11.665321+00:00",
-  "node_count": 493,
-  "edge_count": 320,
+  "generated_utc": "2026-12-31T00:03:57.935697+00:00",
+  "node_count": 495,
+  "edge_count": 321,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2495,6 +2495,12 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H110j",
+      "type": "Hypothesis",
+      "label": "H110j: Adjusted replica spacing increased visits from slot five from 20 to 33 in 192 matched starts. Twelve of the thirteen extra visits came at 36 sites.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -3140,6 +3146,12 @@
       "id": "exp:EXP-073",
       "type": "Experiment",
       "label": "Growth of order on networks of 64 and 144 vertices",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-070j",
+      "type": "Experiment",
+      "label": "Replica spacing and visits from slot five",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -6354,6 +6366,16 @@
       "confidence": 1.0,
       "source_ref": "results/EXP-073/summary.json",
       "date": "2026-12-30",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-070j",
+      "target": "hyp:H110j",
+      "type": "Supports",
+      "evidence": "Adjusted replica spacing increased visits from slot five from 20 to 33 in 192 matched starts. Twelve of the thirteen extra visits came at 36 sites.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-070j/summary.json",
+      "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     }
   ]

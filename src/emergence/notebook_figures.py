@@ -271,6 +271,47 @@ def growth(gh):
                              "In the last group a lower number means more shortcuts.", gh+"results/EXP-073/summary.json", "Every estimate")
 
 
+def spacing_visits(url):
+    """Cumulative first visits in ten late exchange rounds. Repeated visits count once."""
+    report = json.loads((ROOT/"results/EXP-070j/summary.json").read_text(encoding="utf-8"))
+    observed = {}
+    for n in (36, 48):
+        for arm in ("OLD", "NEW"):
+            rows = [r for r in report["runs"] if (r["n"], r["arm"]) == (n, arm)]
+            hits = [r["first"][5] for r in rows if r["first"][5] is not None]
+            counts = [sum(t <= 65+i for t in hits) for i in range(11)]
+            if (len(rows) != 96 or {r["seed"] for r in rows} != set(range(1000, 1096))
+                    or counts[0] or counts[-1] != report["sizes"][str(n)][arm]["visits"]):
+                raise ValueError(f"Check EXP-070j visit records for {n} {arm}")
+            observed[n, arm] = counts
+    top = max(4, 4*((max(v[-1] for v in observed.values())+3)//4))
+    panels = []
+    for n in (36, 48):
+        svg = [f'<text x="34" y="17">{n} sites · 96 starts</text>']
+        for level in range(0, top+1, top//4):
+            y = 152 - 116*level/top
+            svg.append(f'<path class="rule" d="M34 {y:g}h380"/><text x="26" text-anchor="end" y="{y+4:g}">{level}</text>')
+        for i in range(11):
+            svg.append(f'<text x="{34+38*i}" y="173" text-anchor="middle">{i}</text>')
+        for arm, css, label, x, dash in (("OLD", "fix", "Original", 234, ""),
+                                         ("NEW", "alt", "Adjusted", 336, ' stroke-dasharray="5 3"')):
+            vals = observed[n, arm]
+            path = ["34,152"]
+            for i in range(1,11):
+                path.extend(f"{34+38*i},{152-116*v/top:.3f}" for v in vals[i-1:i+1])
+            svg.append(f'<g class="{css}"><text x="{x}" y="17">{label}</text>'
+                       f'<polyline{dash} points="{" ".join(path)}"/></g>')
+        desc = (f'{n} sites. Out of 96 starts the original spacing had {observed[n,"OLD"][-1]} '
+                f'arrivals and the adjusted spacing had {observed[n,"NEW"][-1]}.')
+        panels.append(f'<svg class="lines" data-reveal="34 414 10" viewBox="0 0 442 185" '
+                      f'role="img" aria-label="{desc}">{"".join(svg)}</svg>')
+    return figure("How many copies reached slot zero?", "".join(panels),
+                  "Each line counts first arrivals from slot five over ten rounds of trades. "
+                  "Solid blue shows the original spacing. Dashed pink shows the adjusted spacing. "
+                  "The two schedules start with the same networks and use the same number of updates.",
+                  url, "All visits")
+
+
 def arrival(url):
     """Exact chance of a first visit from slot 5 of seven, by round."""
     grid = passage_panel(ROOT)
@@ -359,6 +400,8 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
+    if note["ref"] == "EXP-070j":
+        return spacing_visits(data + "summary.json")
     if n == 85:
         return growth(gh)
     if n == 84:

@@ -1,6 +1,6 @@
-# Next steps after larger grown networks
+# Next steps after the replica spacing test
 
-30 December 2026 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · SCALE 2/4 · REALITY 1/4 · Total 17/28
+31 December 2026 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · SCALE 2/4 · REALITY 1/4 · Total 17/28
 
 ## Do shortcuts vanish with longer cooling?
 
@@ -16,7 +16,7 @@
 
 ## 2. Space
 
-[EXP-070h](reports/daily/2026-12-30_exp070h_technical.md) found no advantage for the fixed odd-first order from slot five. Only about 24% of offers were accepted, and at that rate the [scheduling control](reports/daily/2026-12-30_exp070g_technical.md) predicts a gap of only about one percentage point. Compute the power of any follow-up before freezing it. Do not repeat the comparison with more pairs. [EXP-070i](reports/daily/2026-12-30_exp070i_technical.md) completed the link comparison. The selected contrast reversed at 36 sites. The 48-site minimum lies outside the direct route from slot 5. Avoid targeting the worst link from four starts. Next test whether a spacing based on all links along the route improves transport. Develop on separate starts, compute power, then freeze one comparison of slot-five arrivals on fresh starts at equal local update counts. Keep identity separate from sign quality. No size 64 inference. The [gln source review](reports/verification/constantterm_gln.md) identifies a separate Lean target for reversible block updates.
+[EXP-070h](reports/daily/2026-12-30_exp070h_technical.md) found no advantage for the fixed odd-first order from slot five. Only about 24% of offers were accepted, and at that rate the [scheduling control](reports/daily/2026-12-30_exp070g_technical.md) predicts a gap of only about one percentage point. Compute the power of any follow-up before freezing it. Do not repeat the comparison with more pairs. [EXP-070i](reports/daily/2026-12-30_exp070i_technical.md) completed the link comparison. The selected contrast reversed at 36 sites. The 48-site minimum lies outside the direct route from slot 5. Avoid targeting the worst link from four starts. [EXP-070j](reports/daily/2026-12-31_exp070j_technical.md) tested the route-wide spacing change with 192 fresh pairs. It passed, but the 48-site margin was one arrival. A future study could cross early and late spacing at 36 sites to separate preparation from transport, with a new power calculation. Do not equate arrivals with equilibration. Keep identity separate from sign quality. No size 64 inference. The [gln source review](reports/verification/constantterm_gln.md) identifies a separate Lean target for reversible block updates.
 
 ## 3. Toward `LOCALITY 4/4` (`settled`) & Unified Co-Evolving Reality
 Simultaneously achieve exact defect-free `rms_kappa == 0` closed flat 2D crystals alongside Phase-1 edge/$W_0$ memory retention from dense all-to-all weights, scale beyond `N = 64`, and schedule an independent cross-model audit of `EXP-066/066b` + Theorem #26.

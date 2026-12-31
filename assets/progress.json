@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 85,
-    "experiments": 115,
-    "tests_passed": 447,
+    "sessions": 86,
+    "experiments": 116,
+    "tests_passed": 452,
     "verified_papers": 46,
     "refuted_hypotheses": 109,
     "proved_theorems": 26,
-    "role6_audits": 92,
-    "kg_nodes": 493
+    "role6_audits": 93,
+    "kg_nodes": 495
   },
   "checks": [
     {
@@ -67,6 +67,8 @@
         { "label": "EXP-070d review", "path": "reports/negative_results/adversarial_review_exp070d.md" },
         { "label": "EXP-070e summary", "path": "reports/daily/2026-12-30_exp070e_summary.md" },
         { "label": "EXP-070e review", "path": "reports/negative_results/adversarial_review_exp070e.md" },
+        { "label": "Replica spacing", "path": "reports/daily/2026-12-31_exp070j_summary.md" },
+        { "label": "Spacing review", "path": "reports/negative_results/adversarial_review_exp070j.md" },
         { "label": "Exchange links", "path": "reports/daily/2026-12-30_exp070i_summary.md" },
         { "label": "Exchange link review", "path": "reports/negative_results/adversarial_review_exp070i.md" },
         { "label": "Offer order in networks", "path": "reports/daily/2026-12-30_exp070h_summary.md" },

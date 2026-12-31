@@ -42,7 +42,7 @@ SECTIONS = {
     "Locality and persistent links": "10 12 24 26 27 28 29 30 31 32 33 exp022b exp060 exp066 exp066b",
     "Curvature and competing surfaces": "15 16 34 35 36 37 38 39 40 41 exp019",
     "Crystallization and scaling": "20 exp024 exp026 exp028 exp030 exp032 exp034 exp036 exp038 exp040 exp042 exp044 exp046 exp048 exp050 exp052 exp054 exp056 exp064 exp072 exp073",
-    "Exchange between copies": "exp068 exp070 exp070b exp070c exp070d exp070e exp070f exp070g exp070h exp070i",
+    "Exchange between copies": "exp068 exp070 exp070b exp070c exp070d exp070e exp070f exp070g exp070h exp070i exp070j",
     "Matter and curvature": "exp062 exp062b exp062c exp062d exp062e",
     "Combined tests": "exp058",
     "Time and reversibility": "exp020 exp020b exp020c exp071",
