@@ -136,9 +136,16 @@ def moore (v : Int × Int) : List (Int × Int) :=
    (v.1 + 1, v.2 + 1), (v.1 + 1, v.2 - 1), (v.1 - 1, v.2 + 1), (v.1 - 1, v.2 - 1)]
 
 theorem mem_moore (a b c d : Int) : ((a, b) : Int × Int) ∈ moore (c, d) ↔
-    (a - c).natAbs ≤ 1 ∧ (b - d).natAbs ≤ 1 ∧ ¬ (a = c ∧ b = d) := by
+    a ≤ c + 1 ∧ c ≤ a + 1 ∧ b ≤ d + 1 ∧ d ≤ b + 1 ∧ ¬ (a = c ∧ b = d) := by
   simp only [moore, List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false]
-  omega
+  constructor
+  · rintro (h | h | h | h | h | h | h | h) <;> obtain ⟨h1, h2⟩ := h <;> subst h1 <;> subst h2 <;>
+      omega
+  · rintro ⟨h1, h2, h3, h4, h5⟩
+    have ha : a = c ∨ a = c + 1 ∨ a = c - 1 := by omega
+    have hb : b = d ∨ b = d + 1 ∨ b = d - 1 := by omega
+    rcases ha with ha | ha | ha <;> rcases hb with hb | hb | hb <;> subst ha <;> subst hb <;>
+      simp at h5 ⊢
 
 theorem moore_nodup (v : Int × Int) : (moore v).Nodup := by
   simp only [moore, List.nodup_cons, List.mem_cons, Prod.mk.injEq, List.not_mem_nil,
@@ -163,17 +170,24 @@ theorem grid_domino_runs (F : Bool → Nat → Bool) (hF : DominoTable F) (x y d
   have hc : Corridor moore (fun t : Nat => (x + t * dx, y + t * dy))
       (fun t : Nat => (x + t * dx + fx, y + t * dy + fy)) := by
     intro t
-    refine ⟨?_, ?_, ?_⟩
-    · simp only [ne_eq, Prod.mk.injEq]
-      omega
-    · intro ⟨u, v⟩
-      simp only [mem_moore, Prod.mk.injEq]
-      rcases hd with ⟨h1 | h1, h2, h3, h4 | h4⟩ | ⟨h1, h2 | h2, h3 | h3, h4⟩ <;>
-        subst h1 <;> subst h2 <;> subst h3 <;> subst h4 <;> omega
-    · intro ⟨u, v⟩
-      simp only [Prod.mk.injEq]
-      rcases hd with ⟨h1 | h1, h2, h3, h4 | h4⟩ | ⟨h1, h2 | h2, h3 | h3, h4⟩ <;>
-        subst h1 <;> subst h2 <;> subst h3 <;> subst h4 <;> omega
+    have e1 : ((t + 1 : Nat) : Int) * dx = t * dx + dx := by rw [Int.natCast_add]; grind
+    have e2 : ((t + 1 : Nat) : Int) * dy = t * dy + dy := by rw [Int.natCast_add]; grind
+    have e3 : ((t + 2 : Nat) : Int) * dx = t * dx + dx + dx := by rw [Int.natCast_add]; grind
+    have e4 : ((t + 2 : Nat) : Int) * dy = t * dy + dy + dy := by rw [Int.natCast_add]; grind
+    simp only [e1, e2, e3, e4]
+    generalize (t : Int) * dx = p
+    generalize (t : Int) * dy = q
+    clear e1 e2 e3 e4
+    rcases hd with ⟨h1 | h1, h2, h3, h4 | h4⟩ | ⟨h1, h2 | h2, h3 | h3, h4⟩ <;>
+      subst h1 <;> subst h2 <;> subst h3 <;> subst h4 <;>
+      refine ⟨by simp only [ne_eq, Prod.mk.injEq]; omega, fun ⟨u, v⟩ => ⟨fun h => ?_, fun h => ?_⟩,
+        fun ⟨u, v⟩ h => ?_⟩ <;>
+      simp only [mem_moore, Prod.mk.injEq] at h ⊢
+    all_goals first
+      | (rcases h with (h | h) | (h | h) <;> obtain ⟨h1, h2⟩ := h <;> subst h1 <;> subst h2 <;>
+          constructor <;> omega)
+      | (obtain ⟨h1 | h1, h2 | h2⟩ := h <;> omega)
+      | omega
   have := domino_runs_in_corridor moore moore_nodup moore_irrefl F hF _ _ hc t
   simpa using this
 
@@ -540,10 +554,22 @@ theorem grid_bipartite : Bipartite grid := by
   simp only [ne_eq, decide_eq_decide]
   omega
 
+/-- The fourth corner of a square on the grid. -/
+theorem grid_fourth_corner (u1 u2 v1 v2 w1 w2 p1 p2 : Int)
+    (hv : (v1, v2) ∈ grid.nbr (u1, u2)) (hw : (w1, w2) ∈ grid.nbr (u1, u2))
+    (hvw : ¬ (v1 = w1 ∧ v2 = w2)) (hp : ¬ (p1 = u1 ∧ p2 = u2))
+    (h1 : (p1, p2) ∈ grid.nbr (v1, v2)) (h2 : (p1, p2) ∈ grid.nbr (w1, w2)) :
+    p1 = v1 + w1 - u1 ∧ p2 = v2 + w2 - u2 := by
+  rw [mem_grid_nbr] at hv hw h1 h2
+  rcases hv with hv | hv | hv | hv <;> obtain ⟨e1, e2⟩ := hv <;> subst e1 <;> subst e2 <;>
+    rcases hw with hw | hw | hw | hw <;> obtain ⟨e3, e4⟩ := hw <;> subst e3 <;> subst e4 <;> omega
+
 theorem grid_ring_test : RingTest grid := by
   constructor
-  · intro ⟨u1, u2⟩ ⟨v1, v2⟩ ⟨w1, w2⟩ ⟨p1, p2⟩ ⟨q1, q2⟩
-    simp only [mem_grid_nbr, ne_eq, Prod.mk.injEq]
+  · intro ⟨u1, u2⟩ ⟨v1, v2⟩ ⟨w1, w2⟩ ⟨p1, p2⟩ ⟨q1, q2⟩ hv hw hvw hp hq h1 h2 h3 h4
+    simp only [ne_eq, Prod.mk.injEq] at hvw hp hq ⊢
+    have e := grid_fourth_corner u1 u2 v1 v2 w1 w2 p1 p2 hv hw hvw hp h1 h2
+    have f := grid_fourth_corner u1 u2 v1 v2 w1 w2 q1 q2 hv hw hvw hq h3 h4
     omega
   · intro ⟨u1, u2⟩ ⟨v1, v2⟩ hv
     rw [mem_grid_nbr] at hv
@@ -575,7 +601,11 @@ theorem close_on_grid (u v : Int × Int) : u ∈ closeList grid v ↔ u ∈ moor
     · obtain ⟨⟨p1, p2⟩, _, hp1, hp2⟩ := exists_other_shared grid _ _ (a, b) h
       obtain ⟨⟨q1, q2⟩, hq, hq1, hq2⟩ := exists_other_shared grid _ _ (p1, p2) h
       simp only [mem_grid_nbr, ne_eq, Prod.mk.injEq] at hne hp1 hp2 hq hq1 hq2
-      omega
+      rcases hp1 with h1 | h1 | h1 | h1 <;> rcases hp2 with h2 | h2 | h2 | h2 <;>
+        obtain ⟨e1, e2⟩ := h1 <;> obtain ⟨e3, e4⟩ := h2 <;> subst e1 <;> subst e2 <;>
+        first
+        | omega
+        | (exfalso; rcases hq1 with h1 | h1 | h1 | h1 <;> omega)
   · intro h
     refine ⟨by simp only [ne_eq, Prod.mk.injEq]; omega, ?_⟩
     by_cases hl : a = c ∨ b = d
