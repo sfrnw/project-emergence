@@ -5,13 +5,13 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 87,
+    "sessions": 88,
     "experiments": 116,
-    "tests_passed": 455,
+    "tests_passed": 458,
     "verified_papers": 46,
     "refuted_hypotheses": 109,
     "proved_theorems": 26,
-    "role6_audits": 94,
+    "role6_audits": 95,
     "kg_nodes": 495
   },
   "checks": [
@@ -67,6 +67,8 @@
         { "label": "EXP-070d review", "path": "reports/negative_results/adversarial_review_exp070d.md" },
         { "label": "EXP-070e summary", "path": "reports/daily/2026-12-30_exp070e_summary.md" },
         { "label": "EXP-070e review", "path": "reports/negative_results/adversarial_review_exp070e.md" },
+        { "label": "Neighborhood bound", "path": "research/astra/valence/shell/PROOF.md" },
+        { "label": "Neighborhood review", "path": "reports/negative_results/adversarial_review_session88.md" },
         { "label": "Reversal bound", "path": "research/astra/valence/curvature/PROOF.md" },
         { "label": "Reversal review", "path": "reports/negative_results/adversarial_review_session87.md" },
         { "label": "Replica spacing", "path": "reports/daily/2026-12-31_exp070j_summary.md" },

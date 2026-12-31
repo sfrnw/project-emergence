@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebook № 88 · Where the neighbors spend energy · Project Emergence</title>
+<meta name="author" content="Aleksandr Safronov">
+<meta name="description" content="Counting short routes around one changing sign raises the lower bound on energy from 72.025 to 72.3375.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="notebook.css">
+</head><body>
+<header class="mast-wrap"><div class="mast">
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n88">88</a>
+<nav class="nav-links" aria-label="Primary">
+<a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
+<a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
+</div></header>
+<main class="page"><div class="spread">
+<article>
+<div class="rubric"><a href="index.html#n88">Notebook № 88</a> &nbsp;·&nbsp; 31 December 2026</div>
+<h1>Where the neighbors spend energy</h1>
+<p class="deck">Counting short routes around one changing sign raises the lower bound on energy from 72.025 to 72.3375.</p>
+<p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
+<figure class="plate">
+<h3>The smallest extra cost for each pair</h3>
+<div class="measure "><span>3 and 4</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:60.7500%"></i></span><b>486</b></div>
+<div class="measure "><span>3 and 5</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:97.0000%"></i></span><b>776</b></div>
+<div class="measure "><span>4 and 4</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:78.0000%"></i></span><b>624</b></div>
+<div class="measure "><span>4 and 5</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:62.0000%"></i></span><b>496</b></div>
+<figcaption>The labels give the number of links at P and Q when they do not touch. Each unit adds 1/1440 to the energy above 72. The shortest bar gives 486 units, or 0.3375. If P and Q touch, one link alone adds at least 900 units. <a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/shell/bounds.json">All counts ↗</a></figcaption>
+</figure>
+<div class="columns"><p class="opening">The last example showed that both links at a changing dot could be flat. So we looked one step farther. Call its two neighbors P and Q. In the only cases that might beat the new bound, P has three or four links and Q has four or five. We can list all the ways their other neighbors might link across the gap.</p><p class="text">A short loop can make it cheaper to move mass from one neighborhood to the next. We gave each link the cheapest arrangement of short loops it could have on its own. We also counted the remaining links at dots with three or five neighbors, taking care to charge a shared link only once. Even with those discounts, all 140,485 local patterns cost more than our target of 72.25.</p></div>
+<h2>Where the evidence ends</h2>
+<p>The six cheapest patterns might each demand incompatible loops on different links. The calculation puts a floor under the cost. It leaves open how close a whole network can get.</p>
+</article>
+<aside>
+<div class="rubric">Field notes &nbsp; / &nbsp; 088</div>
+<h3>Session 88</h3>
+<ul><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-31_session88_summary.md">Original summary</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-31_session88_technical.md">Technical report</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/negative_results/adversarial_review_session88.md">Independent review</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/shell/SPECIFICATION.md">Frozen target</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/shell/PROOF.md">Proof</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/shell/bound.py">Enumeration</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/shell/compare.py">Transport comparator</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/shell/Exterior.lean">Arithmetic in Lean</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/shell/bounds.json">All counts</a></li></ul>
+<p>Retrospective account based on the original records. The date belongs to the research session.</p>
+<a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
+</aside></div>
+<script src="notebook.js"></script>
+<nav class="turn" aria-label="Read in order"><a rel="prev" href="087.html">← № 87 <span>Two flat links can hide a cost</span></a><a href="index.html#n88">All entries</a><span></span></nav>
+<footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
+</main></body></html>

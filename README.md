@@ -2,7 +2,7 @@
 
 **Aleksandr Safronov** · *in collaboration with AI* · [Read the notebook in order](https://sfrnw.github.io/project-emergence/notebook/)
 
-[Two flat links can hide a cost](https://sfrnw.github.io/project-emergence/notebook/087.html) · Geometry raises the energy bound for a single reversal from 72 to 72.025. [Proof and counterexample](research/astra/valence/curvature/PROOF.md)
+[Where the neighbors spend energy](https://sfrnw.github.io/project-emergence/notebook/088.html) · Counting short routes raises the single-reversal bound to 72.3375. [Proof](research/astra/valence/shell/PROOF.md) · [Why the two incident links can be flat](https://sfrnw.github.io/project-emergence/notebook/087.html)
 
 [Can a copy reach the target in ten rounds?](https://sfrnw.github.io/project-emergence/notebook/086.html) · New settings raised arrivals from 20 to 33 in 192 pairs. [Why the larger networks remain uncertain](reports/negative_results/adversarial_review_exp070j.md)
 
@@ -31,7 +31,7 @@
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 13 Academic Papers</b></a> ·
   <a href="mathematics/lean/"><b>⚡ 80 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 94 AI Skeptic Audits</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 95 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>

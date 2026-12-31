@@ -8,7 +8,7 @@
 
 ## Single spin reversal
 
-[Notebook 87](docs/notebook/087.html) rules out a full endpoint cost of 72. The lower bound is 72.025, and a known constrained path reaches about 75.328 on even square grids from side eight. Next bound the total over all unequal-degree links without counting any twice. See the [handoff](research/astra/valence/HANDOFF.md).
+[Notebook 88](docs/notebook/088.html) raises the endpoint bound to 72.3375. A known constrained path reaches about 75.328 on even square grids from side eight. Next test whether the minimum patterns can use consistent square partners and still avoid the shared-neighbor penalty. See the [handoff](research/astra/valence/HANDOFF.md).
 
 ## Time and the geometry control
 

@@ -349,3 +349,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 31 December 2026 — Session 87 · A lower bound for one reversal
 
 [The proof](research/astra/valence/curvature/PROOF.md) gives H at least 72.025. The incident pair alone can be flat, even without excess common neighbors. [Independent review](reports/negative_results/adversarial_review_session87.md) reproduced the two small censuses and the [64-site example](docs/notebook/087.html). No stage change, 17/28.
+
+## 31 December 2026 — Session 88 · First neighborhoods
+
+[The calculation](research/astra/valence/shell/PROOF.md) gives H at least 72.3375. Independent assignment and [dual review](reports/negative_results/adversarial_review_session88.md) reproduced the four distributions. [Notebook 88](docs/notebook/088.html) compares their minima. The cheapest patterns might not extend to actual graphs. The total stays 17/28.

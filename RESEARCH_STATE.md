@@ -1,6 +1,8 @@
 # Project Emergence after bounding the cost of a spin reversal
 
-31 December 2026 · 116 suites · 26 certified theorems · 80 Lean statements · 94 reviews · [Latest figure](docs/notebook/087.html)
+31 December 2026 · 116 suites · 26 certified theorems · 80 Lean statements · 95 reviews · [Latest figure](docs/notebook/088.html)
+
+[Counting first neighborhoods](research/astra/valence/shell/REPORT.md) strengthens the single-reversal lower bound to 72.3375. [Independent review](reports/negative_results/adversarial_review_session88.md) reproduced the 140,485 local patterns. No graph attaining the bound is known. Total 17/28.
 
 [The geometric correction](research/astra/valence/curvature/REPORT.md) raises the lower bound for a reversal into balance from 72 to 72.025. Both incident links can be flat. [Review](reports/negative_results/adversarial_review_session87.md) accepted the bound and rejected the incident-edge test. The optimum remains unknown. Total 17/28.
 

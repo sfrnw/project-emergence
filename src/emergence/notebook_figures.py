@@ -437,6 +437,16 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
+    if n == 88:
+        rel = "research/astra/valence/shell/bounds.json"
+        table = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+        rows = [bar(800, " and ".join(pair.split("-")), min(map(int, row["histogram"])))
+                for pair, row in table.items()]
+        return figure("The smallest extra cost for each pair", "\n".join(rows),
+                      "The labels give the number of links at P and Q when they do not touch. "
+                      "Each unit adds 1/1440 to the energy above 72. The shortest bar gives "
+                      "486 units, or 0.3375. If P and Q touch, one link alone adds at least 900 units.",
+                      gh + rel, "All counts")
     if n == 87:
         return curvature_map(gh)
     if note["ref"] == "EXP-070j":
