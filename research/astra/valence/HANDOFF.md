@@ -68,9 +68,13 @@ The [side-length study](grids/REPORT.md), protocol 6f36e2a, refutes persistence 
 
 The [search](mobile/REPORT.md), protocol 9934745, found no reversal below 13559/180 among 6,985 graphs one slide or exchange away from the best state at side eight. An independent enumeration exposed 112 missed exchanges in the first version, and the corrected full rerun gave the same optimum. Skeptical review recomputed all of them and accepted the result. No stage credit.
 
+## 31 December · Geometric lower bound
+
+[Curvature correction](curvature/REPORT.md), protocol 02408ce. The incident pair can be flat even at C = 0. The whole graph costs at least 72.025 at reversal. The two exact solvers and independent dual review agree. The small censuses never reach C = 0. No stage credit.
+
 ## Next bounded cycle
 
-Choose between two directions. Either allow two coordinated changes near site 0, since the curvature term is concentrated there, or prove a positive lower bound on 10K + 2C for any state in the equality case of the [single-flip bound](flip/PROOF.md). A bound of that kind would settle the open range from 72 to 13559/180 for every graph. A state with zero curvature and congestion cost would refute it, so look first at which edges at a vertex of degree two must be curved.
+Bound the sum over all edges touching degree-three and degree-five vertices, distinguishing edges on pentagons and reserving each edge only once. Seek a stronger uniform lower bound by a finite relaxation with an independent verifier. The reviewer suggested 72.05 as a possible next threshold. The upper construction on even grids from side eight remains 13559/180.
 
 Separate idea from the user-supplied wave video, for later consideration only. Test whether a specified microscopic pairing law actually induces the signed four-port scattering response. Compare the mean perturbation to disjoint-pair and Grover scattering controls before testing any two-source pattern. The clip alone does not specify a reproducible microscopic scheduler. No new experiment was run for this idea.
 
