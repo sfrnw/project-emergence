@@ -1,6 +1,14 @@
 # Valence and reversal studies · handoff
 
-Updated 30 December 2026. **17/28 is the reviewed count** after EXP-072. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
+Updated 31 December 2026. **17/28 is the reviewed count** after EXP-070j. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
+
+## 31 December · Replica spacing completed
+
+[EXP-070j](../../../reports/daily/2026-12-31_exp070j_technical.md) finished at fe0614b. Keep all 384 trajectories immutable. All boundaries, both pairs at index 1000, and all first visits were verified. H110j passed with 24 wins, 11 losses and 157 ties. Twelve net arrivals came at 36 sites and one at 48. [Independent review](../../../reports/negative_results/adversarial_review_exp070j.md) rules out claims of general improvement or faster equilibration. No credit. Return to the valence cycle below, testing the curvature cost forced at a degree-two reversal site. The cooling series remains separate.
+
+## 30 December · Replica spacing handoff
+
+The released edition at 27abd02 includes EXP-071, the figure and paper repairs, EXP-072 and EXP-073. The separate cooling series owns EXP-074. Do not duplicate those studies. EXP-070j is locked at ed2e6bd with runner 7cfe60e and comparator extension 54534d3. Resume from the existing files using the same runner only if the previous process has stopped and no summary exists. The runner verifies matching streams and skips complete trajectories. Ignore temporary .part files. Never overwrite the archive. Check all boundaries with the comparator and both complete pairs with the separate replay. Return to the valence question below once the spacing study is published.
 
 ## 30 December · Interrupted motion study completed
 
@@ -60,9 +68,17 @@ The [side-length study](grids/REPORT.md), protocol 6f36e2a, refutes persistence 
 
 The [search](mobile/REPORT.md), protocol 9934745, found no reversal below 13559/180 among 6,985 graphs one slide or exchange away from the best state at side eight. An independent enumeration exposed 112 missed exchanges in the first version, and the corrected full rerun gave the same optimum. Skeptical review recomputed all of them and accepted the result. No stage credit.
 
+## 31 December · Geometric lower bound
+
+[Curvature correction](curvature/REPORT.md), protocol 02408ce. The incident pair can be flat even at C = 0. The whole graph costs at least 72.025 at reversal. The two exact solvers and independent dual review agree. The small censuses never reach C = 0. No stage credit.
+
+## 31 December · First neighborhoods
+
+[Local enumeration](shell/REPORT.md), protocol eaeb3dd. The target 72.25 passed. The lower bound is 72.3375. All 140,485 relaxed patterns agree between formula and assignment, with a third dual check by the reviewer. Six patterns at 486 units are permutations. The upper construction on even grids from side eight remains 13559/180. No stage credit.
+
 ## Next bounded cycle
 
-Choose between two directions. Either allow two coordinated changes near site 0, since the curvature term is concentrated there, or prove a positive lower bound on 10K + 2C for any state in the equality case of the [single-flip bound](flip/PROOF.md). A bound of that kind would settle the open range from 72 to 13559/180 for every graph. A state with zero curvature and congestion cost would refute it, so look first at which edges at a vertex of degree two must be curved.
+Test if any six minimum records admit compatible square partners on the three links out of q while keeping the exterior debit and C zero. The reviewer suspected that sharing the exterior five would prevent the remaining column from using either square. Examine the next cost of 496 separately before extrapolating. No change to prior records.
 
 Separate idea from the user-supplied wave video, for later consideration only. Test whether a specified microscopic pairing law actually induces the signed four-port scattering response. Compare the mean perturbation to disjoint-pair and Grover scattering controls before testing any two-source pattern. The clip alone does not specify a reproducible microscopic scheduler. No new experiment was run for this idea.
 

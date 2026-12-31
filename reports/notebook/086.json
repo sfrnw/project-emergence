@@ -1,0 +1,12 @@
+[
+  {
+    "n": 86,
+    "title": "More arrivals with fewer trades",
+    "lead": "Changing four settings between two fixed endpoints brought 33 of 192 copies to the target, up from 20. Almost all the gain came from the smaller networks.",
+    "body": [
+      "Imagine several copies of a network in a row. At one end, a rule strongly rewards arrangements where linked sites have opposite signs. Farther down the row that preference is weaker. Neighbors can trade copies. We followed the copy in slot five and gave it ten rounds to reach slot zero.",
+      "We used older runs to move the settings closer together where trades were often refused. Then we tried both sets of settings on the same fresh starts. With 36 sites the number of arrivals rose from five to seventeen. With 48 sites it rose from fifteen to sixteen. Across both sizes, the five links along the route actually accepted fourteen fewer trades."
+    ],
+    "limit": "Moving a copy to the target is just one part of the problem. We still need to learn whether the settings help a network form a flat surface. The larger size gave little evidence of a benefit even for arrivals."
+  }
+]

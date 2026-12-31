@@ -1,0 +1,14123 @@
+{
+ "sizes": {
+  "36": {
+   "wins": 15,
+   "losses": 3,
+   "ties": 78,
+   "p": 0.0037689208984375,
+   "win_ci": [
+    0.585822508605226,
+    0.9642149168784252
+   ],
+   "pairs": 96,
+   "OLD": {
+    "visits": 5,
+    "quality": 489,
+    "links": [
+     164,
+     238,
+     288,
+     311,
+     309
+    ]
+   },
+   "NEW": {
+    "visits": 17,
+    "quality": 466,
+    "links": [
+     228,
+     259,
+     275,
+     314,
+     292
+    ]
+   }
+  },
+  "48": {
+   "wins": 9,
+   "losses": 8,
+   "ties": 79,
+   "p": 0.5,
+   "win_ci": [
+    0.2781183003311065,
+    0.7701673127340096
+   ],
+   "pairs": 96,
+   "OLD": {
+    "visits": 15,
+    "quality": 199,
+    "links": [
+     196,
+     260,
+     308,
+     300,
+     267
+    ]
+   },
+   "NEW": {
+    "visits": 16,
+    "quality": 234,
+    "links": [
+     184,
+     276,
+     250,
+     296,
+     253
+    ]
+   }
+  },
+  "pooled": {
+   "wins": 24,
+   "losses": 11,
+   "ties": 157,
+   "p": 0.020479795755818493,
+   "win_ci": [
+    0.5071199996848251,
+    0.8314828492529975
+   ],
+   "pairs": 192,
+   "OLD": {
+    "visits": 20,
+    "quality": 688,
+    "links": [
+     360,
+     498,
+     596,
+     611,
+     576
+    ]
+   },
+   "NEW": {
+    "visits": 33,
+    "quality": 700,
+    "links": [
+     412,
+     535,
+     525,
+     610,
+     545
+    ]
+   }
+  }
+ },
+ "H110j": true,
+ "runs": [
+  {
+   "n": 36,
+   "seed": 1000,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    4,
+    2,
+    4,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1000,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    75,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    2,
+    1,
+    4,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1000,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    3,
+    3,
+    8,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1000,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    1,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1001,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    67,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    2,
+    2,
+    6,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1001,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    2,
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1001,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    70,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    1,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1001,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 4,
+   "links": [
+    4,
+    1,
+    3,
+    1,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1002,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    72,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 4,
+   "links": [
+    2,
+    1,
+    7,
+    5,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1002,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    71,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    3,
+    4,
+    6,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1002,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    70,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    3,
+    4,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1002,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    72,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    2,
+    3,
+    4,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1003,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    3,
+    2,
+    5,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1003,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    70,
+    67,
+    71,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "count": 3,
+   "links": [
+    5,
+    6,
+    3,
+    6,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1003,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 8,
+   "links": [
+    1,
+    1,
+    4,
+    5,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1003,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 8,
+   "links": [
+    1,
+    3,
+    2,
+    3,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1004,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    67,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    5,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1004,
+   "arm": "NEW",
+   "first": [
+    null,
+    67,
+    66,
+    75,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    4,
+    9,
+    1,
+    1,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1004,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    69,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    1,
+    2,
+    1,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1004,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    1,
+    0,
+    3,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1005,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    67,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 7,
+   "links": [
+    3,
+    1,
+    3,
+    2,
+    6
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1005,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    1,
+    3,
+    6,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1005,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    4,
+    7,
+    3,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1005,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    6,
+    3,
+    1,
+    3,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1006,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    2,
+    0,
+    3,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1006,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    1,
+    5,
+    4,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1006,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 7,
+   "links": [
+    1,
+    3,
+    1,
+    3,
+    0
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1006,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    3,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1007,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 1,
+   "links": [
+    2,
+    3,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1007,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    68,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    8,
+    4,
+    3,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1007,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    2,
+    6,
+    6,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1007,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    2,
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1008,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "count": 4,
+   "links": [
+    8,
+    0,
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1008,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    7,
+    3,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1008,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    4,
+    2,
+    7,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1008,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    2,
+    3,
+    3,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1009,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    67,
+    69,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 5,
+   "links": [
+    4,
+    2,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1009,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    72,
+    67,
+    null,
+    68,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 8,
+   "links": [
+    4,
+    4,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1009,
+   "arm": "OLD",
+   "first": [
+    null,
+    68,
+    66,
+    null,
+    null,
+    70,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    4,
+    5,
+    3,
+    4,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1009,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    2,
+    4,
+    2,
+    4,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1010,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    2,
+    2,
+    2,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1010,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    2,
+    5,
+    4,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1010,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    1,
+    3,
+    1,
+    7
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1010,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    2,
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1011,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    1,
+    2,
+    5,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1011,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    68,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    7,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1011,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    68,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 4,
+   "links": [
+    3,
+    1,
+    5,
+    0,
+    0
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1011,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    4,
+    4,
+    4,
+    0
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1012,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    3,
+    3,
+    1,
+    8
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1012,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    2,
+    2,
+    4,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1012,
+   "arm": "OLD",
+   "first": [
+    null,
+    68,
+    66,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    7,
+    2,
+    2,
+    0
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1012,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    67,
+    69,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    3,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1013,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    1,
+    2,
+    8,
+    2,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1013,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    1,
+    2,
+    2,
+    4,
+    6
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1013,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    68,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 2,
+   "links": [
+    2,
+    2,
+    3,
+    4,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1013,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    70,
+    null,
+    68,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   "count": 6,
+   "links": [
+    5,
+    5,
+    3,
+    7,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1014,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    1,
+    2,
+    4,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1014,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    74,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "count": 1,
+   "links": [
+    3,
+    1,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1014,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    68,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    3,
+    7,
+    5,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1014,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "count": 3,
+   "links": [
+    5,
+    3,
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1015,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    2,
+    2,
+    8,
+    1,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1015,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    3,
+    1,
+    4,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1015,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    6,
+    1,
+    3,
+    2,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1015,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    68,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    4,
+    2,
+    2,
+    6
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1016,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    4,
+    1,
+    2,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1016,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    68,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    4,
+    6,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1016,
+   "arm": "OLD",
+   "first": [
+    null,
+    67,
+    66,
+    null,
+    null,
+    70,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    5,
+    3,
+    7,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1016,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    2,
+    1,
+    7,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1017,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    3,
+    3,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1017,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    4,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1017,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    72,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    2,
+    4,
+    4,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1017,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    71,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    2,
+    6,
+    4,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1018,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    2,
+    2,
+    5,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1018,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    2,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1018,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    67,
+    null,
+    69,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 7,
+   "links": [
+    3,
+    3,
+    7,
+    4,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1018,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    67,
+    null,
+    69,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 7,
+   "links": [
+    3,
+    2,
+    5,
+    2,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1019,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    75,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    1,
+    3,
+    1,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1019,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    1,
+    2,
+    1,
+    6
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1019,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    1,
+    3,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1019,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    74,
+    73,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "count": 2,
+   "links": [
+    2,
+    5,
+    4,
+    7,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1020,
+   "arm": "OLD",
+   "first": [
+    null,
+    67,
+    null,
+    70,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    4,
+    3,
+    5,
+    4,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1020,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    6,
+    4,
+    1,
+    3,
+    0
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1020,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    69,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 7,
+   "links": [
+    2,
+    3,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1020,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    3,
+    3,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1021,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    3,
+    3,
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1021,
+   "arm": "NEW",
+   "first": [
+    null,
+    69,
+    null,
+    null,
+    null,
+    68,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    5,
+    2,
+    2,
+    4,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1021,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    68,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "count": 3,
+   "links": [
+    4,
+    3,
+    3,
+    5,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1021,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    68,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 4,
+   "links": [
+    4,
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1022,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 7,
+   "links": [
+    6,
+    1,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1022,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    72
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 4,
+   "links": [
+    2,
+    5,
+    6,
+    6,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1022,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    2,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1022,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    2,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1023,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    67,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    2,
+    2,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1023,
+   "arm": "NEW",
+   "first": [
+    null,
+    68,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 8,
+   "links": [
+    2,
+    2,
+    1,
+    5,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1023,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "count": 3,
+   "links": [
+    0,
+    2,
+    2,
+    2,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1023,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "count": 3,
+   "links": [
+    0,
+    3,
+    4,
+    1,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1024,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    68,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    3,
+    6,
+    5,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1024,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    5,
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1024,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    70,
+    75,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    2,
+    3,
+    3,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1024,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    7,
+    1,
+    4,
+    0
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1025,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    2,
+    4,
+    2,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1025,
+   "arm": "NEW",
+   "first": [
+    null,
+    74,
+    66,
+    null,
+    67,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "count": 2,
+   "links": [
+    3,
+    5,
+    5,
+    6,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1025,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    71,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    4,
+    6,
+    5,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1025,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    3,
+    3,
+    4,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1026,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    0,
+    1,
+    3,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1026,
+   "arm": "NEW",
+   "first": [
+    null,
+    68,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 8,
+   "links": [
+    1,
+    3,
+    2,
+    3,
+    7
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1026,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    72,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    5,
+    6,
+    5,
+    7,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1026,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    2,
+    3,
+    6,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1027,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    69,
+    null,
+    68,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    4,
+    5,
+    3,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1027,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    68,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    2,
+    5,
+    3,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1027,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    73,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    4,
+    3,
+    2,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1027,
+   "arm": "NEW",
+   "first": [
+    null,
+    69,
+    73,
+    null,
+    null,
+    68,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    4,
+    4,
+    3,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1028,
+   "arm": "OLD",
+   "first": [
+    null,
+    70,
+    null,
+    null,
+    73,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "count": 3,
+   "links": [
+    4,
+    1,
+    5,
+    1,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1028,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    2,
+    2,
+    4,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1028,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 7,
+   "links": [
+    1,
+    5,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1028,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    69,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    2,
+    2,
+    4,
+    7
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1029,
+   "arm": "OLD",
+   "first": [
+    null,
+    71,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    5,
+    0,
+    1,
+    4,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1029,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    1,
+    2,
+    5,
+    0
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1029,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    8,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1029,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    2,
+    3,
+    3,
+    2,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1030,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    67,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    4,
+    4,
+    5,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1030,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    4,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1030,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    69,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 7,
+   "links": [
+    2,
+    1,
+    3,
+    2,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1030,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    68,
+    null,
+    null,
+    null,
+    71,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 5,
+   "links": [
+    3,
+    7,
+    1,
+    6,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1031,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    0,
+    3,
+    4,
+    7
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1031,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    3,
+    0,
+    1,
+    1,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1031,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    72,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    6,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1031,
+   "arm": "NEW",
+   "first": [
+    null,
+    68,
+    null,
+    75,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    4,
+    3,
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1032,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    3,
+    3,
+    2,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1032,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    69,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 7,
+   "links": [
+    1,
+    2,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1032,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    1,
+    3,
+    3,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1032,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    2,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1033,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 7,
+   "links": [
+    0,
+    5,
+    6,
+    5,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1033,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    2,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1033,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    1,
+    2,
+    4,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1033,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    3,
+    5,
+    5,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1034,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    2,
+    3,
+    4,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1034,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    4,
+    6,
+    4,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1034,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    1,
+    4,
+    5,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1034,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1035,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    2,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1035,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    67,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    2,
+    4,
+    4,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1035,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "count": 3,
+   "links": [
+    1,
+    4,
+    2,
+    3,
+    0
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1035,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    74,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    3,
+    2,
+    3,
+    0
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1036,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    1,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1036,
+   "arm": "NEW",
+   "first": [
+    null,
+    68,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    2,
+    0,
+    1,
+    0,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1036,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    1,
+    2,
+    4,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1036,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    68,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    2,
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1037,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    4,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1037,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    2,
+    3,
+    4,
+    2,
+    7
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1037,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    72,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    3,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1037,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    71,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "count": 2,
+   "links": [
+    1,
+    1,
+    2,
+    6,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1038,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    3,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1038,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    5,
+    0,
+    4,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1038,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    73,
+    null,
+    71,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    6,
+    4,
+    3,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1038,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    4,
+    1,
+    3,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1039,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    75,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    2,
+    4,
+    1,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1039,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    2,
+    2,
+    5,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1039,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    73,
+    null,
+    null,
+    71,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 5,
+   "links": [
+    2,
+    4,
+    3,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1039,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    73,
+    null,
+    null,
+    71,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1
+   ],
+   "count": 3,
+   "links": [
+    3,
+    3,
+    3,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1040,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    73,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    4,
+    2,
+    3,
+    2,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1040,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    2,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1040,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    1,
+    0,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1040,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    1,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1041,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    69,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 7,
+   "links": [
+    1,
+    2,
+    4,
+    7,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1041,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    74,
+    70,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    4,
+    2,
+    3,
+    8,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1041,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    1,
+    4,
+    2,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1041,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    2,
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1042,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    68
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    6,
+    2,
+    3,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1042,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    67,
+    null,
+    null,
+    75
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    3,
+    4,
+    5,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1042,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    69,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    1,
+    4,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1042,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    69,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    2,
+    2,
+    3,
+    0
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1043,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    69,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    8,
+    1,
+    1,
+    5,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1043,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    68,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1043,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    1,
+    6,
+    4,
+    0
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1043,
+   "arm": "NEW",
+   "first": [
+    null,
+    69,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    7,
+    2,
+    2,
+    3,
+    0
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1044,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    5,
+    1,
+    5,
+    0
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1044,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    70,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 6,
+   "links": [
+    1,
+    2,
+    4,
+    7,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1044,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    71,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    7,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1044,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    69,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    7,
+    1,
+    1,
+    2,
+    0
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1045,
+   "arm": "OLD",
+   "first": [
+    null,
+    72,
+    null,
+    null,
+    69,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    5,
+    2,
+    1,
+    4,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1045,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    72,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 4,
+   "links": [
+    1,
+    3,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1045,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    69,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    1,
+    3,
+    2,
+    6
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1045,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    4,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1046,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    67,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    1,
+    3,
+    3,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1046,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    4,
+    4,
+    3,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1046,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    72,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 4,
+   "links": [
+    2,
+    3,
+    6,
+    5,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1046,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    3,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1047,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    4,
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1047,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    2,
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1047,
+   "arm": "OLD",
+   "first": [
+    null,
+    67,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    7,
+    0,
+    3,
+    1,
+    0
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1047,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    3,
+    2,
+    4,
+    0
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1048,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    70,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 6,
+   "links": [
+    3,
+    1,
+    5,
+    3,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1048,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    68,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 7,
+   "links": [
+    4,
+    1,
+    3,
+    2,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1048,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    2,
+    4,
+    2,
+    7
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1048,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    3,
+    4,
+    2,
+    7
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1049,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    71
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 5,
+   "links": [
+    2,
+    4,
+    4,
+    4,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1049,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    2,
+    4,
+    1,
+    9
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1049,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    2,
+    2,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1049,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    68,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    5,
+    2,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1050,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    3,
+    2,
+    0,
+    6
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1050,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    2,
+    4,
+    1,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1050,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    3,
+    3,
+    7,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1050,
+   "arm": "NEW",
+   "first": [
+    null,
+    75,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    4,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1051,
+   "arm": "OLD",
+   "first": [
+    null,
+    68,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 6,
+   "links": [
+    2,
+    2,
+    2,
+    6,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1051,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    68,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    5,
+    2,
+    4,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1051,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    3,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1051,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    68,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    3,
+    2,
+    6,
+    7
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1052,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    6,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1052,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    68,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    5,
+    4,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1052,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 8,
+   "links": [
+    0,
+    2,
+    3,
+    1,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1052,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    6,
+    2,
+    0,
+    0
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1053,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    6,
+    2,
+    4,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1053,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    68,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    3,
+    5,
+    8,
+    2,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1053,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    3,
+    4,
+    4,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1053,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    4,
+    2,
+    4,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1054,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    2,
+    2,
+    5,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1054,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    2,
+    2,
+    1,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1054,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    2,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1054,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    68,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    5,
+    3,
+    3,
+    5,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1055,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    2,
+    2,
+    2,
+    7
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1055,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    71,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    5,
+    1,
+    6,
+    2,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1055,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    5,
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1055,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 5,
+   "links": [
+    1,
+    3,
+    3,
+    1,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1056,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    6,
+    5,
+    2,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1056,
+   "arm": "NEW",
+   "first": [
+    null,
+    75,
+    null,
+    null,
+    null,
+    68,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "count": 1,
+   "links": [
+    2,
+    7,
+    5,
+    4,
+    6
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1056,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    69,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    3,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1056,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    1,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1057,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    67,
+    null,
+    74
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    3,
+    3,
+    5,
+    6,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1057,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    69,
+    73
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "count": 3,
+   "links": [
+    2,
+    3,
+    4,
+    7,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1057,
+   "arm": "OLD",
+   "first": [
+    null,
+    69,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 7,
+   "links": [
+    1,
+    2,
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1057,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    8,
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1058,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    1,
+    3,
+    4,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1058,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    2,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1058,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    2,
+    3,
+    5,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1058,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    4,
+    3,
+    4,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1059,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    75,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    4,
+    4,
+    4,
+    0
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1059,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    3,
+    3,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1059,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    3,
+    1,
+    1,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1059,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    1,
+    1,
+    5,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1060,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    2,
+    0,
+    1,
+    5,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1060,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    1,
+    1,
+    6,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1060,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    2,
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1060,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    68,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    3,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1061,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    4,
+    1,
+    3,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1061,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "count": 5,
+   "links": [
+    10,
+    1,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1061,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    74,
+    68,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    4,
+    5,
+    4,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1061,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    67,
+    null,
+    68,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    7,
+    4,
+    2,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1062,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    3,
+    5,
+    2,
+    6
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1062,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    1,
+    2,
+    6,
+    7
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1062,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    3,
+    3,
+    1,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1062,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    70,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    3,
+    4,
+    2,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1063,
+   "arm": "OLD",
+   "first": [
+    null,
+    73,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    0,
+    4,
+    2,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1063,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    4,
+    5,
+    4,
+    6
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1063,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    4,
+    2,
+    3,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1063,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    6,
+    3,
+    3,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1064,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    7,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1064,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    5,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1064,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1064,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    1,
+    0,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1065,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    3,
+    3,
+    5,
+    8
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1065,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    68
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    3,
+    6,
+    4,
+    6
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1065,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    4,
+    2,
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1065,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    2,
+    3,
+    6,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1066,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    5,
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1066,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    74,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    4,
+    2,
+    8,
+    0,
+    6
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1066,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    2,
+    3,
+    4,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1066,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    4,
+    2,
+    3,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1067,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    75,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "count": 1,
+   "links": [
+    1,
+    1,
+    4,
+    5,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1067,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    71,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "count": 3,
+   "links": [
+    5,
+    1,
+    2,
+    5,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1067,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    1,
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1067,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    2,
+    1,
+    1,
+    2,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1068,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    67,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 6,
+   "links": [
+    3,
+    2,
+    4,
+    7,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1068,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    70,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    5,
+    5,
+    5,
+    6
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1068,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    74,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    3,
+    4,
+    5,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1068,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    1,
+    3,
+    2,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1069,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    3,
+    2,
+    6,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1069,
+   "arm": "NEW",
+   "first": [
+    null,
+    67,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1
+   ],
+   "count": 5,
+   "links": [
+    7,
+    2,
+    1,
+    5,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1069,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    4,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1069,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    75,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    3,
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1070,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    72,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 4,
+   "links": [
+    2,
+    2,
+    1,
+    4,
+    0
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1070,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    2,
+    4,
+    2,
+    3,
+    0
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1070,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    67,
+    null,
+    72,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    2,
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1070,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    70,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    4,
+    3,
+    8,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1071,
+   "arm": "OLD",
+   "first": [
+    null,
+    67,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    4,
+    0,
+    3,
+    2,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1071,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    10,
+    0,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1071,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    null,
+    70,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    4,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1071,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    69,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    4,
+    2,
+    5,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1072,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    67,
+    null,
+    68
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 8,
+   "links": [
+    5,
+    5,
+    5,
+    7,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1072,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "count": 2,
+   "links": [
+    2,
+    5,
+    2,
+    3,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1072,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    3,
+    2,
+    5,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1072,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    1,
+    2,
+    4,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1073,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    1,
+    2,
+    2,
+    6
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1073,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    75,
+    null,
+    null,
+    71
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "count": 1,
+   "links": [
+    5,
+    2,
+    3,
+    1,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1073,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    67,
+    70,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   "count": 5,
+   "links": [
+    4,
+    2,
+    5,
+    4,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1073,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "count": 3,
+   "links": [
+    1,
+    2,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1074,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    75,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    2,
+    2,
+    7,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1074,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    2,
+    3,
+    5,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1074,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    0,
+    2,
+    2,
+    2,
+    6
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1074,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    0,
+    2,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1075,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 8,
+   "links": [
+    4,
+    2,
+    4,
+    0,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1075,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    71,
+    68,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ],
+   "count": 3,
+   "links": [
+    6,
+    5,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1075,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    2,
+    2,
+    4,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1075,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    0,
+    5,
+    4,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1076,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    71
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1076,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    67,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    4,
+    5,
+    5,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1076,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "count": 1,
+   "links": [
+    1,
+    2,
+    1,
+    5,
+    6
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1076,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    5,
+    8,
+    4,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1077,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    67,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    6,
+    5,
+    2,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1077,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    7,
+    3,
+    6,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1077,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    73,
+    null,
+    68,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    5,
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1077,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    67,
+    68,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    6,
+    3,
+    3,
+    7
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1078,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    0,
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1078,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    1,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1078,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    4,
+    1,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1078,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    2,
+    4,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1079,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    67,
+    null,
+    null,
+    null,
+    68
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 8,
+   "links": [
+    2,
+    3,
+    4,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1079,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    1,
+    5,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1079,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    67,
+    74,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "count": 1,
+   "links": [
+    4,
+    3,
+    6,
+    2,
+    6
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1079,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    6,
+    2,
+    5,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1080,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    1,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1080,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    2,
+    1,
+    6,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1080,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    67,
+    70,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    4,
+    4,
+    6,
+    6,
+    0
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1080,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    72,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    3,
+    2,
+    1,
+    0
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1081,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    0,
+    3,
+    5,
+    2,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1081,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    0,
+    1,
+    2,
+    0,
+    6
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1081,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    73,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    3,
+    3,
+    2,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1081,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    1,
+    3,
+    3,
+    3,
+    7
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1082,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    2,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1082,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    1,
+    1,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1082,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    69,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 7,
+   "links": [
+    1,
+    1,
+    3,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1082,
+   "arm": "NEW",
+   "first": [
+    null,
+    69,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 7,
+   "links": [
+    1,
+    5,
+    4,
+    3,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1083,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    1,
+    2,
+    1,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1083,
+   "arm": "NEW",
+   "first": [
+    null,
+    67,
+    null,
+    70,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    7,
+    1,
+    4,
+    2,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1083,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    0,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1083,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    1,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1084,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    68,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    3,
+    1,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1084,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    67,
+    69,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    5,
+    3,
+    2,
+    5,
+    7
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1084,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    5,
+    3,
+    4,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1084,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    74,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    2,
+    4,
+    2,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1085,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    72,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    4,
+    1,
+    3,
+    6,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1085,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    71,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 5,
+   "links": [
+    3,
+    3,
+    4,
+    6,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1085,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    69,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 7,
+   "links": [
+    3,
+    2,
+    3,
+    2,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1085,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    69,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 7,
+   "links": [
+    1,
+    3,
+    4,
+    4,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1086,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1086,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    2,
+    2,
+    2,
+    5
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1086,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    2,
+    1,
+    1,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1086,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    3,
+    5,
+    3,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1087,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    4,
+    2,
+    2,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1087,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    2,
+    2,
+    2,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1087,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    73,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    1,
+    3,
+    3,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1087,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    68,
+    69,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 7,
+   "links": [
+    3,
+    3,
+    2,
+    0,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1088,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    4,
+    2,
+    6,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1088,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    67,
+    null,
+    68,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1
+   ],
+   "count": 7,
+   "links": [
+    5,
+    5,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1088,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    2,
+    5,
+    2,
+    0
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1088,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    0,
+    3,
+    3,
+    3,
+    0
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1089,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    1,
+    4,
+    2,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1089,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    3,
+    1,
+    3,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1089,
+   "arm": "OLD",
+   "first": [
+    null,
+    69,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "count": 3,
+   "links": [
+    4,
+    3,
+    4,
+    3,
+    6
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1089,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    68,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    1,
+    2,
+    5,
+    5
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1090,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    73,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    1,
+    4,
+    4,
+    7
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1090,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    72,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    4,
+    1,
+    2,
+    4,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1090,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    68,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    1,
+    2,
+    1,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1090,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    74,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    1,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1091,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    67,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    1,
+    3,
+    4,
+    4,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1091,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    2,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1091,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    8,
+    2,
+    4,
+    3,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1091,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1092,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    3,
+    1,
+    1,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1092,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    2,
+    2,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1092,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 8,
+   "links": [
+    1,
+    3,
+    5,
+    2,
+    4
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1092,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    68,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 8,
+   "links": [
+    2,
+    2,
+    3,
+    1,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1093,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    2,
+    5,
+    1,
+    3
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1093,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    67,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 3,
+   "post": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 9,
+   "links": [
+    2,
+    2,
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1093,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    75,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    6,
+    2,
+    4,
+    0
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1093,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    67,
+    72,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 4,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    2,
+    2,
+    4,
+    1,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1094,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    70,
+    67,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "count": 0,
+   "links": [
+    3,
+    6,
+    4,
+    5,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1094,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    66,
+    67,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 2,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "count": 3,
+   "links": [
+    8,
+    2,
+    4,
+    2,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1094,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    66,
+    67,
+    null,
+    68,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 8,
+   "links": [
+    3,
+    3,
+    5,
+    4,
+    3
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1094,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    67,
+    null,
+    68,
+    null,
+    null
+   ],
+   "visited": 1,
+   "closest": 0,
+   "post": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 8,
+   "links": [
+    3,
+    2,
+    3,
+    2,
+    4
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1095,
+   "arm": "OLD",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    0,
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "n": 36,
+   "seed": 1095,
+   "arm": "NEW",
+   "first": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 5,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    0,
+    0,
+    3,
+    3,
+    0
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1095,
+   "arm": "OLD",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 10,
+   "links": [
+    1,
+    5,
+    3,
+    2,
+    2
+   ]
+  },
+  {
+   "n": 48,
+   "seed": 1095,
+   "arm": "NEW",
+   "first": [
+    null,
+    66,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "visited": 0,
+   "closest": 1,
+   "post": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "count": 6,
+   "links": [
+    3,
+    2,
+    2,
+    5,
+    3
+   ]
+  }
+ ],
+ "seconds_this_invocation": 914.1738915999886
+}

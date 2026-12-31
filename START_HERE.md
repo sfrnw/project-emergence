@@ -84,6 +84,9 @@ Each study starts with a prediction and a way to disprove it. The public record 
 - **The catch:** The average trip between dots stays almost as short as in a solid. A sheet with a few shortcuts would look the same, so a shared law at large scale is not shown and the score stays at `2/4`.
 
 ### Stage 7 · REALITY (`1/4`, One finite-model effect) — *One unified rule for everything*
+- [Counting the neighbors](https://sfrnw.github.io/project-emergence/notebook/088.html) raises the energy bound to 72.3375. [See the calculation](research/astra/valence/shell/REPORT.md).
+- [Two flat links](https://sfrnw.github.io/project-emergence/notebook/087.html) can hide a cost on the rest of the network. [Read the proof](research/astra/valence/curvature/PROOF.md).
+- [Changing the spacing](reports/daily/2026-12-31_exp070j_summary.md) raised arrivals from 20 to 33 in 192 matched starts. Twelve of the thirteen extra arrivals came at 36 sites. [Play the comparison](https://sfrnw.github.io/project-emergence/notebook/086.html).
 - [Which neighbors accept trades?](reports/daily/2026-12-30_exp070i_summary.md) The busiest pair changed at both sizes. [Compare the counts](https://sfrnw.github.io/project-emergence/notebook/082.html).
 - [Repeating the same order of trades](reports/daily/2026-12-30_exp070h_summary.md) gave no detectable advantage in the full simulation. [Watch the paths](https://sfrnw.github.io/project-emergence/#walker).
 - [Changing the order of offers](reports/daily/2026-12-30_exp070g_summary.md) can change the chance of arrival even if all offers have the same odds. [Try the exact probabilities](https://sfrnw.github.io/project-emergence/#passage).

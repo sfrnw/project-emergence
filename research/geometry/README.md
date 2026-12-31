@@ -18,6 +18,8 @@ These studies are exact calculations and proofs. They describe counts and energi
 - [The lowest pass](../astra/valence/flip/REPORT.md) for flipping one sign on any connected network, with [a legal route](../astra/valence/path/REPORT.md) that reaches it.
 - [The same climb with curvature costs](../astra/valence/grids/REPORT.md) on square tori. Every even side from eight onward gives the same height. Side six is lower because it wraps around too soon.
 - [One change elsewhere](../astra/valence/mobile/REPORT.md) did not lower that height in a limited search.
+- [Two flat links](../astra/valence/curvature/REPORT.md) can hide a curvature cost elsewhere. The lower bound for one reversal rises to 72.025.
+- [Counting the neighbors](../astra/valence/shell/REPORT.md) raises the bound again to 72.3375.
 
 Next, [follow an error on the resulting surfaces](../transport/).
 

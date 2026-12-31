@@ -3142,6 +3142,19 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H110j",
+      "title": "Adjusted replica spacing increased visits from slot five from 20 to 33 in 192 matched starts. Twelve of the thirteen extra visits came at 36 sites.",
+      "experiment": "EXP-070j",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

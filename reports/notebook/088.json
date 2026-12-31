@@ -1,0 +1,12 @@
+[
+  {
+    "n": 88,
+    "title": "Where the neighbors spend energy",
+    "lead": "Counting short routes around one changing sign raises the lower bound on energy from 72.025 to 72.3375.",
+    "body": [
+      "The last example showed that both links at a changing dot could be flat. So we looked one step farther. Call its two neighbors P and Q. In the only cases that might beat the new bound, P has three or four links and Q has four or five. We can list all the ways their other neighbors might link across the gap.",
+      "A short loop can make it cheaper to move mass from one neighborhood to the next. We gave each link the cheapest arrangement of short loops it could have on its own. We also counted the remaining links at dots with three or five neighbors, taking care to charge a shared link only once. Even with those discounts, all 140,485 local patterns cost more than our target of 72.25."
+    ],
+    "limit": "The six cheapest patterns might each demand incompatible loops on different links. The calculation puts a floor under the cost. It leaves open how close a whole network can get."
+  }
+]

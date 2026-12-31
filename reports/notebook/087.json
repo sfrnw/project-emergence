@@ -1,0 +1,12 @@
+[
+  {
+    "n": 87,
+    "title": "Two flat links can hide a cost",
+    "lead": "Both links at a changing site can be flat, yet the network must pay at least 0.025 above the old energy bound of 72.",
+    "body": [
+      "Give each dot a plus or minus sign. Links between like signs cost energy, and each dot pays a penalty for having more or fewer than four links. Start with two more plus signs than minus signs. Change one plus to a minus. Even with complete freedom to choose the network beforehand, the higher of the two energies is at least 72.",
+      "We added a cost for curved links and for pairs of dots that share too many neighbors. We expected to find the extra cost right at the changing dot. The drawing shows why that test fails. Both of its links are flat. The clue lies farther out. At the old minimum, four other dots must have three or five links. Counting how much mass can travel along short routes forces a cost somewhere in the network."
+    ],
+    "limit": "The proof covers connected networks with an even number of at least eight dots, without loops or repeated links. It compares the two ends of one flip. The cheapest complete route and the time it takes remain open."
+  }
+]

@@ -341,3 +341,15 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 30 December 2026 — Session 85 · Larger grown networks
 
 [EXP-073](reports/daily/2026-12-30_exp073_technical.md) grew 72 networks of 64 and 144 vertices with the unchanged law and met H114a–c against twelve compact diamond pairs. The mean distance grew with slope .361, nearer to a solid than to a sheet. [Independent review](reports/negative_results/adversarial_review_exp073.md) held SCALE at 2/4 and found a drift at 256 vertices under short cooling. The total stays at 17/28. [Notebook 85](docs/notebook/085.html) replays the growth of one network.
+
+## 31 December 2026 — Session 86 · Replica spacing
+
+[EXP-070j](reports/daily/2026-12-31_exp070j_technical.md) passed H110j with 24 wins, 11 losses and 157 ties. [Independent review](reports/negative_results/adversarial_review_exp070j.md) confirmed all 384 histories. At 48 sites the difference was one arrival. [Notebook 86](docs/notebook/086.html) shows cumulative arrivals over ten rounds. No improvement in equilibration or crystallization follows. The total remains 17/28.
+
+## 31 December 2026 — Session 87 · A lower bound for one reversal
+
+[The proof](research/astra/valence/curvature/PROOF.md) gives H at least 72.025. The incident pair alone can be flat, even without excess common neighbors. [Independent review](reports/negative_results/adversarial_review_session87.md) reproduced the two small censuses and the [64-site example](docs/notebook/087.html). No stage change, 17/28.
+
+## 31 December 2026 — Session 88 · First neighborhoods
+
+[The calculation](research/astra/valence/shell/PROOF.md) gives H at least 72.3375. Independent assignment and [dual review](reports/negative_results/adversarial_review_session88.md) reproduced the four distributions. [Notebook 88](docs/notebook/088.html) compares their minima. The cheapest patterns might not extend to actual graphs. The total stays 17/28.

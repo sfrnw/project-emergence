@@ -271,6 +271,84 @@ def growth(gh):
                              "In the last group a lower number means more shortcuts.", gh+"results/EXP-073/summary.json", "Every estimate")
 
 
+def curvature_map(gh):
+    """Static curvature values on the original grid coordinates, cut at row and column six."""
+    rel = "research/astra/valence/curvature/checked.json"
+    data = json.loads((ROOT / rel).read_text(encoding="utf-8"))["N64"]
+    values = {**data["nonzero"], **dict(zip(("0-1", "0-18"), data["incident"]))}
+    xy = {i: (25+40*((i%8+2)%8), 25+40*((i//8+2)%8)) for i in range(64)}
+    svg = ['<svg role="img" aria-label="Two flat links at site zero and nineteen curved links elsewhere" '
+           'viewBox="0 0 330 330" width="100%" style="max-width:31rem;display:block;margin:auto">']
+    for i, (x, y) in xy.items():
+        for j in (8*(i//8)+(i+1)%8, (i+8)%64):
+            a, b = xy[j]
+            pair = tuple(sorted((i, j)))
+            if (abs(x-a)+abs(y-b) == 40 and pair not in {(0, 7), (0, 8), (0, 56), (18, 26)}):
+                svg.append(f'<path stroke="#CFC8B8" fill="none" d="M{x} {y} L {a} {b}"/>')
+    for edge, k in values.items():
+        i, j = map(int, edge.split("-"))
+        x, y = xy[i]
+        a, b = xy[j]
+        segment = "Q105 185" if edge == "0-18" else "L"
+        ink = "#143B78" if k == "0" else "#A92A1C"
+        svg.append(f'<path data-edge="{edge}" data-curvature="{k}" stroke="{ink}" '
+                   f'stroke-width="4" fill="none" d="M{x} {y} {segment} {a} {b}">'
+                   f'<title>Link {i} to {j}, curvature {k}</title></path>')
+    for i, (x, y) in xy.items():
+        if i in (0, 1, 18):
+            svg.append(f'<circle cx="{x}" cy="{y}" r="11" fill="#143B78"/>'
+                       f'<text x="{x}" y="{y+4}" text-anchor="middle" fill="#fff" font-size="12">{i}</text>')
+        else:
+            svg.append(f'<circle cx="{x}" cy="{y}" r="3" fill="#1B1A18"/>')
+    svg.append("</svg>")
+    return figure("Where the curvature cost falls", "\n".join(svg),
+                  "The two blue links at dot 0 cost nothing in curvature. The 19 red links carry the "
+                  "entire cost. Positions follow the original square grid. Opposite sides join, with "
+                  "flat links across the cut omitted. Crossings without a dot are not junctions.",
+                  gh + rel, "Exact values")
+
+
+def spacing_visits(url):
+    """Cumulative first visits in ten late exchange rounds. Repeated visits count once."""
+    report = json.loads((ROOT/"results/EXP-070j/summary.json").read_text(encoding="utf-8"))
+    observed = {}
+    for n in (36, 48):
+        for arm in ("OLD", "NEW"):
+            rows = [r for r in report["runs"] if (r["n"], r["arm"]) == (n, arm)]
+            hits = [r["first"][5] for r in rows if r["first"][5] is not None]
+            counts = [sum(t <= 65+i for t in hits) for i in range(11)]
+            if (len(rows) != 96 or {r["seed"] for r in rows} != set(range(1000, 1096))
+                    or counts[0] or counts[-1] != report["sizes"][str(n)][arm]["visits"]):
+                raise ValueError(f"Check EXP-070j visit records for {n} {arm}")
+            observed[n, arm] = counts
+    top = max(4, 4*((max(v[-1] for v in observed.values())+3)//4))
+    panels = []
+    for n in (36, 48):
+        svg = [f'<text x="34" y="17">{n} sites · 96 starts</text>']
+        for level in range(0, top+1, top//4):
+            y = 152 - 116*level/top
+            svg.append(f'<path class="rule" d="M34 {y:g}h380"/><text x="26" text-anchor="end" y="{y+4:g}">{level}</text>')
+        for i in range(11):
+            svg.append(f'<text x="{34+38*i}" y="173" text-anchor="middle">{i}</text>')
+        for arm, css, label, x, dash in (("OLD", "fix", "Original", 234, ""),
+                                         ("NEW", "alt", "Adjusted", 336, ' stroke-dasharray="5 3"')):
+            vals = observed[n, arm]
+            path = ["34,152"]
+            for i in range(1,11):
+                path.extend(f"{34+38*i},{152-116*v/top:.3f}" for v in vals[i-1:i+1])
+            svg.append(f'<g class="{css}"><text x="{x}" y="17">{label}</text>'
+                       f'<polyline{dash} points="{" ".join(path)}"/></g>')
+        desc = (f'{n} sites. Out of 96 starts the original spacing had {observed[n,"OLD"][-1]} '
+                f'arrivals and the adjusted spacing had {observed[n,"NEW"][-1]}.')
+        panels.append(f'<svg class="lines" data-reveal="34 414 10" viewBox="0 0 442 185" '
+                      f'role="img" aria-label="{desc}">{"".join(svg)}</svg>')
+    return figure("How many copies reached slot zero?", "".join(panels),
+                  "Each line counts first arrivals from slot five over ten rounds of trades. "
+                  "Solid blue shows the original spacing. Dashed pink shows the adjusted spacing. "
+                  "The two schedules start with the same networks and use the same number of updates.",
+                  url, "All visits")
+
+
 def arrival(url):
     """Exact chance of a first visit from slot 5 of seven, by round."""
     grid = passage_panel(ROOT)
@@ -359,6 +437,20 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
+    if n == 88:
+        rel = "research/astra/valence/shell/bounds.json"
+        table = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+        rows = [bar(800, " and ".join(pair.split("-")), min(map(int, row["histogram"])))
+                for pair, row in table.items()]
+        return figure("The smallest extra cost for each pair", "\n".join(rows),
+                      "The labels give the number of links at P and Q when they do not touch. "
+                      "Each unit adds 1/1440 to the energy above 72. The shortest bar gives "
+                      "486 units, or 0.3375. If P and Q touch, one link alone adds at least 900 units.",
+                      gh + rel, "All counts")
+    if n == 87:
+        return curvature_map(gh)
+    if note["ref"] == "EXP-070j":
+        return spacing_visits(data + "summary.json")
     if n == 85:
         return growth(gh)
     if n == 84:

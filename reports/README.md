@@ -61,6 +61,8 @@ Read the summary for the finding and the technical report for the controls. Earl
 - Session 40 | [summary](daily/2026-12-24_session40_summary.md) | [technical](daily/2026-12-24_session40_technical.md) | [review](negative_results/adversarial_review_session40.md)
 - Session 41 | [summary](daily/2026-12-24_session41_summary.md) | [technical](daily/2026-12-24_session41_technical.md) | [review](negative_results/adversarial_review_session41.md)
 - EXP-019 | [summary](daily/2026-12-28_exp019_summary.md) | [technical](daily/2026-12-28_exp019_technical.md) | [review](negative_results/adversarial_review_exp019.md)
+- Session 87 | [summary](daily/2026-12-31_session87_summary.md) | [technical](daily/2026-12-31_session87_technical.md) | [review](negative_results/adversarial_review_session87.md)
+- Session 88 | [summary](daily/2026-12-31_session88_summary.md) | [technical](daily/2026-12-31_session88_technical.md) | [review](negative_results/adversarial_review_session88.md)
 
 ## Crystallization and scaling
 
@@ -98,6 +100,7 @@ Read the summary for the finding and the technical report for the controls. Earl
 - EXP-070g | [summary](daily/2026-12-30_exp070g_summary.md) | [technical](daily/2026-12-30_exp070g_technical.md) | [review](negative_results/adversarial_review_exp070g.md)
 - EXP-070h | [summary](daily/2026-12-30_exp070h_summary.md) | [technical](daily/2026-12-30_exp070h_technical.md) | [review](negative_results/adversarial_review_exp070h.md)
 - EXP-070i | [summary](daily/2026-12-30_exp070i_summary.md) | [technical](daily/2026-12-30_exp070i_technical.md) | [review](negative_results/adversarial_review_exp070i.md)
+- EXP-070j | [summary](daily/2026-12-31_exp070j_summary.md) | [technical](daily/2026-12-31_exp070j_technical.md) | [review](negative_results/adversarial_review_exp070j.md)
 
 ## Matter and curvature
 
