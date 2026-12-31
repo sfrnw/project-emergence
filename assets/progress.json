@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 94,
-    "experiments": 118,
-    "tests_passed": 486,
+    "sessions": 95,
+    "experiments": 119,
+    "tests_passed": 497,
     "verified_papers": 46,
     "refuted_hypotheses": 110,
     "proved_theorems": 26,
-    "role6_audits": 103,
-    "kg_nodes": 504
+    "role6_audits": 104,
+    "kg_nodes": 508
   },
   "checks": [
     {
@@ -149,16 +149,18 @@
       "plain_title": "Lasting particles",
       "plain_question": "Can moving patterns collide and survive like real particles?",
       "goal": "Detect cohesive mobile gliders (0% noise) & test identity through collisions.",
-      "level": 2,
-      "verdict": "FINITE PANEL",
-      "plain_note": "Critters gliders survived pairs in 5/9 collisions; Life in 0/71",
-      "note": "Two independent detectors agreed on all 900 collision tests: Critters kept a glider pair in 5/9 classes, Conway's Life in 0/71.",
-      "plain_caveat": "Tested over 41 frames on fixed grids; true particle identity through impact on emergent graphs remains open.",
+      "level": 3,
+      "verdict": "NON-CIRCULAR",
+      "plain_note": "A two-dot traveler runs straight on all 39 self-grown sheets.",
+      "note": "A reversible rule that reads links only carries a two-dot traveler straight across all 39 self-grown perfect sheets. In 9 of 21 kinds of interacting encounter two travelers leave again.",
+      "plain_caveat": "The rule was found by a search on a square grid. Many encounters end in runaway growth, and bent links throw the traveler off its path. It does not change the network.",
       "key_links": [
+        { "label": "A traveler on grown sheets", "path": "reports/daily/2026-12-31_exp076_summary.md" },
+        { "label": "Review of the traveler", "path": "reports/negative_results/adversarial_review_exp076.md" },
         { "label": "EXP-007l report", "path": "reports/daily/2026-12-24_session23_technical.md" },
         { "label": "Role 6 replay", "path": "reports/negative_results/adversarial_review_session23.md" }
       ],
-      "status": "EXP-007l passed independent replay on 161 collision classes. Both open rules emitted single cells in every tested class. A late Life glider appears when observation starts three ticks later. This measures persistence over 41 frames on supplied lattices. Identity through impact remains open."
+      "status": "EXP-076 passed H117a-c on the networks of EXP-075. All 15,776 dominoes keep a straight path for 200 ticks on 39 closed sheets, which can be proved. On 57 open networks 1.9 percent do for 40 ticks, and 51 percent of the others retrace their path within 20 ticks. The review credited the third check narrowly. Identity through a collision is undefined. EXP-007l passed independent replay on 161 collision classes. Both open rules emitted single cells in every tested class. A late Life glider appears when observation starts three ticks later. This measures persistence over 41 frames on supplied lattices. Identity through impact remains open."
     },
     {
       "name": "SCALE",

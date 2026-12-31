@@ -377,3 +377,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 31 December 2026 — Session 94 · Arbitrary deletions
 
 [All cut locations](research/astra/valence/anycut/REPORT.md) and a [separate degree argument](research/astra/valence/balance/REPORT.md) give 2687/36 when only site 0 can flip and the core contains no new links at the reversal. [Two reviews](reports/negative_results/adversarial_review_session94.md) and [Notebook 94](docs/notebook/094.html). Total unchanged at 17/28.
+
+## 31 December 2026 — Session 95 · A traveler on grown sheets
+
+[EXP-076](reports/daily/2026-12-31_exp076_technical.md) ran a reversible rule that reads links only on the 96 networks of EXP-075. A two-dot pattern keeps a straight path on all 39 closed sheets (H117a), placed encounters follow the grid (H117b), and on open networks 1.9 percent stay on course for 40 ticks (H117c). The first wording called the others dead. A later count shows that 51 percent retrace their path within 20 ticks. [Independent review](reports/negative_results/adversarial_review_exp076.md) credited OBJECTS 3/4, bringing the total to 18/28. Rules that count linked neighbors alone have no moving finite pattern on the square grid. [Notebook 95](docs/notebook/095.html) shows a meeting and a reflection.

@@ -186,7 +186,7 @@ def bits(cells, side):
 
 def networks():
     return [*NETS, "closing-torus", "exp019-sphere-vs-sheet", "exp022-3d-causal-wave", "exp047-single-rule-causal-wave",
-            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
+            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "exp076-particles", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
 
 
 def film(stem, raw=False):
@@ -287,6 +287,13 @@ def record(stem):
             items = [dict(m=[f["u"], f["v"]], s=f"pair {f['dist']} step{'s' if f['dist'] != 1 else ''} apart") for f in g["sol_frames"]]
             panels.append(still_panel(title, g["positions"], g["edges"], items))
         return dict(panels=panels, labels=[f"step {f['t']}" for f in g["sol_frames"]], source="results/EXP-058/wave_movie_data.json")
+    if stem == "exp076-particles":
+        runs = json.loads((ROOT/"reports/verification/particles_076.json").read_text(encoding="utf-8"))
+        panels = []
+        for r, title in zip(runs, ("Perfect sheet, two particles meet", "Bent links, one is thrown back"), strict=True):
+            items = [dict(m=f["now"], h=[v for v in f["before"] if v not in f["now"]], s=f"{len(f['now'])} live dots") for f in r["frames"]]
+            panels.append(still_panel(title, np.eye(144, 3), r["edges"], items))
+        return dict(panels=panels, labels=[f"tick {t}" for t in range(len(runs[0]["frames"]))], source="reports/verification/particles_076.json")
     if stem == "exp075-waiting":
         run = json.loads((ROOT/"reports/verification/growth_075.json").read_text(encoding="utf-8"))
         words = dict(start="start", hot="after the hot stage")

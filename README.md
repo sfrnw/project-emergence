@@ -4,6 +4,8 @@
 
 [Hold still and wait](https://sfrnw.github.io/project-emergence/notebook/093.html) · At one temperature 23 of 36 networks of 100 dots closed into perfect sheets, and one of 24 with 144 dots. [What the wait does not show](reports/negative_results/adversarial_review_exp075.md)
 
+[Something travels across the sheet](https://sfrnw.github.io/project-emergence/notebook/095.html) · A pair of live dots runs straight over every perfect sheet that our networks built. Bent links often throw it back along its own path. [What it cannot show](reports/negative_results/adversarial_review_exp076.md)
+
 [Eight places to open a link](https://sfrnw.github.io/project-emergence/notebook/094.html) · With deletions alone outside dot 0, the minimum peak stays at 2687/36 on every even square grid from side six. [Proof](research/astra/valence/balance/PROOF.md) · [See how the 56 starts connect](https://sfrnw.github.io/project-emergence/notebook/092.html)
 
 [Does patience close the sheet?](https://sfrnw.github.io/project-emergence/notebook/089.html) · With eight times more steps 17 of 24 networks of 64 dots became perfect sheets. At 100 dots none did. [Which steps matter](reports/negative_results/adversarial_review_exp074.md)
@@ -25,7 +27,7 @@
 <!-- progress-cover:start -->
 <p align="center">
   <a href="https://sfrnw.github.io/project-emergence/">
-    <img src="assets/emergence-progress.png" width="920" alt="Project Emergence audited scoreboard: 17/28 evidence checks across 7 stages." />
+    <img src="assets/emergence-progress.png" width="920" alt="Project Emergence audited scoreboard: 18/28 evidence checks across 7 stages." />
   </a>
 </p>
 <!-- progress-cover:end -->
@@ -37,7 +39,7 @@
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 13 Academic Papers</b></a> ·
   <a href="mathematics/lean/"><b>⚡ 80 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 103 AI Skeptic Audits</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 104 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
@@ -51,7 +53,7 @@ Imagine a universe with **no grid, no (x, y) coordinates, and no ruler**—just 
 
 **Our question:** Can *one* simple local rule make those dots self-organize into flat 2D space, a one-way arrow of time, and lasting particle-like patterns?
 
-**Honest answer right now:** **Still open** (`17/28` audited checks, including `TIME 3/4` for [reversible motion on grown surfaces](reports/daily/2026-12-30_exp071_summary.md)). In [a finite simulation](reports/daily/2026-12-29_exp062e_summary.md), two particles stayed closer when they sensed neighboring sites. A [broader test](reports/negative_results/adversarial_review_exp062d.md) failed against a weaker control. Every failed guess and counterexample stays on the record—read the **[3-minute plain-English tour (`START_HERE.md`)](START_HERE.md)**, browse the **[Collected Theorem Monograph PDF](https://sfrnw.github.io/project-emergence/papers/project_emergence_theorems.pdf)**, or spin the live 3D networks on the **[Interactive Dashboard](https://sfrnw.github.io/project-emergence/)**.
+**Honest answer right now:** **Still open** (`18/28` audited checks, including `OBJECTS 3/4` for [a traveler on grown sheets](reports/daily/2026-12-31_exp076_summary.md)). In [a finite simulation](reports/daily/2026-12-29_exp062e_summary.md), two particles stayed closer when they sensed neighboring sites. A [broader test](reports/negative_results/adversarial_review_exp062d.md) failed against a weaker control. Every failed guess and counterexample stays on the record—read the **[3-minute plain-English tour (`START_HERE.md`)](START_HERE.md)**, browse the **[Collected Theorem Monograph PDF](https://sfrnw.github.io/project-emergence/papers/project_emergence_theorems.pdf)**, or spin the live 3D networks on the **[Interactive Dashboard](https://sfrnw.github.io/project-emergence/)**.
 
 ---
 
@@ -86,7 +88,7 @@ Imagine a universe with **no grid, no (x, y) coordinates, and no ruler**—just 
 
 [**How flat 2D space crystallizes from random bits (PDF)**](https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf) · Eight plates built directly from archived data
 
-Follow the project in eight self-contained plates: distance from bits (Plate 1), why naive local rules collapse (Plate 2), Theorem 1's coordinate-free energy (Plate 3), prospective crystallization at `N = 36, 48, 64` vs `-3|E|` control (Plate 4), removing the connectivity guard in `EXP-050` and its connected-sum dumbbell traps (Plate 5), local flatness vs global shape (Plate 6), reversible signal spread and single-snapshot timing (Plate 7), and the earlier `16/28` score (Plate 8). The [live ledger](assets/progress.json) has since advanced to `17/28`.
+Follow the project in eight self-contained plates: distance from bits (Plate 1), why naive local rules collapse (Plate 2), Theorem 1's coordinate-free energy (Plate 3), prospective crystallization at `N = 36, 48, 64` vs `-3|E|` control (Plate 4), removing the connectivity guard in `EXP-050` and its connected-sum dumbbell traps (Plate 5), local flatness vs global shape (Plate 6), reversible signal spread and single-snapshot timing (Plate 7), and the earlier `16/28` score (Plate 8). The [live ledger](assets/progress.json) has since advanced to `18/28`.
 
 [![Cover: How flat 2D space crystallizes from random bits — 64 random bits in 3 disconnected pieces folding into an exact Ricci-flat 2D surface](visual_guide/pages/page-1.png)](https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf)
 
@@ -132,7 +134,7 @@ Follow the project in eight self-contained plates: distance from bits (Plate 1),
 ## Live audited scoreboard (7 stages)
 
 <!-- evidence:start -->
-**17/28 evidence checks** credited after hostile AI review *(measures audited coverage, not scientific completion)*.
+**18/28 evidence checks** credited after hostile AI review *(measures audited coverage, not scientific completion)*.
 
 | Stage | Checks | What We Found (Plain English) | Key Proof / Audit |
 |---|:---:|---|---|
@@ -140,7 +142,7 @@ Follow the project in eight self-contained plates: distance from bits (Plate 1),
 | **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | Held at one temperature, 23 of 36 networks of 100 dots closed into perfect flat sheets. With signs fixed for good 15 of 36 did. At 144 dots 1 of 24 closed. | [Waiting for the sheet](reports/daily/2026-12-31_exp075_summary.md) · [Review of waiting](reports/negative_results/adversarial_review_exp075.md) |
 | **LOCALITY**<br><sub>Self-wiring space</sub> | **3/4** | EXP-066b (3/3 PASS, 22/22 checks, Role 6 promoted 2/4 -> 3/4) self-wired 2D sheets from dense all-to-all weights: continuous Phase 1 beat bip-shuf 8W/0L MILP (p=0.0039) & local Phase 2 retained 56.8%/52.8% edges (16/16 W0 memory) with 48/48 opt=True MILP wins (8W/0L bip, 7W/0L gen). | [EXP-066b (LOCALITY 3/4)](reports/daily/2026-12-29_exp066b_technical.md) · [Role 6 promotion audit](reports/negative_results/adversarial_review_exp066b.md) |
 | **TIME**<br><sub>Arrow of time</sub> | **3/4** | The gas rewound exactly on 40 eligible graphs. After one error the mean return was 50 to 53 percent. The inverse law also mixed from the special start. | [Time on grown surfaces](reports/daily/2026-12-30_exp071_summary.md) · [Replay and limits](reports/negative_results/adversarial_review_exp071.md) |
-| **OBJECTS**<br><sub>Lasting particles</sub> | **2/4** | Two independent detectors agreed on all 900 collision tests: Critters kept a glider pair in 5/9 classes, Conway's Life in 0/71. | [EXP-007l report](reports/daily/2026-12-24_session23_technical.md) · [Role 6 replay](reports/negative_results/adversarial_review_session23.md) |
+| **OBJECTS**<br><sub>Lasting particles</sub> | **3/4** | A reversible rule that reads links only carries a two-dot traveler straight across all 39 self-grown perfect sheets. In 9 of 21 kinds of interacting encounter two travelers leave again. | [A traveler on grown sheets](reports/daily/2026-12-31_exp076_summary.md) · [Review of the traveler](reports/negative_results/adversarial_review_exp076.md) |
 | **SCALE**<br><sub>Universal laws</sub> | **2/4** | On 72 self-grown networks order grew with size almost as on a flat grid, up to 144 dots. Distances grew nearly as slowly as in a solid. | [A sheet with shortcuts](reports/daily/2026-12-30_exp073_summary.md) · [Review of the larger networks](reports/negative_results/adversarial_review_exp073.md) |
 | **REALITY**<br><sub>One unified rule</sub> | **1/4** | The two particles stayed closer in all 18 comparisons against a site-only rule of equal weight. The weaker control remained competitive. | [Follow-up comparison](reports/daily/2026-12-29_exp062e_summary.md) · [Decision and limits](reports/negative_results/adversarial_review_exp062e.md) |
 <!-- evidence:end -->

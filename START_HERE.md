@@ -73,9 +73,10 @@ Each study starts with a prediction and a way to disprove it. The public record 
 - **What worked:** Every microscopic rule tested in [`EXP-020c`](reports/daily/2026-12-27_exp020c_technical.md) rewinds with `0/480` errors when untouched. Flip **one single bit** before rewinding: rules that break hidden diagonal line symmetries ([exact proof](mathematics/proofs/margolus_gas_line_invariants.md)) scramble **`12x–21x` harder** than integrable gas rules (`10/10` gates passed).
 - [The gas on grown surfaces](reports/daily/2026-12-30_exp071_summary.md) rewound exactly in all 2,560 main trials. Changing one bit before rewinding left about half the initial contrast on average. Only 40 of 84 graphs qualified and the links stayed fixed during motion. [Watch the comparison](https://sfrnw.github.io/project-emergence/notebook/083.html).
 
-### Stage 5 · OBJECTS (`2/4`, Capped) — *Can moving patterns survive collisions?*
+### Stage 5 · OBJECTS (`3/4`) — *Can moving patterns survive collisions?*
 - **What worked:** Two independent period-verified detectors agreed across all `900` collision tests ([`EXP-007l`](reports/daily/2026-12-24_session23_technical.md)): reversible `Critters` kept a surviving glider pair in `5/9` collision classes, while `Conway's Life` kept `0/71`.
-- **The catch:** Measured over 41 frames on fixed grids; particle identity on emergent graphs is still open.
+- On [sheets that wired themselves](reports/daily/2026-12-31_exp076_summary.md) a pair of live dots runs straight ahead in every direction, and in 9 of 21 kinds of encounter two of them leave again. [Watch two meet](https://sfrnw.github.io/project-emergence/notebook/095.html).
+- **The catch:** We found the rule by searching on a square grid. Many encounters grow out of control, and nobody can tell two identical travelers apart after they meet.
 
 ### Stage 6 · SCALE (`2/4`) — *Do different micro-rules share the same big-picture physics?*
 - **What worked:** Three totally different 2D micro-rules (`Wolff`, `Glauber`, and non-equilibrium `Noisy Majority`) collapsed onto the exact same critical law across `160/160` converged runs ([`EXP-006d`](reports/daily/2026-12-24_session20_technical.md)), cleanly separate from mean-field networks.

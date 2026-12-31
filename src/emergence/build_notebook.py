@@ -17,7 +17,7 @@ SOURCES = ROOT / "reports/notebook"
 OUT = ROOT / "docs/notebook"
 GH = "https://github.com/sfrnw/project-emergence/blob/main/"
 EXPERIMENTS = """020+020b+020c 022b 024 026 028 030 032 034 036 038
-040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94""".split()
+040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94 076""".split()
 
 
 def sources(n):
@@ -97,6 +97,10 @@ def sources(n):
         add("Pre-run clarification", "experiments/EXP-071/ADDENDUM.md")
         add("Independent replay", "reports/verification/check_071.py")
         add("All draws and exclusions", "results/EXP-071/summary.json")
+    if n == 95:
+        add("Separate check", "reports/verification/check_076.py")
+        add("What happens at bent links", "reports/verification/lost_076.py")
+        add("Every particle", "results/EXP-076/summary.json")
     if n == 93:
         add("Separate check", "reports/verification/check_075.py")
         add("Every run", "results/EXP-075/summary.json")

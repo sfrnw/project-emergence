@@ -1,0 +1,12 @@
+[
+  {
+    "n": 95,
+    "title": "Something travels across the sheet",
+    "lead": "A pair of live dots runs straight ahead over every perfect sheet that our networks built. When it hits bent links, it is often thrown back along its own path.",
+    "body": [
+      "The sheets come from the last entries. Now we give each dot two states, live and dead, and a rule that only looks at the dots around it. One small pattern keeps its shape and moves one link per tick. It worked from every starting place and in every direction on all 39 sheets. Two of these travelers can meet and leave again, sometimes sideways. That happens in 9 of the 21 kinds of encounter in which they touch. Many of the others end in a mess that covers the sheet.",
+      "On networks with bent links only 2 in 100 were still running straight after 40 ticks. At first we thought the rest had died. Then we followed them. More than half vanish for a moment or tangle briefly, and then retrace every step. The rule can run backward, and a defect can turn the film around."
+    ],
+    "limit": "On a perfect sheet straight travel is certain, because the sheet looks like a grid from close by. We picked the rule by searching on such a grid. It is a different rule from the one that grew the network, and the traveler does not change the links."
+  }
+]

@@ -3232,6 +3232,39 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H117a",
+      "title": "On all 39 closed self-grown sheets every domino keeps its straight path for 200 ticks.",
+      "experiment": "EXP-076",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H117b",
+      "title": "Placed encounters with enough room follow their course on the grid. Nine interacting kinds return two dominoes.",
+      "experiment": "EXP-076",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H117c",
+      "title": "On open networks at most 25 percent, and on shuffled twins at most 1 percent, of the dominoes keep a straight path for 40 ticks. Departures happen next to bent links.",
+      "experiment": "EXP-076",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
     }
   ]
 }

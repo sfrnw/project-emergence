@@ -1,6 +1,6 @@
 # Valence and reversal studies · handoff
 
-Updated 31 December 2026. **17/28 is the reviewed count** after EXP-070j. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
+Updated 31 December 2026. **18/28 is the reviewed count** after EXP-076. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
 
 ## 31 December · Replica spacing completed
 

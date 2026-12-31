@@ -193,6 +193,7 @@ li:target,.entry:hover {background:var(--paper-tint)}
 .plate h3 {margin:0 0 16px;font:600 1.35rem/1.25 var(--serif)}
 .plate h3::before {content:"Fig. 1  ";color:var(--red);margin-right:.35em;font-style:italic}
 details .plate h3::before, .plate ~ .plate h3::before {content:"Fig. 2  "}
+.plate ~ .plate ~ .plate h3::before {content:"Fig. 3  "}
 .plate figcaption {margin-top:16px;color:var(--ink-soft);line-height:1.55}
 .plate figcaption a {white-space:nowrap;margin-left:.25em}
 article details {margin-bottom:20px}

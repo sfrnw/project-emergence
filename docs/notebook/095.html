@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebook № 95 · Something travels across the sheet · Project Emergence</title>
+<meta name="author" content="Aleksandr Safronov">
+<meta name="description" content="A pair of live dots runs straight ahead over every perfect sheet that our networks built. When it hits bent links, it is often thrown back along its own path.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="notebook.css">
+</head><body>
+<header class="mast-wrap"><div class="mast">
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n95">95</a>
+<nav class="nav-links" aria-label="Primary">
+<a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
+<a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
+</div></header>
+<main class="page"><div class="spread">
+<article>
+<div class="rubric"><a href="index.html#n95">Notebook № 95</a> &nbsp;·&nbsp; 31 December 2026</div>
+<h1>Something travels across the sheet</h1>
+<p class="deck">A pair of live dots runs straight ahead over every perfect sheet that our networks built. When it hits bent links, it is often thrown back along its own path.</p>
+<p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
+<figure class="plate">
+<h3>A particle on a network that wired itself</h3>
+<div class="film" data-film="exp076-particles" data-src="data/exp076-particles.js"></div>
+<figcaption>Black dots are live now, yellow dots were live one tick ago. On the left two particles meet head-on and leave sideways. On the right a particle vanishes for one tick at bent links and comes back the way it went. Positions help display the links. <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/verification/particles_076.json">Recorded runs ↗</a></figcaption>
+</figure><figure class="plate">
+<h3>Who still runs straight after 40 ticks?</h3>
+<div class="measure accent"><span>Perfect sheets</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:100.0000%"></i></span><b>100%</b></div><div class="measure "><span>Networks with bent links</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:2.0000%"></i></span><b>2%</b></div><div class="measure "><span>Shuffled links</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:0.0000%"></i></span><b>0%</b></div>
+<figcaption>Every possible starting place and direction on 39 sheets and 57 networks with bent links, averaged over networks. <a href="https://github.com/sfrnw/project-emergence/blob/main/results/EXP-076/summary.json">Every particle ↗</a></figcaption>
+</figure><figure class="plate">
+<h3>What do bent links do to a particle?</h3>
+<div class="measure accent"><span>Thrown back exactly</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:51.0000%"></i></span><b>51%</b></div><div class="measure "><span>Spreads out</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:25.0000%"></i></span><b>25%</b></div><div class="measure "><span>Stays small</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:24.0000%"></i></span><b>24%</b></div>
+<figcaption>The 24,870 particles that left the straight path. Thrown back means that within 20 ticks the particle retraced its path. The other two groups show the state after 100 ticks. We counted this after the main test. <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/verification/lost_076.json">All counts ↗</a></figcaption>
+</figure>
+<div class="columns"><p class="opening">The sheets come from the last entries. Now we give each dot two states, live and dead, and a rule that only looks at the dots around it. One small pattern keeps its shape and moves one link per tick. It worked from every starting place and in every direction on all 39 sheets. Two of these travelers can meet and leave again, sometimes sideways. That happens in 9 of the 21 kinds of encounter in which they touch. Many of the others end in a mess that covers the sheet.</p><p class="text">On networks with bent links only 2 in 100 were still running straight after 40 ticks. At first we thought the rest had died. Then we followed them. More than half vanish for a moment or tangle briefly, and then retrace every step. The rule can run backward, and a defect can turn the film around.</p></div>
+<h2>Where the evidence ends</h2>
+<p>On a perfect sheet straight travel is certain, because the sheet looks like a grid from close by. We picked the rule by searching on such a grid. It is a different rule from the one that grew the network, and the traveler does not change the links.</p>
+</article>
+<aside>
+<div class="rubric">Field notes &nbsp; / &nbsp; 095</div>
+<h3>EXP-076</h3>
+<ul><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-31_exp076_summary.md">Original summary</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-31_exp076_technical.md">Technical report</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/negative_results/adversarial_review_exp076.md">Independent review</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/experiments/EXP-076/SPECIFICATION.md">Protocol</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/verification/check_076.py">Separate check</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/verification/lost_076.py">What happens at bent links</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/results/EXP-076/summary.json">Every particle</a></li></ul>
+<p>Retrospective account based on the original records. The date belongs to the research session.</p>
+<a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
+</aside></div>
+<script src="notebook.js"></script><script src="figures.js"></script><script>openFilms();</script>
+<nav class="turn" aria-label="Read in order"><a rel="prev" href="094.html">← № 94 <span>Eight places to open a link</span></a><a href="index.html#n95">All entries</a><span></span></nav>
+<footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
+</main></body></html>

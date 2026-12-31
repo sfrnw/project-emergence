@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-31T08:25:24.210617+00:00",
-  "node_count": 504,
-  "edge_count": 328,
+  "generated_utc": "2026-12-31T13:08:57.964378+00:00",
+  "node_count": 508,
+  "edge_count": 331,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2543,6 +2543,24 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H117a",
+      "type": "Hypothesis",
+      "label": "H117a: On all 39 closed self-grown sheets every domino keeps its straight path for 200 ticks.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H117b",
+      "type": "Hypothesis",
+      "label": "H117b: Placed encounters with enough room follow their course on the grid. Nine interacting kinds return two dominoes.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H117c",
+      "type": "Hypothesis",
+      "label": "H117c: On open networks at most 25 percent, and on shuffled twins at most 1 percent, of the dominoes keep a straight path for 40 ticks. Departures happen next to bent links.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -3206,6 +3224,12 @@
       "id": "exp:EXP-075",
       "type": "Experiment",
       "label": "Waiting at one temperature for flat surfaces of 100 and 144 vertices",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-076",
+      "type": "Experiment",
+      "label": "A moving pattern on self-grown sheets",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -6499,6 +6523,36 @@
       "evidence": "At least 90 percent of closed networks stay nearly flat for 5 million further steps. One of 39 changed its shape.",
       "confidence": 1.0,
       "source_ref": "results/EXP-075/summary.json",
+      "date": "2026-12-31",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-076",
+      "target": "hyp:H117a",
+      "type": "Supports",
+      "evidence": "On all 39 closed self-grown sheets every domino keeps its straight path for 200 ticks.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-076/summary.json",
+      "date": "2026-12-31",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-076",
+      "target": "hyp:H117b",
+      "type": "Supports",
+      "evidence": "Placed encounters with enough room follow their course on the grid. Nine interacting kinds return two dominoes.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-076/summary.json",
+      "date": "2026-12-31",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-076",
+      "target": "hyp:H117c",
+      "type": "Supports",
+      "evidence": "On open networks at most 25 percent, and on shuffled twins at most 1 percent, of the dominoes keep a straight path for 40 ticks. Departures happen next to bent links.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-076/summary.json",
       "date": "2026-12-31",
       "epistemic_status": "OBSERVED"
     }

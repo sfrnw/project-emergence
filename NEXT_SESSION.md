@@ -1,10 +1,14 @@
-# Next steps after testing arbitrary deletions
+# Next steps after finding a traveler on grown sheets
 
-31 December 2026 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · SCALE 2/4 · REALITY 1/4 · Total 17/28
+31 December 2026 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · OBJECTS 3/4 · SCALE 2/4 · REALITY 1/4 · Total 18/28
+
+## A traveler that meets a defect
+
+[EXP-076](reports/daily/2026-12-31_exp076_technical.md) found that bent links throw most travelers back along their path. Register scattering on fresh open networks. Predict from the local links alone whether a traveler returns, passes or grows, with swapped tori and shuffled twins as rivals. The larger goal is a traveler that also moves links, so that matter and geometry act on each other under one rule. That would address REALITY.
 
 ## Large sheets fast enough for a test of SCALE
 
-[EXP-075](reports/daily/2026-12-31_exp075_technical.md) closes sheets of 100 vertices by waiting at T = 0.43, and one of 24 at 144. The [review](reports/negative_results/adversarial_review_exp075.md) sets the terms for SCALE. Keep every network at a fixed time, use 64, 100, 144 and preferably 256 vertices, gate the distance slope together with the exponent, and run slabs, blocks and tori with the observed defects under the same estimator. Closed sheets alone would be circular. At 144 vertices this needs a faster rule first. Fixed signs remove all sign updates, so start there. Look for the temperature with the shortest wait and for local moves that heal pairs of defects. Commands in the background stop after two hours, so save every finished network.
+[EXP-075](reports/daily/2026-12-31_exp075_technical.md) closes sheets of 100 vertices by waiting at T = 0.43, and one of 24 at 144. The [review](reports/negative_results/adversarial_review_exp075.md) sets the terms for SCALE. Keep every network at a fixed time, use 64, 100, 144 and preferably 256 vertices, gate the distance slope together with the exponent, and run slabs, blocks and tori with the observed defects under the same estimator. Closed sheets alone would be circular. At 144 vertices this needs long runs. `src/emergence/fast_growth.py` follows the law with fixed signs along the identical random path, three to five times faster. In a pilot with fixed signs 6 of 14 networks of 144 vertices closed within 2,500 million steps. Temperatures between 0.38 and 0.53 did not shorten the wait at 100 vertices. Commands in the background stop after two hours, so save every finished network.
 
 ## Single spin reversal
 

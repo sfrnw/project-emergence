@@ -248,6 +248,25 @@ def one_law(gh):
     return spins + law
 
 
+def particles(gh):
+    """Two recorded particle runs, the share that keeps a straight path, and the fate of the others."""
+    report = json.loads((ROOT/"results/EXP-076/summary.json").read_text(encoding="utf-8"))
+    lost = json.loads((ROOT/"reports/verification/lost_076.json").read_text(encoding="utf-8"))
+    movie = figure("A particle on a network that wired itself", '<div class="film" data-film="exp076-particles" data-src="data/exp076-particles.js"></div>',
+                   "Black dots are live now, yellow dots were live one tick ago. On the left two particles meet head-on and leave sideways. "
+                   "On the right a particle vanishes for one tick at bent links and comes back the way it went. Positions help display the links.",
+                   gh+"reports/verification/particles_076.json", "Recorded runs")
+    share = lambda v: f"{100*v:.0f}%"
+    rows = [("Perfect sheets", share(report["always"]/report["sheets"]), "accent"), ("Networks with bent links", share(report["open_long"])), ("Shuffled links", share(report["twin_long"]))]
+    first = figure("Who still runs straight after 40 ticks?", "".join(bar(100, *q) for q in rows),
+                   "Every possible starting place and direction on 39 sheets and 57 networks with bent links, averaged over networks.", gh+"results/EXP-076/summary.json", "Every particle")
+    total = lost["lost"]
+    rows = [("Thrown back exactly", share(lost["thrown back"]/total), "accent"), ("Spreads out", share(lost["grows"]/total)), ("Stays small", share(lost["small, other"]/total))]
+    return movie + first + figure("What do bent links do to a particle?", "".join(bar(100, *q) for q in rows),
+                                  f"The {total:,} particles that left the straight path. Thrown back means that within 20 ticks the particle retraced its path. "
+                                  "The other two groups show the state after 100 ticks. We counted this after the main test.", gh+"reports/verification/lost_076.json", "All counts")
+
+
 def waiting(gh):
     """The recorded growth of a closed sheet of 144 dots and the share closed by every moment."""
     report = json.loads((ROOT/"results/EXP-075/summary.json").read_text(encoding="utf-8"))
@@ -588,6 +607,8 @@ def illustration(note, gh, charts, movies):
         return curvature_map(gh)
     if note["ref"] == "EXP-070j":
         return spacing_visits(data + "summary.json")
+    if n == 95:
+        return particles(gh)
     if n == 93:
         return waiting(gh)
     if n == 89:
