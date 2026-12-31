@@ -1,6 +1,8 @@
-# Project Emergence after finding a traveler on grown sheets
+# Project Emergence after allowing one new grid link
 
-31 December 2026 · 119 suites · 26 certified theorems · 80 Lean statements · 104 reviews · [Latest figure](docs/notebook/095.html)
+31 December 2026 · 119 suites · 26 certified theorems · 80 Lean statements · 105 reviews · [Latest figure](docs/notebook/096.html)
+
+[The side-eight comparison](research/astra/valence/oneadd/REPORT.md) covers any number of missing core links and at most one new one at reversal. The minimum peak stays at 2687/36. [Independent review](reports/negative_results/adversarial_review_session96.md) · Total 18/28.
 
 [EXP-076](reports/daily/2026-12-31_exp076_summary.md) raises OBJECTS to 3/4 and the total to 18/28. A reversible rule that reads links only carries a two-dot pattern straight across all 39 closed sheets of EXP-075. On networks with bent links most of these patterns are thrown back. The [independent review](reports/negative_results/adversarial_review_exp076.md) credits the check narrowly and rejects the claim that a flat sheet is necessary.
 

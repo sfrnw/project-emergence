@@ -381,3 +381,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 31 December 2026 — Session 95 · A traveler on grown sheets
 
 [EXP-076](reports/daily/2026-12-31_exp076_technical.md) ran a reversible rule that reads links only on the 96 networks of EXP-075. A two-dot pattern keeps a straight path on all 39 closed sheets (H117a), placed encounters follow the grid (H117b), and on open networks 1.9 percent stay on course for 40 ticks (H117c). The first wording called the others dead. A later count shows that 51 percent retrace their path within 20 ticks. [Independent review](reports/negative_results/adversarial_review_exp076.md) credited OBJECTS 3/4, bringing the total to 18/28. Rules that count linked neighbors alone have no moving finite pattern on the square grid. [Notebook 95](docs/notebook/095.html) shows a meeting and a reflection.
+
+## 31 December 2026 — Session 96 · One new core link
+
+[The missing class](research/astra/valence/oneadd/REPORT.md) contains 293,864 labelled states. With at most one inserted core link at reversal, the lowest peak remains 2687/36 for all 56 side-eight starts. [Review](reports/negative_results/adversarial_review_session96.md) and [Notebook 96](docs/notebook/096.html). Total unchanged at 18/28.

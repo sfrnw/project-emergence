@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebook № 96 · One new link leaves the peak unchanged · Project Emergence</title>
+<meta name="author" content="Aleksandr Safronov">
+<meta name="description" content="On the eight by eight grid, a cheaper flip would require at least two new links away from the changing dot.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="notebook.css">
+</head><body>
+<header class="mast-wrap"><div class="mast">
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n96">96</a>
+<nav class="nav-links" aria-label="Primary">
+<a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
+<a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
+</div></header>
+<main class="page"><div class="spread">
+<article>
+<div class="rubric"><a href="index.html#n96">Notebook № 96</a> &nbsp;·&nbsp; 31 December 2026</div>
+<h1>One new link leaves the peak unchanged</h1>
+<p class="deck">On the eight by eight grid, a cheaper flip would require at least two new links away from the changing dot.</p>
+<p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
+<figure class="plate">
+<h3>Extra energy at the flip</h3>
+<div class="measure "><span>One cut</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:0.0000%"></i></span><b>0.000</b></div>
+<div class="measure "><span>Unchanged</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:62.6364%"></i></span><b>0.689</b></div>
+<div class="measure "><span>One new link</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:85.4545%"></i></span><b>0.940</b></div>
+<div class="measure "><span>New and one cut</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:79.4545%"></i></span><b>0.874</b></div>
+<div class="measure "><span>New and two cuts</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:91.5455%"></i></span><b>1.007</b></div>
+<figcaption>Each bar compares the cheapest flip under the indicated changes away from dot 0 with the best one-cut route. Zero means the route already reaches that cost. The five groups include every candidate below 76 on the eight by eight grid. <a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/oneadd/REPORT.md">Costs and states ↗</a></figcaption>
+</figure>
+<div class="columns"><p class="opening">Last time we let the network open any number of links. Now we let it add one new link as well. If the peak is to stay low, the changing dot has to help fill the gaps at its neighbors. Counting those gaps leaves room for at most two missing links elsewhere.</p><p class="text">We checked all 293,864 ways to meet the degree and sign conditions with two missing links and one new one. The cheapest eight all open two links at the same dot. Even those cost just over one energy unit more than the best route already available. When the new link is optional, the old route still wins.</p></div>
+<h2>Where the evidence ends</h2>
+<p>The result covers the 56 prescribed starts on 64 dots. Only dot 0 may change sign. The limit on new links applies at the flip. Larger grids and changes involving several new links remain open.</p>
+</article>
+<aside>
+<div class="rubric">Field notes &nbsp; / &nbsp; 096</div>
+<h3>Session 96</h3>
+<ul><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-31_session96_summary.md">Original summary</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-31_session96_technical.md">Technical report</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/negative_results/adversarial_review_session96.md">Independent review</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/oneadd/SPECIFICATION.md">Frozen test</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/oneadd/REPORT.md">Full comparison</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/oneadd/scan.py">Degree allocation</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/oneadd/check.py">Independent check</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/oneadd/raw.py">Raw sweep</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/paired/REPORT.md">Earlier classes</a></li></ul>
+<p>Retrospective account based on the original records. The date belongs to the research session.</p>
+<a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
+</aside></div>
+<script src="notebook.js"></script>
+<nav class="turn" aria-label="Read in order"><a rel="prev" href="095.html">← № 95 <span>Something travels across the sheet</span></a><a href="index.html#n96">All entries</a><span></span></nav>
+<footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
+</main></body></html>

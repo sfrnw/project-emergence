@@ -553,6 +553,20 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
+    if n == 96:
+        base = "research/astra/valence/"
+        def minimum(path):
+            rows = json.loads((ROOT / base / path).read_text(encoding="utf-8"))
+            return min(103680 + row[-2] + 2880*row[-1] for row in rows)
+        prices = [minimum("paired/"+name+".json") for name in ("delete", "original", "insert", "both")]
+        prices.append(min(minimum(f"oneadd/part{i}.json") for i in range(8)))
+        labels = ["One cut", "Unchanged", "One new link", "New and one cut", "New and two cuts"]
+        rows = [bar(1.1, label, f"{(cost-min(prices))/1440:.3f}") for label, cost in zip(labels, prices)]
+        return figure("Extra energy at the flip", "\n".join(rows),
+                      "Each bar compares the cheapest flip under the indicated changes away from dot 0 "
+                      "with the best one-cut route. Zero means the route already reaches that cost. "
+                      "The five groups include every candidate below 76 on the eight by eight grid.",
+                      gh + base + "oneadd/REPORT.md", "Costs and states")
     if n == 94:
         return cut_map(gh)
     if n == 92:

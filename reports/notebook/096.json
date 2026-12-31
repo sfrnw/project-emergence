@@ -1,0 +1,12 @@
+[
+  {
+    "n": 96,
+    "title": "One new link leaves the peak unchanged",
+    "lead": "On the eight by eight grid, a cheaper flip would require at least two new links away from the changing dot.",
+    "body": [
+      "Last time we let the network open any number of links. Now we let it add one new link as well. If the peak is to stay low, the changing dot has to help fill the gaps at its neighbors. Counting those gaps leaves room for at most two missing links elsewhere.",
+      "We checked all 293,864 ways to meet the degree and sign conditions with two missing links and one new one. The cheapest eight all open two links at the same dot. Even those cost just over one energy unit more than the best route already available. When the new link is optional, the old route still wins."
+    ],
+    "limit": "The result covers the 56 prescribed starts on 64 dots. Only dot 0 may change sign. The limit on new links applies at the flip. Larger grids and changes involving several new links remain open."
+  }
+]

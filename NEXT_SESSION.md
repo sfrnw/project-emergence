@@ -1,4 +1,4 @@
-# Next steps after finding a traveler on grown sheets
+# Next steps after allowing one new grid link
 
 31 December 2026 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · OBJECTS 3/4 · SCALE 2/4 · REALITY 1/4 · Total 18/28
 
@@ -12,7 +12,7 @@
 
 ## Single spin reversal
 
-[Notebook 90](docs/notebook/090.html) raises the general endpoint bound to 72.5. [Notebook 94](docs/notebook/094.html) gives 2687/36 for all 56 starts at every even side from six when the core has no new links at reversal. A lower peak would require an added core link. Check the first untested case with one addition and two deletions. See the [handoff](research/astra/valence/HANDOFF.md).
+[Notebook 90](docs/notebook/090.html) raises the general endpoint bound to 72.5. [Notebook 94](docs/notebook/094.html) gives 2687/36 for all 56 starts at every even side from six when the core has no new links at reversal. [Notebook 96](docs/notebook/096.html) rules out improvement from a single new core link on side eight. Before enumerating two insertions, look for a sharper bound or an explicit cheaper construction. See the [handoff](research/astra/valence/HANDOFF.md).
 
 ## Time and the geometry control
 
