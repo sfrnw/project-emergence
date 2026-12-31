@@ -76,9 +76,25 @@ The [search](mobile/REPORT.md), protocol 9934745, found no reversal below 13559/
 
 [Local enumeration](shell/REPORT.md), protocol eaeb3dd. The target 72.25 passed. The lower bound is 72.3375. All 140,485 relaxed patterns agree between formula and assignment, with a third dual check by the reviewer. Six patterns at 486 units are permutations. The upper construction on even grids from side eight remains 13559/180. No stage credit.
 
+## 31 December · Square counts
+
+[Compatibility](squares/REPORT.md), protocol f66c3bc. Both solvers and a separate atlas check retained 168 of 816 candidate assignments. Three parity contradictions exclude them all, giving H at least 72.5. The six 486-unit minima are impossible. The 496-unit records failed the initial filter. No stage credit. Notebook 90 follows the separate cooling publication in 89.
+
+## 31 December · One temporary core cut
+
+[Ten-move path](paired/REPORT.md), protocol 921eea9, archive 8d131f6. Exactly eight of 126,640 reversal graphs beat 13559/180. One deleted core link lowers the peak to 2687/36 from the start 2,9,15 on side eight. Both solvers and review checked every representative. No benefit for insertion alone or simultaneous deletion and insertion. No stage credit.
+
+## 31 December · All starts
+
+[Uniform detour](lift/REPORT.md) under protocol 471b7a0. All triples reach the ten-step path with peak 2687/36 on every even side from eight by the local lift. Separate side-six check passes. The reviewer confirmed the bound, checked side sixteen and identified the isolated axial four-set in the prefix domain. No stage credit.
+
+## 31 December · Specified cut optimum
+
+[Forced neighbors](forced/REPORT.md), protocol 738af5d. The peak 2687/36 is exact for all 56 starts on every even side from six when only the specified core link may toggle. Both reviews passed. The displaced cut leaves five W = 72 choices. No result on arbitrary cuts or random waiting times. Both scoped studies appear in notebook 92. No stage credit.
+
 ## Next bounded cycle
 
-Test if any six minimum records admit compatible square partners on the three links out of q while keeping the exterior debit and C zero. The reviewer suspected that sharing the exterior five would prevent the remaining column from using either square. Examine the next cost of 496 separately before extrapolating. No change to prior records.
+Study a single missing grid edge at any position. A negative endpoint forces one neighbor, while the other can be a former neighbor of 0 or the positive endpoint of the removed link. Separate the distant cases by short cycles and seek a smaller peak on side six before attempting a uniform bound. EXP-074 and the waiting-time series belong to the separate cooling track.
 
 Separate idea from the user-supplied wave video, for later consideration only. Test whether a specified microscopic pairing law actually induces the signed four-port scattering response. Compare the mean perturbation to disjoint-pair and Grover scattering controls before testing any two-source pattern. The clip alone does not specify a reproducible microscopic scheduler. No new experiment was run for this idea.
 

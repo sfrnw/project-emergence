@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebook № 90 · Why thirteen rules out a pattern · Project Emergence</title>
+<meta name="author" content="Aleksandr Safronov">
+<meta name="description" content="Requiring both ends of a link to agree on the squares it belongs to raises the energy bound for a single sign change to 72.5.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="notebook.css">
+</head><body>
+<header class="mast-wrap"><div class="mast">
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n90">90</a>
+<nav class="nav-links" aria-label="Primary">
+<a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
+<a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
+</div></header>
+<main class="page"><div class="spread">
+<article>
+<div class="rubric"><a href="index.html#n90">Notebook № 90</a> &nbsp;·&nbsp; 31 December 2026</div>
+<h1>Why thirteen rules out a pattern</h1>
+<p class="deck">Requiring both ends of a link to agree on the squares it belongs to raises the energy bound for a single sign change to 72.5.</p>
+<p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
+<figure class="plate">
+<h3>Squares on five links at one dot</h3>
+<div class="measure "><span>To P</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:66.6667%"></i></span><b>2</b></div>
+<div class="measure "><span>Across</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:66.6667%"></i></span><b>2</b></div>
+<div class="measure "><span>Outward 1</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:100.0000%"></i></span><b>3</b></div>
+<div class="measure "><span>Outward 2</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:100.0000%"></i></span><b>3</b></div>
+<div class="measure "><span>Outward 3</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:100.0000%"></i></span><b>3</b></div>
+<figcaption>These counts add to 13. The first two come from the second row of the 631-unit pattern. Each of the other links goes to a dot with four neighbors and needs three squares to stay under the energy limit. An odd total makes this pattern impossible. <a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/squares/checked.json">Three cases ↗</a></figcaption>
+</figure>
+<div class="columns"><p class="opening">A square is a loop of four different dots. Take one dot and write on each of its links the number of squares that use that link. Add the numbers. Each square through the dot contributes twice, once on the way in and once on the way out. The sum must be even.</p><p class="text">We used that rule to check the cheapest patterns from the last calculation. Of 816 candidates below the new target, 168 passed the first check. Renaming dots reduced those to three cases. Two demanded a sum of thirteen at a dot with five links. In the third, a dot needed five neighbors but could find at most two without breaking the same rule.</p></div>
+<h2>Where the evidence ends</h2>
+<p>The bound applies to the higher of the two energies when one flip balances the signs on a connected simple network with an even number of at least eight dots. We have yet to find the cheapest network that works, or a sequence of allowed moves that reaches it.</p>
+</article>
+<aside>
+<div class="rubric">Field notes &nbsp; / &nbsp; 090</div>
+<h3>Session 90</h3>
+<ul><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-31_session90_summary.md">Original summary</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2026-12-31_session90_technical.md">Technical report</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/negative_results/adversarial_review_session90.md">Independent review</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/squares/SPECIFICATION.md">Frozen test</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/squares/PROOF.md">Proof</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/squares/screen.py">Compatibility filter</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/squares/verify.py">Independent recursion</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/squares/Parity.lean">Parity in Lean</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/astra/valence/squares/checked.json">Remaining patterns</a></li></ul>
+<p>Retrospective account based on the original records. The date belongs to the research session.</p>
+<a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
+</aside></div>
+<script src="notebook.js"></script>
+<nav class="turn" aria-label="Read in order"><a rel="prev" href="089.html">← № 89 <span>Patience closes the sheet, up to a point</span></a><a href="index.html#n90">All entries</a><a rel="next" href="091.html">№ 91 → <span>One missing link lowers the peak</span></a></nav>
+<footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
+</main></body></html>

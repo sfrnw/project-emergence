@@ -20,6 +20,9 @@ These studies are exact calculations and proofs. They describe counts and energi
 - [One change elsewhere](../astra/valence/mobile/REPORT.md) did not lower that height in a limited search.
 - [Two flat links](../astra/valence/curvature/REPORT.md) can hide a curvature cost elsewhere. The lower bound for one reversal rises to 72.025.
 - [Counting the neighbors](../astra/valence/shell/REPORT.md) raises the bound again to 72.3375.
+- [Compatible square counts](../astra/valence/squares/REPORT.md) rule out every cost below 72.5.
+- [A temporary cut](../astra/valence/paired/REPORT.md) lowers the peak to 2687/36 for one start on the eight by eight grid.
+- [All 56 starts](../astra/valence/lift/REPORT.md) reach the same peak on every even grid from side six. [Optimality](../astra/valence/forced/PROOF.md) requires the specified cut rule.
 
 Next, [follow an error on the resulting surfaces](../transport/).
 

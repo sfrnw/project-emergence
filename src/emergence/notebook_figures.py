@@ -455,6 +455,44 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
+    if n == 92:
+        rel = "research/astra/valence/lift/side8.json"
+        routes = json.loads((ROOT / rel).read_text(encoding="utf-8"))["routes"]
+        lengths = [len(seq)-1 for seq in routes.values()]
+        counts = [bar(28, f"{k} moves", lengths.count(k)) for k in sorted(set(lengths))]
+        return figure("Eight moves to join the common route",
+                      '<div class="film" data-film="reversal-starts" data-src="data/reversal-starts.js" data-speed="0.9"></div>',
+                      "The longest approach on the eight by eight grid, then the ten shared moves. "
+                      "Red and blue mark signs. The yellow link opens on move ten and returns on move fifteen. "
+                      "Positions help display the measured links. Energy is rounded to three decimal places.",
+                      gh + rel, "All 56 starts") + figure("How many starts need each approach?",
+                      "".join(counts), "Each bar counts starts by their shortest approach to the common triple "
+                      "using two to four links to dots two steps away. One start is already there.",
+                      gh + rel, "Path certificates")
+    if n == 91:
+        return figure("Ten moves to a balanced grid",
+                      '<div class="film" data-film="reversal-detour" data-src="data/reversal-detour.js"></div>',
+                      "Red and blue mark the signs. The yellow link between 1 and 9 is absent from "
+                      "moves two through six. The drawing follows the links in each recorded state. "
+                      "Positions are for display. The energy is rounded to three decimal places.",
+                      gh + "research/astra/valence/paired/route.json", "All eleven states")
+    if n == 90:
+        rel = "research/astra/valence/squares/checked.json"
+        groups = json.loads((ROOT / rel).read_text(encoding="utf-8"))["groups"]
+        case, = [g for g in groups if g["units"] == 631]
+        degree, inward = case["A"][1]
+        across = [t for t in case["cross"][1] if t >= 0]
+        if degree != 5 or len(across) != 1 or case["outside"] != [0, 0]:
+            raise ValueError("Check the second row in the 631-unit case")
+        # No outside threes. Each remaining link joins a five to a four.
+        counts = [inward, *across, 3, 3, 3]
+        rows = [bar(3, label, value) for label, value in zip(
+            ("To P", "Across", "Outward 1", "Outward 2", "Outward 3"), counts)]
+        return figure("Squares on five links at one dot", "\n".join(rows),
+                      f"These counts add to {sum(counts)}. The first two come from the second row "
+                      "of the 631-unit pattern. Each of the other links goes to a dot with four "
+                      "neighbors and needs three squares to stay under the energy limit. "
+                      "An odd total makes this pattern impossible.", gh + rel, "Three cases")
     if n == 88:
         rel = "research/astra/valence/shell/bounds.json"
         table = json.loads((ROOT / rel).read_text(encoding="utf-8"))

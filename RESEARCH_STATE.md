@@ -1,6 +1,12 @@
-# Project Emergence after testing cooling time
+# Project Emergence after checking every prescribed start
 
-31 December 2026 · 117 suites · 26 certified theorems · 80 Lean statements · 96 reviews · [Latest figure](docs/notebook/089.html)
+31 December 2026 · 117 suites · 26 certified theorems · 80 Lean statements · 100 reviews · [Latest figure](docs/notebook/092.html)
+
+[The common route](research/astra/valence/lift/REPORT.md) and [the lower bound](research/astra/valence/forced/REPORT.md) give the exact peak 2687/36 for all 56 starts at every even side from six with one specified extra toggle. [Two reviews](reports/negative_results/adversarial_review_session92.md) confirm the scope. Total 17/28.
+
+[One temporary cut](research/astra/valence/paired/REPORT.md) lowers the peak for one start on 64 vertices to 2687/36. [Independent review](reports/negative_results/adversarial_review_session91.md) verified all ten moves and all 16,041 representative costs. Unrestricted optimality remains open. Total 17/28.
+
+[Square counts](research/astra/valence/squares/REPORT.md) raise the single-reversal bound to 72.5. All 816 cheaper patterns fail. The exact minimum remains unknown. [Review](reports/negative_results/adversarial_review_session90.md) · Total 17/28.
 
 [EXP-074](reports/daily/2026-12-31_exp074_summary.md) closed 17 of 24 networks of 64 vertices with eight times more steps, against 1 of 24 with the usual schedule. At 100 vertices none of 36 closed, so H115c failed. The [independent review](reports/negative_results/adversarial_review_exp074.md) traces the gain to the cold stages and shows that signs may stay fixed. SPACE stays at 3/4 and the total at 17/28.
 

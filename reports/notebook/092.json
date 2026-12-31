@@ -1,0 +1,12 @@
+[
+  {
+    "n": 92,
+    "title": "All 56 starts share the same peak",
+    "lead": "For one specified temporary cut, the least energy peak is about 74.639 on every even square grid from six by six onward.",
+    "body": [
+      "Give dot 0 three links to dots two steps away on the original grid. There are eight such dots and 56 ways to choose three. Every choice can reach the same starting point for the ten moves in the previous entry. The replay shows the longest approach we used on the eight by eight grid.",
+      "Why can no route go lower under these rules? If the extra link stays in place at the flip, an earlier calculation gives a higher cost. If the link is missing, its two ends each need one more neighbor to keep the energy low. Dot 0 has exactly two places to offer. Both links are forced."
+    ],
+    "limit": "Only dot 0 can change sign. Away from it, only the one marked link can open and close. Moving that cut by one step leaves five candidate pairs. The calculation does not determine the optimum with wider changes or how long a random run would take."
+  }
+]
