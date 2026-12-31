@@ -16,6 +16,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -713,6 +714,16 @@ def write_papers_readme() -> None:
     (PAPERS_DIR / "README.md").write_text("\n".join(lines), encoding="utf-8")
 
 
+def build_drafts() -> None:
+    """Papers that await review. They stay outside the collection, its index and its counts."""
+    for src in sorted((PAPERS_DIR / "drafts").glob("*.md")):
+        with tempfile.TemporaryDirectory(prefix="emergence_drafts_", ignore_cleanup_errors=True) as tmp:
+            page = Path(tmp) / f"{src.stem}.html"
+            page.write_text(build_single_paper({"file": f"../drafts/{src.name}"})[1], encoding="utf-8")
+            render_html_to_pdf(find_browser(), page, src.with_suffix(".pdf"), Path(tmp))
+        print(f"Built draft {src.stem}.pdf")
+
+
 def main() -> None:
     browser = find_browser()
     PAPERS_DIR.mkdir(parents=True, exist_ok=True)
@@ -758,4 +769,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    build_drafts() if sys.argv[1:] == ["--drafts"] else main()
