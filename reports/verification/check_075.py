@@ -116,7 +116,7 @@ def main():
     with ProcessPoolExecutor(5) as pool:
         for (arm, j, t), (A, S, blocks) in zip(chosen, pool.map(replay, chosen)):
             check(blocks == 6+t//50_000 and (A == z[f"A_{arm}_{j}"]).all() and (S == z[f"S_{arm}_{j}"]).all(), "replay", arm, j, blocks)
-    print(json.dumps(dict(closed=closed, distinct={a: len(v) for a, v in shapes.items()}, stable=[good, len(calm)], logrank=report["logrank"], gates=[bool(g) for g in gates], replayed=chosen, bank=bank)))
+    print(json.dumps(dict(closed=closed, distinct={a: len(v) for a, v in shapes.items()}, stable=[good, len(calm)], logrank=report["logrank"], gates=[bool(g) for g in gates], replayed=chosen, bank=bank), default=int))
 
 
 if __name__ == "__main__":
