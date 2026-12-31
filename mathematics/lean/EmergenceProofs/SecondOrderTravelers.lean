@@ -944,6 +944,170 @@ theorem repeats_in_place_iff (F : Bool → Nat → Bool) (hF : F false 0 = false
           omega)
     exact ⟨T, hT, he⟩
 
+/-! ## Every dimension from two on -/
+
+/-- Move one coordinate by `c`. -/
+def bump {d : Nat} (v : Fin d → Int) (i : Fin d) (c : Int) : Fin d → Int :=
+  fun j => if j = i then v j + c else v j
+
+theorem bump_same {d : Nat} (v : Fin d → Int) (i : Fin d) (c : Int) : bump v i c i = v i + c := by
+  simp [bump]
+
+theorem bump_other {d : Nat} (v : Fin d → Int) (i j : Fin d) (c : Int) (h : j ≠ i) :
+    bump v i c j = v j := by
+  simp [bump, h]
+
+theorem bump_back {d : Nat} (v : Fin d → Int) (i : Fin d) (c : Int) :
+    bump (bump v i c) i (-c) = v := by
+  funext j
+  by_cases h : j = i
+  · subst h
+    rw [bump_same, bump_same]
+    omega
+  · rw [bump_other _ _ _ _ h, bump_other _ _ _ _ h]
+
+theorem bump_inj {d : Nat} (v : Fin d → Int) (i j : Fin d) (c e : Int) (hc : c ≠ 0)
+    (h : bump v i c = bump v j e) : i = j ∧ c = e := by
+  have hi := congrFun h i
+  rw [bump_same] at hi
+  by_cases hij : i = j
+  · subst hij
+    rw [bump_same] at hi
+    exact ⟨rfl, by omega⟩
+  · rw [bump_other _ _ _ _ hij] at hi
+    omega
+
+/-- The neighbors of a cell of the `d`-dimensional grid. -/
+def cubeNbr {d : Nat} (v : Fin d → Int) : List (Fin d → Int) :=
+  (List.finRange d).flatMap fun i => [bump v i 1, bump v i (-1)]
+
+theorem mem_cubeNbr {d : Nat} (u v : Fin d → Int) :
+    u ∈ cubeNbr v ↔ ∃ i c, (c = 1 ∨ c = -1) ∧ u = bump v i c := by
+  simp only [cubeNbr, List.mem_flatMap, List.mem_finRange, true_and, List.mem_cons,
+    List.not_mem_nil, or_false]
+  constructor
+  · rintro ⟨i, h | h⟩
+    · exact ⟨i, 1, Or.inl rfl, h⟩
+    · exact ⟨i, -1, Or.inr rfl, h⟩
+  · rintro ⟨i, c, h | h, he⟩
+    · exact ⟨i, Or.inl (h ▸ he)⟩
+    · exact ⟨i, Or.inr (h ▸ he)⟩
+
+/-- The infinite grid in `d` dimensions with `2 d` links at every cell. -/
+def cube (d : Nat) : Graph (Fin d → Int) where
+  nbr := cubeNbr
+  nodup v := by
+    unfold cubeNbr List.Nodup
+    rw [List.pairwise_flatMap]
+    refine ⟨?_, ?_⟩
+    · intro i _
+      simp only [List.pairwise_cons, List.mem_cons, List.not_mem_nil, or_false, forall_eq,
+        false_implies, implies_true, List.Pairwise.nil, and_true]
+      intro h
+      have := (bump_inj v i i 1 (-1) (by omega) h).2
+      omega
+    · refine List.Pairwise.imp ?_ (List.nodup_finRange d)
+      intro i j hij u hu w hw he
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hu hw
+      rcases hu with hu | hu <;> rcases hw with hw | hw <;> rw [hu, hw] at he <;>
+        exact hij (bump_inj v i j _ _ (by omega) he).1
+  symm u v h := by
+    rw [mem_cubeNbr] at h ⊢
+    obtain ⟨i, c, hc, he⟩ := h
+    exact ⟨i, -c, by omega, by rw [he, bump_back]⟩
+  loopless v h := by
+    rw [mem_cubeNbr] at h
+    obtain ⟨i, c, hc, he⟩ := h
+    have := congrFun he i
+    rw [bump_same] at this
+    omega
+
+theorem cube_axes (d : Nat) (i j : Fin d) (hij : i ≠ j) :
+    Axes (cube d) (fun v => v i) (fun v => v j) := by
+  have side : ∀ k : Fin d, ∀ e : Int, (e = 1 ∨ e = -1) → Side (cube d) (fun v => e * v k) := by
+    intro k e he
+    refine ⟨?_, ?_, ?_⟩
+    · intro u v huv
+      obtain ⟨l, c, hc, hu⟩ := (mem_cubeNbr u v).mp huv
+      have : u k = v k ∨ u k = v k + 1 ∨ u k = v k - 1 := by
+        by_cases hk : k = l
+        · subst hk
+          rw [hu, bump_same]
+          omega
+        · rw [hu, bump_other _ _ _ _ hk]
+          omega
+      dsimp only
+      rcases he with he | he <;> subst he <;> omega
+    · intro v
+      refine ⟨bump v k e, (mem_cubeNbr _ _).mpr ⟨k, e, he, rfl⟩, ?_⟩
+      try dsimp only
+      rw [bump_same]
+      rcases he with he | he <;> subst he <;> omega
+    · intro w u v hu hv h1 h2
+      have key : ∀ z, z ∈ (cube d).nbr w → e * z k < e * w k → z = bump w k (-e) := by
+        intro z hz hlt
+        obtain ⟨l, c, hc, hzc⟩ := (mem_cubeNbr z w).mp hz
+        by_cases hk : k = l
+        · subst hk
+          rw [hzc, bump_same] at hlt
+          have : c = -e := by
+            rcases he with he | he <;> rcases hc with hc | hc <;> subst he <;> subst hc <;> omega
+          rw [hzc, this]
+        · rw [hzc, bump_other _ _ _ _ hk] at hlt
+          omega
+      rw [key u hu h1, key v hv h2]
+  have pos : ∀ k : Fin d, Side (cube d) (fun v => v k) := by
+    intro k
+    have := side k 1 (Or.inl rfl)
+    simpa using this
+  have neg : ∀ k : Fin d, Side (cube d) (fun v => -v k) := by
+    intro k
+    have := side k (-1) (Or.inr rfl)
+    simpa using this
+  refine ⟨pos i, neg i, pos j, neg j, ?_⟩
+  intro u v huv
+  obtain ⟨l, c, hc, hu⟩ := (mem_cubeNbr u v).mp huv
+  try dsimp only
+  by_cases h1 : i = l
+  · have h2 : j ≠ l := fun h => hij (h1.trans h.symm)
+    subst h1
+    rw [hu, bump_same, bump_other _ _ _ _ h2]
+    omega
+  · by_cases h2 : j = l
+    · subst h2
+      rw [hu, bump_same, bump_other _ _ _ _ h1]
+      omega
+    · rw [hu, bump_other _ _ _ _ h1, bump_other _ _ _ _ h2]
+      omega
+
+/-- **No traveler in any dimension from two on.** The grid theorem holds on `Z^d` for all `d ≥ 2`. -/
+theorem no_traveler_in_dimension (d : Nat) (hd : 2 ≤ d) (F : Bool → Nat → Bool)
+    (hF : F false 0 = false) (s : State (Fin d → Int)) (hf : FinitePattern s) (hne : Nonempty s)
+    (T : Nat) (hT : 0 < T) (a : Fin d → Int)
+    (hret : Shifted (fun v i => v i + a i) s (run (counting (cube d) F) s T)) :
+    F false 1 = false ∧ ∀ i, a i = 0 := by
+  have onto : ∀ w : Fin d → Int, ∃ v, (fun (v : Fin d → Int) i => v i + a i) v = w := by
+    intro w
+    refine ⟨fun i => w i - a i, ?_⟩
+    funext i
+    dsimp only
+    omega
+  have main : ∀ i j : Fin d, i ≠ j → F false 1 = false ∧ a i = 0 := by
+    intro i j hij
+    have := return_has_zero_shift (cube d) _ _ (cube_axes d i j hij) _
+      (counting_quiet (cube d) F hF) _ (counting_single (cube d) F) s hf hne T hT _ onto (a i) (a j)
+      (fun _ => rfl) (fun _ => rfl) hret
+    exact ⟨this.1, this.2.1⟩
+  have h01 : (⟨0, by omega⟩ : Fin d) ≠ ⟨1, by omega⟩ := by
+    intro h
+    have := congrArg Fin.val h
+    simp at this
+  refine ⟨(main _ _ h01).1, ?_⟩
+  intro i
+  by_cases hi : i = ⟨0, by omega⟩
+  · exact (main i ⟨1, by omega⟩ (hi ▸ h01)).2
+  · exact (main i ⟨0, by omega⟩ hi).2
+
 /-! ## One dimension is different -/
 
 /-- The infinite path. -/
