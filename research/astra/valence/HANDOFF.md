@@ -72,9 +72,13 @@ The [search](mobile/REPORT.md), protocol 9934745, found no reversal below 13559/
 
 [Curvature correction](curvature/REPORT.md), protocol 02408ce. The incident pair can be flat even at C = 0. The whole graph costs at least 72.025 at reversal. The two exact solvers and independent dual review agree. The small censuses never reach C = 0. No stage credit.
 
+## 31 December · First neighborhoods
+
+[Local enumeration](shell/REPORT.md), protocol eaeb3dd. The target 72.25 passed. The lower bound is 72.3375. All 140,485 relaxed patterns agree between formula and assignment, with a third dual check by the reviewer. Six patterns at 486 units are permutations. The upper construction on even grids from side eight remains 13559/180. No stage credit.
+
 ## Next bounded cycle
 
-Bound the sum over all edges touching degree-three and degree-five vertices, distinguishing edges on pentagons and reserving each edge only once. Seek a stronger uniform lower bound by a finite relaxation with an independent verifier. The reviewer suggested 72.05 as a possible next threshold. The upper construction on even grids from side eight remains 13559/180.
+Test if any six minimum records admit compatible square partners on the three links out of q while keeping the exterior debit and C zero. The reviewer suspected that sharing the exterior five would prevent the remaining column from using either square. Examine the next cost of 496 separately before extrapolating. No change to prior records.
 
 Separate idea from the user-supplied wave video, for later consideration only. Test whether a specified microscopic pairing law actually induces the signed four-port scattering response. Compare the mean perturbation to disjoint-pair and Grover scattering controls before testing any two-source pattern. The clip alone does not specify a reproducible microscopic scheduler. No new experiment was run for this idea.
 
