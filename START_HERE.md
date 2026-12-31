@@ -84,6 +84,7 @@ Each study starts with a prediction and a way to disprove it. The public record 
 - **The catch:** The average trip between dots stays almost as short as in a solid. A sheet with a few shortcuts would look the same, so a shared law at large scale is not shown and the score stays at `2/4`.
 
 ### Stage 7 · REALITY (`1/4`, One finite-model effect) — *One unified rule for everything*
+- [Eight places to open a link](https://sfrnw.github.io/project-emergence/notebook/094.html) give the same reversal cost. [Why more deletions cannot help](research/astra/valence/balance/PROOF.md)
 - [All 56 starts](https://sfrnw.github.io/project-emergence/notebook/092.html) reach the same peak with one specified cut on even grids from side six. [Why the bound is exact](research/astra/valence/forced/PROOF.md)
 - [One missing link](https://sfrnw.github.io/project-emergence/notebook/091.html) lowers the peak for one start on 64 dots. [All ten moves](research/astra/valence/paired/REPORT.md)
 - [Why thirteen rules out a pattern](https://sfrnw.github.io/project-emergence/notebook/090.html) explains why the energy must reach at least 72.5. [Proof](research/astra/valence/squares/PROOF.md)

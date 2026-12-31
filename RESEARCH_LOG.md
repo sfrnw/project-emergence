@@ -369,3 +369,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 31 December 2026 — Session 92 · A common path and a matching lower bound
 
 [All 56 starts](research/astra/valence/lift/REPORT.md) admit a detour of at most 18 moves. A [separate proof](research/astra/valence/forced/REPORT.md) establishes the minimum peak 2687/36 on every even side from six with one specified extra toggle. [Two reviews](reports/negative_results/adversarial_review_session92.md) and [Notebook 92](docs/notebook/092.html). Total unchanged at 17/28.
+
+## 31 December 2026 — Session 94 · Arbitrary deletions
+
+[All cut locations](research/astra/valence/anycut/REPORT.md) and a [separate degree argument](research/astra/valence/balance/REPORT.md) give 2687/36 when only site 0 can flip and the core contains no new links at the reversal. [Two reviews](reports/negative_results/adversarial_review_session94.md) and [Notebook 94](docs/notebook/094.html). Total unchanged at 17/28.

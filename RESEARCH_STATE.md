@@ -1,6 +1,8 @@
-# Project Emergence after checking every prescribed start
+# Project Emergence after testing arbitrary deletions
 
-31 December 2026 · 117 suites · 26 certified theorems · 80 Lean statements · 100 reviews · [Latest figure](docs/notebook/092.html)
+31 December 2026 · 117 suites · 26 certified theorems · 80 Lean statements · 102 reviews · [Latest figure](docs/notebook/094.html)
+
+[Opening any single link](research/astra/valence/anycut/REPORT.md) and [allowing any number of deletions](research/astra/valence/balance/REPORT.md) give the same minimum peak of 2687/36 if the only changing sign is at site 0 and there are no new core links at reversal. [Two reviews](reports/negative_results/adversarial_review_session94.md) · Total 17/28.
 
 [The common route](research/astra/valence/lift/REPORT.md) and [the lower bound](research/astra/valence/forced/REPORT.md) give the exact peak 2687/36 for all 56 starts at every even side from six with one specified extra toggle. [Two reviews](reports/negative_results/adversarial_review_session92.md) confirm the scope. Total 17/28.
 

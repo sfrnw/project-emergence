@@ -289,6 +289,60 @@ def growth(gh):
                              "In the last group a lower number means more shortcuts.", gh+"results/EXP-073/summary.json", "Every estimate")
 
 
+def cut_map(gh):
+    """Minimum reversal energy for each absent original link, on a side-fourteen crop."""
+    rel = "research/astra/valence/anycut/side14.json"
+    data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+    best = {}
+    for a, b, _, _, k, c in data:
+        points = [divmod(i, 14) for i in (a, b)]
+        for turn in range(4):
+            for sign in (-1, 1):
+                edge = tuple((x % 14, sign*y % 14) for x, y in points)
+                price = 103680+k+2880*c
+                best[edge] = min(price, best.get(edge, price))
+            points = [(y, -x) for x, y in points]
+    if len(best) != 388:
+        raise ValueError("Missing or repeated cut locations")
+    palette = [("#A92A1C", 7), ("#A8A392", 2), ("#1F56A5", 4), ("#1B1A18", 6)]
+    levels = sorted(set(best.values()))
+    ink = dict(zip(levels, palette, strict=True))
+    def xy(x, y):
+        return 37+40*((y+7)%14-7+3), 24+40*((x+7)%14-7+3)
+    svg = ['<svg role="img" aria-label="Eight lowest-cost cuts in red around site zero" '
+           'viewBox="0 0 314 345" width="100%" style="max-width:31rem;display:block;margin:auto">']
+    for (a, b), units in sorted(best.items()):
+        x, y = xy(*a)
+        u, v = xy(*b)
+        if min(x,y,u,v) < 20 or max(x,y,u,v) > 280:
+            if units != levels[1]:
+                raise ValueError("A nonstandard edge lies outside the crop")
+            continue
+        color, width = ink[units]
+        svg.append(f'<path data-cut="{14*a[0]+a[1]}-{14*b[0]+b[1]}" data-units="{units}" '
+                   f'd="M{x} {y}L{u} {v}" stroke="{color}" stroke-width="{width}">'
+                   f'<title>Remove {14*a[0]+a[1]} to {14*b[0]+b[1]}, minimum {units/1440:.3f}</title></path>')
+    for x in range(-3,4):
+        for y in range(-3,4):
+            u,v = xy(x,y)
+            if x or y:
+                svg.append(f'<circle cx="{u}" cy="{v}" r="3" fill="#1B1A18"/>')
+    svg.append('<text x="157" y="150" font-size="17" text-anchor="middle">0</text>')
+    for i, units in enumerate(levels):
+        color, width = ink[units]
+        x, y = 16+145*(i%2), 293+28*(i//2)
+        count = list(best.values()).count(units)
+        svg.append(f'<path d="M{x} {y}h22" stroke="{color}" stroke-width="{width}"/>'
+                   f'<text x="{x+29}" y="{y+4}" font-size="12">{units/1440:.3f} ({count})</text>')
+    svg.append("</svg>")
+    return figure("Which link should open?", "\n".join(svg),
+                  "Each line shows the least reversal energy if that link is missing. The thick red "
+                  "links give the lowest value. The numbers in parentheses count all 388 possible cuts "
+                  "on the 14 by 14 grid. The map shows the central seven rows and columns around dot 0. "
+                  "All core links outside the map have the gray value. Links at dot 0 can change freely and are omitted.",
+                  gh + rel, "All positions")
+
+
 def curvature_map(gh):
     """Static curvature values on the original grid coordinates, cut at row and column six."""
     rel = "research/astra/valence/curvature/checked.json"
@@ -455,6 +509,8 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
+    if n == 94:
+        return cut_map(gh)
     if n == 92:
         rel = "research/astra/valence/lift/side8.json"
         routes = json.loads((ROOT / rel).read_text(encoding="utf-8"))["routes"]

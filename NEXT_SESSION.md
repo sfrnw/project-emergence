@@ -1,4 +1,4 @@
-# Next steps after checking every prescribed start
+# Next steps after testing arbitrary deletions
 
 31 December 2026 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · SCALE 2/4 · REALITY 1/4 · Total 17/28
 
@@ -8,7 +8,7 @@
 
 ## Single spin reversal
 
-[Notebook 90](docs/notebook/090.html) raises the general endpoint bound to 72.5. [Notebook 92](docs/notebook/092.html) gives 2687/36 for all 56 starts at every even side from six with one specified core edge allowed to open. Test arbitrary single cuts before drawing conclusions about wider changes. See the [handoff](research/astra/valence/HANDOFF.md).
+[Notebook 90](docs/notebook/090.html) raises the general endpoint bound to 72.5. [Notebook 94](docs/notebook/094.html) gives 2687/36 for all 56 starts at every even side from six when the core has no new links at reversal. A lower peak would require an added core link. Check the first untested case with one addition and two deletions. See the [handoff](research/astra/valence/HANDOFF.md).
 
 ## Time and the geometry control
 

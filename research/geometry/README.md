@@ -22,7 +22,8 @@ These studies are exact calculations and proofs. They describe counts and energi
 - [Counting the neighbors](../astra/valence/shell/REPORT.md) raises the bound again to 72.3375.
 - [Compatible square counts](../astra/valence/squares/REPORT.md) rule out every cost below 72.5.
 - [A temporary cut](../astra/valence/paired/REPORT.md) lowers the peak to 2687/36 for one start on the eight by eight grid.
-- [All 56 starts](../astra/valence/lift/REPORT.md) reach the same peak on every even grid from side six. [Optimality](../astra/valence/forced/PROOF.md) requires the specified cut rule.
+- [All 56 starts](../astra/valence/lift/REPORT.md) reach the same peak on every even grid from side six. [The first lower bound](../astra/valence/forced/PROOF.md) uses the specified cut rule.
+- [Any cut location](../astra/valence/anycut/REPORT.md) and [arbitrarily many deletions](../astra/valence/balance/REPORT.md) leave the peak unchanged without new links in the core at reversal.
 
 Next, [follow an error on the resulting surfaces](../transport/).
 

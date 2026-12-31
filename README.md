@@ -2,7 +2,7 @@
 
 **Aleksandr Safronov** · *in collaboration with AI* · [Read the notebook in order](https://sfrnw.github.io/project-emergence/notebook/)
 
-[All 56 starts share the same peak](https://sfrnw.github.io/project-emergence/notebook/092.html) · With one specified temporary cut the minimum peak is 2687/36 on every even square grid from side six. [Proof](research/astra/valence/forced/PROOF.md) · [Watch the ten shared moves](https://sfrnw.github.io/project-emergence/notebook/091.html)
+[Eight places to open a link](https://sfrnw.github.io/project-emergence/notebook/094.html) · With deletions alone outside dot 0, the minimum peak stays at 2687/36 on every even square grid from side six. [Proof](research/astra/valence/balance/PROOF.md) · [See how the 56 starts connect](https://sfrnw.github.io/project-emergence/notebook/092.html)
 
 [Does patience close the sheet?](https://sfrnw.github.io/project-emergence/notebook/089.html) · With eight times more steps 17 of 24 networks of 64 dots became perfect sheets. At 100 dots none did. [Which steps matter](reports/negative_results/adversarial_review_exp074.md)
 
@@ -35,7 +35,7 @@
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 13 Academic Papers</b></a> ·
   <a href="mathematics/lean/"><b>⚡ 80 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 100 AI Skeptic Audits</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 102 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>

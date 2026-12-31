@@ -1,6 +1,6 @@
 # Choosing any one grid edge gives the same minimum
 
-31 December 2026 · [Protocol](SPECIFICATION.md) d59c86a · [Proof](PROOF.md) · [Review](../../../../reports/negative_results/adversarial_review_session93.md)
+31 December 2026 · [Protocol](SPECIFICATION.md) d59c86a · [Proof](PROOF.md) · [Review](../../../../reports/negative_results/adversarial_review_session94.md)
 
 **The minimum stays at 2687/36.** On every even side from six, any of the 56 starts can take the previous [route](../lift/REPORT.md). Let the missing core edge at the flip be chosen anywhere. No choice gives a cheaper path. All other core links must be intact at reversal and only site 0 may change sign.
 

@@ -17,7 +17,7 @@ SOURCES = ROOT / "reports/notebook"
 OUT = ROOT / "docs/notebook"
 GH = "https://github.com/sfrnw/project-emergence/blob/main/"
 EXPERIMENTS = """020+020b+020c 022b 024 026 028 030 032 034 036 038
-040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92""".split()
+040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 session94""".split()
 
 
 def sources(n):
@@ -52,6 +52,12 @@ def sources(n):
         add("Week one review", "reports/negative_results/cross_model_audit_astra_week1.md")
     if n in (15, 16, 17):
         add("Numerical corrections", "reports/verification/README.md")
+    if n == 94:
+        for folder, title in (("anycut", "All locations"), ("balance", "Multiple deletions")):
+            base = "research/astra/valence/" + folder + "/"
+            add(title + " protocol", base + "SPECIFICATION.md")
+            add(title + " proof", base + "PROOF.md")
+            add(title + " checks", base + "REPORT.md")
     if n == 92:
         for folder, title in (("lift", "Construction"), ("forced", "Optimality")):
             base = "research/astra/valence/" + folder + "/"
