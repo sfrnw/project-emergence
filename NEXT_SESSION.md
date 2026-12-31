@@ -1,10 +1,10 @@
-# Next steps after checking every prescribed start
+# Next steps after waiting for larger sheets
 
 31 December 2026 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · SCALE 2/4 · REALITY 1/4 · Total 17/28
 
-## How long does a perfect sheet take to appear?
+## Large sheets fast enough for a test of SCALE
 
-[EXP-074](reports/daily/2026-12-31_exp074_technical.md) closed 17 of 24 networks of 64 vertices and 0 of 36 of 100. Cold steps do the work, and every open network of 64 vertices closed when held at one temperature. Measure the time to first closure at fixed temperatures between .40 and .54 for 64, 80 and 100 vertices, starting from disorder. Treat open runs as censored and use fixed signs as the rival. This decides between slow nucleation and a size limit, and it tells which schedule larger sheets need before SCALE is tested again. The networks of [EXP-073](reports/daily/2026-12-30_exp073_technical.md) with 144 vertices kept bent links even with eight times more steps. Call `emergence.compute.full_speed()` in every worker.
+[EXP-075](reports/daily/2026-12-31_exp075_technical.md) closes sheets of 100 vertices by waiting at T = 0.43, and one of 24 at 144. The [review](reports/negative_results/adversarial_review_exp075.md) sets the terms for SCALE. Keep every network at a fixed time, use 64, 100, 144 and preferably 256 vertices, gate the distance slope together with the exponent, and run slabs, blocks and tori with the observed defects under the same estimator. Closed sheets alone would be circular. At 144 vertices this needs a faster rule first. Fixed signs remove all sign updates, so start there. Look for the temperature with the shortest wait and for local moves that heal pairs of defects. Commands in the background stop after two hours, so save every finished network.
 
 ## Single spin reversal
 

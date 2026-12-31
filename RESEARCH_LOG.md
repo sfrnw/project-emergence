@@ -369,3 +369,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 31 December 2026 — Session 92 · A common path and a matching lower bound
 
 [All 56 starts](research/astra/valence/lift/REPORT.md) admit a detour of at most 18 moves. A [separate proof](research/astra/valence/forced/REPORT.md) establishes the minimum peak 2687/36 on every even side from six with one specified extra toggle. [Two reviews](reports/negative_results/adversarial_review_session92.md) and [Notebook 92](docs/notebook/092.html). Total unchanged at 17/28.
+
+## 31 December 2026 — Session 93 · Waiting at one temperature
+
+[EXP-075](reports/daily/2026-12-31_exp075_technical.md) replaced the waves by a hot start and one temperature. At 100 vertices 23 of 36 networks closed, 15 of 36 with fixed signs, and 1 of 24 at 144 vertices. All four criteria passed. [Independent review](reports/negative_results/adversarial_review_exp075.md) repeated the waves of EXP-074 and found one sheet that a hot stage had destroyed. A bank of closed sheets alone would make a SCALE test circular. The total stays at 17/28. [Notebook 93](docs/notebook/093.html) replays the sheet of 144 dots.

@@ -1,6 +1,8 @@
-# Project Emergence after checking every prescribed start
+# Project Emergence after waiting for larger sheets
 
-31 December 2026 · 117 suites · 26 certified theorems · 80 Lean statements · 100 reviews · [Latest figure](docs/notebook/092.html)
+31 December 2026 · 118 suites · 26 certified theorems · 80 Lean statements · 101 reviews · [Latest figure](docs/notebook/093.html)
+
+[EXP-075](reports/daily/2026-12-31_exp075_summary.md) held networks at one temperature after a hot start. Of 36 networks of 100 vertices 23 closed, 15 of 36 with fixed signs and 1 of 24 at 144 vertices. The [independent review](reports/negative_results/adversarial_review_exp075.md) found that one wave run of EXP-074 had closed and was destroyed by the next hot stage. SPACE stays at 3/4 and the total at 17/28.
 
 [The common route](research/astra/valence/lift/REPORT.md) and [the lower bound](research/astra/valence/forced/REPORT.md) give the exact peak 2687/36 for all 56 starts at every even side from six with one specified extra toggle. [Two reviews](reports/negative_results/adversarial_review_session92.md) confirm the scope. Total 17/28.
 

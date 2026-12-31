@@ -3188,6 +3188,50 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H116a",
+      "title": "At least 4 of 36 networks of 100 vertices close within 120 million steps at T = 0.43 after a hot start.",
+      "experiment": "EXP-075",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H116b",
+      "title": "At least 4 of 36 networks of 100 vertices close with balanced signs that never change.",
+      "experiment": "EXP-075",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H116c",
+      "title": "At least one of 24 networks of 144 vertices closes within 200 million steps at T = 0.43.",
+      "experiment": "EXP-075",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H116d",
+      "title": "At least 90 percent of closed networks stay nearly flat for 5 million further steps. One of 39 changed its shape.",
+      "experiment": "EXP-075",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }
