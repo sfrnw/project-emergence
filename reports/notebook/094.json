@@ -1,0 +1,12 @@
+[
+  {
+    "n": 94,
+    "title": "Eight places to open a link",
+    "lead": "Even if any number of grid links can open, the lowest peak stays at about 74.639 unless the network can add new links away from dot 0.",
+    "body": [
+      "Dot 0 needs to change sign. We already knew one link nearby that could briefly open to make the change cheaper. Could a link on the other side of the grid help even more? The map gives the best cost at the flip for each choice. Eight links tie for first place, all close to dot 0.",
+      "We checked every possible cut on six grid sizes. On larger grids the calculation simplifies. The cost depends on short loops. A distant cut is too far away for a new short loop to reach back to the original gap in the grid. All distant cuts then give just two possible costs, both higher than the best nearby choice."
+    ],
+    "limit": "The result covers all 56 prescribed starts on even square grids from six by six onward. Only dot 0 can flip. At that step, the rest of the grid may lose links but cannot gain new ones. Two missing links already leave too few neighbors to lower the peak."
+  }
+]

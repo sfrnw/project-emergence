@@ -373,3 +373,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 31 December 2026 — Session 93 · Waiting at one temperature
 
 [EXP-075](reports/daily/2026-12-31_exp075_technical.md) replaced the waves by a hot start and one temperature. At 100 vertices 23 of 36 networks closed, 15 of 36 with fixed signs, and 1 of 24 at 144 vertices. All four criteria passed. [Independent review](reports/negative_results/adversarial_review_exp075.md) repeated the waves of EXP-074 and found one sheet that a hot stage had destroyed. A bank of closed sheets alone would make a SCALE test circular. The total stays at 17/28. [Notebook 93](docs/notebook/093.html) replays the sheet of 144 dots.
+
+## 31 December 2026 — Session 94 · Arbitrary deletions
+
+[All cut locations](research/astra/valence/anycut/REPORT.md) and a [separate degree argument](research/astra/valence/balance/REPORT.md) give 2687/36 when only site 0 can flip and the core contains no new links at the reversal. [Two reviews](reports/negative_results/adversarial_review_session94.md) and [Notebook 94](docs/notebook/094.html). Total unchanged at 17/28.

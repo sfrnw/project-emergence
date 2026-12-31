@@ -92,9 +92,13 @@ The [search](mobile/REPORT.md), protocol 9934745, found no reversal below 13559/
 
 [Forced neighbors](forced/REPORT.md), protocol 738af5d. The peak 2687/36 is exact for all 56 starts on every even side from six when only the specified core link may toggle. Both reviews passed. The displaced cut leaves five W = 72 choices. No result on arbitrary cuts or random waiting times. Both scoped studies appear in notebook 92. No stage credit.
 
+## 31 December · Arbitrarily many deletions
+
+[All cuts](anycut/REPORT.md), protocol d59c86a, and [the degree balance](balance/REPORT.md), protocol f67a4aa. The peak 2687/36 is exact if only site 0 may flip and no new core links are present at reversal. Eight symmetric choices attain the minimum. Both reviews passed. No stage credit.
+
 ## Next bounded cycle
 
-Study a single missing grid edge at any position. A negative endpoint forces one neighbor, while the other can be a former neighbor of 0 or the positive endpoint of the removed link. Separate the distant cases by short cycles and seek a smaller peak on side six before attempting a uniform bound. EXP-074 and the waiting-time series belong to the separate cooling track.
+A cheaper reversal needs an inserted core edge. With one insertion, at most two deletions are possible below 76. The [side-eight census](paired/REPORT.md) already included no deletions and one deletion with one insertion. Test two deletions with one insertion, separating a static improvement from a legal path. Use the fact that net loss one forces every negative vertex to end at degree four. EXP-074 and the waiting-time series belong to the separate cooling track.
 
 Separate idea from the user-supplied wave video, for later consideration only. Test whether a specified microscopic pairing law actually induces the signed four-port scattering response. Compare the mean perturbation to disjoint-pair and Grover scattering controls before testing any two-source pattern. The clip alone does not specify a reproducible microscopic scheduler. No new experiment was run for this idea.
 
