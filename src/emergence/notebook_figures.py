@@ -455,6 +455,13 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
+    if n == 91:
+        return figure("Ten moves to a balanced grid",
+                      '<div class="film" data-film="reversal-detour" data-src="data/reversal-detour.js"></div>',
+                      "Red and blue mark the signs. The yellow link between 1 and 9 is absent from "
+                      "moves two through six. The drawing follows the links in each recorded state. "
+                      "Positions are for display. The energy is rounded to three decimal places.",
+                      gh + "research/astra/valence/paired/route.json", "All eleven states")
     if n == 90:
         rel = "research/astra/valence/squares/checked.json"
         groups = json.loads((ROOT / rel).read_text(encoding="utf-8"))["groups"]

@@ -17,7 +17,7 @@ SOURCES = ROOT / "reports/notebook"
 OUT = ROOT / "docs/notebook"
 GH = "https://github.com/sfrnw/project-emergence/blob/main/"
 EXPERIMENTS = """020+020b+020c 022b 024 026 028 030 032 034 036 038
-040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90""".split()
+040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91""".split()
 
 
 def sources(n):
@@ -52,6 +52,12 @@ def sources(n):
         add("Week one review", "reports/negative_results/cross_model_audit_astra_week1.md")
     if n in (15, 16, 17):
         add("Numerical corrections", "reports/verification/README.md")
+    if n == 91:
+        base = "research/astra/valence/paired/"
+        for label, file in (("Frozen test", "SPECIFICATION.md"), ("Calculation", "REPORT.md"),
+                            ("Search", "scan.py"), ("Independent check", "check.py"),
+                            ("Route finder", "route.py"), ("All moves", "route.json")):
+            add(label, base + file)
     if n == 90:
         base = "research/astra/valence/squares/"
         for label, file in (("Frozen test", "SPECIFICATION.md"), ("Proof", "PROOF.md"),

@@ -361,3 +361,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 31 December 2026 — Session 90 · Compatible square counts
 
 [The proof](research/astra/valence/squares/PROOF.md) gives H at least 72.5. Of 816 candidates only 168 passed the first filter. A parity argument eliminated all three remaining families. [Notebook 90](docs/notebook/090.html) shows one contradiction. [Review](reports/negative_results/adversarial_review_session90.md) · Total unchanged at 17/28.
+
+## 31 December 2026 — Session 91 · One temporary cut
+
+[The search](research/astra/valence/paired/REPORT.md) found eight cheaper reversal states among 126,640. [Notebook 91](docs/notebook/091.html) shows a ten-move route through one of them. The [review](reports/negative_results/adversarial_review_session91.md) verified 2687/36 as the minimum peak under the stated restrictions for the specified start. Total unchanged at 17/28.

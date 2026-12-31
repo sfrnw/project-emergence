@@ -186,7 +186,7 @@ def bits(cells, side):
 
 def networks():
     return [*NETS, "closing-torus", "exp019-sphere-vs-sheet", "exp022-3d-causal-wave", "exp047-single-rule-causal-wave",
-            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "a04-split", "a05-recovery"]
+            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "reversal-detour", "a04-split", "a05-recovery"]
 
 
 def film(stem, raw=False):
@@ -207,6 +207,22 @@ def film(stem, raw=False):
 
 
 def record(stem):
+    if stem == "reversal-detour":
+        source = "research/astra/valence/paired/route.json"
+        route = json.loads((ROOT / source).read_text(encoding="utf-8"))
+        frames, labels = [], []
+        grid = {tuple(sorted((8*x+y, 8*((x+dx)%8)+(y+dy)%8)))
+                for x in range(8) for y in range(8) for dx, dy in [(1, 0), (0, 1)]}
+        for step, (near, cut, plus, units) in enumerate(route):
+            edges = {e for e in grid if 0 not in e and not (cut and e == (1, 9))}
+            edges.update((0, i) for i in near)
+            links = [v for i, j in sorted(edges) for v in (i, j, 2 if (i, j) == (1, 9) else 1)]
+            groups = [int(plus)] + [sum(divmod(i, 8))%2 for i in range(1, 64)]
+            note = f"Energy {units/1440:.3f} · Link 1–9 " + ("open" if cut else "present")
+            frames.append(dict(l=links, g=groups, s=note))
+            labels.append(f"Move {step} · Sign at 0 " + ("+" if plus else "−"))
+        return dict(panels=[dict(title="One link opens and closes", n=64, f=frames, kind="sign")],
+                    labels=labels, source=source)
     if stem in NETS:
         folder, name, arms = NETS[stem]
         data = load(folder, name)

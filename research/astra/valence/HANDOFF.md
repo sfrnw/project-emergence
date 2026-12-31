@@ -80,9 +80,13 @@ The [search](mobile/REPORT.md), protocol 9934745, found no reversal below 13559/
 
 [Compatibility](squares/REPORT.md), protocol f66c3bc. Both solvers and a separate atlas check retained 168 of 816 candidate assignments. Three parity contradictions exclude them all, giving H at least 72.5. The six 486-unit minima are impossible. The 496-unit records failed the initial filter. No stage credit. Notebook 90 follows the separate cooling publication in 89.
 
+## 31 December · One temporary core cut
+
+[Ten-move path](paired/REPORT.md), protocol 921eea9, archive 8d131f6. Exactly eight of 126,640 reversal graphs beat 13559/180. One deleted core link lowers the peak to 2687/36 from the start 2,9,15 on side eight. Both solvers and review checked every representative. No benefit for insertion alone or simultaneous deletion and insertion. No stage credit.
+
 ## Next bounded cycle
 
-Try to lower the constructive upper value 13559/180 via two coordinated local changes to the side-eight reversal in the [mobile search](mobile/REPORT.md). Keep a static candidate separate from a path. Test connectivity, exact costs, availability of reverse moves and at least one independent solver. EXP-074 and the waiting-time series belong to the separate cooling track.
+Test whether all 56 prescribed starts can reach the same peak on every even grid from side eight. Use a finite local construction and a proof that no distance relevant to transport changes under unwrapping. Check the shortest periodic exceptions independently. Preserve the difference between a path upper bound and the restricted minimum. EXP-074 and the waiting-time series belong to the separate cooling track.
 
 Separate idea from the user-supplied wave video, for later consideration only. Test whether a specified microscopic pairing law actually induces the signed four-port scattering response. Compare the mean perturbation to disjoint-pair and Grover scattering controls before testing any two-source pattern. The clip alone does not specify a reproducible microscopic scheduler. No new experiment was run for this idea.
 

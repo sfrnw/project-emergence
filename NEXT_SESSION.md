@@ -1,4 +1,4 @@
-# Next steps after checking square counts
+# Next steps after opening one grid link
 
 31 December 2026 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · SCALE 2/4 · REALITY 1/4 · Total 17/28
 
@@ -8,7 +8,7 @@
 
 ## Single spin reversal
 
-[Notebook 90](docs/notebook/090.html) raises the endpoint bound to 72.5. A known constrained path reaches about 75.328 on even square grids from side eight. Next test whether coordinated local changes lower that upper bound. See the [handoff](research/astra/valence/HANDOFF.md).
+[Notebook 90](docs/notebook/090.html) raises the endpoint bound to 72.5. [Notebook 91](docs/notebook/091.html) lowers the peak to 2687/36 for one side-eight start if a core edge may temporarily open. Test whether this construction extends to all 56 starts and larger even sides. See the [handoff](research/astra/valence/HANDOFF.md).
 
 ## Time and the geometry control
 

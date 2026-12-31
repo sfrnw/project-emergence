@@ -1,6 +1,8 @@
-# Project Emergence after checking square counts
+# Project Emergence after opening one grid link
 
-31 December 2026 · 117 suites · 26 certified theorems · 80 Lean statements · 97 reviews · [Latest figure](docs/notebook/090.html)
+31 December 2026 · 117 suites · 26 certified theorems · 80 Lean statements · 98 reviews · [Latest figure](docs/notebook/091.html)
+
+[One temporary cut](research/astra/valence/paired/REPORT.md) lowers the peak for one start on 64 vertices to 2687/36. [Independent review](reports/negative_results/adversarial_review_session91.md) verified all ten moves and all 16,041 representative costs. Unrestricted optimality remains open. Total 17/28.
 
 [Square counts](research/astra/valence/squares/REPORT.md) raise the single-reversal bound to 72.5. All 816 cheaper patterns fail. The exact minimum remains unknown. [Review](reports/negative_results/adversarial_review_session90.md) · Total 17/28.
 
