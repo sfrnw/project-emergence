@@ -1,6 +1,6 @@
 # Valence and reversal studies · handoff
 
-Updated 31 December 2026. **18/28 is the reviewed count** after EXP-076. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
+Updated 1 January 2027. **18/28 is the reviewed count** after EXP-076. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
 
 ## 31 December · Replica spacing completed
 
@@ -100,7 +100,17 @@ The [search](mobile/REPORT.md), protocol 9934745, found no reversal below 13559/
 
 [Notebook 96](oneadd/REPORT.md), protocol 87dd566. At most one insertion leaves the optimum at 2687/36 for all 56 side-eight starts. The extra class had 293,864 states, minimum 3631/48, and no improvement. The cheapest eight require cuts meeting at a negative vertex. The review and a third raw sweep confirmed every price. No stage credit. The study was prepared under number 95, which EXP-076 took first.
 
+## 1 January · Paired rewind challenge
+
+The single insertion work is already in main as notebook 96. EXP-071b at 4dc0473 and 579ad2f passed 39 of 40 joint gates on the EXP-071 surfaces. See the [failure and review](../../../reports/negative_results/adversarial_review_exp071b.md). No new checks. The separate shape forecast branch owns door rates.
+
+## 1 January · Flaws of open networks
+
+[Notebook 99](handles/REPORT.md), protocol 8bcd3c6. All 140 eligible open networks of EXP-073 and EXP-074 read as closed surfaces with extra handles or crosscaps. Lightly damaged sheets read the same way, so the criterion is weak. At equal h grown networks have 2.2 large faces, sheets with random nearby swaps 5.4. The review withdrew "a flaw is never local" and any claim about healing. h depends on the fixed reading rule. No stage credit.
+
 ## Next bounded cycle
+
+Test the color-count explanation of the residual contrast at 48 sites against an unrestricted shuffle with fresh starts. See [next session](../../../NEXT_SESSION.md).
 
 A cheaper reversal on side eight needs at least two inserted core links. Avoid a blind expansion to two insertions until a more selective bound or construction is available. EXP-074, EXP-075 and the acceleration work belong to the separate cooling track.
 

@@ -1,0 +1,641 @@
+{
+ "pairs": 61,
+ "of": 61,
+ "faces": {
+  "grown": 2.2131147540983607,
+  "swapped": 5.39344262295082,
+  "lower": 58,
+  "higher": 0,
+  "p": 2.916651564580445e-11
+ },
+ "bent": {
+  "grown": 25.75409836065574,
+  "swapped": 38.52459016393443,
+  "lower": 58,
+  "higher": 1,
+  "p": 2.746337499090325e-11
+ },
+ "distance": {
+  "grown": 4.8,
+  "swapped": 4.9582314952806765,
+  "lower": 39,
+  "higher": 22,
+  "p": 0.0001427858966482715
+ },
+ "held": {
+  "144 dots": 0.05205982994828155,
+  "100 dots": 0.21371738858481124
+ },
+ "rows": [
+  {
+   "key": "A_large_short_0",
+   "h": 9,
+   "faces": 2,
+   "bent": 40,
+   "swapped_faces": 7,
+   "swapped_bent": 54,
+   "distance": 4.604444444444444,
+   "swapped_distance": 5.38060606060606
+  },
+  {
+   "key": "A_large_short_1",
+   "h": 7,
+   "faces": 1,
+   "bent": 28,
+   "swapped_faces": 5,
+   "swapped_bent": 34,
+   "distance": 5.01010101010101,
+   "swapped_distance": 4.8686868686868685
+  },
+  {
+   "key": "A_large_short_2",
+   "h": 7,
+   "faces": 3,
+   "bent": 36,
+   "swapped_faces": 6,
+   "swapped_bent": 41,
+   "distance": 4.596363636363637,
+   "swapped_distance": 4.847272727272728
+  },
+  {
+   "key": "A_large_short_3",
+   "h": 8,
+   "faces": 1,
+   "bent": 32,
+   "swapped_faces": 6,
+   "swapped_bent": 44,
+   "distance": 4.698585858585859,
+   "swapped_distance": 4.647676767676768
+  },
+  {
+   "key": "A_large_short_5",
+   "h": 5,
+   "faces": 3,
+   "bent": 14,
+   "swapped_faces": 4,
+   "swapped_bent": 28,
+   "distance": 4.913131313131313,
+   "swapped_distance": 5.120404040404041
+  },
+  {
+   "key": "A_large_short_8",
+   "h": 12,
+   "faces": 2,
+   "bent": 40,
+   "swapped_faces": 8,
+   "swapped_bent": 62,
+   "distance": 4.5224242424242425,
+   "swapped_distance": 4.551111111111111
+  },
+  {
+   "key": "A_large_short_9",
+   "h": 8,
+   "faces": 1,
+   "bent": 34,
+   "swapped_faces": 7,
+   "swapped_bent": 48,
+   "distance": 4.788686868686868,
+   "swapped_distance": 5.172121212121212
+  },
+  {
+   "key": "A_large_short_11",
+   "h": 8,
+   "faces": 3,
+   "bent": 34,
+   "swapped_faces": 5,
+   "swapped_bent": 44,
+   "distance": 4.873535353535353,
+   "swapped_distance": 4.920808080808081
+  },
+  {
+   "key": "A_large_short_14",
+   "h": 4,
+   "faces": 3,
+   "bent": 28,
+   "swapped_faces": 4,
+   "swapped_bent": 26,
+   "distance": 4.78060606060606,
+   "swapped_distance": 4.886464646464646
+  },
+  {
+   "key": "A_large_short_16",
+   "h": 10,
+   "faces": 1,
+   "bent": 36,
+   "swapped_faces": 10,
+   "swapped_bent": 66,
+   "distance": 4.669090909090909,
+   "swapped_distance": 5.126464646464647
+  },
+  {
+   "key": "A_large_short_17",
+   "h": 14,
+   "faces": 2,
+   "bent": 37,
+   "swapped_faces": 11,
+   "swapped_bent": 78,
+   "distance": 4.678787878787879,
+   "swapped_distance": 4.625050505050505
+  },
+  {
+   "key": "A_large_short_18",
+   "h": 8,
+   "faces": 5,
+   "bent": 35,
+   "swapped_faces": 7,
+   "swapped_bent": 50,
+   "distance": 4.650909090909091,
+   "swapped_distance": 4.842020202020202
+  },
+  {
+   "key": "A_large_short_19",
+   "h": 10,
+   "faces": 3,
+   "bent": 33,
+   "swapped_faces": 6,
+   "swapped_bent": 56,
+   "distance": 4.652929292929293,
+   "swapped_distance": 4.871111111111111
+  },
+  {
+   "key": "A_large_short_20",
+   "h": 12,
+   "faces": 3,
+   "bent": 50,
+   "swapped_faces": 7,
+   "swapped_bent": 58,
+   "distance": 4.5094949494949494,
+   "swapped_distance": 5.262222222222222
+  },
+  {
+   "key": "A_large_short_21",
+   "h": 8,
+   "faces": 3,
+   "bent": 38,
+   "swapped_faces": 8,
+   "swapped_bent": 49,
+   "distance": 4.708282828282829,
+   "swapped_distance": 5.1854545454545455
+  },
+  {
+   "key": "A_large_short_22",
+   "h": 8,
+   "faces": 2,
+   "bent": 32,
+   "swapped_faces": 7,
+   "swapped_bent": 49,
+   "distance": 4.566868686868687,
+   "swapped_distance": 5.064646464646464
+  },
+  {
+   "key": "A_large_short_23",
+   "h": 8,
+   "faces": 2,
+   "bent": 29,
+   "swapped_faces": 5,
+   "swapped_bent": 44,
+   "distance": 4.692121212121212,
+   "swapped_distance": 5.322020202020202
+  },
+  {
+   "key": "A_large_short_26",
+   "h": 11,
+   "faces": 6,
+   "bent": 43,
+   "swapped_faces": 7,
+   "swapped_bent": 58,
+   "distance": 4.711111111111111,
+   "swapped_distance": 4.532929292929293
+  },
+  {
+   "key": "A_large_short_27",
+   "h": 10,
+   "faces": 2,
+   "bent": 37,
+   "swapped_faces": 6,
+   "swapped_bent": 49,
+   "distance": 4.6589898989898995,
+   "swapped_distance": 4.613737373737374
+  },
+  {
+   "key": "A_large_short_28",
+   "h": 5,
+   "faces": 3,
+   "bent": 26,
+   "swapped_faces": 5,
+   "swapped_bent": 32,
+   "distance": 5.37050505050505,
+   "swapped_distance": 4.897373737373737
+  },
+  {
+   "key": "A_large_short_29",
+   "h": 9,
+   "faces": 5,
+   "bent": 43,
+   "swapped_faces": 6,
+   "swapped_bent": 50,
+   "distance": 4.495353535353535,
+   "swapped_distance": 4.832323232323232
+  },
+  {
+   "key": "A_large_short_30",
+   "h": 9,
+   "faces": 2,
+   "bent": 33,
+   "swapped_faces": 7,
+   "swapped_bent": 55,
+   "distance": 4.801212121212121,
+   "swapped_distance": 5.159191919191919
+  },
+  {
+   "key": "A_large_short_31",
+   "h": 9,
+   "faces": 2,
+   "bent": 30,
+   "swapped_faces": 7,
+   "swapped_bent": 49,
+   "distance": 4.688888888888889,
+   "swapped_distance": 4.782222222222222
+  },
+  {
+   "key": "A_large_short_32",
+   "h": 10,
+   "faces": 3,
+   "bent": 41,
+   "swapped_faces": 10,
+   "swapped_bent": 66,
+   "distance": 4.571313131313131,
+   "swapped_distance": 4.51959595959596
+  },
+  {
+   "key": "A_large_short_33",
+   "h": 3,
+   "faces": 1,
+   "bent": 14,
+   "swapped_faces": 3,
+   "swapped_bent": 20,
+   "distance": 4.848080808080808,
+   "swapped_distance": 4.984646464646465
+  },
+  {
+   "key": "A_large_long_0",
+   "h": 7,
+   "faces": 1,
+   "bent": 26,
+   "swapped_faces": 6,
+   "swapped_bent": 43,
+   "distance": 4.8428282828282825,
+   "swapped_distance": 5.1171717171717175
+  },
+  {
+   "key": "A_large_long_1",
+   "h": 6,
+   "faces": 1,
+   "bent": 24,
+   "swapped_faces": 6,
+   "swapped_bent": 39,
+   "distance": 4.8698989898989895,
+   "swapped_distance": 4.864646464646465
+  },
+  {
+   "key": "A_large_long_2",
+   "h": 4,
+   "faces": 2,
+   "bent": 20,
+   "swapped_faces": 3,
+   "swapped_bent": 22,
+   "distance": 4.708686868686869,
+   "swapped_distance": 4.913939393939394
+  },
+  {
+   "key": "A_large_long_3",
+   "h": 5,
+   "faces": 1,
+   "bent": 22,
+   "swapped_faces": 5,
+   "swapped_bent": 35,
+   "distance": 4.810909090909091,
+   "swapped_distance": 4.711111111111111
+  },
+  {
+   "key": "A_large_long_4",
+   "h": 4,
+   "faces": 1,
+   "bent": 18,
+   "swapped_faces": 4,
+   "swapped_bent": 29,
+   "distance": 4.842424242424242,
+   "swapped_distance": 4.719191919191919
+  },
+  {
+   "key": "A_large_long_5",
+   "h": 5,
+   "faces": 3,
+   "bent": 28,
+   "swapped_faces": 5,
+   "swapped_bent": 35,
+   "distance": 4.642828282828282,
+   "swapped_distance": 5.067474747474748
+  },
+  {
+   "key": "A_large_long_6",
+   "h": 4,
+   "faces": 1,
+   "bent": 15,
+   "swapped_faces": 4,
+   "swapped_bent": 27,
+   "distance": 4.88,
+   "swapped_distance": 4.964848484848485
+  },
+  {
+   "key": "A_large_long_7",
+   "h": 6,
+   "faces": 3,
+   "bent": 18,
+   "swapped_faces": 5,
+   "swapped_bent": 39,
+   "distance": 4.724848484848485,
+   "swapped_distance": 4.6860606060606065
+  },
+  {
+   "key": "A_large_long_8",
+   "h": 7,
+   "faces": 2,
+   "bent": 30,
+   "swapped_faces": 4,
+   "swapped_bent": 37,
+   "distance": 4.616161616161616,
+   "swapped_distance": 4.869090909090909
+  },
+  {
+   "key": "A_large_long_9",
+   "h": 4,
+   "faces": 1,
+   "bent": 18,
+   "swapped_faces": 4,
+   "swapped_bent": 20,
+   "distance": 5.0901010101010105,
+   "swapped_distance": 5.028686868686869
+  },
+  {
+   "key": "A_large_long_10",
+   "h": 4,
+   "faces": 2,
+   "bent": 13,
+   "swapped_faces": 4,
+   "swapped_bent": 25,
+   "distance": 4.7296969696969695,
+   "swapped_distance": 5.316767676767677
+  },
+  {
+   "key": "A_large_long_11",
+   "h": 6,
+   "faces": 3,
+   "bent": 14,
+   "swapped_faces": 6,
+   "swapped_bent": 39,
+   "distance": 4.922020202020202,
+   "swapped_distance": 5.089292929292929
+  },
+  {
+   "key": "A_large_long_12",
+   "h": 3,
+   "faces": 2,
+   "bent": 18,
+   "swapped_faces": 3,
+   "swapped_bent": 21,
+   "distance": 4.679595959595959,
+   "swapped_distance": 4.9511111111111115
+  },
+  {
+   "key": "A_large_long_13",
+   "h": 2,
+   "faces": 2,
+   "bent": 12,
+   "swapped_faces": 2,
+   "swapped_bent": 12,
+   "distance": 5.229090909090909,
+   "swapped_distance": 5.228686868686869
+  },
+  {
+   "key": "A_large_long_14",
+   "h": 6,
+   "faces": 3,
+   "bent": 30,
+   "swapped_faces": 5,
+   "swapped_bent": 36,
+   "distance": 4.712323232323232,
+   "swapped_distance": 4.922020202020202
+  },
+  {
+   "key": "A_large_long_15",
+   "h": 3,
+   "faces": 2,
+   "bent": 14,
+   "swapped_faces": 3,
+   "swapped_bent": 22,
+   "distance": 4.898585858585858,
+   "swapped_distance": 5.298181818181818
+  },
+  {
+   "key": "A_large_long_16",
+   "h": 2,
+   "faces": 1,
+   "bent": 12,
+   "swapped_faces": 2,
+   "swapped_bent": 17,
+   "distance": 5.001616161616162,
+   "swapped_distance": 5.508686868686869
+  },
+  {
+   "key": "A_large_long_17",
+   "h": 6,
+   "faces": 3,
+   "bent": 21,
+   "swapped_faces": 6,
+   "swapped_bent": 38,
+   "distance": 5.258181818181818,
+   "swapped_distance": 5.474343434343434
+  },
+  {
+   "key": "A_large_long_18",
+   "h": 2,
+   "faces": 2,
+   "bent": 12,
+   "swapped_faces": 2,
+   "swapped_bent": 13,
+   "distance": 4.911515151515151,
+   "swapped_distance": 5.254141414141414
+  },
+  {
+   "key": "A_large_long_19",
+   "h": 6,
+   "faces": 2,
+   "bent": 23,
+   "swapped_faces": 6,
+   "swapped_bent": 36,
+   "distance": 4.774545454545454,
+   "swapped_distance": 4.648080808080809
+  },
+  {
+   "key": "A_large_long_20",
+   "h": 6,
+   "faces": 2,
+   "bent": 26,
+   "swapped_faces": 6,
+   "swapped_bent": 37,
+   "distance": 4.7284848484848485,
+   "swapped_distance": 4.633535353535354
+  },
+  {
+   "key": "A_large_long_21",
+   "h": 6,
+   "faces": 1,
+   "bent": 26,
+   "swapped_faces": 6,
+   "swapped_bent": 39,
+   "distance": 4.817777777777778,
+   "swapped_distance": 5.179797979797979
+  },
+  {
+   "key": "A_large_long_22",
+   "h": 8,
+   "faces": 1,
+   "bent": 28,
+   "swapped_faces": 7,
+   "swapped_bent": 53,
+   "distance": 4.795959595959596,
+   "swapped_distance": 4.505050505050505
+  },
+  {
+   "key": "A_large_long_23",
+   "h": 5,
+   "faces": 2,
+   "bent": 13,
+   "swapped_faces": 5,
+   "swapped_bent": 30,
+   "distance": 5.1208080808080805,
+   "swapped_distance": 4.862222222222222
+  },
+  {
+   "key": "A_large_long_24",
+   "h": 6,
+   "faces": 1,
+   "bent": 24,
+   "swapped_faces": 6,
+   "swapped_bent": 42,
+   "distance": 4.6884848484848485,
+   "swapped_distance": 5.021414141414142
+  },
+  {
+   "key": "A_large_long_25",
+   "h": 7,
+   "faces": 1,
+   "bent": 26,
+   "swapped_faces": 5,
+   "swapped_bent": 42,
+   "distance": 4.900606060606061,
+   "swapped_distance": 4.6165656565656565
+  },
+  {
+   "key": "A_large_long_26",
+   "h": 5,
+   "faces": 2,
+   "bent": 22,
+   "swapped_faces": 5,
+   "swapped_bent": 31,
+   "distance": 4.84,
+   "swapped_distance": 4.637171717171717
+  },
+  {
+   "key": "A_large_long_27",
+   "h": 5,
+   "faces": 3,
+   "bent": 17,
+   "swapped_faces": 5,
+   "swapped_bent": 38,
+   "distance": 4.90949494949495,
+   "swapped_distance": 4.86949494949495
+  },
+  {
+   "key": "A_large_long_28",
+   "h": 6,
+   "faces": 2,
+   "bent": 28,
+   "swapped_faces": 4,
+   "swapped_bent": 33,
+   "distance": 4.756363636363636,
+   "swapped_distance": 5.2432323232323235
+  },
+  {
+   "key": "A_large_long_29",
+   "h": 2,
+   "faces": 2,
+   "bent": 16,
+   "swapped_faces": 2,
+   "swapped_bent": 16,
+   "distance": 4.66989898989899,
+   "swapped_distance": 5.073131313131313
+  },
+  {
+   "key": "A_large_long_30",
+   "h": 4,
+   "faces": 2,
+   "bent": 17,
+   "swapped_faces": 4,
+   "swapped_bent": 25,
+   "distance": 4.8533333333333335,
+   "swapped_distance": 4.755959595959595
+  },
+  {
+   "key": "A_large_long_31",
+   "h": 5,
+   "faces": 3,
+   "bent": 23,
+   "swapped_faces": 4,
+   "swapped_bent": 28,
+   "distance": 4.626262626262626,
+   "swapped_distance": 4.894949494949495
+  },
+  {
+   "key": "A_large_long_32",
+   "h": 6,
+   "faces": 4,
+   "bent": 18,
+   "swapped_faces": 6,
+   "swapped_bent": 39,
+   "distance": 5.066666666666667,
+   "swapped_distance": 5.315959595959596
+  },
+  {
+   "key": "A_large_long_33",
+   "h": 5,
+   "faces": 2,
+   "bent": 22,
+   "swapped_faces": 5,
+   "swapped_bent": 33,
+   "distance": 4.837979797979798,
+   "swapped_distance": 5.345050505050505
+  },
+  {
+   "key": "A_large_long_34",
+   "h": 4,
+   "faces": 1,
+   "bent": 16,
+   "swapped_faces": 3,
+   "swapped_bent": 24,
+   "distance": 5.0476767676767675,
+   "swapped_distance": 4.915151515151515
+  },
+  {
+   "key": "A_large_long_35",
+   "h": 7,
+   "faces": 4,
+   "bent": 18,
+   "swapped_faces": 7,
+   "swapped_bent": 45,
+   "distance": 4.932525252525252,
+   "swapped_distance": 4.933737373737373
+  }
+ ]
+}

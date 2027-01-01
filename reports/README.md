@@ -26,6 +26,7 @@ Read the summary for the finding and the technical report for the controls. Earl
 - Session 22 | [summary](daily/2026-12-24_session22_summary.md) | [technical](daily/2026-12-24_session22_technical.md) | [review](negative_results/adversarial_review_session22.md)
 - Session 23 | [summary](daily/2026-12-24_session23_summary.md) | [technical](daily/2026-12-24_session23_technical.md) | [review](negative_results/adversarial_review_session23.md)
 - EXP-076 | [summary](daily/2026-12-31_exp076_summary.md) | [technical](daily/2026-12-31_exp076_technical.md) | [review](negative_results/adversarial_review_exp076.md)
+- EXP-078 | [summary](daily/2027-01-01_exp078_summary.md) | [technical](daily/2027-01-01_exp078_technical.md) | [review](negative_results/adversarial_review_exp078.md)
 
 ## Locality and persistent links
 
@@ -69,6 +70,7 @@ Read the summary for the finding and the technical report for the controls. Earl
 - Session 92 | [summary](daily/2026-12-31_session92_summary.md) | [technical](daily/2026-12-31_session92_technical.md) | [review](negative_results/adversarial_review_session92.md)
 - Session 94 | [summary](daily/2026-12-31_session94_summary.md) | [technical](daily/2026-12-31_session94_technical.md) | [review](negative_results/adversarial_review_session94.md)
 - Session 96 | [summary](daily/2026-12-31_session96_summary.md) | [technical](daily/2026-12-31_session96_technical.md) | [review](negative_results/adversarial_review_session96.md)
+- Session 99 | [summary](daily/2027-01-01_session99_summary.md) | [technical](daily/2027-01-01_session99_technical.md) | [review](negative_results/adversarial_review_session99.md)
 
 ## Crystallization and scaling
 
@@ -132,3 +134,4 @@ Read the summary for the finding and the technical report for the controls. Earl
 - EXP-020b | [summary](daily/2026-12-27_exp020b_summary.md) | [technical](daily/2026-12-27_exp020b_technical.md) | [review](negative_results/adversarial_review_exp020b.md)
 - EXP-020c | [summary](daily/2026-12-27_exp020c_summary.md) | [technical](daily/2026-12-27_exp020c_technical.md) | [review](negative_results/adversarial_review_exp020c.md)
 - EXP-071 | [summary](daily/2026-12-30_exp071_summary.md) | [technical](daily/2026-12-30_exp071_technical.md) | [review](negative_results/adversarial_review_exp071.md)
+- EXP-071b | [summary](daily/2027-01-01_exp071b_summary.md) | [technical](daily/2027-01-01_exp071b_technical.md) | [review](negative_results/adversarial_review_exp071b.md)

@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 97,
-    "experiments": 120,
-    "tests_passed": 508,
+    "sessions": 101,
+    "experiments": 123,
+    "tests_passed": 540,
     "verified_papers": 46,
-    "refuted_hypotheses": 111,
-    "proved_theorems": 26,
-    "role6_audits": 106,
-    "kg_nodes": 512
+    "refuted_hypotheses": 112,
+    "proved_theorems": 28,
+    "role6_audits": 111,
+    "kg_nodes": 520
   },
   "checks": [
     {
@@ -71,6 +71,8 @@
         { "label": "EXP-070d review", "path": "reports/negative_results/adversarial_review_exp070d.md" },
         { "label": "EXP-070e summary", "path": "reports/daily/2026-12-30_exp070e_summary.md" },
         { "label": "EXP-070e review", "path": "reports/negative_results/adversarial_review_exp070e.md" },
+        { "label": "Flaws in open networks", "path": "research/astra/valence/handles/REPORT.md" },
+        { "label": "Flaws review", "path": "reports/negative_results/adversarial_review_session99.md" },
         { "label": "One new core link", "path": "research/astra/valence/oneadd/REPORT.md" },
         { "label": "Insertion review", "path": "reports/negative_results/adversarial_review_session96.md" },
         { "label": "Any cut", "path": "research/astra/valence/anycut/PROOF.md" },
@@ -104,7 +106,7 @@
         { "label": "Replica exchange", "path": "reports/daily/2026-12-29_exp070_summary.md" },
         { "label": "Independent review", "path": "reports/negative_results/adversarial_review_exp070.md" },
         { "label": "EXP-068 & Theorem 25", "path": "reports/daily/2026-12-29_exp068_technical.md" },
-        { "label": "Lean 4 Proofs (80)", "path": "mathematics/lean/README.md" },
+        { "label": "Lean 4 Proofs (102)", "path": "mathematics/lean/README.md" },
         { "label": "EXP-064 & Theorem 24", "path": "reports/daily/2026-12-28_exp064_technical.md" },
         { "label": "Flat surface census", "path": "research/astra/A01/REPORT.md" }
       ],
@@ -138,6 +140,7 @@
       "note": "The gas rewound exactly on 40 eligible graphs. After one error the mean return was 50 to 53 percent. The inverse law also mixed from the special start.",
       "plain_caveat": "The links stayed fixed during motion. Only 6 of 48 attempts at 64 sites qualified. Individual returns fell as low as 31 percent.",
       "key_links": [
+        { "label": "Two rewind errors", "path": "reports/daily/2027-01-01_exp071b_summary.md" },
         { "label": "Time on grown surfaces", "path": "reports/daily/2026-12-30_exp071_summary.md" },
         { "label": "Replay and limits", "path": "reports/negative_results/adversarial_review_exp071.md" },
         { "label": "EXP-020c report", "path": "reports/daily/2026-12-27_exp020c_technical.md" },
@@ -205,7 +208,7 @@
         { "label": "EXP-062b report", "path": "reports/daily/2026-12-29_exp062b_technical.md" },
         { "label": "Role 6 audit (EXP-062b)", "path": "reports/negative_results/adversarial_review_exp062b.md" },
         { "label": "EXP-062 & Theorem 23", "path": "reports/daily/2026-12-28_exp062_technical.md" },
-        { "label": "Lean 4 Proofs (80)", "path": "mathematics/lean/README.md" }
+        { "label": "Lean 4 Proofs (102)", "path": "mathematics/lean/README.md" }
       ],
       "status": "The equal-weight result earns one check. The stronger two-control prediction failed."
     }

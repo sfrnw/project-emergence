@@ -1,6 +1,10 @@
-# Next steps after counting the shapes of sheets
+# Next steps after the paired rewind study
 
-31 December 2026 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · OBJECTS 3/4 · SCALE 2/4 · REALITY 1/4 · Total 18/28
+1 January 2027 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · OBJECTS 3/4 · SCALE 2/4 · REALITY 1/4 · Total 18/28
+
+## Two walkers that change each other
+
+[EXP-078](reports/daily/2027-01-01_exp078_technical.md) has walkers that move by changing links and leave links that turn others. For a second REALITY check keep both walkers present and register a change of the first by the second through links alone. Run the rival with the same bits stored in cells of a fixed grid. Prefer a rule that keeps the number of links at every dot, so that the sheet stays a sheet.
 
 ## A traveler that meets a defect
 
@@ -20,7 +24,7 @@
 
 ## Time and the geometry control
 
-[EXP-071](reports/daily/2026-12-30_exp071_technical.md) passed on 40 qualifying graphs. The two opposite-color flips act independently on disjoint classes and their contrast effects add. Do not count these as separate evidence of chaos. Next distinguish a parity effect from a geometry effect. Compare same-color and opposite-color interventions on matched grown surfaces with an independent perturbation control. Precompute power at the surface level and freeze before any fresh starts. An eventual non-flat control will need a reversible port pairing that does not import a lattice. No claim that time is intrinsic to the law.
+[EXP-071](reports/daily/2026-12-30_exp071_technical.md) passed on 40 qualifying graphs. The two opposite-color flips act independently on disjoint classes and their contrast effects add. Do not count these as separate evidence of chaos. [EXP-071b](reports/daily/2027-01-01_exp071b_technical.md) found the paired return gap robust to changing local directions on 39 of 40 sheets. Test whether the residual at 48 dots is explained by conserved counts per color. Compare the predicted residual from uniform redistribution within each color against an unrestricted shuffle and fresh rewinds. Compute power before freezing. An eventual non-flat control will need a reversible port pairing that does not import a lattice. No claim that time is intrinsic to the law.
 
 ## 1. Gravity
 

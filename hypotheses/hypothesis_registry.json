@@ -3298,6 +3298,61 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H112d",
+      "title": "The paired rewind error contrast survived random local pairing under the joint thresholds on 39 of 40 selected draws.",
+      "experiment": "EXP-071b",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06"
+      ]
+    },
+    {
+      "id": "H119a",
+      "title": "On 39 closed self-grown sheets every three-dot walker completes three steps when links respond. With frozen links it lights no fourth dot.",
+      "experiment": "EXP-078",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H119b",
+      "title": "At least 99 percent of walkers whose course is crossed by a written link go back at a predicted tick, and as many free ones stay on course.",
+      "experiment": "EXP-078",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H119c",
+      "title": "At least 20 percent of walkers on open networks and at most 2 percent on shuffled twins complete three steps.",
+      "experiment": "EXP-078",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H120",
+      "title": "Escape rate divided by symmetry count predicts the first closed shape at 64 and 100 vertices.",
+      "experiment": "EXP-079",
+      "status": "refuted",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
     }
   ]
 }

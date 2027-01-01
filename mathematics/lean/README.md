@@ -4,7 +4,7 @@ Pure **Lean 4.37.1** (zero external dependencies, zero `sorry`, zero `native_dec
 
 The [exchange statement checks](CheckExchange.lean) require all seven replica-exchange proofs to have the types recorded at `de42805`. Run `lake env lean CheckExchange.lean` after building the library. These checks use the imported definitions.
 
-## Verified Modules (`80` Core Theorems Across `15` Modules)
+## Verified Modules (`102` Statements Across `19` Modules)
 
 | Module | Linked Prose Proof | Machine-Verified Claims (`[FORMALLY VERIFIED]`) |
 |---|---|---|
@@ -23,6 +23,17 @@ The [exchange statement checks](CheckExchange.lean) require all seven replica-ex
 | [`BipartiteMagnetizationBound.lean`](EmergenceProofs/BipartiteMagnetizationBound.lean) | [Theorem #24](../proofs/barrier_free_wedge_local_dynamics_theorem.md) | Exact bipartite magnetization-defect lower bound $\sum_v |d_v - k| \ge k|M|$ for all finite bipartite graphs and all $k \ge 1$; sharp unit-defect non-degree-4 count bound $\mathrm{frac}_{d=4}(G) \le 1 - 4|M|/N$. |
 | [`MagnetizationEnergyGap.lean`](EmergenceProofs/MagnetizationEnergyGap.lean) | [Theorem #25](../proofs/universal_magnetization_gap_pt_theorem.md) | Vertexwise discrete-convex wedge excess bound $2(f(d)-f(4)) \ge \Delta|d-4|$; universal **non-bipartite** magnetization energy gap $2(H_{\mathrm{wedge+spin}} - N f(4)) \ge 4\Delta|M| + (4|J|-2\Delta)E_{\mathrm{frust}} \ge 4\Delta|M|$ across ALL finite graphs (frustrated edges cannot evade the gap); exact Parallel Tempering and Frustration-H-REMD swap log-weight identities. |
 | [`ContinuousPlaquetteLocality.lean`](EmergenceProofs/ContinuousPlaquetteLocality.lean) | [Theorem #26](../proofs/continuous_plaquette_locality_theorem.md) | Universal bounded-plaquette curvature bound $\Phi''(z) \le 2$ (integer numerator sum-of-squares); exact two-sided Ollivier–Ricci sandwich $\frac{16}{5}\kappa^2 \le \Phi(c_4) \le 8\kappa^2$; extensive $\frac{8\beta}{5}|N_\square - N|$ plaquette energy gap, exact zero-gap iff $c_4 \equiv 2$ characterization, exact $+\beta N$ 4D hypercube $Q_4$ gap, and step-by-step strictly-local edge-retention bound $|E(A_1) \cap E(A)| \ge |E(A_1)| - K_{\mathrm{del}} - 2 K_{\mathrm{sw}}$. |
+
+## Reversible counting rules and tied shapes
+
+These four modules hold 22 of the 102 statements. An [independent review](../../reports/negative_results/adversarial_review_lean_travelers.md) certified the theorems on travelers and dominoes as new results of the project and the other two modules as correct and classical. [CheckTravelers.lean](CheckTravelers.lean) compares their main statements with expected types and prints their axioms. [Tests](../../tests/test_lean_travelers.py) repeat the statements by brute force.
+
+| Module | Linked prose proof | Statements |
+|---|---|---|
+| [SecondOrderTravelers.lean](EmergenceProofs/SecondOrderTravelers.lean) | [No travelers under neighbor counts](../proofs/no_travelers_under_neighbor_counts.md) | No nonempty finite pattern of a second-order rule that counts linked neighbors, with `F(0,0) = 0`, returns with a nonzero shift on the grid in two or more dimensions. On the square grid every finite pattern repeats in place if `F(0,1) = 0`, and no nonempty one does if `F(0,1) = 1`. A traveler exists on the line. |
+| [DominoRuns.lean](EmergenceProofs/DominoRuns.lean) | [Dominoes on square surfaces](../proofs/domino_runs_on_square_surfaces.md) | A pair of live dots runs forever on the grid, along every path that looks like the grid, and on every bipartite graph that passes the ring test. |
+| [HistoryReversal.lean](EmergenceProofs/HistoryReversal.lean) | [When history runs backward](../proofs/when_history_runs_backward.md) | A history is its own mirror image exactly if some state does not react or two consecutive states coincide. |
+| [ShapeCounting.lean](EmergenceProofs/ShapeCounting.lean) | [Tied shapes weigh inverse symmetry](../proofs/tied_shapes_weigh_inverse_symmetry.md) | Equilibrium of a connected reversible chain on labelled graphs with rational weights, conditioned on ties, gives each isomorphism class the probability `n! / (|A| |Aut|)`. |
 
 ## How to Verify Locally
 

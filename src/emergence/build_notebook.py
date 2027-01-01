@@ -18,7 +18,7 @@ SOURCES = ROOT / "reports/notebook"
 OUT = ROOT / "docs/notebook"
 GH = "https://github.com/sfrnw/project-emergence/blob/main/"
 EXPERIMENTS = """020+020b+020c 022b 024 026 028 030 032 034 036 038
-040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94 076 session96 077""".split()
+040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94 076 session96 077 071b session99 078 079""".split()
 
 
 def sources(n):
@@ -105,6 +105,23 @@ def sources(n):
         add("Pre-run clarification", "experiments/EXP-071/ADDENDUM.md")
         add("Independent replay", "reports/verification/check_071.py")
         add("All draws and exclusions", "results/EXP-071/summary.json")
+    if n == 99:
+        base = "research/astra/valence/handles/"
+        for label, file in (("Frozen test", "SPECIFICATION.md"), ("Full report", "REPORT.md"), ("Proof", "PROOF.md"), ("Reading a surface", "read.py"),
+                            ("Separate check", "check.py"), ("Every network", "measured.json")):
+            add(label, base + file)
+    if n == 98:
+        add("Independent replay", "reports/verification/check_071b.py")
+        add("All forty comparisons", "results/EXP-071b/summary.json")
+        add("Rewind code", "experiments/EXP-071b/run.py")
+    if n == 101:
+        add("Separate check", "reports/verification/check_079.py")
+        add("Every shape", "reports/verification/shape_table_079.md")
+        add("Every run", "results/EXP-079/summary.json")
+    if n == 100:
+        add("Separate check", "reports/verification/check_078.py")
+        add("The rule", "experiments/EXP-078/SPECIFICATION.md")
+        add("Every walker", "results/EXP-078/summary.json")
     if n == 97:
         add("Later escape test", "reports/daily/2027-01-01_exp079_summary.md")
         add("Escape rates and limits", "reports/daily/2027-01-01_exp079_technical.md")
