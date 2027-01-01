@@ -14,3 +14,7 @@ import EmergenceProofs.ClosedSurfaceGaussBonnet
 import EmergenceProofs.GHremdCancellation
 import EmergenceProofs.Q4PinchOffDefs
 import EmergenceProofs.Q4PinchOffNoGo
+import EmergenceProofs.SecondOrderTravelers
+import EmergenceProofs.DominoRuns
+import EmergenceProofs.HistoryReversal
+import EmergenceProofs.ShapeCounting
