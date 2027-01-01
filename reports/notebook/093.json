@@ -2,10 +2,10 @@
   {
     "n": 93,
     "title": "Hold still and wait",
-    "lead": "Under waves of heat and cold none of our networks of 100 dots ended as a perfect sheet. Held at one temperature, 23 of 36 closed. That took them between 15 and 98 million steps.",
+    "lead": "No 100-dot network finished the earlier heating waves as a perfect sheet. At one steady temperature, 23 of 36 closed in 15.35 to 98.40 million steps.",
     "body": [
       "Each network started as a random tangle. After a short hot start we kept the temperature fixed and tested the links now and then. A perfect sheet has four squares around every dot, and most of the networks got there within 120 million steps. We also tried painting half the dots plus and half minus for good. Even then 15 of 36 closed.",
-      "At 144 dots only one of 24 made it, just before time ran out. For most of its 197 million steps between 7 and 25 percent of its links were bent. Then the whole sheet fitted together. Finished sheets are sturdy. We held all 39 for another 5 million steps and 38 stayed almost entirely flat."
+      "At 144 dots only one of 24 closed, just before time ran out at 200 million steps. We followed all 39 closed sheets across the three groups for another 5 million steps each. In 38, the average share of bent links stayed at or below 2 percent. A sheet can change shape during that time."
     ],
     "limit": "These runs could last more than twice as long as the earlier ones, so time explains part of the gain. In a later check at equal steps holding still led by 9 to 1. The waves had made one sheet too, and the next wave of heat destroyed it. One sheet of 144 dots says little about larger sizes. The rule still prefers four links per dot, and no move may tear the network apart."
   }

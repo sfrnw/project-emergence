@@ -2,10 +2,10 @@
   {
     "n": 99,
     "title": "Flaws stick together",
-    "lead": "Networks that never became perfect sheets look like a mess of bent links. Read carefully, they are closed surfaces too. Their flaws gather in two or three large faces.",
+    "lead": "The bent links in a half-built sheet can look like a mess. On the networks we could read, they outlined one to six large faces.",
     "body": [
-      "A perfect sheet is made of squares. When we looked at 140 unfinished networks, most of their dots still sat between four squares. We kept the squares and joined the gaps into larger faces. Every network turned into a closed surface, but of a stranger kind than a ring. It had extra handles, like a cup, or patches sewn in with a twist. There is a reason. On a ring all faces must be squares. One bigger face, even a small one, already changes the kind of surface.",
-      "Then we damaged perfect sheets by hand. We swapped nearby links at random until the count of extra handles was the same as in a grown network. The damage was spread over five larger faces on average. In the grown networks it sat in two. Our energy rule explains this, because every link along the rim of a larger face costs the same. One big rim is cheaper than many small ones."
+      "A perfect sheet is made of squares. Of 171 unfinished networks, 140 met our conditions for reading the squares. Most of their dots still sat between four squares. We kept the squares and joined the gaps into larger faces. Each of those 140 networks turned into a closed surface, but of a stranger kind than a ring. It had extra handles, like a cup, or patches sewn in with a twist. There is a reason. On a ring all faces must be squares. One bigger face, even a small one, already changes the kind of surface.",
+      "Then we damaged perfect sheets by hand. We swapped nearby links at random until the count of extra handles was the same as in a grown network. The damage was spread over five larger faces on average. In the grown networks it sat in two. One possible reason is the cost of the rim. When large faces share no links, no extra squares wind around the sheet and no pair of dots shares more than two neighbors, each rim link costs the same. At the same number of handles, fewer large faces then cost less. Three networks broke the last condition."
     ],
     "limit": "The count follows a fixed way of reading squares, and another way can give one less. We thought at first that extra handles explain why trips through these networks are short. They do not explain more than the plain number of bent links does. All networks come from one rule that favors four links per dot."
   }

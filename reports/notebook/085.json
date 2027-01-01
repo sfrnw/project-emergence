@@ -2,10 +2,10 @@
   {
     "n": 85,
     "title": "A sheet with shortcuts",
-    "lead": "We let 144 dots wire themselves, more than twice as many as before. Order spreads across these networks as it does on a flat sheet. The distances tell another story.",
+    "lead": "We let up to 144 dots wire themselves. Magnetic order grew with network size almost as fast as on a flat sheet. Distances between dots grew more slowly.",
     "body": [
       "Small magnets sat on the dots of 72 new networks. We compared how fast order grows between 64 and 144 dots. The networks came close to a flat grid and stayed above every compact block of a solid crystal that we had named in advance. Then we counted steps between dots. In a sheet the average trip gets longer quickly as the sheet grows. In our networks it grew almost as slowly as in a solid.",
-      "A plain explanation fits both numbers. Take a flat grid and swap a few links at random. Nearly every neighborhood stays flat, yet the long trips find a shortcut. A 12 by 12 grid with four swaps looks almost the same as our networks in every number we measured."
+      "A sheet with shortcuts can give both readings. The reviewer started with square grids wrapped around at the edges and swapped links at a rate of four swaps per 64 dots. From 64 to 144 dots, average distance grew almost exactly as it did on our networks. The three measures of magnetic order came close too."
     ],
     "limit": "Ten networks of 256 dots, cooled in haste, no longer behaved like a sheet. Haste or size could be the reason. Until longer cooling separates the two, the score for a law at large scale stays at 2 of 4."
   }

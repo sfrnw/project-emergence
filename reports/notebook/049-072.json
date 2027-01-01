@@ -5,7 +5,7 @@
     "lead": "Eleven of twelve networks in one trial could be colored like a chessboard. Their local geometry still fell short.",
     "body": [
       "Give each dot a sign and reward links between opposite signs. Can the network settle into a flat sheet? The experiment ran ten copies at different temperatures. A warmer copy can explore new shapes, while a colder one tends to keep changes that lower its energy.",
-      "In the setting that gave more weight to signs, all six small networks and five of six larger ones allowed two colors with no equal neighbors. A separate check found a bottleneck in the temperature exchanges. No tracked copy made a full trip between the extremes and back."
+      "With a stronger reward for opposite signs, all six 36-dot networks and five of six 48-dot networks allowed two colors with no equal neighbors. A separate check found a bottleneck in the temperature exchanges. No tracked copy made a full trip between the extremes and back."
     ],
     "limit": "The networks missed the targets for both curvature and distance. A clean coloring leaves room for many ways to connect the dots."
   },
@@ -17,7 +17,7 @@
       "Two dots can have so many neighbors in common that squares overlap in ways a sheet would never allow. One version of the rule charged extra energy for each pair with more than two common neighbors. It cleared that particular obstruction in all 16 cooling runs.",
       "The surprise came in the comparison without the extra charge. Two networks each had 72 links and 36 square faces, with exactly two faces meeting at each link. One closed like a doughnut. On the other, a traveler could follow a loop and return with left and right reversed."
     ],
-    "limit": "The version with the extra charge produced no perfect sheet at either size. Even without the charge, none of the eight larger runs reached one."
+    "limit": "The examples shown here all have 48 dots. None of the eight larger runs without the extra charge made a sheet. With the charge, neither size produced one."
   },
   {
     "n": 51,
@@ -25,7 +25,7 @@
     "lead": "One 48-dot network went through its last 110,000 steps without changing a single link.",
     "body": [
       "A lighter penalty for shared neighbors left more room to rearrange the links. All 16 networks in this trial settled into two equally sized groups, with every link running between groups. Yet each retained defects. In the comparison without that penalty, two of eight smaller networks again formed perfect sheets.",
-      "A second look at the eight larger networks tested a different cooling schedule. Starting from their saved shapes, the simulation warmed them up and cooled them down twice. Three reached perfectly flat surfaces. Their original energy rule stayed the same throughout the replay."
+      "After seeing the results, the researchers tried warming the eight larger networks from the lighter-penalty group. They started from the saved shapes and warmed and cooled them twice. Three formed perfectly flat surfaces under the same energy rule."
     ],
     "limit": "The reheating idea came after the first results. A fresh test would have to start from random networks and specify the warming cycles in advance."
   },
@@ -35,37 +35,37 @@
     "lead": "Ten of sixteen networks with 36 dots formed flat sheets. Adding twelve dots brought the count down to zero.",
     "body": [
       "Cooling too quickly can leave a network stuck with a few misplaced links. The new schedule gave it three chances to warm up and rearrange them. Two settings changed the cost of crowded neighborhoods. Each produced five perfect surfaces in eight runs with 36 dots.",
-      "The larger networks revealed two different problems. Seven of the sixteen ended with 97 links, one too many for a sheet with four links at every dot. The other nine had the right total, but a check found no single two-link exchange that could lower their energy."
+      "Seven of the sixteen 48-dot networks ended with 97 links, one too many for a sheet with four links at every dot. The other nine had the right total, but a check found no single two-link exchange that could lower their energy."
     ],
     "limit": "The experiment required success at both sizes. All three predictions failed, including the comparison that judged the shape without looking at the signs."
   },
   {
     "n": 53,
     "title": "A six by six grid closes up",
-    "lead": "One network grew into a square grid that wraps around in both directions. The 48-dot networks still had defects.",
+    "lead": "One 36-dot network grew into a square grid that wraps around in both directions. The two 48-dot examples shown here both kept defects.",
     "body": [
       "The simulation gave random networks 80,000 steps with frequent chances to add or remove a link. Three cooling cycles then put more weight on moving existing links. With 36 dots, five of twelve runs formed exact flat surfaces. The comparison with no preference for opposite signs produced none.",
-      "One surface matched a six by six grid exactly. Following six steps straight along a row or column takes a traveler back to the starting dot. At the larger size, ten of twelve runs ended with at least one pair of dots sharing three or more neighbors."
+      "On the six-by-six grid, six steps straight along a row or column bring a traveler back to the start. At 48 dots, ten of twelve runs with a preference for opposite signs ended with at least one pair of dots sharing three or more neighbors."
     ],
-    "limit": "Neither version formed a perfect 48-dot surface. One near miss had 92 flat links out of 96, enough to make an average look promising while hiding the defect."
+    "limit": "Neither rule formed a perfect 48-dot surface. One run ended with 92 flat links out of 96. A high average can hide a defect."
   },
   {
     "n": 54,
     "title": "A torus and a Klein bottle at 48 dots",
-    "lead": "At 48 dots the simulation produced a torus and a Klein bottle. The test required at least three perfect surfaces.",
+    "lead": "Two 48-dot networks formed perfect sheets, one a torus and the other a Klein bottle. Both runs shown here kept defects.",
     "body": [
-      "An added move lets the network use a nearby bridge to choose two links and exchange their ends. The reverse proposal has exactly the same probability. The experiment also changed the costs assigned to curvature and crowding. Each of the 48 runs used the same number of steps.",
-      "With opposite signs favored, seven of twelve small networks and two of twelve large ones formed perfect sheets. The check used only the final shape, so the comparison networks could qualify even without the sign preference. None of those 24 networks passed."
+      "The new move starts at one dot and picks two of its neighbors. Each neighbor trades a link with the other. The reverse move has the same chance of being proposed. The trial also changed the costs of bending links and sharing too many neighbors.",
+      "With opposite signs favored, seven of twelve 36-dot networks and two of twelve 48-dot networks formed perfect sheets. The shape test ignored the signs. None of the 24 networks grown without the sign preference passed."
     ],
-    "limit": "The larger sample alone gave weak evidence for the difference between the two rules. The two successes missed the threshold set before the runs."
+    "limit": "The larger size needed at least three sheets. Two successes against zero gave weak evidence for a difference between the rules at that size."
   },
   {
     "n": 55,
     "title": "Eight cooling cycles pass both size tests",
-    "lead": "Fifteen of 24 networks formed perfect sheets, enough to meet the original targets at both sizes.",
+    "lead": "Fifteen of 24 networks formed perfect sheets, enough to meet both targets. The two 48-dot examples shown here still have defects.",
     "body": [
       "The new trial gave the links eight cycles of warming and cooling. It also adjusted the cost of crowded neighborhoods. The same energy rule applied to all 36-dot and 48-dot networks in the main group. Each run began with random connections and no coordinates.",
-      "Eight of twelve smaller networks and seven of twelve larger ones formed flat surfaces. None of the 24 comparison networks did. A separate calculation asked how many links had to be cut to divide a network into equal halves. Every network in the main group required at least twelve cuts."
+      "Eight of twelve 36-dot networks and seven of twelve 48-dot networks formed flat surfaces. None of the 24 comparison networks did. To divide any network in the main group into equal halves, at least twelve links had to be cut."
     ],
     "limit": "The energy still favors four links per dot, and the sample covers only two sizes. Whether larger sheets form as reliably remains open."
   },
@@ -77,7 +77,7 @@
       "A flat sheet has the lowest energy under a rule that fixes four links at each dot and limits how many neighbors a pair can share. A warmer system can also visit shapes that cost more. How often it visits each kind depends on how many ways that shape can occur.",
       "For networks built in multiples of eight dots, a counting argument starts with separate cubes and pairs their corners to connect them. There are so many allowed pairings that their combined statistical weight eventually beats the flat sheets at any fixed positive temperature. The result holds along this sequence of sizes."
     ],
-    "limit": "Sampling can miss important shapes even in small networks. Two replays at 34 dots never visited a torus accounting for 40% of the flat weight."
+    "limit": "The picture compares visits to two kinds of surface at 36 dots. In two separate replays at 34 dots, the simulation missed a torus that accounts for 40% of the flat weight."
   },
   {
     "n": 57,
@@ -87,7 +87,7 @@
       "The test scrambled the names of the dots and hid the wiring. Signs changed at individual dots, with neighboring signs tending to disagree. After recording 16,000 samples per network, the analysis asked which pairs still showed a connection after accounting for the other dots.",
       "A second test followed how a small change spreads through a network. An update rule used only neighbors and could run in reverse. Across 768 trials on networks that admit alternating colors, every rewind succeeded and no change traveled beyond the distance allowed by the rule."
     ],
-    "limit": "Recovering neighbors did not guarantee a unique signature for flat sheets. Five of twelve larger comparison networks had two lobes joined by only two links, which also stretched distances."
+    "limit": "Recovery alone cannot identify a flat sheet. Five of twelve 48-dot networks grown without the sign preference had two lobes joined by only two links. This also stretched distances."
   },
   {
     "n": 58,
@@ -97,7 +97,7 @@
       "The test compared networks that favor links between opposite signs with networks that simply reward each link. The first rule produced eleven flat surfaces in twelve runs at 48 dots and three in twelve at 64 dots. The second produced none at either size.",
       "To measure width, the code grouped dots by their distance from a starting point. It then searched for direct links within each group. In a network that admits alternating colors, all dots in a group have the same color. No such link can exist."
     ],
-    "limit": "A later calculation allowing two-step connections gave average widths of 5.83 and 6.50. The original width test remains a failure."
+    "limit": "A later calculation allowed two-step connections. Average width then rose to 5.83 at 48 dots and 6.50 at 64 dots. The original width test remains a failure."
   },
   {
     "n": 59,
@@ -105,16 +105,16 @@
     "lead": "All 24 networks in the main trial ended connected without a rule requiring it. Some had very narrow joins.",
     "body": [
       "The network was free to split as the links changed. Nine of twelve runs with 48 dots formed exact flat sheets. At 64 dots only two of twelve did. The comparison rewarded every link regardless of the signs at its ends and produced no perfect surfaces.",
-      "One larger network contained groups of 30 and 34 dots joined by four links. Every one of its eleven curved links lay at or within one step of the join. Splitting the network into exactly equal halves required only six cuts, below the target of ten."
+      "In a different 64-dot run from the one shown, just four links joined groups of 30 and 34 dots. All eleven curved links lay at or within one step of the join. Splitting the network into exactly equal halves required only six cuts, below the target of ten."
     ],
     "limit": "A single connected network can hide two nearly separate regions. Both the larger surface count and the resistance to splitting fell short."
   },
   {
     "n": 60,
     "title": "Random halves merge while tori stay apart",
-    "lead": "All twelve pairs of random networks merged. All twelve pairs of already flat tori stayed separate.",
+    "lead": "All twelve runs that started with two random groups ended connected. All twelve that started with two flat tori ended in two pieces.",
     "body": [
-      "Each trial began with two disconnected halves, either random networks or perfect doughnut-shaped grids. Copies at twelve temperatures could exchange configurations while links changed. The difference between the two starting conditions persisted through the runs at both 48 and 64 dots.",
+      "Each run began with two groups of dots and no links between groups. In three random starts, even the groups themselves contained separate pieces. The other starting rule made each group a doughnut-shaped grid. Copies at twelve temperatures could exchange networks. The coldest copy kept a strong memory of the start at both 48 and 64 dots.",
       "A separate calculation counted the ways to arrange perfectly flat networks with alternating signs. Among these lowest-energy states, the share with a single connected piece was about 85% at 48 dots and 62% at 64. By 96 dots it had dropped to 36%."
     ],
     "limit": "The counts concern only the lowest-energy states. The simulation kept a strong memory of its starting shape, so its ending frequencies cannot substitute for those counts."
@@ -125,7 +125,7 @@
     "lead": "Charging for pairs of links let the same family of rules produce loops at one setting and flat sheets at another.",
     "body": [
       "Earlier experiments charged each dot for having more or fewer than four neighbors. This time every pair of links meeting at a dot carried a cost. A new link gets more expensive as a dot gets busier. A reward for connecting opposite signs competes with that cost.",
-      "At a low reward, all eight networks ended as loops, sometimes several separate ones. Raising the reward gave five flat sheets in eight attempts at 36 dots and two in eight at 48. With a still higher reward, about 70% of the dots in four trial networks had six neighbors."
+      "At a low reward, all eight 36-dot networks ended as loops, sometimes several separate ones. Raising the reward gave five flat sheets in eight attempts at 36 dots and two in eight at 48. With a still higher reward, about 70% of the dots in four 38-dot networks had six neighbors."
     ],
     "limit": "Six neighbors alone cannot establish three dimensions. At both sizes the flat sheet count fell one short of the target."
   },
@@ -135,7 +135,7 @@
     "lead": "Local changes kept all 50 networks connected. Eight runs in the main group produced perfectly flat sheets.",
     "body": [
       "Removing a link can split a network. How can a dot know whether a distant route still exists? Here the allowed changes use paths of at most three steps. A link can disappear when a short alternate route is available. The switches also preserve which dots can reach one another.",
-      "With the signs changing one at a time, six of ten smaller networks and two of six larger networks became flat sheets. Flipping groups of signs together still helped in a separate comparison. Among eight matched small networks, the group updates gave seven sheets against five with individual updates."
+      "With the signs changing one at a time, six of ten 36-dot networks and two of six 48-dot networks became flat sheets. In eight matched trials at 36 dots, flipping groups of signs together produced seven sheets against five with individual updates."
     ],
     "limit": "The same moves that keep a network connected cannot bring two initially separate networks together. All three combined predictions missed at least one test."
   },
@@ -147,7 +147,7 @@
       "A particle needs a way to go straight when the network has no map. The rule uses the arrangement of squares around each dot to identify the link opposite the one on which a particle arrives. On every tested surface, a single particle advanced one link per step for the first three steps.",
       "Another rule flips signs using nearby values. A small repeating pattern returned to its starting state after six half steps on all 47 surfaces. Across the wider test of 100 networks, both rules could run backward and neither let a disturbance outrun its permitted range."
     ],
-    "limit": "The surfaces stayed fixed during these tests. The moving patterns could not change their surroundings, and one comparison group exceeded its allowed activity level."
+    "limit": "The sheets stayed fixed. The shuffled example also changes how the next link is chosen. Under the original rule, particles often bounced in place on shuffled wiring. Only 36.3% of dots let them move through, above the 35% limit for that comparison."
   },
   {
     "n": 64,
@@ -155,17 +155,17 @@
     "lead": "Eight networks that started with every pair connected became flat sheets. Most of the links chosen early disappeared.",
     "body": [
       "Every pair of dots began with a connection strength between 0.4 and 0.6. A first round of changes drove the strengths to zero or one, leaving a network with two groups of opposite signs. The next round could exchange links across the network while favoring flat neighborhoods.",
-      "The full process produced six perfect sheets in eight small networks and two in eight larger ones. The first round alone left distances close to those of shuffled networks. By the end, only about 14% to 20% of its links survived, below the comparison based on random wiring between the two groups."
+      "Six of eight 36-dot networks and two of eight 48-dot networks formed perfect sheets. The first round alone gave distances close to those on shuffled networks. On average, 19.6% of the final links at 36 dots and 14.2% at 48 dots were already present after the first round. Both shares fell below the averages expected from random wiring between the two groups."
     ],
     "limit": "The division into two groups survived. The final sheets offer little evidence that the first round had already selected which dots should be near one another."
   },
   {
     "n": 65,
     "title": "Two particles can make separate pockets",
-    "lead": "The network curved around occupied dots, yet two particles sometimes settled four steps apart.",
+    "lead": "The network curved around occupied dots. Two particles could still end up four steps apart.",
     "body": [
       "The rule lets a particle lower its energy by sitting where the links have positive curvature. The network can also rearrange its links around the particle. There is no direct reward for putting two particles together. In all 16 paired trials, occupied dots had higher curvature than in the comparison without this feedback.",
-      "At 48 dots, the two particles spent about 81% of samples next to each other. Their mean distance was 1.45 links, compared with 3.32 without the feedback. At 36 dots, four of ten runs left the two particles in separate pockets of high curvature, four links apart."
+      "At 48 dots the particles were neighbors in 81% of samples. Their mean distance was 1.45 links, compared with 3.32 without feedback. At 36 dots, four of ten runs averaged at least 3.3 links apart. Three ended with the particles four links apart."
     ],
     "limit": "All three combined tests fell short. Local changes around a particle alone do not establish that the same rule will bring two particles together."
   },
@@ -177,7 +177,7 @@
       "Count links once from the positive side and once from the negative side. If every link crosses between signs, the totals must agree. Giving each dot four links would make those totals differ by eight whenever one side has two extra dots. Some dots must give up or gain links.",
       "A trial combined short rewiring moves with a cost for each pair of links meeting at a dot. At 36 dots, four of ten runs finished with a sign imbalance of two. Across both sizes, all eight imbalanced runs reached exactly the minimum total deviation from four predicted by the count."
     ],
-    "limit": "Only three of the ten smaller networks became perfect sheets, short of the five required. The counting argument explains a constraint without telling us how often balance returns."
+    "limit": "Only three of ten 36-dot networks became perfect sheets, short of the five required. The count explains why uneven groups force defects. It cannot tell us how often balance returns."
   },
   {
     "n": 67,
@@ -187,7 +187,7 @@
       "Four copies of the network ran at different temperatures and could exchange their configurations. The rule gave particles a stronger preference for curvature relative to the cost of making it. In ten single-particle tests, curvature was highest at the occupied dot and fell over the next two steps.",
       "To test motion separately, the experiment froze a curved network and released a probe far from its peaks. The probe reached a peak in every trial. When both particles and links could move, the particles were neighbors in 75% of samples at 48 dots and only 34% at 36 dots."
     ],
-    "limit": "Five of ten smaller runs left the particles in separate pockets. The combined comparison found shorter distances in only eleven of eighteen pairs of runs."
+    "limit": "In five of ten 36-dot runs, the particles averaged at least three links apart. Across both sizes, distances were shorter in only eleven of eighteen paired runs compared with the rule that ignored curvature."
   },
   {
     "n": 68,
@@ -197,37 +197,37 @@
       "A link joining equal signs costs extra energy. Each copy applied a different charge for these links while keeping the same temperature. When neither network has a single equal-sign link, the differing charge contributes nothing to the exchange. A swap then goes through in either direction with certainty.",
       "The exchange procedure reached equal sign counts in ten of sixteen runs, against eight with a single cooling copy. One 48-dot network did form a flat Klein bottle. Every dot had four neighbors even though the rule simply charged for pairs of links meeting at each dot."
     ],
-    "limit": "The difference in balance was too small to establish an advantage. The example shows that a sheet can form under these rules, while its typical frequency remains uncertain."
+    "limit": "Equal sign counts alone could not predict success. At 36 dots, three of ten exchange runs formed sheets against five of ten single-copy runs. The difference in balance across both sizes was too small to establish an advantage."
   },
   {
     "n": 69,
     "title": "Square loops help the network remember",
-    "lead": "A rule that rewarded arrangements of squares left roughly half the first links in place after local rewiring.",
+    "lead": "About half the final links were already there after the first stage, which rewarded arrangements of squares.",
     "body": [
       "Every pair of dots began with a variable connection strength. The first stage counted routes that take three steps between two dots without revisiting a dot. Adding a direct link would close each route into a square. The energy favored two such routes around a surviving link.",
-      "The second stage changed connections within small neighborhoods. On average, 55% of the first links survived at 48 dots and 47% at 64. One larger network kept only 43 of its original 127 links. That falls just below the minimum of 35% set for every run."
+      "The second stage changed connections within small neighborhoods. On average, 55% of the final links at 48 dots and 47% at 64 dots came from the first stage. One 64-dot network had 135 links after the first stage and 127 at the end. Only 43 of those 127 final links were in both sets. That falls below the 35% minimum set for every run."
     ],
     "limit": "Several calculations also ran out of time. Later checks settled those calculations, while the low retention in one network remained a genuine miss."
   },
   {
     "n": 70,
-    "title": "More than half the early links survived on average",
-    "lead": "The networks kept over half their early links on average at both sizes, and every run cleared the individual minimum.",
+    "title": "More than half the final links came from the first stage",
+    "lead": "At both sizes the share of final links carried over from the first stage averaged over half. Every run cleared the individual minimum.",
     "body": [
       "The first stage began with a connection between every pair of dots. It favored opposite signs and rewarded links that completed squares. A change to the strength of the sign preference reduced excess wiring. The second stage could rearrange links using only paths of three steps or fewer.",
-      "Across sixteen fresh runs, the share of first-stage links that survived averaged about 57% at 48 dots and 53% at 64 dots. Even the lowest share exceeded 42%. The final links also tended to come from pairs that had slightly stronger connections at the very start."
+      "Across sixteen fresh runs, that share averaged about 57% at 48 dots and 53% at 64 dots. Even the lowest share exceeded 42%. Pairs joined at the end also tended to have slightly stronger connections at the very start."
     ],
     "limit": "None of the networks became perfectly flat. Whether the early links can survive while the last geometric defects disappear remains open."
   },
   {
     "n": 71,
     "title": "Two cooling methods tied on flat sheets",
-    "lead": "Exchanging networks between copies and cooling a single copy each produced three flat sheets in sixteen runs.",
+    "lead": "Among the sixteen matched runs at 36 and 48 dots, the two cooling methods each produced three flat sheets.",
     "body": [
       "Across copies, the new rule changed both the reward for opposite neighbors and the cost of pairs of links at each dot. This lets the exchange decision distinguish networks that both have alternating signs. Whether a balanced network is favored depends on the energies of the two candidates.",
       "The copies reached equal numbers of plus and minus signs in twelve of sixteen runs, against seven with ordinary cooling. Six paired trials improved and one got worse. The other nine tied. Even with this shift in balance, the counts of flat sheets were identical."
     ],
-    "limit": "The difference in balance missed the statistical threshold. The two schedules also spent different amounts of work updating signs, so the comparison cannot isolate the effect of exchanges."
+    "limit": "The difference in balance missed the statistical threshold. The schedules spent different amounts of work updating signs. Four extra exchange runs at 64 dots had no matched comparison and are outside these counts."
   },
   {
     "n": 72,
@@ -237,6 +237,6 @@
       "Each of five copies used the same temperature and a different strength of attraction to curved parts of the network. The copies could trade configurations. At 36 dots the particles were neighbors in 68% of recorded samples, compared with 13% when the attraction to curvature was switched off.",
       "At 48 dots the corresponding figures were 65% and 11%. Contact counts treat all other distances alike. A pair two links apart counts the same as a pair seven links apart. Average distance keeps that distinction, so a few long separations can matter."
     ],
-    "limit": "The average distance fell in thirteen of eighteen paired runs against the uncoupled comparison. That missed the required threshold for a general claim about the pair."
+    "limit": "Mean distance fell in thirteen of eighteen paired trials against the rule that ignored curvature. That missed the required threshold. Each trial supplied 30 snapshots of the same network over time, so the trial is the independent comparison."
   }
 ]

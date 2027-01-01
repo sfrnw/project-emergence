@@ -101,6 +101,7 @@ def sources(n):
         add("Independent comparator", "reports/verification/check_070j.py")
         add("Complete paired replay", "reports/verification/replay_070j.py")
     if n == 83:
+        add("Individual returns", "reports/verification/parity_071.py")
         add("Pre-run clarification", "experiments/EXP-071/ADDENDUM.md")
         add("Independent replay", "reports/verification/check_071.py")
         add("All draws and exclusions", "results/EXP-071/summary.json")
@@ -126,6 +127,9 @@ def sources(n):
         add("The rule", "experiments/EXP-078/SPECIFICATION.md")
         add("Every walker", "results/EXP-078/summary.json")
     if n == 97:
+        add("Later escape test", "reports/daily/2027-01-01_exp079_summary.md")
+        add("Escape rates and limits", "reports/daily/2027-01-01_exp079_technical.md")
+        add("Review of the later prediction", "reports/negative_results/adversarial_review_exp079.md")
         add("Separate check", "reports/verification/check_077.py")
         add("The census", "research/astra/A01/REPORT.md")
         add("Every run", "results/EXP-077/summary.json")
@@ -137,6 +141,7 @@ def sources(n):
         add("Separate check", "reports/verification/check_075.py")
         add("Every run", "results/EXP-075/summary.json")
     if n == 89:
+        add("Later replay of the temporary closure", "reports/negative_results/adversarial_review_exp075.md")
         add("Separate check", "reports/verification/check_074.py")
         add("Every run", "results/EXP-074/summary.json")
     if n == 85:

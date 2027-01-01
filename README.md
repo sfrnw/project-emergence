@@ -2,31 +2,42 @@
 
 **Aleksandr Safronov** · *in collaboration with AI* · [Read the notebook in order](https://sfrnw.github.io/project-emergence/notebook/)
 
+## Latest five notebook entries
+
+<!-- recent:start -->
+
+- [**№ 101 · The favorite we could not explain**](https://sfrnw.github.io/project-emergence/notebook/101.html) We thought we knew why some shapes grow more often than others. We wrote the forecast down, grew 100 fresh sheets and were wrong by a factor of two. [Review](reports/negative_results/adversarial_review_exp079.md)
+- [**№ 100 · A walker that writes on the sheet**](https://sfrnw.github.io/project-emergence/notebook/100.html) Three dots can walk across a sheet, but only by changing its links. Each step leaves one extra link behind, and the next walker to run into it turns back. [Review](reports/negative_results/adversarial_review_exp078.md)
+- [**№ 99 · Flaws stick together**](https://sfrnw.github.io/project-emergence/notebook/099.html) The bent links in a half-built sheet can look like a mess. On the networks we could read, they outlined one to six large faces. [Review](reports/negative_results/adversarial_review_session99.md)
+- [**№ 98 · Two mistakes on the same color**](https://sfrnw.github.io/project-emergence/notebook/098.html) Two mistakes can spoil a rewind less than one might expect. What matters here is which dots they start on. [Review](reports/negative_results/adversarial_review_exp071b.md)
+- [**№ 97 · Counting the ways to be flat**](https://sfrnw.github.io/project-emergence/notebook/097.html) We predicted the shapes of 433 perfect sheets by counting in how many ways each can be built. The widths came out nearly right. The shapes did not. [Review](reports/negative_results/adversarial_review_exp077.md)
+
+<!-- recent:end -->
+
+<details>
+<summary><strong>Selected stories by topic</strong></summary>
+
+### Space and the shape of a sheet
+
 [Hold still and wait](https://sfrnw.github.io/project-emergence/notebook/093.html) · At one temperature 23 of 36 networks of 100 dots closed into perfect sheets, and one of 24 with 144 dots. [What the wait does not show](reports/negative_results/adversarial_review_exp075.md)
 
-[Something travels across the sheet](https://sfrnw.github.io/project-emergence/notebook/095.html) · A pair of live dots runs straight over every perfect sheet that our networks built. Bent links often throw it back along its own path. [What it cannot show](reports/negative_results/adversarial_review_exp076.md)
+[Does patience close the sheet?](https://sfrnw.github.io/project-emergence/notebook/089.html) · With eight times more steps 17 of 24 networks of 64 dots became perfect sheets. At 100 dots none ended flat, though [one closed briefly](reports/negative_results/adversarial_review_exp075.md). [Which steps matter](reports/negative_results/adversarial_review_exp074.md)
 
-[Counting the ways to be flat](https://sfrnw.github.io/project-emergence/notebook/097.html) · A count without fitted numbers comes close to the widths of 433 perfect sheets and misses their shapes. [Why our test was too weak](reports/negative_results/adversarial_review_exp077.md)
+[Is a self-grown network still a sheet at 144 dots?](https://sfrnw.github.io/project-emergence/notebook/085.html) · Order spreads as on a sheet, but trips are too short. [Why shortcuts are suspected](reports/negative_results/adversarial_review_exp073.md)
 
-[The favorite we could not explain](https://sfrnw.github.io/project-emergence/notebook/101.html) · We forecast which sheets grow first and missed the favorite by a factor of two. [Why the forecast fails](reports/negative_results/adversarial_review_exp079.md)
+[Do three rules turn at the same place?](https://sfrnw.github.io/project-emergence/notebook/084.html) · On networks that grew by themselves they turned within 3 percent of the value for a square grid. [What the sizes cannot show](reports/negative_results/adversarial_review_exp072.md)
 
-[A walker that writes on the sheet](https://sfrnw.github.io/project-emergence/notebook/100.html) · Three dots walk only by changing links. The links they leave turn the next walker around. [Why this is no gravity](reports/negative_results/adversarial_review_exp078.md)
-
-[Flaws stick together](https://sfrnw.github.io/project-emergence/notebook/099.html) · Unfinished networks are closed surfaces with extra handles. Their flaws gather in two or three large faces. [What the review took back](reports/negative_results/adversarial_review_session99.md)
+### Proofs about changing links
 
 [One new link leaves the peak unchanged](https://sfrnw.github.io/project-emergence/notebook/096.html) · On 64 dots, one new link away from the changing dot cannot improve the best route. [Five cases](research/astra/valence/oneadd/REPORT.md)
 
 [Eight places to open a link](https://sfrnw.github.io/project-emergence/notebook/094.html) · With deletions alone outside dot 0, the minimum peak stays at 2687/36 on every even square grid from side six. [Proof](research/astra/valence/balance/PROOF.md) · [See how the 56 starts connect](https://sfrnw.github.io/project-emergence/notebook/092.html)
 
-[Does patience close the sheet?](https://sfrnw.github.io/project-emergence/notebook/089.html) · With eight times more steps 17 of 24 networks of 64 dots became perfect sheets. At 100 dots none did. [Which steps matter](reports/negative_results/adversarial_review_exp074.md)
-
 [Why thirteen rules out a pattern](https://sfrnw.github.io/project-emergence/notebook/090.html) · Counting squares raises the lower bound for one reversal to 72.5. [Proof](research/astra/valence/squares/PROOF.md) · [Earlier calculation](https://sfrnw.github.io/project-emergence/notebook/088.html)
 
-[Can a copy reach the target in ten rounds?](https://sfrnw.github.io/project-emergence/notebook/086.html) · New settings raised arrivals from 20 to 33 in 192 pairs. [Why the larger networks remain uncertain](reports/negative_results/adversarial_review_exp070j.md)
+### Moving patterns and the arrow of time
 
-[Is a self-grown network still a sheet at 144 dots?](https://sfrnw.github.io/project-emergence/notebook/085.html) · Order spreads as on a sheet, but trips are too short. [Why shortcuts are suspected](reports/negative_results/adversarial_review_exp073.md)
-
-[Do three rules turn at the same place?](https://sfrnw.github.io/project-emergence/notebook/084.html) · On networks that grew by themselves they turned within 3 percent of the value for a square grid. [What the sizes cannot show](reports/negative_results/adversarial_review_exp072.md)
+[Something travels across the sheet](https://sfrnw.github.io/project-emergence/notebook/095.html) · A pair of live dots ran straight for 200 ticks on all 39 perfect sheets tested. Bent links often throw it back along its own path. [What it cannot show](reports/negative_results/adversarial_review_exp076.md)
 
 [What the gas remembers](https://sfrnw.github.io/project-emergence/notebook/102.html) · Two counts predicted 5.14% of the starting difference would come back. We measured 5.24%. [Where the forecast missed](reports/negative_results/adversarial_review_exp071c.md)
 
@@ -34,9 +45,15 @@
 
 [How much comes back after one mistake?](https://sfrnw.github.io/project-emergence/notebook/083.html) · A reversible gas restored about half the contrast on average after one bit changed. [Why some trials fell below half](reports/negative_results/adversarial_review_exp071.md)
 
+### How copies trade places
+
+[Can a copy reach the target in ten rounds?](https://sfrnw.github.io/project-emergence/notebook/086.html) · New settings raised arrivals from 20 to 33 in 192 pairs. [Why the larger networks remain uncertain](reports/negative_results/adversarial_review_exp070j.md)
+
 [Which neighbors traded least often?](https://sfrnw.github.io/project-emergence/notebook/082.html) · The ranking reversed at 36 sites. [See the counts](reports/daily/2026-12-30_exp070i_technical.md)
 
 [Try the scheduling control](https://sfrnw.github.io/project-emergence/#passage) · In a line of slots, a label one step away can miss the target forever when every trade succeeds. [When this happens](reports/negative_results/adversarial_review_exp070g.md)
+
+</details>
 
 <!-- progress-cover:start -->
 <p align="center">
@@ -154,7 +171,7 @@ Follow the project in eight self-contained plates: distance from bits (Plate 1),
 |---|:---:|---|---|
 | **METRIC**<br><sub>Distance from bits</sub> | **3/4** | Proved distance lemma for fair bits; multi-lag null fix cut noisy false alarms from 30/30 to 0/30. | [Fair-bit lemma](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md) · [EXP-001f report](reports/daily/2026-12-24_session19_technical.md) |
 | **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | Held at one temperature, 23 of 36 networks of 100 dots closed into perfect flat sheets. With signs fixed for good 15 of 36 did. At 144 dots 1 of 24 closed. | [Waiting for the sheet](reports/daily/2026-12-31_exp075_summary.md) · [Review of waiting](reports/negative_results/adversarial_review_exp075.md) |
-| **LOCALITY**<br><sub>Self-wiring space</sub> | **3/4** | EXP-066b (3/3 PASS, 22/22 checks, Role 6 promoted 2/4 -> 3/4) self-wired 2D sheets from dense all-to-all weights: continuous Phase 1 beat bip-shuf 8W/0L MILP (p=0.0039) & local Phase 2 retained 56.8%/52.8% edges (16/16 W0 memory) with 48/48 opt=True MILP wins (8W/0L bip, 7W/0L gen). | [EXP-066b (LOCALITY 3/4)](reports/daily/2026-12-29_exp066b_technical.md) · [Role 6 promotion audit](reports/negative_results/adversarial_review_exp066b.md) |
+| **LOCALITY**<br><sub>Self-wiring space</sub> | **3/4** | Of the final links, 56.8% at 48 dots and 52.8% at 64 dots were already present after the first stage. All 16 networks retained defects. | [EXP-066b (LOCALITY 3/4)](reports/daily/2026-12-29_exp066b_technical.md) · [Role 6 promotion audit](reports/negative_results/adversarial_review_exp066b.md) |
 | **TIME**<br><sub>Arrow of time</sub> | **3/4** | The gas rewound exactly on 40 eligible graphs. After one error the mean return was 50 to 53 percent. The inverse law also mixed from the special start. | [Memory from two counts](reports/daily/2027-01-01_exp071c_summary.md) · [Two rewind errors](reports/daily/2027-01-01_exp071b_summary.md) |
 | **OBJECTS**<br><sub>Lasting particles</sub> | **3/4** | A reversible rule that reads links only carries a two-dot traveler straight across all 39 self-grown perfect sheets. In 9 of 21 kinds of interacting encounter two travelers leave again. | [A traveler on grown sheets](reports/daily/2026-12-31_exp076_summary.md) · [Review of the traveler](reports/negative_results/adversarial_review_exp076.md) |
 | **SCALE**<br><sub>Universal laws</sub> | **2/4** | On 72 self-grown networks order grew with size almost as on a flat grid, up to 144 dots. Distances grew nearly as slowly as in a solid. | [A sheet with shortcuts](reports/daily/2026-12-30_exp073_summary.md) · [Review of the larger networks](reports/negative_results/adversarial_review_exp073.md) |
