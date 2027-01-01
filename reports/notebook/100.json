@@ -1,0 +1,12 @@
+[
+  {
+    "n": 100,
+    "title": "A walker that writes on the sheet",
+    "lead": "Three dots can walk across a sheet, but only by changing its links. Each step leaves one extra link behind, and the next walker to run into it turns back.",
+    "body": [
+      "In entry 95 something traveled over the network and left no trace. Here we wanted the links to answer. Under the new rule a dead dot wakes up when exactly three live dots are linked to it. On a clean sheet our three dots never come together like that, so with frozen links they blink in place forever. But links may now appear and vanish near dots that have just changed. For a few moments they bring the three within reach of the next square. After eight ticks the walker stands one square further on, and one link stays.",
+      "Then we sent a second walker across the trail. In the picture on the right it comes to an old link, turns around and heads back. We tried this from every possible place on 39 sheets. Each of the 49,102 walkers with an old link across their path turned, at a moment we had named beforehand. The first walker was long gone. Only its links were left."
+    ],
+    "limit": "So far the influence runs one way. We took the first walker off the sheet by hand, and two walkers let loose together often tie the network into a knot that keeps growing. We chose this rule by searching on an ordinary grid, and it is a different rule from the one that grew the sheets. This is no gravity."
+  }
+]

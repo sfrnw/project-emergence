@@ -108,6 +108,14 @@ def sources(n):
         add("Independent replay", "reports/verification/check_071b.py")
         add("All forty comparisons", "results/EXP-071b/summary.json")
         add("Rewind code", "experiments/EXP-071b/run.py")
+    if n == 101:
+        add("Separate check", "reports/verification/check_079.py")
+        add("Every shape", "reports/verification/shape_table_079.md")
+        add("Every run", "results/EXP-079/summary.json")
+    if n == 100:
+        add("Separate check", "reports/verification/check_078.py")
+        add("The rule", "experiments/EXP-078/SPECIFICATION.md")
+        add("Every walker", "results/EXP-078/summary.json")
     if n == 97:
         add("Separate check", "reports/verification/check_077.py")
         add("The census", "research/astra/A01/REPORT.md")

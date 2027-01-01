@@ -248,6 +248,43 @@ def one_law(gh):
     return spins + law
 
 
+def walkers(gh):
+    """One walker with and without an old trail ahead, what a written link does, and who can walk."""
+    report = json.loads((ROOT/"results/EXP-078/summary.json").read_text(encoding="utf-8"))
+    movie = figure("The same walker, twice", '<div class="film" data-pitch="1.2" data-film="exp078-walkers" data-src="data/exp078-walkers.js"></div>',
+                   "Black dots are live now, yellow dots were live one tick ago. Thick yellow links are extra. On the right another walker "
+                   "has passed before and left four of them. We removed its dots and kept its links. "
+                   "The closed sheet is cut open here and laid flat. Links across the cut are not drawn.",
+                   gh+"reports/verification/walkers_078.json", "Recorded runs")
+    written, share = report["written"], lambda a, b: f"{100*a/b:.0f}%"
+    cross, free = written["cross"], written["free"]
+    rows = [("Old link across the path", share(cross["back"], sum(cross.values())), "accent"), ("No old link in the way", "0%")]
+    turn = figure("Who turned back?", "".join(bar(100, *q) for q in rows),
+                  f"{sum(cross.values()):,} walkers met an old link and {sum(free.values()):,} had a clear path. We named the moment of every turn in advance. "
+                  "The second group is compared only along the stretch we had checked beforehand.", gh+"results/EXP-078/summary.json", "Every walker")
+    rows = [("Perfect sheets", "100%", "accent"), ("Networks with bent links", f"{100*report['open_three']:.0f}%"), ("Shuffled links", f"{100*report['twin_three']:.0f}%"),
+            ("Perfect sheets, links frozen", "0%")]
+    if not (report["shortest"] >= 3 and report["frozen_most"] == 3 and free["melt"] == 0 == cross["kept"]):
+        raise ValueError("The archive no longer supports the displayed shares")
+    return movie + turn + figure("Who can take three steps?", "".join(bar(100, *q) for q in rows),
+                                 "Every starting place on 39 sheets and 57 networks with bent links, averaged over networks. With frozen links the three dots blink in place.",
+                                 gh+"results/EXP-078/summary.json", "Every walker")
+
+
+def first_shapes(gh):
+    """The fastest closed run and the forecast against the fresh counts for the shapes of 64 dots."""
+    forecast = json.loads((ROOT/"results/EXP-079/forecast.json").read_text(encoding="utf-8"))["64"]
+    found = json.loads((ROOT/"results/EXP-079/summary.json").read_text(encoding="utf-8"))["result"]["64"]["counts"]
+    keys, total = [r["key"] for r in forecast["records"]], sum(found)
+    movie = figure("One of the 49", '<div class="film" data-film="exp079-first" data-src="data/exp079-first.js"></div>',
+                   "The fastest of the 100 runs. It closed into the twisted square after 558,250 steps. Red and blue are the two signs that steer the growth. "
+                   "Positions help display the links.", gh+"reports/verification/growth_079.json", "Recorded run")
+    names = {"diagonal-8-8-0": "Twisted square", "axial-8-8-0": "Square with a plain twist", "diagonal-16-4-0": "Long twisted band", "torus-64-5-1": "Ring that falls apart most easily"}
+    parts = "".join(bar(60, f"{label}, forecast", f"{total*forecast['p'][keys.index(k)]:.1f}") + bar(60, f"{label}, grown", str(found[keys.index(k)]), "accent") for k, label in names.items())
+    return movie + figure("What we expected and what grew", parts, "Four of the 17 shapes with 64 dots. We picked the three that miss the forecast by most and the second commonest.",
+                          gh+"reports/verification/shape_table_079.md", "Every shape")
+
+
 def shapes(gh):
     """Three grown sheets, and the number of sheets by shortest loop against the count without fitted numbers."""
     report = json.loads((ROOT/"results/EXP-077/summary.json").read_text(encoding="utf-8"))["result"]
@@ -667,6 +704,10 @@ def illustration(note, gh, charts, movies):
                       "Each dot is one test of 64 rewinds per rule. The shaded band allows a change of five "
                       "percentage points either way. The red dot at right moved by 6.67 points.",
                       gh + rel, "All 40 tests")
+    if n == 101:
+        return first_shapes(gh)
+    if n == 100:
+        return walkers(gh)
     if n == 97:
         return shapes(gh)
     if n == 95:

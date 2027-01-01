@@ -186,7 +186,7 @@ def bits(cells, side):
 
 def networks():
     return [*NETS, "closing-torus", "exp019-sphere-vs-sheet", "exp022-3d-causal-wave", "exp047-single-rule-causal-wave",
-            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "exp076-particles", "exp077-shapes", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
+            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "exp076-particles", "exp077-shapes", "exp079-first", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
 
 
 def film(stem, raw=False):
@@ -287,6 +287,29 @@ def record(stem):
             items = [dict(m=[f["u"], f["v"]], s=f"pair {f['dist']} step{'s' if f['dist'] != 1 else ''} apart") for f in g["sol_frames"]]
             panels.append(still_panel(title, g["positions"], g["edges"], items))
         return dict(panels=panels, labels=[f"step {f['t']}" for f in g["sol_frames"]], source="results/EXP-058/wave_movie_data.json")
+    if stem == "exp078-walkers":
+        run = json.loads((ROOT/"reports/verification/walkers_078.json").read_text(encoding="utf-8"))
+        # The closed sheet is cut open and laid flat. Links across the cut are left out of the drawing.
+        place = np.array(run["flat"])
+        whole = [tuple(e) for e in run["edges"] if abs(place[e[0]]-place[e[1]]).sum() == 1]
+        x, panels = pack(settle(np.column_stack([place, 0*place[:, 0]]))), []
+        for key, title in (("clean", "Clean sheet"), ("marked", "An old trail lies ahead")):
+            frames = []
+            for f in run[key]:
+                cut = {tuple(e) for e in f["cut"]}
+                links = [(*e, 1) for e in whole if e not in cut]+[(*e, 2) for e in f["added"]]
+                if any(abs(place[a]-place[b]).max() > 2 for a, b in f["added"]):
+                    raise ValueError("An extra link crosses the cut")
+                extra = len(f["added"])
+                frames.append(dict(x=x, l=[v for q in links for v in q], m=f["now"], h=[v for v in f["before"] if v not in f["now"]],
+                                   s=f"{extra} extra link{'s' if extra != 1 else ''}"))
+            panels.append(dict(title=title, n=144, f=frames, kind="none"))
+        return dict(panels=panels, labels=[f"tick {run['every']*t}" for t in range(len(run["clean"]))], source="reports/verification/walkers_078.json")
+    if stem == "exp079-first":
+        run = json.loads((ROOT/"reports/verification/growth_079.json").read_text(encoding="utf-8"))
+        words = dict(start="start", hot="after the hot stage")
+        return dict(panels=[network_panel([dict(f, pts=np.eye(run["n"], 3)) for f in run["frames"]], "64 dots", True)],
+                    labels=[words.get(f["stage"]) or f"{f['step']:,} steps" for f in run["frames"]], source="reports/verification/growth_079.json")
     if stem == "exp077-shapes":
         runs = json.loads((ROOT/"results/EXP-077/summary.json").read_text(encoding="utf-8"))["runs"]["100"]
         panels = []
