@@ -119,13 +119,13 @@ Imagine a universe with **no grid, no (x, y) coordinates, and no ruler**—just 
 
 [**How flat 2D space crystallizes from random bits (PDF)**](https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf) · Eight plates built directly from archived data
 
-Follow the project in eight self-contained plates: distance from bits (Plate 1), why naive local rules collapse (Plate 2), Theorem 1's coordinate-free energy (Plate 3), prospective crystallization at `N = 36, 48, 64` vs `-3|E|` control (Plate 4), removing the connectivity guard in `EXP-050` and its connected-sum dumbbell traps (Plate 5), local flatness vs global shape (Plate 6), reversible signal spread and single-snapshot timing (Plate 7), and the earlier `16/28` score (Plate 8). The [live ledger](assets/progress.json) has since advanced to `18/28`.
+Follow the project in eight self-contained plates: distance from bits (Plate 1), which links survive local rewiring (Plate 2), Theorem 1's coordinate-free energy (Plate 3), prospective crystallization at `N = 36, 48, 64` vs `-3|E|` control (Plate 4), removing the connectivity guard in `EXP-050` and its connected-sum dumbbell traps (Plate 5), local flatness vs global shape (Plate 6), reversible signal spread and single-snapshot timing (Plate 7), and the earlier `16/28` score (Plate 8). The [live ledger](assets/progress.json) has since advanced to `18/28`.
 
 [![Cover: How flat 2D space crystallizes from random bits — 64 random bits in 3 disconnected pieces folding into an exact Ricci-flat 2D surface](visual_guide/pages/page-1.png)](https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf)
 
 <p>
 <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=2"><img src="visual_guide/pages/page-2.png" width="104" alt="Plate 1: Distance from flipping bits"></a>
-<a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=3"><img src="visual_guide/pages/page-3.png" width="104" alt="Plate 2: Why naive local rules collapse"></a>
+<a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=3"><img src="visual_guide/pages/page-3.png" width="104" alt="Plate 2: Which links survive local rewiring"></a>
 <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=4"><img src="visual_guide/pages/page-4.png" width="104" alt="Plate 3: Theorem 1 coordinate-free energy"></a>
 <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=5"><img src="visual_guide/pages/page-5.png" width="104" alt="Plate 4: Crystallizing flat 2D space"></a>
 <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=6"><img src="visual_guide/pages/page-6.png" width="104" alt="Plate 5: Removing hard global connectivity"></a>
@@ -144,19 +144,19 @@ Follow the project in eight self-contained plates: distance from bits (Plate 1),
 [**Research by topic**](research/) &middot; [Reports by subject](reports/) &middot; [Surface formation and scaling](research/geometry/) &middot; [One flipped bit](https://sfrnw.github.io/project-emergence/transport/pulse.html) &middot; [Equal circuit lengths](https://sfrnw.github.io/project-emergence/transport/circuits.html)
 
 <details>
-<summary><b>▶ See 3 visual 10-second explainers &amp; more real-data animations (arrow of time, 3D causal wave, Klein-bottle surprise)</b></summary>
+<summary><b>▶ See three picture cards and more recorded animations (rewinding time, a spreading wave, twisted surfaces)</b></summary>
 <br>
 
 | Visual Explainer | What It Shows in One Sentence | Primary Source |
 |---|---|---|
-| <a href="assets/cards/ollivier-ricci-dilemma.png"><img src="assets/cards/ollivier-ricci-dilemma.png" width="320" alt="Ollivier-Ricci curvature dilemma" /></a> | **Why local curvature traps networks:** tuning one rule trades tight islands for a shortcut web; the "flat" middle is only 16% flat, and penalizing both snaps all bridges (`0/18`). | [Corrected Audit](reports/verification/README.md) · [EXP-008l Spec](experiments/EXP-008l/SPECIFICATION.md) |
+| <a href="assets/cards/ollivier-ricci-dilemma.png"><img src="assets/cards/ollivier-ricci-dilemma.png" width="320" alt="Shares of clumped, flat and shortcut links behind each average curvature" /></a> | **Flat on average is not flat.** One rule favors shortcuts. At half strength the average curvature of networks with 100 dots is near zero, yet only `15%` of their links are flat. In the 23 sheets that a later rule closed, every link is. | [Link counts](reports/verification/link_shares.json) · [EXP-008k protocol](experiments/EXP-008k/SPECIFICATION.md) · [Closed sheets](reports/daily/2026-12-31_exp075_summary.md) |
 | <a href="assets/cards/klein-bottle-surprise.png"><img src="assets/cards/klein-bottle-surprise.png" width="320" alt="Shares of wide and thin flat surfaces with and without twisted shapes" /></a> | **The Klein-bottle surprise:** enumerating all `1,048` flat square surfaces up to `N=480` shows that thin shapes hold `63.8%` of the labeled mass at 480 dots, and 30 low-symmetry Klein-bottle classes alone hold `51.0%` (`liminf >= 1/3` along `N = 6` times a prime). | [A01 Census Report](research/astra/A01/REPORT.md) · [Width Law Proof](mathematics/proofs/flat_torus_shape_law.md) |
-| <a href="assets/cards/ai-vs-ai-audit.png"><img src="assets/cards/ai-vs-ai-audit.png" width="320" alt="Cross-model AI audit verifying 4 crystals and catching 2 bugs" /></a> | **Independent checks** verified `4/4` crystals and `197,757` curvature checks from scratch—and froze `EXP-040` before launch after catching a `36`-node cut counterexample and `K_{18,18}`. | [Cross-Model Audit #2](reports/negative_results/cross_model_audit_astra_exp020_038.md) · [Re-Audit](research/astra/A01/proof_reaudit_ff09fd3.md) |
+| <a href="assets/cards/ai-vs-ai-audit.png"><img src="assets/cards/ai-vs-ai-audit.png" width="320" alt="A network of 36 dots that six cuts split in half, where our program found eight" /></a> | **A second AI found a hole in our test.** Our program missed the easiest way to split this network and would have let it pass. We repaired the test before `EXP-040` produced any data. The same referee rebuilt the `4` flat surfaces of two earlier studies. | [Referee report](reports/negative_results/cross_model_audit_astra_exp020_038.md) · [Repair](experiments/EXP-040/AMENDMENT_1.md) |
 
 **More real-data animations in [`assets/`](assets/):**
-- [Arrow of time & 1-bit Loschmidt echo (`exp020b-disk-echo.gif`)](assets/exp020b-disk-echo.gif) — why breaking diagonal line symmetries makes a 1-bit flip scramble rewind `12x–21x` harder ([EXP-020c](reports/daily/2026-12-27_exp020c_technical.md)).
-- [3D causal light-cone wave on a crystallized surface (`exp022-3d-causal-wave.gif`)](assets/exp022-3d-causal-wave.gif) — `0/2,128` reversal errors and slower propagation than random webs ([EXP-022b](reports/daily/2026-12-27_exp022b_technical.md)).
-- [High-q spin-graph fragmentation (`exp026-highq-fragmentation.gif`)](assets/exp026-highq-fragmentation.gif) — dynamic confirmation of `K_5`, `32/32` `K_{4,4}`, and `Q_4` hypercube collapse ([EXP-026](reports/daily/2026-12-27_exp026_technical.md)).
+- [One wrong bit in a rewind (`echo-grid.gif`)](assets/echo-grid.gif) — flip one bit before rewinding. In the final test three rules were left with `12x–21x` as much extra disorder as the colliding gas ([EXP-020c](reports/daily/2026-12-27_exp020c_technical.md)).
+- [A change spreads over a surface (`wave-tiles.gif`)](assets/wave-tiles.gif) — one changed dot reaches others more slowly on a surface than through random links ([EXP-022b](reports/daily/2026-12-27_exp022b_technical.md)).
+- [A network falls into pieces (`fragments-tiles.gif`)](assets/fragments-tiles.gif) — with 384 copies of the signs a network of 32 dots breaks into small islands. With shared neighbors capped, 48 dots stayed in one piece ([EXP-026](reports/negative_results/adversarial_review_exp026.md)).
 
 </details>
 

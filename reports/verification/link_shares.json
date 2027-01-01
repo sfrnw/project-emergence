@@ -1,0 +1,38 @@
+{
+ "none": {
+  "networks": 6,
+  "links": 1800,
+  "clump": 1178,
+  "flat": 170,
+  "bridge": 452,
+  "exactly_zero": 28,
+  "mean": 0.14487780121113455
+ },
+ "medium": {
+  "networks": 6,
+  "links": 1800,
+  "clump": 917,
+  "flat": 274,
+  "bridge": 609,
+  "exactly_zero": 53,
+  "mean": 0.02323075998075998
+ },
+ "strong": {
+  "networks": 6,
+  "links": 1800,
+  "clump": 90,
+  "flat": 233,
+  "bridge": 1477,
+  "exactly_zero": 54,
+  "mean": -0.47876683501683504
+ },
+ "sheets": {
+  "networks": 23,
+  "links": 4600,
+  "clump": 0,
+  "flat": 4600,
+  "bridge": 0,
+  "exactly_zero": 4600,
+  "mean": 0.0
+ }
+}
