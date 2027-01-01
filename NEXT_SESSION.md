@@ -8,7 +8,7 @@
 
 ## Doors into a shape
 
-[EXP-077](reports/daily/2026-12-31_exp077_technical.md) rejects pure counting for the shapes of first sheets. Detailed balance suggests P(first shape = G) proportional to exit rate(G) / |Aut G|. Measure exit rates at T = 0.43 from prepared sheets of all shapes with 64 and 100 vertices, freeze the law, and predict first closures on fresh seeds. Gate the exact test over shapes, with counting as the rival. Long runs with many closures should test whether occupancy returns to 1/|Aut|.
+[EXP-079](reports/daily/2027-01-01_exp079_technical.md) rejects the frozen exit-rate prediction at 64 dots. The twisted square appeared 49 times against 24.50 predicted. At 100 dots 19 closures leave the comparison with counting unresolved. Test whether networks with the registered number of bent links remember the last shape they left. Keep stationary occupancy, passages from disorder and first closures from a hot start separate.
 
 ## Large sheets fast enough for a test of SCALE
 
