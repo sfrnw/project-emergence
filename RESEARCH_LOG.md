@@ -385,3 +385,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 31 December 2026 — Session 96 · One new core link
 
 [The missing class](research/astra/valence/oneadd/REPORT.md) contains 293,864 labelled states. With at most one inserted core link at reversal, the lowest peak remains 2687/36 for all 56 side-eight starts. [Review](reports/negative_results/adversarial_review_session96.md) and [Notebook 96](docs/notebook/096.html). Total unchanged at 18/28.
+
+## 31 December 2026 — Session 97 · Shapes of perfect sheets
+
+[EXP-077](reports/daily/2026-12-31_exp077_technical.md) grew 433 closed sheets of 64 and 100 vertices with fixed signs. H118a and H118b passed for the shortest loops. Pure counting over shapes is rejected. [Independent review](reports/negative_results/adversarial_review_exp077.md) showed that the gates would also accept laws that are not counting, and found in runs at T = 0.50 that shapes which are rarely left are rarely entered. The total stays at 18/28. [Notebook 97](docs/notebook/097.html) shows both levels.

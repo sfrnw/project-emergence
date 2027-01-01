@@ -1,6 +1,8 @@
-# Project Emergence after allowing one new grid link
+# Project Emergence after counting the shapes of sheets
 
-31 December 2026 · 119 suites · 26 certified theorems · 80 Lean statements · 105 reviews · [Latest figure](docs/notebook/096.html)
+31 December 2026 · 120 suites · 26 certified theorems · 80 Lean statements · 106 reviews · [Latest figure](docs/notebook/097.html)
+
+[EXP-077](reports/daily/2026-12-31_exp077_summary.md) compared the shapes of 433 self-grown sheets with weights 1/|Aut|. The shortest loops come close, single shapes do not, and the exact test rejects pure counting. The [independent review](reports/negative_results/adversarial_review_exp077.md) finds the registered gates too weak and points to unequal rates of entry. The total stays at 18/28.
 
 [The side-eight comparison](research/astra/valence/oneadd/REPORT.md) covers any number of missing core links and at most one new one at reversal. The minimum peak stays at 2687/36. [Independent review](reports/negative_results/adversarial_review_session96.md) · Total 18/28.
 

@@ -3265,6 +3265,39 @@
         "RQ05",
         "RQ11"
       ]
+    },
+    {
+      "id": "H118a",
+      "title": "At 100 vertices the shares of the shortest loop lie within 0.12 of 1/|Aut| and counting leads equal shapes and equal kinds. The review found this gate too weak.",
+      "experiment": "EXP-077",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H118b",
+      "title": "At 64 vertices the same holds with a band of 0.15.",
+      "experiment": "EXP-077",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H118c",
+      "title": "The shapes of first closed sheets follow 1/|Aut| exactly. Rejected by the exact test at both sizes, which had no registered gate.",
+      "experiment": "EXP-077",
+      "status": "refuted",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ15"
+      ]
     }
   ]
 }

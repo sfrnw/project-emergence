@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from datetime import date
 from html import escape as h
 import json
 import re
@@ -17,7 +18,7 @@ SOURCES = ROOT / "reports/notebook"
 OUT = ROOT / "docs/notebook"
 GH = "https://github.com/sfrnw/project-emergence/blob/main/"
 EXPERIMENTS = """020+020b+020c 022b 024 026 028 030 032 034 036 038
-040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94 076 session96""".split()
+040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94 076 session96 077""".split()
 
 
 def sources(n):
@@ -31,12 +32,12 @@ def sources(n):
         add("Research log", "RESEARCH_LOG.md")
     record = f"session{n}" if n < 42 else EXPERIMENTS[n-42]
     ids = [record] if record.startswith("session") else ["exp"+s for s in record.split("+")]
-    day = 23
+    day = date(2026, 12, 23)
     for key in ids:
         suffix = "" if len(ids) == 1 else " · "+key.replace("exp", "EXP-")
         if n > 6:
             report, = (ROOT / "reports/daily").glob("*_"+key+"_technical.md")
-            day = int(report.name[8:10])
+            day = date.fromisoformat(report.name[:10])
             summary = report.with_name(report.name.replace("_technical", "_summary"))
             if summary.exists():
                 add("Original summary"+suffix, summary.relative_to(ROOT).as_posix())
@@ -103,6 +104,10 @@ def sources(n):
         add("Pre-run clarification", "experiments/EXP-071/ADDENDUM.md")
         add("Independent replay", "reports/verification/check_071.py")
         add("All draws and exclusions", "results/EXP-071/summary.json")
+    if n == 97:
+        add("Separate check", "reports/verification/check_077.py")
+        add("The census", "research/astra/A01/REPORT.md")
+        add("Every run", "results/EXP-077/summary.json")
     if n == 95:
         add("Separate check", "reports/verification/check_076.py")
         add("What happens at bent links", "reports/verification/lost_076.py")
@@ -198,7 +203,7 @@ def article(note, notes):
     scripts = '<script src="figures.js"></script><script>openFilms();</script>' if 'class="film"' in note["figure"] else ""
     body = f"""<div class="spread">
 <article>
-<div class="rubric"><a href="index.html#n{n}">Notebook № {n}</a> &nbsp;·&nbsp; {note["day"]} December 2026</div>
+<div class="rubric"><a href="index.html#n{n}">Notebook № {n}</a> &nbsp;·&nbsp; {note["day"].day} {note["day"]:%B %Y}</div>
 <h1>{h(title)}</h1>
 <p class="deck">{h(lead)}</p>
 <p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
@@ -218,6 +223,11 @@ def article(note, notes):
     return page(f"Notebook № {n} · {title}", lead, body, nav=nav, folio=f'<a class="folio-no" href="index.html#n{n}">{n}</a>')
 
 
+def anchor(day):
+    """Old links use day23 to day31 for December 2026. Later months carry the full date."""
+    return f"day{day.day}" if (day.year, day.month) == (2026, 12) else f"day{day.isoformat()}"
+
+
 def archive(notes):
     groups = defaultdict(list)
     for r in notes:
@@ -226,8 +236,8 @@ def archive(notes):
 <a class="entry" href="{link(n)}"><span class="folio">№ {n}</span>
 <span><strong>{h(r["title"])}</strong><span class="lead">{h(r["lead"])}</span></span>
 <span aria-hidden="true" class="arrow">→</span></a></li>""")
-    jumps = "".join(f'<a href="#day{day}">{day} Dec</a>' for day in groups)
-    dated = "".join(f'<section id="day{day}"><h2><span class="sec-num">{day}</span>December 2026</h2><ol>{"".join(rows)}</ol></section>'
+    jumps = "".join(f'<a href="#{anchor(day)}">{day.day} {day:%b}</a>' for day in groups)
+    dated = "".join(f'<section id="{anchor(day)}"><h2><span class="sec-num">{day.day}</span>{day:%B %Y}</h2><ol>{"".join(rows)}</ol></section>'
                     for day, rows in groups.items())
     body = f"""<div class="rubric">Project Emergence &nbsp; / &nbsp; The complete notebook</div>
 <div class="spread"><div><h1>The research notebook</h1>
