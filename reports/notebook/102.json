@@ -1,0 +1,13 @@
+[
+  {
+    "n": 102,
+    "title": "What the gas remembers",
+    "lead": "After two mistakes the gas on 48 dots kept about five percent of the difference between its crowded and empty halves. Two counts let us predict how much would come back.",
+    "body": [
+      "Imagine a sheet colored black and white. Every link joins different colors. Every particle must cross a link on each step. So the counts of particles on black and on white trade places at each tick. After an even number of steps both counts are back where they started.",
+      "We changed two bits just before running the gas backward. Then we counted the particles on each color. What if they ended up scattered at random among the dots of their own color? From those counts and the colors in the crowded half we predicted that 5.14 percent of the original difference would return. We measured 5.24 percent.",
+      "We changed which dots began crowded. With twelve of each color the forecast fell to zero and we measured 0.07 percent. With sixteen of one color and eight of the other we expected 10.91 percent and measured 10.94 percent."
+    ],
+    "limit": "Twenty of 22 sheets passed all three comparisons. We predicted averages. Many different arrangements of the particles could produce them."
+  }
+]

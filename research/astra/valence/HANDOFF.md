@@ -108,9 +108,13 @@ The single insertion work is already in main as notebook 96. EXP-071b at 4dc0473
 
 [Notebook 99](handles/REPORT.md), protocol 8bcd3c6. All 140 eligible open networks of EXP-073 and EXP-074 read as closed surfaces with extra handles or crosscaps. Lightly damaged sheets read the same way, so the criterion is weak. At equal h grown networks have 2.2 large faces, sheets with random nearby swaps 5.4. The review withdrew "a flaw is never local" and any claim about healing. h depends on the fixed reading rule. No stage credit.
 
+## 1 January · What the gas remembers
+
+EXP-071c locked at 3dad03a and archived at 7fd321f passed on 20 of 22 selected sheets. Draws 3 and 18 exceeded the tolerance. The [review](../../../reports/negative_results/adversarial_review_exp071c.md) limits this to mean prediction. No stage credit.
+
 ## Next bounded cycle
 
-Test the color-count explanation of the residual contrast at 48 sites against an unrestricted shuffle with fresh starts. See [next session](../../../NEXT_SESSION.md).
+Challenge the variance implied by uniform shuffling within each color, with disjoint starts, explicit rival and prospective power. See [next session](../../../NEXT_SESSION.md).
 
 A cheaper reversal on side eight needs at least two inserted core links. Avoid a blind expansion to two insertions until a more selective bound or construction is available. EXP-074, EXP-075 and the acceleration work belong to the separate cooling track.
 
