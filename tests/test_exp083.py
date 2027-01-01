@@ -1,5 +1,6 @@
 """EXP-083. Protect the development comparisons and the shortcut counterexample."""
 import csv
+import json
 from pathlib import Path
 import sys
 import numpy as np
@@ -81,3 +82,18 @@ def test_empirical_limits():
     power={(r["metric"],r["second"]):int(r["rejections"]) for r in rows("power")}
     assert power["low8","parity2"]<8000 and power["low8","swap2"]<8000
     assert power["low8","swap4"]==10000 and power["distance","swap4"]==1200
+
+
+def test_supplementary_results_stay_separate():
+    q=json.loads((OUT/"quarter.json").read_bytes())
+    assert q["descriptive"]["counts"]==[20,20,10]
+    for group in q["inputs"].values():
+        assert all("_0.25_" in key and record["error"]<1e-12 for key,record in group.items())
+    corrected=json.loads((OUT/"rounding.json").read_bytes())
+    for group,record in corrected.items():
+        four=[float(x["low8"]) for x in rows("features") if x["group"]==group and x["n"]=="144"]
+        assert len(four)==len(record["five"])==96
+        assert np.isclose(np.mean(four+record["five"]),record["means"][1])
+        a,b,c=np.log(record["means"])
+        assert np.isclose((a-b)/np.log(144/64)-(b-c)/np.log(256/144),record["effect"])
+    assert corrected["swap2"]["rejections"]<8000<corrected["parity2"]["rejections"]
