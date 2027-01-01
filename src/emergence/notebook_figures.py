@@ -590,7 +590,7 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
-    if n == 98:
+    if n == 99:
         return handles(gh)
     if n == 96:
         base = "research/astra/valence/"

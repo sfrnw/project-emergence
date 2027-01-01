@@ -1,6 +1,6 @@
 # Flaws in open networks gather in a few large faces
 
-1 January 2027 · [Protocol](SPECIFICATION.md) 8bcd3c6 · [Proof](PROOF.md) · [Measurements](measured.json) · [Independent review](../../../../reports/negative_results/adversarial_review_session98.md)
+1 January 2027 · [Protocol](SPECIFICATION.md) 8bcd3c6 · [Proof](PROOF.md) · [Measurements](measured.json) · [Independent review](../../../../reports/negative_results/adversarial_review_session99.md)
 
 **Result.** The networks that the growth law leaves open can be read, from links alone, as closed surfaces with extra handles. All 140 eligible networks of EXP-073 and EXP-074 passed, none of their shuffled twins did. The number of extra handles h ran from 1 to 20, with two for a handle and one for a crosscap. Both registered criteria passed. The review showed that they are weaker than they look. A control added after the review gives the more specific finding. **At the same h, grown networks have 2.2 large faces on average and randomly damaged sheets 5.4.** Growth gathers its flaws.
 
