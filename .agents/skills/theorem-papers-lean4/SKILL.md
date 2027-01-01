@@ -27,6 +27,8 @@ Package proved mathematical results in **Project Emergence** into referee-ready 
 
 ## 3. Build & Verification Checklist
 
+For each proof, update the [paper decisions](../../../reports/verification/paper_decisions.md) with its evidence, date, and route to a new paper, an existing paper or a reasoned deferral. Include all pending work in the daily digest. Review any delay reaching 48 hours from submission or last substantive progress. Preserve the clock when merely repeating a status. Record a blocker and a next step. Publication requires independent review of the prose, assumptions, originality and precise correspondence with the formal statements. Inspect rendered pages for missing glyphs. Separate drafts from the numbered series. Compare the collection's coverage with the full Lean inventory after each change.
+
 Run from repository root using `.venv/Scripts/python.exe` (or active venv `python`):
 1. Rebuild PDFs and sync monograph copy (`mathematics/papers/project_emergence_theorems.pdf` == `docs/papers/project_emergence_theorems.pdf`):
    `python mathematics/papers/build_proof_pdfs.py`
