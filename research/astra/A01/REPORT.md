@@ -128,6 +128,8 @@ minimum need not be a surface.
 
 ## 3. Why the census is exhaustive
 
+The surfaces themselves were classified before us by C. Thomassen (Trans. AMS, 1991), as described in [Wang, Cong and Xu](https://arxiv.org/abs/2610.03770). We list them by symmetry and count their labelings. The weight 1/|Aut| is the symmetry number of statistical mechanics, [measured on clusters of spheres](https://people.seas.harvard.edu/~vnm/pdf/Meng-Science-2010-postprint.pdf).
+
 A finite closed flat unit-square surface is complete. Its simply connected
 Euclidean cover develops to the plane. Starting from one square, continuation
 across sides gives the standard grid. Its deck group is a free cocompact subgroup

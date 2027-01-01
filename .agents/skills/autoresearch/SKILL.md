@@ -37,5 +37,16 @@ Inspect active branches / open PRs (`https://github.com/sfrnw/project-emergence/
 
 1. Save raw primary outputs under `results/EXP-XXX/` (never overwrite archived primary data; write reanalyses to `reports/verification/`).
 2. For major theorems, load `theorem-papers-lean4` (Lean 4 zero-`sorry` formalization + pure academic AMS/arXiv PDF).
-3. For animations, GIFs, README updates, or dashboard edits, load `print-magazine-ui` (warm `#FAF7F0` paper system, topic-first organization with zero AI-model silos, clickable provenance).
+3. For journal entries, figures, README updates and dashboard edits, load `print-magazine-ui`. Keep style values in that skill. Follow its motion and mobile checks.
 4. Rebuild `knowledge/knowledge_graph.json`, `assets/emergence-progress.png`, and `docs/index.html`; verify live citations via `src/emergence/lit_verifier.py` and confirm 100% English content before opening a PR or syncing verified work.
+
+## 5. Close the research cycle
+
+Before starting, check the published revision, outstanding corrections, reserved work, [paper decisions](../../../reports/verification/paper_decisions.md) and current questions. Before handoff, record the following checks and carry unresolved items into NEXT_SESSION.md.
+
+1. Attach the archive, independent verification, review and both daily reports. State the question, result, denominator, strongest failed comparison and limit. Record the assigned notebook entry or explain why it awaits coverage. Add a visible correction when later evidence changes a claim. Preserve dated reports, frozen protocols, archived results and prior reviews.
+2. Update affected rows in **all three live maps** after each result. ROADMAP.md tracks completed work and next tests. OPEN_QUESTIONS.md tracks what remains unresolved. mathematics/FOUNDATIONAL_THEOREMS_MAP.md distinguishes prior art, independent derivations and new results. Link the evidence. Keep historical plans distinguishable and never advance a date without a substantive review.
+3. Reconcile RESEARCH_STATE.md, RESEARCH_LOG.md, NEXT_SESSION.md, hypothesis registry, knowledge graph, reports index, stage scores, banner, README, reader guide and site. Check prose as well as headings. Count certified results, Lean statements, modules, published papers and statements included in the collection separately. Use the reviewed Lean inventory and the collection builder's PROOF_NOTE_MODULES boundary. Never count a draft as published.
+4. For **every proof**, record a dated paper decision and the next step or reason to defer. Route the manuscript through `theorem-papers-lean4`. Summarize decisions and pending items daily. At 48 hours without a decision or progress, review the delay and record the blocker and next action. Do not infer publication approval from elapsed time.
+5. After integration regenerate the **five newest entries**, newest first on both home and README, alongside a distinct topical selection. Keep the complete ascending archive. Test against the source records, including the newest entry. Verify links, captions, readable figures and mobile layout. Confirm that a rerun leaves generated files unchanged.
+6. Report the checked revision, tests, limitations and publication status. Respect branch ownership and the designated publisher. A local build, merge and deployed release are separate events.

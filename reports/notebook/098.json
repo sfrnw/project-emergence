@@ -4,7 +4,7 @@
     "title": "Two mistakes on the same color",
     "lead": "Two mistakes can spoil a rewind less than one might expect. What matters here is which dots they start on.",
     "body": [
-      "We filled one half of a sheet with particles and left the other half almost empty. After 64 steps we changed two bits and ran the rule backward. When the mistakes began next door to each other, only 2.7 percent of the original difference in filling came back on average. When they began two links apart, 51.3 percent came back.",
+      "We almost filled one half of a sheet with particles and left the other half almost empty. After 64 steps we changed two bits and ran the rule backward. When the mistakes began next door to each other, only 2.7 percent of the original difference in filling came back on average. When they began two links apart, 51.3 percent came back.",
       "Imagine coloring neighboring dots black and white. Every step takes each particle to the other color. Mistakes that start on opposite colors can never meet. Two mistakes on black can interfere with each other, and the part that started on white still rewinds exactly.",
       "Was the sheet telling the particles which way to go? We drew lots at each dot to decide which links counted as straight ahead and kept those choices for the entire run. The gap between the two kinds of mistakes barely changed on average. One sheet missed our tolerance."
     ],

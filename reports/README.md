@@ -27,6 +27,7 @@ Read the summary for the finding and the technical report for the controls. Earl
 - Session 23 | [summary](daily/2026-12-24_session23_summary.md) | [technical](daily/2026-12-24_session23_technical.md) | [review](negative_results/adversarial_review_session23.md)
 - EXP-076 | [summary](daily/2026-12-31_exp076_summary.md) | [technical](daily/2026-12-31_exp076_technical.md) | [review](negative_results/adversarial_review_exp076.md)
 - EXP-078 | [summary](daily/2027-01-01_exp078_summary.md) | [technical](daily/2027-01-01_exp078_technical.md) | [review](negative_results/adversarial_review_exp078.md)
+- EXP-081 | [summary](daily/2027-01-01_exp081_summary.md) | [technical](daily/2027-01-01_exp081_technical.md)
 
 ## Locality and persistent links
 

@@ -1,31 +1,38 @@
-# Project Emergence — Research Roadmap
+# Project Emergence research roadmap
 
-## Phase 1: Foundation & Geometry from Information (Session 1)
-- [x] Environment inspection & reproducible repository bootstrap
-- [ ] Verified literature index (>= 25 primary papers across 6 theoretical domains, including critical literature)
-- [ ] Initial machine-readable knowledge graph (`knowledge/knowledge_graph.json`)
-- [ ] **EXP-001: Emergent Geometry from Information** (RQ01, RQ14, RQ15)
-  - Binary interacting agents on 7 graph families (ER random, regular, Watts-Strogatz small-world, Barabási-Albert scale-free, trees, 2D lattices as positive control, dynamically evolving graphs).
-  - Metric axiom verification across 5 candidate distance families.
-  - Geometry & graph reconstruction from state histories alone vs. shuffled-history and randomized-graph negative controls.
-  - System-size, coupling-strength, and observation-horizon sensitivity analysis (>= 30 seeds).
-- [ ] **EXP-002: Emergent Dimensionality** (RQ02, RQ15)
-  - Coordinate-free local graph rewriting rules across rule families, initial conditions, system sizes, and observation scales.
-  - Multi-estimator dimension profiles: volume-growth (Hausdorff-like) dimension, spectral dimension (heat kernel / random-walk return probability), and local neighborhood scaling.
-  - Full distribution reporting (zero cherry-picking of $d \approx 3$).
-- [ ] Interactive visualizations & v1 local Streamlit dashboard (`dashboard/app.py`).
-- [ ] Independent adversarial review and daily reports.
+Can the same rule grow a space, move an object through it and let each change the other? **That joint test remains open.** We can grow small sheets and, under a different rule, send a walker across them. A second walker can read its trail after we remove the first.
 
-## Phase 2: Reversibility, Observers & Discrete Curvature (Sessions 2–3)
-- [ ] **EXP-003: Emergent Arrow of Time** (RQ05) — explicitly reversible cellular automata (Margolus / Fredkin / Q2R Ising), coarse-grained vs. fine-grained entropy, mutual information, recurrence.
-- [ ] **EXP-004: Observer-Dependent Reality** (RQ06, RQ13, RQ14) — bounded-memory/range/resolution embedded observers inferring effective geometries and predictive laws.
-- [ ] **EXP-005: Information and Curvature** (RQ08) — Ollivier-Ricci & Forman-Ricci curvature vs. local information flow and transport, controlled against degree-preserving configuration models.
+1 January 2027 · Through [Notebook 101](docs/notebook/101.html) · [18 of 28 evidence checks](assets/progress.json) across seven stages. The score counts checks met under stated conditions. It gives no probability that a physical theory is true.
 
-## Phase 3: Universality, Persistent Objects & Self-Organizing Locality (Sessions 4–5)
-- [ ] **EXP-006: Universality** (RQ09, RQ10) — cross-substrate scaling comparisons (CA, graph rewriting, RBN, spin systems).
-- [ ] **EXP-007: Emergence of Persistent Objects** (RQ11) — spontaneous localized persistent/mobile structures vs. Conway/CA controls.
-- [ ] **EXP-008: Emergence of Locality** (RQ03, RQ04, RQ15) — coordinate-free adaptive interaction networks testing whether locality arises without being hard-coded in update rules.
+## What has held up
 
-## Phase 4: Synthesis, Formalization & Stress-Testing
-- [ ] Formal verification of selected discrete metric/graph theorems (if Lean 4 is installed later) or SymPy/algebraic proofs.
-- [ ] Synthesis of failure boundaries (RQ15): explicit characterization of regimes where emergent geometry fails or reduces to circular encoding.
+| Stage | Checks | Reviewed result | What still limits it |
+| --- | --- | --- | --- |
+| Metric | 3/4 | A [distance for fair bits](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md) obeys the triangle inequality. A [longer memory correction](reports/negative_results/adversarial_review_session19.md) cut false alarms from 30/30 to 0/30 on one noise test. | Distinct bits can have zero distance. Slower signals still fool the estimator. |
+| Space | 3/4 | [Holding one temperature](reports/negative_results/adversarial_review_exp075.md) closed 23 of 36 networks of 100 dots and 1 of 24 at 144. | The rule favors four links per dot and preserves connectivity. The frequency of larger sheets is uncertain. |
+| Locality | 3/4 | [Early wiring persisted](reports/negative_results/adversarial_review_exp066b.md). Of the final links, 56.8% at 48 dots and 52.8% at 64 were present after stage one. | All 16 networks retained flaws. Perfect closure and retention together remain open. |
+| Time | 3/4 | [Exact reversal](reports/negative_results/adversarial_review_exp071.md) worked on 40 eligible graphs. The [paired error test](reports/negative_results/adversarial_review_exp071b.md) held on 39 of 40 selected draws. | The graph stayed fixed. The inverse rule also mixes from the specially prepared start. |
+| Objects | 3/4 | A [pair of live dots](reports/negative_results/adversarial_review_exp076.md) moved straight for 200 ticks on all 39 closed sheets tested. | We chose the rule on a grid. Bent links often sent the pair back. Flatness is sufficient in these examples, with other routes possible. |
+| Scale | 2/4 | [Order grew as on a sheet](reports/negative_results/adversarial_review_exp073.md) up to 144 dots. | Paths were too short. A few shortcuts on a supplied grid can mimic the signal. |
+| Reality | 1/4 | [At equal weight](reports/negative_results/adversarial_review_exp062e.md) pairs stayed closer in 18/18 comparisons at 36 and 48 dots. | The [stronger comparison failed](reports/negative_results/adversarial_review_exp062d.md). The [trail experiment](reports/negative_results/adversarial_review_exp078.md) shows one-way influence. |
+
+## Next tests
+
+These are proposals. The [working plan](NEXT_SESSION.md) gives the controls and power calculations to settle before registering a new run.
+
+1. **Keep both walkers present.** [Notebook 100](docs/notebook/100.html) reports 49,102 turns at old links on crossing paths. Predict a change to the first walker caused by the second through links alone. Compare with the same memory stored in cells on a fixed grid. Check whether the network still supports a sheet.
+2. **Predict which sheet forms first.** [Counting by symmetry](reports/negative_results/adversarial_review_exp077.md) missed the individual shapes. The [escape-rate forecast](reports/negative_results/adversarial_review_exp079.md) expected 24.50 twisted squares in 100 fresh closures at 64 dots and saw 49. Only 19 of 32 runs closed at 100 dots. Test whether a damaged network remembers its last shape, keeping first arrivals from hot starts separate from long-run occupation.
+3. **Test scale without selecting the winners.** Measure every network at the same deadline, including failures to close. Compare growth of order and distance together against grids with matched defects. [Notebook 99's review](reports/negative_results/adversarial_review_session99.md) found that the surface reading added little to distance prediction once the bent links were counted.
+4. **Separate mixing from the starting conditions.** [Notebook 98](docs/notebook/098.html) changed local directions. Predict how much contrast should return if particles redistribute within each color, then compare fresh rewinds with an unrestricted shuffle.
+5. **Close the gap in the cost of a single sign reversal.** The [general lower bound](reports/negative_results/adversarial_review_session90.md) is 72.5. The minimum peak is 2687/36 [with deletions alone in the core](reports/negative_results/adversarial_review_session94.md) and [with at most one new core link on side eight](reports/negative_results/adversarial_review_session96.md). Can two new links lower it?
+
+## Where the original plan went
+
+The [opening roadmap](https://github.com/sfrnw/project-emergence/blob/db141b7a144a281bcafbc1701730531258e6bdf6/ROADMAP.md) recorded intended work before its outcomes were known. Its sessions and checkboxes describe that plan. The [Notebook](docs/notebook/index.html) records the actual sequence.
+
+| Original phase | Evidence now available |
+| --- | --- |
+| 1 · Information and geometry | EXP-001 and EXP-002 compared inferred distances and rewriting rules. [First review](reports/negative_results/adversarial_review_session1.md) · [Knowledge graph](knowledge/knowledge_graph.json) · [Public dashboard](docs/index.html) |
+| 2 · Reversibility, observers and curvature | EXP-003 through EXP-005 ran. The [second review](reports/negative_results/adversarial_review_session2.md) separates observer accuracy from target difficulty and curvature from graph structure. |
+| 3 · Scale, objects and locality | EXP-006 through EXP-008 led to [scaling controls](reports/negative_results/adversarial_review_session20.md), [collision tests](reports/negative_results/adversarial_review_session23.md) and [limits on persistent links](reports/negative_results/adversarial_review_session24.md). |
+| 4 · Proofs and failure boundaries | [Lean statement index](mathematics/lean/README.md) · [Theorem map and prior work](mathematics/FOUNDATIONAL_THEOREMS_MAP.md) · [Open questions RQ01–RQ15](OPEN_QUESTIONS.md) |

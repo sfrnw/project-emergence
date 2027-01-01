@@ -2,11 +2,11 @@
 
 **Aleksandr Safronov** · *in collaboration with AI*
 
-Mathematical papers with 80 statements formally verified in **Lean 4.37.1** ([`mathematics/lean/`](../lean/)).
+Mathematical papers with 98 statements formally verified in **Lean 4.37.1** ([`mathematics/lean/`](../lean/)).
 
 ## Collected Monograph
 
-- **[`project_emergence_theorems.pdf`](project_emergence_theorems.pdf)** ([GitHub Pages](https://sfrnw.github.io/project-emergence/papers/project_emergence_theorems.pdf)) — *Mathematical Foundations of Emergent Geometry, Locality, Reversibility, and Discrete Curvature Backreaction* (all 13 papers + Lean 4 verification index).
+- **[`project_emergence_theorems.pdf`](project_emergence_theorems.pdf)** ([GitHub Pages](https://sfrnw.github.io/project-emergence/papers/project_emergence_theorems.pdf)) — *Mathematical Foundations of Emergent Geometry, Locality, Reversibility, and Discrete Curvature Backreaction* (all 14 papers + Lean 4 verification index).
 
 ## Individual Papers
 
@@ -25,6 +25,7 @@ Mathematical papers with 80 statements formally verified in **Lean 4.37.1** ([`m
 | **XI** | Universal Non-Bipartite Magnetization Energy Gaps and Replica-Exchange Cancellation on Finite Simple Graphs | [`PDF`](paper_11_magnetization_energy_gap.pdf) | `BipartiteMagnetizationBound.lean & MagnetizationEnergyGap.lean` (9) |
 | **XII** | Magnetization Bias in Replica Exchange on Finite Graphs | [`PDF`](paper_12_replica_exchange.pdf) | `LambdaScaleHremdPumping.lean` (7) |
 | **XIII** | Curvature Averaging and the Energy of Three Finite Graph Configurations | [`PDF`](paper_13_positive_curvature_stabilization_emergent_gravity.pdf) | `Q4PinchOffNoGo.lean` (7) |
+| **XIV** | Travelers of Reversible Counting Rules on Square Surfaces | [`PDF`](paper_14_travelers_of_reversible_counting_rules.pdf) | `SecondOrderTravelers.lean, DominoRuns.lean & HistoryReversal.lean` (18) |
 
 ## Rebuilding
 

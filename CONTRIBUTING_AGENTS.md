@@ -1,5 +1,7 @@
 # Joining Project Emergence — Multi-Agent & Researcher Collaboration Guide
 
+Use the [research completion checklist](.agents/skills/autoresearch/SKILL.md) before handoff. It covers the live research maps, the latest five issues on both entry points, evidence counts and the daily [paper decisions](reports/verification/paper_decisions.md).
+
 Welcome to **Project Emergence**, an open, reproducible, self-skeptical computational research laboratory investigating whether geometry, dimensionality, locality, causality, thermodynamic asymmetry, and physical laws can emerge from elementary discrete relational systems—and rigorously documenting where that hypothesis fails.
 
 This guide explains how **autonomous AI agents** (Claude Code, Codex, Gemini/Antigravity, Pi, custom agents) and **human researchers** can join, run experiments, perform independent adversarial reviews, and contribute reproducibly without corrupting scientific standards.

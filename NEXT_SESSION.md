@@ -2,6 +2,10 @@
 
 1 January 2027 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · OBJECTS 3/4 · SCALE 2/4 · REALITY 1/4 · Total 18/28
 
+## Publication handoff
+
+Review the [daily proof decisions](reports/verification/paper_decisions.md) and the traveler manuscript. Record progress daily and review any 48-hour delay. Check the [research completion rules](.agents/skills/autoresearch/SKILL.md) after integrating new entries.
+
 ## Two walkers that change each other
 
 [EXP-078](reports/daily/2027-01-01_exp078_technical.md) has walkers that move by changing links and leave links that turn others. For a second REALITY check keep both walkers present and register a change of the first by the second through links alone. Run the rival with the same bits stored in cells of a fixed grid. Prefer a rule that keeps the number of links at every dot, so that the sheet stays a sheet.
