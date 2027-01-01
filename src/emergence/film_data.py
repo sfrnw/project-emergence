@@ -287,6 +287,16 @@ def record(stem):
             items = [dict(m=[f["u"], f["v"]], s=f"pair {f['dist']} step{'s' if f['dist'] != 1 else ''} apart") for f in g["sol_frames"]]
             panels.append(still_panel(title, g["positions"], g["edges"], items))
         return dict(panels=panels, labels=[f"step {f['t']}" for f in g["sol_frames"]], source="results/EXP-058/wave_movie_data.json")
+    if stem == "exp081-crash":
+        run = json.loads((ROOT/"reports/verification/crash_081.json").read_text(encoding="utf-8"))
+        # The closed sheet is cut open and laid flat. Links across the cut are left out of the drawing.
+        place = np.array(run["flat"])
+        whole = [e for e in run["edges"] if abs(place[e[0]]-place[e[1]]).sum() == 1]
+        panels = []
+        for p, title in zip(run["panels"], ("Both ends fit", "Moved over by one dot"), strict=True):
+            items = [dict(m=f["now"], h=[v for v in f["before"] if v not in f["now"]], s=f"{len(f['now'])} live dots") for f in p["frames"]]
+            panels.append(still_panel(title, np.column_stack([place, 0*place[:, 0]]), whole, items))
+        return dict(panels=panels, labels=[f"tick {t}" for t in range(len(run["panels"][0]["frames"]))], source="reports/verification/crash_081.json")
     if stem == "exp078-walkers":
         run = json.loads((ROOT/"reports/verification/walkers_078.json").read_text(encoding="utf-8"))
         # The closed sheet is cut open and laid flat. Links across the cut are left out of the drawing.
