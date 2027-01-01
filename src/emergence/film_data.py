@@ -186,7 +186,7 @@ def bits(cells, side):
 
 def networks():
     return [*NETS, "closing-torus", "exp019-sphere-vs-sheet", "exp022-3d-causal-wave", "exp047-single-rule-causal-wave",
-            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "exp076-particles", "exp077-shapes", "exp079-first", "handles-run", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
+            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "exp076-particles", "exp077-shapes", "exp079-first", "handles-run", "sheet-dissolves", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
 
 
 def film(stem, raw=False):
@@ -310,6 +310,11 @@ def record(stem):
         words = dict(start="start", hot="after the hot stage")
         return dict(panels=[network_panel([dict(f, pts=np.eye(run["n"], 3)) for f in run["frames"]], "64 dots", True)],
                     labels=[words.get(f["stage"]) or f"{f['step']:,} steps" for f in run["frames"]], source="reports/verification/growth_079.json")
+    if stem == "sheet-dissolves":
+        source = "research/astra/valence/limit/film.json"
+        run = json.loads((ROOT/source).read_text(encoding="utf-8"))
+        return dict(panels=[network_panel([dict(f, pts=np.eye(run["n"], 3)) for f in run["frames"]], "144 dots at one temperature", True)],
+                    labels=[f"{f['step']/1e6:g} million steps" if f["step"] else "a perfect sheet" for f in run["frames"]], source=source)
     if stem == "handles-run":
         source = "research/astra/valence/handles/film.json"
         run = json.loads((ROOT/source).read_text(encoding="utf-8"))

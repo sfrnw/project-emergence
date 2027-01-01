@@ -104,6 +104,11 @@ def sources(n):
         add("Pre-run clarification", "experiments/EXP-071/ADDENDUM.md")
         add("Independent replay", "reports/verification/check_071.py")
         add("All draws and exclusions", "results/EXP-071/summary.json")
+    if n == 104:
+        base = "research/astra/valence/limit/"
+        for label, file in (("Frozen test", "SPECIFICATION.md"), ("Amendment", "AMENDMENT.md"), ("Forecast", "FORECAST.md"), ("Full report", "REPORT.md"), ("Proof", "PROOF.md"),
+                            ("Separate check", "check.py"), ("All numbers", "judged.json")):
+            add(label, base + file)
     if n == 99:
         base = "research/astra/valence/handles/"
         for label, file in (("Frozen test", "SPECIFICATION.md"), ("Full report", "REPORT.md"), ("Proof", "PROOF.md"), ("Reading a surface", "read.py"),
