@@ -409,3 +409,7 @@ Four Lean modules are [reviewed](reports/negative_results/adversarial_review_lea
 ## Session 101 — 2027-01-01
 
 [EXP-079](reports/daily/2027-01-01_exp079_technical.md) tested the door idea of EXP-077 on 132 fresh networks. The frozen forecast fails at 64 dots (H120 refuted) and is unresolved at 100, where 19 of 32 closed. [Review](reports/negative_results/adversarial_review_exp079.md). [Film](docs/notebook/101.html) · 18/28.
+
+## Development comparison, 1 January 2027
+
+[EXP-083](reports/daily/2027-01-01_exp083_technical.md) tested finite spectral diagnostics against short paths, shuffles, blocks and thin grids. A change of grid proportions lowered the eight-mode slope by 0.326 without shortcuts. No universal diagnostic cleared the planning gate. [Review](reports/negative_results/adversarial_review_exp083.md). No registered hypothesis, stage credit or assigned entry yet.

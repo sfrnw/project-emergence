@@ -100,6 +100,10 @@ def sources(n):
         add("Every trajectory", "results/EXP-070j/summary.json")
         add("Independent comparator", "reports/verification/check_070j.py")
         add("Complete paired replay", "reports/verification/replay_070j.py")
+    if n == 85:
+        add("Later comparison of network vibrations", "reports/daily/2027-01-01_exp083_summary.md")
+        add("Spectra and shortcut controls", "reports/daily/2027-01-01_exp083_technical.md")
+        add("Review of the spectral comparison", "reports/negative_results/adversarial_review_exp083.md")
     if n == 83:
         add("Individual returns", "reports/verification/parity_071.py")
         add("Pre-run clarification", "experiments/EXP-071/ADDENDUM.md")

@@ -4,6 +4,8 @@
 
 ## Publication handoff
 
+The [EXP-083 development panel](reports/daily/2027-01-01_exp083_technical.md) is awaiting a notebook number. Keep both distance and low modes. Before considering a registered SCALE claim, match shape, cooling and defect density across sizes and include both shortcut densities. A falling slope alone also occurs on undamaged grids.
+
 Review the [daily proof decisions](reports/verification/paper_decisions.md) and the traveler manuscript. Record progress daily and review any 48-hour delay. Check the [research completion rules](.agents/skills/autoresearch/SKILL.md) after integrating new entries.
 
 ## Two walkers that change each other

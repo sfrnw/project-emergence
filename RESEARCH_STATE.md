@@ -2,6 +2,8 @@
 
 1 January 2027 · 123 suites · 28 certified theorems · 102 Lean statements · 111 reviews · [Latest figure](docs/notebook/101.html)
 
+The counts above describe the journal through entry 101. [EXP-083](reports/daily/2027-01-01_exp083_technical.md) is a later development comparison awaiting its journal number. The lowest eight vibration modes separate the four-swap control from the grown sample but miss the planning target for two swaps. Changing grid proportions can also lower the slope. SCALE stays at 2/4.
+
 [EXP-078](reports/daily/2027-01-01_exp078_summary.md) gives a reversible rule whose three-dot walkers move only by changing links, and whose leftover links turn later walkers. All gates pass on the 96 networks of EXP-075. The [review](reports/negative_results/adversarial_review_exp078.md) withholds a second REALITY check, because the influence runs one way.
 
 [EXP-079](reports/daily/2027-01-01_exp079_summary.md) froze a forecast of first shapes from escape rates. At 64 dots the twisted square grew 49 times against 24.5 expected. The [review](reports/negative_results/adversarial_review_exp079.md) rejects the forecast and keeps the stationary identity.

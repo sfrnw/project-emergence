@@ -95,6 +95,7 @@ Read the summary for the finding and the technical report for the controls. Earl
 - EXP-064 | [technical](daily/2026-12-28_exp064_technical.md) | [review](negative_results/adversarial_review_exp064.md)
 - EXP-072 | [summary](daily/2026-12-30_exp072_summary.md) | [technical](daily/2026-12-30_exp072_technical.md) | [review](negative_results/adversarial_review_exp072.md)
 - EXP-073 | [summary](daily/2026-12-30_exp073_summary.md) | [technical](daily/2026-12-30_exp073_technical.md) | [review](negative_results/adversarial_review_exp073.md)
+- EXP-083 | [summary](daily/2027-01-01_exp083_summary.md) | [technical](daily/2027-01-01_exp083_technical.md) | [review](negative_results/adversarial_review_exp083.md)
 - EXP-074 | [summary](daily/2026-12-31_exp074_summary.md) | [technical](daily/2026-12-31_exp074_technical.md) | [review](negative_results/adversarial_review_exp074.md)
 - EXP-075 | [summary](daily/2026-12-31_exp075_summary.md) | [technical](daily/2026-12-31_exp075_technical.md) | [review](negative_results/adversarial_review_exp075.md)
 - EXP-077 | [summary](daily/2026-12-31_exp077_summary.md) | [technical](daily/2026-12-31_exp077_technical.md) | [review](negative_results/adversarial_review_exp077.md)

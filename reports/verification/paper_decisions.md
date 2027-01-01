@@ -43,6 +43,8 @@ This initial inventory records editorial decisions on 1 January, without assigni
 
 ## Other proof candidates at handoff
 
+- [EXP-083](../daily/2027-01-01_exp083_technical.md) supplies a numerical counterexample on periodic grids and a power study. Keep the example with the measurements. The grid spectrum is classical. No new proof or manuscript is claimed.
+
 - [Handle reading](../../research/astra/valence/handles/PROOF.md) stays a working note pending review of the exceptions to the rim argument.
 - [Walker obstruction](../daily/2027-01-01_exp078_technical.md) stays with the study until separately reviewed as a mathematical result.
 - [Stationary passages](../daily/2027-01-01_exp079_technical.md) supply background for a failed prediction. Keep the distinction between stationary and fresh starts.
