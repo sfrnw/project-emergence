@@ -45,9 +45,12 @@ if __name__ == "__main__":
     out["exchange"] = dict(from_sheets=cold[0], from_random=hot[0], T=cold[1], share_sheets=cold[2], share_random=hot[2])
     out["same_at_144"] = float(gap)
     out["steps"] = steps
+    far = size(400, "histograms")
+    out["forecast"] = dict(size=400, runs=far["runs"], switch=far["switch"], error=float(np.std(far["runs"], ddof=1)/3**.5), passed=bool(.344 <= far["switch"] <= .354))
+    out["coefficient"] = {n: 1/t/np.log(n) for n, t in [*((n, q["switch"]) for n, q in used.items()), (400, far["switch"])]}
     out["L1"] = bool(abs(cold[0]-hot[0]) <= .02 and abs((cold[0]+hot[0])/2-used[64]["switch"]) <= .015)
     out["L2"] = bool(min(steps) > 3)
     out["L3"] = bool(np.mean(b[100]["ln_ratio"]) < 0 < np.mean(a[256]["ln_ratio"]))
     (HERE/"judged.json").write_text(json.dumps(out, separators=(",", ":"))+"\n", encoding="utf-8")
-    print(json.dumps({k: out[k] for k in ("switch", "same_at_144", "steps", "L1", "L2", "L3")}), "\nln ratio at .43", {n: np.round(q["ln_ratio"], 2).tolist() for n, q in used.items()},
+    print(json.dumps({k: out[k] for k in ("switch", "same_at_144", "steps", "L1", "L2", "L3", "forecast", "coefficient")}), "\nln ratio at .43", {n: np.round(q["ln_ratio"], 2).tolist() for n, q in used.items()},
           "\nhalf time", cold[0], hot[0])

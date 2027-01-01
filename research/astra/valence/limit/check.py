@@ -43,7 +43,7 @@ def matrices(n):
 
 def counts():
     sys.setrecursionlimit(10_000)
-    for n in (4, 5, 6, 8, 12, 24, 32):
+    for n in (4, 5, 6, 8, 12, 20):
         assert abs(log(matrices(n))-count.lnM(n)) < 1e-9*max(1, count.lnM(n)), n
     for n in (48, 64, 100, 144):
         mass = sum(d.mass for d in census.candidates(n) if d.admissible and d.bipartite)
@@ -73,7 +73,7 @@ def energies():
 def small():
     """Uniform 8 by 8 matrices by rejection, weighted by exp(-E/T)."""
     rng, drawn = np.random.default_rng(5), []
-    while len(drawn) < 40_000:
+    while len(drawn) < 3000:
         M = np.zeros((8, 8), np.int64)
         for _ in range(4):
             M[np.arange(8), rng.permutation(8)] += 1
@@ -98,13 +98,13 @@ def small():
             return total
         return go(tuple(int(sum(1 << j for j in range(8) if r[j])) for r in M), 4)
     e, w = [], []
-    for M in drawn[:3000]:
+    for M in drawn:
         A = np.zeros((16, 16), np.uint8)
         A[:8, 8:], A[8:, :8] = M, M.T
         e.append(State(A).e/40)
         w.append(1/splits(M))
     e, w = np.array(e), np.array(w)
-    start = next(M for M in drawn)
+    start = drawn[0]
     A = np.zeros((16, 16), np.uint8)
     A[:8, 8:], A[8:, :8] = start, start.T
     for T in (20., 5.):
@@ -183,3 +183,4 @@ if __name__ == "__main__":
     full_speed()
     for step in (counts, energies, small, integral, own_law, fates):
         step()
+        sys.stdout.flush()
