@@ -6,6 +6,8 @@
 
 [Something travels across the sheet](https://sfrnw.github.io/project-emergence/notebook/095.html) · A pair of live dots runs straight over every perfect sheet that our networks built. Bent links often throw it back along its own path. [What it cannot show](reports/negative_results/adversarial_review_exp076.md)
 
+[Counting the ways to be flat](https://sfrnw.github.io/project-emergence/notebook/097.html) · A count without fitted numbers comes close to the widths of 433 perfect sheets and misses their shapes. [Why our test was too weak](reports/negative_results/adversarial_review_exp077.md)
+
 [One new link leaves the peak unchanged](https://sfrnw.github.io/project-emergence/notebook/096.html) · On 64 dots, one new link away from the changing dot cannot improve the best route. [Five cases](research/astra/valence/oneadd/REPORT.md)
 
 [Eight places to open a link](https://sfrnw.github.io/project-emergence/notebook/094.html) · With deletions alone outside dot 0, the minimum peak stays at 2687/36 on every even square grid from side six. [Proof](research/astra/valence/balance/PROOF.md) · [See how the 56 starts connect](https://sfrnw.github.io/project-emergence/notebook/092.html)
@@ -41,7 +43,7 @@
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 13 Academic Papers</b></a> ·
   <a href="mathematics/lean/"><b>⚡ 80 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 105 AI Skeptic Audits</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 106 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>

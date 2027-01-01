@@ -106,3 +106,9 @@ def test_new_figures_match_the_archives():
         if (row["k"], row["p"], row["start"]) == (7, "4/5", 5):
             a, b = map(int, row["cdf"][-1].split("/"))
             assert f"{100*a/b:.2f}%</text>" in lines
+
+
+def test_dates_cross_the_new_year():
+    from datetime import date
+    from emergence.build_notebook import anchor
+    assert anchor(date(2026, 12, 31)) == "day31" and anchor(date(2027, 1, 1)) == "day2027-01-01"

@@ -248,6 +248,26 @@ def one_law(gh):
     return spins + law
 
 
+def shapes(gh):
+    """Three grown sheets, and the number of sheets by shortest loop against the count without fitted numbers."""
+    report = json.loads((ROOT/"results/EXP-077/summary.json").read_text(encoding="utf-8"))["result"]
+    movie = figure("All of these are perfectly flat", '<div class="film" data-film="exp077-shapes" data-src="data/exp077-shapes.js"></div>',
+                   "Every dot has four links and four squares around it in all three. They differ only in how they close. "
+                   "The loop is the shortest way around. Positions help display the links.", gh+"results/EXP-077/graphs.npz", "All sheets")
+    parts = []
+    for n in ("100", "64"):
+        rows, top = report[n]["loops"], 1.08*max(max(q) for q in report[n]["loops"].values())
+        parts.append(f'<h4 class="rule-name">{n} dots, {report[n]["sheets"]} sheets</h4>' + "".join(
+            bar(top, f"Loop {k}, predicted", f"{b:.0f}") + bar(top, f"Loop {k}, grown", str(a), "accent") for k, (a, b) in rows.items()))
+    names = {"diagonal-10-10-0": "Twisted square", "torus-10-0-10": "Plain ring", "torus-10-2-10": "Ring shifted by two", "torus-100-39-1": "Slanted ring"}
+    rows = report["100"]["shapes"]
+    odd = "".join(bar(60, f"{label}, predicted", f"{rows[k][1]:.1f}") + bar(60, f"{label}, grown", str(rows[k][0]), "accent") for k, label in names.items())
+    return (movie + figure("How wide are the sheets?", "".join(parts), "The prediction counts how many ways each shape can be put together. No number was fitted.",
+                           gh+"results/EXP-077/summary.json", "Every run")
+            + figure("Where counting fails", odd, "Four of the 25 shapes with 100 dots, all with a loop of 10. We picked them because they miss the prediction.",
+                     gh+"results/EXP-077/summary.json", "Every shape"))
+
+
 def particles(gh):
     """Two recorded particle runs, the share that keeps a straight path, and the fate of the others."""
     report = json.loads((ROOT/"results/EXP-076/summary.json").read_text(encoding="utf-8"))
@@ -621,6 +641,8 @@ def illustration(note, gh, charts, movies):
         return curvature_map(gh)
     if note["ref"] == "EXP-070j":
         return spacing_visits(data + "summary.json")
+    if n == 97:
+        return shapes(gh)
     if n == 95:
         return particles(gh)
     if n == 93:

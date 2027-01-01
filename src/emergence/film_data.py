@@ -186,7 +186,7 @@ def bits(cells, side):
 
 def networks():
     return [*NETS, "closing-torus", "exp019-sphere-vs-sheet", "exp022-3d-causal-wave", "exp047-single-rule-causal-wave",
-            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "exp076-particles", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
+            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "exp076-particles", "exp077-shapes", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
 
 
 def film(stem, raw=False):
@@ -287,6 +287,17 @@ def record(stem):
             items = [dict(m=[f["u"], f["v"]], s=f"pair {f['dist']} step{'s' if f['dist'] != 1 else ''} apart") for f in g["sol_frames"]]
             panels.append(still_panel(title, g["positions"], g["edges"], items))
         return dict(panels=panels, labels=[f"step {f['t']}" for f in g["sol_frames"]], source="results/EXP-058/wave_movie_data.json")
+    if stem == "exp077-shapes":
+        runs = json.loads((ROOT/"results/EXP-077/summary.json").read_text(encoding="utf-8"))["runs"]["100"]
+        panels = []
+        with np.load(ROOT/"results/EXP-077/graphs.npz") as z:
+            for shape, title in (("axial-5-20-1", "A thin tube, loop 6"), ("diagonal-10-10-0", "The commonest, loop 10"), ("torus-50-14-2", "The widest ring, loop 14")):
+                run = next(r["run"] for r in runs if r["shape"] == shape)
+                A = z[f"A_100_{run}"]
+                count = sum(r["shape"] == shape for r in runs)
+                item = dict(s=f"grew {count} times in 193 sheets")
+                panels.append(still_panel(title, np.eye(100, 3), np.argwhere(np.triu(A)).tolist(), [item, dict(item)]))
+        return dict(panels=panels, labels=["three perfect sheets of 100 dots"]*2, source="results/EXP-077/graphs.npz")
     if stem == "exp076-particles":
         runs = json.loads((ROOT/"reports/verification/particles_076.json").read_text(encoding="utf-8"))
         panels = []

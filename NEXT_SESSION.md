@@ -1,10 +1,14 @@
-# Next steps after allowing one new grid link
+# Next steps after counting the shapes of sheets
 
 31 December 2026 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · OBJECTS 3/4 · SCALE 2/4 · REALITY 1/4 · Total 18/28
 
 ## A traveler that meets a defect
 
 [EXP-076](reports/daily/2026-12-31_exp076_technical.md) found that bent links throw most travelers back along their path. Register scattering on fresh open networks. Predict from the local links alone whether a traveler returns, passes or grows, with swapped tori and shuffled twins as rivals. The larger goal is a traveler that also moves links, so that matter and geometry act on each other under one rule. That would address REALITY.
+
+## Doors into a shape
+
+[EXP-077](reports/daily/2026-12-31_exp077_technical.md) rejects pure counting for the shapes of first sheets. Detailed balance suggests P(first shape = G) proportional to exit rate(G) / |Aut G|. Measure exit rates at T = 0.43 from prepared sheets of all shapes with 64 and 100 vertices, freeze the law, and predict first closures on fresh seeds. Gate the exact test over shapes, with counting as the rival. Long runs with many closures should test whether occupancy returns to 1/|Aut|.
 
 ## Large sheets fast enough for a test of SCALE
 

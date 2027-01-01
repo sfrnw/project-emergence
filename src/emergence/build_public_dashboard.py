@@ -9,6 +9,7 @@ open-air interactive 3D figures, quiet expandable technical drawers, and LaTeX b
 from __future__ import annotations
 
 import csv
+from datetime import date
 import json
 from html import escape
 from pathlib import Path
@@ -18,6 +19,12 @@ DOCS = ROOT / "docs"
 DOCS.mkdir(parents=True, exist_ok=True)
 GH = "https://github.com/sfrnw/project-emergence"
 RAW = "https://raw.githubusercontent.com/sfrnw/project-emergence/main"
+
+
+def latest_month():
+    """Month of the newest daily report, for the cover."""
+    newest = max(p.name[:10] for p in (Path(__file__).resolve().parents[2]/"reports/daily").glob("20??-??-??_*.md"))
+    return f"{date.fromisoformat(newest):%B %Y}"
 
 
 def _load(rel: str) -> dict:
@@ -845,7 +852,7 @@ def build_dashboard() -> Path:
   <!-- COVER -->
   <header class="cover-head">
     <div><div class="cover-word">emergence</div><div class="cover-tag">An open notebook on space, time and particles built from simple bits</div></div>
-    <a class="cover-no" href="notebook/{stats['sessions']:03}.html" aria-label="Latest notebook entry">{stats['sessions']}<small>December 2026</small></a>
+    <a class="cover-no" href="notebook/{stats['sessions']:03}.html" aria-label="Latest notebook entry">{stats['sessions']}<small>{latest_month()}</small></a>
   </header>
   <section class="cover">
     <div>
