@@ -1080,21 +1080,22 @@ def build_dashboard() -> Path:
   <noscript>{fallback}</noscript>
 
   <!-- § 3 · THREE VISUAL STORIES & SIMULATION FILMSTRIP -->
-  <h2 id="visual-stories"><span class="sec-num">§ 3</span> Three Big Surprises — Explained Visually</h2>
+  <h2 id="visual-stories"><span class="sec-num">§ 3</span> Three Surprises in Pictures</h2>
   <p class="sec-lead">
-    Each 10-second editorial diagram summarizes a sharp counterexample or independent audit. Click any plate to open full size, or read the complete <a href="visual_guide/emergence_visual_guide.pdf" target="_blank"><b>Visual Guide in Eight Plates (PDF) ↗</b></a>.
+    Each card shows one finding with its numbers. Click a card to enlarge it, or read the earlier <a href="visual_guide/emergence_visual_guide.pdf" target="_blank"><b>Visual Guide in Eight Plates (PDF) ↗</b></a>.
   </p>
 
   <div class="plates-3">
     <article class="plate-item">
       <a href="cards/ollivier-ricci-dilemma.png" target="_blank" style="border:none">
-        <img src="cards/ollivier-ricci-dilemma.png" alt="Why local curvature won't build flat 2D space" loading="lazy" />
+        <img src="cards/ollivier-ricci-dilemma.png" alt="Shares of clumped, flat and shortcut links behind each average curvature" loading="lazy" />
       </a>
-      <h4>Why local curvature traps networks between islands and shortcuts</h4>
-      <p>When a network looks "flat on average" (κ ≈ −0.01), only 16% of links are actually flat—clumps and bridges cancel out. Penalize both and every bridge snaps (0/18 runs).</p>
+      <h4>Flat on average is not flat</h4>
+      <p>One rule favors shortcuts. At half strength the average curvature of networks with 100 dots is near zero, yet only 15% of their links are flat. Clumps and shortcuts cancel. In the 23 sheets that a later rule closed, every link is flat.</p>
       <div class="source-links">
-        <a href="{GH}/blob/main/reports/verification/README.md" target="_blank">Corrected Data ↗</a>
-        <a href="{GH}/blob/main/experiments/EXP-008l/SPECIFICATION.md" target="_blank">EXP-008l Spec ↗</a>
+        <a href="{GH}/blob/main/reports/verification/link_shares.json" target="_blank">Link counts ↗</a>
+        <a href="notebook/015.html">The rule</a>
+        <a href="notebook/093.html">The closed sheets</a>
       </div>
     </article>
 
@@ -1112,13 +1113,13 @@ def build_dashboard() -> Path:
 
     <article class="plate-item">
       <a href="cards/ai-vs-ai-audit.png" target="_blank" style="border:none">
-        <img src="cards/ai-vs-ai-audit.png" alt="How a rival AI verified 4 crystals and froze EXP-040 before data" loading="lazy" />
+        <img src="cards/ai-vs-ai-audit.png" alt="A network of 36 dots that six cuts split in half, where our program found eight" loading="lazy" />
       </a>
-      <h4>AI vs. AI: how a rival referee froze our own run before launch</h4>
-      <p>Self-review checks syntax; a hostile rival AI hunts counterexamples. It verified all 4 flat crystals from scratch—and caught a 36-node cut bug plus K₁₈,₁₈ before data ran.</p>
+      <h4>A second AI found a hole in our test</h4>
+      <p>We wanted networks that are hard to split in two. Our program missed the easiest split of this one and would have let it pass. We repaired the test before the experiment produced any data. The same referee rebuilt the 4 flat surfaces of two earlier studies.</p>
       <div class="source-links">
         <a href="{GH}/blob/main/reports/negative_results/cross_model_audit_astra_exp020_038.md" target="_blank">Referee Report ↗</a>
-        <a href="{GH}/blob/main/research/astra/A01/proof_reaudit_ff09fd3.md" target="_blank">Proof Re-Audit ↗</a>
+        <a href="{GH}/blob/main/experiments/EXP-040/AMENDMENT_1.md" target="_blank">Repair ↗</a>
       </div>
     </article>
   </div>
@@ -1145,7 +1146,7 @@ def build_dashboard() -> Path:
     </article>
     <article class="plate-item">
       <div class="film" data-film="exp026-highq-fragmentation" data-src="notebook/data/exp026-highq-fragmentation.js"></div>
-      <h4>Why too many spin copies shatter space into tiny gems (EXP-026)</h4>
+      <h4>Too many spin copies break a network into islands (EXP-026)</h4>
       <p>Couple 384 spin copies to a graph: ferromagnetic spins break it into 5-dot K₅ islands; antiferromagnetic spins build 100% exact K₄,₄ bicliques (32/32)—confirming our fragmentation theorem.</p>
       <div class="source-links">
         <a href="{GH}/blob/main/reports/daily/2026-12-27_exp026_technical.md" target="_blank">EXP-026 Report ↗</a>
@@ -1184,7 +1185,7 @@ def build_dashboard() -> Path:
   <div class="plates-2">
     <article class="plate-item">
       <div class="film" data-film="exp020b-disk-echo" data-src="notebook/data/exp020b-disk-echo.js"></div>
-      <h4>Flip 1 bit, rewind time, watch chaos erupt (EXP-020c)</h4>
+      <h4>Flip one bit, then rewind (EXP-020c)</h4>
       <p>Every rule here is 100% bit-reversible (0/480 rewind errors untouched). Flip one bit before rewinding: rules that break hidden diagonal line symmetries scramble <strong>12×–21×</strong> harder.</p>
       <div class="source-links">
         <a href="{GH}/blob/main/reports/daily/2026-12-27_exp020c_technical.md" target="_blank">EXP-020c Report ↗</a>
