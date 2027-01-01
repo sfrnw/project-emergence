@@ -159,11 +159,14 @@ def trial(job):
         B = change(A, move)
         seed = rng.integers(1, 2**63-1)
         state = list(law._compute_full_state(B))
-        hit, steps = follow(B, S, state, seed, t/100, 2_000_000, (16*n+99)//100,
+        limit = 100_000_000 if namespace == 2 else 2_000_000
+        hit, steps = follow(B, S, state, seed, t/100, limit, (16*n+99)//100,
                             prepared=(A, decks(n)[i].key))
         rows.append([move.tolist(), int(seed), hit, steps])
+        if steps > 2_000_000:
+            print("Extended", n, i, j, hit, steps, flush=True)
         if hit is None:
-            save_json(path.with_suffix(".paused"), rows)
+            save_json(path.with_suffix(f".paused{limit}"), rows)
             raise RuntimeError("Unresolved excursion", job, j)
     result = dict(n=n, index=i, t=t, key=decks(n)[i].key, mass=mass, rows=rows, offset=offset,
                   seconds=time.perf_counter()-start)

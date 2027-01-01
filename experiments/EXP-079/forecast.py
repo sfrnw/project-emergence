@@ -142,6 +142,13 @@ def main():
     power_grid = {n: {m: power(n, forecast[n], m) for m in grid}
                   for n, grid in [(64, [40, 60, 80, 100, 120, 160, 200]), (100, [8, 12, 16, 24, 32, 48, 64, 96, 128])]}
     write_once(OUT/"pilot.json", pilot)
+    pauses = {path.stem: json.loads(path.read_text()) for path in sorted((ROOT/"tmp/exits").glob("*.paused"))}
+    for k, partial in pauses.items():
+        rows = json.loads((ROOT/"tmp/exits"/(k+".json")).read_text())["rows"]
+        end = len(partial)-1
+        assert partial[:end] == rows[:end] and partial[end][:2] == rows[end][:2]
+        assert partial[end][2:] == [None, 2000000] and rows[end][3] > 2000000
+    write_once(OUT/"pauses.json", pauses)
     with (OUT/"exits.json.gz").open("xb") as target:
         target.write(gzip.compress(json.dumps(exits, separators=(",", ":")).encode(), mtime=0))
     write_once(OUT/"forecast.json", forecast)
