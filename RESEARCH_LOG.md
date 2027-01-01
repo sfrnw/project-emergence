@@ -394,6 +394,10 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 
 [EXP-071b](reports/daily/2027-01-01_exp071b_technical.md) passed on 39 of 40 fixed draws after protocol 4dc0473. Reversed labels reproduced every integer at 579ad2f. The [review](reports/negative_results/adversarial_review_exp071b.md) records the failed agreement on draw 2 at 36 sites. [Figure](docs/notebook/098.html) · TIME 3/4 · 18/28.
 
+## 1 January 2027 — Proofs about travelers
+
+Four Lean modules are [reviewed](reports/negative_results/adversarial_review_lean_travelers.md) and part of the library. No finite pattern of a reversible rule that counts linked neighbors [travels on the grid](mathematics/proofs/no_travelers_under_neighbor_counts.md) in two or more dimensions, and every [domino](mathematics/proofs/domino_runs_on_square_surfaces.md) runs forever on every bipartite square surface. These two count as certified results, now 28. The [reversal](mathematics/proofs/when_history_runs_backward.md) and [symmetry weight](mathematics/proofs/tied_shapes_weigh_inverse_symmetry.md) statements are classical. The library holds 102 statements.
+
 ## 1 January 2027 — Session 99 · Flaws in open networks
 
 [All 140 eligible open networks](research/astra/valence/handles/REPORT.md) of EXP-073 and EXP-074 can be read as closed surfaces with extra handles or crosscaps. Both registered criteria passed. The [review](reports/negative_results/adversarial_review_session99.md) showed that lightly damaged sheets pass too, and two statements were withdrawn. At equal handle number grown networks have 2.2 large faces, randomly damaged sheets 5.4. [Notebook 99](docs/notebook/099.html). Total unchanged at 18/28.

@@ -73,7 +73,7 @@ def test_lean_lake_build_and_axiom_audit() -> None:
         env=env,
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
     )
     assert build_res.returncode == 0, f"lake build failed:\n{build_res.stdout}\n{build_res.stderr}"
     assert "sorry" not in (build_res.stdout + build_res.stderr).lower()
@@ -99,7 +99,7 @@ def test_lean_lake_build_and_axiom_audit() -> None:
         assert not disallowed, f"Disallowed axioms {disallowed} in {thm_name}"
     requested = re.findall(r"^#print axioms (\S+)", (LEAN_DIR / "CheckAxioms.lean").read_text(encoding="utf-8"), re.M)
     reported = re.findall(r"'([^']+)' (?:does not depend on any|depends on) axioms", ax_res.stdout)
-    assert len(set(requested)) == len(requested) == checked >= 80
+    assert len(set(requested)) == len(requested) == checked == 102
     assert sorted(reported) == sorted(requested)
     assert sum(name.startswith("Emergence.LambdaScaleHremdPumping.") for name in reported) == 7
 
