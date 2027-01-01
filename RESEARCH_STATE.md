@@ -1,6 +1,8 @@
-# Project Emergence after counting the shapes of sheets
+# Project Emergence after the paired rewind study
 
-31 December 2026 · 120 suites · 26 certified theorems · 80 Lean statements · 106 reviews · [Latest figure](docs/notebook/097.html)
+1 January 2027 · 121 suites · 26 certified theorems · 80 Lean statements · 107 reviews · [Latest figure](docs/notebook/098.html)
+
+[EXP-071b](reports/daily/2027-01-01_exp071b_summary.md) passed the paired rewind comparison on 39 of 40 selected draws. The [review](reports/negative_results/adversarial_review_exp071b.md) limits the claim to the tested replacement of local directions. TIME stays at 3/4 and the total at 18/28.
 
 [EXP-077](reports/daily/2026-12-31_exp077_summary.md) compared the shapes of 433 self-grown sheets with weights 1/|Aut|. The shortest loops come close, single shapes do not, and the exact test rejects pure counting. The [independent review](reports/negative_results/adversarial_review_exp077.md) finds the registered gates too weak and points to unequal rates of entry. The total stays at 18/28.
 

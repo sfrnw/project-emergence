@@ -131,3 +131,4 @@ Read the summary for the finding and the technical report for the controls. Earl
 - EXP-020b | [summary](daily/2026-12-27_exp020b_summary.md) | [technical](daily/2026-12-27_exp020b_technical.md) | [review](negative_results/adversarial_review_exp020b.md)
 - EXP-020c | [summary](daily/2026-12-27_exp020c_summary.md) | [technical](daily/2026-12-27_exp020c_technical.md) | [review](negative_results/adversarial_review_exp020c.md)
 - EXP-071 | [summary](daily/2026-12-30_exp071_summary.md) | [technical](daily/2026-12-30_exp071_technical.md) | [review](negative_results/adversarial_review_exp071.md)
+- EXP-071b | [summary](daily/2027-01-01_exp071b_summary.md) | [technical](daily/2027-01-01_exp071b_technical.md) | [review](negative_results/adversarial_review_exp071b.md)
