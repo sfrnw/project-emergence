@@ -115,7 +115,7 @@ def boundary(A, S, state, threshold):
         return classify(nx.from_numpy_array(A)).key
 
 
-def follow(B, S, state, seed, T, limit, threshold, check_start=True):
+def follow(B, S, state, seed, T, limit, threshold, check_start=True, prepared=None):
     watch = np.array([threshold, 0], np.int64)
     elapsed = 0
     hit = boundary(B, S, state, threshold) if check_start else None
@@ -126,33 +126,43 @@ def follow(B, S, state, seed, T, limit, threshold, check_start=True):
                                               steps, .005, .96, np.uint64(seed), watch)
         elapsed += int(watch[1]) or steps
         if watch[1]:
+            if prepared is not None and np.array_equal(B, prepared[0]):
+                return prepared[1], elapsed
             hit = boundary(B, S, state, threshold)
     return hit, elapsed
 
 
-def trial(job):
-    namespace, folder, n, i, t, reps = job
-    path = ROOT/"tmp"/folder/f"{n}_{i}_{t}.json"
-    if path.exists():
-        return json.loads(path.read_text())
-    start = time.perf_counter()
+@lru_cache(2)
+def distribution(n, i, t):
     A, S = prepare(n, i)
     moves, w = first(A, S, np.argwhere(np.triu(A)), t/100)
     mass = dict(zip(("add", "delete", "local", "global"), w.sum(0).tolist()))
-    cumulative = np.cumsum(w.sum(1))
+    return A, S, moves, mass, np.cumsum(w.sum(1))
+
+
+def trial(job):
+    namespace, folder, n, i, t, reps, *block = job
+    tag = "_"+str(block[0]) if block else ""
+    path = ROOT/"tmp"/folder/f"{n}_{i}_{t}{tag}.json"
+    if path.exists():
+        return json.loads(path.read_text())
+    start = time.perf_counter()
+    A, S, moves, mass, cumulative = distribution(n, i, t)
+    offset = block[0]*reps if block else 0
     rows = []
-    for j in range(reps):
+    for j in range(offset, offset+reps):
         rng = np.random.default_rng([79079, namespace, n, t, i, j])
         move = moves[np.searchsorted(cumulative, rng.random()*cumulative[-1])]
         B = change(A, move)
         seed = rng.integers(1, 2**63-1)
         state = list(law._compute_full_state(B))
-        hit, steps = follow(B, S, state, seed, t/100, 2_000_000, (16*n+99)//100)
+        hit, steps = follow(B, S, state, seed, t/100, 2_000_000, (16*n+99)//100,
+                            prepared=(A, decks(n)[i].key))
         rows.append([move.tolist(), int(seed), hit, steps])
         if hit is None:
             save_json(path.with_suffix(".paused"), rows)
             raise RuntimeError("Unresolved excursion", job, j)
-    result = dict(n=n, index=i, t=t, key=decks(n)[i].key, mass=mass, rows=rows,
+    result = dict(n=n, index=i, t=t, key=decks(n)[i].key, mass=mass, rows=rows, offset=offset,
                   seconds=time.perf_counter()-start)
     save_json(path, result)
     return result
@@ -167,5 +177,19 @@ def pilot():
                   sum(r[3] for r in d["rows"]), d["seconds"], flush=True)
 
 
+def production():
+    jobs = []
+    for n in (100, 64):
+        for i in range(len(decks(n))):
+            d = json.loads((ROOT/"tmp/pilot"/f"{n}_{i}_43.json").read_text())
+            times = 4 if sum(d["mass"].values()) > 5e-6 else 1
+            jobs.extend((2, "exits", n, i, 43, 512, j)
+                        for j in range((8 if n == 100 else 4)*times))
+    with ProcessPoolExecutor(5) as pool:
+        for d in pool.map(trial, jobs, chunksize=4):
+            print(d["key"], d["offset"], sum(r[2]=="D" for r in d["rows"]),
+                  sum(r[3] for r in d["rows"]), d["seconds"], flush=True)
+
+
 if __name__ == "__main__":
-    pilot()
+    production() if sys.argv[1:] == ["production"] else pilot()
