@@ -258,10 +258,12 @@ def walkers(gh):
                    gh+"reports/verification/walkers_078.json", "Recorded runs")
     written, share = report["written"], lambda a, b: f"{100*a/b:.0f}%"
     cross, free = written["cross"], written["free"]
-    rows = [("Old link across the path", share(cross["back"], sum(cross.values())), "accent"), ("No old link in the way", "0%")]
-    turn = figure("Who turned back?", "".join(bar(100, *q) for q in rows),
-                  f"{sum(cross.values()):,} walkers met an old link and {sum(free.values()):,} had a clear path. We named the moment of every turn in advance. "
-                  "The second group is compared only along the stretch we had checked beforehand.", gh+"results/EXP-078/summary.json", "Every walker")
+    rows = [("Old link across the path", share(report["cross_right"], 1), "accent"),
+            ("No old link in the way", share(1 - report["free_right"], 1))]
+    turn = figure("Who left the expected path on the tested stretch?", "".join(bar(100, *q) for q in rows),
+                  f"All {sum(cross.values()):,} walkers meeting a mark turned at one of two predicted ticks. "
+                  f"All {sum(free.values()):,} with a clear path stayed on course for the tested stretch. "
+                  f"Later {free['back']:,} of those turned back.", gh+"results/EXP-078/summary.json", "Every walker")
     rows = [("Perfect sheets", "100%", "accent"), ("Networks with bent links", f"{100*report['open_three']:.0f}%"), ("Shuffled links", f"{100*report['twin_three']:.0f}%"),
             ("Perfect sheets, links frozen", "0%")]
     if not (report["shortest"] >= 3 and report["frozen_most"] == 3 and free["melt"] == 0 == cross["kept"]):
