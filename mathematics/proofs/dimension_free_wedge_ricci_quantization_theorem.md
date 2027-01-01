@@ -116,6 +116,8 @@ Since $G$ is connected, every vertex has degree in either a singleton $\{d\}$ ($
 
 ## 4. Proof of Part 3 (Exact Dimensional Staircase)
 
+*Earlier source.* [Trugenberger 2015](https://arxiv.org/abs/1501.01408) (equations 2 to 4) combines the spin and wedge terms and finds the same interval 4D − 2 < r < 4D for degree 2D. The flatness classification, the exclusion of odd degrees and the curvature threshold are added here.
+
 For any $(S, G) \in \{-1, +1\}^N \times \mathcal{G}_N$, write $-J\sum_{\{i,j\}\in E} S_i S_j = \sum_{\{i,j\}\in E} |J|(1 + S_i S_j) - \frac{|J|}{2}\sum_{i=1}^N d_i$ (using $J < 0$ and $\sum_{i=1}^N d_i = 2|E|$). Substituting into $H(S, G)$ yields the exact decomposition
 $$H(S, G) = \underbrace{\sum_{\{i,j\}\in E} |J|(1 + S_i S_j)}_{\ge 0} + \sum_{i=1}^N f(d_i) + \underbrace{\gamma\sum_{e\in E}\kappa_{\mathrm{OR}}^{(1/2)}(e)^2}_{\ge 0} + \underbrace{\eta\sum_{u<v}\max\!\big(0, (A^2)_{uv} - 2\big)^2}_{\ge 0},$$
 where $f(d) = -\frac{|J|}{2} d + \alpha\binom{d}{2} = \frac{\alpha}{2} d(d - 1 - r)$. The discrete first difference is

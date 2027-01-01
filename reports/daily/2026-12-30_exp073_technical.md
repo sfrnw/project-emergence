@@ -30,7 +30,7 @@ Brackets are 95% percentile intervals from 20,000 resamples of whole networks. N
 
 ## What speaks against a flat large scale
 
-These quantities were registered without gates, and they came out unfavorably.
+These quantities were registered without gates, and they came out unfavorably. [Newman and Watts 1999](https://arxiv.org/abs/cond-mat/9904419) give the length beyond which shortcuts take over.
 
 | Quantity | Grown | Flat torus | Solid, equal sizes | Shuffled |
 |---|---:|---:|---:|---:|

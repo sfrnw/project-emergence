@@ -9,6 +9,8 @@
 
 ## Setup & Single Coordinate-Free Hamiltonian
 
+*Earlier sources.* [Kelly, Trugenberger and Biancalana 2019](https://arxiv.org/abs/1901.09870) use the same limit on shared squares as a hard condition and treat flat graphs as locally a grid. The square tilings of the torus and the Klein bottle were classified by C. Thomassen (Trans. AMS, 1991), as described in [Wang, Cong and Xu](https://arxiv.org/abs/2610.03770). The Hamiltonian below counts no squares directly. On these graphs its curvature term is a function of the number of squares on each link.
+
 Let $G = (V, E)$ be a finite connected simple graph on $N = |V|$ vertices with adjacency matrix $A \in \{0, 1\}^{N \times N}$, vertex degrees $d_i := \sum_j A_{ij}$, common-neighbor counts $\mathrm{cn}(u, v) := (A^2)_{uv}$ for $u \neq v$, and exact $\alpha_{\mathrm{ORC}} = \frac{1}{2}$ lazy-walk Ollivier–Ricci edge curvature $\kappa_{\mathrm{OR}}(e) := 1 - W_1(\mu_u, \mu_v)$. Let $S \in \{-1, +1\}^N$ be a single Ising spin field. Consider the single coordinate-free, zero-square-counting Hamiltonian
 $$H(S, G) := -J \sum_{\{i,j\} \in E(G)} S_i S_j + \gamma \sum_{e \in E(G)} \kappa_{\mathrm{OR}}(e)^2 + \lambda \sum_{i=1}^{N} (d_i - 4)^2 + \eta \sum_{1 \le u < v \le N} \max\!\big(0,\; (A^2)_{uv} - 2\big)^2$$
 with parameters $J < 0$, $\gamma > 0$, $\eta > 0$, and $\lambda > \frac{|J|}{2}$.
