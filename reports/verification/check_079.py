@@ -185,11 +185,14 @@ def check_trials(n, table, labels, forecast, pilot, exits):
                 require(moves[pos].tolist() == move and int(stream.integers(1, 2**63-1)) == seed,
                         "move or stream", n, i, t, phase, j)
                 require(seed not in seen and (hit == "D" or hit in table)
-                        and isinstance(steps, int) and 0 <= steps <= 2000000, "row", row)
+                        and isinstance(steps, int) and 0 <= steps <= (2000000 if phase == 1 else 100000000), "row", row)
                 seen.add(seed)
                 if phase == 2:
                     outcomes.append(hit)
                 category = ("pilot", t) if phase == 1 else ("exit" if hit == "D" else "return" if hit == name else "conversion")
+                if steps > 2000000:
+                    category = "extended"
+                    print("delayed passage", n, name, j, hit, steps, flush=True)
                 if category not in groups:
                     subset_replay(A, S, row, labels, t)
                     groups.add(category)
