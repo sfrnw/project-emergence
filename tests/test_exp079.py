@@ -90,3 +90,24 @@ def test_shape_tests_reject_a_concentration_and_keep_a_match():
     assert f.tails(np.full(5, 20), p, alternative, rng, 9999)["p"][0] == 1.
     assert max(f.tails(np.array([60, 10, 10, 10, 10]), p, alternative, rng, 9999)["p"]) < .0125
     assert f.interval(0, 100)[0] == 0 and f.interval(100, 100)[1] == 1
+
+
+def test_restart_preserves_first_hit(tmp_path, monkeypatch):
+    """Resume a near-sheet with a noncanonical neighbor order, independent of fresh starts."""
+    import run_exp079 as study
+    monkeypatch.setattr(study, "PARTS", tmp_path)
+    A, S = d.prepare(64, 0)
+    moves, w = d.first(A, S, np.argwhere(np.triu(A)), .43)
+    B = d.change(A, moves[w.sum(1).argmax()])
+    state = list(d.law._compute_full_state(B))
+    seed = np.uint64(13579)
+    state[4], state[5], _, accepted, seed = d.run(
+        S, B, *state, -3., 10., 7.5, 2., .43, 10, .005, .96, seed, np.array([0, 0]), True)
+    assert not accepted
+    target = tmp_path/"64_999.state.npz"
+    np.savez_compressed(target, A=B, S=S, seed=np.uint64(seed), A2=state[0], adj=state[1],
+                        deg=state[2], k=state[3], k2=state[4], c=state[5], steps=10, limit=50010, seconds=0.)
+    hit, elapsed = d.follow(B, S, state, seed, .43, 50000, 0)
+    with np.load(study.grow((64, 999, 50010))) as result:
+        assert hit and str(result["shape"]) == hit and int(result["closed"]) == elapsed+10
+        assert np.array_equal(result["A"], B)
