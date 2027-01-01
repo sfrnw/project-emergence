@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2026-12-31T23:40:44.417468+00:00",
-  "node_count": 512,
-  "edge_count": 334,
+  "generated_utc": "2027-01-01T06:42:23.565617+00:00",
+  "node_count": 514,
+  "edge_count": 335,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2579,6 +2579,12 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H112d",
+      "type": "Hypothesis",
+      "label": "H112d: The paired rewind error contrast survived random local pairing under the joint thresholds on 39 of 40 selected draws.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -3254,6 +3260,12 @@
       "id": "exp:EXP-077",
       "type": "Experiment",
       "label": "Shapes of first perfect sheets against a census",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-071b",
+      "type": "Experiment",
+      "label": "Two rewind errors with intrinsic and random local pairings",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -6608,6 +6620,16 @@
       "confidence": 1.0,
       "source_ref": "results/EXP-077/summary.json",
       "date": "2026-12-31",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-071b",
+      "target": "hyp:H112d",
+      "type": "Supports",
+      "evidence": "The paired rewind error contrast survived random local pairing under the joint thresholds on 39 of 40 selected draws.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-071b/summary.json",
+      "date": "2027-01-01",
       "epistemic_status": "OBSERVED"
     }
   ]

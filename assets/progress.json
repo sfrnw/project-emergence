@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 97,
-    "experiments": 120,
-    "tests_passed": 508,
+    "sessions": 98,
+    "experiments": 121,
+    "tests_passed": 512,
     "verified_papers": 46,
     "refuted_hypotheses": 111,
     "proved_theorems": 26,
-    "role6_audits": 106,
-    "kg_nodes": 512
+    "role6_audits": 107,
+    "kg_nodes": 514
   },
   "checks": [
     {
@@ -138,6 +138,7 @@
       "note": "The gas rewound exactly on 40 eligible graphs. After one error the mean return was 50 to 53 percent. The inverse law also mixed from the special start.",
       "plain_caveat": "The links stayed fixed during motion. Only 6 of 48 attempts at 64 sites qualified. Individual returns fell as low as 31 percent.",
       "key_links": [
+        { "label": "Two rewind errors", "path": "reports/daily/2027-01-01_exp071b_summary.md" },
         { "label": "Time on grown surfaces", "path": "reports/daily/2026-12-30_exp071_summary.md" },
         { "label": "Replay and limits", "path": "reports/negative_results/adversarial_review_exp071.md" },
         { "label": "EXP-020c report", "path": "reports/daily/2026-12-27_exp020c_technical.md" },

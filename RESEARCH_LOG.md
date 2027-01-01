@@ -389,3 +389,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 31 December 2026 — Session 97 · Shapes of perfect sheets
 
 [EXP-077](reports/daily/2026-12-31_exp077_technical.md) grew 433 closed sheets of 64 and 100 vertices with fixed signs. H118a and H118b passed for the shortest loops. Pure counting over shapes is rejected. [Independent review](reports/negative_results/adversarial_review_exp077.md) showed that the gates would also accept laws that are not counting, and found in runs at T = 0.50 that shapes which are rarely left are rarely entered. The total stays at 18/28. [Notebook 97](docs/notebook/097.html) shows both levels.
+
+## Session 98 — 2027-01-01
+
+[EXP-071b](reports/daily/2027-01-01_exp071b_technical.md) passed on 39 of 40 fixed draws after protocol 4dc0473. Reversed labels reproduced every integer at 579ad2f. The [review](reports/negative_results/adversarial_review_exp071b.md) records the failed agreement on draw 2 at 36 sites. [Figure](docs/notebook/098.html) · TIME 3/4 · 18/28.
