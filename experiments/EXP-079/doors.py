@@ -115,7 +115,8 @@ def boundary(A, S, state, threshold):
         return classify(nx.from_numpy_array(A)).key
 
 
-def follow(B, S, state, seed, T, limit, threshold, check_start=True, prepared=None):
+def follow(B, S, state, seed, T, limit, threshold, check_start=True, prepared=None,
+           sparse=False, save=None):
     watch = np.array([threshold, 0], np.int64)
     elapsed = 0
     hit = boundary(B, S, state, threshold) if check_start else None
@@ -123,12 +124,14 @@ def follow(B, S, state, seed, T, limit, threshold, check_start=True, prepared=No
         steps = min(1_000_000, limit-elapsed)
         watch[1] = 0
         state[4], state[5], _, _, seed = run(S, B, *state, -3., 10., 7.5, 2., T,
-                                              steps, .005, .96, np.uint64(seed), watch)
+                                              steps, .005, .96, np.uint64(seed), watch, sparse)
         elapsed += int(watch[1]) or steps
         if watch[1]:
             if prepared is not None and np.array_equal(B, prepared[0]):
                 return prepared[1], elapsed
             hit = boundary(B, S, state, threshold)
+        if save is not None and hit is None and elapsed < limit:
+            save(elapsed, seed)
     return hit, elapsed
 
 

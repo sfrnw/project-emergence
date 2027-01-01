@@ -90,6 +90,61 @@ def _around(adj, deg, ends, near, mark, stamp, pairwise):
 
 
 @njit(cache=False)
+def _proper4(sign, adj, deg):
+    for i in range(len(sign)):
+        if deg[i] != 4:
+            return False
+        for j in range(4):
+            if sign[i] == sign[adj[i, j]]:
+                return False
+    return True
+
+
+@njit(inline="always")
+def _include(u, v, seen, stamp, left, right, count):
+    a, b = min(u, v), max(u, v)
+    if seen[a, b] != stamp:
+        seen[a, b] = stamp
+        left[count], right[count] = a, b
+        count += 1
+    return count
+
+
+@njit(inline="always")
+def _square_sides(A, adj, u, v, seen, stamp, left, right, count):
+    """Other sides of every square through uv."""
+    for j in range(4):
+        x = adj[u, j]
+        if x != v:
+            for h in range(4):
+                y = adj[v, h]
+                if y != u and A[x, y]:
+                    count = _include(u, x, seen, stamp, left, right, count)
+                    count = _include(x, y, seen, stamp, left, right, count)
+                    count = _include(y, v, seen, stamp, left, right, count)
+    return count
+
+
+@njit(cache=False)
+def _change4(A, A2, adj, deg, kmat, count, start, limit, left, right, new_k):
+    # In a proper four-regular graph the cost between the two neighbor
+    # triples is 1 on a square and 3 otherwise. Only an edge gaining or
+    # losing a square can change its maximum matching, hence curvature.
+    # The terms are multiples of 1/16, so their order does not affect MH.
+    total = start
+    for i in range(count):
+        total -= kmat[left[i], right[i]]**2
+    for i in range(count):
+        if total > limit:
+            return total, count, False
+        a, b = left[i], right[i]
+        k = curvature(A, A2, adj, deg, a, b)
+        total += k*k
+        new_k[i] = k
+    return total, count, True
+
+
+@njit(cache=False)
 def _boundary(adj, deg, kmat, k2, watch, step):
     """Interrupt on a possible sheet or on disorder. The caller checks the full surface predicate."""
     if watch is None:
@@ -110,10 +165,11 @@ def _boundary(adj, deg, kmat, k2, watch, step):
 
 
 @njit(cache=False)
-def run(S, A, A2, adj, deg, kmat, sum_k2, sum_cong, J, gamma, lam, eta, T, n_steps, p_add_del, p_local, seed, watch=None):
+def run(S, A, A2, adj, deg, kmat, sum_k2, sum_cong, J, gamma, lam, eta, T, n_steps, p_add_del, p_local, seed, watch=None, sparse=False):
     """Returns the same tuple as the original stage. S has shape (1, n) and is only read."""
     n, inv_T, state, stamp = A.shape[0], 1./T, seed, 0
     sign = S[0]
+    proper = sparse and _proper4(sign, adj, deg)
     mark, near = np.zeros(n, np.int32), np.empty(n, np.int32)
     seen = np.zeros((n, n), np.int32)
     aff_u, aff_v, aff_k = np.empty(n*n, np.int32), np.empty(n*n, np.int32), np.empty(n*n)
@@ -195,6 +251,7 @@ def run(S, A, A2, adj, deg, kmat, sum_k2, sum_cong, J, gamma, lam, eta, T, n_ste
                     kmat[u, v] = kmat[v, u] = 0.
                 _write(kmat, aff_u, aff_v, aff_k, n_aff)
                 accepted += 1
+                proper = sparse and _proper4(sign, adj, deg)
                 if _boundary(adj, deg, kmat, sum_k2, watch, step_index+1):
                     break
             else:
@@ -256,8 +313,16 @@ def run(S, A, A2, adj, deg, kmat, sum_k2, sum_cong, J, gamma, lam, eta, T, n_ste
                 continue
         proposed += 1
         stamp += 1
-        # The original collects the neighbors before the swap.
-        count = _around(adj, deg, (u, v, x, y), near, mark, stamp, False)
+        local4 = proper and sign[u] != sign[x]
+        if local4:
+            # Neither changed pair can lie together in a square. The two
+            # possible cross links are either absent or join equal signs.
+            count = _include(u, x, seen, stamp, aff_u, aff_v, 0)
+            count = _include(v, y, seen, stamp, aff_u, aff_v, count)
+            count = _square_sides(A, adj, u, v, seen, stamp, aff_u, aff_v, count)
+            count = _square_sides(A, adj, x, y, seen, stamp, aff_u, aff_v, count)
+        else:
+            count = _around(adj, deg, (u, v, x, y), near, mark, stamp, False)
         d_cong = toggle(A, A2, adj, deg, u, v, -1)
         d_cong += toggle(A, A2, adj, deg, x, y, -1)
         d_cong += toggle(A, A2, adj, deg, u, x, 1)
@@ -269,7 +334,12 @@ def run(S, A, A2, adj, deg, kmat, sum_k2, sum_cong, J, gamma, lam, eta, T, n_ste
             after, peek = _rng_u01(state)
             limit = (-T*np.log(max(peek, 1e-300))-fixed)/gamma+slack
             start = -kmat[u, v]**2-kmat[x, y]**2
-            d_k2, n_aff, full = _change(A, A2, adj, deg, kmat, near, count, seen, stamp, start, limit, aff_u, aff_v, aff_k)
+            if local4:
+                count = _square_sides(A, adj, u, x, seen, stamp, aff_u, aff_v, count)
+                count = _square_sides(A, adj, v, y, seen, stamp, aff_u, aff_v, count)
+                d_k2, n_aff, full = _change4(A, A2, adj, deg, kmat, count, start, limit, aff_u, aff_v, aff_k)
+            else:
+                d_k2, n_aff, full = _change(A, A2, adj, deg, kmat, near, count, seen, stamp, start, limit, aff_u, aff_v, aff_k)
             if full:
                 dH = spin+gamma*d_k2+eta*float(d_cong)
                 accept = dH <= 0.
@@ -284,6 +354,7 @@ def run(S, A, A2, adj, deg, kmat, sum_k2, sum_cong, J, gamma, lam, eta, T, n_ste
             kmat[u, v] = kmat[v, u] = kmat[x, y] = kmat[y, x] = 0.
             _write(kmat, aff_u, aff_v, aff_k, n_aff)
             accepted += 1
+            proper = local4 or (sparse and _proper4(sign, adj, deg))
             if _boundary(adj, deg, kmat, sum_k2, watch, step_index+1):
                 break
         else:

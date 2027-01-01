@@ -55,3 +55,38 @@ def test_interrupt_matches_reference_step_by_step():
         if accepted and d.boundary(C, S, initial, threshold) is not None:
             break
     assert result == ("D", step) and np.array_equal(B, C)
+
+
+def test_sparse_path_and_costs():
+    """Include actual cold growth, defect-rich regular graphs and irregular transitions."""
+    import time
+    for n in (64, 100):
+        A, S = d.prepare(n, 2)
+        runs = []
+        for sparse in (False, True):
+            B = A.copy()
+            state = list(d.law._compute_full_state(B))
+            seed = 99713
+            records = []
+            for T, steps in [(.65, 25000), (.43, 200000), (2., 5000), (.7, 10000)]:
+                before = time.perf_counter()
+                state[4], state[5], proposed, accepted, seed = d.run(
+                    S, B, *state, -3., 10., 7.5, 2., T, steps, .005, .96,
+                    np.uint64(seed), np.array([0, 0]), sparse)
+                print(n, T, sparse, proposed, accepted, time.perf_counter()-before)
+                exact = d.law._compute_full_state(B)
+                np.testing.assert_array_equal(exact[3], state[3])
+                assert exact[5] == state[5] and abs(exact[4]-state[4]) < 1e-8
+                records.append((B.tobytes(), proposed, accepted, seed))
+            runs.append(records)
+        assert runs[0] == runs[1]
+
+
+def test_shape_tests_reject_a_concentration_and_keep_a_match():
+    import forecast as f
+    p = np.full(5, .2)
+    alternative = np.array([.6, .1, .1, .1, .1])
+    rng = np.random.default_rng(42)
+    assert f.tails(np.full(5, 20), p, alternative, rng, 9999)["p"][0] == 1.
+    assert max(f.tails(np.array([60, 10, 10, 10, 10]), p, alternative, rng, 9999)["p"]) < .0125
+    assert f.interval(0, 100)[0] == 0 and f.interval(100, 100)[1] == 1
