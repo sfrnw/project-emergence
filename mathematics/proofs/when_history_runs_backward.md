@@ -1,6 +1,6 @@
 # When a second-order rule runs its history backward
 
-Status: [FORMALLY VERIFIED] in [HistoryReversal.lean](../lean/EmergenceProofs/HistoryReversal.lean), pending independent review. The general statements are a special case of known facts on reversible maps.
+Status: [FORMALLY VERIFIED] in [HistoryReversal.lean](../lean/EmergenceProofs/HistoryReversal.lean); [reviewed](../../reports/negative_results/adversarial_review_lean_travelers.md) as correct and classical. The general statements are a special case of known facts on reversible maps.
 
 ## Setting
 

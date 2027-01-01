@@ -389,3 +389,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 31 December 2026 — Session 97 · Shapes of perfect sheets
 
 [EXP-077](reports/daily/2026-12-31_exp077_technical.md) grew 433 closed sheets of 64 and 100 vertices with fixed signs. H118a and H118b passed for the shortest loops. Pure counting over shapes is rejected. [Independent review](reports/negative_results/adversarial_review_exp077.md) showed that the gates would also accept laws that are not counting, and found in runs at T = 0.50 that shapes which are rarely left are rarely entered. The total stays at 18/28. [Notebook 97](docs/notebook/097.html) shows both levels.
+
+## 1 January 2027 — Proofs about travelers
+
+Four Lean modules are [reviewed](reports/negative_results/adversarial_review_lean_travelers.md) and part of the library. No finite pattern of a reversible rule that counts linked neighbors [travels on the grid](mathematics/proofs/no_travelers_under_neighbor_counts.md) in two or more dimensions, and every [domino](mathematics/proofs/domino_runs_on_square_surfaces.md) runs forever on every bipartite square surface. These two count as certified results, now 28. The [reversal](mathematics/proofs/when_history_runs_backward.md) and [symmetry weight](mathematics/proofs/tied_shapes_weigh_inverse_symmetry.md) statements are classical. The library holds 102 statements.

@@ -1,6 +1,6 @@
 # No finite pattern travels under neighbor counts
 
-Status: [FORMALLY VERIFIED] for Theorems 1 to 3 and for the example on the line, in [SecondOrderTravelers.lean](../lean/EmergenceProofs/SecondOrderTravelers.lean), pending independent review. The remarks on symmetries and on other rules are proved here in prose only.
+Status: [FORMALLY VERIFIED] for Theorems 1 to 3 and for the example on the line, in [SecondOrderTravelers.lean](../lean/EmergenceProofs/SecondOrderTravelers.lean); [reviewed](../../reports/negative_results/adversarial_review_lean_travelers.md). The remarks on symmetries and on other rules are proved here in prose only.
 
 ## Setting
 
@@ -37,6 +37,8 @@ Now let h be one of the four functions x, −x, y, −y. Every cell has a neighb
 **Lemma C (c = 1).** Let a be the largest height in the present configuration, and suppose the previous one has no cell above a. Then the same is true one tick later with a + 1. *Proof.* The cell above a highest cell was dead before and sees exactly one live neighbor, so it is born. By Lemma A nothing appears above a + 1.
 
 We say that the side h **rises** in such a state. By Lemma C a rising side rises for good, by one row per tick. If a nonempty finite state does not rise, then its previous configuration has a cell higher than all cells of the present one. This covers an empty present configuration as well. In that case the next tick shows the previous configuration again and the side rises from then on.
+
+Finite nonempty states stay finite and nonempty, since influence crosses one link per tick and the rule can be run backward.
 
 **Lemma D (c = 1).** Let b(t) be the largest height in the previous configuration at tick t. As long as the side has not started to rise, b(t) ≤ b(0) − t. *Proof.* If the state at tick t does not rise, the present configuration lies strictly below b(t). It is the previous configuration of tick t + 1.
 

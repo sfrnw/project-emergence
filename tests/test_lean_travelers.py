@@ -35,9 +35,9 @@ def test_statements_and_axioms() -> None:
     wanted = re.findall(r"^#print axioms (\S+)", (LEAN_DIR/"CheckTravelers.lean").read_text(encoding="utf-8"), re.M)
     seen = {name: [] for name in re.findall(r"'([^']+)' does not depend on any axioms", done.stdout)}
     seen |= {name: re.split(r",\s*", used) for name, used in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", done.stdout)}
-    assert sorted(seen) == sorted(wanted) and len(set(wanted)) == len(wanted) > 30
+    assert sorted(seen) == sorted(wanted) and len(set(wanted)) == len(wanted) == 18
     assert all(set(used) <= ALLOWED_AXIOMS for used in seen.values())
-    # The audited list of the certified library stays separate until these theorems are reviewed.
+    # Main theorems are audited with the certified library. This list holds lemmas and variants.
     assert not set(wanted) & set(re.findall(r"^#print axioms (\S+)", (LEAN_DIR/"CheckAxioms.lean").read_text(encoding="utf-8"), re.M))
 
 

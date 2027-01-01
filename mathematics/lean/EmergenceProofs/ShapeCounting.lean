@@ -8,7 +8,8 @@ namespace Emergence.ShapeCounting
 
 /-! ## Finite groups acting on states -/
 
-/-- A finite group, listed without repetition, that acts on `X`. -/
+/-- A finite set of invertible operations on `X`, listed without repetition, for example a group. Associativity and a
+neutral element are not needed below. Relabelings form a true group. -/
 structure FiniteAction (P X : Type) where
   elems : List P
   nodup : elems.Nodup
@@ -649,8 +650,7 @@ theorem sameShape_iff_isomorphic {n : Nat} (G H : LabelledGraph n) :
     rw [h, g.right, g.right]
 
 /-- **Tied graphs weigh the inverse of their symmetry.** A connected Markov chain on labelled graphs
-with `n` vertices obeys detailed balance for the weight `b (E G)`, where the energy `E` does not depend
-on the labels and may take values of any kind. The weights are rational. Take a set `A` of its states with one common energy that contains all relabelings of its
+with `n` vertices obeys detailed balance for the weight `b (E G)`, where the energy `E` may take values of any kind. Only the tie `htie` is used, so label-independence is not a separate hypothesis. The weights are rational. Take a set `A` of its states with one common energy that contains all relabelings of its
 members. In equilibrium conditioned on `A`, the isomorphism class of `G` has probability
 `n! / (|A| · |Aut G|)`. -/
 theorem tied_graphs_weigh_inverse_symmetry (n : Nat) (Ω A : List (LabelledGraph n)) (hA : A.Nodup)
@@ -669,8 +669,8 @@ theorem factorial_pos : ∀ n : Nat, 0 < factorial n
   | 0 => Nat.one_pos
   | n + 1 => Nat.mul_pos (Nat.succ_pos n) (factorial_pos n)
 
-/-- **Conditional probability of a tied shape.** If `μ` is a stationary distribution with total mass
-one, then the set `A` of ties has positive probability, and given `A` the isomorphism class of `G` has
+/-- **Conditional probability of a tied shape.** If `Ω` lists no state twice, `μ` with total mass one is a
+stationary distribution. Then the set `A` of ties has positive probability, and given `A` the isomorphism class of `G` has
 probability exactly `n! / (|A| · |Aut G|)`. -/
 theorem tied_graphs_conditional_probability (n : Nat) (Ω A : List (LabelledGraph n)) (hA : A.Nodup)
     (hsub : ∀ G, G ∈ A → G ∈ Ω) (hc : ∀ g G, G ∈ A → relabel g G ∈ A)

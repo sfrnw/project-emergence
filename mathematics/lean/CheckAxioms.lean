@@ -80,3 +80,26 @@ import EmergenceProofs
 #print axioms EmergenceProofs.Q4PinchOffNoGo.q4_vs_dimer_gap
 #print axioms EmergenceProofs.Q4PinchOffNoGo.dimer_beats_both_in_window
 #print axioms EmergenceProofs.Q4PinchOffNoGo.stabilized_witness_exact
+
+#print axioms Emergence.SecondOrderTravelers.no_traveler_under_neighbor_counts
+#print axioms Emergence.SecondOrderTravelers.no_traveler_in_dimension
+#print axioms Emergence.SecondOrderTravelers.grid_confined
+#print axioms Emergence.SecondOrderTravelers.grid_periodic
+#print axioms Emergence.SecondOrderTravelers.repeats_in_place_iff
+#print axioms Emergence.SecondOrderTravelers.grid_growth
+#print axioms Emergence.SecondOrderTravelers.line_has_traveler
+#print axioms Emergence.DominoRuns.pair_step_iff
+#print axioms Emergence.DominoRuns.grid_domino_runs
+#print axioms Emergence.DominoRuns.domino_runs_along_path
+#print axioms Emergence.DominoRuns.every_domino_runs_forever
+#print axioms Emergence.DominoRuns.dominoes_run_on_ring_tested_sheets
+#print axioms Emergence.HistoryReversal.mirror_at_tick_iff
+#print axioms Emergence.HistoryReversal.mirror_between_ticks_iff
+#print axioms Emergence.HistoryReversal.reversed_pair_iff
+#print axioms Emergence.HistoryReversal.second_mirror_iff_period
+#print axioms Emergence.HistoryReversal.run_retraces
+#print axioms Emergence.HistoryReversal.grid_mirror_unique
+#print axioms Emergence.ShapeCounting.class_size_mul_aut
+#print axioms Emergence.ShapeCounting.stationary_is_weight
+#print axioms Emergence.ShapeCounting.equilibrium_shape_weight
+#print axioms Emergence.ShapeCounting.tied_graphs_conditional_probability

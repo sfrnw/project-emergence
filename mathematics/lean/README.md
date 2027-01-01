@@ -4,7 +4,7 @@ Pure **Lean 4.37.1** (zero external dependencies, zero `sorry`, zero `native_dec
 
 The [exchange statement checks](CheckExchange.lean) require all seven replica-exchange proofs to have the types recorded at `de42805`. Run `lake env lean CheckExchange.lean` after building the library. These checks use the imported definitions.
 
-## Verified Modules (`80` Core Theorems Across `15` Modules)
+## Verified Modules (`102` Statements Across `19` Modules)
 
 | Module | Linked Prose Proof | Machine-Verified Claims (`[FORMALLY VERIFIED]`) |
 |---|---|---|
@@ -24,9 +24,9 @@ The [exchange statement checks](CheckExchange.lean) require all seven replica-ex
 | [`MagnetizationEnergyGap.lean`](EmergenceProofs/MagnetizationEnergyGap.lean) | [Theorem #25](../proofs/universal_magnetization_gap_pt_theorem.md) | Vertexwise discrete-convex wedge excess bound $2(f(d)-f(4)) \ge \Delta|d-4|$; universal **non-bipartite** magnetization energy gap $2(H_{\mathrm{wedge+spin}} - N f(4)) \ge 4\Delta|M| + (4|J|-2\Delta)E_{\mathrm{frust}} \ge 4\Delta|M|$ across ALL finite graphs (frustrated edges cannot evade the gap); exact Parallel Tempering and Frustration-H-REMD swap log-weight identities. |
 | [`ContinuousPlaquetteLocality.lean`](EmergenceProofs/ContinuousPlaquetteLocality.lean) | [Theorem #26](../proofs/continuous_plaquette_locality_theorem.md) | Universal bounded-plaquette curvature bound $\Phi''(z) \le 2$ (integer numerator sum-of-squares); exact two-sided Ollivier–Ricci sandwich $\frac{16}{5}\kappa^2 \le \Phi(c_4) \le 8\kappa^2$; extensive $\frac{8\beta}{5}|N_\square - N|$ plaquette energy gap, exact zero-gap iff $c_4 \equiv 2$ characterization, exact $+\beta N$ 4D hypercube $Q_4$ gap, and step-by-step strictly-local edge-retention bound $|E(A_1) \cap E(A)| \ge |E(A_1)| - K_{\mathrm{del}} - 2 K_{\mathrm{sw}}$. |
 
-## Modules awaiting review
+## Reversible counting rules and tied shapes
 
-These modules are built with the library. They are not part of the count above and are not listed in `CheckAxioms.lean`. [CheckTravelers.lean](CheckTravelers.lean) compares their main statements with expected types and prints their axioms. [Tests](../../tests/test_lean_travelers.py) repeat the statements by brute force.
+These four modules hold 22 of the 102 statements. An [independent review](../../reports/negative_results/adversarial_review_lean_travelers.md) certified the theorems on travelers and dominoes as new results of the project and the other two modules as correct and classical. [CheckTravelers.lean](CheckTravelers.lean) compares their main statements with expected types and prints their axioms. [Tests](../../tests/test_lean_travelers.py) repeat the statements by brute force.
 
 | Module | Linked prose proof | Statements |
 |---|---|---|

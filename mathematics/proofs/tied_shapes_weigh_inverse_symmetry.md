@@ -1,6 +1,6 @@
 # In equilibrium, tied shapes weigh the inverse of their symmetry
 
-Status: [FORMALLY VERIFIED] in [ShapeCounting.lean](../lean/EmergenceProofs/ShapeCounting.lean), pending independent review, for chains whose weights and transition probabilities are rational numbers. The proof below does not use this restriction. The ingredients are classical.
+Status: [FORMALLY VERIFIED] in [ShapeCounting.lean](../lean/EmergenceProofs/ShapeCounting.lean); [reviewed](../../reports/negative_results/adversarial_review_lean_travelers.md) as correct and classical, for chains whose weights and transition probabilities are rational numbers. The proof below does not use this restriction. The ingredients are classical.
 
 ## Setting
 

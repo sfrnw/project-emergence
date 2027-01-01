@@ -7,11 +7,11 @@
   "stats": {
     "sessions": 97,
     "experiments": 120,
-    "tests_passed": 508,
+    "tests_passed": 515,
     "verified_papers": 46,
     "refuted_hypotheses": 111,
-    "proved_theorems": 26,
-    "role6_audits": 106,
+    "proved_theorems": 28,
+    "role6_audits": 107,
     "kg_nodes": 512
   },
   "checks": [
@@ -104,7 +104,7 @@
         { "label": "Replica exchange", "path": "reports/daily/2026-12-29_exp070_summary.md" },
         { "label": "Independent review", "path": "reports/negative_results/adversarial_review_exp070.md" },
         { "label": "EXP-068 & Theorem 25", "path": "reports/daily/2026-12-29_exp068_technical.md" },
-        { "label": "Lean 4 Proofs (80)", "path": "mathematics/lean/README.md" },
+        { "label": "Lean 4 Proofs (102)", "path": "mathematics/lean/README.md" },
         { "label": "EXP-064 & Theorem 24", "path": "reports/daily/2026-12-28_exp064_technical.md" },
         { "label": "Flat surface census", "path": "research/astra/A01/REPORT.md" }
       ],
@@ -205,7 +205,7 @@
         { "label": "EXP-062b report", "path": "reports/daily/2026-12-29_exp062b_technical.md" },
         { "label": "Role 6 audit (EXP-062b)", "path": "reports/negative_results/adversarial_review_exp062b.md" },
         { "label": "EXP-062 & Theorem 23", "path": "reports/daily/2026-12-28_exp062_technical.md" },
-        { "label": "Lean 4 Proofs (80)", "path": "mathematics/lean/README.md" }
+        { "label": "Lean 4 Proofs (102)", "path": "mathematics/lean/README.md" }
       ],
       "status": "The equal-weight result earns one check. The stronger two-control prediction failed."
     }

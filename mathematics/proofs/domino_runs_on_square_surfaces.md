@@ -1,6 +1,6 @@
 # A domino runs forever on every bipartite square surface
 
-Status: [FORMALLY VERIFIED] for Theorems 1 to 4 in [DominoRuns.lean](../lean/EmergenceProofs/DominoRuns.lean), pending independent review. The examples of failure are proved here in prose and checked by [a test](../../tests/test_lean_travelers.py).
+Status: [FORMALLY VERIFIED] for Theorems 1 to 4 in [DominoRuns.lean](../lean/EmergenceProofs/DominoRuns.lean); [reviewed](../../reports/negative_results/adversarial_review_lean_travelers.md). The examples of failure are proved here in prose and checked by [a test](../../tests/test_lean_travelers.py).
 
 ## Setting
 
@@ -43,7 +43,7 @@ The hypothesis concerns only dots at most two links away from the pair. It does 
 
 *Proof.* In a bipartite graph 3 and 4 hold by themselves. The ends a and b have different colors, and a dot that shares a neighbor with a has the color of a. So no dot is linked to both ends, and no dot shares neighbors with both. The domino has come through one of the two squares at a–b. The other square is the way ahead, and its far link again lies in two squares. Repeating this choice gives the two paths. For the ring test, consider the squares at a link a–b. The third dot next to a is one of the two partners of b at a, and the fourth dot is then unique. The two fourth dots differ, because otherwise the partners would be two further common neighbors of a and that dot as seen from b. QED.
 
-The ring test on a graph with four links at every dot is the test for closed square surfaces used in this project. All 39 closed sheets of EXP-075 are bipartite and pass it. The 57 open networks fail it.
+For connected bipartite graphs with four links at every dot the ring test expresses the ring condition of the project's surface test. That test also demands connectedness and excludes triangles. All 39 closed sheets of EXP-075 are bipartite and pass it. The 57 open networks fail it.
 
 ## What can go wrong
 
