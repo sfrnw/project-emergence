@@ -3353,6 +3353,17 @@
         "RQ05",
         "RQ11"
       ]
+    },
+    {
+      "id": "H112e",
+      "title": "The two color counts predict mean return within one percentage point across all three preparations on at least 18 of 22 selected draws and meet both margins against unrestricted shuffling.",
+      "experiment": "EXP-071c",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06"
+      ]
     }
   ]
 }

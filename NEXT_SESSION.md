@@ -1,4 +1,4 @@
-# Next steps after the paired rewind study
+# Next steps after the color count forecast
 
 1 January 2027 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · OBJECTS 3/4 · SCALE 2/4 · REALITY 1/4 · Total 18/28
 
@@ -24,7 +24,7 @@
 
 ## Time and the geometry control
 
-[EXP-071](reports/daily/2026-12-30_exp071_technical.md) passed on 40 qualifying graphs. The two opposite-color flips act independently on disjoint classes and their contrast effects add. Do not count these as separate evidence of chaos. [EXP-071b](reports/daily/2027-01-01_exp071b_technical.md) found the paired return gap robust to changing local directions on 39 of 40 sheets. Test whether the residual at 48 dots is explained by conserved counts per color. Compare the predicted residual from uniform redistribution within each color against an unrestricted shuffle and fresh rewinds. Compute power before freezing. An eventual non-flat control will need a reversible port pairing that does not import a lattice. No claim that time is intrinsic to the law.
+[EXP-071](reports/daily/2026-12-30_exp071_technical.md) passed on 40 qualifying graphs. The two opposite-color flips act independently on disjoint classes and their contrast effects add. Do not count these as separate evidence of chaos. [EXP-071b](reports/daily/2027-01-01_exp071b_technical.md) found the paired return gap robust to changing local directions on 39 of 40 sheets. [EXP-071c](reports/daily/2027-01-01_exp071c_technical.md) predicted mean residuals from two counts on 20 of 22 sheets. Next challenge the stronger uniformity model. Predict the conditional variance of the near count using the sum of two hypergeometric variances. Test fresh preparations against within-color shuffles, with power for a specified excess variance before freezing. An eventual non-flat control will need a reversible port pairing that does not import a lattice. No claim that time is intrinsic to the law.
 
 ## 1. Gravity
 
