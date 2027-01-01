@@ -4,7 +4,7 @@ This is a live index of [proof notes](../../mathematics/proofs/). A row records 
 
 ## Daily digest, 1 January 2027
 
-At journal entry 101 the collection covers 80 statements in 13 papers. The library covers 102 in 19 modules. The project counts 28 certified results. These are three different units. The [review of four additional modules](../negative_results/adversarial_review_lean_travelers.md) adds two results, with the other two modules documenting classical arguments. The [draft on travelers](../../mathematics/papers/drafts/travelers_of_reversible_counting_rules.md) is the priority for the next paper. Check its assumptions, wording, typeset pages and collection build before release.
+At journal entry 101 the collection covers 80 statements in 13 papers. The library covers 102 in 19 modules. The project counts 28 certified results. These are three different units. The [review of four additional modules](../negative_results/adversarial_review_lean_travelers.md) adds two results, with the other two modules documenting classical arguments. Later the same day the draft on travelers became [paper XIV](../../mathematics/papers/paper_14_travelers_of_reversible_counting_rules.pdf). The collection now covers 98 statements in 14 papers. The remaining four statements belong to the classical note on tied shapes.
 
 This initial inventory records editorial decisions on 1 January, without assigning retrospective decision dates. Several older notes have waited more than 48 hours. The review below records their blockers and next steps. Revisit unresolved items in the next daily digest and review each at 48 hours since the last substantive action, at the latest on 3 January for this batch. Keep earlier dates when copying open items forward. Include new proofs in reports and research directories even before a standalone note exists.
 
@@ -24,9 +24,10 @@ This initial inventory records editorial decisions on 1 January, without assigni
 | [Magnetization gap](../../mathematics/proofs/universal_magnetization_gap_pt_theorem.md) | XI | Retain the gap hypotheses. |
 | [Exchange](../../mathematics/proofs/lambda_scale_hremd_pumping_theorem.md) | XII | Restrict to checked exchange identities. |
 | [Pinch-off](../../mathematics/proofs/q4_pinchoff_nogo_and_positive_curvature_stabilization.md) | XIII | Only three configurations. See [review](q4_review.md). |
-| [Travelers](../../mathematics/proofs/no_travelers_under_neighbor_counts.md) | Next paper | Check finite support and the one-dimensional exception. |
-| [Dominoes](../../mathematics/proofs/domino_runs_on_square_surfaces.md) | Same draft | Preserve local square conditions. |
-| [Reversal](../../mathematics/proofs/when_history_runs_backward.md) | Background | Classical. Cite when used. |
+| [Travelers](../../mathematics/proofs/no_travelers_under_neighbor_counts.md) | XIV | Keep finite support and the one-dimensional exception. |
+| [Dominoes](../../mathematics/proofs/domino_runs_on_square_surfaces.md) | XIV | Preserve the local square conditions. |
+| [Head-on lines](../../mathematics/proofs/head_on_lines_rewind.md) | XIV, section 6 | Finite check, no Lean proof. Nothing is claimed about crashes whose ends do not fit. |
+| [Reversal](../../mathematics/proofs/when_history_runs_backward.md) | XIV, section 5 | Classical. Cited as such. |
 | [Tied shapes](../../mathematics/proofs/tied_shapes_weigh_inverse_symmetry.md) | Background | Classical. Distinguish equilibrium from first closure. |
 | [Local wedge dynamics](../../mathematics/proofs/barrier_free_wedge_local_dynamics_theorem.md) | Defer | Compare admissible moves with VI before proposing an extension. |
 | [Hastings correction](../../mathematics/proofs/ccm_hastings_and_flat_ricci.md) | Defer | Separate standard balance from the curvature claim. |

@@ -56,7 +56,7 @@ A second-only replay tested dependence. Starting on opposite colors, each error 
 
 ## Scope and reproducibility
 
-The gas requires a finished surface. The experiment neither tests whether such surfaces are necessary for the effect nor establishes monotone entropy growth, asymptotic equilibration, an intrinsic time arrow or feedback on the graph. The third TIME check applies only to the absence of a supplied geometry in this conditional experiment.
+The gas requires a finished surface. The experiment neither tests whether such surfaces are necessary for the effect nor establishes monotone entropy growth, asymptotic equilibration, an intrinsic time arrow or feedback on the graph. The third TIME check applies only to the absence of a supplied geometry in this conditional experiment. We prepare a special start. A reversible system then mixes in both directions of time. [Arrighi, Dowek and Durbec 2023](https://arxiv.org/abs/2306.07121) show a growing graph in which entropy rises without such a start.
 
 The [graphs](../../results/EXP-071/graphs.npz) include all terminal adjacencies and spins. [Curves](../../results/EXP-071/curves.npz) hold all 97 signed averages per surface and rule. To verify without writing to the archive, run from the project root.
 

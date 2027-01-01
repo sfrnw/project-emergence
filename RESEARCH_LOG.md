@@ -410,6 +410,14 @@ Four Lean modules are [reviewed](reports/negative_results/adversarial_review_lea
 
 [EXP-079](reports/daily/2027-01-01_exp079_technical.md) tested the door idea of EXP-077 on 132 fresh networks. The frozen forecast fails at 64 dots (H120 refuted) and is unresolved at 100, where 19 of 32 closed. [Review](reports/negative_results/adversarial_review_exp079.md). [Film](docs/notebook/101.html) · 18/28.
 
+## Session 102 — 2027-01-01
+
+[EXP-071c](reports/daily/2027-01-01_exp071c_technical.md) passed 20 of 22 batch comparisons. The protocol is at 3dad03a and the verified archive at 7fd321f. The [review](reports/negative_results/adversarial_review_exp071c.md) records two misses. [Figure](docs/notebook/102.html) · TIME 3/4 · 18/28.
+
+## Session 103 — 2027-01-01
+
+[EXP-081](reports/daily/2027-01-01_exp081_technical.md) sent lines of unequal length head-on into each other under the rule of EXP-076. Whenever both pairs of ends fit a small table the run meets a silent state and retraces its history, [for lines of any length from three](mathematics/proofs/head_on_lines_rewind.md). All 43,136 different starts with room on the 39 closed sheets agree. [Review](reports/negative_results/adversarial_review_exp081.md): OBJECTS stays at 3/4. The theorem joins [paper XIV](mathematics/papers/paper_14_travelers_of_reversible_counting_rules.pdf). [Film](docs/notebook/103.html) · 18/28.
+
 ## Development comparison, 1 January 2027
 
 [EXP-083](reports/daily/2027-01-01_exp083_technical.md) tested finite spectral diagnostics against short paths, shuffles, blocks and thin grids. A change of grid proportions lowered the eight-mode slope by 0.326 without shortcuts. No universal diagnostic cleared the planning gate. [Review](reports/negative_results/adversarial_review_exp083.md). No registered hypothesis, stage credit or assigned entry yet.

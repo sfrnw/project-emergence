@@ -145,11 +145,19 @@ PAPERS_SPEC: list[dict[str, str]] = [
         "lean": "Q4PinchOffNoGo.lean",
         "lean_count": "7",
     },
+    {
+        "file": "paper_14_travelers_of_reversible_counting_rules.md",
+        "num": "XIV",
+        "date": "January 2027",
+        "topic": "Travelers of Reversible Rules",
+        "lean": "SecondOrderTravelers.lean, DominoRuns.lean & HistoryReversal.lean",
+        "lean_count": "18",
+    },
 ]
 
 LEAN_COUNT = sum(int(spec["lean_count"]) for spec in PAPERS_SPEC)
 # These modules belong to the proof notes in mathematics/proofs, outside the collected papers.
-PROOF_NOTE_MODULES = {"SecondOrderTravelers", "DominoRuns", "HistoryReversal", "ShapeCounting"}
+PROOF_NOTE_MODULES = {"ShapeCounting"}
 
 AMS_CSS = """
 @page {
@@ -582,7 +590,12 @@ def render_html_to_pdf(browser: Path, html_path: Path, pdf_path: Path, work_dir:
         f"--print-to-pdf={raw_pdf.resolve()}",
         file_url,
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+    # A busy computer can make one browser start fail. The checks below decide whether the file is complete.
+    for _ in range(3):
+        raw_pdf.unlink(missing_ok=True)
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        if res.returncode == 0:
+            break
     if res.returncode != 0 or not raw_pdf.exists() or raw_pdf.stat().st_size < 1000:
         raise RuntimeError(f"PDF render failed for {pdf_path.name}: rc={res.returncode}\n{res.stderr}")
     reader = PdfReader(raw_pdf)
@@ -611,7 +624,7 @@ def build_single_paper(spec: dict[str, str]) -> tuple[str, str, str]:
     full_body = f"""
 <h1 class="paper-title">{title_h}</h1>
 {BYLINE}
-<div class="paper-date">December 2026</div>
+<div class="paper-date">{spec.get("date", "December 2026")}</div>
 <div class="abstract-box">
   <div class="abstract-title">Abstract</div>
   {abs_h}
@@ -629,7 +642,7 @@ def build_monograph() -> str:
     parts.append(f"""
 <h1 class="paper-title">Mathematical Foundations of Emergent Geometry,<br>Locality, Reversibility, and Discrete Curvature Backreaction</h1>
 {BYLINE}
-<div class="paper-date">December 2026</div>
+<div class="paper-date">January 2027</div>
 <div class="abstract-box">
   <div class="abstract-title">Abstract</div>
   We collect {len(PAPERS_SPEC)} papers on metric geometry, flat surfaces, spatial locality, reversible dynamics, curvature coupling and replica exchange on finite graphs. We verify {LEAN_COUNT} algebraic and combinatorial statements in Lean 4.37.1. Each paper specifies which parts of its argument are formalized.
@@ -726,7 +739,8 @@ def build_drafts() -> None:
         print(f"Built draft {src.stem}.pdf")
 
 
-def main() -> None:
+def main(only: list[str] | None = None) -> None:
+    """Build every paper and the collection. With names, build the matching papers and the collection."""
     browser = find_browser()
     PAPERS_DIR.mkdir(parents=True, exist_ok=True)
     DOCS_PAPERS_DIR.mkdir(parents=True, exist_ok=True)
@@ -745,6 +759,8 @@ def main() -> None:
 
         for spec in PAPERS_SPEC:
             _, h_txt, stem = build_single_paper(spec)
+            if only and not any(name in stem for name in only):
+                continue
             h_path = tmp_dir / f"{stem}.html"
             h_path.write_text(h_txt, encoding="utf-8")
             jobs.append((h_path, PAPERS_DIR / f"{stem}.pdf"))
@@ -773,4 +789,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    build_drafts() if sys.argv[1:] == ["--drafts"] else main()
+    build_drafts() if sys.argv[1:] == ["--drafts"] else main(sys.argv[1:])

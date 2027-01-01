@@ -32,4 +32,4 @@ The uniform positive share is an unproved assumption here (hence this remark is 
 
 ## Reading
 
-A flat closed sheet is a ground state and not a phase of this ensemble. To keep it, the coupling has to grow with the logarithm of the size. The same is known for other models on random graphs, because the number of graphs of fixed degree grows faster than exponentially. Results at N below 100 with beta near 3 therefore do not extrapolate to large N at the same beta.
+A flat closed sheet is a ground state and not a phase of this ensemble. To keep it, the coupling has to grow with the logarithm of the size. The same is known for other models on random graphs ([Conrady 2010](https://arxiv.org/abs/1009.3195), [Chen and Plotkin 2012](https://arxiv.org/abs/1210.3372)), because the number of graphs of fixed degree grows faster than exponentially. Results at N below 100 with beta near 3 therefore do not extrapolate to large N at the same beta.

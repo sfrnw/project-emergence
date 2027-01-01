@@ -273,6 +273,23 @@ def walkers(gh):
                                  gh+"results/EXP-078/summary.json", "Every walker")
 
 
+def crash(gh):
+    """Two recorded crashes, the table of ends that fit, and the counts on the plane and on the sheets."""
+    report = json.loads((ROOT/"results/EXP-081/summary.json").read_text(encoding="utf-8"))
+    sheets = report["sheets"]
+    placed, back = sum(s["placements"] for s in sheets), sum(s["rewound"] for s in sheets)
+    movie = figure("A crash that undoes itself", '<div class="film" data-pitch="1.2" data-film="exp081-crash" data-src="data/exp081-crash.js"></div>',
+                   "A line of three and a line of five run into each other. Black dots are live now, yellow dots were live one tick ago. "
+                   "The closed sheet is cut open here and laid flat. Links across the cut are not drawn.",
+                   gh+"reports/verification/crash_081.json", "Recorded runs")
+    good, bad = sum(report["good"].values()), sum(report["bad"].values())
+    rows = [("Both ends fit", "100%", "accent"), ("An end does not fit", "0%"), ("Both fit, on our grown sheets", f"{100*back/placed:.0f}%", "accent")]
+    parts = "".join(bar(100, *q) for q in rows)
+    return movie + figure("How many crashes ran backward?", parts,
+                          f"The first two rows count {good} and {bad:,} kinds of head-on crash on an endless grid, with lines of 3 to 24 and of 3 to 12 dots. "
+                          f"The third row counts {placed//4:,} different starts on 39 sheets.", gh+"results/EXP-081/summary.json", "Every crash")
+
+
 def first_shapes(gh):
     """The fastest closed run and the forecast against the fresh counts for the shapes of 64 dots."""
     forecast = json.loads((ROOT/"results/EXP-079/forecast.json").read_text(encoding="utf-8"))["64"]
@@ -725,6 +742,20 @@ def illustration(note, gh, charts, movies):
                       "Each dot is one test of 64 rewinds per rule. The shaded band allows a change of five "
                       "percentage points either way. The red dot at right moved by 6.67 points.",
                       gh + rel, "All 40 tests")
+    if n == 102:
+        rel = "results/EXP-071c/summary.json"
+        records = json.loads((ROOT/rel).read_text(encoding="utf-8"))["rows"]
+        rows = []
+        for arm, label in (("balanced", "12 and 12"), ("natural", "Nearest half"), ("enriched", "16 and 8")):
+            for field, name in (("forecast", "forecast"), ("return", "measured")):
+                mean = sum(r[arm][field] for r in records.values()) / len(records)
+                rows.append(bar(12, label + " · " + name, round(100*mean, 2)))
+        return figure("How much of the starting difference came back?", "".join(rows),
+                      "Percent of the original contrast, averaged across 22 sheets. Each sheet had 512 starts "
+                      "per preparation. Two sheets missed the one percentage point tolerance in one preparation.",
+                      gh + rel, "Every forecast and outcome")
+    if n == 103:
+        return crash(gh)
     if n == 101:
         return first_shapes(gh)
     if n == 100:

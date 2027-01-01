@@ -1,6 +1,10 @@
-# Project Emergence after reading the flaws of open networks
+# Project Emergence after predicting residual contrast
 
-1 January 2027 · 123 suites · 28 certified theorems · 102 Lean statements · 111 reviews · [Latest figure](docs/notebook/101.html)
+1 January 2027 · 125 suites · 28 certified theorems · 102 Lean statements · 113 reviews · [Latest figure](docs/notebook/103.html)
+
+[EXP-081](reports/daily/2027-01-01_exp081_summary.md) settles who is who after a head-on crash. Under the rule of EXP-076 two lines retrace their paths whenever both pairs of ends fit a small table, for lines of any length from three. The [review](reports/negative_results/adversarial_review_exp081.md) keeps OBJECTS at 3/4, because the rule was chosen by us, the links do not change, and every proved outcome only reverses direction.
+
+[EXP-071c](reports/daily/2027-01-01_exp071c_summary.md) predicted the mean return after two neighboring errors under three preparations on 20 of 22 selected sheets. The [review](reports/negative_results/adversarial_review_exp071c.md) rejects a claim of full uniformity. TIME stays at 3/4 and the total at 18/28.
 
 The counts above describe the journal through entry 101. [EXP-083](reports/daily/2027-01-01_exp083_technical.md) is a later development comparison awaiting its journal number. The lowest eight vibration modes separate the four-swap control from the grown sample but miss the planning target for two swaps. Changing grid proportions can also lower the slope. SCALE stays at 2/4.
 

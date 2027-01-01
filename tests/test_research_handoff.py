@@ -1,5 +1,6 @@
 """Prevent current indexes from silently dropping studies or reviewed proofs."""
 import json
+from os.path import normpath
 from pathlib import Path
 import re
 
@@ -15,7 +16,8 @@ def test_paper_decisions_and_live_counts():
     for p in (ROOT / "mathematics/proofs").glob("*.md"):
         assert f"mathematics/proofs/{p.name})" in text, p
     for target in re.findall(r"\]\(([^)]+)\)", text):
-        assert (ROOT / "reports/verification" / target).exists(), target
+        # Without "..", because Windows limits the length of a path.
+        assert Path(normpath(ROOT / "reports/verification" / target)).exists(), target
     lean = read("mathematics/lean/README.md")
     n, m = map(int, re.search(r"`(\d+)` Statements Across `(\d+)` Modules", lean).groups())
     assert len(set(re.findall(r"\]\(EmergenceProofs/([^)]*\.lean)\)", lean))) == m
