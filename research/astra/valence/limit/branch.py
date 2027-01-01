@@ -14,7 +14,7 @@ from emergence.compute import full_speed
 from foam import State, torus
 
 BETA = np.concatenate([np.arange(20)*.05, 1+np.arange(41)*.05])
-SHAPE = {48: (6, 8), 64: (8, 8), 80: (8, 10), 100: (10, 10), 144: (12, 12), 196: (14, 14), 256: (16, 16)}
+SHAPE = {48: (6, 8), 64: (8, 8), 80: (8, 10), 100: (10, 10), 144: (12, 12), 196: (14, 14), 256: (16, 16), 400: (20, 20)}
 
 
 def follow(n, seed, hot=20_000, cold=100_000, say=False, flawed=False):
