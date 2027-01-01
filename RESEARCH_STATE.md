@@ -1,6 +1,8 @@
 # Project Emergence after predicting residual contrast
 
-1 January 2027 · 124 suites · 28 certified theorems · 102 Lean statements · 112 reviews · [Latest figure](docs/notebook/102.html)
+1 January 2027 · 125 suites · 28 certified theorems · 102 Lean statements · 113 reviews · [Latest figure](docs/notebook/103.html)
+
+[EXP-081](reports/daily/2027-01-01_exp081_summary.md) settles who is who after a head-on crash. Under the rule of EXP-076 two lines retrace their paths whenever both pairs of ends fit a small table, for lines of any length from three. The [review](reports/negative_results/adversarial_review_exp081.md) keeps OBJECTS at 3/4, because the rule was chosen by us, the links do not change, and every proved outcome only reverses direction.
 
 [EXP-071c](reports/daily/2027-01-01_exp071c_summary.md) predicted the mean return after two neighboring errors under three preparations on 20 of 22 selected sheets. The [review](reports/negative_results/adversarial_review_exp071c.md) rejects a claim of full uniformity. TIME stays at 3/4 and the total at 18/28.
 

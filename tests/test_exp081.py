@@ -57,4 +57,4 @@ def test_film_obeys_the_rule():
 
 def test_displayed_shares():
     page = (ROOT/"docs/notebook/103.html").read_text(encoding="utf-8")
-    assert re.findall(r"<b>(\d+%)</b></div>", page) == ["100%", "0%", "100%"] and "172,544" in page
+    assert re.findall(r"<b>(\d+%)</b></div>", page) == ["100%", "0%", "100%"] and "43,136" in page

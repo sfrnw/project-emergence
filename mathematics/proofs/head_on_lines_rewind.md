@@ -1,6 +1,6 @@
-# Two lines that crash head-on either rewind or do not come apart soon
+# Two lines whose ends fit rewind after a head-on crash
 
-Status: [DERIVED], finite check by computer, independent review pending.
+Status: [DERIVED], finite check by computer, [reviewed](../../reports/negative_results/adversarial_review_exp081.md).
 
 ## Setting
 
@@ -29,15 +29,17 @@ Now let a pair have a longer line. Since |l|, |r| ≤ 2, both lines are then lon
 
 ## What happens otherwise
 
-For lengths 3 to 12 we also ran the 2,585 overlapping pairs that break the conditions. None rewinds. After 14 ticks each has more live dots than the two lines together. We do not know whether any of them settles later.
+For lengths 3 to 12 we also ran the 2,585 overlapping pairs that break the conditions. None rewinds. After 14 ticks each has more live dots than the two lines together. The review followed them for 100 ticks and none came apart. We do not know their later fate. Lines whose columns touch without overlapping pass each other unchanged.
 
 ## On sheets
 
-Let a closed sheet look like the grid on the region that the run uses, including one layer around it. Then the run on the sheet is the run on the plane. On the 39 sheets of EXP-075 there are 172,544 placements of lengths 3 and 4 with such room. All rewind.
+Let a closed sheet look like the grid on the region that the run uses, including one layer around it. Then the run on the sheet is the run on the plane. On the 39 sheets of EXP-075 there are 172,544 placements of lengths 3 and 4 with such room, which is 43,136 different starts read from four sides. All rewind.
 
 ## What it means for identity
 
-Two lines of different length can be told apart after the crash. The longer one comes back on the side it came from. Neither passes through the other. Nothing was exchanged either. The crash only turns the film around, as bent links do with [a single domino](../../reports/verification/lost_076.py).
+Two lines of different length can be told apart after the crash. The longer one comes back on the side it came from. In the cases of the theorem neither passes through the other. Only the directions are reversed, as bent links do with [a single domino](../../reports/verification/lost_076.py).
+
+The theorem leaves out dominoes. Two of them can also leave sideways or continue in their old columns.
 
 ## Earlier work
 

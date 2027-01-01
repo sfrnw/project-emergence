@@ -6,11 +6,11 @@
 
 <!-- recent:start -->
 
+- [**№ 103 · A crash that undoes itself**](https://sfrnw.github.io/project-emergence/notebook/103.html) A line of three runs head-on into a line of five. If their ends fit, each goes back exactly the way it came. [Review](reports/negative_results/adversarial_review_exp081.md)
+- [**№ 102 · What the gas remembers**](https://sfrnw.github.io/project-emergence/notebook/102.html) After two mistakes the gas on 48 dots kept about five percent of the difference between its crowded and empty halves. Two counts let us predict how much would come back. [Review](reports/negative_results/adversarial_review_exp071c.md)
 - [**№ 101 · The favorite we could not explain**](https://sfrnw.github.io/project-emergence/notebook/101.html) We thought we knew why some shapes grow more often than others. We wrote the forecast down, grew 100 fresh sheets and were wrong by a factor of two. [Review](reports/negative_results/adversarial_review_exp079.md)
 - [**№ 100 · A walker that writes on the sheet**](https://sfrnw.github.io/project-emergence/notebook/100.html) Three dots can walk across a sheet, but only by changing its links. Each step leaves one extra link behind, and the next walker to run into it turns back. [Review](reports/negative_results/adversarial_review_exp078.md)
 - [**№ 99 · Flaws stick together**](https://sfrnw.github.io/project-emergence/notebook/099.html) The bent links in a half-built sheet can look like a mess. On the networks we could read, they outlined one to six large faces. [Review](reports/negative_results/adversarial_review_session99.md)
-- [**№ 98 · Two mistakes on the same color**](https://sfrnw.github.io/project-emergence/notebook/098.html) Two mistakes can spoil a rewind less than one might expect. What matters here is which dots they start on. [Review](reports/negative_results/adversarial_review_exp071b.md)
-- [**№ 97 · Counting the ways to be flat**](https://sfrnw.github.io/project-emergence/notebook/097.html) We predicted the shapes of 433 perfect sheets by counting in how many ways each can be built. The widths came out nearly right. The shapes did not. [Review](reports/negative_results/adversarial_review_exp077.md)
 
 <!-- recent:end -->
 
@@ -70,7 +70,7 @@
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 13 Academic Papers</b></a> ·
   <a href="mathematics/lean/"><b>⚡ 102 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 111 AI Skeptic Audits</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 113 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>

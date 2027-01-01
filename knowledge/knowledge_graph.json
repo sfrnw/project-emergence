@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2027-01-01T15:03:34.910870+00:00",
-  "node_count": 522,
+  "generated_utc": "2027-01-01T19:32:44.022147+00:00",
+  "node_count": 523,
   "edge_count": 340,
   "nodes": [
     {
@@ -3315,6 +3315,12 @@
       "type": "Experiment",
       "label": "Residual contrast from two conserved counts",
       "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-081",
+      "type": "Experiment",
+      "label": "Head-on collisions of lines are rewinds",
+      "epistemic_status": "DERIVED"
     }
   ],
   "edges": [

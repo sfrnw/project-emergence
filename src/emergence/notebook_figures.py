@@ -287,7 +287,7 @@ def crash(gh):
     parts = "".join(bar(100, *q) for q in rows)
     return movie + figure("How many crashes ran backward?", parts,
                           f"The first two rows count {good} and {bad:,} kinds of head-on crash on an endless grid, with lines of 3 to 24 and of 3 to 12 dots. "
-                          f"The third row counts {placed:,} places on 39 sheets.", gh+"results/EXP-081/summary.json", "Every crash")
+                          f"The third row counts {placed//4:,} different starts on 39 sheets.", gh+"results/EXP-081/summary.json", "Every crash")
 
 
 def first_shapes(gh):
@@ -754,6 +754,8 @@ def illustration(note, gh, charts, movies):
                       "Percent of the original contrast, averaged across 22 sheets. Each sheet had 512 starts "
                       "per preparation. Two sheets missed the one percentage point tolerance in one preparation.",
                       gh + rel, "Every forecast and outcome")
+    if n == 103:
+        return crash(gh)
     if n == 101:
         return first_shapes(gh)
     if n == 100:

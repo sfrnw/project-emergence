@@ -2,11 +2,11 @@
   {
     "n": 103,
     "title": "A crash that undoes itself",
-    "lead": "Two travelers run head-on into each other. If they come apart at all, each goes back exactly the way it came.",
+    "lead": "A line of three runs head-on into a line of five. If their ends fit, each goes back exactly the way it came.",
     "body": [
-      "In entry 95 we could not say who was who after a crash, because all our travelers were pairs and looked alike. The same rule also moves longer lines. So we sent a line of three against a line of five. In the picture on the left the five comes back on its own side. Nobody passed through anybody.",
-      "Whether the crash goes well is decided at the ends. If the ends of the two lines are nearly level on both sides, there is a moment in which no dot reacts. Then the rule, which can run backward, does just that, and the whole film rewinds. Move one line over by a single dot and the sheet fills up. We proved the good half for lines of any length. Long lines have ends so far apart that each end settles its own case."
+      "In entry 95 we could not say who was who after a crash, because all our travelers were pairs and looked alike. The same rule also moves longer lines. So we sent a line of three against a line of five. In the picture on the left the five comes back on its own side. Nobody passed through anybody. Pairs are different. Some of them leave sideways.",
+      "Whether the crash goes well is decided at the ends. Each pair of ends must fit, which means at most two dots apart and a small table to obey. If both do, there is a moment in which no dot reacts. Then the rule, which can run backward, does just that, and the whole film rewinds. Move one line over by a single dot and the live dots spread. We proved the good half for lines of any length. Long lines have ends so far apart that each end settles its own case."
     ],
-    "limit": "So our travelers are less like particles than we had hoped. When real particles meet, something changes hands. Here nothing does. We looked only at head-on crashes, and we followed the bad ones for 14 ticks."
+    "limit": "A bounce between two equal balls looks the same backward too. We have not shown that anything but the direction changes in our crash. We looked only at head-on crashes. The bad ones were still spreading after 100 ticks."
   }
 ]
