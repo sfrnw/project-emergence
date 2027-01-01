@@ -2210,4 +2210,6 @@ if (window.Plotly) renderPlots();
 
 
 if __name__ == "__main__":
+    from emergence.compute import full_speed
+    full_speed()
     build_dashboard()

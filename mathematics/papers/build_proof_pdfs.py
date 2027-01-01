@@ -148,6 +148,7 @@ PAPERS_SPEC: list[dict[str, str]] = [
     {
         "file": "paper_14_travelers_of_reversible_counting_rules.md",
         "num": "XIV",
+        "date": "January 2027",
         "topic": "Travelers of Reversible Rules",
         "lean": "SecondOrderTravelers.lean, DominoRuns.lean & HistoryReversal.lean",
         "lean_count": "18",
@@ -623,7 +624,7 @@ def build_single_paper(spec: dict[str, str]) -> tuple[str, str, str]:
     full_body = f"""
 <h1 class="paper-title">{title_h}</h1>
 {BYLINE}
-<div class="paper-date">December 2026</div>
+<div class="paper-date">{spec.get("date", "December 2026")}</div>
 <div class="abstract-box">
   <div class="abstract-title">Abstract</div>
   {abs_h}
@@ -641,7 +642,7 @@ def build_monograph() -> str:
     parts.append(f"""
 <h1 class="paper-title">Mathematical Foundations of Emergent Geometry,<br>Locality, Reversibility, and Discrete Curvature Backreaction</h1>
 {BYLINE}
-<div class="paper-date">December 2026</div>
+<div class="paper-date">January 2027</div>
 <div class="abstract-box">
   <div class="abstract-title">Abstract</div>
   We collect {len(PAPERS_SPEC)} papers on metric geometry, flat surfaces, spatial locality, reversible dynamics, curvature coupling and replica exchange on finite graphs. We verify {LEAN_COUNT} algebraic and combinatorial statements in Lean 4.37.1. Each paper specifies which parts of its argument are formalized.
