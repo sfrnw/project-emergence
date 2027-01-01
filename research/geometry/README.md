@@ -25,6 +25,7 @@ These studies are exact calculations and proofs. They describe counts and energi
 - [All 56 starts](../astra/valence/lift/REPORT.md) reach the same peak on every even grid from side six. [The first lower bound](../astra/valence/forced/PROOF.md) uses the specified cut rule.
 - [Any cut location](../astra/valence/anycut/REPORT.md) and [arbitrarily many deletions](../astra/valence/balance/REPORT.md) leave the peak unchanged without new links in the core at reversal.
 - [One new core link](../astra/valence/oneadd/REPORT.md) cannot lower the side-eight minimum.
+- [The flaws of unfinished sheets](../astra/valence/handles/REPORT.md) gather in few large faces. [Every flaw changes the kind of surface](../astra/valence/handles/PROOF.md).
 
 Next, [follow an error on the resulting surfaces](../transport/).
 

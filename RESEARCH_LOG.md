@@ -393,3 +393,7 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## Session 98 — 2027-01-01
 
 [EXP-071b](reports/daily/2027-01-01_exp071b_technical.md) passed on 39 of 40 fixed draws after protocol 4dc0473. Reversed labels reproduced every integer at 579ad2f. The [review](reports/negative_results/adversarial_review_exp071b.md) records the failed agreement on draw 2 at 36 sites. [Figure](docs/notebook/098.html) · TIME 3/4 · 18/28.
+
+## 1 January 2027 — Session 99 · Flaws in open networks
+
+[All 140 eligible open networks](research/astra/valence/handles/REPORT.md) of EXP-073 and EXP-074 can be read as closed surfaces with extra handles or crosscaps. Both registered criteria passed. The [review](reports/negative_results/adversarial_review_session99.md) showed that lightly damaged sheets pass too, and two statements were withdrawn. At equal handle number grown networks have 2.2 large faces, randomly damaged sheets 5.4. [Notebook 99](docs/notebook/099.html). Total unchanged at 18/28.

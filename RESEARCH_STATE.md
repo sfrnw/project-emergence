@@ -1,6 +1,8 @@
-# Project Emergence after the paired rewind study
+# Project Emergence after reading the flaws of open networks
 
-1 January 2027 · 121 suites · 26 certified theorems · 80 Lean statements · 107 reviews · [Latest figure](docs/notebook/098.html)
+1 January 2027 · 121 suites · 26 certified theorems · 80 Lean statements · 108 reviews · [Latest figure](docs/notebook/099.html)
+
+[Open networks](research/astra/valence/handles/REPORT.md) can be read as closed surfaces with extra handles or crosscaps. At equal handle number the flaws of grown networks gather in fewer and larger faces than random damage. The [independent review](reports/negative_results/adversarial_review_session99.md) withdrew two stronger statements. Total 18/28.
 
 [EXP-071b](reports/daily/2027-01-01_exp071b_summary.md) passed the paired rewind comparison on 39 of 40 selected draws. The [review](reports/negative_results/adversarial_review_exp071b.md) limits the claim to the tested replacement of local directions. TIME stays at 3/4 and the total at 18/28.
 
