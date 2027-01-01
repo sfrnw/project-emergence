@@ -90,7 +90,27 @@ def _around(adj, deg, ends, near, mark, stamp, pairwise):
 
 
 @njit(cache=False)
-def run(S, A, A2, adj, deg, kmat, sum_k2, sum_cong, J, gamma, lam, eta, T, n_steps, p_add_del, p_local, seed):
+def _boundary(adj, deg, kmat, k2, watch, step):
+    """Interrupt on a possible sheet or on disorder. The caller checks the full surface predicate."""
+    if watch is None:
+        return False
+    if abs(k2) > 1e-8:
+        if watch[0] <= 0:
+            return False
+        bent = 0
+        for u in range(len(deg)):
+            for j in range(deg[u]):
+                v = adj[u, j]
+                if u < v and abs(kmat[u, v]) > 1e-9:
+                    bent += 1
+        if bent < watch[0]:
+            return False
+    watch[1] = step
+    return True
+
+
+@njit(cache=False)
+def run(S, A, A2, adj, deg, kmat, sum_k2, sum_cong, J, gamma, lam, eta, T, n_steps, p_add_del, p_local, seed, watch=None):
     """Returns the same tuple as the original stage. S has shape (1, n) and is only read."""
     n, inv_T, state, stamp = A.shape[0], 1./T, seed, 0
     sign = S[0]
@@ -102,7 +122,7 @@ def run(S, A, A2, adj, deg, kmat, sum_k2, sum_cong, J, gamma, lam, eta, T, n_ste
         links += deg[i]
     links //= 2
     slack = 1e-9
-    for _ in range(n_steps):
+    for step_index in range(n_steps):
         state, move = _rng_u01(state)
         if move < p_add_del:
             a_cnt = n*(n-1)//2-links
@@ -175,6 +195,8 @@ def run(S, A, A2, adj, deg, kmat, sum_k2, sum_cong, J, gamma, lam, eta, T, n_ste
                     kmat[u, v] = kmat[v, u] = 0.
                 _write(kmat, aff_u, aff_v, aff_k, n_aff)
                 accepted += 1
+                if _boundary(adj, deg, kmat, sum_k2, watch, step_index+1):
+                    break
             else:
                 toggle(A, A2, adj, deg, u, v, -step)
             continue
@@ -262,6 +284,8 @@ def run(S, A, A2, adj, deg, kmat, sum_k2, sum_cong, J, gamma, lam, eta, T, n_ste
             kmat[u, v] = kmat[v, u] = kmat[x, y] = kmat[y, x] = 0.
             _write(kmat, aff_u, aff_v, aff_k, n_aff)
             accepted += 1
+            if _boundary(adj, deg, kmat, sum_k2, watch, step_index+1):
+                break
         else:
             toggle(A, A2, adj, deg, v, y, -1)
             toggle(A, A2, adj, deg, u, x, -1)
