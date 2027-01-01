@@ -740,6 +740,18 @@ def illustration(note, gh, charts, movies):
                       "Each dot is one test of 64 rewinds per rule. The shaded band allows a change of five "
                       "percentage points either way. The red dot at right moved by 6.67 points.",
                       gh + rel, "All 40 tests")
+    if n == 102:
+        rel = "results/EXP-071c/summary.json"
+        records = json.loads((ROOT/rel).read_text(encoding="utf-8"))["rows"]
+        rows = []
+        for arm, label in (("balanced", "12 and 12"), ("natural", "Nearest half"), ("enriched", "16 and 8")):
+            for field, name in (("forecast", "forecast"), ("return", "measured")):
+                mean = sum(r[arm][field] for r in records.values()) / len(records)
+                rows.append(bar(12, label + " · " + name, round(100*mean, 2)))
+        return figure("How much of the starting difference came back?", "".join(rows),
+                      "Percent of the original contrast, averaged across 22 sheets. Each sheet had 512 starts "
+                      "per preparation. Two sheets missed the one percentage point tolerance in one preparation.",
+                      gh + rel, "Every forecast and outcome")
     if n == 101:
         return first_shapes(gh)
     if n == 100:

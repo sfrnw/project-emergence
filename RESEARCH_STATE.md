@@ -1,6 +1,8 @@
-# Project Emergence after reading the flaws of open networks
+# Project Emergence after predicting residual contrast
 
-1 January 2027 · 123 suites · 28 certified theorems · 102 Lean statements · 111 reviews · [Latest figure](docs/notebook/101.html)
+1 January 2027 · 124 suites · 28 certified theorems · 102 Lean statements · 112 reviews · [Latest figure](docs/notebook/102.html)
+
+[EXP-071c](reports/daily/2027-01-01_exp071c_summary.md) predicted the mean return after two neighboring errors under three preparations on 20 of 22 selected sheets. The [review](reports/negative_results/adversarial_review_exp071c.md) rejects a claim of full uniformity. TIME stays at 3/4 and the total at 18/28.
 
 [EXP-078](reports/daily/2027-01-01_exp078_summary.md) gives a reversible rule whose three-dot walkers move only by changing links, and whose leftover links turn later walkers. All gates pass on the 96 networks of EXP-075. The [review](reports/negative_results/adversarial_review_exp078.md) withholds a second REALITY check, because the influence runs one way.
 
