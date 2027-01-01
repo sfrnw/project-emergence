@@ -37,7 +37,7 @@ The [review](../negative_results/adversarial_review_exp077.md) simulated laws th
 
 ## A kinetic reading
 
-In equilibrium at fixed temperature a perfect sheet has shape G with probability proportional to 1/|Aut G|, because all two-colorable flat surfaces have the same energy and the moves obey detailed balance. A first closure is no equilibrium sample. Entries into a shape are as frequent as exits from it, so first closures follow weight times exit rate. In exploratory runs at T = 0.50 the reviewer found that shapes with a slanted loop are left about five times more slowly than others and are also rarely entered. Using the measured exit rates lowers the distance over shapes at 64 vertices from .31 to .22. This supports a kinetic cause. It has not been tested at T = 0.43 or at 100 vertices.
+The weight is the symmetry number known from clusters of spheres ([Meng et al. 2010](https://people.seas.harvard.edu/~vnm/pdf/Meng-Science-2010-postprint.pdf), [Perry et al. 2015](https://link.aps.org/accepted/10.1103/PhysRevLett.114.228301)). In equilibrium at fixed temperature a perfect sheet has shape G with probability proportional to 1/|Aut G|, because all two-colorable flat surfaces have the same energy and the moves obey detailed balance. A first closure is no equilibrium sample. Entries into a shape are as frequent as exits from it, so first closures follow weight times exit rate. In exploratory runs at T = 0.50 the reviewer found that shapes with a slanted loop are left about five times more slowly than others and are also rarely entered. Using the measured exit rates lowers the distance over shapes at 64 vertices from .31 to .22. This supports a kinetic cause. It has not been tested at T = 0.43 or at 100 vertices.
 
 ## Deviations and checks
 

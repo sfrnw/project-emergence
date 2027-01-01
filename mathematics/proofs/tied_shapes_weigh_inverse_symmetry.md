@@ -40,4 +40,4 @@ The theorem supplies the counting measure used in [the census of flat surfaces](
 
 ## Prior art
 
-The number n!/|Aut(G)| of labelings of a graph is standard, see the chapter on labeled enumeration in F. Harary and E. M. Palmer, Graphical Enumeration, Academic Press 1973. Uniqueness of the stationary distribution of an irreducible finite chain is standard as well. We claim no new mathematics here, only a checked statement with all hypotheses in the open.
+The same weight is known as the symmetry number. [Meng et al. 2010](https://people.seas.harvard.edu/~vnm/pdf/Meng-Science-2010-postprint.pdf) measured it on clusters of colloidal spheres, and [Perry et al. 2015](https://link.aps.org/accepted/10.1103/PhysRevLett.114.228301) measured rates of change between tied shapes. The number n!/|Aut(G)| of labelings of a graph is standard, see the chapter on labeled enumeration in F. Harary and E. M. Palmer, Graphical Enumeration, Academic Press 1973. Uniqueness of the stationary distribution of an irreducible finite chain is standard as well. We claim no new mathematics here, only a checked statement with all hypotheses in the open.

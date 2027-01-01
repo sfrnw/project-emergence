@@ -20,7 +20,7 @@ What if you start with **no screen, no grid, no coordinates, and no ruler**—on
 Can *one* simple local rule make those dots do four things by themselves?
 1. **Measure distance** purely from which dots flip together (`METRIC`).
 2. **Fold into a smooth flat 2D surface** instead of a tangled shortcut web (`SPACE` & `LOCALITY`).
-3. **Create a one-way arrow of time** even though every microscopic move is 100% reversible (`TIME`).
+3. **Mix from a special start** and so show an arrow of time, although every move can be undone (`TIME`).
 4. **Support moving particle-like patterns** that survive collisions (`OBJECTS` & `SCALE`).
 
 The [first REALITY check](reports/daily/2026-12-29_exp062e_summary.md) comes from an observed interaction in a finite model. A common rule for all these effects remains open.
@@ -52,13 +52,13 @@ Each study starts with a prediction and a way to disprove it. The public record 
 ### Stage 2 · SPACE (`3/4`) — *Can random links fold into a flat 2D sheet?*
 - **What worked:**
   - First, in [`EXP-017`](reports/daily/2026-12-24_session40_technical.md), random 4-link networks folded into defect-free flat tori (donuts) and Klein bottles (`24/24` at `N=36`; `3/12` at `N=80`). **Catch:** the rule asked for "2 squares per link", smuggling 2D in by hand.
-  - Next, in [`EXP-040`](reports/daily/2026-12-28_exp040_technical.md), we removed square counting, fixed degree-4, and forced two-coloring. Keeping only alternating spins + local flatness under 3 warm-up cooling waves crystallized **`10/16` (`62.5%`) exact defect-free flat tori and Klein bottles at `N=36`** vs **`0/8`** when spins were switched off!
+  - Next, in [`EXP-040`](reports/daily/2026-12-28_exp040_technical.md), we replaced the hard rules about squares, four links and two colors by costs. Keeping only alternating spins + local flatness under 3 warm-up cooling waves crystallized **`10/16` (`62.5%`) exact defect-free flat tori and Klein bottles at `N=36`** vs **`0/8`** when spins were switched off!
 - **Two honest catches:**
   1. The original 48-site schedule froze early (0/16). At 64 dots [more steps](reports/daily/2026-12-31_exp074_summary.md) closed 17 of 24 networks. At 100 dots none of 36 ended closed. [Held at one temperature](reports/daily/2026-12-31_exp075_summary.md), 23 of 36 did. [Compare two runs](https://sfrnw.github.io/project-emergence/notebook/089.html). [Later cooling runs](reports/negative_results/adversarial_review_exp046.md) earned the third check. The [64-site test](reports/negative_results/adversarial_review_exp048.md) had mixed results.
-  2. Counting flat square surfaces at selected sizes up to `N=480` ([`A01` Census](research/astra/A01/REPORT.md)) uncovered a surprise: low-symmetry **Klein bottles hijack `63.8%` of the labeled graph mass into skinny tubes!**
+  2. Counting flat square surfaces at selected sizes up to `N=480` ([`A01` Census](research/astra/A01/REPORT.md)) uncovered a surprise: **thin shapes hold `63.8%` of the labeled mass at 480 dots**, and low-symmetry Klein bottles alone hold `51.0%`.
 
 <p align="center">
-  <img src="assets/cards/klein-bottle-surprise.png" width="760" alt="Why random flat space collapses into skinny Klein bottle tubes" />
+  <img src="assets/cards/klein-bottle-surprise.png" width="760" alt="Shares of wide and thin flat surfaces with and without twisted shapes" />
 </p>
 
 ### Stage 3 · LOCALITY (`3/4`) — *If everyone talks to everyone, do neighborhoods form?*
@@ -80,8 +80,8 @@ Each study starts with a prediction and a way to disprove it. The public record 
 - **The catch:** We found the rule by searching on a square grid. Many encounters grow out of control, and nobody can tell two identical travelers apart after they meet.
 
 ### Stage 6 · SCALE (`2/4`) — *Do different micro-rules share the same big-picture physics?*
-- **What worked:** Three totally different 2D micro-rules (`Wolff`, `Glauber`, and non-equilibrium `Noisy Majority`) collapsed onto the exact same critical law across `160/160` converged runs ([`EXP-006d`](reports/daily/2026-12-24_session20_technical.md)), cleanly separate from mean-field networks.
-- On [84 networks that grew their own links](reports/daily/2026-12-30_exp072_summary.md), three rules turned from noise to order within 3 percent of the grid value. Shuffled links moved the turn. [Slide the coupling](https://sfrnw.github.io/project-emergence/notebook/084.html).
+- **What worked:** Two programs for the same magnet (`Wolff` and `Glauber`) agreed, as they must, and a different rule out of equilibrium (`Noisy Majority`) followed the same critical law across `160/160` converged runs ([`EXP-006d`](reports/daily/2026-12-24_session20_technical.md)), cleanly separate from mean-field networks.
+- On [84 networks that grew their own links](reports/daily/2026-12-30_exp072_summary.md), three rules turned from noise to order within 3 percent of the grid value, as expected for networks that look like a grid from close by. Shuffled links moved the turn. [Slide the coupling](https://sfrnw.github.io/project-emergence/notebook/084.html).
 - On [72 larger networks](reports/daily/2026-12-30_exp073_summary.md), up to 144 dots, order grew with size almost as on a sheet. [Watch one wire itself](https://sfrnw.github.io/project-emergence/notebook/085.html).
 - **The catch:** The average trip between dots stays almost as short as in a solid. A sheet with a few shortcuts would look the same, so a shared law at large scale is not shown and the score stays at `2/4`.
 

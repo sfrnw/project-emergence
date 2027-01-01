@@ -1100,10 +1100,10 @@ def build_dashboard() -> Path:
 
     <article class="plate-item">
       <a href="cards/klein-bottle-surprise.png" target="_blank" style="border:none">
-        <img src="cards/klein-bottle-surprise.png" alt="Why random flat space collapses into skinny Klein bottle tubes" loading="lazy" />
+        <img src="cards/klein-bottle-surprise.png" alt="Shares of wide and thin flat surfaces with and without twisted shapes" loading="lazy" />
       </a>
-      <h4>Why random flat surfaces collapse into skinny Klein tubes</h4>
-      <p>Counting all 1,048 flat square surfaces up to N = 480 shows wide sheets win among tori—until 30 low-symmetry Klein classes hijack 63.8% of labeled mass.</p>
+      <h4>A twist makes thin tubes win</h4>
+      <p>Counting all 1,048 flat square surfaces up to N = 480 shows wide sheets win among tori—until Klein bottles join. Then thin shapes hold 63.8% of the labeled mass, 51.0% in 30 low-symmetry Klein classes.</p>
       <div class="source-links">
         <a href="{GH}/blob/main/research/astra/A01/REPORT.md" target="_blank">A01 Census ↗</a>
         <a href="{GH}/blob/main/mathematics/proofs/flat_torus_shape_law.md" target="_blank">Width Law Proof ↗</a>

@@ -59,7 +59,7 @@ The [film data](../verification/walkers_078.py) show one reader on the closed sh
 * The 39 sheets have 18 distinct spectra. Readers on one sheet are not independent.
 * The dot pattern is small and fragile. One flipped dot makes 11.5% of the walkers on closed sheets melt.
 
-Related work on lattices whose links react to their contents includes Ilachinski and Halpern (1987), Hasslacher and Meyer (1998) for a reversible lattice gas with dynamical geometry, Alonso-Sanz (2007) for reversible rules with memory, and Arrighi and colleagues for causal graph dynamics. New here are the self-grown networks, the prediction of the turn for every reader and the statement above. We make no claim of priority for walkers that change links.
+[Ilachinski and Halpern 1987](https://content.wolfram.com/sites/13/2018/02/01-3-7.pdf) let links react to cells and already described gliders that leave a deformed trail. [Alonso-Sanz 2007](https://www.wolframscience.com/conference/2006/presentations/materials/alonso-sanz-complex_systems-17-1-2.pdf) gave links memory. In the lattice gas of Hasslacher and Meyer, studied further by [Baur, Rabin and Meyer 2005](https://arxiv.org/abs/nlin/0506065), particles and geometry act on each other, which this experiment does not show. [Arrighi and colleagues](https://arxiv.org/abs/1502.04368) treat reversible rules on changing graphs. We found no earlier run on self-grown networks, no earlier prediction of every turn and no earlier version of the statement above.
 
 ## Next
 
