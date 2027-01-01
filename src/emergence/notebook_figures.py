@@ -288,25 +288,20 @@ def particles(gh):
 
 
 def handles(gh):
-    """One recorded run with the rims of its larger faces, and the number of extra handles along two runs."""
+    """One recorded run with the rims of its larger faces, and grown networks against damaged sheets."""
     base = "research/astra/valence/handles/"
     rows = json.loads((ROOT/base/"along.json").read_text(encoding="utf-8"))
-    movie = figure("A network loses and gains handles", '<div class="film" data-film="handles-run" data-src="data/handles-run.js" data-speed="1.2"></div>',
+    movie = figure("Flaws come, gather and go", '<div class="film" data-film="handles-run" data-src="data/handles-run.js" data-speed="1.2"></div>',
                    "One recorded run at a fixed temperature, one network per million steps. Yellow links form the rims of faces with more than four sides. "
-                   "The count adds two for a handle and one for a twisted handle end, called a crosscap. We chose a run that came close to a perfect sheet, moved away and closed later. "
+                   "The count adds two for a handle and one for a crosscap, a patch sewn in with a twist. We chose a run that came close to a perfect sheet, moved away and closed later. "
                    "Positions help display the links.", gh+base+"film.json", "Recorded run")
-    plots = []
-    for key, css, title in (("22", "fix", "The run shown above"), ("2", "alt", "A run that never closed")):
-        points = [(t, r[0]) for t, r in rows[key] if r]
-        svg = [f'<text x="40" y="16">{title}</text>']
-        svg += [f'<path class="rule" d="M40 {150-7.5*v:g}h384"/><text x="33" y="{154-7.5*v:g}" text-anchor="end">{v}</text>' for v in (0, 8, 16)]
-        svg += [f'<text x="{40+384*t/120:g}" y="172" text-anchor="middle">{t}</text>' for t in (0, 30, 60, 90, 120)]
-        svg.append(f'<g class="{css}"><polyline points="'+" ".join(f"{40+3.2*t:.2f},{150-7.5*h:.2f}" for t, h in points)+'"/></g>')
-        plots.append(f'<svg class="lines" data-reveal="40 424 100" data-values="0 120" data-unit="million steps" viewBox="0 0 448 182" role="img" '
-                     f'aria-label="{title}. Number of extra handles at every million steps.">{"".join(svg)}</svg>')
-    return movie+figure("Up as often as down", "".join(plots),
-                        "The number of extra handles in two of the 36 runs. Both stay near the same level for a long time. One happens to reach zero, and a perfect sheet is finished.",
-                        gh+base+"along.json", "All 36 runs")
+    pair = json.loads((ROOT/base/"swapped.json").read_text(encoding="utf-8"))
+    rows = []
+    for key, name, top in (("faces", "Larger faces", 6), ("bent", "Bent links", 42)):
+        rows += [bar(top, f"{name}, grown networks", f"{pair[key]['grown']:.1f}"), bar(top, f"{name}, damaged sheets", f"{pair[key]['swapped']:.1f}", "accent")]
+    return movie+figure("The same count, a different kind of damage", "".join(rows),
+                        f"Averages over {pair['pairs']} pairs of networks with 100 dots. Each grown network is compared with a perfect sheet in which we swapped nearby links at random until it had the same number of extra handles. "
+                        "The comparison was made after the review.", gh+base+"swapped.json", "All pairs")
 
 
 def waiting(gh):

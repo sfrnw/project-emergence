@@ -1,4 +1,4 @@
-# A flaw costs a handle
+# What a flaw does to the Euler number
 
 Aleksandr Safronov, in collaboration with AI
 
@@ -10,13 +10,13 @@ Aleksandr Safronov, in collaboration with AI
 
 **Corollary.** Suppose that no face has fewer than four sides, as in every two-colorable simple network. If one face is not a square, χ is negative. On a torus or a Klein bottle all faces are squares.
 
-In words, no rearrangement of links can leave a hole in an otherwise flat closed sheet and keep the kind of surface. The sides beyond four always add up to 4h with h = −χ. A handle adds two to h and a crosscap adds one. Conversely h can fall to zero only if the surface itself changes.
+In words, a hole in an otherwise flat closed sheet always changes the kind of surface. The change may come from a small patch. One swap of two nearby links already does it. The sides beyond four add up to 4h with h = −χ. A handle adds two to h and a crosscap adds one.
 
 **Proposition 2.** Let the network be two-colorable, and let no two dots share more than two neighbors. Let s(e) be the number of squares through link e and Q the number of all squares. The curvature part of the energy of the growth law, ten times the sum of squared curvatures, equals 5/8 times the sum of (s(e) − 2)². It is at least 5(V − Q)/2.
 
 **Proof.** The curvature of a link between two dots with four links each, without triangles and pentagons, is t/4 − 1/2 as derived in [the earlier transport calculation](../curvature/PROOF.md), Section 2. Here t is the number of squares through the link, because those squares use different neighbors when no two dots share three. There are no pentagons in a two-colorable network. This gives the first claim. Each square has four links, so the sum of 2 − s(e) is 4V − 4Q. Since x² is at least x for integers x, the second claim follows. $\square$
 
-Q counts all cycles of four links. Some of them run around a narrow handle and are not faces. They lower the energy of narrow necks. V − Q can therefore be smaller than h plus the number of large faces, and even zero.
+Q counts all cycles of four links. Some of them run around a narrow handle and are not faces. They lower the energy of narrow necks. V − Q can therefore be smaller than h plus the number of large faces, and even zero. Three of the 140 measured networks have two dots with three common neighbors, so Proposition 2 does not cover them.
 
 **Formal check.** [Handles.lean](Handles.lean) proves Proposition 1 and the corollary from the two counting identities, for any list of faces. The identities themselves, Proposition 2 and the meaning for surfaces are proved here in prose.
 
