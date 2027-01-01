@@ -641,6 +641,32 @@ def illustration(note, gh, charts, movies):
         return curvature_map(gh)
     if note["ref"] == "EXP-070j":
         return spacing_visits(data + "summary.json")
+    if n == 98:
+        rel = "results/EXP-071b/summary.json"
+        records = json.loads((ROOT/rel).read_text(encoding="utf-8"))["rows"]
+        dots = ['<svg viewBox="0 0 640 274" role="img" aria-label="Change in the return gap in percentage points. '
+                'One of forty changes exceeds five points.">',
+                '<rect x="162" y="12" width="360" height="212" fill="#148585" opacity=".10"/>',
+                '<path d="M342 12V224" stroke="currentColor" opacity=".5"/>']
+        for k in (-5, 0, 5):
+            x = 342 + 36*k
+            dots.append(f'<text x="{x}" y="253" text-anchor="middle" fill="currentColor">{k:+d}</text>')
+        for i, size in enumerate((36, 48, 64)):
+            y = 46 + 70*i
+            dots.append(f'<text x="5" y="{y+5}" fill="currentColor">{size} dots</text>')
+            group = [(key, r) for key, r in records.items() if key.startswith(f"A_{size}_")]
+            for j, (key, r) in enumerate(group):
+                change = 100*(r["random"]["G"] - r["intrinsic"]["G"])
+                x = 342 + 36*change
+                offset = 52*((j+.5)/len(group)-.5)
+                color = "#117777" if r["pass"] else "#bd355a"
+                dots.append(f'<circle cx="{x:.2f}" cy="{y+offset:.2f}" r="4" fill="{color}">'
+                            f'<title>{key} {change:+.2f} points</title></circle>')
+        dots.append("</svg>")
+        return figure("How much did drawing lots change the gap?", "".join(dots),
+                      "Each dot is one test of 64 rewinds per rule. The shaded band allows a change of five "
+                      "percentage points either way. The red dot at right moved by 6.67 points.",
+                      gh + rel, "All 40 tests")
     if n == 97:
         return shapes(gh)
     if n == 95:

@@ -148,6 +148,8 @@ PAPERS_SPEC: list[dict[str, str]] = [
 ]
 
 LEAN_COUNT = sum(int(spec["lean_count"]) for spec in PAPERS_SPEC)
+# These modules belong to the proof notes in mathematics/proofs, outside the collected papers.
+PROOF_NOTE_MODULES = {"SecondOrderTravelers", "DominoRuns", "HistoryReversal", "ShapeCounting"}
 
 AMS_CSS = """
 @page {
@@ -733,7 +735,9 @@ def main() -> None:
     spec_files = sorted(s["file"] for s in PAPERS_SPEC)
     assert disk_files == spec_files, f"Manuscript mismatch: {set(disk_files)^set(spec_files)}"
     audit = (ROOT / "mathematics/lean/CheckAxioms.lean").read_text(encoding="utf-8")
-    assert LEAN_COUNT == len(set(re.findall(r"^#print axioms (\S+)", audit, re.M)))
+    audited = set(re.findall(r"^#print axioms (\S+)", audit, re.M))
+    in_notes = {name for name in audited if name.split(".")[1] in PROOF_NOTE_MODULES}
+    assert LEAN_COUNT == len(audited - in_notes)
 
     with tempfile.TemporaryDirectory(prefix="emergence_papers_", ignore_cleanup_errors=True) as tmp:
         tmp_dir = Path(tmp)

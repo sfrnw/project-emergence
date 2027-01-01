@@ -3298,6 +3298,17 @@
         "RQ05",
         "RQ15"
       ]
+    },
+    {
+      "id": "H112d",
+      "title": "The paired rewind error contrast survived random local pairing under the joint thresholds on 39 of 40 selected draws.",
+      "experiment": "EXP-071b",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ04",
+        "RQ06"
+      ]
     }
   ]
 }
