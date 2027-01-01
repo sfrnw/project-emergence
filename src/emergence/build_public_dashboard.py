@@ -1103,7 +1103,7 @@ def build_dashboard() -> Path:
         <img src="cards/klein-bottle-surprise.png" alt="Why random flat space collapses into skinny Klein bottle tubes" loading="lazy" />
       </a>
       <h4>Why random flat surfaces collapse into skinny Klein tubes</h4>
-      <p>Counting all 1,048 flat square surfaces up to N = 480 shows wide sheets win among tori—until 30 low-symmetry Klein classes hijack 63.8% of labeled mass.</p>
+      <p>The census found 1,048 shapes across eight sizes. At 480 dots, thin tori and thin Klein bottles together account for 63.8% of the ways to label two-colorable sheets.</p>
       <div class="source-links">
         <a href="{GH}/blob/main/research/astra/A01/REPORT.md" target="_blank">A01 Census ↗</a>
         <a href="{GH}/blob/main/mathematics/proofs/flat_torus_shape_law.md" target="_blank">Width Law Proof ↗</a>

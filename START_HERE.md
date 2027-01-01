@@ -55,10 +55,10 @@ Each study starts with a prediction and a way to disprove it. The public record 
   - Next, in [`EXP-040`](reports/daily/2026-12-28_exp040_technical.md), we removed square counting, fixed degree-4, and forced two-coloring. Keeping only alternating spins + local flatness under 3 warm-up cooling waves crystallized **`10/16` (`62.5%`) exact defect-free flat tori and Klein bottles at `N=36`** vs **`0/8`** when spins were switched off!
 - **Two honest catches:**
   1. The original 48-site schedule froze early (0/16). At 64 dots [more steps](reports/daily/2026-12-31_exp074_summary.md) closed 17 of 24 networks. At 100 dots none of 36 ended closed. [Held at one temperature](reports/daily/2026-12-31_exp075_summary.md), 23 of 36 did. [Compare two runs](https://sfrnw.github.io/project-emergence/notebook/089.html). [Later cooling runs](reports/negative_results/adversarial_review_exp046.md) earned the third check. The [64-site test](reports/negative_results/adversarial_review_exp048.md) had mixed results.
-  2. Counting flat square surfaces at selected sizes up to `N=480` ([`A01` Census](research/astra/A01/REPORT.md)) uncovered a surprise: low-symmetry **Klein bottles hijack `63.8%` of the labeled graph mass into skinny tubes!**
+  2. At 480 dots, thin shapes account for **63.8% of the ways to label two-colorable flat sheets** in the [census](research/astra/A01/REPORT.md). These include tori and Klein bottles. [Counting alone failed](reports/negative_results/adversarial_review_exp077.md) to predict which shapes formed first.
 
 <p align="center">
-  <img src="assets/cards/klein-bottle-surprise.png" width="760" alt="Why random flat space collapses into skinny Klein bottle tubes" />
+  <img src="assets/cards/klein-bottle-surprise.png" width="760" alt="Thin shapes in the census at 480 dots" />
 </p>
 
 ### Stage 3 · LOCALITY (`3/4`) — *If everyone talks to everyone, do neighborhoods form?*
@@ -71,7 +71,7 @@ Each study starts with a prediction and a way to disprove it. The public record 
 
 ### Stage 4 · TIME (`3/4`) — *How can a reversible rule still feel one-way?*
 - **What worked:** Every microscopic rule tested in [`EXP-020c`](reports/daily/2026-12-27_exp020c_technical.md) rewinds with `0/480` errors when untouched. Flip **one single bit** before rewinding: rules that break hidden diagonal line symmetries ([exact proof](mathematics/proofs/margolus_gas_line_invariants.md)) scramble **`12x–21x` harder** than integrable gas rules (`10/10` gates passed).
-- [The gas on grown surfaces](reports/daily/2026-12-30_exp071_summary.md) rewound exactly in all 2,560 main trials. Changing one bit before rewinding left about half the initial contrast on average. Only 40 of 84 graphs qualified and the links stayed fixed during motion. [Watch the comparison](https://sfrnw.github.io/project-emergence/notebook/083.html).
+- [The gas on grown surfaces](reports/daily/2026-12-30_exp071_summary.md) rewound exactly in all 2,560 main trials. Changing one bit before rewinding left 51.5% of the initial contrast on average. In [977 of 2,560 trials](reports/negative_results/adversarial_review_exp071.md) less than half returned. Only 40 of 84 graphs qualified and the links stayed fixed during motion. [Watch the comparison](https://sfrnw.github.io/project-emergence/notebook/083.html).
 
 ### Stage 5 · OBJECTS (`3/4`) — *Can moving patterns survive collisions?*
 - **What worked:** Two independent period-verified detectors agreed across all `900` collision tests ([`EXP-007l`](reports/daily/2026-12-24_session23_technical.md)): reversible `Critters` kept a surviving glider pair in `5/9` collision classes, while `Conway's Life` kept `0/71`.
@@ -79,7 +79,7 @@ Each study starts with a prediction and a way to disprove it. The public record 
 - **The catch:** We found the rule by searching on a square grid. Many encounters grow out of control, and nobody can tell two identical travelers apart after they meet.
 
 ### Stage 6 · SCALE (`2/4`) — *Do different micro-rules share the same big-picture physics?*
-- **What worked:** Three totally different 2D micro-rules (`Wolff`, `Glauber`, and non-equilibrium `Noisy Majority`) collapsed onto the exact same critical law across `160/160` converged runs ([`EXP-006d`](reports/daily/2026-12-24_session20_technical.md)), cleanly separate from mean-field networks.
+- **What worked:** Three totally different 2D micro-rules (`Wolff`, `Glauber`, and non-equilibrium `Noisy Majority`) gave similar estimates for how order grows with size across `160/160` converged runs ([`EXP-006d`](reports/daily/2026-12-24_session20_technical.md)), cleanly separate from mean-field networks.
 - On [84 networks that grew their own links](reports/daily/2026-12-30_exp072_summary.md), three rules turned from noise to order within 3 percent of the grid value. Shuffled links moved the turn. [Slide the coupling](https://sfrnw.github.io/project-emergence/notebook/084.html).
 - On [72 larger networks](reports/daily/2026-12-30_exp073_summary.md), up to 144 dots, order grew with size almost as on a sheet. [Watch one wire itself](https://sfrnw.github.io/project-emergence/notebook/085.html).
 - **The catch:** The average trip between dots stays almost as short as in a solid. A sheet with a few shortcuts would look the same, so a shared law at large scale is not shown and the score stays at `2/4`.

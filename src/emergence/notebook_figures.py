@@ -202,7 +202,7 @@ def mixing(url):
             plots.append(f'<svg class="lines" data-reveal="40 424 96" viewBox="0 0 448 178" role="img" '
                          f'aria-label="{name}. The initial contrast repeatedly returns under free motion. '
                          f'With collisions it stays near zero after mixing.">{"".join(svg)}</svg>')
-    return figure("Does the original contrast come back?", "".join(plots),
+    return figure("How do collisions change the contrast going forward?", "".join(plots),
                   "The curves show the average filling difference between the two halves over 96 rounds. "
                   "Pink shows free motion. Blue shows collisions. Each surface contributes 64 starts. "
                   "These are forward runs, before any deliberate reversal.", url, "Recorded curves")
@@ -326,7 +326,7 @@ def patience(gh):
     rows += [(name, "{closed}/{of}".format(**extra[key]), "") for name, key in (
         ("Later test · signs fixed for good", "frozen_signs"), ("Later test · longer in the cold only", "coldonly"), ("Later test · longer in the heat only", "hotonly"))]
     return pair + figure("How many networks closed into a perfect sheet?", "".join(bar(1, *q) for q in rows),
-                         "Every network counts. A perfect sheet has four squares around every dot and no edge or hole. The later tests used 64 dots and 8 times more steps after we knew the main result.",
+                         "Every network counts. A perfect sheet has four squares in a ring around every dot and no open edge. The later tests used 64 dots and 8 times more steps after we knew the main result.",
                          gh+"results/EXP-074/summary.json", "Every run")
 
 
@@ -350,7 +350,7 @@ def growth(gh):
                                                                     ("Solid crystal, same sizes", "solid", ""), ("Shuffled links", "shuffled", ""))))
     return film_box + figure("Order grows as on a sheet, distance does not", "".join(parts),
                              "The numbers are growth exponents between 64 and 144 dots. For the magnets a higher number means that order spreads faster with size. "
-                             "In the last group a lower number means more shortcuts.", gh+"results/EXP-073/summary.json", "Every estimate")
+                             "In the last group a lower number means trips lengthen more slowly as the network grows.", gh+"results/EXP-073/summary.json", "Every estimate")
 
 
 def cut_map(gh):
@@ -566,7 +566,7 @@ def illustration(note, gh, charts, movies):
         rows = [(names[r["family"]], f'{float(r["spearman_geo_mean"]):.3f}')
                 for r in csv_rows(rel) if r["metric"] == "d_NVI"]
         return chart(("How well did the distance rankings agree?", 1,
-                      "Each score averages 30 starts using normalized variation of information. A score of 1 means perfect agreement.",
+                      "We compare the order of distances from switch histories with the order from paths. Each bar averages 30 starts. A score of 1 means perfect agreement.",
                       sorted(rows, key=lambda x: x[1], reverse=True)), gh+rel)
     if n in (14, 28, 29):
         return diagram(n, review)
@@ -689,7 +689,7 @@ def illustration(note, gh, charts, movies):
             values = [float(r["edge_retention"])*100 for r in rows if r["n"] == size]
             groups.extend([(size+" dots · mean", f"{sum(values)/len(values):.1f}%"),
                            (size+" dots · lowest", f"{min(values):.1f}%", "accent")])
-        return chart(("Which early links survived?", 100, "Each size had eight runs. Even the lowest share exceeded 42%.", groups), gh+rel)
+        return chart(("How many final links came from the first stage?", 100, "Each size had eight runs. Even the lowest share exceeded 42%.", groups), gh+rel)
     if str(n) in movies:
         return films(note, movies[str(n)], gh)
     raise ValueError(f"Choose a figure for notebook entry {n}")

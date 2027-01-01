@@ -117,15 +117,15 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 3,
       "verdict": "NON-CIRCULAR",
-      "plain_note": "Dense starts self-wire 2D sheets & retain 53%-57% links (EXP-066b, 48/48 MILP)",
-      "note": "EXP-066b (3/3 PASS, 22/22 checks, Role 6 promoted 2/4 -> 3/4) self-wired 2D sheets from dense all-to-all weights: continuous Phase 1 beat bip-shuf 8W/0L MILP (p=0.0039) & local Phase 2 retained 56.8%/52.8% edges (16/16 W0 memory) with 48/48 opt=True MILP wins (8W/0L bip, 7W/0L gen).",
-      "plain_caveat": "Promoted to 3/4 (non-circular) on near-flat defective 2D sheets (0/16 exact rms_kappa=0 crystals); LOCALITY 4/4 requires simultaneous exact flat crystals + retention, N>64 scaling, and cross-model audit.",
+      "plain_note": "About 53% to 57% of final links were present after the first stage.",
+      "note": "Of the final links, 56.8% at 48 dots and 52.8% at 64 dots were already present after the first stage. All 16 networks retained defects.",
+      "plain_caveat": "None of the 16 networks became perfectly flat. Keeping early links while growing a perfect sheet remains open.",
       "key_links": [
         { "label": "EXP-066b (LOCALITY 3/4)", "path": "reports/daily/2026-12-29_exp066b_technical.md" },
         { "label": "Role 6 promotion audit", "path": "reports/negative_results/adversarial_review_exp066b.md" },
         { "label": "Theorem 26 (Lean 4)", "path": "mathematics/proofs/continuous_plaquette_locality_theorem.md" }
       ],
-      "status": "EXP-066b (H100a/b/c OBSERVED 3/3 PASS, 22/22 sub-checks zero threshold relaxation; 48/48 verified max_diff=3.63e-9, 48/48 opt=True symmetric 150s MILP, 2/2 replays, 10/10 tests, 824.6s <= 1500s) executed Role 6's interior-band prescription (J1=-108 strictly inside (84,112)) on fresh seeds with certified Theorem #26 (50 Lean 4.37.1 proofs): continuous P_3 plaquette Phase 1 ALONE beat bip-shuf 16/16 (dist_ratio 1.098->1.131, 8W/0L MILP 12.9 vs 16.0, p=0.00391), and 100% strictly-local radius-3 Phase 2 retained 56.8%/52.8% edges (min 42.7%/43.8% >> 35% floor) + 16/16 W0 memory (Welch p<=2.84e-7) + 8W/0L bip (13.1 vs 16.3, p=0.00391) & 7W/0L gen (15.4, p=0.00781) MILP wins (min=12>=10), lambda2=0.443->0.321, d_s=1.73->1.85, Reeb=5.75->6.00. Binding hostile Role 6 audit promoted LOCALITY 2/4 -> 3/4 (15/28 total), explicitly reserving 4/4 for simultaneous exact rms_kappa=0 crystals + retention, N>64, and cross-model audit."
+      "status": "EXP-066b (H100a/b/c OBSERVED 3/3 PASS, 22/22 sub-checks zero threshold relaxation; 48/48 verified max_diff=3.63e-9, 48/48 opt=True symmetric 150s MILP, 2/2 replays, 10/10 tests, 824.6s <= 1500s) executed Role 6's interior-band prescription (J1=-108 strictly inside (84,112)) on fresh seeds with certified Theorem #26 (50 Lean 4.37.1 proofs): continuous P_3 plaquette Phase 1 ALONE beat bip-shuf 16/16 (dist_ratio 1.098->1.131, 8W/0L MILP 12.9 vs 16.0, p=0.00391), and 100% strictly-local radius-3 Phase 2 ended with 56.8%/52.8% of its links from Phase 1 (min 42.7%/43.8% >> 35% floor) + 16/16 W0 memory (Welch p<=2.84e-7) + 8W/0L bip (13.1 vs 16.3, p=0.00391) & 7W/0L gen (15.4, p=0.00781) MILP wins (min=12>=10), lambda2=0.443->0.321, d_s=1.73->1.85, Reeb=5.75->6.00. Binding hostile Role 6 audit promoted LOCALITY 2/4 -> 3/4 (15/28 total), explicitly reserving 4/4 for simultaneous exact rms_kappa=0 crystals + retention, N>64, and cross-model audit."
     },
     {
       "name": "TIME",
@@ -173,7 +173,7 @@
       "verdict": "HELD",
       "plain_note": "Order grows as on a sheet up to 144 dots. Distances do not.",
       "note": "On 72 self-grown networks order grew with size almost as on a flat grid, up to 144 dots. Distances grew nearly as slowly as in a solid.",
-      "plain_caveat": "Held at 2/4. A flat grid with a few shortcuts gives the same numbers, and poorly cooled networks of 256 dots drifted away from the sheet.",
+      "plain_caveat": "Held at 2/4. A flat grid with a few shortcuts gives similar numbers, and poorly cooled networks of 256 dots drifted away from the sheet.",
       "key_links": [
         { "label": "A sheet with shortcuts", "path": "reports/daily/2026-12-30_exp073_summary.md" },
         { "label": "Review of the larger networks", "path": "reports/negative_results/adversarial_review_exp073.md" },

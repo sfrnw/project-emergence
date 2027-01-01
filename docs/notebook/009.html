@@ -23,11 +23,11 @@
 <figure class="plate">
 <h3>Neighbors needed to carry 90% of the weight</h3>
 <div class="measure "><span>100 sites</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:7.6800%"></i></span><b>3.84</b></div><div class="measure "><span>144 sites</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:89.6600%"></i></span><b>44.83</b></div><div class="measure reference"><span>Target ceiling</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:12.0000%"></i></span><b>6</b></div>
-<figcaption>The smaller map split into pieces. Connecting the larger one took many more links per site. <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/negative_results/adversarial_review_session9.md">Source ↗</a></figcaption>
+<figcaption>At round 120 the retained links split the smaller map into pieces and connected all 144 sites on the larger map. The bars show average neighbor counts. <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/negative_results/adversarial_review_session9.md">Source ↗</a></figcaption>
 </figure>
-<div class="columns"><p class="opening">Instead of excluding every link below the same cutoff, we sorted links from strongest to weakest. We kept adding them until they carried 90% of all the weight. The aim was to connect at least 98% of the sites with six neighbors or fewer on average.</p><p class="text">In the baseline with 100 sites, the retained links gave each site an average of 3.84 neighbors. The largest connected group covered only about a third of the sites. With 144 sites everyone could reach everyone else, but that took 44.83 neighbors per site on average.</p></div>
+<div class="columns"><p class="opening">Instead of excluding every link below the same cutoff, we sorted links from strongest to weakest. We kept adding them until they carried 90% of all the weight. The aim was to connect at least 98% of the sites with six neighbors or fewer on average.</p><p class="text">At round 120 the baseline rule left an average of 3.84 neighbors per site in the 100-site runs. The largest connected group covered only about a third of the sites. In the 144-site runs, everyone could reach everyone else and the retained links gave each site 44.83 neighbors on average.</p></div>
 <h2>Where the evidence ends</h2>
-<p>No learned rule met the full requirement at both checkpoints. These two examples came from existing runs and cannot establish a trend with size.</p>
+<p>No learned rule passed the full test at both checks across the required sizes. These were reused runs. Choosing links by count instead of weight later gave a sparse connected map.</p>
 </article>
 <aside>
 <div class="rubric">Field notes &nbsp; / &nbsp; 009</div>

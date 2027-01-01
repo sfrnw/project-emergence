@@ -7,13 +7,13 @@
     ["Grid", "5/5"], ["All four network types", "15/20"]]],
   "5": ["Cells that differed after the rewind", 100, "One flipped bit spread further under the Critters rule. Bars show mean shares of the grid.", [
     ["Critters · no flip", "0%"], ["Critters · one flip", "26.5%", "accent"], ["Gas · one flip", "6.4%"]]],
-  "6": ["Networks passing all the checks", 1, "These checks measure wiring and connectivity. Shortcuts could still survive.", [
+  "6": ["Runs passing the sparse network test", 1, "The 64-site runs came from a separate review. These checks allowed shortcuts.", [
     ["36 sites", "12/15"], ["64 sites", "8/8"]]],
   "7": ["Share of sites in the largest group", 100, "Following the 100-site networks for longer changed the picture. Values are rounded averages.", [
     ["Round 40", "≈97%"], ["Round 160", "≈24%", "accent"]]],
   "8": ["How much of the map stays connected?", 100, "Only the cutoff changed. Bars show the largest group at 144 sites.", [
     ["4% cutoff", "99.7%"], ["8% cutoff", "4.7%", "accent"]]],
-  "9": ["Neighbors needed to carry 90% of the weight", 50, "The smaller map split into pieces. Connecting the larger one took many more links per site.", [
+  "9": ["Neighbors needed to carry 90% of the weight", 50, "At round 120 the retained links split the smaller map into pieces and connected all 144 sites on the larger map. The bars show average neighbor counts.", [
     ["100 sites", 3.84], ["144 sites", 44.83], ["Target ceiling", 6, "reference"]]],
   "10": ["Links shared by the two snapshots", 100, "At 100 sites, only about a quarter of the links seen at either check appeared at both.", [
     ["Mean overlap", "27%"], ["Target", "50%", "reference"]]],
@@ -21,11 +21,11 @@
     ["No change", "16/16"], ["Distant obstacle", "16/16"], ["Lone cell", "16/16"], ["Cell deleted", "0/16"], ["Block in path", "0/16"]]],
   "12": ["How much weight did the lasting links carry?", 100, "A link had to appear at all five checks. The percentages refer to weight, so a strong link counts more.", [
     ["Steady reward", "45%"], ["Original rule", "91%"]]],
-  "13": ["When did the mapmaker invent a link?", 1, "The ten persistent signals were a separate stress test of the one-step correction.", [
+  "13": ["When did the mapmaker invent a link?", 1, "The ten runs with persistent signals were a separate stress test of the one-step correction.", [
     ["Independent noise · each method", "3/60"], ["Persistent signals · one-step correction", "10/10", "accent"]]],
   "15": ["Gain in predicting unseen data, in bits", 0.018, "The corrected replay gives a mean. The experiment set its target for each individual run.", [
     ["100 sites · mean", 0.01355], ["Per-run target", 0.015, "reference"]]],
-  "16": ["Largest group connected by lasting links", 100, "Even with cheaper bridges, the group held fewer than fifteen of the hundred sites on average.", [
+  "16": ["Largest group connected by lasting links", 100, "In the corrected replay, even the cheaper bridges connected fewer than fifteen of the hundred sites on average.", [
     ["Equal penalty", "1.8%"], ["Cheaper bridges", "14.5%"]]],
   "17": ["Starting patterns that yielded a track", 1, "The corrected search found 40 tracks across the fifteen successful patches.", [
     ["Localized patches", "15/20"], ["Scattered cells", "0/20"]]],
@@ -35,7 +35,7 @@
     ["Previous step only", "30/30", "accent"], ["Longer history", "0/30"], ["Shifted histories", "1/30"]]],
   "20": ["How fast did fluctuations grow with grid width?", 2, "The first three estimates cluster near the square-grid benchmark. Similar estimates alone cannot establish one universal law.", [
     ["Cluster updates", 1.754], ["Individual updates", 1.725], ["Majority vote", 1.789], ["Grid benchmark", 1.75, "reference"], ["All sites linked", "1.020", "accent"]]],
-  "21": ["A second meeting inside the observation window", 96, "On the smaller board, two patterns moving apart met again on the far side before the count ended. They did not change each other, but one detector lost track of them.", [
+  "21": ["A second meeting inside the observation window", 96, "On the smaller board, two patterns moving apart met again on the far side at step 86 or 88. They did not change each other, but one detector lost track of them.", [
     ["Second meeting · step", [86,88], "accent"], ["Last observed step", 96]]],
   "22": ["The two steps that split the detectors", 60, "The window opened two steps before the new glider appeared. Only one detector required it to be there from the start.", [
     ["Window opens", 56], ["Glider appears", 58, "accent"]]],
