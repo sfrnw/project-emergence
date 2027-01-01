@@ -133,7 +133,7 @@ def panel():
 
 
 if __name__ == "__main__":
-    with (HERE/"features.csv").open("w",encoding="utf-8",newline="") as out:
+    with Path("features.csv").open("x",encoding="utf-8",newline="") as out:
         for idx,(group,i,closed,a) in enumerate(panel()):
             row = dict(group=group,n=len(a),i=i,closed=closed,**measure(a))
             if idx==0:
