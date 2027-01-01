@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebook № 100 · A walker that writes on the sheet · Project Emergence</title>
+<meta name="author" content="Aleksandr Safronov">
+<meta name="description" content="Three dots can walk across a sheet, but only by changing its links. Each step leaves one extra link behind, and the next walker to run into it turns back.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="notebook.css">
+</head><body>
+<header class="mast-wrap"><div class="mast">
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n100">100</a>
+<nav class="nav-links" aria-label="Primary">
+<a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
+<a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
+</div></header>
+<main class="page"><div class="spread">
+<article>
+<div class="rubric"><a href="index.html#n100">Notebook № 100</a> &nbsp;·&nbsp; 1 January 2027</div>
+<h1>A walker that writes on the sheet</h1>
+<p class="deck">Three dots can walk across a sheet, but only by changing its links. Each step leaves one extra link behind, and the next walker to run into it turns back.</p>
+<p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
+<figure class="plate">
+<h3>The same walker, twice</h3>
+<div class="film" data-pitch="1.2" data-film="exp078-walkers" data-src="data/exp078-walkers.js"></div>
+<figcaption>Black dots are live now, yellow dots were live one tick ago. Thick yellow links are extra. On the right another walker has passed before and left four of them. We removed its dots and kept its links. The closed sheet is cut open here and laid flat. Links across the cut are not drawn. <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/verification/walkers_078.json">Recorded runs ↗</a></figcaption>
+</figure><figure class="plate">
+<h3>Who turned back?</h3>
+<div class="measure accent"><span>Old link across the path</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:100.0000%"></i></span><b>100%</b></div><div class="measure "><span>No old link in the way</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:0.0000%"></i></span><b>0%</b></div>
+<figcaption>49,102 walkers met an old link and 71,781 had a clear path. We named the moment of every turn in advance. The second group is compared only along the stretch we had checked beforehand. <a href="https://github.com/sfrnw/project-emergence/blob/main/results/EXP-078/summary.json">Every walker ↗</a></figcaption>
+</figure><figure class="plate">
+<h3>Who can take three steps?</h3>
+<div class="measure accent"><span>Perfect sheets</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:100.0000%"></i></span><b>100%</b></div><div class="measure "><span>Networks with bent links</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:53.0000%"></i></span><b>53%</b></div><div class="measure "><span>Shuffled links</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:0.0000%"></i></span><b>0%</b></div><div class="measure "><span>Perfect sheets, links frozen</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:0.0000%"></i></span><b>0%</b></div>
+<figcaption>Every starting place on 39 sheets and 57 networks with bent links, averaged over networks. With frozen links the three dots blink in place. <a href="https://github.com/sfrnw/project-emergence/blob/main/results/EXP-078/summary.json">Every walker ↗</a></figcaption>
+</figure>
+<div class="columns"><p class="opening">In entry 95 something traveled over the network and left no trace. Here we wanted the links to answer. Under the new rule a dead dot wakes up when exactly three live dots are linked to it. On a clean sheet our three dots never come together like that, so with frozen links they blink in place forever. But links may now appear and vanish near dots that have just changed. For a few moments they bring the three within reach of the next square. After eight ticks the walker stands one square further on, and one link stays.</p><p class="text">Then we sent a second walker across the trail. In the picture on the right it comes to an old link, turns around and heads back. We tried this from every possible place on 39 sheets. Each of the 49,102 walkers with an old link across their path turned, at a moment we had named beforehand. The first walker was long gone. Only its links were left.</p></div>
+<h2>Where the evidence ends</h2>
+<p>So far the influence runs one way. We took the first walker off the sheet by hand, and two walkers let loose together often tie the network into a knot that keeps growing. We chose this rule by searching on an ordinary grid, and it is a different rule from the one that grew the sheets. This is no gravity.</p>
+</article>
+<aside>
+<div class="rubric">Field notes &nbsp; / &nbsp; 100</div>
+<h3>EXP-078</h3>
+<ul><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2027-01-01_exp078_summary.md">Original summary</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2027-01-01_exp078_technical.md">Technical report</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/negative_results/adversarial_review_exp078.md">Independent review</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/experiments/EXP-078/SPECIFICATION.md">Protocol</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/verification/check_078.py">Separate check</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/experiments/EXP-078/SPECIFICATION.md">The rule</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/results/EXP-078/summary.json">Every walker</a></li></ul>
+<p>Retrospective account based on the original records. The date belongs to the research session.</p>
+<a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
+</aside></div>
+<script src="notebook.js"></script><script src="figures.js"></script><script>openFilms();</script>
+<nav class="turn" aria-label="Read in order"><a rel="prev" href="099.html">← № 99 <span>Flaws stick together</span></a><a href="index.html#n100">All entries</a><a rel="next" href="101.html">№ 101 → <span>The favorite we could not explain</span></a></nav>
+<footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
+</main></body></html>

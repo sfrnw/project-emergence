@@ -6,7 +6,7 @@
 
 ## 1. Setup and wedge-local Hamiltonian
 
-Let $G = (V, E)$ be a finite simple graph with vertex degrees $d_v := \deg_G(v)$, binary spins $S \in \{-1, +1\}^N$, and lazy ($\alpha_{\mathrm{lazy}} = 1/2$) Ollivier–Ricci curvature [1] $\kappa(e) := 1 - W_1(\mu_u, \mu_v)$ on each edge $e = \{u, v\} \in E$, where $\mu_u(u) = 1/2$ and $\mu_u(w) = 1/(2 d_u)$ for $w \in N(u)$. For comparison with curvature-based graph models see [2]. Define the wedge-Ricci Hamiltonian
+Let $G = (V, E)$ be a finite simple graph with vertex degrees $d_v := \deg_G(v)$, binary spins $S \in \{-1, +1\}^N$, and lazy ($\alpha_{\mathrm{lazy}} = 1/2$) Ollivier–Ricci curvature [1] $\kappa(e) := 1 - W_1(\mu_u, \mu_v)$ on each edge $e = \{u, v\} \in E$, where $\mu_u(u) = 1/2$ and $\mu_u(w) = 1/(2 d_u)$ for $w \in N(u)$. For curvature-based graph models see [2]. Trugenberger [3] combined the spin and wedge terms before and obtained the same interval $4D-2<r<4D$ for degree $2D$. We add exact curvature for mixed degrees, the classification of the equality cases and the curvature threshold of Proposition 3. Define the wedge-Ricci Hamiltonian
 $$H(G, S) := -J \sum_{\{u, v\} \in E} S_u S_v + \alpha \sum_{v \in V} \binom{d_v}{2} + \gamma \sum_{e \in E} \kappa(e)^2 + \eta \sum_{u < v} \max\!\bigl(0,\; (A^2)_{uv} - 2\bigr)^2,$$
 with $J < 0$ (antiferromagnetic), $\alpha > 0$, $\gamma > 0$, and $\eta > 0$. Set $r := |J|/\alpha$ and define the per-vertex energy $f(d) := -\frac{|J|}{2} d + \alpha \binom{d}{2} = \frac{\alpha}{2} d(d - 1 - r)$.
 
@@ -58,3 +58,4 @@ Lean checks the equal- and mixed-degree arithmetic under the matching bound, the
 
 1. Y. Ollivier, *Ricci curvature of Markov chains on metric spaces*, J. Funct. Anal. **256** (2009), 810–864.
 2. C. A. Trugenberger, *Combinatorial quantum gravity: geometry from random bits*, arXiv:1610.05934 (2016).
+3. C. A. Trugenberger, *Quantum gravity as a network self-organization of a discrete 4D universe*, arXiv:1501.01408 (2015).

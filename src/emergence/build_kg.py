@@ -1649,8 +1649,16 @@ if __name__ == "__main__":
         "id": "exp:EXP-071b", "type": "Experiment",
         "label": "Two rewind errors with intrinsic and random local pairings", "epistemic_status": "OBSERVED",
     })
+    s1_nodes.append({
+        "id": "exp:EXP-078", "type": "Experiment",
+        "label": "Walkers that need links and write links", "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
+        "id": "exp:EXP-079", "type": "Experiment",
+        "label": "First shapes against a forecast from escape rates", "epistemic_status": "REFUTED",
+    })
     for h in registry["hypotheses"]:
-        if h["experiment"] in {"EXP-071b", "EXP-077", "EXP-076", "EXP-075", "EXP-074", "EXP-070j", "EXP-073", "EXP-072", "EXP-070", "EXP-062c", "EXP-062d", "EXP-062e", "EXP-070b", "EXP-070c", "EXP-070d", "EXP-070e", "EXP-070f", "EXP-070g", "EXP-070h", "EXP-070i", "EXP-071"}:
+        if h["experiment"] in {"EXP-078", "EXP-079", "EXP-071b", "EXP-077", "EXP-076", "EXP-075", "EXP-074", "EXP-070j", "EXP-073", "EXP-072", "EXP-070", "EXP-062c", "EXP-062d", "EXP-062e", "EXP-070b", "EXP-070c", "EXP-070d", "EXP-070e", "EXP-070f", "EXP-070g", "EXP-070h", "EXP-070i", "EXP-071"}:
             exp = h["experiment"]
             s1_edges.append({
                 "source": "exp:" + exp, "target": "hyp:" + h["id"],
@@ -1658,7 +1666,7 @@ if __name__ == "__main__":
                 "evidence": h["title"], "confidence": 1.0,
                 "source_ref": ("reports/verification/070h_links/summary.json" if exp == "EXP-070i"
                                else f"results/{exp}/summary.json"),
-                "date": "2027-01-01" if exp == "EXP-071b" else "2026-12-31" if exp in {"EXP-077", "EXP-076", "EXP-070j", "EXP-074", "EXP-075"} else "2026-12-30" if exp in {"EXP-070b", "EXP-070c", "EXP-070d", "EXP-070e", "EXP-070f", "EXP-070g", "EXP-070h", "EXP-070i", "EXP-071", "EXP-072", "EXP-073"} else "2026-12-29",
+                "date": "2027-01-01" if exp in {"EXP-071b", "EXP-078", "EXP-079"} else "2026-12-31" if exp in {"EXP-077", "EXP-076", "EXP-070j", "EXP-074", "EXP-075"} else "2026-12-30" if exp in {"EXP-070b", "EXP-070c", "EXP-070d", "EXP-070e", "EXP-070f", "EXP-070g", "EXP-070h", "EXP-070i", "EXP-071", "EXP-072", "EXP-073"} else "2026-12-29",
                 "epistemic_status": "DERIVED" if exp == "EXP-070g" else "OBSERVED",
             })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

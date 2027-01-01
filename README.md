@@ -8,6 +8,10 @@
 
 [Counting the ways to be flat](https://sfrnw.github.io/project-emergence/notebook/097.html) · A count without fitted numbers comes close to the widths of 433 perfect sheets and misses their shapes. [Why our test was too weak](reports/negative_results/adversarial_review_exp077.md)
 
+[The favorite we could not explain](https://sfrnw.github.io/project-emergence/notebook/101.html) · We forecast which sheets grow first and missed the favorite by a factor of two. [Why the forecast fails](reports/negative_results/adversarial_review_exp079.md)
+
+[A walker that writes on the sheet](https://sfrnw.github.io/project-emergence/notebook/100.html) · Three dots walk only by changing links. The links they leave turn the next walker around. [Why this is no gravity](reports/negative_results/adversarial_review_exp078.md)
+
 [Flaws stick together](https://sfrnw.github.io/project-emergence/notebook/099.html) · Unfinished networks are closed surfaces with extra handles. Their flaws gather in two or three large faces. [What the review took back](reports/negative_results/adversarial_review_session99.md)
 
 [One new link leaves the peak unchanged](https://sfrnw.github.io/project-emergence/notebook/096.html) · On 64 dots, one new link away from the changing dot cannot improve the best route. [Five cases](research/astra/valence/oneadd/REPORT.md)
@@ -47,7 +51,7 @@
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 13 Academic Papers</b></a> ·
   <a href="mathematics/lean/"><b>⚡ 102 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 109 AI Skeptic Audits</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 111 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
@@ -86,7 +90,7 @@ Imagine a universe with **no grid, no (x, y) coordinates, and no ruler**—just 
         </a>
       </p>
       <b>Step 2 · Removing the 2D crutch &amp; scaling to N=64 (<a href="experiments/EXP-046/SPECIFICATION.md">EXP-046</a> &amp; <a href="experiments/EXP-048/SPECIFICATION.md">EXP-048</a> · SPACE 3/4)</b><br>
-      No square counting, no fixed degree-4, no coordinates—just alternating spins + local flatness + 2-hop congestion. <b>EXP-046</b> earned SPACE 3/4 (8/12 N=36 &amp; 7/12 N=48 vs 0/24 null); <b>EXP-048</b> scaled the same rule to <b>11/12 (91.7%) N=48 &amp; first prospective 3/12 compact L=8 N=64 surfaces</b> vs <b>0/24</b> matched <code>-3|E|</code> controls (<code>p = 6.10e-5</code>, 0/14 thin).<br>
+      The code counts no squares, fixes no degree and stores no coordinates. The energy favors four links and, on these graphs, two squares per link, a soft version of the graph model of <a href="https://arxiv.org/abs/1901.09870">Kelly, Trugenberger and Biancalana</a>. <b>EXP-046</b> earned SPACE 3/4 (8/12 N=36 &amp; 7/12 N=48 vs 0/24 null); <b>EXP-048</b> scaled the same rule to <b>11/12 (91.7%) N=48 &amp; first prospective 3/12 compact L=8 N=64 surfaces</b> vs <b>0/24</b> matched <code>-3|E|</code> controls (<code>p = 6.10e-5</code>, 0/14 thin).<br>
       <b>Honest scope:</b> H084b refuted on a Reeb metric bug; equilibrium selection &amp; valence/connectivity removal stay open for 4/4 (<a href="reports/negative_results/adversarial_review_exp048.md">Role 6 audit</a>).
     </td>
   </tr>
@@ -127,7 +131,7 @@ Follow the project in eight self-contained plates: distance from bits (Plate 1),
 | Visual Explainer | What It Shows in One Sentence | Primary Source |
 |---|---|---|
 | <a href="assets/cards/ollivier-ricci-dilemma.png"><img src="assets/cards/ollivier-ricci-dilemma.png" width="320" alt="Ollivier-Ricci curvature dilemma" /></a> | **Why local curvature traps networks:** tuning one rule trades tight islands for a shortcut web; the "flat" middle is only 16% flat, and penalizing both snaps all bridges (`0/18`). | [Corrected Audit](reports/verification/README.md) · [EXP-008l Spec](experiments/EXP-008l/SPECIFICATION.md) |
-| <a href="assets/cards/klein-bottle-surprise.png"><img src="assets/cards/klein-bottle-surprise.png" width="320" alt="Why random flat space collapses into skinny Klein bottle tubes" /></a> | **The Klein-bottle surprise:** enumerating all `1,048` flat square surfaces up to `N=480` proved 30 low-symmetry Klein-bottle classes hijack `63.8%` of labeled mass into skinny tubes (`liminf >= 1/3`). | [A01 Census Report](research/astra/A01/REPORT.md) · [Width Law Proof](mathematics/proofs/flat_torus_shape_law.md) |
+| <a href="assets/cards/klein-bottle-surprise.png"><img src="assets/cards/klein-bottle-surprise.png" width="320" alt="Shares of wide and thin flat surfaces with and without twisted shapes" /></a> | **The Klein-bottle surprise:** enumerating all `1,048` flat square surfaces up to `N=480` shows that thin shapes hold `63.8%` of the labeled mass at 480 dots, and 30 low-symmetry Klein-bottle classes alone hold `51.0%` (`liminf >= 1/3` along `N = 6` times a prime). | [A01 Census Report](research/astra/A01/REPORT.md) · [Width Law Proof](mathematics/proofs/flat_torus_shape_law.md) |
 | <a href="assets/cards/ai-vs-ai-audit.png"><img src="assets/cards/ai-vs-ai-audit.png" width="320" alt="Cross-model AI audit verifying 4 crystals and catching 2 bugs" /></a> | **Independent checks** verified `4/4` crystals and `197,757` curvature checks from scratch—and froze `EXP-040` before launch after catching a `36`-node cut counterexample and `K_{18,18}`. | [Cross-Model Audit #2](reports/negative_results/cross_model_audit_astra_exp020_038.md) · [Re-Audit](research/astra/A01/proof_reaudit_ff09fd3.md) |
 
 **More real-data animations in [`assets/`](assets/):**
