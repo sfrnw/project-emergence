@@ -145,11 +145,18 @@ PAPERS_SPEC: list[dict[str, str]] = [
         "lean": "Q4PinchOffNoGo.lean",
         "lean_count": "7",
     },
+    {
+        "file": "paper_14_travelers_of_reversible_counting_rules.md",
+        "num": "XIV",
+        "topic": "Travelers of Reversible Rules",
+        "lean": "SecondOrderTravelers.lean, DominoRuns.lean & HistoryReversal.lean",
+        "lean_count": "18",
+    },
 ]
 
 LEAN_COUNT = sum(int(spec["lean_count"]) for spec in PAPERS_SPEC)
 # These modules belong to the proof notes in mathematics/proofs, outside the collected papers.
-PROOF_NOTE_MODULES = {"SecondOrderTravelers", "DominoRuns", "HistoryReversal", "ShapeCounting"}
+PROOF_NOTE_MODULES = {"ShapeCounting"}
 
 AMS_CSS = """
 @page {
