@@ -324,6 +324,23 @@ def particles(gh):
                                   "The other two groups show the state after 100 ticks. We counted this after the main test.", gh+"reports/verification/lost_076.json", "All counts")
 
 
+def handles(gh):
+    """One recorded run with the rims of its larger faces, and grown networks against damaged sheets."""
+    base = "research/astra/valence/handles/"
+    rows = json.loads((ROOT/base/"along.json").read_text(encoding="utf-8"))
+    movie = figure("Flaws come, gather and go", '<div class="film" data-film="handles-run" data-src="data/handles-run.js" data-speed="1.2"></div>',
+                   "One recorded run at a fixed temperature, one network per million steps. Yellow links form the rims of faces with more than four sides. "
+                   "The count adds two for a handle and one for a crosscap, a patch sewn in with a twist. We chose a run that came close to a perfect sheet, moved away and closed later. "
+                   "Positions help display the links.", gh+base+"film.json", "Recorded run")
+    pair = json.loads((ROOT/base/"swapped.json").read_text(encoding="utf-8"))
+    rows = []
+    for key, name, top in (("faces", "Larger faces", 6), ("bent", "Bent links", 42)):
+        rows += [bar(top, f"{name}, grown networks", f"{pair[key]['grown']:.1f}"), bar(top, f"{name}, damaged sheets", f"{pair[key]['swapped']:.1f}", "accent")]
+    return movie+figure("The same count, a different kind of damage", "".join(rows),
+                        f"Averages over {pair['pairs']} pairs of networks with 100 dots. Each grown network is compared with a perfect sheet in which we swapped nearby links at random until it had the same number of extra handles. "
+                        "The comparison was made after the review.", gh+base+"swapped.json", "All pairs")
+
+
 def waiting(gh):
     """The recorded growth of a closed sheet of 144 dots and the share closed by every moment."""
     report = json.loads((ROOT/"results/EXP-075/summary.json").read_text(encoding="utf-8"))
@@ -610,6 +627,8 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
+    if n == 99:
+        return handles(gh)
     if n == 96:
         base = "research/astra/valence/"
         def minimum(path):

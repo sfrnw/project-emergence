@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2027-01-01T13:00:33.520328+00:00",
-  "node_count": 514,
-  "edge_count": 335,
+  "generated_utc": "2027-01-01T13:11:54.490985+00:00",
+  "node_count": 520,
+  "edge_count": 339,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2585,6 +2585,30 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H119a",
+      "type": "Hypothesis",
+      "label": "H119a: On 39 closed self-grown sheets every three-dot walker completes three steps when links respond. With frozen links it lights no fourth dot.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H119b",
+      "type": "Hypothesis",
+      "label": "H119b: At least 99 percent of walkers whose course is crossed by a written link go back at a predicted tick, and as many free ones stay on course.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H119c",
+      "type": "Hypothesis",
+      "label": "H119c: At least 20 percent of walkers on open networks and at most 2 percent on shuffled twins complete three steps.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H120",
+      "type": "Hypothesis",
+      "label": "H120: Escape rate divided by symmetry count predicts the first closed shape at 64 and 100 vertices.",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -3267,6 +3291,18 @@
       "type": "Experiment",
       "label": "Two rewind errors with intrinsic and random local pairings",
       "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-078",
+      "type": "Experiment",
+      "label": "Walkers that need links and write links",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-079",
+      "type": "Experiment",
+      "label": "First shapes against a forecast from escape rates",
+      "epistemic_status": "REFUTED"
     }
   ],
   "edges": [
@@ -6629,6 +6665,46 @@
       "evidence": "The paired rewind error contrast survived random local pairing under the joint thresholds on 39 of 40 selected draws.",
       "confidence": 1.0,
       "source_ref": "results/EXP-071b/summary.json",
+      "date": "2027-01-01",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-078",
+      "target": "hyp:H119a",
+      "type": "Supports",
+      "evidence": "On 39 closed self-grown sheets every three-dot walker completes three steps when links respond. With frozen links it lights no fourth dot.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-078/summary.json",
+      "date": "2027-01-01",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-078",
+      "target": "hyp:H119b",
+      "type": "Supports",
+      "evidence": "At least 99 percent of walkers whose course is crossed by a written link go back at a predicted tick, and as many free ones stay on course.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-078/summary.json",
+      "date": "2027-01-01",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-078",
+      "target": "hyp:H119c",
+      "type": "Supports",
+      "evidence": "At least 20 percent of walkers on open networks and at most 2 percent on shuffled twins complete three steps.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-078/summary.json",
+      "date": "2027-01-01",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-079",
+      "target": "hyp:H120",
+      "type": "Contradicts",
+      "evidence": "Escape rate divided by symmetry count predicts the first closed shape at 64 and 100 vertices.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-079/summary.json",
       "date": "2027-01-01",
       "epistemic_status": "OBSERVED"
     }

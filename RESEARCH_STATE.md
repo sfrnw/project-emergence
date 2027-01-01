@@ -1,6 +1,12 @@
-# Project Emergence after the paired rewind study
+# Project Emergence after reading the flaws of open networks
 
-1 January 2027 · 121 suites · 28 certified theorems · 102 Lean statements · 108 reviews · [Latest figure](docs/notebook/098.html)
+1 January 2027 · 123 suites · 28 certified theorems · 102 Lean statements · 111 reviews · [Latest figure](docs/notebook/101.html)
+
+[EXP-078](reports/daily/2027-01-01_exp078_summary.md) gives a reversible rule whose three-dot walkers move only by changing links, and whose leftover links turn later walkers. All gates pass on the 96 networks of EXP-075. The [review](reports/negative_results/adversarial_review_exp078.md) withholds a second REALITY check, because the influence runs one way.
+
+[EXP-079](reports/daily/2027-01-01_exp079_summary.md) froze a forecast of first shapes from escape rates. At 64 dots the twisted square grew 49 times against 24.5 expected. The [review](reports/negative_results/adversarial_review_exp079.md) rejects the forecast and keeps the stationary identity.
+
+[Open networks](research/astra/valence/handles/REPORT.md) can be read as closed surfaces with extra handles or crosscaps. At equal handle number the flaws of grown networks gather in fewer and larger faces than random damage. The [independent review](reports/negative_results/adversarial_review_session99.md) withdrew two stronger statements. Total 18/28.
 
 [EXP-071b](reports/daily/2027-01-01_exp071b_summary.md) passed the paired rewind comparison on 39 of 40 selected draws. The [review](reports/negative_results/adversarial_review_exp071b.md) limits the claim to the tested replacement of local directions. TIME stays at 3/4 and the total at 18/28.
 

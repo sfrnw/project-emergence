@@ -2,6 +2,10 @@
 
 1 January 2027 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · OBJECTS 3/4 · SCALE 2/4 · REALITY 1/4 · Total 18/28
 
+## Two walkers that change each other
+
+[EXP-078](reports/daily/2027-01-01_exp078_technical.md) has walkers that move by changing links and leave links that turn others. For a second REALITY check keep both walkers present and register a change of the first by the second through links alone. Run the rival with the same bits stored in cells of a fixed grid. Prefer a rule that keeps the number of links at every dot, so that the sheet stays a sheet.
+
 ## A traveler that meets a defect
 
 [EXP-076](reports/daily/2026-12-31_exp076_technical.md) found that bent links throw most travelers back along their path. Register scattering on fresh open networks. Predict from the local links alone whether a traveler returns, passes or grows, with swapped tori and shuffled twins as rivals. The larger goal is a traveler that also moves links, so that matter and geometry act on each other under one rule. That would address REALITY.

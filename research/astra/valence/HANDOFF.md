@@ -104,6 +104,10 @@ The [search](mobile/REPORT.md), protocol 9934745, found no reversal below 13559/
 
 The single insertion work is already in main as notebook 96. EXP-071b at 4dc0473 and 579ad2f passed 39 of 40 joint gates on the EXP-071 surfaces. See the [failure and review](../../../reports/negative_results/adversarial_review_exp071b.md). No new checks. The separate shape forecast branch owns door rates.
 
+## 1 January · Flaws of open networks
+
+[Notebook 99](handles/REPORT.md), protocol 8bcd3c6. All 140 eligible open networks of EXP-073 and EXP-074 read as closed surfaces with extra handles or crosscaps. Lightly damaged sheets read the same way, so the criterion is weak. At equal h grown networks have 2.2 large faces, sheets with random nearby swaps 5.4. The review withdrew "a flaw is never local" and any claim about healing. h depends on the fixed reading rule. No stage credit.
+
 ## Next bounded cycle
 
 Test the color-count explanation of the residual contrast at 48 sites against an unrestricted shuffle with fresh starts. See [next session](../../../NEXT_SESSION.md).

@@ -397,3 +397,15 @@ Completed, verified, and hostile-audited **[EXP-066b](reports/daily/2026-12-29_e
 ## 1 January 2027 — Proofs about travelers
 
 Four Lean modules are [reviewed](reports/negative_results/adversarial_review_lean_travelers.md) and part of the library. No finite pattern of a reversible rule that counts linked neighbors [travels on the grid](mathematics/proofs/no_travelers_under_neighbor_counts.md) in two or more dimensions, and every [domino](mathematics/proofs/domino_runs_on_square_surfaces.md) runs forever on every bipartite square surface. These two count as certified results, now 28. The [reversal](mathematics/proofs/when_history_runs_backward.md) and [symmetry weight](mathematics/proofs/tied_shapes_weigh_inverse_symmetry.md) statements are classical. The library holds 102 statements.
+
+## 1 January 2027 — Session 99 · Flaws in open networks
+
+[All 140 eligible open networks](research/astra/valence/handles/REPORT.md) of EXP-073 and EXP-074 can be read as closed surfaces with extra handles or crosscaps. Both registered criteria passed. The [review](reports/negative_results/adversarial_review_session99.md) showed that lightly damaged sheets pass too, and two statements were withdrawn. At equal handle number grown networks have 2.2 large faces, randomly damaged sheets 5.4. [Notebook 99](docs/notebook/099.html). Total unchanged at 18/28.
+
+## Session 100 — 2027-01-01
+
+[EXP-078](reports/daily/2027-01-01_exp078_technical.md) ran one reversible rule for dots and links on the networks of EXP-075. H119a to H119c pass. Every one of 49,102 readers with a written link across its course went back at a predicted tick. Two walkers started together melt in 39.5% of the pairs. The report proves that in this family nothing travels unless links can reach dots that are still dark. [Review](reports/negative_results/adversarial_review_exp078.md): no second REALITY check. [Film](docs/notebook/100.html) · 18/28.
+
+## Session 101 — 2027-01-01
+
+[EXP-079](reports/daily/2027-01-01_exp079_technical.md) tested the door idea of EXP-077 on 132 fresh networks. The frozen forecast fails at 64 dots (H120 refuted) and is unresolved at 100, where 19 of 32 closed. [Review](reports/negative_results/adversarial_review_exp079.md). [Film](docs/notebook/101.html) · 18/28.

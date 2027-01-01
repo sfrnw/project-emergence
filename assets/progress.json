@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 98,
-    "experiments": 121,
-    "tests_passed": 519,
+    "sessions": 101,
+    "experiments": 123,
+    "tests_passed": 522,
     "verified_papers": 46,
-    "refuted_hypotheses": 111,
+    "refuted_hypotheses": 112,
     "proved_theorems": 28,
-    "role6_audits": 108,
-    "kg_nodes": 514
+    "role6_audits": 111,
+    "kg_nodes": 520
   },
   "checks": [
     {
@@ -71,6 +71,8 @@
         { "label": "EXP-070d review", "path": "reports/negative_results/adversarial_review_exp070d.md" },
         { "label": "EXP-070e summary", "path": "reports/daily/2026-12-30_exp070e_summary.md" },
         { "label": "EXP-070e review", "path": "reports/negative_results/adversarial_review_exp070e.md" },
+        { "label": "Flaws in open networks", "path": "research/astra/valence/handles/REPORT.md" },
+        { "label": "Flaws review", "path": "reports/negative_results/adversarial_review_session99.md" },
         { "label": "One new core link", "path": "research/astra/valence/oneadd/REPORT.md" },
         { "label": "Insertion review", "path": "reports/negative_results/adversarial_review_session96.md" },
         { "label": "Any cut", "path": "research/astra/valence/anycut/PROOF.md" },

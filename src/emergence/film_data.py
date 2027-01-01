@@ -186,7 +186,7 @@ def bits(cells, side):
 
 def networks():
     return [*NETS, "closing-torus", "exp019-sphere-vs-sheet", "exp022-3d-causal-wave", "exp047-single-rule-causal-wave",
-            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "exp076-particles", "exp077-shapes", "exp079-first", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
+            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "exp076-particles", "exp077-shapes", "exp079-first", "handles-run", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
 
 
 def film(stem, raw=False):
@@ -310,6 +310,17 @@ def record(stem):
         words = dict(start="start", hot="after the hot stage")
         return dict(panels=[network_panel([dict(f, pts=np.eye(run["n"], 3)) for f in run["frames"]], "64 dots", True)],
                     labels=[words.get(f["stage"]) or f"{f['step']:,} steps" for f in run["frames"]], source="reports/verification/growth_079.json")
+    if stem == "handles-run":
+        source = "research/astra/valence/handles/film.json"
+        run = json.loads((ROOT/source).read_text(encoding="utf-8"))
+        frames = []
+        for f in run["frames"]:
+            rim = {tuple(e) for e in f["rim"]}
+            links = [v for a, b in f["edges"] for v in (a, b, 2 if (a, b) in rim else 1)]
+            words = f"{f['h']} extra · larger faces: {len(f['faces'])}" if f["h"] else "a perfect sheet"
+            frames.append(dict(l=links, g=[int(v > 0) for v in run["signs"]], s=words))
+        return dict(panels=[dict(title="100 dots, 200 links", n=run["n"], f=frames, kind="sign")],
+                    labels=[f"{f['step']/1e6:g} million steps" for f in run["frames"]], source=source)
     if stem == "exp077-shapes":
         runs = json.loads((ROOT/"results/EXP-077/summary.json").read_text(encoding="utf-8"))["runs"]["100"]
         panels = []
