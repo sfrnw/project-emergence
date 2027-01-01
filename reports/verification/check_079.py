@@ -327,7 +327,7 @@ def check_graphs(n, table, labels, f):
             if r is short:
                 B = ref.make_initial_connected_er(n, np.random.default_rng(first))
                 steps = limit if name is None else r["closed"]
-                partial = n == 100 and steps > 10000000
+                partial = n == 100 and steps > 15000000
                 stop = 250000 if partial else steps
                 hit = replay(B, signs, rng.integers(1, 2**63-1), 43, stop, labels,
                              growth=True, compare_sparse=partial)
