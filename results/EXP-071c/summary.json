@@ -1,0 +1,363 @@
+{
+  "wins": 20,
+  "rows": {
+    "A_48_0": {
+      "natural": {
+        "forecast": 0.031090653010719692,
+        "return": 0.03512520269041802
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": -0.0002598907282438485
+      },
+      "enriched": {
+        "forecast": 0.10987908605654503,
+        "return": 0.10683752616057235
+      },
+      "passed": true
+    },
+    "A_48_1": {
+      "natural": {
+        "forecast": 0.06109904735859847,
+        "return": 0.059307796752162245
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": 0.0038705788197403784
+      },
+      "enriched": {
+        "forecast": 0.10901146399216063,
+        "return": 0.11011539682507387
+      },
+      "passed": true
+    },
+    "A_48_2": {
+      "natural": {
+        "forecast": 0.03196774570093983,
+        "return": 0.03330145952503298
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": 0.004805074613518839
+      },
+      "enriched": {
+        "forecast": 0.10875427742983676,
+        "return": 0.10682199229166961
+      },
+      "passed": true
+    },
+    "A_48_3": {
+      "natural": {
+        "forecast": 0.06115297380987042,
+        "return": 0.05015795659826381
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": 0.006356605198760088
+      },
+      "enriched": {
+        "forecast": 0.10962819846059199,
+        "return": 0.10960541964800904
+      },
+      "passed": false
+    },
+    "A_48_4": {
+      "natural": {
+        "forecast": 0.06069752268764125,
+        "return": 0.05917452012299915
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": -0.000230505655742397
+      },
+      "enriched": {
+        "forecast": 0.10910857471890795,
+        "return": 0.11328166263471626
+      },
+      "passed": true
+    },
+    "A_48_5": {
+      "natural": {
+        "forecast": 0.06184021450274362,
+        "return": 0.0620011375840572
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": 0.004490645525031601
+      },
+      "enriched": {
+        "forecast": 0.10816219817281898,
+        "return": 0.10949882798066635
+      },
+      "passed": true
+    },
+    "A_48_6": {
+      "natural": {
+        "forecast": 0.062045199544131215,
+        "return": 0.06713944612412269
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": 0.0005125231788810167
+      },
+      "enriched": {
+        "forecast": 0.10887341181352646,
+        "return": 0.11188370508535131
+      },
+      "passed": true
+    },
+    "A_48_7": {
+      "natural": {
+        "forecast": 0.06091544223224885,
+        "return": 0.0642966981166479
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": 0.0014199673419577137
+      },
+      "enriched": {
+        "forecast": 0.10890724557792578,
+        "return": 0.11228099946061182
+      },
+      "passed": true
+    },
+    "A_48_8": {
+      "natural": {
+        "forecast": 0.029346613414534657,
+        "return": 0.03210180628063597
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": -0.006103377532255049
+      },
+      "enriched": {
+        "forecast": 0.10904099393236985,
+        "return": 0.10640217198523003
+      },
+      "passed": true
+    },
+    "A_48_9": {
+      "natural": {
+        "forecast": 0.03192578358631057,
+        "return": 0.03792745516221506
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": 0.001158461052185306
+      },
+      "enriched": {
+        "forecast": 0.10967090297203605,
+        "return": 0.10894036661337689
+      },
+      "passed": true
+    },
+    "A_48_11": {
+      "natural": {
+        "forecast": 0.06090886774443485,
+        "return": 0.06363989039439409
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": -0.0043717417879777405
+      },
+      "enriched": {
+        "forecast": 0.10855468003325597,
+        "return": 0.1098717079631557
+      },
+      "passed": true
+    },
+    "A_48_12": {
+      "natural": {
+        "forecast": 0.027760099721503034,
+        "return": 0.024995941242363727
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": -0.0018499211579281437
+      },
+      "enriched": {
+        "forecast": 0.10825655881405355,
+        "return": 0.10563512570628833
+      },
+      "passed": true
+    },
+    "A_48_13": {
+      "natural": {
+        "forecast": 0.06121132708616449,
+        "return": 0.05985131854356625
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": -0.0006793787356401983
+      },
+      "enriched": {
+        "forecast": 0.10870079641290181,
+        "return": 0.10845746265687654
+      },
+      "passed": true
+    },
+    "A_48_14": {
+      "natural": {
+        "forecast": 0.06119527483443443,
+        "return": 0.06839407570486504
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": 0.002859209957790242
+      },
+      "enriched": {
+        "forecast": 0.10963980775467243,
+        "return": 0.11476001360634304
+      },
+      "passed": true
+    },
+    "A_48_15": {
+      "natural": {
+        "forecast": 0.03074796728196478,
+        "return": 0.03997593235574849
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": -0.0026057390916930925
+      },
+      "enriched": {
+        "forecast": 0.108265624098418,
+        "return": 0.10582964244338583
+      },
+      "passed": true
+    },
+    "A_48_17": {
+      "natural": {
+        "forecast": 0.06088095073107985,
+        "return": 0.060090523342015936
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": 0.0006236875087178096
+      },
+      "enriched": {
+        "forecast": 0.10949603118016639,
+        "return": 0.1078094956215821
+      },
+      "passed": true
+    },
+    "A_48_18": {
+      "natural": {
+        "forecast": 0.060907945798882104,
+        "return": 0.06437238193482676
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": 0.010008421522163925
+      },
+      "enriched": {
+        "forecast": 0.10925568081787192,
+        "return": 0.11027096234652817
+      },
+      "passed": false
+    },
+    "A_48_19": {
+      "natural": {
+        "forecast": 0.06098134558738126,
+        "return": 0.05896086569666386
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": 0.0009546590864239692
+      },
+      "enriched": {
+        "forecast": 0.10888377056193688,
+        "return": 0.11244964969535291
+      },
+      "passed": true
+    },
+    "A_48_20": {
+      "natural": {
+        "forecast": 0.061014613068431534,
+        "return": 0.06107751617726806
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": -0.0017576862985517747
+      },
+      "enriched": {
+        "forecast": 0.10937897241864289,
+        "return": 0.10906301270279505
+      },
+      "passed": true
+    },
+    "A_48_21": {
+      "natural": {
+        "forecast": 0.0609813931919566,
+        "return": 0.06016983409349383
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": -0.0006851556342242813
+      },
+      "enriched": {
+        "forecast": 0.10956587685784347,
+        "return": 0.10790730697567771
+      },
+      "passed": true
+    },
+    "A_48_22": {
+      "natural": {
+        "forecast": 0.03194933094448231,
+        "return": 0.0296631888390224
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": -0.0012984336041569674
+      },
+      "enriched": {
+        "forecast": 0.10965175901888019,
+        "return": 0.11279763402762374
+      },
+      "passed": true
+    },
+    "A_48_23": {
+      "natural": {
+        "forecast": 0.060908979224838504,
+        "return": 0.061530256593513195
+      },
+      "balanced": {
+        "forecast": 0.0,
+        "return": -0.0018740213261187746
+      },
+      "enriched": {
+        "forecast": 0.10943279947649998,
+        "return": 0.1053913992519793
+      },
+      "passed": true
+    }
+  },
+  "provenance": {
+    "timestamp_utc": "2027-01-01T14:54:19.525803+00:00",
+    "python_version": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "cpu_count_logical": 22,
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "networkx": "3.7",
+      "igraph": "1.0.0",
+      "sympy": "1.14.0",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "plotly": "7.2.0",
+      "scikit-learn": "1.10.0",
+      "streamlit": "1.69.0",
+      "numba": "0.68.1",
+      "pytest": "9.2.0",
+      "requests": "2.34.2"
+    },
+    "seed": [
+      71032027,
+      48,
+      "j"
+    ],
+    "protocol": "3dad03a"
+  }
+}
