@@ -36,10 +36,10 @@ Each study starts with a prediction and a way to disprove it. The public record 
 3. **Hostile Skeptic Review (Role 6 + Cross-Model Referees):** Another independent AI model acts as a hostile referee whose sole job is to find bugs, hidden 2D shortcuts, and counterexamples.
 
 <p align="center">
-  <img src="assets/cards/ai-vs-ai-audit.png" width="760" alt="How a rival AI verified 4 crystals and caught 2 hidden bugs before EXP-040 launched" />
+  <img src="assets/cards/ai-vs-ai-audit.png" width="760" alt="A network of 36 dots that six cuts split in half, where our program found eight" />
 </p>
 
-*Read the actual referee reports:* [Week 1 Audit #1 (slashed score 19 → 10)](reports/negative_results/cross_model_audit_astra_week1.md) · [Week 2 Audit #2 (froze EXP-040 before data)](reports/negative_results/cross_model_audit_astra_exp020_038.md)
+*Read the actual referee reports:* [Week 1 Audit #1 (cut the score from 19 to 10)](reports/negative_results/cross_model_audit_astra_week1.md) · [Week 2 Audit #2 (stopped EXP-040 before any data)](reports/negative_results/cross_model_audit_astra_exp020_038.md)
 
 ---
 
@@ -64,9 +64,10 @@ Each study starts with a prediction and a way to disprove it. The public record 
 ### Stage 3 · LOCALITY (`3/4`) — *If everyone talks to everyone, do neighborhoods form?*
 - **What worked:** Starting from noisy all-to-all links (`EXP-008v`), a network stays connected and keeps its links in `22/22` runs.
 - [Later runs](reports/negative_results/adversarial_review_exp066b.md) retained early links while growing sheets from dense weights. Reliable defect-free surfaces with that memory remain an open problem.
+- **Flat on average is not flat.** An earlier rule favored shortcuts. At half strength the average curvature was near zero, yet only 15% of the links were flat ([link counts](reports/verification/link_shares.json)).
 
 <p align="center">
-  <img src="assets/cards/ollivier-ricci-dilemma.png" width="760" alt="Why local Ollivier-Ricci curvature traps networks between islands and shortcut webs" />
+  <img src="assets/cards/ollivier-ricci-dilemma.png" width="760" alt="Shares of clumped, flat and shortcut links behind each average curvature" />
 </p>
 
 ### Stage 4 · TIME (`3/4`) — *How can a reversible rule still feel one-way?*

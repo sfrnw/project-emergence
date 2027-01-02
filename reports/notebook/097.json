@@ -5,8 +5,8 @@
     "lead": "We predicted the shapes of 433 perfect sheets by counting in how many ways each can be built. The widths came out nearly right. The shapes did not.",
     "body": [
       "A flat sheet without an edge has to close on itself. It can be a thin tube, a wide ring or a surface with a twist. All of them cost our rule the same energy, so we guessed that growth has no favorite and only the number of ways counts. A lopsided shape can be put together in more ways than a symmetric one. For sheets of 100 dots we expected 106 with a shortest loop of 10 steps, and 102 grew.",
-      "Then we looked at single shapes. One twisted square grew twice as often as predicted, and the plain ring never did. We had forgotten to ask how easily a shape can be reached. The reviewer let finished sheets fall apart at a higher temperature. The kinds that hardly ever fell apart were also the kinds that hardly ever grew. When every step can be taken in both directions, a door that is hard to leave is hard to enter."
+      "One twisted square appeared about twice as often as predicted. A plain square ring never appeared. The reviewer heated finished sheets and saw that some shapes fell apart much more easily than others. Could the number of ways out also tell us how often each shape forms?"
     ],
-    "limit": "Our test only checked the widths, and the reviewer showed that a clearly wrong law would have passed it. The idea about doors was tested at a higher temperature than the one at which the sheets grew. Nothing here tells us the shape of much larger sheets."
+    "limit": "Our pass criteria missed the error. A separate test of individual shapes rejected counting. Later we measured escape at the growth temperature and tried again on new networks. At 64 dots the twisted square appeared 49 times against 24.5 predicted. At 100 dots there were too few closures to distinguish the two predictions reliably."
   }
 ]

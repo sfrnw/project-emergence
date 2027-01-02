@@ -1,10 +1,10 @@
 [
   {
     "n": 84,
-    "title": "Three rules turn where a grid would",
-    "lead": "Put a small magnet on every dot of a network that grew by itself. At a certain strength of pull, noise turns into order. Three different rules turned within 3 percent of the place known for an endless square grid.",
+    "title": "Three rules turn near the grid value",
+    "lead": "Put a small magnet on every dot. We compared order on networks of 36 and 64 dots as the pull between neighbors grew. For all three rules the two sizes matched within 3 percent of the pull expected for an endless square grid.",
     "body": [
-      "We used all 84 networks from the previous entry, including those that never closed into a perfect sheet. Below the turning point a larger network looks less ordered than a smaller one. Above it the larger one looks more ordered. The point where the two agree marks the turn.",
+      "We used all 84 networks from the previous entry, including ones with bent links. At each strength of pull we averaged a score for order over networks of the same size. We call the point where the curves for 36 and 64 dots cross the turn.",
       "Then we shuffled the links and left the number of links at every dot alone. The turn then came at a pull 13 to 21 percent below the grid value. So having about four neighbors is not enough. It also matters how the neighbors are joined to each other."
     ],
     "limit": "This does not show a general law. At 64 dots, order grows with size almost as fast in a three-dimensional crystal, so our measure cannot tell the two apart. The growth rule itself asks for flat links and about four neighbors. The score stays where it was."

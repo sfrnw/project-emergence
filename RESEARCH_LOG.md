@@ -413,3 +413,7 @@ Four Lean modules are [reviewed](reports/negative_results/adversarial_review_lea
 ## Session 102 — 2027-01-01
 
 [EXP-071c](reports/daily/2027-01-01_exp071c_technical.md) passed 20 of 22 batch comparisons. The protocol is at 3dad03a and the verified archive at 7fd321f. The [review](reports/negative_results/adversarial_review_exp071c.md) records two misses. [Figure](docs/notebook/102.html) · TIME 3/4 · 18/28.
+
+## Session 103 — 2027-01-01
+
+[EXP-081](reports/daily/2027-01-01_exp081_technical.md) sent lines of unequal length head-on into each other under the rule of EXP-076. Whenever both pairs of ends fit a small table the run meets a silent state and retraces its history, [for lines of any length from three](mathematics/proofs/head_on_lines_rewind.md). All 43,136 different starts with room on the 39 closed sheets agree. [Review](reports/negative_results/adversarial_review_exp081.md): OBJECTS stays at 3/4. The theorem joins [paper XIV](mathematics/papers/paper_14_travelers_of_reversible_counting_rules.pdf). [Film](docs/notebook/103.html) · 18/28.

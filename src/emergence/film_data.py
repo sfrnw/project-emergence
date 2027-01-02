@@ -20,10 +20,10 @@ OFF = "Signs switched off"
 NETS = {
     "exp024-coevolving-spin-graph": ("EXP-024", "coevolving_movie_data.json", [
         ("ferro_soft_deg", "Same signs attract", True), ("antiferro_soft_deg", "Opposite signs attract", True),
-        ("antiferro_cn2_soft_deg", "Opposite signs, shared neighbors capped", True)]),
+        ("antiferro_cn2_soft_deg", "Opposite signs, extra shared neighbors cost more", True)]),
     "exp026-highq-fragmentation": ("EXP-026", "coevolving_movie_data.json", [
         ("ferro_q384", "Same signs attract", False), ("antiferro_q384", "Opposite signs attract", False),
-        ("antiferro_q384_cn2", "Opposite signs, shared neighbors capped", False)]),
+        ("antiferro_q384_cn2", "Opposite signs, extra shared neighbors cost more", False)]),
     "exp028-ccm-vs-ricci-flat": ("EXP-028", "ccm_movie_data.json", [
         ("ccm_lamas_no_hastings", "Odds of undoing ignored", False), ("ccm_lamas_exact_mh", "Odds of undoing included", False),
         ("ricci_flat_exact_mh", "Flat links favored", False)]),
@@ -35,11 +35,11 @@ NETS = {
         ("sa_af_ricci_ctrl", "A single cooling copy", True), ("pt_wolff_af_ricci", "Copies exchange places", True),
         ("pt_wolff_balanced", "Copies exchange, stronger signs", True)]),
     "exp036-cn2-ricci-crystallization": ("EXP-036", "cn2_ricci_movie_data.json", [
-        ("no_cn2_af_ricci_sa_wolff", "Shared neighbors uncapped", True), ("cn2_pure_ricci_sa", OFF, False),
+        ("no_cn2_af_ricci_sa_wolff", "No penalty for extra shared neighbors", True), ("cn2_pure_ricci_sa", OFF, False),
         ("cn2_af_ricci_sa_wolff", "All three terms", True)]),
     "exp038-gentle-cn2-crystallization": ("EXP-038", "gentle_cn2_movie_data.json", [
-        ("no_spin_eta05_null", OFF, False), ("pure_3term_eta00", "Shared neighbors uncapped", True),
-        ("gentle_cn2_eta05", "Gentle cap on shared neighbors", True)]),
+        ("no_spin_eta05_null", OFF, False), ("pure_3term_eta00", "No penalty for extra shared neighbors", True),
+        ("gentle_cn2_eta05", "Small penalty for extra shared neighbors", True)]),
     "exp040-cyclic-warm-crystallization": ("EXP-040", "cyclic_warm_movie_data.json", [
         ("no_spin_cyclic_null", OFF, False), ("cyclic_warm_eta10", "Stronger cap", True), ("cyclic_warm_eta05", "Gentle cap", True)]),
     "exp042-phase0-cyclic-warm-n48": ("EXP-042", "phase0_movie_data.json", [
@@ -261,7 +261,7 @@ def record(stem):
         def share(row, key):
             return dict(s=f"{100*row[key]/row['total']:.1f}% of visits")
         panels = [still_panel("Flat sheet", d["torus"]["positions"], d["torus"]["edges"], [share(r, "flat") for r in curve]),
-                  still_panel("Closed ball", d["sphere"]["positions"], d["sphere"]["edges"], [share(r, "sphere") for r in curve])]
+                  still_panel("Spherical surface", d["sphere"]["positions"], d["sphere"]["edges"], [share(r, "sphere") for r in curve])]
         return dict(panels=panels, labels=[f"cooling strength {r['beta']:.2f}" for r in curve], source="results/EXP-019/crossover_movie_data.json")
     if stem == "exp022-3d-causal-wave":
         d = load("EXP-022", "causal_wave_3d_data.json")["graphs"]
@@ -287,6 +287,16 @@ def record(stem):
             items = [dict(m=[f["u"], f["v"]], s=f"pair {f['dist']} step{'s' if f['dist'] != 1 else ''} apart") for f in g["sol_frames"]]
             panels.append(still_panel(title, g["positions"], g["edges"], items))
         return dict(panels=panels, labels=[f"step {f['t']}" for f in g["sol_frames"]], source="results/EXP-058/wave_movie_data.json")
+    if stem == "exp081-crash":
+        run = json.loads((ROOT/"reports/verification/crash_081.json").read_text(encoding="utf-8"))
+        # The closed sheet is cut open and laid flat. Links across the cut are left out of the drawing.
+        place = np.array(run["flat"])
+        whole = [e for e in run["edges"] if abs(place[e[0]]-place[e[1]]).sum() == 1]
+        panels = []
+        for p, title in zip(run["panels"], ("Both ends fit", "Moved over by one dot"), strict=True):
+            items = [dict(m=f["now"], h=[v for v in f["before"] if v not in f["now"]], s=f"{len(f['now'])} live dots") for f in p["frames"]]
+            panels.append(still_panel(title, np.column_stack([place, 0*place[:, 0]]), whole, items))
+        return dict(panels=panels, labels=[f"tick {t}" for t in range(len(run["panels"][0]["frames"]))], source="reports/verification/crash_081.json")
     if stem == "exp078-walkers":
         run = json.loads((ROOT/"reports/verification/walkers_078.json").read_text(encoding="utf-8"))
         # The closed sheet is cut open and laid flat. Links across the cut are left out of the drawing.

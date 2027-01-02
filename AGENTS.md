@@ -41,6 +41,8 @@ Adapted from Anthropic's *Tools for Building a Golden Library for All of Mathema
 
 ## Agent Skills Routing (`.agents/skills/`, `agentskills.io` Standard)
 
+For every research handoff apply the completion checklist in [autoresearch](.agents/skills/autoresearch/SKILL.md). Maintain the roadmap, open questions and theorem map as live documents. Show the five newest notebook entries on both home and README alongside separate topic selections. Log a paper decision for every proof, summarize the queue daily and review delays at 48 hours. Preserve dated evidence and check current counters against the merged tree.
+
 Load the matching repository skill before executing specialized workflows (compatible with Claude Code, OpenAI Codex, and Google Gemini / Antigravity):
 
 - **`.agents/skills/autoresearch/SKILL.md`** — End-to-end experiment pre-registration, Golden Library verification, Role 6 skeptical audit, and PR/sync workflow.

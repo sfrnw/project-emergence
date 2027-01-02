@@ -4,8 +4,8 @@
     "title": "The favorite we could not explain",
     "lead": "We thought we knew why some shapes grow more often than others. We wrote the forecast down, grew 100 fresh sheets and were wrong by a factor of two.",
     "body": [
-      "Entry 97 ended with an idea about doors. A shape that is hard to leave should be hard to enter. So we took each of the 17 perfect sheets with 64 dots and measured how easily it falls apart. Together with the number of ways to build each shape this gave a forecast. It put the twisted square first, with about 25 sheets in 100.",
-      "The twisted square did come first, but it came 49 times. The long twisted band, forecast at about 8, never showed up. The argument about doors holds for a network that has been running for a very long time. Ours had only just begun. Maybe a growing network comes in by other doors, or maybe it still remembers the sheet it has just lost. We do not know yet."
+      "Entry 97 ended with an idea about doors. A shape that is hard to leave should be hard to enter. So we took each of the 17 perfect sheets with 64 dots and measured how often it reached 11 bent links before becoming any perfect sheet again. Together with the number of ways to build each shape this gave a forecast. It put the twisted square first, with about 25 sheets in 100.",
+      "The twisted square did come first, but it came 49 times. The long twisted band, forecast at about 8, never showed up. The argument counts arrivals from disorder in a network running steadily at equilibrium. It can predict the first arrival from a fresh start only if the network forgets how it started before it closes. Ours had only just begun. Maybe a growing network comes in by other doors, or maybe it still remembers the sheet it has just lost. We do not know yet."
     ],
     "limit": "With 100 dots only 19 of 32 networks closed in time, too few to tell the forecast from plain counting. The failure at 64 dots rules out our forecast. It does not touch the argument about networks that have run long enough."
   }

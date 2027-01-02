@@ -47,6 +47,8 @@ The look comes from 1970s popular science magazines: flat inks, one large geomet
 
 ## 4. Verification Checklist
 
+Keep the five newest notebook entries in descending order on both the home page and README. Build from the same numbered sources as the ascending archive. Place older editorial choices in a separate topic selection. A historical highlight must carry its scope. Run the recent-issue regression test after integration. Check that the newest title, summary and destination are current in both places and the full archive has no gaps.
+
 1. `node tests/check_dashboard.cjs`
 2. `pytest -q tests/test_dashboard.py` (enforces warm-paper backgrounds on all public GIFs and zero clipping)
 3. Inspect rendered `assets/emergence-progress.png` and real browser screenshots of modified pages.

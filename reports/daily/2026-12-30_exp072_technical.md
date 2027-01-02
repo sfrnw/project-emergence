@@ -35,7 +35,7 @@ The crossings are 1.060, 1.048 and 1.011 between 36 and 48 vertices, and 1.012, 
 The [independent review](../negative_results/adversarial_review_exp072.md) reproduced the estimates and then ran rivals through the same estimator ([script](../verification/rivals_072.py)).
 
 * A diamond lattice in three dimensions gives y = .84, .81 and .80 and passes the exponent gate. H113b therefore does not identify two dimensions. The limit on the spread between rules is met by the shuffled twins as well.
-* The crossing coupling is a property of the square lattice and not a universal number. The growth law has a term for about four links per vertex, a reward for zero curvature and a cap of two common neighbors. For flat networks the match is expected. The 42 networks of 64 vertices that are not flat match too.
+* The crossing coupling is a property of the square lattice and not a universal number. The growth law has a term for about four links per vertex, a reward for zero curvature and a cap of two common neighbors. For flat networks the match is expected. The 42 networks of 64 vertices that are not flat match too. On networks with a few shortcuts magnets look two-dimensional at small sizes only ([Herrero 2002](https://arxiv.org/abs/cond-mat/0206079), [Hastings 2003](https://arxiv.org/abs/cond-mat/0304530)).
 * Bipartite shuffles, a closer rival than ours, cross at .871, .830 and .890. Square tori after two and four random swaps still pass H113a and H113b.
 * Flat tori of changing proportions, from 4 × 9 to 8 × 8, cross at .855, .791 and .876. A low crossing alone does not show that geometry is missing.
 * All twelve networks of 36 vertices repeat shapes from the pilot. With one vote per shape the crossings are 1.043, 1.035 and 1.010.
