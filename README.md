@@ -6,11 +6,11 @@
 
 <!-- recent:start -->
 
+- [**№ 105 · A narrower sheet can sound like a shortcut**](https://sfrnw.github.io/project-emergence/notebook/105.html) Changing the shape of a sheet made our vibration score fall by 0.33. A drop alone cannot tell us whether a sheet has shortcuts or simply grew narrower. [Review](reports/negative_results/adversarial_review_exp083.md)
 - [**№ 104 · Big sheets need more cold**](https://sfrnw.github.io/project-emergence/notebook/104.html) At one temperature our rule wires 48 dots into a perfect sheet again and again. Hold a perfect sheet of 144 dots at the same temperature, and it falls apart. [Review](reports/negative_results/adversarial_review_session104.md)
 - [**№ 103 · A crash that undoes itself**](https://sfrnw.github.io/project-emergence/notebook/103.html) A line of three runs head-on into a line of five. If their ends fit, each goes back exactly the way it came. [Review](reports/negative_results/adversarial_review_exp081.md)
 - [**№ 102 · What the gas remembers**](https://sfrnw.github.io/project-emergence/notebook/102.html) After two mistakes the gas on 48 dots kept about five percent of the difference between its crowded and empty halves. Two counts let us predict how much would come back. [Review](reports/negative_results/adversarial_review_exp071c.md)
 - [**№ 101 · The favorite we could not explain**](https://sfrnw.github.io/project-emergence/notebook/101.html) We thought we knew why some shapes grow more often than others. We wrote the forecast down, grew 100 fresh sheets and were wrong by a factor of two. [Review](reports/negative_results/adversarial_review_exp079.md)
-- [**№ 100 · A walker that writes on the sheet**](https://sfrnw.github.io/project-emergence/notebook/100.html) Three dots can walk across a sheet, but only by changing its links. Each step leaves one extra link behind, and the next walker to run into it turns back. [Review](reports/negative_results/adversarial_review_exp078.md)
 
 <!-- recent:end -->
 
@@ -70,7 +70,7 @@
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 13 Academic Papers</b></a> ·
   <a href="mathematics/lean/"><b>⚡ 102 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 114 AI Skeptic Audits</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 115 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>

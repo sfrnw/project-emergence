@@ -302,3 +302,18 @@ article h2 {border-top:2.5px solid var(--pink);border-bottom:2.5px solid var(--c
 .plate .film-bar input,.plate .round-bar input {width:auto;margin:0;padding:0;border:0}
 .plate .film-bar output,.plate .round-bar output {display:inline;margin:0}
 @media(max-width:600px){.folio-no{order:0}.nav-links{width:100%}}
+.mode-choice {border:0;min-width:0;margin:0;padding:0;text-align:center}
+.mode-choice legend {width:100%;margin-bottom:10px;font:600 1rem var(--sans)}
+.plate .mode-choice input {position:absolute;width:1px;height:1px;opacity:0}
+.mode-choice label {cursor:pointer;display:inline-block;padding:8px 16px;border:1px solid var(--ink);font:600 1rem var(--mono)}
+.mode-choice input:checked+label {background:var(--yellow)}
+.mode-choice input:focus-visible+label {outline:3px solid var(--blue);outline-offset:3px}
+.mode-panel {display:none;margin:16px 0;align-items:center;gap:12px;grid-template-columns:1fr 1fr}
+#wide105:checked~.mode-square,#long105:checked~.mode-narrow {display:grid}
+.mode-panel svg {width:100%;height:auto;color:var(--ink)}
+.mode-row {display:grid;grid-template-columns:9ch 1fr 5ch;align-items:center;gap:9px;margin:9px 0;font:500 .92rem var(--mono)}
+.mode-row i {height:16px;background:linear-gradient(to right,var(--ink) var(--score),var(--rule) var(--score))}
+.mode-row+.mode-row i {background:linear-gradient(to right,var(--blue) var(--score),var(--rule) var(--score))}
+.mode-scores strong {display:block;text-align:left;color:var(--blue);font:700 1.15rem var(--serif)}
+@media(max-width:680px){.mode-panel {grid-template-columns:1fr}.mode-panel svg {max-width:380px;margin:auto}}
+@media print {.mode-choice input,.mode-choice label {display:none}.mode-choice .mode-panel {display:grid}}

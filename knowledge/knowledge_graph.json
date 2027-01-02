@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2027-01-02T00:40:41.486777+00:00",
-  "node_count": 523,
+  "generated_utc": "2027-01-02T01:12:43.717884+00:00",
+  "node_count": 524,
   "edge_count": 340,
   "nodes": [
     {
@@ -3321,6 +3321,12 @@
       "type": "Experiment",
       "label": "Head-on collisions of lines are rewinds",
       "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "exp:EXP-083",
+      "type": "Experiment",
+      "label": "Sheet shape and shortcuts both move the spectral slope",
+      "epistemic_status": "OBSERVED"
     }
   ],
   "edges": [

@@ -378,10 +378,10 @@ def sheet_limit(gh):
                 bent = z["bent"].reshape(-1, len(z["bent"])//200).mean(1)
             line = " ".join(f"{40+384*(k+.5)/200:.1f},{150-250*min(b, .5):.1f}" for k, b in enumerate(bent))
             svg.append(f'<g class="{css}"><text x="{at}" y="16">{label}</text><polyline points="{line}"/></g>')
-        plots.append(f'<svg class="lines" data-reveal="40 424 {limit}" data-values="0 {limit}" data-unit="million steps" viewBox="0 0 448 182" role="img" '
+        plots.append(f'<svg class="lines" data-reveal="40 424 {limit}" data-values="0 100" data-unit="percent of the run" viewBox="0 0 448 182" role="img" '
                      f'aria-label="{n} dots. Share of bent links over {limit} million steps from two starts.">{"".join(svg)}</svg>')
     fate = figure("Same temperature, opposite fates", "".join(plots),
-                  "Share of bent links in four runs at temperature 0.50, averaged over short stretches. All sixteen small networks were perfect sheets for most of the second half. "
+                  "Share of bent links in four runs at temperature 0.50, averaged over short stretches. Time is in million steps. All sixteen small networks were perfect sheets for most of the second half. "
                   "All twelve large sheets dissolved and none came back within 400 million steps.", gh+base+"fates.json", "All forty runs")
     kept = json.loads((ROOT/base/"judged.json").read_text(encoding="utf-8"))
     rows = [(f"{n} dots", t) for n, (t, _) in kept["switch"].items()]
@@ -655,6 +655,46 @@ def differences(n, rel, gh):
                   f"Pink means it lengthened it. The site-only rule used {weight} weight.", gh+rel, "Run data")
 
 
+def spectral_shape(gh):
+    """Keep the first two grids fixed and switch only the last one's shape."""
+    rel = "results/EXP-083/slopes.csv"
+    with (ROOT / rel).open(encoding="utf-8") as f:
+        slopes = {(r["group"], int(r["start"]), int(r["end"])): float(r["slope"])
+                  for r in csv.DictReader(f) if r["metric"] == "low8"}
+    first = slopes["square", 64, 144]
+    assert first == slopes["narrow", 64, 144]
+
+    def panel(group, rows):
+        cols = 256 // rows
+        x, y = (32-cols)*5+10, (16-rows)*5+10
+        grid = "".join(f"M{x+i*10} {y}v{(rows-1)*10}" for i in range(cols))
+        grid += "".join(f"M{x} {y+j*10}h{(cols-1)*10}" for j in range(rows))
+        dots = "".join(f'<circle cx="{x+i*10}" cy="{y+j*10}" r="2.4"/>'
+                       for i in range(cols) for j in range(rows))
+        second = slopes[group, 144, 256]
+        change = second-first
+        bars = "".join(f'<div class="mode-row"><span>{label}</span>'
+                       f'<i style="--score:{100*score:.6f}%"></i><b>{score:.3f}</b></div>'
+                       for label, score in (("64 → 144", first), ("144 → 256", second)))
+        return f"""<div class="mode-panel mode-{group}">
+<svg viewBox="0 0 330 170" role="img" aria-label="{rows} rows of {cols} dots, with opposite edges joined">
+<path d="{grid}" fill="none" stroke="currentColor" stroke-width=".8"/>
+<g fill="currentColor">{dots}</g></svg>
+<div class="mode-scores">{bars}<strong>Score {'rises' if change > 0 else 'falls'} by {abs(change):.2f}</strong></div>
+</div>"""
+
+    controls = f"""<fieldset class="mode-choice"><legend>Arrange the last 256 dots</legend>
+<input type="radio" name="shape105" id="wide105"><label for="wide105">16 × 16</label>
+<input type="radio" name="shape105" id="long105" checked><label for="long105">8 × 32</label>
+{panel("square", 16)}{panel("narrow", 8)}</fieldset>"""
+    return figure("Same number of dots, different shape", controls,
+                  "Start with an 8 by 8 square, then a 12 by 12 square. Switch the last sheet. "
+                  "Opposite edges join up. We left those links out of the drawing. "
+                  "The first bar shows the score from 64 to 144 dots. The second shows what happens next. "
+                  "A full bar stands for a score of one.",
+                  gh+rel, "Measured slopes")
+
+
 def illustration(note, gh, charts, movies):
     n = note["n"]
     review = next(url for label, url in note["links"] if label.startswith("Independent review"))
@@ -786,6 +826,8 @@ def illustration(note, gh, charts, movies):
                       "Percent of the original contrast, averaged across 22 sheets. Each sheet had 512 starts "
                       "per preparation. Two sheets missed the one percentage point tolerance in one preparation.",
                       gh + rel, "Every forecast and outcome")
+    if n == 105:
+        return spectral_shape(gh)
     if n == 103:
         return crash(gh)
     if n == 101:

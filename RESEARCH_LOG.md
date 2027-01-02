@@ -421,3 +421,7 @@ Four Lean modules are [reviewed](reports/negative_results/adversarial_review_lea
 ## Session 104 — 2027-01-02
 
 [Perfect sheets against flawed networks](research/astra/valence/limit/REPORT.md) in equilibrium. Exact counts and thermodynamic integration give a balance temperature that falls from 0.5065 at 64 vertices to 0.377 at 256. At T = 0.43 flawed networks win from 144 vertices on. L1 to L4 passed after an amendment. A forecast for 400 vertices is undecided. [Review](reports/negative_results/adversarial_review_session104.md). [Figure](docs/notebook/104.html) · SPACE 3/4 · 18/28.
+
+## Session 105 — 2027-01-02
+
+[EXP-083](reports/daily/2027-01-01_exp083_technical.md) tested finite spectral diagnostics against short paths, shuffles, blocks and thin grids. A change of grid proportions lowered the eight-mode slope by 0.326 without shortcuts. No universal diagnostic cleared the planning gate. [Review](reports/negative_results/adversarial_review_exp083.md). No registered hypothesis or stage credit.

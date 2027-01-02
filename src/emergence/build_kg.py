@@ -1665,6 +1665,10 @@ if __name__ == "__main__":
         "id": "exp:EXP-081", "type": "Experiment",
         "label": "Head-on collisions of lines are rewinds", "epistemic_status": "DERIVED",
     })
+    s1_nodes.append({
+        "id": "exp:EXP-083", "type": "Experiment",
+        "label": "Sheet shape and shortcuts both move the spectral slope", "epistemic_status": "OBSERVED",
+    })
     for h in registry["hypotheses"]:
         if h["experiment"] in {"EXP-071c", "EXP-078", "EXP-079", "EXP-071b", "EXP-077", "EXP-076", "EXP-075", "EXP-074", "EXP-070j", "EXP-073", "EXP-072", "EXP-070", "EXP-062c", "EXP-062d", "EXP-062e", "EXP-070b", "EXP-070c", "EXP-070d", "EXP-070e", "EXP-070f", "EXP-070g", "EXP-070h", "EXP-070i", "EXP-071"}:
             exp = h["experiment"]
