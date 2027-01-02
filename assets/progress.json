@@ -6,13 +6,13 @@
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
     "sessions": 104,
-    "experiments": 127,
-    "tests_passed": 605,
+    "experiments": 128,
+    "tests_passed": 612,
     "verified_papers": 46,
-    "refuted_hypotheses": 112,
-    "proved_theorems": 28,
-    "role6_audits": 115,
-    "kg_nodes": 529
+    "refuted_hypotheses": 113,
+    "proved_theorems": 29,
+    "role6_audits": 116,
+    "kg_nodes": 532
   },
   "checks": [
     {
@@ -427,6 +427,18 @@
       "plain_caveat": "The effect was measured on 36 and 48 vertices. A single rule for space, time and particles is still missing.",
       "key_links": [
         {
+          "label": "Crossed 2x2 separation (EXP-062f)",
+          "path": "reports/daily/2027-01-02_exp062f_summary.md"
+        },
+        {
+          "label": "EXP-062f review & veto",
+          "path": "reports/negative_results/adversarial_review_exp062f.md"
+        },
+        {
+          "label": "Paper XV (Connected Q4 handle)",
+          "path": "mathematics/papers/paper_15_connected_q4_handle_and_crossed_stabilization.pdf"
+        },
+        {
           "label": "Follow-up comparison",
           "path": "reports/daily/2026-12-29_exp062e_summary.md"
         },
@@ -463,11 +475,11 @@
           "path": "reports/daily/2026-12-28_exp062_technical.md"
         },
         {
-          "label": "Lean 4 Proofs (102)",
+          "label": "Lean 4 Proofs (119)",
           "path": "mathematics/lean/README.md"
         }
       ],
-      "status": "The equal-weight result earns one check. The stronger two-control prediction failed."
+      "status": "EXP-062e earned 1/4 for equal-weight contrast. EXP-062f (H104a/b PASS, H104c FAIL 107/108) separated averaging (binding, 17/18) from positive-curvature stiffness (blocking 6/18 connected Q4-e handles down to 0/18, 18/18), and Paper XV proved the connected-sector window in Lean 4 (10 statements). REALITY stays at 1/4."
     }
   ]
 }

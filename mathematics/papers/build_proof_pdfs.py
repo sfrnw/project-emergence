@@ -165,7 +165,7 @@ PAPERS_SPEC: list[dict[str, str]] = [
 
 LEAN_COUNT = sum(int(spec["lean_count"]) for spec in PAPERS_SPEC)
 # These modules belong to the proof notes in mathematics/proofs, outside the collected papers.
-PROOF_NOTE_MODULES = {"ShapeCounting"}
+PROOF_NOTE_MODULES = {"ShapeCounting", "FlatSheetLocalBarrier"}
 
 AMS_CSS = """
 @page {

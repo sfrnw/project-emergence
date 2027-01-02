@@ -4,10 +4,11 @@ Pure **Lean 4.37.1** (zero external dependencies, zero `sorry`, zero `native_dec
 
 The [exchange statement checks](CheckExchange.lean) require all seven replica-exchange proofs to have the types recorded at `de42805`. Run `lake env lean CheckExchange.lean` after building the library. These checks use the imported definitions.
 
-## Verified Modules (`109` Statements Across `20` Modules)
+## Verified Modules (`119` Statements Across `21` Modules)
 
 | Module | Linked Prose Proof | Machine-Verified Claims (`[FORMALLY VERIFIED]`) |
 |---|---|---|
+| [`ConnectedQ4Handle.lean`](EmergenceProofs/ConnectedQ4Handle.lean) | [Connected Hypercube Handles](../papers/manuscripts/paper_15_connected_q4_handle_and_crossed_stabilization.md) | Ten rational statements for connected $Q_4$-handle $C_{\mathrm{conn}}$ against $A, D, D^*, C_{\mathrm{disconn}}$: connected-sector pure-quadratic no-go against both $D$ and $D^*$, exact threshold $\alpha_+ > \gamma/10$ where $C_{\mathrm{conn}}$ beats disconnected $Q_4$, exact tighter window $\gamma < Bt < \frac{2}{3}\gamma + 2\alpha_+$ (nonempty iff $\alpha_+ > \gamma/6$), violation at $(5,3,16,2/3)$, interior witness $(5,3,16,1/2)$, and exact additive separation on $A$ vs $D^*$. [Primal-dual graph checks](../../reports/verification/check_connected_q4_graphs.py) are separate. |
 | [Q4PinchOffNoGo.lean](EmergenceProofs/Q4PinchOffNoGo.lean) | [Three curvature configurations](../papers/manuscripts/paper_13_positive_curvature_stabilization_emergent_gravity.md) | Seven rational statements for three specified energy rows, including a per-edge zero criterion. [Graph checks](../../reports/verification/q4_review.md) are separate. |
 | [`GHremdCancellation.lean`](EmergenceProofs/GHremdCancellation.lean) | [Curvature and exchange](../papers/manuscripts/paper_10_discrete_einstein_hilbert_backreaction.md) | Six rational identities and inequalities for constant-temperature coupling swaps. |
 | [`LambdaScaleHremdPumping.lean`](EmergenceProofs/LambdaScaleHremdPumping.lean) | [Replica exchange](../papers/manuscripts/paper_12_replica_exchange.md) | Seven integer statements covering cancellation, degree and energy bounds, conditional swap bias and the frustration-only comparison. |
@@ -27,7 +28,7 @@ The [exchange statement checks](CheckExchange.lean) require all seven replica-ex
 
 ## Reversible counting rules and tied shapes
 
-These four modules hold 22 of the 109 statements. An [independent review](../../reports/negative_results/adversarial_review_lean_travelers.md) certified the theorems on travelers and dominoes as new results of the project and the other two modules as correct and classical. [CheckTravelers.lean](CheckTravelers.lean) compares their main statements with expected types and prints their axioms. [Tests](../../tests/test_lean_travelers.py) repeat the statements by brute force.
+These four modules hold 22 of the 119 statements. An [independent review](../../reports/negative_results/adversarial_review_lean_travelers.md) certified the theorems on travelers and dominoes as new results of the project and the other two modules as correct and classical. [CheckTravelers.lean](CheckTravelers.lean) compares their main statements with expected types and prints their axioms. [Tests](../../tests/test_lean_travelers.py) repeat the statements by brute force.
 
 | Module | Linked prose proof | Statements |
 |---|---|---|

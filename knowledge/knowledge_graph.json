@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2027-01-02T02:21:43.207790+00:00",
-  "node_count": 529,
+  "generated_utc": "2027-01-02T02:38:55.896043+00:00",
+  "node_count": 532,
   "edge_count": 344,
   "nodes": [
     {
@@ -2637,6 +2637,24 @@
       "type": "Hypothesis",
       "label": "H100f: Waiting for exact flat-sheet closure under memoryless strictly-local thermal healing erases both microscopic edge retention and mesoscopic distance correlation relative to cool polish across 16/16 paired runs (p = 1.53e-5).",
       "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H103d",
+      "type": "Hypothesis",
+      "label": "H103d: EXP-062f (protocol gate H104a): In a balanced 2x2 crossed design at matched B=16, neighbor averaging (t=2/3 vs 0) drives pair binding (-1.99 links, 17/18, p=1.53e-5) while positive-curvature stiffness (alpha_+=3 vs 0) suppresses positive-curvature bloat (18/18, p=7.63e-6; blocking 6/18 spontaneous connected Q4-e handles to 0/18), leaving cell_a3_t23 as the unique cell passing both binding and low-curvature thresholds.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H103e",
+      "type": "Hypothesis",
+      "label": "H103e: EXP-062f (protocol gate H104b): Joint stabilized coupling (alpha_+=3, t=2/3, B=16) strictly dominates both dynamic uncoupled null and exact Ricci-flat frozen control in 18/18 paired unseen seeds (p=7.63e-6) while frozen flat control matches exact uniform torus baselines within 0.017 links.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H103f",
+      "type": "Hypothesis",
+      "label": "H103f: EXP-062f (protocol gate H104c): All 108 dynamic EXP-062f runs maintain active equilibrium graph rewiring alongside literal same-walker round-trips, coarsening stationarity, and 18-fold LOSO robustness (failed at 107/108 due to exploratory interior_a3_t12_N36_s2 freezing in exact flat torus T(12,0;5,3)).",
+      "epistemic_status": "REFUTED"
     },
     {
       "id": "exp:EXP-008h",

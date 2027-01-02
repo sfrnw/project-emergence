@@ -122,6 +122,7 @@ Read the summary for the finding and the technical report for the controls. Earl
 - EXP-062c | [summary](daily/2026-12-29_exp062c_summary.md) | [technical](daily/2026-12-29_exp062c_technical.md) | [review](negative_results/adversarial_review_exp062c.md)
 - EXP-062d | [summary](daily/2026-12-29_exp062d_summary.md) | [technical](daily/2026-12-29_exp062d_technical.md) | [review](negative_results/adversarial_review_exp062d.md)
 - EXP-062e | [summary](daily/2026-12-29_exp062e_summary.md) | [technical](daily/2026-12-29_exp062e_technical.md) | [review](negative_results/adversarial_review_exp062e.md)
+- EXP-062f | [summary](daily/2027-01-02_exp062f_summary.md) | [technical](daily/2027-01-02_exp062f_technical.md) | [review](negative_results/adversarial_review_exp062f.md)
 
 ## Combined tests
 
@@ -142,3 +143,4 @@ Read the summary for the finding and the technical report for the controls. Earl
 ## Recent reports
 
 - exp066c | [summary](daily/2027-01-02_exp066c_summary.md) | [technical](daily/2027-01-02_exp066c_technical.md) | [review](negative_results/adversarial_review_exp066c.md)
+- exp062f | [summary](daily/2027-01-02_exp062f_summary.md) | [technical](daily/2027-01-02_exp062f_technical.md) | [review](negative_results/adversarial_review_exp062f.md)
