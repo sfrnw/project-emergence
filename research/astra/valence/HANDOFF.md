@@ -112,9 +112,13 @@ The single insertion work is already in main as notebook 96. EXP-071b at 4dc0473
 
 EXP-071c locked at 3dad03a and archived at 7fd321f passed on 20 of 22 selected sheets. Draws 3 and 18 exceeded the tolerance. The [review](../../../reports/negative_results/adversarial_review_exp071c.md) limits this to mean prediction. No stage credit.
 
+## 1 January · Conditional spread
+
+EXP-071d at 1d44a3e and 9f678dc found T = .9818, p = .225. All 11,264 fresh starts reproduced. The [second figure in entry 102](../../../docs/notebook/102.html#spread-test) covers this follow-up. Entries 104 and 105 belong to the equilibrium and spectral studies. The [review](../../../reports/negative_results/adversarial_review_exp071d.md) rules out claims of uniformity. No credit.
+
 ## Next bounded cycle
 
-Challenge the variance implied by uniform shuffling within each color, with disjoint starts, explicit rival and prospective power. See [next session](../../../NEXT_SESSION.md).
+Challenge the spatial arrangement using co-occupied ports at the same vertex, with fresh starts and power computed before locking the test. See [next session](../../../NEXT_SESSION.md).
 
 A cheaper reversal on side eight needs at least two inserted core links. Avoid a blind expansion to two insertions until a more selective bound or construction is available. EXP-074, EXP-075 and the acceleration work belong to the separate cooling track.
 
