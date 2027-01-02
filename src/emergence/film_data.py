@@ -331,6 +331,26 @@ def record(stem):
             frames.append(dict(l=links, g=[int(v > 0) for v in run["signs"]], s=words))
         return dict(panels=[dict(title="100 dots, 200 links", n=run["n"], f=frames, kind="sign")],
                     labels=[f"{f['step']/1e6:g} million steps" for f in run["frames"]], source=source)
+    if stem == "exp066c-closure-wall":
+        source = "results/EXP-066c/final_graphs.npz"
+        with np.load(ROOT / source) as z:
+            A1 = z["A1_af_plaq_N64_s0"]
+            S1 = z["S1_af_plaq_N64_s0"][0]
+            Ac = z["A_af_plaq_cool_N64_s0"]
+            Sc = z["S_af_plaq_cool_N64_s0"][0]
+            Ah = z["A_af_plaq_heal_N64_s0"]
+            Sh = z["S_af_plaq_heal_N64_s0"][0]
+        panels = []
+        specs = [
+            ("Stage one (64 dots)", A1, S1, "all-to-all links collapsed to 129 binary links"),
+            ("Cool polish (48.8% kept)", Ac, Sc, "48.8% of stage-one links kept · distance match +0.505 · flaws remain"),
+            ("Closed flat sheet (13.3% kept)", Ah, Sh, "perfect 8x8 Klein bottle · 13.3% kept · distance match -0.004"),
+        ]
+        for title, A, S, note_s in specs:
+            edges = np.argwhere(np.triu(A) > 0).tolist()
+            item = dict(s=note_s)
+            panels.append(still_panel(title, np.eye(64, 3), edges, [item, dict(item)], [int(v > 0) for v in S]))
+        return dict(panels=panels, labels=["One 64-dot start, two local paths"] * 2, source=source)
     if stem == "exp077-shapes":
         runs = json.loads((ROOT/"results/EXP-077/summary.json").read_text(encoding="utf-8"))["runs"]["100"]
         panels = []

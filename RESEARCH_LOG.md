@@ -421,3 +421,7 @@ Four Lean modules are [reviewed](reports/negative_results/adversarial_review_lea
 ## Follow-up to session 102 — 2027-01-01
 
 [EXP-071d](reports/daily/2027-01-01_exp071d_technical.md) tested conditional spread on 22 sheets. The protocol is at 1d44a3e and the verified archive at 9f678dc. The [review](reports/negative_results/adversarial_review_exp071d.md) records non-rejection at p = .225. [Figure](docs/notebook/102.html#spread-test) · TIME 3/4 · 18/28.
+
+## Session 104 — 2027-01-02
+
+[EXP-066c](reports/daily/2027-01-02_exp066c_technical.md) tested continuous all-to-all $P_3$ self-wiring at 48, 64, and 80 dots (`H100d` PASS `8/8`: `50.1%` retention at 80 dots = `5.0x` chance, `rho_S = +0.436`, `24/24` within-bipartition `W0` memory `max p = 1.07e-5`) and steady-temperature strictly local closure at 48 and 64 dots (`H100e` PASS `4/4`: `4/8` and `5/8` exact `rms_kappa = 0` flat 2D manifolds, `0` thin, zero global moves/Wolff/Tarjan/target-4), while establishing the Defect-Healing Memory-Erasure Wall (`H100f` PASS `4/4`: `16/16` paired drops `p = 1.53e-5`, closed-sheet `rho_S = +0.015/+0.027`). Added 7 Lean 4.37.1 arithmetic/list-quantization bounds in `FlatSheetLocalBarrier.lean` (`109` statements in `20` modules). [Review](reports/negative_results/adversarial_review_exp066c.md): LOCALITY stays at 3/4, credited theorems stay at 28, total 18/28. [Figure](docs/notebook/104.html).

@@ -63,7 +63,7 @@ Each study starts with a prediction and a way to disprove it. The public record 
 
 ### Stage 3 · LOCALITY (`3/4`) — *If everyone talks to everyone, do neighborhoods form?*
 - **What worked:** Starting from noisy all-to-all links (`EXP-008v`), a network stays connected and keeps its links in `22/22` runs.
-- [Later runs](reports/negative_results/adversarial_review_exp066b.md) retained early links while growing sheets from dense weights. Reliable defect-free surfaces with that memory remain an open problem.
+- [Later runs](reports/negative_results/adversarial_review_exp066b.md) retained early links while growing sheets from dense weights, and [80-dot follow-up runs](reports/negative_results/adversarial_review_exp066c.md) kept 50.1% of stage-one links (`+0.436` distance match) and closed 9/16 perfect flat sheets locally at 48 and 64 dots—yet closing the flaws erased the early links and distances on all 16 paired runs, leaving simultaneous closure and memory open.
 - **Flat on average is not flat.** An earlier rule favored shortcuts. At half strength the average curvature was near zero, yet only 15% of the links were flat ([link counts](reports/verification/link_shares.json)).
 
 <p align="center">

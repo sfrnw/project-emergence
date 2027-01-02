@@ -113,3 +113,10 @@ import EmergenceProofs
 #print axioms Emergence.ShapeCounting.stationary_is_weight
 #print axioms Emergence.ShapeCounting.equilibrium_shape_weight
 #print axioms Emergence.ShapeCounting.tied_graphs_conditional_probability
+#print axioms Emergence.FlatSheetLocalBarrier.l2_add_barrier_lower_bound
+#print axioms Emergence.FlatSheetLocalBarrier.l3_add_barrier_lower_bound
+#print axioms Emergence.FlatSheetLocalBarrier.l3_del_barrier_lower_bound
+#print axioms Emergence.FlatSheetLocalBarrier.single_edge_stability_gap_unique_max_at_r7
+#print axioms Emergence.FlatSheetLocalBarrier.l3_del_flat_surface_exact_curv_jump
+#print axioms Emergence.FlatSheetLocalBarrier.ls_flat_sheet_twist_eight_edges_exact
+#print axioms Emergence.FlatSheetLocalBarrier.ls_flat_4reg_curvature_quantization_lower_bound

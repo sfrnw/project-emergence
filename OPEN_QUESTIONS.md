@@ -1,6 +1,6 @@
 # Open research questions
 
-Through [Notebook 101](docs/notebook/101.html) · 1 January 2027 · [18/28 evidence checks](assets/progress.json)
+Through [Notebook 104](docs/notebook/104.html) · 2 January 2027 · [18/28 evidence checks](assets/progress.json)
 
 Can a single rule produce a space and moving objects that change each other's paths? **[UNKNOWN]**. In [EXP-078](reports/negative_results/adversarial_review_exp078.md), a walker wrote a trail of links that turned a later walker. We removed the first walker before launching the second. Keeping both present is the next test.
 
@@ -21,7 +21,7 @@ The IDs follow the [original fifteen questions](https://github.com/sfrnw/project
 | ID | Question | Reviewed evidence | What remains to test |
 | --- | --- | --- | --- |
 | RQ02 | Can dimension emerge without coordinates? | [OBSERVED] [EXP-075](reports/negative_results/adversarial_review_exp075.md) closed 23/36 networks of 100 dots and 1/24 of 144. The rule favors degree four. | Does distance scale like a sheet across all starts, including those that fail to close? |
-| RQ03 | Can interactions create lasting neighborhoods? | [OBSERVED] [EXP-066b](reports/negative_results/adversarial_review_exp066b.md) retained over half the final links from the early stage on average at both sizes. All 16 networks had defects. | Can local changes retain the early links and close a perfect sheet in the same run above 64 dots? |
+| RQ03 | Can interactions create lasting neighborhoods? | [OBSERVED] [EXP-066c](reports/negative_results/adversarial_review_exp066c.md) scaled cool retention cleanly to 80 dots (`50.1%` early links, `+0.436` distance correlation, `24/24` within-color `W0` memory) and closed `9/16` exact flat sheets (`48, 64` dots) locally, while showing memoryless local healing erases early links and distances on `16/16` paired runs. | Can a defect-free continuous first stage or a coordinate-free local inertia coupling close a perfect sheet above 64 dots without erasing early neighborhoods? |
 | RQ08 | Does curvature track information flow? | [OBSERVED] The [transport score in EXP-005](reports/negative_results/adversarial_review_session2.md) still correlated with shared information after controlling for neighbor counts. Rewired graphs could do so too. | Can curvature predict changes beyond the effects of short loops, averaging and link counts? [Equal-weight comparison](reports/negative_results/adversarial_review_exp062e.md) |
 | RQ09 | Do different microscopic rules yield the same large-scale laws? | [OBSERVED] [Three grid rules](reports/negative_results/adversarial_review_session20.md) gave similar growth exponents. [Grown networks](reports/negative_results/adversarial_review_exp073.md) gave short paths despite similar growth through 144 dots. | Compare order and path lengths together with rival structures and matched shortcuts. |
 | RQ10 | Which results survive a change of representation? | [FORMALLY VERIFIED] [Counting tied shapes](mathematics/proofs/tied_shapes_weigh_inverse_symmetry.md) requires all labelings. [OBSERVED] The [surface reading](reports/negative_results/adversarial_review_session99.md) can assign a different handle count when the face rule changes. | Which measured features survive both relabeling and alternative choices of faces? |

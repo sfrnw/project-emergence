@@ -2,7 +2,7 @@
 
 Can the same rule grow a space, move an object through it and let each change the other? **That joint test remains open.** We can grow small sheets and, under a different rule, send a walker across them. A second walker can read its trail after we remove the first.
 
-1 January 2027 · Through [Notebook 101](docs/notebook/101.html) · [18 of 28 evidence checks](assets/progress.json) across seven stages. The score counts checks met under stated conditions. It gives no probability that a physical theory is true.
+2 January 2027 · Through [Notebook 104](docs/notebook/104.html) · [18 of 28 evidence checks](assets/progress.json) across seven stages. The score counts checks met under stated conditions. It gives no probability that a physical theory is true.
 
 ## What has held up
 
@@ -10,7 +10,7 @@ Can the same rule grow a space, move an object through it and let each change th
 | --- | --- | --- | --- |
 | Metric | 3/4 | A [distance for fair bits](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md) obeys the triangle inequality. A [longer memory correction](reports/negative_results/adversarial_review_session19.md) cut false alarms from 30/30 to 0/30 on one noise test. | Distinct bits can have zero distance. Slower signals still fool the estimator. |
 | Space | 3/4 | [Holding one temperature](reports/negative_results/adversarial_review_exp075.md) closed 23 of 36 networks of 100 dots and 1 of 24 at 144. | The rule favors four links per dot and preserves connectivity. The frequency of larger sheets is uncertain. |
-| Locality | 3/4 | [Early wiring persisted](reports/negative_results/adversarial_review_exp066b.md). Of the final links, 56.8% at 48 dots and 52.8% at 64 were present after stage one. | All 16 networks retained flaws. Perfect closure and retention together remain open. |
+| Locality | 3/4 | [Self-wiring scaled to 80 dots](reports/negative_results/adversarial_review_exp066c.md) (`50.1%` early links kept, `+0.436` distance match), and strictly local steady-temperature moves closed `4/8` (`48` dots) and `5/8` (`64` dots) exact flat sheets. | Closing a flat sheet under memoryless local healing erased both early links (`13.1%` at `64` dots) and original distances (`+0.015/+0.027`) on `16/16` runs. Simultaneous closure and retention remains open. |
 | Time | 3/4 | [Exact reversal](reports/negative_results/adversarial_review_exp071.md) worked on 40 eligible graphs. The [paired error test](reports/negative_results/adversarial_review_exp071b.md) held on 39 of 40 selected draws. | The [mean](reports/daily/2027-01-01_exp071c_technical.md) and [spread](reports/daily/2027-01-01_exp071d_technical.md) tests leave the arrangement within each color unresolved. The graph stayed fixed. |
 | Objects | 3/4 | A [pair of live dots](reports/negative_results/adversarial_review_exp076.md) moved straight for 200 ticks on all 39 closed sheets tested. | We chose the rule on a grid. Bent links often sent the pair back. Flatness is sufficient in these examples, with other routes possible. |
 | Scale | 2/4 | [Order grew as on a sheet](reports/negative_results/adversarial_review_exp073.md) up to 144 dots. | Paths were too short. A few shortcuts on a supplied grid can mimic the signal. |
