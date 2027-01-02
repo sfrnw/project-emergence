@@ -361,7 +361,7 @@ def handles(gh):
 
 
 def sheet_limit(gh):
-    """A sheet that dissolves, the fate of two sizes at one temperature and the switch temperature of five sizes."""
+    """A sheet that dissolves, the fate of two sizes at one temperature and the switch temperature of four sizes."""
     import numpy as np
     base = "research/astra/valence/limit/"
     movie = figure("A perfect sheet falls apart", '<div class="film" data-film="sheet-dissolves" data-src="data/sheet-dissolves.js" data-speed="1.6"></div>',
@@ -384,10 +384,10 @@ def sheet_limit(gh):
                   "Share of bent links in four runs at temperature 0.50, averaged over short stretches. All sixteen small networks were perfect sheets for most of the second half. "
                   "All twelve large sheets dissolved and none came back within 400 million steps.", gh+base+"fates.json", "All forty runs")
     kept = json.loads((ROOT/base/"judged.json").read_text(encoding="utf-8"))
-    rows = [(f"{n} dots", t) for n, (t, _) in kept["switch"].items()]+[("400 dots", kept["forecast"]["switch"])]
-    return movie+fate+figure("How cold must it be?", "".join(bar(.55, name, f"{t:.3f}") for name, t in rows),
+    rows = [(f"{n} dots", t) for n, (t, _) in kept["switch"].items()]
+    return movie+fate+figure("How cold must it be?", "".join(bar(.55, name, f"{t:.2f}") for name, t in rows),
                              "Below this temperature a perfect sheet is the more likely state, above it a network with flaws. We grew our sheets at 0.43. "
-                             "The value for 400 dots is less certain than the others.", gh+base+"judged.json", "All runs")
+                             "This compares states in balance and does not say how long a sheet lasts.", gh+base+"judged.json", "All runs")
 
 
 def waiting(gh):

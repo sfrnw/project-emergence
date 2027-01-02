@@ -46,7 +46,7 @@ if __name__ == "__main__":
     out["same_at_144"] = float(gap)
     out["steps"] = steps
     far = size(400, "histograms")
-    out["forecast"] = dict(size=400, runs=far["runs"], switch=far["switch"], error=float(np.std(far["runs"], ddof=1)/3**.5), passed=bool(.344 <= far["switch"] <= .354))
+    out["forecast"] = dict(size=400, runs=far["runs"], switch=far["switch"], error=float(np.std(far["runs"], ddof=1)/3**.5), inside_band=bool(.344 <= far["switch"] <= .354), equilibrated=False)
     out["coefficient"] = {n: 1/t/np.log(n) for n, t in [*((n, q["switch"]) for n, q in used.items()), (400, far["switch"])]}
     out["L1"] = bool(abs(cold[0]-hot[0]) <= .02 and abs((cold[0]+hot[0])/2-used[64]["switch"]) <= .015)
     out["L2"] = bool(min(steps) > 3)
