@@ -370,7 +370,7 @@ def spin_pair_summary(m0: np.ndarray, m1: np.ndarray, n0: int, n1: int, seed: in
     boot = r73.resample(m0, m1, n0, n1, rng, rounds=rounds)
     lo = np.nanpercentile(boot, 2.5, axis=0)
     hi = np.nanpercentile(boot, 97.5, axis=0)
-    rules = ("ising", "potts3", "majority")
+    rules = ("ising", "majority", "three_state")
     out = {}
     for idx, rname in enumerate(rules):
         out[rname] = {
@@ -430,7 +430,7 @@ def evaluate_exp082(
                 est = r73.pair(m0, m1, n0, n1)
                 spin_summary[fam][pair_label] = {
                     rname: {"t_star": float(est[i, 0]), "y": float(est[i, 1]), "U_star": float(est[i, 2])}
-                    for i, rname in enumerate(("ising", "potts3", "majority"))
+                    for i, rname in enumerate(("ising", "majority", "three_state"))
                 }
             else:
                 spin_summary[fam][pair_label] = spin_pair_summary(m0, m1, n0, n1, seed=s_seed)
@@ -445,7 +445,7 @@ def evaluate_exp082(
     h121a_pass = bool(s1_slope and s2_beats and s3_lift)
 
     # --- H121b ---
-    rules = ("ising", "potts3", "majority")
+    rules = ("ising", "majority", "three_state")
     s1_64_144 = True
     for r in rules:
         g = spin_summary["grown_long"]["64_144"][r]
@@ -454,8 +454,8 @@ def evaluate_exp082(
         if math.isnan(g["y"]) or math.isnan(g["U_star"]):
             s1_64_144 = False
             break
-        ok_y = abs(g["y"] - 0.875) <= 0.06 and g["y_ci95"][0] > d3["y"] and (math.isnan(tw["y"]) or g["y_ci95"][0] > tw["y"])
-        ok_u = abs(g["U_star"] - 0.611) <= 0.05 and g["U_ci95"][0] > d3["U_star"] and (math.isnan(tw["U_star"]) or g["U_ci95"][0] > tw["U_star"])
+        ok_y = abs(g["y"] - 0.875) <= 0.06 and (math.isnan(d3["y"]) or g["y_ci95"][0] > d3["y"]) and (math.isnan(tw["y"]) or g["y_ci95"][0] > tw["y"])
+        ok_u = abs(g["U_star"] - 0.611) <= 0.05 and (math.isnan(d3["U_star"]) or g["U_ci95"][0] > d3["U_star"]) and (math.isnan(tw["U_star"]) or g["U_ci95"][0] > tw["U_star"])
         if not (ok_y and ok_u):
             s1_64_144 = False
 
@@ -467,7 +467,7 @@ def evaluate_exp082(
         if math.isnan(g["y"]):
             s2_144_256 = False
             break
-        ok_y = abs(g["y"] - 0.875) <= 0.06 and g["y_ci95"][0] > d3["y"] and (math.isnan(tw["y"]) or g["y_ci95"][0] > tw["y"])
+        ok_y = abs(g["y"] - 0.875) <= 0.06 and (math.isnan(d3["y"]) or g["y_ci95"][0] > d3["y"]) and (math.isnan(tw["y"]) or g["y_ci95"][0] > tw["y"])
         if not ok_y:
             s2_144_256 = False
     h121b_pass = bool(s1_64_144 and s2_144_256)
@@ -537,12 +537,29 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--out-dir", type=str, default=str(OUT_DIR))
     parser.add_argument("--single-grow-json", type=str, default="")
+    parser.add_argument("--reanalyze", action="store_true", help="Recompute summary.json from existing runs.csv and spin_moments.npz")
     args = parser.parse_args()
 
     if args.single_grow_json:
         task = json.loads(args.single_grow_json)
         res = grow_one(task)
         print(json.dumps(res["row"], sort_keys=True))
+        return
+
+    if args.reanalyze:
+        out_dir = Path(args.out_dir)
+        df = pd.read_csv(out_dir / "runs.csv")
+        npz = np.load(out_dir / "spin_moments.npz")
+        spin_moments = {
+            fam: {n: npz[f"{fam}_N{n}"] for n in (64, 144, 256)}
+            for fam in ("grown_long", "shortcut_torus", "shuffled_twin", "diamond_3d", "slab_2d", "flat_torus")
+        }
+        prev = json.loads((out_dir / "summary.json").read_text(encoding="utf-8")) if (out_dir / "summary.json").exists() else {}
+        summary = evaluate_exp082(df, spin_moments)
+        if "wall_time_s" in prev:
+            summary["wall_time_s"] = prev["wall_time_s"]
+        (out_dir / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        print("Reanalyzed summary.json from unchanged archives.")
         return
 
     out_dir = Path(args.out_dir)

@@ -114,7 +114,7 @@ def build_figure(results_dir: Path = RESULTS_DIR, out_png: Path = OUT_PNG) -> Pa
     ax2.set_ylim(0.50, 1.13)
     ax2.set_xlabel("Network size  N", fontsize=9.5)
     ax2.set_ylabel("Share of flat (zero-curvature) links", fontsize=9.5)
-    ax2.set_title("B. Flatness drift & closures (closed/N)", fontsize=10.5, fontweight="bold", loc="left", pad=8)
+    ax2.set_title("B. Flatness drift & closures (closed/runs)", fontsize=10.5, fontweight="bold", loc="left", pad=8)
     ax2.legend(frameon=True, facecolor=PAPER, edgecolor=RULE, fontsize=7.5, loc="lower left")
     ax2.grid(axis="y", color=RULE, lw=0.5, alpha=0.5)
 
@@ -124,8 +124,8 @@ def build_figure(results_dir: Path = RESULTS_DIR, out_png: Path = OUT_PNG) -> Pa
     ax3.axhline(0.875, color=BLUE, ls=":", lw=1.0)
     ax3.axhline(0.655, color=SOFT, ls="--", lw=1.0, label="3D Ising (0.655)")
 
-    rules = ("ising", "potts3", "majority")
-    r_labels = ("Ising", "3-Potts", "Majority")
+    rules = ("ising", "majority", "three_state")
+    r_labels = ("Ising", "Majority", "3-State")
     xr = np.arange(len(rules))
     for offset, fam, pair_lbl, col, mk, lbl in [
         (-0.22, "grown_long",     "64_144",  BLUE,  "D", "Grown 64→144"),

@@ -1,7 +1,7 @@
 # Universal Mean-Distance Lower Bound for Flat Two-Dimensional Square Surfaces
 
 **Author:** Aleksandr Safronov, in collaboration with AI  
-**Status:** Machine-verified in pure Lean 4.37.1 (`mathematics/lean/EmergenceProofs/FlatSurfaceDistanceBound.lean`, 8 kernel-audited statements, zero `sorry`, zero `native_decide`, standard axioms only).
+**Status:** `[FORMALLY VERIFIED]` discrete packing/rearrangement core in pure Lean 4.37.1 (`mathematics/lean/EmergenceProofs/FlatSurfaceDistanceBound.lean`, 8 kernel-audited statements, zero `sorry`, zero `native_decide`, standard axioms only); `[DERIVED]` graph-covering bridge (1-Lipschitz $\mathbb{Z}^2$ quotient projection and vertex averaging for flat tori and Klein bottles). Recorded in the Lean inventory as an elementary discrete packing/rearrangement corollary without adding a new credited theorem.
 
 ---
 
@@ -64,14 +64,14 @@ Every remainder term on the right-hand side is manifestly nonnegative in $\mathb
 ### Corollary 3 (Exact Sharp Concrete Thresholds)
 Evaluating Lemma 1 at the optimal shell radius $R(N)$ gives sharp exact integer lower bounds on the per-vertex distance sum $S(u)$ — and hence on the global mean shortest-path distance $\langle \ell \rangle_G$ — for every flat 2D square surface at standard multi-size benchmarks:
 
-| Size $N$ | Shell radius $R$ | $B(R)$ | $S_{\mathrm{ball}}(R)$ | Sharp floor $S(u) \ge$ | Sharp mean-distance floor $\langle \ell \rangle_G \ge$ | Square torus $\langle \ell \rangle$ |
-|---:|---:|---:|---:|---:|---:|---:|
-| $64$ | $5$ | $61$ | $220$ | **$238$** | $238 / 63 \approx \mathbf{3.7778}$ | $4.0635$ |
-| $100$ | $6$ | $85$ | $364$ | **$469$** | $469 / 99 \approx \mathbf{4.7374}$ | $5.0505$ |
-| $144$ | $7$ | $113$ | $560$ | **$808$** | $808 / 143 \approx \mathbf{5.6503}$ | $6.0420$ |
-| $256$ | $10$ | $221$ | $1540$ | **$1925$** | $1925 / 255 \approx \mathbf{7.5490}$ | $8.0314$ |
+| Size $N$ | Shell radius $R$ | $B(R)$ | $S_{\mathrm{ball}}(R)$ | Sharp floor $S(u) \ge$ | Sharp mean-distance floor $\langle \ell \rangle_G \ge$ | Attaining Ricci-flat torus (HNF) | Square torus $\langle \ell \rangle$ |
+|---:|---:|---:|---:|---:|---:|---|---:|
+| $64$ | $5$ | $61$ | $220$ | **$238$** | $238 / 63 \approx \mathbf{3.7778}$ | `(64, 14, 1)` | $4.0635$ |
+| $100$ | $6$ | $85$ | $364$ | **$469$** | $469 / 99 \approx \mathbf{4.7374}$ | `(100, 18, 1)` | $5.0505$ |
+| $144$ | $7$ | $113$ | $560$ | **$808$** | $808 / 143 \approx \mathbf{5.6503}$ | `(18, 9, 8)` | $6.0420$ |
+| $256$ | $10$ | $221$ | $1540$ | **$1925$** | $1925 / 255 \approx \mathbf{7.5490}$ | `(256, 92, 1)` | $8.0314$ |
 
-*(Formalized in Lean 4 as `flat_2d_concrete_size_bounds`.)*
+All four concrete floors are literally attained (not merely lower bounds) by exact 4-regular Ricci-flat twisted tori, confirmed by exhaustive enumeration over all flat-torus Hermite normal forms (`HNF (a, b, d)`). *(Formalized in Lean 4 as `flat_2d_concrete_size_bounds`.)*
 
 ---
 
