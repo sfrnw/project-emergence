@@ -58,8 +58,8 @@ def build_figure(results_dir: Path = RESULTS_DIR, out_png: Path = OUT_PNG) -> Pa
     fl2 = fs["grown_L2"]["256"]["flat_frac"]
     fig.text(
         0.04, 0.855,
-        f"L1 Ricci flatness lifts 256-dot flatness from {100*fl2:.1f}% to {100*fl1:.1f}% and distance slope from {s2:.2f} to {s1:.2f}",
-        fontsize=14.0, fontweight="bold", color=INK,
+        f"L1 Ricci flatness lifts 256-dot flatness to {100*fl1:.1f}% (slope {s1:.2f} vs {s2:.2f}), but weak necks delay spin crossing",
+        fontsize=13.2, fontweight="bold", color=INK,
     )
 
     # ---- Panel A: Log-log mean shortest-path distance vs N ----
@@ -100,55 +100,62 @@ def build_figure(results_dir: Path = RESULTS_DIR, out_png: Path = OUT_PNG) -> Pa
     w = 0.34
     fl_l2 = [fs["grown_L2"][str(n)]["flat_frac"] for n in sz4]
     fl_l1 = [fs["grown_L1"][str(n)]["flat_frac"] for n in sz4]
-    ax2.bar(x - w / 2, fl_l2, width=w, color=RED, alpha=0.80, label="Grown L2 (quadratic)")
-    ax2.bar(x + w / 2, fl_l1, width=w, color=BLUE, alpha=0.92, label="Grown L1 (V-funnel)")
-    ax2.axhline(0.92, color=TEAL, ls="--", lw=1.2, label="H122a N=256 gate (0.92)")
+    ax2.bar(x - w / 2, fl_l2, width=w, color=RED, alpha=0.84, label="Grown L2 (quadratic)")
+    ax2.bar(x + w / 2, fl_l1, width=w, color=BLUE, alpha=0.92, label="Grown L1 (V-funnel, 0 hubs)")
+    ax2.axhline(0.92, color=TEAL, ls="--", lw=1.25, label="H122a N=256 gate (0.92)", zorder=4)
     for i in range(len(sz4)):
-        ax2.text(i - w / 2, fl_l2[i] + 0.012, f"{fl_l2[i]:.2f}", ha="center", fontsize=7.6, color=SOFT, family="monospace")
-        ax2.text(i + w / 2, fl_l1[i] + 0.012, f"{fl_l1[i]:.2f}", ha="center", fontsize=7.6, color=INK, family="monospace")
+        ax2.text(i - w / 2, fl_l2[i] - 0.007, f"{fl_l2[i]:.2f}", ha="center", va="top", fontsize=7.5, fontweight="bold", color=PAPER, family="monospace")
+        ax2.text(i + w / 2, fl_l1[i] - 0.007, f"{fl_l1[i]:.2f}", ha="center", va="top", fontsize=7.5, fontweight="bold", color=PAPER, family="monospace")
     ax2.set_xticks(x)
     ax2.set_xticklabels([str(n) for n in sz4], fontsize=9.0)
-    ax2.set_ylim(0.65, 1.07)
+    ax2.set_ylim(0.65, 1.05)
     ax2.set_xlabel("Network size N", fontsize=9.2)
     ax2.set_ylabel("Share of flat (zero-curvature) links", fontsize=9.2)
     ax2.set_title("B. Flatness cure across 64..256", fontsize=10.3, fontweight="bold", loc="left", pad=8)
-    ax2.legend(frameon=True, facecolor=PAPER, edgecolor=RULE, fontsize=7.2, loc="lower left")
+    ax2.legend(frameon=True, facecolor=PAPER, edgecolor=RULE, fontsize=7.1, loc="lower left")
     ax2.grid(axis="y", color=RULE, lw=0.5, alpha=0.5)
 
-    # ---- Panel C: Three-rule spin universality on 144 -> 256 ----
+    # ---- Panel C: Ising Binder cumulant U(t) on N=144 vs N=256 (two-sided failure) ----
     ax3 = fig.add_subplot(gs[0, 2], facecolor=PAPER)
-    rules = [("ising", "Ising"), ("majority", "Noisy\nMajority"), ("three_state", "Three-\nState")]
-    xr = np.arange(len(rules))
-    ax3.axhspan(0.875 - 0.06, 0.875 + 0.06, color="#E4EEF7", alpha=0.65, zorder=0, label="2D Ising band (0.875 ± 0.06)")
-    ax3.axhline(0.875, color=BLUE, ls="--", lw=1.0, alpha=0.8)
+    sm = np.load(results_dir / "spin_moments.npz", allow_pickle=True)
+    t_grid = np.array([0.70, 0.76, 0.82, 0.88, 0.94, 1.00, 1.06], dtype=float)
 
-    def _y_ci(fam, rkey):
-        d = sp[fam]["144_256"][rkey]
-        y = d["y"]
-        ci = d.get("y_ci95", [y, y])
-        return y, max(0.0, y - ci[0]), max(0.0, ci[1] - y)
+    def _u_curve(fam: str, n: int) -> np.ndarray:
+        a = sm[f"{fam}_N{n}"][:, 0, :, :, :]  # Ising rule index 0
+        m2 = a[..., 1].mean(axis=(0, 2))
+        m4 = a[..., 2].mean(axis=(0, 2))
+        return 1.0 - m4 / (3.0 * m2 * m2)
 
-    for off, fam, lbl, col, mk in [
-        (-0.22, "grown_L1", "Grown L1", BLUE, "D"),
-        (0.00, "grown_L2", "Grown L2", RED, "^"),
-        (0.22, "diamond_3d", "3D diamond", OCHRE, "s"),
-    ]:
-        ys, loe, hie = [], [], []
-        for rk, _ in rules:
-            yv, lo, hi = _y_ci(fam, rk)
-            ys.append(yv); loe.append(lo); hie.append(hi)
-        if fam == "diamond_3d":
-            ax3.plot(xr + off, ys, mk, color=col, ms=6.2, label=lbl, zorder=4)
-        else:
-            ax3.errorbar(xr + off, ys, yerr=[loe, hie], fmt=mk, color=col, ms=6.2, capsize=3.0, lw=1.3, label=lbl, zorder=5)
+    ax3.axvline(1.00, color=RULE, ls=":", lw=1.1, zorder=1)
+    ax3.plot(t_grid, _u_curve("flat_torus", 144), "--", color=INK, lw=1.2, alpha=0.65, label="Flat torus N=144")
+    ax3.plot(t_grid, _u_curve("flat_torus", 256), "-o", color=INK, lw=1.7, ms=3.8, label="Flat torus N=256 (t*=0.99)")
+    ax3.plot(t_grid, _u_curve("grown_L2", 144), "--", color=RED, lw=1.3, alpha=0.65, label="Grown L2 N=144")
+    ax3.plot(t_grid, _u_curve("grown_L2", 256), "-^", color=RED, lw=1.9, ms=4.5, label="Grown L2 N=256 (early t*=0.90)")
+    ax3.plot(t_grid, _u_curve("grown_L1", 144), "--", color=BLUE, lw=1.4, alpha=0.70, label="Grown L1 N=144")
+    ax3.plot(t_grid, _u_curve("grown_L1", 256), "-D", color=BLUE, lw=2.2, ms=4.8, label="Grown L1 N=256 (no cross <=1.06)")
 
-    ax3.set_xticks(xr)
-    ax3.set_xticklabels([rl for _, rl in rules], fontsize=8.5)
-    ax3.set_ylim(0.55, 1.02)
-    ax3.set_ylabel("Susceptibility exponent y (144 → 256)", fontsize=9.0)
-    ax3.set_title("C. Three-rule 2D spin universality", fontsize=10.3, fontweight="bold", loc="left", pad=8)
-    ax3.legend(frameon=True, facecolor=PAPER, edgecolor=RULE, fontsize=7.0, loc="lower left")
-    ax3.grid(axis="y", color=RULE, lw=0.5, alpha=0.5)
+    # Highlight the L2 early crossing vs L1 delayed gap at t=1.06
+    t_l2 = sp["grown_L2"]["144_256"]["ising"]["t_star"]
+    u_l2 = sp["grown_L2"]["144_256"]["ising"]["U_star"]
+    ax3.scatter([t_l2], [u_l2], color=RED, edgecolor=PAPER, s=46, zorder=6)
+    ax3.annotate(
+        "L1 weak necks\n(cut 2..14)\ndelay ordering",
+        xy=(1.06, float(_u_curve("grown_L1", 256)[-1])),
+        xytext=(0.945, 0.24),
+        fontsize=7.3, color=BLUE, fontweight="bold",
+        arrowprops=dict(arrowstyle="->", color=BLUE, lw=1.0, connectionstyle="arc3,rad=0.18"),
+        bbox=dict(boxstyle="round,pad=0.25", fc=PAPER, ec=BLUE, lw=0.7, alpha=0.92),
+    )
+
+    ax3.set_xlim(0.69, 1.075)
+    ax3.set_ylim(0.0, 0.69)
+    ax3.set_xticks(t_grid)
+    ax3.set_xticklabels([f"{t:.2f}" for t in t_grid], fontsize=7.8)
+    ax3.set_xlabel(r"Coupling ratio $t = K / K_c^{\mathrm{2D}}$", fontsize=9.2)
+    ax3.set_ylabel("Ising Binder cumulant U(t)", fontsize=9.2)
+    ax3.set_title("C. Opposite spin failures (144 vs 256)", fontsize=10.3, fontweight="bold", loc="left", pad=8)
+    ax3.legend(frameon=True, facecolor=PAPER, edgecolor=RULE, fontsize=6.4, loc="upper left")
+    ax3.grid(color=RULE, lw=0.5, alpha=0.5)
 
     fig.text(
         0.04, 0.03,
