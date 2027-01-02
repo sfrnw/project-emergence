@@ -24,11 +24,11 @@ where $K = \sum_e \kappa(e)^2$, $P = \sum_e \max(0, \kappa(e))$, $X = \sum_v \ph
 
 **Proposition 1 (Exact Primal-Dual Curvature Profile of $C_{\mathrm{conn}}(N)$).** For each $N \in \{36, 48, 64\}$ (and every admissible flat torus $T_{N-16}$ as above), $C_{\mathrm{conn}}(N)$ is **connected**, **bipartite**, **4-regular**, and **zero-congestion** ($c_4(u,v) \le 2$ for every non-edge). Its exact $\alpha = 1/2$ Ollivier–Ricci edge-curvature multiset consists of:
 - $2$ bridge edges with $\kappa = -1/2$ ($0$ squares),
-- $6$ edges with $\kappa = -1/4$ ($1$ square: the $6$ edges in $Q_4$ and $T_{N-16}$ that lost a single 4-cycle at the bridge),
+- $6$ edges with $\kappa = -1/4$ ($1$ square: the $6$ edges solely in $T_{N-16}$ that lost a single 4-cycle at the bridge; the $9$ affected edges in $Q_4$ drop from $3$ to $2$ squares, giving $\kappa = 0$),
 - $2(N-16) + 2$ edges with $\kappa = 0$ ($2$ squares),
 - $22$ edges inside $Q_4$ with $\kappa = +1/4$ ($3$ squares).
 
-Because the entire 2-ball of the antipodal edge $(u^*, v^*)$ lies inside the undisturbed $+1/4$ core of $Q_4$, the exact rational invariants of $C_{\mathrm{conn}}(N)$ are independent of $N$:
+Because all $22$ edges incident to the 1-ball of the antipodal edge $(u^*, v^*)$ lie inside the undisturbed $+1/4$ core of $Q_4$, the exact rational invariants of $C_{\mathrm{conn}}(N)$ are independent of $N$:
 $$
 (K, P, X, Y, d_{12})\big(C_{\mathrm{conn}}(N)\big) = \left(\frac{9}{4},\; \frac{11}{2},\; 2,\; 2,\; 1\right).
 $$

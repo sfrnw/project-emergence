@@ -62,10 +62,10 @@ def build_figure(results_dir: Path = RESULTS_DIR, out_png: Path = OUT_PNG) -> Pa
         ("cell_a3_t23",     "α+=3, t=2/3", BLUE,  "D"),
         ("interior_a3_t12", "α+=3, t=1/2", TEAL,  "P"),
     ]
-    # Shaded target zone: d12 <= 1.80 and sum_kappa_pos <= 3.50 (in axes y-fraction of ylim=(0.85, 4.2))
-    ax1.axvspan(0.0, 3.5, ymin=0.0, ymax=(1.8 - 0.85) / (4.2 - 0.85), color="#E9EFF6", alpha=0.85, zorder=0)
+    # Shaded target zone: d12 <= 1.80 and sum_kappa_pos <= 3.50 (in axes y-fraction of ylim=(0.85, 5.75))
+    ax1.axvspan(-0.3, 3.5, ymin=0.0, ymax=(1.8 - 0.85) / (5.75 - 0.85), color="#E9EFF6", alpha=0.85, zorder=0)
     ax1.axvline(5.5, color=RED, ls="--", lw=1.1, alpha=0.75)
-    ax1.text(5.42, 3.92, "C_conn\nP = 5.5", fontsize=7.8, color=RED, ha="right", va="top", family="monospace")
+    ax1.text(5.40, 5.45, "C_conn\nP = 5.5", fontsize=7.8, color=RED, ha="right", va="top", family="monospace")
     ax1.axvline(3.5, color=BLUE, ls=":", lw=1.0, alpha=0.7)
     ax1.axhline(1.8, color=BLUE, ls=":", lw=1.0, alpha=0.7)
 
@@ -73,11 +73,11 @@ def build_figure(results_dir: Path = RESULTS_DIR, out_png: Path = OUT_PNG) -> Pa
         sub = df[df["arm"] == arm]
         x = sub["sum_kappa_pos"].values
         y = sub["mean_d12"].values
-        ax1.scatter(x, y, s=22, color=col, alpha=0.35, edgecolors="none", zorder=2)
+        ax1.scatter(x, y, s=22, color=col, alpha=0.38, edgecolors="none", zorder=2)
         ax1.scatter([np.mean(x)], [np.mean(y)], s=78, color=col, marker=mk, edgecolors=INK, linewidths=0.8, label=lbl, zorder=4)
 
-    ax1.set_xlim(0.4, 6.4)
-    ax1.set_ylim(0.85, 4.2)
+    ax1.set_xlim(-0.3, 6.8)
+    ax1.set_ylim(0.85, 5.75)
     ax1.set_xlabel(r"Positive-curvature total  $\sum_e \max(0, \kappa_e)$", fontsize=9.5)
     ax1.set_ylabel(r"Mean pair distance  $\langle d_{12} \rangle$", fontsize=9.5)
     ax1.set_title("A. 2×2 separation (18 paired seeds)", fontsize=10.5, fontweight="bold", loc="left", pad=8)
@@ -142,7 +142,7 @@ def build_figure(results_dir: Path = RESULTS_DIR, out_png: Path = OUT_PNG) -> Pa
     # Bottom honest caveat footer
     fig.text(
         0.04, 0.035,
-        "Honest scope: finite-model equilibrium comparison at N = 36, 48; non-bipartite graphs and kinetic barriers are tracked explicitly; no unified space-time-matter rule is claimed.",
+        "Honest scope: finite-time H-REMD comparison at N = 36, 48 (0/90 points clipped); non-bipartite graphs and kinetic barriers are tracked explicitly; no unified space-time-matter rule is claimed.",
         fontsize=8.5, style="italic", color=SOFT,
     )
 
