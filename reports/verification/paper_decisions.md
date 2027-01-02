@@ -1,12 +1,14 @@
 # Proof decisions and daily paper digest
 
+[Match a result to its paper and Lean statements](../../mathematics/README.md)
+
 This is a live index of [proof notes](../../mathematics/proofs/). A row records an editorial route. Related papers may cover only part of a note. The [paper catalog](../../mathematics/papers/README.md) defines the published scope. The [Lean inventory](../../mathematics/lean/README.md) includes additional material.
 
 ## Daily digest, 2 January 2027
 
 The [moving-link review](../negative_results/adversarial_review_paper15.md) calls for revision before publication. [EXP-084](../daily/2027-01-02_exp084_technical.md) remains a numerical development study. Keep the elementary observation about lost square support with its data. Neither adds a paper or a certified theorem.
 
-The collection covers **108 statements in 15 published papers** following the addition of [Paper XV](../../mathematics/papers/paper_15_connected_q4_handle_and_crossed_stabilization.pdf) (`ConnectedQ4Handle.lean`, 10 statements certified after independent review [adversarial_review_exp062f.md](../negative_results/adversarial_review_exp062f.md) and required prose revisions). The Lean 4 library now covers **119 audited statements across 21 modules**, and the project advances to **29 credited theorems** (closing the connected-sector gap of Paper XIII). Earlier the same day `FlatSheetLocalBarrier.lean` (7 integer-arithmetic and list-quantization identities) entered the Lean inventory while remaining deferred as an elementary corollary of Theorems #19 and #20 ([`adversarial_review_exp066c.md`](../negative_results/adversarial_review_exp066c.md)). The 11 Lean statements outside the 15-paper collection are the 4 classical tied-shape statements in `ShapeCounting.lean` and the 7 arithmetic barrier identities in `FlatSheetLocalBarrier.lean`.
+The collection covers **108 statements in 15 published papers** after [Paper XV](../../mathematics/papers/paper_15_connected_q4_handle_and_crossed_stabilization.pdf) added ten statements on connected handles. The [review](../negative_results/adversarial_review_exp062f.md) brought the project to **29 credited theorems**. The library reached **127 audited statements across 22 modules** after [EXP-085](../negative_results/adversarial_review_exp085.md). The 19 outside the collection comprise four on [tied shapes](../../mathematics/lean/EmergenceProofs/ShapeCounting.lean), seven on [local barriers](../../mathematics/lean/EmergenceProofs/FlatSheetLocalBarrier.lean) and eight on [distance bounds](../../mathematics/lean/EmergenceProofs/FlatSurfaceDistanceBound.lean). These three remain proof notes.
 
 ### Previous digest (1 January 2027)
 

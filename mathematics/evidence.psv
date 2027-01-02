@@ -1,0 +1,57 @@
+source|topic|title|paper|modules|entries|scope
+symmetric_binary_correlation_metric_theorem|Metric|When bit disagreement measures distance|I|SymmetricBinaryMetric|1 2 3|Lean checks the triangle bound and a biased counterexample. Fair bits share a sample space.
+tree|Metric|Distance along an Ising tree|||1|The tree identity is a baseline. Cycles can change the answer.
+pure_edge_confluent_nogo_theorem|Space|What replacing each edge can build|II|PureEdgeNoGo|4 8|Lean checks recurrences and bounds under the substitution assumptions.
+bits_count_squares|Space|Why bits favor squares|III|LocalityAndSquareBounds:square|36|Lean checks three counting bounds. The weak coupling argument is in prose.
+bits_make_closed_surfaces|Space|When squares form a closed surface|III|ClosedSurfaceGaussBonnet|40 41|Lean checks energy and Euler identities. The surface interpretation requires local conditions.
+margolus_gas_line_invariants|Time|What a block gas keeps unchanged|IV|MargolusLineInvariants|42|Lean checks the block update and line invariants. Echo measurements are separate.
+dimension_free_wedge_ricci_quantization_theorem|Space|Which degrees can meet on a flat link|V|WedgeRicciQuantization|61|The arithmetic uses the stated curvature formula.
+strictly_local_topological_conservation_theorem|Locality|Can local moves join two islands?|VI|StrictlyLocalConservation|59 60 62 71|Lean checks reachability for three specified moves.
+coordinate_free_emergent_surface_reversibility_theorem|Time|Reversible motion without coordinates|VII|CoordinateFreeReversibility|63|Lean checks update identities and a periodic example on valid inputs.
+all_to_all_emergent_locality_theorem|Locality|Separating sheets from well connected graphs|VIII|LocalityAndSquareBounds:other|64|Lean checks ball, diameter, cut and energy bounds. Formation is measured separately.
+continuous_plaquette_locality_theorem|Locality|Can square loops preserve links?|IX|ContinuousPlaquetteLocality|69 70|Lean checks bounds under the stated energy rule. Link retention is measured.
+discrete_einstein_hilbert_backreaction_theorem|Reality|How particles change the cost of a link|X|DiscreteEinsteinHilbert GHremdCancellation|65 67 72 73 74|Lean checks energy identities and exchange cancellations. Particle binding is a separate test.
+universal_magnetization_gap_pt_theorem|Reality|Why unequal colors can cost energy|XI|MagnetizationEnergyGap|68|Lean checks bounds and exchange algebra. Paper XI also uses the two degree bounds listed separately.
+lambda_scale_hremd_pumping_theorem|Reality|What exchanging two copies can change|XII|LambdaScaleHremdPumping|71 75 76 77 78 79 80 81 82 86|Lean checks the swap formula and bounds. It cannot certify mixing in a run.
+q4_pinchoff_nogo_and_positive_curvature_stabilization|Reality|Can curvature prevent a sheet from breaking?|XIII|Q4PinchOffNoGo|74|Only three specified energy rows. Graph reconstruction is checked separately.
+no_travelers_under_neighbor_counts|Objects|Why counting neighbors can stop motion|XIV|SecondOrderTravelers|95|Lean covers the obstruction and the example on a line. The running pair uses a different rule.
+domino_runs_on_square_surfaces|Objects|Why a pair runs on a perfect sheet|XIV|DominoRuns|95|The result needs a two-colorable square surface. It does not cover damaged networks.
+head_on_lines_rewind|Objects|Which collisions reverse both lines?|XIV||103|Section 6 uses a finite check on line ends. There is no Lean proof of this collision result.
+when_history_runs_backward|Time|When a history runs in reverse|XIV|HistoryReversal|95 103|Section 5 checks classical reversal identities. These alone cannot establish a collision rule.
+tied_shapes_weigh_inverse_symmetry|Space|How symmetry changes equilibrium counts||ShapeCounting|97 101|The count concerns equilibrium. It does not predict the first shape to close.
+barrier_free_wedge_local_dynamics_theorem|Reality|How color imbalance forces degree defects|XI|BipartiteMagnetizationBound|66|Only the two bipartite bounds appear in XI. The rest of the local dynamics note is deferred.
+ccm_hastings_and_flat_ricci|Space|When a graph move needs a correction|||46 47|The balance calculation depends on how moves are proposed.
+cn2_hypercube_fragmentation|Space|When counting common neighbors makes islands|||45|The obstruction assumes a specific rule for common neighbors.
+cn2_ricci_flat_surface_theorem|Space|Which zero energy graphs are surfaces|||49 50|The local hypotheses matter for the surface interpretation.
+coevolving_spin_graph_fragmentation|Space|When spin choices split a network|||44|This argument concerns the specified spin and graph rule.
+cubic_curvature_ground_states|Space|The lowest cost with three neighbors|||34|The graph has degree three and restrictions on short cycles.
+flat_sheets_need_growing_beta|Space|Why larger sheets need more cooling|||56 105|The counting bound gives a necessary condition at equilibrium.
+flat_torus_shape_law|Space|How wide is a typical flat torus?|||39|The shape argument is restricted to tori.
+ricci_flat_quantization_and_k23_nonmanifolds|Space|Flat links without a surface|||48 49 50 51|Some flat neighborhoods fail to make a surface.
+saturation_capacity_and_dimension_obstruction|Locality|How many strong links fit?|||33|A bound on link weights leaves dimension open.
+unconstrained_flat_surface_fission_theorem|Space|Why a surface can split|||60|The argument allows disconnected competitors.
+zero_action_sheets_or_chains|Space|Sheets and chains with the same score|||38 40|A zero score can leave more than one type of geometry.
+flat_sheet_local_barrier_theorem|Locality|How much a local change costs||FlatSheetLocalBarrier|104|Lean checks arithmetic and lists. The graph incidence argument and torus checks are separate.
+connected_q4_handle_obstruction_theorem|Reality|What changes when the handle stays connected|XV|ConnectedQ4Handle|74|In the EXP-062f follow-up, Lean compares specified energy rows. The graph and transport certificates are separate.
+links_or_cells|Reality|Can fixed cells copy moving links?|draft||100 107|Revision requested. Local rings, short periods and the simulation assumptions need care.
+flat_surface_universal_distance_bound|Scale|How short can trips on a flat sheet be?||FlatSurfaceDistanceBound|85 106 108 109|Lean checks eight packing and distance bounds. The covering map is proved in prose. Growth results are measurements.
+v/limit|Space|No perfect sheet at fixed temperature|||105|The equilibrium proof adapts an earlier argument. The finite size estimates are separate.
+v/handles|Space|How a flaw changes the Euler number|||99|The separate Lean file checks face arithmetic under assumptions. Choosing the faces needs a graph argument.
+v/curvature|Space|A correction to the reversal bound|||87 88 90|The separate Lean file checks arithmetic after the geometric correction.
+v/shell|Space|What the outer neighbors cost|||88|The outside contribution needs a separate transport argument.
+v/squares|Space|How square counts raise the cost|||90|Lean covers arithmetic consequences of the supplied case analysis.
+v/lift|Space|Repeating a route on larger grids|||92|Lean covers the coordinate calculation for even periodic grids.
+v/forced|Space|One specified extra link|||92|The optimality argument fixes the inserted link.
+v/anycut|Space|Where a missing edge can lie|||94|Lean checks counting arithmetic. The transport tables are separate.
+v/balance|Space|Deleting more links at reversal|||94 96|The deletion bound does not settle arbitrary insertions.
+v/flip|Space|The cost at the moment of reversal|||87|The residual inequality uses graph counts supplied in prose.
+v/path|Space|A route reaching the endpoint cost|||91|The formal trace only tracks magnetization and excess.
+v/star|Space|Reversal on a punctured torus||||The count depends on the specified neighborhood.
+v/torus|Space|A threshold on a torus||||A separate Lean file checks a threshold certificate.
+v/valence|Space|Why mean degree alone does not give a sheet||||This argument constrains the average degree.
+v/defects|Space|Equilibrium as cooling grows with size||||The comparison fixes the multiplier of log size.
+v/giant|Space|The largest exact sheet||||The calculation concerns exact sheets.
+v/grids|Space|A cold reversal on an even grid||||The calculation follows one site on a periodic grid.
+v/pair|Space|Splitting mass between two pieces||||This calculation compares two components.
+v/penalty|Space|What a connectivity penalty changes||||The result assumes an imposed penalty.
+v/sectors|Space|Why energy alone cannot give a probability||||The number of configurations matters too.

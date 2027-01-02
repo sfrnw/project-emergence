@@ -1,5 +1,7 @@
 # Start Here — Project Emergence in 3 Minutes (Plain-English Tour)
 
+**Looking for a proof?** [Find a result](https://sfrnw.github.io/project-emergence/proofs/) by notebook number or experiment code. The [GitHub index](mathematics/README.md) links each written argument to its paper and the exact statements checked by Lean where available.
+
 **Aleksandr Safronov** · *in collaboration with AI* · [Read the notebook in order](https://sfrnw.github.io/project-emergence/notebook/)
 
 > **Who is this page for?** Anyone curious about how space, time, and particles might work—whether you are a bright 16-year-old, a programmer, or a physicist visiting for the first time. Zero jargon is used without an immediate concrete explanation.

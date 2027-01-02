@@ -1,5 +1,7 @@
 # Foundational theorems and their limits
 
+[Find the paper and Lean source for a result](README.md) · [Search by entry or statement](https://sfrnw.github.io/project-emergence/proofs/)
+
 **A theorem about long-run counting survived a failed prediction about growth.** At equilibrium, equally weighted labeled graphs give more weight to shapes with fewer symmetries. [Notebook 101](../docs/notebook/101.html) asked a different question. Which shape appears first after a hot start? The [forecast](../reports/negative_results/adversarial_review_exp079.md) expected 24.50 twisted squares in 100 closures at 64 dots and observed 49.
 
 2 January 2027 · [Stage ledger](../assets/progress.json) · [Roadmap](../ROADMAP.md) · [Open questions](../OPEN_QUESTIONS.md)

@@ -2,6 +2,8 @@
 
 **Aleksandr Safronov** · *in collaboration with AI* · [Read the notebook in order](https://sfrnw.github.io/project-emergence/notebook/)
 
+[**Proofs and papers by result**](mathematics/README.md) · [Search by notebook number, experiment, paper or Lean statement](https://sfrnw.github.io/project-emergence/proofs/)
+
 ## Latest five notebook entries
 
 <!-- recent:start -->

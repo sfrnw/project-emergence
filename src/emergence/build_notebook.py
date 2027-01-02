@@ -266,7 +266,7 @@ def page(title, description, body, *, nav="", folio=""):
 <header class="mast-wrap"><div class="mast">
 <a class="brand" href="../index.html">emergence</a>{folio}
 <nav class="nav-links" aria-label="Primary">
-<a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
+<a href="index.html">Notebook</a><a href="../proofs/index.html">Proofs &amp; papers</a><a href="../index.html#scoreboard">Scoreboard</a>
 <a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
 </div></header>
 <main class="page">{body}
@@ -277,6 +277,7 @@ def page(title, description, body, *, nav="", folio=""):
 
 
 def article(note, notes):
+    from emergence.proof_index import sidebar
     n, title, lead = note["n"], note["title"], note["lead"]
     prev = f'<a rel="prev" href="{link(n-1)}">← № {n-1} <span>{h(notes[n-2]["title"])}</span></a>' if n > 1 else "<span></span>"
     nxt = f'<a rel="next" href="{link(n+1)}">№ {n+1} → <span>{h(notes[n]["title"])}</span></a>' if n < len(notes) else "<span></span>"
@@ -297,6 +298,7 @@ def article(note, notes):
 </article>
 <aside>
 <div class="rubric">Field notes &nbsp; / &nbsp; {n:03}</div>
+{sidebar(n)}
 <h3>{h(note["ref"])}</h3>
 <ul>{evidence}</ul>
 <p>Retrospective account based on the original records. The date belongs to the research session.</p>
