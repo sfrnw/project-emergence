@@ -62,8 +62,8 @@ def build_figure(results_dir: Path = RESULTS_DIR, out_png: Path = OUT_PNG) -> Pa
         ("cell_a3_t23",     "α+=3, t=2/3", BLUE,  "D"),
         ("interior_a3_t12", "α+=3, t=1/2", TEAL,  "P"),
     ]
-    # Shaded target zone: d12 <= 1.80 and sum_kappa_pos <= 3.50
-    ax1.axvspan(0.0, 3.5, ymin=0.0, ymax=1.8 / 4.2, color="#E9EFF6", alpha=0.85, zorder=0)
+    # Shaded target zone: d12 <= 1.80 and sum_kappa_pos <= 3.50 (in axes y-fraction of ylim=(0.85, 4.2))
+    ax1.axvspan(0.0, 3.5, ymin=0.0, ymax=(1.8 - 0.85) / (4.2 - 0.85), color="#E9EFF6", alpha=0.85, zorder=0)
     ax1.axvline(5.5, color=RED, ls="--", lw=1.1, alpha=0.75)
     ax1.text(5.42, 3.92, "C_conn\nP = 5.5", fontsize=7.8, color=RED, ha="right", va="top", family="monospace")
     ax1.axvline(3.5, color=BLUE, ls=":", lw=1.0, alpha=0.7)
@@ -125,11 +125,11 @@ def build_figure(results_dir: Path = RESULTS_DIR, out_png: Path = OUT_PNG) -> Pa
     ax3.plot(bt, gap_Cc, color=RED, lw=2.0, label="E(C_conn) − E(D)")
     ax3.plot(bt, gap_Cd, color=SOFT, lw=1.5, ls="--", label="E(C_disconn) − E(D)")
     ax3.scatter([8.0], [0.75], color=TEAL, s=55, zorder=5)
-    ax3.annotate("t=1/2\n(Bt=8)", xy=(8.0, 0.75), xytext=(5.6, 5.2), fontsize=7.5, color=TEAL,
-                 arrowprops=dict(arrowstyle="->", color=TEAL, lw=0.9), family="monospace")
+    ax3.annotate("t=1/2 (Bt=8)", xy=(8.0, 0.75), xytext=(2.6, 3.4), fontsize=7.8, color=TEAL,
+                 arrowprops=dict(arrowstyle="->", color=TEAL, lw=1.0), family="monospace")
     ax3.scatter([32.0 / 3.0], [-2.0], color=RED, s=55, zorder=5)
-    ax3.annotate("t=2/3\n(Bt=32/3)", xy=(32.0 / 3.0, -2.0), xytext=(11.3, -6.2), fontsize=7.5, color=RED,
-                 arrowprops=dict(arrowstyle="->", color=RED, lw=0.9), family="monospace")
+    ax3.annotate("t=2/3 (Bt=32/3)", xy=(32.0 / 3.0, -2.0), xytext=(5.5, -5.8), fontsize=7.8, color=RED,
+                 arrowprops=dict(arrowstyle="->", color=RED, lw=1.0), family="monospace")
 
     ax3.set_xlim(2.0, 14.8)
     ax3.set_ylim(-8.0, 12.0)
