@@ -41,7 +41,7 @@ SECTIONS = {
     "Objects and collisions": "11 17 18 21 22 23 exp076 exp078 exp080 exp081",
     "Locality and persistent links": "10 12 24 26 27 28 29 30 31 32 33 exp022b exp060 exp066 exp066b",
     "Curvature and competing surfaces": "15 16 34 35 36 37 38 39 40 41 exp019 87 88 90 91 92 94 96 99 104",
-    "Crystallization and scaling": "20 exp024 exp026 exp028 exp030 exp032 exp034 exp036 exp038 exp040 exp042 exp044 exp046 exp048 exp050 exp052 exp054 exp056 exp064 exp072 exp073 exp074 exp075 exp077 exp079",
+    "Crystallization and scaling": "20 exp024 exp026 exp028 exp030 exp032 exp034 exp036 exp038 exp040 exp042 exp044 exp046 exp048 exp050 exp052 exp054 exp056 exp064 exp072 exp073 exp074 exp075 exp077 exp079 exp083 exp084",
     "Exchange between copies": "exp068 exp070 exp070b exp070c exp070d exp070e exp070f exp070g exp070h exp070i exp070j",
     "Matter and curvature": "exp062 exp062b exp062c exp062d exp062e",
     "Combined tests": "exp058",
@@ -67,6 +67,8 @@ def index(files):
              "See the [current ledger](../README.md) and [independent reviews](negative_results/).", "",
              "[Numbered notebook](../docs/notebook/index.html) | [Order and sources](notebook/README.md)"]
     extra = {
+        "Objects and collisions": "[Moving Links and Fixed Cells, draft review](negative_results/adversarial_review_paper15.md) | "
+            "[Simulator](verification/paper15_check.py)",
         "Curvature and competing surfaces": "[Flat surface census](../research/astra/A01/REPORT.md) | "
             "[Counts and reversal heights](../research/geometry/)",
         "Locality and persistent links": "[One flipped bit](../research/astra/A02/REPORT.md) | "

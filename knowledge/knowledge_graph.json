@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2027-01-02T05:39:37.327747+00:00",
-  "node_count": 538,
+  "generated_utc": "2027-01-02T06:44:32.179636+00:00",
+  "node_count": 539,
   "edge_count": 348,
   "nodes": [
     {
@@ -3387,6 +3387,12 @@
       "type": "Experiment",
       "label": "Head-on collisions of lines are rewinds",
       "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "exp:EXP-084",
+      "type": "Experiment",
+      "label": "Development comparison of matched sheets missed the travel power target at 100 dots",
+      "epistemic_status": "OBSERVED"
     },
     {
       "id": "exp:EXP-083",

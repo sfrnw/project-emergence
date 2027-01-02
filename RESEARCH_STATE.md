@@ -1,6 +1,8 @@
 # Project Emergence after weighing sheets against flaws
 
-2 January 2027 · 130 suites · 29 certified theorems · 119 Lean statements · 119 reviews · [Latest figure](docs/notebook/107.html)
+2 January 2027 · 131 suites · 29 certified theorems · 119 Lean statements · 121 reviews · [Latest figure](docs/notebook/108.html)
+
+[EXP-084](reports/daily/2027-01-02_exp084_summary.md) stopped at development. After one distant exchange the nearest flat sheet recovered the original in 39 of 600 trials at 100 dots. Estimated power for the planned travel comparison there was 78.53% at 24 pairs. SCALE stays at 2/4. The [moving links draft](reports/negative_results/adversarial_review_paper15.md) needs a correction to its slip count.
 
 [EXP-080](reports/daily/2027-01-02_exp080_summary.md) let two walkers rewrite links on closed grown sheets. In 18.9% of random pairs both change course without coming close. The [review](reports/negative_results/adversarial_review_exp080.md) built a rival on a fixed sheet with one bit per link that reaches 26.4% and keeps the sheet perfect. REALITY stays at 1/4.
 

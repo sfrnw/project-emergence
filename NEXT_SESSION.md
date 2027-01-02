@@ -4,7 +4,7 @@
 
 ## Publication handoff
 
-The [EXP-084 comparison](reports/daily/2027-01-02_exp084_technical.md) follows [notebook 106](docs/notebook/106.html). Stop before registration. First compare nearby and distant exchanges on the same grown network with matched loss of square support. Estimate joint power anew. No separate notebook number has been assigned.
+The [EXP-084 comparison](reports/daily/2027-01-02_exp084_technical.md) follows [notebook 106](docs/notebook/106.html). Stop before registration. First compare nearby and distant exchanges on the same grown network with matched loss of square support. Estimate joint power anew. See [notebook 108](docs/notebook/108.html) for the recovery rates.
 
 Revise [Moving Links and Fixed Cells](reports/negative_results/adversarial_review_paper15.md) before publication. The simulator includes a three-column counterexample to the revised slip count.
 

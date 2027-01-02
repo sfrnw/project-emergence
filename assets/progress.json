@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 107,
-    "experiments": 130,
-    "tests_passed": 630,
+    "sessions": 108,
+    "experiments": 131,
+    "tests_passed": 638,
     "verified_papers": 46,
     "refuted_hypotheses": 113,
     "proved_theorems": 29,
-    "role6_audits": 119,
-    "kg_nodes": 538
+    "role6_audits": 121,
+    "kg_nodes": 539
   },
   "checks": [
     {
@@ -395,6 +395,10 @@
         {
           "label": "A sheet with shortcuts",
           "path": "reports/daily/2026-12-30_exp073_summary.md"
+        },
+        {
+          "label": "One swap can hide the shape",
+          "path": "reports/daily/2027-01-02_exp084_summary.md"
         },
         {
           "label": "Review of the larger networks",

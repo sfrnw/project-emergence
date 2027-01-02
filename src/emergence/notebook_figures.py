@@ -914,6 +914,20 @@ def illustration(note, gh, charts, movies):
         return film_plate + bars_plate
     if n == 106:
         return spectral_shape(gh)
+    if n == 108:
+        rel = "research/geometry/matched/data/recovery.csv"
+        rows = [r for r in csv_rows(rel) if r["kind"] == "parity" and r["k"] == "1"]
+        if [int(r["n"]) for r in rows] != [64, 100, 144]:
+            raise ValueError("Missing or repeated recovery comparison")
+        bars = []
+        for r in rows:
+            for field, label in (("chosen", "chosen"), ("included", "among nearest")):
+                bars.append(bar(1, f'{r["n"]} dots, {label}', f'{r[field]}/{r["count"]}'))
+        return figure("How often did we find the original sheet?", "".join(bars),
+                      "Each pair of bars covers one size after a single distant swap. The first accepts "
+                      "one answer in a fixed order. The second accepts every tied answer. Full width means "
+                      "all trials. We used 24 swaps on separate copies of each starting shape.",
+                      gh + rel, "Recovery counts")
     if n == 107:
         return slip(gh)
     if n == 103:

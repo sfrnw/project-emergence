@@ -1,6 +1,10 @@
 # Valence and reversal studies · handoff
 
-Updated 1 January 2027. **18/28 is the reviewed count** after EXP-076. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
+Updated 2 January 2027. **18/28 is the reviewed count** after EXP-076. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
+
+## 2 January · Collection and publication
+
+Collected EXP-084 from relay/astra-doors into [notebook 108](../../../docs/notebook/108.html). Independent reconstruction confirmed 39/600 and estimated power 0.785252 for the 100-dot travel comparison. Stop before registration. A new comparison would need matched local and distant damage on the same network and a new joint power estimate. The [moving links draft review](../../../reports/negative_results/adversarial_review_paper15.md) found an endpoint counterexample. Do not treat this as a change to the curvature paper. Prior thread handoffs are covered. Resume the open co-occupied port question after EXP-071d.
 
 ## 31 December · Replica spacing completed
 

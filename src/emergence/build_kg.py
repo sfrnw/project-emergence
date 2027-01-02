@@ -1666,6 +1666,11 @@ if __name__ == "__main__":
         "label": "Head-on collisions of lines are rewinds", "epistemic_status": "DERIVED",
     })
     s1_nodes.append({
+        "id": "exp:EXP-084", "type": "Experiment",
+        "label": "Development comparison of matched sheets missed the travel power target at 100 dots",
+        "epistemic_status": "OBSERVED",
+    })
+    s1_nodes.append({
         "id": "exp:EXP-083", "type": "Experiment",
         "label": "Sheet shape and shortcuts both move the spectral slope", "epistemic_status": "OBSERVED",
     })

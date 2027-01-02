@@ -2,7 +2,9 @@
 
 2 January 2027 · SCALE 2/4 · [Summary](2027-01-02_exp084_summary.md) · [Independent review](../negative_results/adversarial_review_exp084.md)
 
-**Decision. Stop at development.** A travel measure separates all 10,272 distant-switch controls from clean sheets and from the particular parallel damage paired with them. It misses the planned comparison with 100-dot grown networks. The spectral candidate fails by much more. No registration, fresh growth, proof credit or change to the stage. Follow-up to [EXP-083](2027-01-01_exp083_technical.md), awaiting any separate notebook assignment.
+**Decision. Stop at development.** A travel measure separates all 10,272 distant-switch controls from clean sheets and from the particular parallel damage paired with them. It misses the planned comparison with 100-dot grown networks. The spectral candidate fails by much more. No registration, fresh growth, proof credit or change to the stage. Follow-up to [EXP-083](2027-01-01_exp083_technical.md). [Recovery figure](../../docs/notebook/108.html).
+
+The review's connectivity statement refers to the 108 starts used for the growth comparison. In the separate unsigned EXP-074 control arm the cut disconnected 17 of 24 starts.
 
 ## What was compared
 

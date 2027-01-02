@@ -1,0 +1,13 @@
+[
+  {
+    "n": 108,
+    "title": "One swap can hide the shape",
+    "lead": "We changed two links on a sheet of 100 dots. A search by travel distance picked the original shape in only 39 of 600 trials.",
+    "body": [
+      "A narrow sheet can vibrate like a wider one with shortcuts. So before looking for shortcuts in a network, we wanted to find a flat sheet of the right shape to compare it with. We tried matching the distances between all pairs of dots.",
+      "We could check this idea on sheets whose shapes we knew. We exchanged the ends of two links to make two long connections, keeping neighboring dots on opposite colors. Then we asked which flat sheet had the closest distribution of distances. Even allowing every shape tied for first place, the original was among the winners only 40 times in 600 at this size.",
+      "We also measured how much longer trips became after cutting every link outside a four-sided loop. The cut kept all 108 networks in our main comparison connected. But even nearby damage could lengthen trips, and in a separate control group the cut broke 17 of 24 networks into pieces. A longer trip alone cannot tell us where a shortcut came from."
+    ],
+    "limit": "We stopped before growing new networks. At 100 dots we estimated a 78.5 percent chance of detecting the planned travel difference in 24 independent pairs. Our target was 80 percent. The estimate uses old data and depends on which sheets serve as comparisons."
+  }
+]
