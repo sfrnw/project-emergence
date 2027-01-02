@@ -44,19 +44,19 @@ def build_figure(results_dir: Path = RESULTS_DIR, out_png: Path = OUT_PNG) -> Pa
         "ytick.color": SOFT,
     })
 
-    fig = plt.figure(figsize=(13.8, 5.45), dpi=200, facecolor=PAPER)
-    gs = fig.add_gridspec(1, 3, left=0.055, right=0.975, top=0.77, bottom=0.16, wspace=0.29)
+    fig = plt.figure(figsize=(14.4, 5.5), dpi=200, facecolor=PAPER)
+    gs = fig.add_gridspec(1, 3, left=0.05, right=0.98, top=0.77, bottom=0.16, wspace=0.38)
 
     fig.lines.append(matplotlib.lines.Line2D([0.04, 0.96], [0.955, 0.955], transform=fig.transFigure, color=RED, lw=2.2))
     fig.text(0.04, 0.915, "PROJECT EMERGENCE  /  SELF-WIRING LOCALITY", fontsize=9.5, fontweight="bold", color=RED, family="sans-serif")
-    fig.text(0.96, 0.915, "N = 48, 64  ·  120 STRICTLY-LOCAL RUNS  ·  LEAN 4 CEILING mu* = 12.5", fontsize=8.6, color=SOFT, ha="right", family="monospace")
+    fig.text(0.96, 0.915, "N = 48, 64  ·  120 STRICTLY-LOCAL RUNS  ·  LEAN 4 CEILING μ* = 12.5", fontsize=8.6, color=SOFT, ha="right", family="monospace")
 
     c_int = summary["paired_tests"]["closures"]["mem_int_total"]
     c_over = summary["paired_tests"]["closures"]["mem_over_total"]
     fig.text(
         0.04, 0.855,
-        f"Initial-coupling inertia closes {c_int}/24 flat 2D sheets with memory intact, then collapses ({c_over}/24) above mu* = 12.5",
-        fontsize=14.0, fontweight="bold", color=INK,
+        f"Initial-coupling inertia closes {c_int}/24 flat 2D sheets with memory intact, then collapses ({c_over}/24) above μ* = 12.5",
+        fontsize=13.8, fontweight="bold", color=INK,
     )
 
     # ---- Panel A: Three-regime phase diagram vs Lean 4 ceiling mu* = 12.5 ----
@@ -71,30 +71,35 @@ def build_figure(results_dir: Path = RESULTS_DIR, out_png: Path = OUT_PNG) -> Pa
     ax1.plot(mus, cl48, "-o", color=BLUE, lw=2.2, ms=6.5, label="N = 48 closure (%)")
     ax1.plot(mus, cl64, "-s", color=TEAL, lw=2.2, ms=6.0, label="N = 64 closure (%)")
     for m, y48, y64 in zip(mus, cl48, cl64):
-        ax1.text(m, y48 + 4.0, f"{int(round(y48*12/100))}/12", ha="center", fontsize=7.6, color=BLUE, family="monospace")
-        off = -9.0 if abs(y64 - y48) < 12.0 else 4.0
-        ax1.text(m, max(4.0, y64 + off), f"{int(round(y64*12/100))}/12", ha="center", fontsize=7.6, color=TEAL, family="monospace")
+        c48_i = int(round(y48 * 12 / 100))
+        c64_i = int(round(y64 * 12 / 100))
+        if c48_i == 0 and c64_i == 0:
+            ax1.text(m, -8.5, "0/12 (both)", ha="center", fontsize=7.5, color=RED, family="monospace")
+        else:
+            ax1.text(m, y48 + 4.2, f"{c48_i}/12", ha="center", fontsize=7.6, color=BLUE, family="monospace")
+            ax1.text(m, y64 + 4.2, f"{c64_i}/12", ha="center", fontsize=7.6, color=TEAL, family="monospace")
 
     ax1_r = ax1.twinx()
     rk_mean = [0.5 * (aggs[f"{a}_N48"]["rms_kappa_mean"] + aggs[f"{a}_N64"]["rms_kappa_mean"]) for a in arm_keys]
-    ax1_r.plot(mus, rk_mean, ":^", color=OCHRE, lw=1.6, ms=5.5, label=r"Mean $\mathrm{RMS}(\kappa)$")
-    ax1_r.set_ylabel(r"Mean terminal $\mathrm{RMS}(\kappa)$", fontsize=8.8, color=OCHRE)
-    ax1_r.tick_params(axis="y", colors=OCHRE)
-    ax1_r.set_ylim(0.0, max(0.14, max(rk_mean) * 1.25))
+    ax1_r.plot(mus, rk_mean, ":^", color=OCHRE, lw=1.7, ms=5.8, label=r"Mean $\mathrm{RMS}(\kappa)$")
+    ax1_r.set_ylabel(r"Mean $\mathrm{RMS}(\kappa)$", fontsize=8.8, color=OCHRE, labelpad=4)
+    ax1_r.tick_params(axis="y", colors=OCHRE, labelsize=8.0)
+    ax1_r.set_ylim(-0.015, max(0.145, max(rk_mean) * 1.32))
     ax1_r.spines["top"].set_visible(False)
 
-    ax1.text(19.0, 91.0, "Over-pinned\n(LS downhill)", ha="center", fontsize=7.6, color=RED, style="italic")
-    ax1.set_xlim(-2.0, 25.5)
+    ax1.text(19.0, 118.0, "Over-pinned\n(LS downhill)", ha="center", fontsize=7.6, color=RED, style="italic")
+    ax1.set_xlim(-2.2, 25.8)
     ax1.set_xticks(mus)
     ax1.set_xticklabels(["0.0\n(mem0)", "6.5\n(mem_int)", "22.0\n(mem_over)"], fontsize=8.2)
-    ax1.set_ylim(-5, 112)
+    ax1.set_ylim(-14, 134)
+    ax1.set_yticks([0, 20, 40, 60, 80, 100])
     ax1.set_xlabel(r"Synaptic inertia strength $\mu$", fontsize=9.2)
     ax1.set_ylabel("Exact flat 2D closure rate (%)", fontsize=9.2)
     ax1.set_title("A. Sharp Lean 4 ceiling vs. closure", fontsize=10.3, fontweight="bold", loc="left", pad=8)
     ax1.grid(axis="y", color=RULE, lw=0.5, alpha=0.5)
     h1, l1 = ax1.get_legend_handles_labels()
     h2, l2 = ax1_r.get_legend_handles_labels()
-    ax1.legend(h1 + h2, l1 + l2, frameon=True, facecolor=PAPER, edgecolor=RULE, fontsize=7.0, loc="lower left")
+    ax1.legend(h1 + h2, l1 + l2, frameon=True, facecolor=PAPER, edgecolor=RULE, fontsize=6.6, loc="upper left", bbox_to_anchor=(0.01, 0.99))
 
     # ---- Panel B: Closed-sheet memory rescue (mem_int vs mem0) ----
     ax2 = fig.add_subplot(gs[0, 1], facecolor=PAPER)
