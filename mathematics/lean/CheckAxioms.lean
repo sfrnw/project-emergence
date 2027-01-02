@@ -135,3 +135,11 @@ import EmergenceProofs
 #print axioms Emergence.SynapticInertiaFlatBarrier.ls_twist_overpinning_instability_witness
 #print axioms Emergence.SynapticInertiaFlatBarrier.flat_orbit_degeneracy_breaking
 #print axioms Emergence.SynapticInertiaFlatBarrier.concrete_inertia_stability_window
+#print axioms Emergence.L1RicciFunnelGap.unit_curvature_matching
+#print axioms Emergence.L1RicciFunnelGap.strict_fractional_dominance
+#print axioms Emergence.L1RicciFunnelGap.exact_shallow_amplification_4x
+#print axioms Emergence.L1RicciFunnelGap.list_l1_dominates_l2_and_4x_defect_floor
+#print axioms Emergence.L1RicciFunnelGap.l1_l2_ground_state_invariance
+#print axioms Emergence.L1RicciFunnelGap.l1_flat_move_4x_gap_amplification
+#print axioms Emergence.L1RicciFunnelGap.simultaneous_fluidity_and_shallow_suppression
+#print axioms Emergence.L1RicciFunnelGap.concrete_exp086_operating_point

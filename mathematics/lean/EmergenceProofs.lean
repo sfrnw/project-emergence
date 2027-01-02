@@ -23,3 +23,4 @@ import EmergenceProofs.ShapeCounting
 import EmergenceProofs.FlatSheetLocalBarrier
 import EmergenceProofs.FlatSurfaceDistanceBound
 import EmergenceProofs.SynapticInertiaFlatBarrier
+import EmergenceProofs.L1RicciFunnelGap
