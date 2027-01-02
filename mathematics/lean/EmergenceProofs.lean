@@ -18,3 +18,4 @@ import EmergenceProofs.SecondOrderTravelers
 import EmergenceProofs.DominoRuns
 import EmergenceProofs.HistoryReversal
 import EmergenceProofs.ShapeCounting
+import EmergenceProofs.FlatSheetLocalBarrier
