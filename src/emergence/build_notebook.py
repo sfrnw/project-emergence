@@ -103,6 +103,10 @@ def sources(n):
         add("Every trajectory", "results/EXP-070j/summary.json")
         add("Independent comparator", "reports/verification/check_070j.py")
         add("Complete paired replay", "reports/verification/replay_070j.py")
+    if ids == ["exp062e"]:
+        add("Later crossed comparison", "reports/daily/2027-01-02_exp062f_summary.md")
+        add("Curvature and averaging apart", "reports/daily/2027-01-02_exp062f_technical.md")
+        add("Review of the crossed comparison", "reports/negative_results/adversarial_review_exp062f.md")
     if n == 85:
         add("Later comparison of network vibrations", "reports/daily/2027-01-01_exp083_summary.md")
         add("Spectra and shortcut controls", "reports/daily/2027-01-01_exp083_technical.md")
@@ -292,9 +296,12 @@ def anchor(day):
 
 def archive(notes):
     groups = defaultdict(list)
+    last = date.min
     for r in notes:
         n = r["n"]
-        groups[r["day"]].append(f"""<li id="n{n}" data-ref="{h(r['ref'])}">
+        # A study may be finished before one with a lower number. The archive keeps the numbers in order.
+        last = max(last, r["day"])
+        groups[last].append(f"""<li id="n{n}" data-ref="{h(r['ref'])}">
 <a class="entry" href="{link(n)}"><span class="folio">№ {n}</span>
 <span><strong>{h(r["title"])}</strong><span class="lead">{h(r["lead"])}</span></span>
 <span aria-hidden="true" class="arrow">→</span></a></li>""")
