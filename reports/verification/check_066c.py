@@ -101,16 +101,34 @@ def independent_spectral_dim_15(A: np.ndarray) -> float:
 
 
 def independent_reeb_1width(G: nx.Graph) -> int:
-    best = 0
+    dist = dict(nx.all_pairs_shortest_path_length(G))
+    best = 10**9
     for src in G.nodes():
-        dist = nx.single_source_shortest_path_length(G, src)
         layers: dict[int, list[int]] = {}
-        for v, d in dist.items():
+        for v, d in dist[src].items():
             layers.setdefault(d, []).append(v)
-        w = max(len(c) for vs in layers.values() for c in nx.connected_components(G.subgraph(vs)))
-        if w > best:
-            best = w
-    return best
+        w_s = 0
+        for vs in layers.values():
+            if len(vs) <= 1:
+                continue
+            H2 = nx.Graph()
+            H2.add_nodes_from(vs)
+            for i in range(len(vs)):
+                u = vs[i]
+                du = dist[u]
+                for j in range(i + 1, len(vs)):
+                    v = vs[j]
+                    if du[v] <= 2:
+                        H2.add_edge(u, v)
+            for comp in nx.connected_components(H2):
+                if len(comp) > 1:
+                    cl = list(comp)
+                    cd = max(dist[cl[a]][cl[b]] for a in range(len(cl)) for b in range(a + 1, len(cl)))
+                    if cd > w_s:
+                        w_s = cd
+        if w_s < best:
+            best = w_s
+    return int(best)
 
 
 def main() -> None:
