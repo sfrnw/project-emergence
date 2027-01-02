@@ -186,7 +186,7 @@ def bits(cells, side):
 
 def networks():
     return [*NETS, "closing-torus", "exp019-sphere-vs-sheet", "exp022-3d-causal-wave", "exp047-single-rule-causal-wave",
-            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "exp076-particles", "exp077-shapes", "exp079-first", "handles-run", "sheet-dissolves", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
+            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "exp076-particles", "exp077-shapes", "exp079-first", "exp066c-closure-wall", "handles-run", "sheet-dissolves", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
 
 
 def film(stem, raw=False):
