@@ -1,0 +1,13 @@
+[
+  {
+    "n": 107,
+    "title": "Two walkers on slipping ground",
+    "lead": "Two walkers on one sheet can push each other off their paths without ever coming near. But a simpler rule that never moves a link can do that too.",
+    "body": [
+      "In entry 100 one walker wrote links and another turned at them, but the first was already gone. This time both stay, and no dot ever gains or loses a link. A walker goes straight on, and at each step the two dots it has just joined swap their neighbors on one side. Look at the yellow links in the first picture. Behind the walker the squares close up again, only shifted by one dot. Once it has gone nearly all the way around, no fault is left and the sheet has a new shape. Crystals slip in the same way when a fault glides through them.",
+      "Now put two on one sheet. In the second picture the black walker alone runs straight along its row. With the yellow one around it ends up one row further down, because the other has shifted that ground before. A little later the yellow one leaves its old path as well. We drew 400 random pairs on each of 39 sheets. In 19 of 100 pairs both walkers left their paths although they had never been closer than three links.",
+      "Then our reviewer tried it on a sheet that stays fixed. A walker only marks the links it crosses, and the other steps aside at a mark. That worked in 26 of 100 pairs, and the sheet stayed perfect. So pushing each other around is no sign that space itself takes part."
+    ],
+    "limit": "Walkers whose paths cross wear the sheet out. After 10,000 ticks about 8 of 100 corners are still square. Every dot also has to remember which of its links lay opposite each other at the start, and this rule did not grow the sheets. We still lack a rule in which space and its travelers need each other."
+  }
+]

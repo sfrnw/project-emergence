@@ -86,3 +86,17 @@ Use the repository Python environment with src on the import path and one BLAS t
 1. [Measure](../../research/geometry/spectrum/measure.py) and [local controls](../../experiments/EXP-083/local.py) write features.csv and local.csv. [Analysis](../../experiments/EXP-083/analyze.py) reads both and writes means, AUC, slopes, power, trends and [environment](../../results/EXP-083/provenance.json). Seeds 790731 to 790733 cover the primary controls, power and local controls.
 2. [Short cooling](../../experiments/EXP-083/quarter.py) uses seed 790734. [Rounding](../../experiments/EXP-083/rounding.py) reads the archived features and uses seeds 790735 and 790736.
 3. The separately written [verifier](../verification/check_083.py) uses singular values of an incidence matrix, explicit cycle enumeration, path checks and analytic grids. All 72 primary grown graphs and nine regular fixtures agree, with maximum mode-mean error below 5.67 × 10⁻¹⁵. The [tests](../../tests/test_exp083.py) also check relabeling, placement, arithmetic and scope.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

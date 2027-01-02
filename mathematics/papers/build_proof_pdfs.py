@@ -153,11 +153,19 @@ PAPERS_SPEC: list[dict[str, str]] = [
         "lean": "SecondOrderTravelers.lean, DominoRuns.lean & HistoryReversal.lean",
         "lean_count": "18",
     },
+    {
+        "file": "paper_15_connected_q4_handle_and_crossed_stabilization.md",
+        "num": "XV",
+        "date": "January 2027",
+        "topic": "Connected Hypercube Handles",
+        "lean": "ConnectedQ4Handle.lean",
+        "lean_count": "10",
+    },
 ]
 
 LEAN_COUNT = sum(int(spec["lean_count"]) for spec in PAPERS_SPEC)
 # These modules belong to the proof notes in mathematics/proofs, outside the collected papers.
-PROOF_NOTE_MODULES = {"ShapeCounting"}
+PROOF_NOTE_MODULES = {"ShapeCounting", "FlatSheetLocalBarrier"}
 
 AMS_CSS = """
 @page {
@@ -734,7 +742,7 @@ def build_drafts() -> None:
     for src in sorted((PAPERS_DIR / "drafts").glob("*.md")):
         with tempfile.TemporaryDirectory(prefix="emergence_drafts_", ignore_cleanup_errors=True) as tmp:
             page = Path(tmp) / f"{src.stem}.html"
-            page.write_text(build_single_paper({"file": f"../drafts/{src.name}"})[1], encoding="utf-8")
+            page.write_text(build_single_paper({"file": f"../drafts/{src.name}", "date": "Draft, January 2027"})[1], encoding="utf-8")
             render_html_to_pdf(find_browser(), page, src.with_suffix(".pdf"), Path(tmp))
         print(f"Built draft {src.stem}.pdf")
 

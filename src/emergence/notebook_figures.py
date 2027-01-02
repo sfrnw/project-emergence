@@ -273,6 +273,24 @@ def walkers(gh):
                                  gh+"results/EXP-078/summary.json", "Every walker")
 
 
+def slip(gh):
+    """A lone walker that slips the sheet, a pair beside one of the two alone, and the same score on a fixed sheet with marks."""
+    report = json.loads((ROOT/"results/EXP-080/summary.json").read_text(encoding="utf-8"))
+    bits = json.loads((ROOT/"reports/verification/bits_080.json").read_text(encoding="utf-8"))
+    data = gh+"reports/verification/slip_080.json"
+    film = lambda stem: f'<div class="film" data-pitch="1.2" data-film="{stem}" data-src="data/{stem}.js"></div>'
+    first = figure("The ground slips behind it", film("exp080-slip"),
+                   "The black dot is the walker. Yellow links are new, and the old ones they replace have gone. At the end every square is closed again. "
+                   "The closed sheet is cut open here and laid flat. Links across the cut are not drawn.", data, "Recorded run")
+    second = figure("Alone and together", film("exp080-pair"),
+                    "Both pictures start from the same sheet and the same black walker. On the right a second walker, in yellow, shifts the ground first.", data, "Recorded runs")
+    rows = [("Walkers move links", f"{100*report['apart']:.0f}%", "accent"), ("Walkers only leave marks", f"{100*bits['bits_apart']:.0f}%"),
+            ("Shuffled links", f"{100*report['twin_change']:.0f}%")]
+    return first + second + figure("How often do both lose their way?", "".join(bar(100, *q) for q in rows),
+                                   "Random pairs that changed each other's path and never came closer than three links, averaged over 39 sheets. "
+                                   "In the second row the sheet stays fixed. That test was added by the reviewer.", gh+"results/EXP-080/summary.json", "Every pair")
+
+
 def crash(gh):
     """Two recorded crashes, the table of ends that fit, and the counts on the plane and on the sheets."""
     report = json.loads((ROOT/"results/EXP-081/summary.json").read_text(encoding="utf-8"))
@@ -358,6 +376,36 @@ def handles(gh):
     return movie+figure("The same count, a different kind of damage", "".join(rows),
                         f"Averages over {pair['pairs']} pairs of networks with 100 dots. Each grown network is compared with a perfect sheet in which we swapped nearby links at random until it had the same number of extra handles. "
                         "The comparison was made after the review.", gh+base+"swapped.json", "All pairs")
+
+
+def sheet_limit(gh):
+    """A sheet that dissolves, the fate of two sizes at one temperature and the switch temperature of four sizes."""
+    import numpy as np
+    base = "research/astra/valence/limit/"
+    movie = figure("A perfect sheet falls apart", '<div class="film" data-film="sheet-dissolves" data-src="data/sheet-dissolves.js" data-speed="1.6"></div>',
+                   "One recorded run of our growth rule, started from a perfect sheet of 144 dots and held at temperature 0.50. It was the first of twelve to dissolve. "
+                   "Positions help display the links.", gh+base+"film.json", "Recorded run")
+    plots = []
+    for n, limit, runs in ((48, 100, (("sheet_1", "fix", "Started perfect", 215), ("hot_0", "alt", "Started in disorder", 325))),
+                           (144, 400, (("sheet_6", "fix", "Started perfect", 215), ("hot_0", "alt", "Started in disorder", 325)))):
+        svg = [f'<text x="40" y="16">{n} dots</text>']
+        svg += [f'<path class="rule" d="M40 {150-250*v:g}h384"/><text x="33" y="{154-250*v:g}" text-anchor="end">{100*v:.0f}%</text>' for v in (0, .2, .4)]
+        svg += [f'<text x="{40+96*k}" y="172" text-anchor="middle">{limit*k//4}</text>' for k in range(5)]
+        for name, css, label, at in runs:
+            with np.load(ROOT/base/"fates"/f"{n}_{name}.npz") as z:
+                bent = z["bent"].reshape(-1, len(z["bent"])//200).mean(1)
+            line = " ".join(f"{40+384*(k+.5)/200:.1f},{150-250*min(b, .5):.1f}" for k, b in enumerate(bent))
+            svg.append(f'<g class="{css}"><text x="{at}" y="16">{label}</text><polyline points="{line}"/></g>')
+        plots.append(f'<svg class="lines" data-reveal="40 424 {limit}" data-values="0 100" data-unit="percent of the run" viewBox="0 0 448 182" role="img" '
+                     f'aria-label="{n} dots. Share of bent links over {limit} million steps from two starts.">{"".join(svg)}</svg>')
+    fate = figure("Same temperature, opposite fates", "".join(plots),
+                  "Share of bent links in four runs at temperature 0.50, averaged over short stretches. Time is in million steps. All sixteen small networks were perfect sheets for most of the second half. "
+                  "All twelve large sheets dissolved and none came back within 400 million steps.", gh+base+"fates.json", "All forty runs")
+    kept = json.loads((ROOT/base/"judged.json").read_text(encoding="utf-8"))
+    rows = [(f"{n} dots", t) for n, (t, _) in kept["switch"].items()]
+    return movie+fate+figure("How cold must it be?", "".join(bar(.55, name, f"{t:.2f}") for name, t in rows),
+                             "Below this temperature a perfect sheet is the more likely state, above it a network with flaws. We grew our sheets at 0.43. "
+                             "This compares states in balance and does not say how long a sheet lasts.", gh+base+"judged.json", "All runs")
 
 
 def waiting(gh):
@@ -665,6 +713,39 @@ def spectral_shape(gh):
                   gh+rel, "Measured slopes")
 
 
+def rewind_spread(gh):
+    rel = "results/EXP-071d/summary.json"
+    report = json.loads((ROOT/rel).read_text(encoding="utf-8"))
+    counts = [0]*32
+    for value in report["reference"]:
+        i = int((value-.92)*200)
+        if not .92 <= value < 1.08:
+            raise ValueError(value)
+        counts[i] += 1
+    x = 32 + 3600*(report["ratio"]-.92)
+    bars = ['<svg viewBox="0 0 640 259" width="100%" role="img" '
+            'aria-label="Histogram of 1999 shuffle trials with observed variance at 98.18 percent">']
+    for i, count in enumerate(counts):
+        height = 152*count/max(counts)
+        bars.append(f'<rect x="{33+18*i}" y="{214-height:.2f}" width="16" height="{height:.2f}" '
+                    f'fill="#187c7b"><title>{92+i/2:g} to {92.5+i/2:g}% · {count} trials</title></rect>')
+    bars.append(f'<path d="M{x:.2f} 39V218" stroke="#bc3456" stroke-width="4"/>'
+                f'<text x="{x:.2f}" y="28" fill="currentColor" text-anchor="middle" font-size="21">'
+                f'Gas {100*report["ratio"]:.2f}%</text>')
+    for i in range(5):
+        bars.append(f'<text x="{32+i*144}" y="248" text-anchor="middle" fill="currentColor" '
+                    f'font-size="19">{92+4*i}%</text>')
+    bars.append("</svg>")
+    intro = ('<p id="spread-test">In a second test we ran 11,264 fresh trials on the same 22 sheets. '
+             'We compared runs with the same two counts and the same number of black dots in the crowded half. '
+             'How widely did the final counts in that half vary around their group average? '
+             'The bars show what happened when we scattered particles at random within each color.</p>')
+    return figure("Does the gas vary as much as the shuffle predicts?", intro + "".join(bars),
+                  "The line marks the variance of the gas as a percentage of the prediction. Of 1,999 shuffles, 224 gave smaller values. This test gives no reason to reject the shuffle. "
+                  "Each bar covers half a percentage point. A perfect match would be 100%.",
+                  gh + rel, "All 1,999 reference values")
+
+
 def illustration(note, gh, charts, movies):
     n = note["n"]
     review = next(url for label, url in note["links"] if label.startswith("Independent review"))
@@ -686,6 +767,8 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
+    if n == 105:
+        return sheet_limit(gh)
     if n == 99:
         return handles(gh)
     if n == 96:
@@ -793,9 +876,46 @@ def illustration(note, gh, charts, movies):
         return figure("How much of the starting difference came back?", "".join(rows),
                       "Percent of the original contrast, averaged across 22 sheets. Each sheet had 512 starts "
                       "per preparation. Two sheets missed the one percentage point tolerance in one preparation.",
-                      gh + rel, "Every forecast and outcome")
-    if n == 105:
+                      gh + rel, "Every forecast and outcome") + rewind_spread(gh)
+    if n == 104:
+        rel = "results/EXP-066c/summary.json"
+        aggs = json.loads((ROOT / rel).read_text(encoding="utf-8"))["aggregates"]
+        film_plate = figure(
+            "One 64-dot start: keep links or close the sheet",
+            '<div class="film" data-film="exp066c-closure-wall" data-src="data/exp066c-closure-wall.js"></div>',
+            "Recorded graphs from seed 0 at 64 dots. Stage one collapses all-to-all weights to 129 binary links; "
+            "the cool stage keeps 48.8% with flaws; holding one temperature closes an exact 8x8 Klein bottle "
+            "while link overlap drops to 13.3% (12.5% chance). Dot positions help display the links only.",
+            gh + "results/EXP-066c/final_graphs.npz",
+            "Recorded networks",
+        )
+        ret_rows = [
+            bar(100, "48 dots · cool (0/8 closed)", f"{100 * aggs['af_plaq_cool_N48']['edge_retention_mean']:.1f}%"),
+            bar(100, "48 dots · healed (4/8 closed)", f"{100 * aggs['af_plaq_heal_N48']['edge_retention_mean']:.1f}%", "accent"),
+            bar(100, "64 dots · cool (0/8 closed)", f"{100 * aggs['af_plaq_cool_N64']['edge_retention_mean']:.1f}%"),
+            bar(100, "64 dots · healed (5/8 closed)", f"{100 * aggs['af_plaq_heal_N64']['edge_retention_mean']:.1f}%", "accent"),
+            bar(100, "80 dots · cool (5.0x chance)", f"{100 * aggs['af_plaq_cool_N80']['edge_retention_mean']:.1f}%"),
+        ]
+        rho_rows = [
+            bar(1.0, "48 dots · cool distance match", f"{aggs['af_plaq_cool_N48']['rho_S_mean']:.3f}"),
+            bar(1.0, "48 dots · closed sheets (4)", f"{aggs['af_plaq_heal_N48']['closed_rho_S_mean']:.3f}", "accent"),
+            bar(1.0, "64 dots · cool distance match", f"{aggs['af_plaq_cool_N64']['rho_S_mean']:.3f}"),
+            bar(1.0, "64 dots · closed sheets (5)", f"{aggs['af_plaq_heal_N64']['closed_rho_S_mean']:.3f}", "accent"),
+            bar(1.0, "80 dots · cool distance match", f"{aggs['af_plaq_cool_N80']['rho_S_mean']:.3f}"),
+        ]
+        bars_plate = figure(
+            "Early links kept and distance match (80 fresh runs)",
+            "".join(ret_rows) + "".join(rho_rows),
+            "Top five bars: percent of final links already present after stage one (random floor is 16.7%, 12.5%, 10.0%). "
+            "Bottom five bars: Spearman correlation of all pairwise distances with stage one. Every one of 16 paired runs dropped under healing.",
+            gh + rel,
+            "All 80 runs",
+        )
+        return film_plate + bars_plate
+    if n == 106:
         return spectral_shape(gh)
+    if n == 107:
+        return slip(gh)
     if n == 103:
         return crash(gh)
     if n == 101:

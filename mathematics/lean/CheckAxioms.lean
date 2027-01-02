@@ -80,6 +80,16 @@ import EmergenceProofs
 #print axioms EmergenceProofs.Q4PinchOffNoGo.q4_vs_dimer_gap
 #print axioms EmergenceProofs.Q4PinchOffNoGo.dimer_beats_both_in_window
 #print axioms EmergenceProofs.Q4PinchOffNoGo.stabilized_witness_exact
+#print axioms EmergenceProofs.ConnectedQ4Handle.connected_q4_convex_identity_dimer
+#print axioms EmergenceProofs.ConnectedQ4Handle.connected_q4_no_go_dimer
+#print axioms EmergenceProofs.ConnectedQ4Handle.connected_q4_convex_identity_dimer_alt
+#print axioms EmergenceProofs.ConnectedQ4Handle.connected_q4_no_go_dimer_alt
+#print axioms EmergenceProofs.ConnectedQ4Handle.connected_handle_beats_disconnected_q4
+#print axioms EmergenceProofs.ConnectedQ4Handle.connected_handle_vs_dimer_gap
+#print axioms EmergenceProofs.ConnectedQ4Handle.connected_window_iff
+#print axioms EmergenceProofs.ConnectedQ4Handle.paper_xiii_witness_violates_connected_handle
+#print axioms EmergenceProofs.ConnectedQ4Handle.interior_connected_witness_exact
+#print axioms EmergenceProofs.ConnectedQ4Handle.factorial_energy_separation
 
 #print axioms Emergence.SecondOrderTravelers.no_traveler_under_neighbor_counts
 #print axioms Emergence.SecondOrderTravelers.no_traveler_in_dimension
@@ -103,3 +113,10 @@ import EmergenceProofs
 #print axioms Emergence.ShapeCounting.stationary_is_weight
 #print axioms Emergence.ShapeCounting.equilibrium_shape_weight
 #print axioms Emergence.ShapeCounting.tied_graphs_conditional_probability
+#print axioms Emergence.FlatSheetLocalBarrier.l2_add_barrier_lower_bound
+#print axioms Emergence.FlatSheetLocalBarrier.l3_add_barrier_lower_bound
+#print axioms Emergence.FlatSheetLocalBarrier.l3_del_barrier_lower_bound
+#print axioms Emergence.FlatSheetLocalBarrier.single_edge_stability_gap_unique_max_at_r7
+#print axioms Emergence.FlatSheetLocalBarrier.l3_del_flat_surface_exact_curv_jump
+#print axioms Emergence.FlatSheetLocalBarrier.ls_flat_sheet_twist_eight_edges_exact
+#print axioms Emergence.FlatSheetLocalBarrier.ls_flat_4reg_curvature_quantization_lower_bound

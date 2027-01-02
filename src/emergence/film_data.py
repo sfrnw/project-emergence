@@ -186,7 +186,7 @@ def bits(cells, side):
 
 def networks():
     return [*NETS, "closing-torus", "exp019-sphere-vs-sheet", "exp022-3d-causal-wave", "exp047-single-rule-causal-wave",
-            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "exp076-particles", "exp077-shapes", "exp079-first", "handles-run", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
+            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "exp076-particles", "exp077-shapes", "exp079-first", "exp066c-closure-wall", "handles-run", "sheet-dissolves", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
 
 
 def film(stem, raw=False):
@@ -297,6 +297,26 @@ def record(stem):
             items = [dict(m=f["now"], h=[v for v in f["before"] if v not in f["now"]], s=f"{len(f['now'])} live dots") for f in p["frames"]]
             panels.append(still_panel(title, np.column_stack([place, 0*place[:, 0]]), whole, items))
         return dict(panels=panels, labels=[f"tick {t}" for t in range(len(run["panels"][0]["frames"]))], source="reports/verification/crash_081.json")
+    if stem in ("exp080-slip", "exp080-pair"):
+        run = json.loads((ROOT/"reports/verification/slip_080.json").read_text(encoding="utf-8"))
+        # The closed sheet is cut open and laid flat. Links across the cut and links longer than one square are left out and counted below.
+        place = np.array(run["flat"])
+        near = lambda a, b: abs(place[a]-place[b]).max() == 1
+        whole = [tuple(e) for e in run["edges"] if abs(place[e[0]]-place[e[1]]).sum() == 1]
+        x, panels = pack(settle(np.column_stack([place, 0*place[:, 0]]))), []
+        names = (("slip", "One walker, 100 dots"),) if stem == "exp080-slip" else (("alone", "The black walker alone"), ("together", "Both walkers together"))
+        for key, title in names:
+            frames = []
+            # The lone run stops where the sheet is whole again, one tick before the next round begins.
+            whole_again = next((i for i, f in enumerate(run[key]) if i > 1 and f["corners"] == 4*run["n"]), len(run[key])-1) if key == "slip" else len(run[key])-1
+            for f in run[key][:whole_again+1]:
+                cut = {tuple(e) for e in f["cut"]}
+                shown = [(a, b) for a, b in f["added"] if near(a, b)]
+                links = [(*e, 1) for e in whole if e not in cut]+[(*e, 2) for e in shown]
+                words = "a perfect sheet" if f["corners"] == 4*run["n"] else f"{4*run['n']-f['corners']} of {4*run['n']} corners open"
+                frames.append(dict(x=x, l=[v for q in links for v in q], m=f["at"][:1], h=f["at"][1:], s=words))
+            panels.append(dict(title=title, n=run["n"], f=frames, kind="none"))
+        return dict(panels=panels, labels=[f"tick {t}" for t in range(len(panels[0]["f"]))], source="reports/verification/slip_080.json")
     if stem == "exp078-walkers":
         run = json.loads((ROOT/"reports/verification/walkers_078.json").read_text(encoding="utf-8"))
         # The closed sheet is cut open and laid flat. Links across the cut are left out of the drawing.
@@ -320,6 +340,11 @@ def record(stem):
         words = dict(start="start", hot="after the hot stage")
         return dict(panels=[network_panel([dict(f, pts=np.eye(run["n"], 3)) for f in run["frames"]], "64 dots", True)],
                     labels=[words.get(f["stage"]) or f"{f['step']:,} steps" for f in run["frames"]], source="reports/verification/growth_079.json")
+    if stem == "sheet-dissolves":
+        source = "research/astra/valence/limit/film.json"
+        run = json.loads((ROOT/source).read_text(encoding="utf-8"))
+        return dict(panels=[network_panel([dict(f, pts=np.eye(run["n"], 3)) for f in run["frames"]], "144 dots at one temperature", True)],
+                    labels=[f"{f['step']/1e6:g} million steps" if f["step"] else "a perfect sheet" for f in run["frames"]], source=source)
     if stem == "handles-run":
         source = "research/astra/valence/handles/film.json"
         run = json.loads((ROOT/source).read_text(encoding="utf-8"))
@@ -331,6 +356,26 @@ def record(stem):
             frames.append(dict(l=links, g=[int(v > 0) for v in run["signs"]], s=words))
         return dict(panels=[dict(title="100 dots, 200 links", n=run["n"], f=frames, kind="sign")],
                     labels=[f"{f['step']/1e6:g} million steps" for f in run["frames"]], source=source)
+    if stem == "exp066c-closure-wall":
+        source = "results/EXP-066c/final_graphs.npz"
+        with np.load(ROOT / source) as z:
+            A1 = z["A1_af_plaq_N64_s0"]
+            S1 = z["S1_af_plaq_N64_s0"][0]
+            Ac = z["A_af_plaq_cool_N64_s0"]
+            Sc = z["S_af_plaq_cool_N64_s0"][0]
+            Ah = z["A_af_plaq_heal_N64_s0"]
+            Sh = z["S_af_plaq_heal_N64_s0"][0]
+        panels = []
+        specs = [
+            ("Stage one (64 dots)", A1, S1, "all-to-all links collapsed to 129 binary links"),
+            ("Cool polish (48.8% kept)", Ac, Sc, "48.8% of stage-one links kept · distance match +0.505 · flaws remain"),
+            ("Closed flat sheet (13.3% kept)", Ah, Sh, "perfect 8x8 Klein bottle · 13.3% kept · distance match -0.004"),
+        ]
+        for title, A, S, note_s in specs:
+            edges = np.argwhere(np.triu(A) > 0).tolist()
+            item = dict(s=note_s)
+            panels.append(still_panel(title, np.eye(64, 3), edges, [item, dict(item)], [int(v > 0) for v in S]))
+        return dict(panels=panels, labels=["One 64-dot start, two local paths"] * 2, source=source)
     if stem == "exp077-shapes":
         runs = json.loads((ROOT/"results/EXP-077/summary.json").read_text(encoding="utf-8"))["runs"]["100"]
         panels = []

@@ -99,16 +99,16 @@ def test_supplementary_results_stay_separate():
     assert corrected["swap2"]["rejections"]<8000<corrected["parity2"]["rejections"]
 
 
-def test_notebook_105_replays_two_grid_choices():
+def test_notebook_106_replays_two_grid_choices():
     from emergence import build_notebook as book
 
-    path = book.SOURCES / "105.json"
+    path = book.SOURCES / "106.json"
     if not path.exists():
-        path = book.SOURCES / "pending/105.json"
+        path = book.SOURCES / "pending/106.json"
     note, = json.loads(path.read_bytes())
-    assert note["n"] == 105 and "0.33" in note["lead"]
+    assert note["n"] == 106 and "0.33" in note["lead"]
     assert "flat sheet of its own shape" in note["limit"]
-    day, links, ref = book.sources(105)
+    day, links, ref = book.sources(106)
     assert ref == "EXP-083"
     note.update(day=day, links=links, ref=ref)
     html = book.illustration(note,book.GH,{}, {})
