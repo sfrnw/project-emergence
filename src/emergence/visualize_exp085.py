@@ -1,4 +1,4 @@
-"""Warm-paper editorial 3-panel figure for EXP-082 (Unselected Multi-Size Scaling N=64..256).
+"""Warm-paper editorial 3-panel figure for EXP-085 (Unselected Multi-Size Scaling N=64..256).
 
 Author: Aleksandr Safronov, in collaboration with AI.
 Follows Project Emergence print-magazine light-paper aesthetic (#FAF7F0, zero dark neon).
@@ -15,8 +15,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-RESULTS_DIR = ROOT / "results" / "EXP-082"
-OUT_PNG = ROOT / "assets" / "exp082-scale-256-shortcut-wall.png"
+RESULTS_DIR = ROOT / "results" / "EXP-085"
+OUT_PNG = ROOT / "assets" / "exp085-scale-256-shortcut-wall.png"
 
 PAPER = "#FAF7F0"
 INK = "#1C1A17"
@@ -66,6 +66,10 @@ def build_figure(results_dir: Path = RESULTS_DIR, out_png: Path = OUT_PNG) -> Pa
 
     ax1.plot(sizes_4, get_means("flat_torus", sizes_4), "--o", color=INK, lw=1.4, ms=4.5,
              label=f"Flat tori (slope {summary['lattice_distance_slopes']['flat_torus']['ols']:.2f})")
+    lean_floor = [238.0 / 63.0, 469.0 / 99.0, 808.0 / 143.0, 1925.0 / 255.0]
+    ax1.plot(sizes_4, lean_floor, "-", color="#8B3A2B", lw=1.5, alpha=0.85,
+             label="Flat-2D floor (Lean 4, any aspect)")
+    ax1.fill_between(sizes_4, [3.15] * 4, lean_floor, color="#F3E5DC", alpha=0.40, zorder=0)
     ax1.plot(sizes_3, get_means("slab_2d", sizes_3), ":s", color=TEAL, lw=1.5, ms=4.5,
              label=f"2D slabs ({summary['lattice_distance_slopes']['slab_2d']['ols']:.2f})")
     ax1.plot(sizes_4, get_means("grown_long", sizes_4), "-D", color=BLUE, lw=2.2, ms=6.0,
@@ -80,9 +84,11 @@ def build_figure(results_dir: Path = RESULTS_DIR, out_png: Path = OUT_PNG) -> Pa
     ax1.set_xscale("log")
     ax1.set_yscale("log")
     ax1.set_xticks(sizes_4)
-    ax1.get_xaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
+    ax1.xaxis.set_major_formatter(matplotlib.ticker.ScalarFormatter())
+    ax1.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax1.set_yticks([3.5, 4.0, 5.0, 6.0, 7.0, 8.0])
-    ax1.get_yaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
+    ax1.yaxis.set_major_formatter(matplotlib.ticker.ScalarFormatter())
+    ax1.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax1.set_xlabel("Network size  N  (log scale)", fontsize=9.5)
     ax1.set_ylabel(r"Mean shortest-path distance  $\langle \ell \rangle$", fontsize=9.5)
     ax1.set_title("A. Distance scaling vs. rivals", fontsize=10.5, fontweight="bold", loc="left", pad=8)
@@ -125,7 +131,7 @@ def build_figure(results_dir: Path = RESULTS_DIR, out_png: Path = OUT_PNG) -> Pa
         (-0.22, "grown_long",     "64_144",  BLUE,  "D", "Grown 64→144"),
         (-0.07, "grown_long",     "144_256", TEAL,  "o", "Grown 144→256"),
         ( 0.08, "shortcut_torus", "144_256", RED,   "v", "Shortcut 144→256"),
-        ( 0.22, "diamond_3d",     "144_256", SOFT,  "x", "3D diamond 144→256"),
+        ( 0.22, "diamond_3d",     "64_144",  SOFT,  "x", "3D diamond 64→144"),
     ]:
         ys = []
         yerr_lo, yerr_hi = [], []
@@ -154,8 +160,8 @@ def build_figure(results_dir: Path = RESULTS_DIR, out_png: Path = OUT_PNG) -> Pa
 
     fig.text(
         0.04, 0.035,
-        "Unselected fixed-deadline runs under EXP-048/075 fixed-sign law (zero winner picking); shortcut tori match exact observed Long bent-link fractions at each N.",
-        fontsize=8.3, style="italic", color=SOFT,
+        "Unselected fixed-deadline runs under EXP-048/075 fixed-sign law (zero winner picking). Shaded band in A lies strictly below the Lean 4 universal flat-2D floor (all aspect ratios/twists).",
+        fontsize=8.1, style="italic", color=SOFT,
     )
 
     out_png.parent.mkdir(parents=True, exist_ok=True)

@@ -1,9 +1,9 @@
-# EXP-082 Specification — Unselected Fixed-Deadline Multi-Size Scaling (`N = 64, 100, 144, 256`), Schedule-Length Convergence, and Defect-Matched Shortcut-Torus Rivals (`SCALE 2/4 -> 3/4` Adjudication)
+# EXP-085 Specification — Unselected Fixed-Deadline Multi-Size Scaling (`N = 64, 100, 144, 256`), Schedule-Length Convergence, and Defect-Matched Shortcut-Torus Rivals (`SCALE 2/4 -> 3/4` Adjudication)
 
 **Date**: 2027-01-02  
 **Author**: Aleksandr Safronov, in collaboration with AI  
-**Experiment ID**: `EXP-082`  
-**Status**: `PRE-REGISTERED` (frozen and committed strictly before `run_exp082.py`, `check_082.py`, and `test_exp082.py` are implemented)  
+**Experiment ID**: `EXP-085` *(originally frozen and executed as `EXP-082` at commit `3f2f91d` with seed stream `[82082, 431]`; renumbered to `EXP-085` prior to publication so `EXP-082` remains reserved for the five-color study frozen earlier at `803ca40`. Zero changes to seeds, protocol, estimators, or thresholds.)*  
+**Status**: `PRE-REGISTERED` (frozen and committed at `3f2f91d` strictly before runner, verifier, and unit tests were implemented)  
 **Predecessor & Referee Mandates Addressed**:
 - [EXP-073 review](../../reports/negative_results/adversarial_review_exp073.md) and [EXP-075 review](../../reports/negative_results/adversarial_review_exp075.md) kept Stage 6 `SCALE` at `2/4` because:
   1. In `EXP-073` (`64 -> 144`), mean distance grew with slope `0.361` (near 3D `1/3`), flat-link share drifted downward with size (`0.893 -> 0.781`), and a defect-matched shortcut torus reproduced the same 2D susceptibility exponent `y ~ 0.84–0.85` while collapsing large-scale distance slope to `0.32`.

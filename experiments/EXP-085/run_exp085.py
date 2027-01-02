@@ -1,9 +1,9 @@
-"""EXP-082: Unselected Fixed-Deadline Multi-Size Scaling (N = 64, 100, 144, 256),
+"""EXP-085: Unselected Fixed-Deadline Multi-Size Scaling (N = 64, 100, 144, 256),
 Schedule-Length Convergence (Short 1x vs Long 4x), and Defect-Matched Shortcut-Torus,
 3D Diamond Block, 2D Slab, and Shuffled-Twin Rivals (H121a, H121b, H121c).
 
 Author: Aleksandr Safronov, in collaboration with AI.
-Pre-registered in experiments/EXP-082/SPECIFICATION.md (commit 3f2f91d).
+Pre-registered in experiments/EXP-085/SPECIFICATION.md (originally frozen as EXP-082 at commit 3f2f91d).
 Fresh unseen evaluation seed stream: np.random.SeedSequence([82082, 431]).
 """
 
@@ -42,7 +42,7 @@ import run_exp073 as r73
 from emergence import fast_growth as fg
 from check_071 import flat
 
-OUT_DIR = ROOT / "results" / "EXP-082"
+OUT_DIR = ROOT / "results" / "EXP-085"
 SEED_STREAM = (82082, 431)
 
 SIZES = (64, 100, 144, 256)
@@ -501,7 +501,9 @@ def evaluate_exp082(
             }
 
     return {
-        "experiment": "EXP-082",
+        "experiment": "EXP-085",
+        "original_prereg_id": "EXP-082",
+        "original_prereg_commit": "3f2f91d",
         "seed_stream": list(SEED_STREAM),
         "family_size_summary": fam_size,
         "distance_slopes": dist_stats,
@@ -531,7 +533,7 @@ def evaluate_exp082(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run EXP-082 multi-size unselected SCALE experiment.")
+    parser = argparse.ArgumentParser(description="Run EXP-085 multi-size unselected SCALE experiment.")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--out-dir", type=str, default=str(OUT_DIR))
     parser.add_argument("--single-grow-json", type=str, default="")
@@ -652,7 +654,7 @@ def main() -> None:
     summary["wall_time_s"] = float(time.perf_counter() - t_start)
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
-    print(f"\nEXP-082 completed in {summary['wall_time_s']:.1f}s")
+    print(f"\nEXP-085 completed in {summary['wall_time_s']:.1f}s")
     print(f"Long OLS dist slope = {summary['distance_slopes']['grown_long']['ols']['point']:.4f} "
           f"(95% CI {summary['distance_slopes']['grown_long']['ols']['ci95']}) vs "
           f"Shortcut = {summary['distance_slopes']['shortcut_torus']['ols']['point']:.4f} | "

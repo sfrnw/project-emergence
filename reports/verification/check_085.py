@@ -1,12 +1,12 @@
-"""Zero-import independent verifier & bit-exact subprocess replay auditor for EXP-082.
+"""Zero-import independent verifier & bit-exact subprocess replay auditor for EXP-085.
 
-Independently checks (without importing run_exp082.py):
+Independently checks (without importing run_exp085.py):
   1. All 240 archived networks (120 grown + 60 shortcut tori + 60 shuffled twins):
      symmetry, simplicity, connectivity, exact degree-sequence match for twins,
      exact all-pairs shortest-path mean distance and ball volumes B1, B2, B3,
      and independent HiGHS LP Ollivier-Ricci bent-link verification on a stratified sample across all sizes.
   2. Exact recomputation of OLS and pairwise distance slopes and gate verdicts from runs.csv.
-  3. 2 bit-exact fresh subprocess replays of EXP-082 grown networks confirming zero nondeterminism.
+  3. 2 bit-exact fresh subprocess replays of EXP-085 grown networks confirming zero nondeterminism.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ import pandas as pd
 from scipy.optimize import linprog
 
 ROOT = Path(__file__).resolve().parents[2]
-RESULTS_DIR = ROOT / "results" / "EXP-082"
+RESULTS_DIR = ROOT / "results" / "EXP-085"
 
 
 def exact_orc_half_highs(G: nx.Graph, u: int, v: int) -> float:
@@ -117,7 +117,7 @@ def verify(results_dir: Path = RESULTS_DIR, run_replays: bool = True) -> dict:
     if run_replays:
         targets = [("short", 64, 0), ("short", 100, 0)]
         replays_total = len(targets)
-        runner = ROOT / "experiments" / "EXP-082" / "run_exp082.py"
+        runner = ROOT / "experiments" / "EXP-085" / "run_exp085.py"
         for sched, n, s in targets:
             spec = json.dumps({"sched": sched, "n": n, "seed_idx": s})
             proc = subprocess.run(
@@ -144,7 +144,7 @@ def verify(results_dir: Path = RESULTS_DIR, run_replays: bool = True) -> dict:
         "pass": bool(mismatches == 0 and replays_ok == replays_total),
     }
     print(json.dumps(report, indent=2))
-    assert report["pass"], f"EXP-082 verification failed: {report}"
+    assert report["pass"], f"EXP-085 verification failed: {report}"
     return report
 
 
