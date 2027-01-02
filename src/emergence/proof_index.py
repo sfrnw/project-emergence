@@ -13,6 +13,14 @@ ROOT = Path(__file__).resolve().parents[2]
 GH = "https://github.com/sfrnw/project-emergence/blob/main/"
 MATH = ROOT / "mathematics"
 FIELD = "research/astra/valence/"
+ROUTES = "reports/verification/proof_routes_2027-01-02.md"
+
+
+@lru_cache(maxsize=1)
+def decisions():
+    sections = (ROOT / ROUTES).read_text(encoding="utf-8").split("\n## ")[1:]
+    return {s.splitlines()[0]: [line.split("** ")[1] for line in s.splitlines()
+                               if line.startswith(("**Paper.** ", "**Lean.** "))] for s in sections}
 TOPICS = ("Metric", "Space", "Locality", "Time", "Objects", "Scale", "Reality")
 # Explicit review of entries with no separately linked proof. New entries
 # need either a subject link in evidence.psv or a decision here.
@@ -196,7 +204,10 @@ def markdown(notes):
              "A paper can include a calculation checked only by a finite test. Related mathematics "
              "does not certify an experimental outcome. A missing link means no matching source is indexed here.", "",
              "<details><summary>Main proof notes without a published paper or library proof</summary>", ""]
-    lines.extend(f"- [{r.title}](../{r.note}) · {r.publication}" for r in gaps())
+    for r in gaps():
+        lines.append(f"- [{r.title}](../{r.note}) · {r.publication}")
+        if r.key in decisions():
+            lines.append(f"  - [Paper and Lean decisions](../{ROUTES}#{r.key}) · " + " ".join(decisions()[r.key]))
     lines.extend(["", "</details>", ""])
     for topic in TOPICS:
         lines.extend([f"## {topic}", "", "| Written argument | Paper | Lean | What it covers |",
@@ -235,6 +246,10 @@ def result_html(r, notes):
         readers.append(f'<a href="../notebook/{n:03}.html" title="{h(title)}">№ {n}</a>')
     links = "".join(f'<a href="{GH}{path}">{label} ↗</a>' for label, path in r.links())
     exact = ""
+    if r.key in decisions():
+        paper_plan, lean_plan = decisions()[r.key]
+        exact = (f'<details><summary>Paper and Lean plans</summary><p>{h(paper_plan)}</p>'
+                 f'<p>{h(lean_plan)}</p><a href="{GH}{ROUTES}#{r.key}">Review and limits ↗</a></details>')
     if r.statements:
         names = "".join(f'<a href="{GH}{path}">{h(name)}</a>' for name,path in r.statements.items())
         exact = f'<details><summary>Exact statements ({len(r.statements)})</summary>{names}</details>'
@@ -266,6 +281,7 @@ def html(notes):
 
 def build():
     catalog.cache_clear()
+    decisions.cache_clear()
     paper_specs.cache_clear()
     notes = records()
     linked = {n for r in catalog() for n in r.entries}

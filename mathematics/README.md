@@ -13,17 +13,29 @@ Read the scope before using a proof. One theorem can need several Lean statement
 <details><summary>Main proof notes without a published paper or library proof</summary>
 
 - [Flat links without a surface](../mathematics/proofs/ricci_flat_quantization_and_k23_nonmanifolds.md) · No paper linked
+  - [Paper and Lean decisions](../reports/verification/proof_routes_2027-01-02.md#ricci_flat_quantization_and_k23_nonmanifolds) · Pair with the width note as a contrasting family outside the common-neighbor cap. Move transport algebra to an appendix. Prove the integer residual bound for positive and negative degree deviations. Then verify the layer graph construction and the transport witnesses separately.
 - [How wide is a typical flat torus?](../mathematics/proofs/flat_torus_shape_law.md) · No paper linked
+  - [Paper and Lean decisions](../reports/verification/proof_routes_2027-01-02.md#flat_torus_shape_law) · Pair the local width obstruction with the nonmanifold example below as a comparison of what local data can determine. Prove injectivity and edge reflection on a radius R ball under displacement greater than 2R + 1. Defer the measure limit.
 - [Sheets and chains with the same score](../mathematics/proofs/zero_action_sheets_or_chains.md) · No paper linked
+  - [Paper and Lean decisions](../reports/verification/proof_routes_2027-01-02.md#zero_action_sheets_or_chains) · Combine with the surface criterion below, conditional on a reproducible exhaustive-search certificate. Check the link trichotomy and develop a small certificate checker for the complete-link branch before treating the global decomposition.
 - [The lowest cost with three neighbors](../mathematics/proofs/cubic_curvature_ground_states.md) · No paper linked
+  - [Paper and Lean decisions](../reports/verification/proof_routes_2027-01-02.md#cubic_curvature_ground_states) · Prepare a standalone treatment of the cubic tile bounds after a second check of the equality cases. First formalize the incidence count, then the two sharp inequalities. Keep the cycle argument as a separate obligation.
 - [When a graph move needs a correction](../mathematics/proofs/ccm_hastings_and_flat_ricci.md) · No paper linked
+  - [Paper and Lean decisions](../reports/verification/proof_routes_2027-01-02.md#ccm_hastings_and_flat_ricci) · Keep as background for reversible samplers. Cite the corrected odds when introducing a new move. Defer a separate module. A useful reusable target is two-state flux equality with unequal proposals, including zero reverse probability.
 - [When counting common neighbors makes islands](../mathematics/proofs/cn2_hypercube_fragmentation.md) · No paper linked
+  - [Paper and Lean decisions](../reports/verification/proof_routes_2027-01-02.md#cn2_hypercube_fragmentation) · Keep the component bound as attributed background. Reconsider only the explicit model-specific weight comparison. Reuse the three counting statements in Paper III. The missing work is deriving the shell hypotheses and checking the two graph completions.
 - [When spin choices split a network](../mathematics/proofs/coevolving_spin_graph_fragmentation.md) · No paper linked
+  - [Paper and Lean decisions](../reports/verification/proof_routes_2027-01-02.md#coevolving_spin_graph_fragmentation) · Cite the existing extremal Ising result. Keep the expansion as a worked example with the finite experiments. Defer formalizing the general partition-function theorem. If reused, check only the cycle coefficients with divisibility conditions explicit.
 - [Which zero energy graphs are surfaces](../mathematics/proofs/cn2_ricci_flat_surface_theorem.md) · No paper linked
+  - [Paper and Lean decisions](../reports/verification/proof_routes_2027-01-02.md#cn2_ricci_flat_surface_theorem) · Use as the exact-two-square case of the classification paper. Retain the energy and coloring assumptions in the converse. Encode the simple four-vertex link and show that degree two everywhere gives a cycle. Then prove that the local squares glue.
 - [Why a surface can split](../mathematics/proofs/unconstrained_flat_surface_fission_theorem.md) · No paper linked
+  - [Paper and Lean decisions](../reports/verification/proof_routes_2027-01-02.md#unconstrained_flat_surface_fission_theorem) · Prepare one paper on equilibrium fission conditional on the flat sector, after reconciling its counting conventions with the census. Start with the finite coefficient recurrence, including the empty assembly, then check the lower-bound summand with integer factorials.
 - [Why larger sheets need more cooling](../mathematics/proofs/flat_sheets_need_growing_beta.md) · No paper linked
+  - [Paper and Lean decisions](../reports/verification/proof_routes_2027-01-02.md#flat_sheets_need_growing_beta) · Combine the cube construction with the later fixed-temperature proof after checking the original counting sources. Certify the finite factorial comparison and energy normalization conditional on an admissible matching count. Leave the probability estimate open.
 - [How many strong links fit?](../mathematics/proofs/saturation_capacity_and_dimension_obstruction.md) · No paper linked
+  - [Paper and Lean decisions](../reports/verification/proof_routes_2027-01-02.md#saturation_capacity_and_dimension_obstruction) · Keep as a teaching note on why a local cap gives little information about dimension. Defer the spectral argument. If needed, prove the strict positive-share bound with more than K candidates at every vertex.
 - [Can fixed cells copy moving links?](../mathematics/proofs/links_or_cells.md) · Draft under revision
+  - [Paper and Lean decisions](../reports/verification/proof_routes_2027-01-02.md#links_or_cells) · Keep the existing moving-links draft on its own review track. Use the latest dated manuscript review for readiness. Begin with the simultaneous signed matching update and inverse. Treat the passenger construction and bounded-range separation as independent later targets.
 
 </details>
 

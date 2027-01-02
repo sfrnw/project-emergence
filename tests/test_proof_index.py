@@ -63,3 +63,14 @@ def test_refresh_and_entry_links():
         for r in index.related(n):
             assert f'../proofs/index.html#{r.key}"' in record and f'id="{r.key}"' in page
     assert not re.search(r"@[A-Z]+@", page)
+
+
+def test_paper_and_lean_routes():
+    from os.path import normpath
+    review = ROOT / index.ROUTES
+    assert {r.key for r in index.gaps()} <= index.decisions().keys()
+    for plans in index.decisions().values():
+        assert len(plans) == 2 and all(plans)
+    for path in re.findall(r"\]\(([^)]+)\)", review.read_text(encoding="utf-8")):
+        if "://" not in path:
+            assert (index.ROOT / normpath(review.parent / path)).is_file(), path
