@@ -1,6 +1,10 @@
 # Valence and reversal studies · handoff
 
-Updated 1 January 2027. **18/28 is the reviewed count** after EXP-076. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
+Updated 2 January 2027. **18/28 is the reviewed count** after EXP-076. EXP-062e raised REALITY to 1/4. EXP-070e held SPACE at 3/4. Use the [initial scoped report](REPORT.md) and subsequent entries here. Finished and reviewed cycles are published to main.
+
+## 2 January · Collection and publication
+
+Collected EXP-084 from relay/astra-doors into [notebook 108](../../../docs/notebook/108.html). Independent reconstruction confirmed 39/600 and estimated power 0.785252 for the 100-dot travel comparison. Stop before registration. A new comparison would need matched local and distant damage on the same network and a new joint power estimate. The [moving links draft review](../../../reports/negative_results/adversarial_review_paper15.md) found an endpoint counterexample. Do not treat this as a change to the curvature paper. Prior thread handoffs are covered. Resume the open co-occupied port question after EXP-071d.
 
 ## 31 December · Replica spacing completed
 
@@ -112,9 +116,13 @@ The single insertion work is already in main as notebook 96. EXP-071b at 4dc0473
 
 EXP-071c locked at 3dad03a and archived at 7fd321f passed on 20 of 22 selected sheets. Draws 3 and 18 exceeded the tolerance. The [review](../../../reports/negative_results/adversarial_review_exp071c.md) limits this to mean prediction. No stage credit.
 
+## 2 January · How large a perfect sheet can be
+
+[Notebook 105](limit/REPORT.md), protocol 33da0ad, amendment 7400f26. Exact counts of random networks and of sheets plus integration over temperature give the balance temperature without waiting for closures: 0.5065, 0.4506, 0.4215 and 0.377 at 64, 100, 144 and 256 dots. At T = 0.43 flawed networks win from 144 dots on. Twelve of twelve sheets of 144 dots dissolved at T = 0.50 while 48 dots stayed closed 92% of the time. The sampler in limit/foam.py is checked against the growth law at 100 dots over 2 billion steps. Do not repeat the cooled runs at 400 dots. They freeze. Use replica exchange over at least ten times the length of the reviewer's ladder. Open: lifetimes of finished sheets near T = 0.43, closing rates below the balance temperature, and the distance between the ends of handles.
+
 ## 1 January · Conditional spread
 
-EXP-071d at 1d44a3e and 9f678dc found T = .9818, p = .225. All 11,264 fresh starts reproduced. The [second figure in entry 102](../../../docs/notebook/102.html#spread-test) covers this follow-up. Entries 104 and 105 belong to the equilibrium and spectral studies. The [review](../../../reports/negative_results/adversarial_review_exp071d.md) rules out claims of uniformity. No credit.
+EXP-071d at 1d44a3e and 9f678dc found T = .9818, p = .225. All 11,264 fresh starts reproduced. The [second figure in entry 102](../../../docs/notebook/102.html#spread-test) covers this follow-up. Entries 105 and 106 belong to the equilibrium and spectral studies. The [review](../../../reports/negative_results/adversarial_review_exp071d.md) rules out claims of uniformity. No credit.
 
 ## Next bounded cycle
 

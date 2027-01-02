@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 104,
-    "experiments": 128,
-    "tests_passed": 612,
+    "sessions": 108,
+    "experiments": 131,
+    "tests_passed": 638,
     "verified_papers": 46,
     "refuted_hypotheses": 113,
     "proved_theorems": 29,
-    "role6_audits": 116,
-    "kg_nodes": 532
+    "role6_audits": 121,
+    "kg_nodes": 539
   },
   "checks": [
     {
@@ -103,6 +103,14 @@
         {
           "label": "EXP-070e review",
           "path": "reports/negative_results/adversarial_review_exp070e.md"
+        },
+        {
+          "label": "How large a sheet can be",
+          "path": "research/astra/valence/limit/REPORT.md"
+        },
+        {
+          "label": "Size review",
+          "path": "reports/negative_results/adversarial_review_session105.md"
         },
         {
           "label": "Flaws in open networks",
@@ -387,6 +395,10 @@
         {
           "label": "A sheet with shortcuts",
           "path": "reports/daily/2026-12-30_exp073_summary.md"
+        },
+        {
+          "label": "One swap can hide the shape",
+          "path": "reports/daily/2027-01-02_exp084_summary.md"
         },
         {
           "label": "Review of the larger networks",

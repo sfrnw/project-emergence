@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebook № 108 · One swap can hide the shape · Project Emergence</title>
+<meta name="author" content="Aleksandr Safronov">
+<meta name="description" content="We changed two links on a sheet of 100 dots. A search by travel distance picked the original shape in only 39 of 600 trials.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="notebook.css">
+</head><body>
+<header class="mast-wrap"><div class="mast">
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n108">108</a>
+<nav class="nav-links" aria-label="Primary">
+<a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
+<a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
+</div></header>
+<main class="page"><div class="spread">
+<article>
+<div class="rubric"><a href="index.html#n108">Notebook № 108</a> &nbsp;·&nbsp; 2 January 2027</div>
+<h1>One swap can hide the shape</h1>
+<p class="deck">We changed two links on a sheet of 100 dots. A search by travel distance picked the original shape in only 39 of 600 trials.</p>
+<p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
+<figure class="plate">
+<h3>How often did we find the original sheet?</h3>
+<div class="measure "><span>64 dots, chosen</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:6.1275%"></i></span><b>25/408</b></div><div class="measure "><span>64 dots, among nearest</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:6.1275%"></i></span><b>25/408</b></div><div class="measure "><span>100 dots, chosen</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:6.5000%"></i></span><b>39/600</b></div><div class="measure "><span>100 dots, among nearest</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:6.6667%"></i></span><b>40/600</b></div><div class="measure "><span>144 dots, chosen</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:3.5256%"></i></span><b>55/1560</b></div><div class="measure "><span>144 dots, among nearest</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:19.5513%"></i></span><b>305/1560</b></div>
+<figcaption>Each pair of bars covers one size after a single distant swap. The first accepts one answer in a fixed order. The second accepts every tied answer. Full width means all trials. We used 24 swaps on separate copies of each starting shape. <a href="https://github.com/sfrnw/project-emergence/blob/main/research/geometry/matched/data/recovery.csv">Recovery counts ↗</a></figcaption>
+</figure>
+<div class="columns"><p class="opening">A narrow sheet can vibrate like a wider one with shortcuts. So before looking for shortcuts in a network, we wanted to find a flat sheet of the right shape to compare it with. We tried matching the distances between all pairs of dots.</p><p class="text">We could check this idea on sheets whose shapes we knew. We exchanged the ends of two links to make two long connections, keeping neighboring dots on opposite colors. Then we asked which flat sheet had the closest distribution of distances. Even allowing every shape tied for first place, the original was among the winners only 40 times in 600 at this size.</p><p class="text">We also measured how much longer trips became after cutting every link outside a four-sided loop. The cut kept all 108 networks in our main comparison connected. But even nearby damage could lengthen trips, and in a separate control group the cut broke 17 of 24 networks into pieces. A longer trip alone cannot tell us where a shortcut came from.</p></div>
+<h2>Where the evidence ends</h2>
+<p>We stopped before growing new networks. At 100 dots we estimated a 78.5 percent chance of detecting the planned travel difference in 24 independent pairs. Our target was 80 percent. The estimate uses old data and depends on which sheets serve as comparisons.</p>
+</article>
+<aside>
+<div class="rubric">Field notes &nbsp; / &nbsp; 108</div>
+<h3>EXP-084</h3>
+<ul><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2027-01-02_exp084_summary.md">Original summary</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2027-01-02_exp084_technical.md">Technical report</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/negative_results/adversarial_review_exp084.md">Independent review</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/geometry/matched/DEVELOPMENT.md">Development plan</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/geometry/matched/STRESS.md">Later challenges</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/geometry/matched/data/recovery.csv">Shape recovery</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/research/geometry/matched/data/power.csv">Power by comparison</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/verification/check_084.py">Separate replay</a></li></ul>
+<p>Retrospective account based on the original records. The date belongs to the research session.</p>
+<a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
+</aside></div>
+<script src="notebook.js"></script>
+<nav class="turn" aria-label="Read in order"><a rel="prev" href="107.html">← № 107 <span>Two walkers on slipping ground</span></a><a href="index.html#n108">All entries</a><span></span></nav>
+<footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
+</main></body></html>

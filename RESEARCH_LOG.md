@@ -432,3 +432,23 @@ Four Lean modules are [reviewed](reports/negative_results/adversarial_review_lea
 - **Pre-registration (`617a05c`)**: Froze `experiments/EXP-062f/SPECIFICATION.md` (balanced 2x2 factorial over `alpha_+ in {0, 3}` x `t in {0, 2/3}` at `B = 16`, plus `null_B0`, `frozen_flat`, and connected-interior `interior_a3_t12`, unseen seed stream `[62066, 409]`, 16-replica `g`-H-REMD, literal per-walker round-trip tracker, 40/40 snapshot incremental-energy check, coarsening drift, and 18-fold LOSO) together with the frozen Lean 4 challenge `ConnectedQ4HandleChallenge.lean.in` and zero-LP primal-dual graph verifier `check_connected_q4_graphs.py` (`N in {36, 48, 64}`).
 - **Implementation & Formal Proofs (`e5133ae`, `ef5446f`)**: Compiled `ConnectedQ4Handle.lean` (10 new Lean 4.37.1 statements; library now 119 audited statements across 21 modules, zero `sorry`, standard axioms only), built Paper XV (`paper_15_connected_q4_handle_and_crossed_stabilization.pdf`), and passed `7/7` pre-data tests (`tests/test_exp062f.py`).
 - **Primary Run, Verification & Independent Review (`ab04bc2`, `dbf12dc`)**: Completed `126` unseen trajectories (`636.2s`), verified `126/126` terminal graphs via zero-import HiGHS LP (`max_R_err = 8.88e-16`, `max_H_err = 0.0`, `2/2` bit-exact replays). `H104a` (`3/3`) and `H104b` (`3/3`) passed; `H104c` (`3/4`) failed `s2_literal_same_walker_trips` (`107/108` active: `interior_a3_t12_N36_s2` froze in exact flat torus `T(12,0;5,3)`, `min dH = +8.50`). Forensic graph audit uncovered `6/18` literal connected `Q4 - e` handle nucleations in `cell_a0_t23` (`4/4` bipartite `N=36`, `2/4` bipartite `N=48`) vs `0/90` in all other arms. Applied all 4 required revisions from `adversarial_review_exp062f.md`; certified theorems advance `28 -> 29` while Stage 7 `REALITY` stays `1/4` (`18/28` total).
+
+## Session 105 — 2027-01-02
+
+[Perfect sheets against flawed networks](research/astra/valence/limit/REPORT.md) in equilibrium. Exact counts and thermodynamic integration give a balance temperature that falls from 0.5065 at 64 vertices to 0.377 at 256. At T = 0.43 flawed networks win from 144 vertices on. L1 to L4 passed after an amendment. A forecast for 400 vertices is undecided. [Review](reports/negative_results/adversarial_review_session105.md). [Figure](docs/notebook/105.html) · SPACE 3/4 · 18/28.
+
+## Session 106 — 2027-01-02
+
+[EXP-083](reports/daily/2027-01-01_exp083_technical.md) tested finite spectral diagnostics against short paths, shuffles, blocks and thin grids. A change of grid proportions lowered the eight-mode slope by 0.326 without shortcuts. No universal diagnostic cleared the planning gate. [Review](reports/negative_results/adversarial_review_exp083.md). No registered hypothesis or stage credit.
+
+## Session 107 — 2027-01-02
+
+[EXP-080](reports/daily/2027-01-02_exp080_technical.md) put two walkers that exchange link ends on the networks of EXP-075. All four gates pass. Lone walkers slip a sheet and leave it perfect. In 18.9% of random pairs each changes the other's path through links alone. The [review](reports/negative_results/adversarial_review_exp080.md) shows the same mutual action on a fixed sheet with one bit per link, and crossing pairs wear the sheet out. No second REALITY check. [Proofs](mathematics/proofs/links_or_cells.md) say when cells on a fixed network can copy moving links. [Film](docs/notebook/107.html) · 18/28.
+
+## Session 108 — 2027-01-02
+
+[Moving Links and Fixed Cells](reports/negative_results/adversarial_review_paper15.md) needs revision. The independent simulator confirms the passenger construction and finds a counterexample to the revised endpoint count on a 3 by 7 torus.
+
+[EXP-084](reports/daily/2027-01-02_exp084_technical.md) matched 444 primary matrices and 96 paired follow-ups to flat grids. The closest grid rarely recovered the known starting shape after a distant swap. The [review](reports/negative_results/adversarial_review_exp084.md) rejected registration. SCALE remains 2/4.
+
+[Figure](docs/notebook/108.html) · 39 of 600 recovered at 100 dots. Planned travel power was 78.53% against a target of 80%. Total 18/28.

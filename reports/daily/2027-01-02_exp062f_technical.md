@@ -73,3 +73,17 @@
 4. **All 4,320 dynamic snapshots checked**: Maximum incremental-vs-exact energy discrepancy across every snapshot (`40/40` per dynamic trajectory) was `2.27e-13 < 1e-10`.
 5. **Independent zero-import HiGHS LP verification ([`check_062f.py`](../verification/check_062f.py))**: Recomputed exact $\alpha = 1/2$ Ollivier–Ricci curvature and full Hamiltonian on all `126/126` archived terminal graphs (`max_R_err = 8.88e-16`, `max_Rbar_err = 8.88e-16`, `max_skp_err = 8.88e-16`, `max_H_err = 0.0`, `0` mismatches) plus `2/2` bit-exact subprocess replays (`cell_a3_t23_N36_s0`, `cell_a0_t23_N48_s0`).
 6. **Ledger verdict**: Following the [independent skeptical review](../negative_results/adversarial_review_exp062f.md), **Stage 7 `REALITY` remains `1/4`** (`18/28` total).
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

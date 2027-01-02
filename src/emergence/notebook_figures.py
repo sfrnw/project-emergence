@@ -273,6 +273,24 @@ def walkers(gh):
                                  gh+"results/EXP-078/summary.json", "Every walker")
 
 
+def slip(gh):
+    """A lone walker that slips the sheet, a pair beside one of the two alone, and the same score on a fixed sheet with marks."""
+    report = json.loads((ROOT/"results/EXP-080/summary.json").read_text(encoding="utf-8"))
+    bits = json.loads((ROOT/"reports/verification/bits_080.json").read_text(encoding="utf-8"))
+    data = gh+"reports/verification/slip_080.json"
+    film = lambda stem: f'<div class="film" data-pitch="1.2" data-film="{stem}" data-src="data/{stem}.js"></div>'
+    first = figure("The ground slips behind it", film("exp080-slip"),
+                   "The black dot is the walker. Yellow links are new, and the old ones they replace have gone. At the end every square is closed again. "
+                   "The closed sheet is cut open here and laid flat. Links across the cut are not drawn.", data, "Recorded run")
+    second = figure("Alone and together", film("exp080-pair"),
+                    "Both pictures start from the same sheet and the same black walker. On the right a second walker, in yellow, shifts the ground first.", data, "Recorded runs")
+    rows = [("Walkers move links", f"{100*report['apart']:.0f}%", "accent"), ("Walkers only leave marks", f"{100*bits['bits_apart']:.0f}%"),
+            ("Shuffled links", f"{100*report['twin_change']:.0f}%")]
+    return first + second + figure("How often do both lose their way?", "".join(bar(100, *q) for q in rows),
+                                   "Random pairs that changed each other's path and never came closer than three links, averaged over 39 sheets. "
+                                   "In the second row the sheet stays fixed. That test was added by the reviewer.", gh+"results/EXP-080/summary.json", "Every pair")
+
+
 def crash(gh):
     """Two recorded crashes, the table of ends that fit, and the counts on the plane and on the sheets."""
     report = json.loads((ROOT/"results/EXP-081/summary.json").read_text(encoding="utf-8"))
@@ -358,6 +376,36 @@ def handles(gh):
     return movie+figure("The same count, a different kind of damage", "".join(rows),
                         f"Averages over {pair['pairs']} pairs of networks with 100 dots. Each grown network is compared with a perfect sheet in which we swapped nearby links at random until it had the same number of extra handles. "
                         "The comparison was made after the review.", gh+base+"swapped.json", "All pairs")
+
+
+def sheet_limit(gh):
+    """A sheet that dissolves, the fate of two sizes at one temperature and the switch temperature of four sizes."""
+    import numpy as np
+    base = "research/astra/valence/limit/"
+    movie = figure("A perfect sheet falls apart", '<div class="film" data-film="sheet-dissolves" data-src="data/sheet-dissolves.js" data-speed="1.6"></div>',
+                   "One recorded run of our growth rule, started from a perfect sheet of 144 dots and held at temperature 0.50. It was the first of twelve to dissolve. "
+                   "Positions help display the links.", gh+base+"film.json", "Recorded run")
+    plots = []
+    for n, limit, runs in ((48, 100, (("sheet_1", "fix", "Started perfect", 215), ("hot_0", "alt", "Started in disorder", 325))),
+                           (144, 400, (("sheet_6", "fix", "Started perfect", 215), ("hot_0", "alt", "Started in disorder", 325)))):
+        svg = [f'<text x="40" y="16">{n} dots</text>']
+        svg += [f'<path class="rule" d="M40 {150-250*v:g}h384"/><text x="33" y="{154-250*v:g}" text-anchor="end">{100*v:.0f}%</text>' for v in (0, .2, .4)]
+        svg += [f'<text x="{40+96*k}" y="172" text-anchor="middle">{limit*k//4}</text>' for k in range(5)]
+        for name, css, label, at in runs:
+            with np.load(ROOT/base/"fates"/f"{n}_{name}.npz") as z:
+                bent = z["bent"].reshape(-1, len(z["bent"])//200).mean(1)
+            line = " ".join(f"{40+384*(k+.5)/200:.1f},{150-250*min(b, .5):.1f}" for k, b in enumerate(bent))
+            svg.append(f'<g class="{css}"><text x="{at}" y="16">{label}</text><polyline points="{line}"/></g>')
+        plots.append(f'<svg class="lines" data-reveal="40 424 {limit}" data-values="0 100" data-unit="percent of the run" viewBox="0 0 448 182" role="img" '
+                     f'aria-label="{n} dots. Share of bent links over {limit} million steps from two starts.">{"".join(svg)}</svg>')
+    fate = figure("Same temperature, opposite fates", "".join(plots),
+                  "Share of bent links in four runs at temperature 0.50, averaged over short stretches. Time is in million steps. All sixteen small networks were perfect sheets for most of the second half. "
+                  "All twelve large sheets dissolved and none came back within 400 million steps.", gh+base+"fates.json", "All forty runs")
+    kept = json.loads((ROOT/base/"judged.json").read_text(encoding="utf-8"))
+    rows = [(f"{n} dots", t) for n, (t, _) in kept["switch"].items()]
+    return movie+fate+figure("How cold must it be?", "".join(bar(.55, name, f"{t:.2f}") for name, t in rows),
+                             "Below this temperature a perfect sheet is the more likely state, above it a network with flaws. We grew our sheets at 0.43. "
+                             "This compares states in balance and does not say how long a sheet lasts.", gh+base+"judged.json", "All runs")
 
 
 def waiting(gh):
@@ -625,6 +673,46 @@ def differences(n, rel, gh):
                   f"Pink means it lengthened it. The site-only rule used {weight} weight.", gh+rel, "Run data")
 
 
+def spectral_shape(gh):
+    """Keep the first two grids fixed and switch only the last one's shape."""
+    rel = "results/EXP-083/slopes.csv"
+    with (ROOT / rel).open(encoding="utf-8") as f:
+        slopes = {(r["group"], int(r["start"]), int(r["end"])): float(r["slope"])
+                  for r in csv.DictReader(f) if r["metric"] == "low8"}
+    first = slopes["square", 64, 144]
+    assert first == slopes["narrow", 64, 144]
+
+    def panel(group, rows):
+        cols = 256 // rows
+        x, y = (32-cols)*5+10, (16-rows)*5+10
+        grid = "".join(f"M{x+i*10} {y}v{(rows-1)*10}" for i in range(cols))
+        grid += "".join(f"M{x} {y+j*10}h{(cols-1)*10}" for j in range(rows))
+        dots = "".join(f'<circle cx="{x+i*10}" cy="{y+j*10}" r="2.4"/>'
+                       for i in range(cols) for j in range(rows))
+        second = slopes[group, 144, 256]
+        change = second-first
+        bars = "".join(f'<div class="mode-row"><span>{label}</span>'
+                       f'<i style="--score:{100*score:.6f}%"></i><b>{score:.3f}</b></div>'
+                       for label, score in (("64 → 144", first), ("144 → 256", second)))
+        return f"""<div class="mode-panel mode-{group}">
+<svg viewBox="0 0 330 170" role="img" aria-label="{rows} rows of {cols} dots, with opposite edges joined">
+<path d="{grid}" fill="none" stroke="currentColor" stroke-width=".8"/>
+<g fill="currentColor">{dots}</g></svg>
+<div class="mode-scores">{bars}<strong>Score {'rises' if change > 0 else 'falls'} by {abs(change):.2f}</strong></div>
+</div>"""
+
+    controls = f"""<fieldset class="mode-choice"><legend>Arrange the last 256 dots</legend>
+<input type="radio" name="shape105" id="wide105"><label for="wide105">16 × 16</label>
+<input type="radio" name="shape105" id="long105" checked><label for="long105">8 × 32</label>
+{panel("square", 16)}{panel("narrow", 8)}</fieldset>"""
+    return figure("Same number of dots, different shape", controls,
+                  "Start with an 8 by 8 square, then a 12 by 12 square. Switch the last sheet. "
+                  "Opposite edges join up. We left those links out of the drawing. "
+                  "The first bar shows the score from 64 to 144 dots. The second shows what happens next. "
+                  "A full bar stands for a score of one.",
+                  gh+rel, "Measured slopes")
+
+
 def rewind_spread(gh):
     rel = "results/EXP-071d/summary.json"
     report = json.loads((ROOT/rel).read_text(encoding="utf-8"))
@@ -679,6 +767,8 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
+    if n == 105:
+        return sheet_limit(gh)
     if n == 99:
         return handles(gh)
     if n == 96:
@@ -822,6 +912,24 @@ def illustration(note, gh, charts, movies):
             "All 80 runs",
         )
         return film_plate + bars_plate
+    if n == 106:
+        return spectral_shape(gh)
+    if n == 108:
+        rel = "research/geometry/matched/data/recovery.csv"
+        rows = [r for r in csv_rows(rel) if r["kind"] == "parity" and r["k"] == "1"]
+        if [int(r["n"]) for r in rows] != [64, 100, 144]:
+            raise ValueError("Missing or repeated recovery comparison")
+        bars = []
+        for r in rows:
+            for field, label in (("chosen", "chosen"), ("included", "among nearest")):
+                bars.append(bar(1, f'{r["n"]} dots, {label}', f'{r[field]}/{r["count"]}'))
+        return figure("How often did we find the original sheet?", "".join(bars),
+                      "Each pair of bars covers one size after a single distant swap. The first accepts "
+                      "one answer in a fixed order. The second accepts every tied answer. Full width means "
+                      "all trials. We used 24 swaps on separate copies of each starting shape.",
+                      gh + rel, "Recovery counts")
+    if n == 107:
+        return slip(gh)
     if n == 103:
         return crash(gh)
     if n == 101:

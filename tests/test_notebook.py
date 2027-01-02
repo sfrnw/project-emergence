@@ -112,3 +112,18 @@ def test_dates_cross_the_new_year():
     from datetime import date
     from emergence.build_notebook import anchor
     assert anchor(date(2026, 12, 31)) == "day31" and anchor(date(2027, 1, 1)) == "day2027-01-01"
+
+
+def test_every_film_spreads_its_dots():
+    """A film without a stored layout would draw all dots in a few places."""
+    import json
+    from pathlib import Path
+    data = Path(__file__).resolve().parents[1]/"docs/notebook/data"
+    for path in sorted(data.glob("*.js")):
+        text = path.read_text(encoding="utf-8")
+        for panel in json.loads(text[text.index("]=")+2:].rstrip().rstrip(";"))["panels"]:
+            for frame in panel["f"]:
+                if "x" in frame:
+                    x, n = frame["x"], panel["n"]
+                    assert len(x) == 3*n, path.name
+                    assert len({tuple(x[i:i+3]) for i in range(0, 3*n, 3)}) >= .9*n, (path.name, panel["title"])

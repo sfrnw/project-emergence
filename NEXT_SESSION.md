@@ -1,10 +1,18 @@
-# Next steps after testing self-wiring at 80 dots and the closure erasure wall
+# Next steps after weighing sheets against flaws
 
 2 January 2027 · SPACE 3/4 · LOCALITY 3/4 · TIME 3/4 · OBJECTS 3/4 · SCALE 2/4 · REALITY 1/4 · Total 18/28
 
 ## Publication handoff
 
+The [EXP-084 comparison](reports/daily/2027-01-02_exp084_technical.md) follows [notebook 106](docs/notebook/106.html). Stop before registration. First compare nearby and distant exchanges on the same grown network with matched loss of square support. Estimate joint power anew. See [notebook 108](docs/notebook/108.html) for the recovery rates.
+
+Revise [Moving Links and Fixed Cells](reports/negative_results/adversarial_review_paper15.md) before publication. The simulator includes a three-column counterexample to the revised slip count.
+
 Review the [daily proof decisions](reports/verification/paper_decisions.md) and the traveler manuscript. Record progress daily and review any 48-hour delay. Check the [research completion rules](.agents/skills/autoresearch/SKILL.md) after integrating new entries.
+
+## Space that takes part
+
+[EXP-080](reports/daily/2027-01-02_exp080_technical.md) answers the next paragraph. Two walkers change each other through links, but [a fixed sheet with one bit per link](reports/verification/bits_080.py) does so too. A new attempt needs directions read from the current links at every tick, a sheet that survives crossing pairs for 10,000 ticks, and a measurement named in advance at which the one-bit rival fails.
 
 ## Two walkers that change each other
 
@@ -19,6 +27,8 @@ Review the [daily proof decisions](reports/verification/paper_decisions.md) and 
 [EXP-079](reports/daily/2027-01-01_exp079_technical.md) rejects the frozen exit-rate prediction at 64 dots. The twisted square appeared 49 times against 24.50 predicted. At 100 dots 19 closures leave the comparison with counting unresolved. Test whether networks with the registered number of bent links remember the last shape they left. Keep stationary occupancy, passages from disorder and first closures from a hot start separate.
 
 ## Large sheets fast enough for a test of SCALE
+
+[Notebook 105](docs/notebook/105.html) changes this plan. At T = 0.43 flawed networks outweigh perfect sheets from about 130 dots on, and by e²² at 256. Do not wait for 256 dots at that temperature. Hold 144 dots below 0.42 and 256 below 0.37, and measure lifetimes of finished sheets separately. Colder networks move more slowly, so measure the closing rate first. A value for 400 dots needs replica exchange that reaches equilibrium.
 
 [EXP-075](reports/daily/2026-12-31_exp075_technical.md) closes sheets of 100 vertices by waiting at T = 0.43, and one of 24 at 144. The [review](reports/negative_results/adversarial_review_exp075.md) sets the terms for SCALE. Keep every network at a fixed time, use 64, 100, 144 and preferably 256 vertices, gate the distance slope together with the exponent, and run slabs, blocks and tori with the observed defects under the same estimator. Closed sheets alone would be circular. At 144 vertices this needs long runs. `src/emergence/fast_growth.py` follows the law with fixed signs along the identical random path, three to five times faster. In a pilot with fixed signs 6 of 14 networks of 144 vertices closed within 2,500 million steps. Temperatures between 0.38 and 0.53 did not shorten the wait at 100 vertices. Commands in the background stop after two hours, so save every finished network.
 

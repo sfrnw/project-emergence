@@ -18,7 +18,10 @@ SOURCES = ROOT / "reports/notebook"
 OUT = ROOT / "docs/notebook"
 GH = "https://github.com/sfrnw/project-emergence/blob/main/"
 EXPERIMENTS = """020+020b+020c 022b 024 026 028 030 032 034 036 038
-040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94 076 session96 077 071b session99 078 079 071c+071d 081 066c""".split()
+040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94 076 session96 077 071b session99 078 079 071c+071d 081 066c session105 083 080 084""".split()
+
+
+ISSUES = dict(enumerate(EXPERIMENTS, start=42))
 
 
 def sources(n):
@@ -30,7 +33,7 @@ def sources(n):
 
     if n <= 6:
         add("Research log", "RESEARCH_LOG.md")
-    record = f"session{n}" if n < 42 else EXPERIMENTS[n-42]
+    record = f"session{n}" if n < 42 else ISSUES[n]
     ids = [record] if record.startswith("session") else ["exp"+s for s in record.split("+")]
     day = date(2026, 12, 23)
     for key in ids:
@@ -100,11 +103,24 @@ def sources(n):
         add("Every trajectory", "results/EXP-070j/summary.json")
         add("Independent comparator", "reports/verification/check_070j.py")
         add("Complete paired replay", "reports/verification/replay_070j.py")
+    if ids == ["exp062e"]:
+        add("Later crossed comparison", "reports/daily/2027-01-02_exp062f_summary.md")
+        add("Curvature and averaging apart", "reports/daily/2027-01-02_exp062f_technical.md")
+        add("Review of the crossed comparison", "reports/negative_results/adversarial_review_exp062f.md")
+    if n == 85:
+        add("Later comparison of network vibrations", "reports/daily/2027-01-01_exp083_summary.md")
+        add("Spectra and shortcut controls", "reports/daily/2027-01-01_exp083_technical.md")
+        add("Review of the spectral comparison", "reports/negative_results/adversarial_review_exp083.md")
     if n == 83:
         add("Individual returns", "reports/verification/parity_071.py")
         add("Pre-run clarification", "experiments/EXP-071/ADDENDUM.md")
         add("Independent replay", "reports/verification/check_071.py")
         add("All draws and exclusions", "results/EXP-071/summary.json")
+    if n == 105:
+        base = "research/astra/valence/limit/"
+        for label, file in (("Frozen test", "SPECIFICATION.md"), ("Amendment", "AMENDMENT.md"), ("Forecast", "FORECAST.md"), ("Full report", "REPORT.md"), ("Proof", "PROOF.md"),
+                            ("Separate check", "check.py"), ("All numbers", "judged.json")):
+            add(label, base + file)
     if n == 99:
         base = "research/astra/valence/handles/"
         for label, file in (("Frozen test", "SPECIFICATION.md"), ("Full report", "REPORT.md"), ("Proof", "PROOF.md"), ("Reading a surface", "read.py"),
@@ -126,6 +142,29 @@ def sources(n):
         add("Mean replay", "reports/verification/check_071c.py")
         add("All 22 comparisons", "results/EXP-071c/summary.json")
         add("Run code", "experiments/EXP-071c/run.py")
+    if n == 106:
+        add("First development plan", "research/geometry/spectrum/SPECIFICATION.md")
+        add("Measured slopes", "results/EXP-083/slopes.csv")
+        add("Grids and networks", "results/EXP-083/features.csv")
+        add("Short cooling check", "results/EXP-083/quarter.json")
+        add("Switch counts", "results/EXP-083/rounding.json")
+        add("Separate check", "reports/verification/check_083.py")
+        add("Follow-up with matched sheets", "reports/daily/2027-01-02_exp084_summary.md")
+        add("Matched measurements and power", "reports/daily/2027-01-02_exp084_technical.md")
+        add("Review of the matched comparison", "reports/negative_results/adversarial_review_exp084.md")
+    if n == 108:
+        add("Development plan", "research/geometry/matched/DEVELOPMENT.md")
+        add("Later challenges", "research/geometry/matched/STRESS.md")
+        add("Shape recovery", "research/geometry/matched/data/recovery.csv")
+        add("Power by comparison", "research/geometry/matched/data/power.csv")
+        add("Separate replay", "reports/verification/check_084.py")
+    if n == 107:
+        add("Proofs", "mathematics/proofs/links_or_cells.md")
+        add("Review of Moving Links and Fixed Cells", "reports/negative_results/adversarial_review_paper15.md")
+        add("Independent simulator", "reports/verification/paper15_check.py")
+        add("Separate check", "reports/verification/check_080.py")
+        add("The fixed sheet with marks", "reports/verification/bits_080.py")
+        add("Every pair", "results/EXP-080/summary.json")
     if n == 103:
         add("Proof", "mathematics/proofs/head_on_lines_rewind.md")
         add("Separate check", "reports/verification/check_081.py")
@@ -268,9 +307,12 @@ def anchor(day):
 
 def archive(notes):
     groups = defaultdict(list)
+    last = date.min
     for r in notes:
         n = r["n"]
-        groups[r["day"]].append(f"""<li id="n{n}" data-ref="{h(r['ref'])}">
+        # A study may be finished before one with a lower number. The archive keeps the numbers in order.
+        last = max(last, r["day"])
+        groups[last].append(f"""<li id="n{n}" data-ref="{h(r['ref'])}">
 <a class="entry" href="{link(n)}"><span class="folio">№ {n}</span>
 <span><strong>{h(r["title"])}</strong><span class="lead">{h(r["lead"])}</span></span>
 <span aria-hidden="true" class="arrow">→</span></a></li>""")

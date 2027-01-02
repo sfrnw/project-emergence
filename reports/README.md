@@ -19,6 +19,8 @@ Read the summary for the finding and the technical report for the controls. Earl
 
 ## Objects and collisions
 
+[Moving Links and Fixed Cells, draft review](negative_results/adversarial_review_paper15.md) | [Simulator](verification/paper15_check.py)
+
 - Session 11 | [summary](daily/2026-12-23_session11_summary.md) | [technical](daily/2026-12-23_session11_technical.md) | [review](negative_results/adversarial_review_session11.md)
 - Session 17 | [summary](daily/2026-12-23_session17_summary.md) | [technical](daily/2026-12-23_session17_technical.md) | [review](negative_results/adversarial_review_session17.md)
 - Session 18 | [summary](daily/2026-12-24_session18_summary.md) | [technical](daily/2026-12-24_session18_technical.md) | [review](negative_results/adversarial_review_session18.md)
@@ -27,6 +29,7 @@ Read the summary for the finding and the technical report for the controls. Earl
 - Session 23 | [summary](daily/2026-12-24_session23_summary.md) | [technical](daily/2026-12-24_session23_technical.md) | [review](negative_results/adversarial_review_session23.md)
 - EXP-076 | [summary](daily/2026-12-31_exp076_summary.md) | [technical](daily/2026-12-31_exp076_technical.md) | [review](negative_results/adversarial_review_exp076.md)
 - EXP-078 | [summary](daily/2027-01-01_exp078_summary.md) | [technical](daily/2027-01-01_exp078_technical.md) | [review](negative_results/adversarial_review_exp078.md)
+- EXP-080 | [summary](daily/2027-01-02_exp080_summary.md) | [technical](daily/2027-01-02_exp080_technical.md) | [review](negative_results/adversarial_review_exp080.md)
 - EXP-081 | [summary](daily/2027-01-01_exp081_summary.md) | [technical](daily/2027-01-01_exp081_technical.md) | [review](negative_results/adversarial_review_exp081.md)
 
 ## Locality and persistent links
@@ -100,6 +103,8 @@ Read the summary for the finding and the technical report for the controls. Earl
 - EXP-075 | [summary](daily/2026-12-31_exp075_summary.md) | [technical](daily/2026-12-31_exp075_technical.md) | [review](negative_results/adversarial_review_exp075.md)
 - EXP-077 | [summary](daily/2026-12-31_exp077_summary.md) | [technical](daily/2026-12-31_exp077_technical.md) | [review](negative_results/adversarial_review_exp077.md)
 - EXP-079 | [summary](daily/2027-01-01_exp079_summary.md) | [technical](daily/2027-01-01_exp079_technical.md) | [review](negative_results/adversarial_review_exp079.md)
+- EXP-083 | [summary](daily/2027-01-01_exp083_summary.md) | [technical](daily/2027-01-01_exp083_technical.md) | [review](negative_results/adversarial_review_exp083.md)
+- EXP-084 | [summary](daily/2027-01-02_exp084_summary.md) | [technical](daily/2027-01-02_exp084_technical.md) | [review](negative_results/adversarial_review_exp084.md)
 
 ## Exchange between copies
 
@@ -122,7 +127,6 @@ Read the summary for the finding and the technical report for the controls. Earl
 - EXP-062c | [summary](daily/2026-12-29_exp062c_summary.md) | [technical](daily/2026-12-29_exp062c_technical.md) | [review](negative_results/adversarial_review_exp062c.md)
 - EXP-062d | [summary](daily/2026-12-29_exp062d_summary.md) | [technical](daily/2026-12-29_exp062d_technical.md) | [review](negative_results/adversarial_review_exp062d.md)
 - EXP-062e | [summary](daily/2026-12-29_exp062e_summary.md) | [technical](daily/2026-12-29_exp062e_technical.md) | [review](negative_results/adversarial_review_exp062e.md)
-- EXP-062f | [summary](daily/2027-01-02_exp062f_summary.md) | [technical](daily/2027-01-02_exp062f_technical.md) | [review](negative_results/adversarial_review_exp062f.md)
 
 ## Combined tests
 
@@ -142,5 +146,6 @@ Read the summary for the finding and the technical report for the controls. Earl
 
 ## Recent reports
 
-- exp066c | [summary](daily/2027-01-02_exp066c_summary.md) | [technical](daily/2027-01-02_exp066c_technical.md) | [review](negative_results/adversarial_review_exp066c.md)
 - exp062f | [summary](daily/2027-01-02_exp062f_summary.md) | [technical](daily/2027-01-02_exp062f_technical.md) | [review](negative_results/adversarial_review_exp062f.md)
+- exp066c | [summary](daily/2027-01-02_exp066c_summary.md) | [technical](daily/2027-01-02_exp066c_technical.md) | [review](negative_results/adversarial_review_exp066c.md)
+- session105 | [summary](daily/2027-01-02_session105_summary.md) | [technical](daily/2027-01-02_session105_technical.md) | [review](negative_results/adversarial_review_session105.md)

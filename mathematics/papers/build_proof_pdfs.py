@@ -742,7 +742,7 @@ def build_drafts() -> None:
     for src in sorted((PAPERS_DIR / "drafts").glob("*.md")):
         with tempfile.TemporaryDirectory(prefix="emergence_drafts_", ignore_cleanup_errors=True) as tmp:
             page = Path(tmp) / f"{src.stem}.html"
-            page.write_text(build_single_paper({"file": f"../drafts/{src.name}"})[1], encoding="utf-8")
+            page.write_text(build_single_paper({"file": f"../drafts/{src.name}", "date": "Draft, January 2027"})[1], encoding="utf-8")
             render_html_to_pdf(find_browser(), page, src.with_suffix(".pdf"), Path(tmp))
         print(f"Built draft {src.stem}.pdf")
 

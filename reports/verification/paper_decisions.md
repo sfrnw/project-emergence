@@ -4,6 +4,8 @@ This is a live index of [proof notes](../../mathematics/proofs/). A row records 
 
 ## Daily digest, 2 January 2027
 
+The [moving-link review](../negative_results/adversarial_review_paper15.md) calls for revision before publication. [EXP-084](../daily/2027-01-02_exp084_technical.md) remains a numerical development study. Keep the elementary observation about lost square support with its data. Neither adds a paper or a certified theorem.
+
 The collection covers **108 statements in 15 published papers** following the addition of [Paper XV](../../mathematics/papers/paper_15_connected_q4_handle_and_crossed_stabilization.pdf) (`ConnectedQ4Handle.lean`, 10 statements certified after independent review [adversarial_review_exp062f.md](../negative_results/adversarial_review_exp062f.md) and required prose revisions). The Lean 4 library now covers **119 audited statements across 21 modules**, and the project advances to **29 credited theorems** (closing the connected-sector gap of Paper XIII). Earlier the same day `FlatSheetLocalBarrier.lean` (7 integer-arithmetic and list-quantization identities) entered the Lean inventory while remaining deferred as an elementary corollary of Theorems #19 and #20 ([`adversarial_review_exp066c.md`](../negative_results/adversarial_review_exp066c.md)). The 11 Lean statements outside the 15-paper collection are the 4 classical tied-shape statements in `ShapeCounting.lean` and the 7 arithmetic barrier identities in `FlatSheetLocalBarrier.lean`.
 
 ### Previous digest (1 January 2027)
@@ -45,11 +47,17 @@ This initial inventory records editorial decisions on 1 January, without assigni
 | [Capacity](../../mathematics/proofs/saturation_capacity_and_dimension_obstruction.md) | Defer | Verify which dimensions and local constraints are excluded. |
 | [Fission](../../mathematics/proofs/unconstrained_flat_surface_fission_theorem.md) | Defer | Compare connected and unrestricted cases. |
 | [Sheets or chains](../../mathematics/proofs/zero_action_sheets_or_chains.md) | Defer | Compare assumptions with the closed-surface note. |
+<<<<<<< HEAD
 | [Flat-sheet local barriers](../../mathematics/proofs/flat_sheet_local_barrier_theorem.md) | Defer (2 January) | Elementary arithmetic corollary of V/VI (`FlatSheetLocalBarrier.lean`, 7 statements); independent review declined standalone paper and kept credited theorems at 28. |
 | [Connected hypercube handles](../../mathematics/proofs/connected_q4_handle_obstruction_theorem.md) | XV (2 January) | Connected-sector $Q_4$-handle obstruction, tighter window $\gamma < Bt < \frac{2}{3}\gamma + 2\alpha_+$, and additive separation (`ConnectedQ4Handle.lean`, 10 statements; primal-dual graph checks separate). Certified after review revisions; raises credited theorems to 29. |
+=======
+| [Links or cells](../../mathematics/proofs/links_or_cells.md) | Revise, 2 January | [Study review](../negative_results/adversarial_review_exp080.md) and [draft review](../negative_results/adversarial_review_paper15.md). Tighten the local ring and strip hypotheses, define the simultaneous signs, correct the induction at contact and specify uniform locality before resubmitting the [draft](../../mathematics/papers/drafts/moving_links_and_fixed_cells.md). |
+>>>>>>> relay/matter-geometry
 
 ## Other proof candidates at handoff
 
+- 2 January 2027 · [No perfect sheet at a fixed temperature](../../research/astra/valence/limit/PROOF.md). **Defer.** The [independent review](../negative_results/adversarial_review_session105.md) accepted the proof. The mechanism is due to Chen and Plotkin, and the note adapts it. Next step: combine it with [growing inverse temperature](../../mathematics/proofs/flat_sheets_need_growing_beta.md) and the measured balance temperatures in one short paper, or leave both as background. Blocker: the original papers of O'Neil and of Norine and colleagues must be read in full first. No Lean proof. Review by 4 January.
+- [EXP-083](../daily/2027-01-01_exp083_technical.md) supplies a numerical counterexample on periodic grids and a power study. Keep the example with the measurements. The grid spectrum is classical. No new proof or manuscript is claimed.
 - [Handle reading](../../research/astra/valence/handles/PROOF.md) stays a working note pending review of the exceptions to the rim argument.
 - [Walker obstruction](../daily/2027-01-01_exp078_technical.md) stays with the study until separately reviewed as a mathematical result.
 - [Stationary passages](../daily/2027-01-01_exp079_technical.md) supply background for a failed prediction. Keep the distinction between stationary and fresh starts.

@@ -52,6 +52,10 @@ Here a symmetry is a relabeling that leaves the graph unchanged. The proof credi
 * **First closures.** [REFUTED] [EXP-077](../reports/negative_results/adversarial_review_exp077.md) tested 433 grown sheets. The shortest loops came close, yet the exact shape test rejected pure counting. The registered checks were too weak to catch this discrepancy.
 * **Exits and returns.** [REFUTED] The [locked EXP-079 forecast](../experiments/EXP-079/GROWTH_LOCK.md) combined counting with measured exits. It failed at 64 dots. At 100 dots, 19 of 32 runs closed before the deadline. The [independent review](../reports/negative_results/adversarial_review_exp079.md) leaves that comparison with counting unresolved and retains the stationary path-reversal identity.
 
+### How cold must a large sheet be?
+
+[DERIVED] At fixed temperature the equilibrium share of perfect sheets is at most exp(−N(ln N − 1 − ln 3 − 5/T) + O(ln N)). The share of networks on surfaces with boundedly many handles [goes to zero too](../research/astra/valence/limit/PROOF.md). The mechanism is known. [Chen and Plotkin](https://doi.org/10.1103/PhysRevD.87.084011) derived a transition temperature proportional to 1/ln N in another model, and [Conrady](https://arxiv.org/abs/1009.3195) saw it fall. The proof uses [O'Neil's count](https://doi.org/10.1090/s0002-9904-1969-12393-1) of matrices and the theorem of [Norine, Seymour, Thomas and Wollan](https://doi.org/10.1016/j.jctb.2006.01.006) on minor-closed families. It extends the project's [earlier bound](proofs/flat_sheets_need_growing_beta.md). [OBSERVED] [Exact counts with integration](../research/astra/valence/limit/REPORT.md) place the balance at T = 0.5065, 0.4506, 0.4215 and 0.377 for 64, 100, 144 and 256 dots. The [review](../reports/negative_results/adversarial_review_session105.md) rejected a value for 400 dots. No Lean proof.
+
 ### How do flaws change the surface?
 
 [OBSERVED] In [Notebook 99](../research/astra/valence/handles/REPORT.md), a specified rule for joining gaps among squares read 140 eligible networks as closed surfaces. At comparable handle count, flaws clustered in fewer large faces than in randomly damaged sheets. The [review](../reports/negative_results/adversarial_review_session99.md) notes related work by Kelly, Trugenberger and Biancalana. A different face rule sometimes gave a smaller count. A local change can create a handle. Slow healing remains possible. Lean checks arithmetic conditional on assumed identities here. The surface reading needs its own justification.
@@ -84,6 +88,12 @@ The [original reference map](https://github.com/sfrnw/project-emergence/blob/db1
 [OBSERVED] Early Critters patches emitted tracks in both time directions in the [week-one replay](../reports/negative_results/cross_model_audit_astra_week1.md). [Detector repairs](../reports/verification/README.md) and [contact-relative tests](../reports/negative_results/adversarial_review_session23.md) limit claims about survival. A matching shape need not be the same individual. The traveler proofs above give sufficient conditions for particular motion.
 
 ### Scale · 2/4
+
+The [spectrum of periodic grids](https://arxiv.org/abs/0806.2014) depends on the lengths of the sides. [EXP-083](../reports/daily/2027-01-01_exp083_technical.md) gives a finite example. A drop in the slope of the first eight modes can result from a change of proportions alone. The comparison with self-grown networks is empirical.
+
+[EXP-084](../reports/daily/2027-01-02_exp084_technical.md) compared exact sheets and nearest distance distributions. The latter can select a different shape after one swap. The travel score detects lost square support, with no theorem identifying distant links or dimension.
+
+The [review of Moving Links and Fixed Cells](../reports/negative_results/adversarial_review_paper15.md) accepts the builder construction under uniform local insertion and readout. The fixed-graph speed limit is standard. The geometric claims need stronger assumptions on local rings and strip periods. The draft remains under revision.
 
 [Onsager](https://doi.org/10.1103/PhysRev.65.117), [Fortuin and Kasteleyn](https://doi.org/10.1016/0031-8914(72)90045-6) and [Wolff](https://doi.org/10.1103/PhysRevLett.62.361) supply grid benchmarks and methods. [OBSERVED] [Three grid rules](../reports/negative_results/adversarial_review_session20.md) gave similar exponents. A [comparison on grown networks](../reports/negative_results/adversarial_review_exp073.md) found that rival structures could give similar growth while distances scaled differently.
 

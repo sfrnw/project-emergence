@@ -86,9 +86,11 @@ Each study starts with a prediction and a way to disprove it. The public record 
 - **What worked:** Two programs for the same magnet (`Wolff` and `Glauber`) agreed, as they must, and a different rule out of equilibrium (`Noisy Majority`) followed the same critical law across `160/160` converged runs ([`EXP-006d`](reports/daily/2026-12-24_session20_technical.md)), cleanly separate from mean-field networks.
 - On [84 networks that grew their own links](reports/daily/2026-12-30_exp072_summary.md), three rules turned from noise to order within 3 percent of the grid value, as expected for networks that look like a grid from close by. Shuffled links moved the turn. [Slide the coupling](https://sfrnw.github.io/project-emergence/notebook/084.html).
 - On [72 larger networks](reports/daily/2026-12-30_exp073_summary.md), up to 144 dots, order grew with size almost as on a sheet. [Watch one wire itself](https://sfrnw.github.io/project-emergence/notebook/085.html).
+- [One swap can hide the shape](reports/daily/2027-01-02_exp084_summary.md). At 100 dots, matching trip lengths picked the original sheet only 39 times in 600 after a distant exchange of links.
 - **The catch:** The average trip between dots stays almost as short as in a solid. A sheet with a few shortcuts would look the same, so a shared law at large scale is not shown and the score stays at `2/4`.
 
 ### Stage 7 · REALITY (`1/4`, One finite-model effect) — *One unified rule for everything*
+- [Big sheets need more cold](https://sfrnw.github.io/project-emergence/notebook/105.html). At one temperature small sheets close again and again while large ones fall apart. [How we counted](research/astra/valence/limit/REPORT.md)
 - [Flaws stick together](https://sfrnw.github.io/project-emergence/notebook/099.html). Unfinished sheets are closed surfaces of a stranger kind, and their damage gathers in few places. [Why](research/astra/valence/handles/PROOF.md)
 - [One new link](https://sfrnw.github.io/project-emergence/notebook/096.html) cannot lower the peak for the 56 starts on the eight by eight grid. [Five cases](research/astra/valence/oneadd/REPORT.md)
 - [Eight places to open a link](https://sfrnw.github.io/project-emergence/notebook/094.html) give the same reversal cost. [Why more deletions cannot help](research/astra/valence/balance/PROOF.md)
