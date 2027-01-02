@@ -626,7 +626,7 @@ def run_family_bundle(task: dict) -> tuple[list[dict], dict[str, np.ndarray]]:
         "p1_rms_kappa": float(p1_rms),
         "p1_mean_dist": float(p1_md),
         "p1_mean_dist_bip_shuf": float(sh1_b["mean_dist"]),
-        "p1_sq_bip_shuf": float(sh1_b["squares"]),
+        "p1_sq_bip_shuf": float(sh1_b["sq"]),
         "p1_dist_ratio_bip": float(p1_dr_bip),
         "w0_on_A1_mean": float(w0_on_A1),
     }
