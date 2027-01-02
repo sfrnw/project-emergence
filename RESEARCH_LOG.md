@@ -444,3 +444,9 @@ Four Lean modules are [reviewed](reports/negative_results/adversarial_review_lea
 ## Session 107 — 2027-01-02
 
 [EXP-080](reports/daily/2027-01-02_exp080_technical.md) put two walkers that exchange link ends on the networks of EXP-075. All four gates pass. Lone walkers slip a sheet and leave it perfect. In 18.9% of random pairs each changes the other's path through links alone. The [review](reports/negative_results/adversarial_review_exp080.md) shows the same mutual action on a fixed sheet with one bit per link, and crossing pairs wear the sheet out. No second REALITY check. [Proofs](mathematics/proofs/links_or_cells.md) say when cells on a fixed network can copy moving links. [Film](docs/notebook/107.html) · 18/28.
+
+## Follow-up work — 2027-01-02
+
+[Moving Links and Fixed Cells](reports/negative_results/adversarial_review_paper15.md) needs revision. The independent simulator confirms the passenger construction and finds a counterexample to the revised endpoint count on a 3 by 7 torus.
+
+[EXP-084](reports/daily/2027-01-02_exp084_technical.md) matched 444 primary matrices and 96 paired follow-ups to flat grids. The closest grid rarely recovered the known starting shape after a distant swap. The [review](reports/negative_results/adversarial_review_exp084.md) rejected registration. SCALE remains 2/4.

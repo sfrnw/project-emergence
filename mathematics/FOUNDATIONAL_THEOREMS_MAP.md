@@ -91,6 +91,10 @@ The [original reference map](https://github.com/sfrnw/project-emergence/blob/db1
 
 The [spectrum of periodic grids](https://arxiv.org/abs/0806.2014) depends on the lengths of the sides. [EXP-083](../reports/daily/2027-01-01_exp083_technical.md) gives a finite example. A drop in the slope of the first eight modes can result from a change of proportions alone. The comparison with self-grown networks is empirical.
 
+[EXP-084](../reports/daily/2027-01-02_exp084_technical.md) compared exact sheets and nearest distance distributions. The latter can select a different shape after one swap. The travel score detects lost square support, with no theorem identifying distant links or dimension.
+
+The [review of Moving Links and Fixed Cells](../reports/negative_results/adversarial_review_paper15.md) accepts the builder construction under uniform local insertion and readout. The fixed-graph speed limit is standard. The geometric claims need stronger assumptions on local rings and strip periods. The draft remains under revision.
+
 [Onsager](https://doi.org/10.1103/PhysRev.65.117), [Fortuin and Kasteleyn](https://doi.org/10.1016/0031-8914(72)90045-6) and [Wolff](https://doi.org/10.1103/PhysRevLett.62.361) supply grid benchmarks and methods. [OBSERVED] [Three grid rules](../reports/negative_results/adversarial_review_session20.md) gave similar exponents. A [comparison on grown networks](../reports/negative_results/adversarial_review_exp073.md) found that rival structures could give similar growth while distances scaled differently.
 
 ### Reality · 1/4

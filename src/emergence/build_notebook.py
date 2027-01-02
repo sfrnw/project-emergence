@@ -149,8 +149,13 @@ def sources(n):
         add("Short cooling check", "results/EXP-083/quarter.json")
         add("Switch counts", "results/EXP-083/rounding.json")
         add("Separate check", "reports/verification/check_083.py")
+        add("Follow-up with matched sheets", "reports/daily/2027-01-02_exp084_summary.md")
+        add("Matched measurements and power", "reports/daily/2027-01-02_exp084_technical.md")
+        add("Review of the matched comparison", "reports/negative_results/adversarial_review_exp084.md")
     if n == 107:
         add("Proofs", "mathematics/proofs/links_or_cells.md")
+        add("Review of Moving Links and Fixed Cells", "reports/negative_results/adversarial_review_paper15.md")
+        add("Independent simulator", "reports/verification/paper15_check.py")
         add("Separate check", "reports/verification/check_080.py")
         add("The fixed sheet with marks", "reports/verification/bits_080.py")
         add("Every pair", "results/EXP-080/summary.json")
