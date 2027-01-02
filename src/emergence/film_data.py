@@ -304,7 +304,7 @@ def record(stem):
         near = lambda a, b: abs(place[a]-place[b]).max() == 1
         whole = [tuple(e) for e in run["edges"] if abs(place[e[0]]-place[e[1]]).sum() == 1]
         x, panels = pack(settle(np.column_stack([place, 0*place[:, 0]]))), []
-        names = (("slip", "One walker, 100 dots"),) if stem == "exp080-slip" else (("alone", "The red walker alone"), ("together", "Both walkers together"))
+        names = (("slip", "One walker, 100 dots"),) if stem == "exp080-slip" else (("alone", "The black walker alone"), ("together", "Both walkers together"))
         for key, title in names:
             frames = []
             for f in run[key]:
