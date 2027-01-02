@@ -99,8 +99,9 @@ def test_lean_lake_build_and_axiom_audit() -> None:
         assert not disallowed, f"Disallowed axioms {disallowed} in {thm_name}"
     requested = re.findall(r"^#print axioms (\S+)", (LEAN_DIR / "CheckAxioms.lean").read_text(encoding="utf-8"), re.M)
     reported = re.findall(r"'([^']+)' (?:does not depend on any|depends on) axioms", ax_res.stdout)
-    assert len(set(requested)) == len(requested) == checked == 127
+    assert len(set(requested)) == len(requested) == checked == 134
     assert sorted(reported) == sorted(requested)
+    assert sum(name.startswith("Emergence.SynapticInertiaFlatBarrier.") for name in reported) == 7
     assert sum(name.startswith("Emergence.FlatSurfaceDistanceBound.") for name in reported) == 8
     assert sum(name.startswith("Emergence.FlatSheetLocalBarrier.") for name in reported) == 7
     assert sum(name.startswith("Emergence.LambdaScaleHremdPumping.") for name in reported) == 7
