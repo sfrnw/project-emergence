@@ -881,6 +881,7 @@ def build_dashboard() -> Path:
     <a class="brand" href="#top">emergence</a>
     <nav class="nav-links" aria-label="Primary navigation">
       <a href="notebook/index.html">Notebook</a>
+      <a href="proofs/index.html">Proofs &amp; papers</a>
       <a href="#watch-space">§ 1 Space</a>
       <a href="#scoreboard">§ 2 Scoreboard ({count})</a>
       <a href="#visual-stories">§ 3 Stories</a>
@@ -2042,7 +2043,7 @@ function renderHeader() {{
   const items = [
     [st.sessions, "Sessions", GH + "/tree/main/reports/daily"],
     [st.experiments, "Suites", GH + "/tree/main/experiments"],
-    [st.proved_theorems, "Certified Proofs", GH + "/tree/main/mathematics/proofs"],
+    [st.proved_theorems, "Certified Proofs", "proofs/index.html"],
     [st.refuted_hypotheses, "Refuted Claims", GH + "/tree/main/reports/negative_results"],
     [st.role6_audits, "Skeptic Audits", GH + "/tree/main/reports/negative_results"],
     [st.tests_passed + "/" + st.tests_passed, "Tests Passing", GH + "/tree/main/tests"]
@@ -2202,6 +2203,8 @@ if (window.Plotly) renderPlots();
 </html>
 """
     from emergence.build_notebook import build as build_notebook
+    from emergence.proof_index import build as build_proof_index
+    build_proof_index()
     build_notebook(stats["sessions"], html)
     out = DOCS / "index.html"
     out.write_text(html, encoding="utf-8")

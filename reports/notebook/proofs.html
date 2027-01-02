@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proofs &amp; papers · Project Emergence</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@1,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../notebook/notebook.css">
+<style>
+.page{max-width:1160px;margin:auto}
+.intro{display:grid;grid-template-columns:1.55fr 1fr;gap:6%;margin:36px 0 25px}
+.intro h1{font-size:clamp(2.6rem,6vw,5.1rem);margin:.24em 0}
+.intro aside{align-self:center}
+.intro aside p{color:var(--ink-soft)}
+.intro .deck{font-size:1.15rem;line-height:1.45;max-width:50ch}
+.subjects,.picker,.result-links,.readers{display:flex;flex-wrap:wrap;gap:8px 18px;font:500 .94rem/1.5 var(--sans)}
+.subjects{padding:10px 0 16px}
+.picker{border-block:2px solid var(--ink);padding:16px 0;align-items:end}
+.picker label{display:grid;gap:6px;min-width:0;flex:1}
+.picker label:first-child{flex:2}
+.picker input,.picker select,.picker button{width:100%;margin:0;border:1px solid #827d70;border-radius:0;background:transparent;color:inherit;padding:9px;font:inherit;min-height:44px}
+.picker button{background:var(--ink);color:var(--paper);width:auto;padding-inline:16px;cursor:pointer}
+.picker button:hover{background:#1f56a5}
+[hidden]{display:none!important}
+#count{font:500 .92rem var(--mono);margin:14px 0;display:block}
+section h2{border-top:3px solid #d6338a;border-bottom:2px solid #1c8fcb;padding:10px 0 7px;margin:26px 0 0}
+.result{display:grid;grid-template-columns:1.25fr 1fr;gap:8%;border-bottom:1px solid var(--rule);padding:22px 6px;scroll-margin-top:100px;overflow-wrap:anywhere}
+.result:target{background:#fff1b7;box-shadow:-6px 0 #f3c63f}
+.result h3{margin:0 0 7px;font:600 1.55rem/1.12 var(--serif)}
+.result h3 a{color:var(--ink);border:0}
+.result p{font:400 1rem/1.45 var(--sans);margin:6px 0 12px}
+.result .readers{font-size:.87rem;gap:4px 12px}
+.result-links{gap:4px 14px}
+.result details{padding:8px 0;margin:6px 0 0;border:0;background:none}
+.result summary{cursor:pointer;font:500 .95rem var(--sans)}
+.result details a{display:block;font:400 .85rem/1.65 var(--mono);padding-top:6px}
+.result .status{font:500 .89rem/1.5 var(--mono);margin:0 0 8px}
+.coverage{font:400 1rem/1.5 var(--sans);max-width:70ch;margin:12px 0}
+.coverage summary{cursor:pointer;color:var(--blue);font-weight:600}
+.status b{color:#1f56a5}
+#miss{padding:12px 0}
+section{scroll-margin-top:90px}
+@media(max-width:760px){.intro,.result{grid-template-columns:1fr;gap:15px}.intro{margin-top:20px}.picker label:first-child{flex:1 1 100%}.picker label{flex:1 1 40%}.picker button{width:100%}.page{padding-inline:18px}.picker select{font-size:1rem}.result details a{line-height:1.4;padding:8px 0}}
+</style>
+</head>
+<body>
+<header class="mast-wrap"><div class="mast"><a class="brand" href="../index.html">emergence</a>
+<nav class="nav-links" aria-label="Primary"><a href="../notebook/index.html">Notebook</a>
+<a href="../papers/project_emergence_theorems.pdf">Monograph</a><a href="@GH@mathematics/README.md">GitHub index ↗</a></nav></div></header>
+<main class="page">
+<div class="intro"><div><div class="rubric">A reader’s guide to the mathematics</div>
+<h1>Proofs &amp; papers</h1><p class="deck">@OVERVIEW@</p>
+<details class="coverage"><summary>How many proof notes have both?</summary>@COVERAGE@
+<h3>Notes with neither</h3><ul>@GAPS@</ul></details></div>
+<aside><h3>What did Lean check?</h3>
+<p>Lean checks precise mathematical statements. Open a list below to go straight to the proof in code. The scope tells you which parts still rely on a written argument or a measurement.</p>
+<div class="readers"><a href="@GH@reports/verification/paper_decisions.md">Paper decisions ↗</a><a href="@GH@mathematics/lean/CheckAxioms.lean">Lean audit ↗</a></div>
+</aside></div>
+<nav class="subjects" aria-label="Subjects">@TOPICS@</nav>
+<form class="picker" hidden>
+<label>Find a result<input id="query" type="search" placeholder="Try 109, EXP-085, Paper XIV or a theorem" autocomplete="off"></label>
+<label>Paper<select id="paper"><option value="">All statuses</option><option value="published">Published</option><option value="draft">Draft</option><option value="none">No paper linked</option></select></label>
+<label>Lean<select id="lean"><option value="">All statuses</option><option value="library">In library</option><option value="separate">Separate file</option><option value="none">No Lean linked</option></select></label>
+<button type="reset">Clear filters</button>
+</form>
+<output id="count" aria-live="polite"></output>
+<p id="entry" hidden><a></a></p>
+<p id="miss" hidden>No matching result. Some entries have only reports and reviews. <a href="../notebook/index.html">Search the notebook</a>.</p>
+@ROWS@
+<footer>Results here include background arguments and research notes. The project counts credited theorems separately. <a href="@GH@mathematics/FOUNDATIONAL_THEOREMS_MAP.md">Theorem map and prior work</a> · <a href="../index.html">Project home</a></footer>
+</main>
+<script>
+const form=document.querySelector('form'), field=id=>document.getElementById(id);
+const results=[...document.querySelectorAll('.result')];
+const notes=@NOTES@;
+function filter(){
+  const q=field('query').value.toLowerCase().trim().replace(/^№\s*/,''), paper=field('paper').value, lean=field('lean').value;
+  const note=notes.find(([n,title,ref])=>String(n)===String(Number(q))||ref.toLowerCase().split(', ').includes(q));
+  field('entry').hidden=!note;
+  if(note){
+    const a=field('entry').querySelector('a');
+    a.textContent='№ '+note[0]+' · '+note[1]+' →';
+    a.href='../notebook/'+String(note[0]).padStart(3,'0')+'.html';
+  }
+  let count=0;
+  for (const row of results){
+    const text=(row.dataset.words+' '+row.textContent).toLowerCase();
+    const matches=note ? row.dataset.entries.split(' ').includes(String(note[0])) :
+      /^paper [ivxl]+$/.test(q) ? row.dataset.number.toLowerCase()===q.slice(6) :
+      !/^\d+$/.test(q) && text.includes(q);
+    row.hidden=!matches||(paper && row.dataset.paper!==paper)||(lean && row.dataset.lean!==lean);
+    if(!row.hidden)count++;
+  }
+  for(const s of document.querySelectorAll('section')){
+    s.hidden=!s.querySelector('.result:not([hidden])');
+    document.querySelector('.subjects a[href="#'+s.id+'"]').hidden=s.hidden;
+  }
+  field('count').textContent=count+' of '+results.length+' results';
+  field('miss').hidden=!!count;
+}
+form.hidden=false;
+form.addEventListener('input',filter);
+form.addEventListener('submit',e=>e.preventDefault());
+form.addEventListener('reset',()=>setTimeout(filter,0));
+for(const a of document.querySelectorAll('.coverage a')){
+  a.addEventListener('click',()=>{form.reset();filter()});
+}
+filter();
+</script>
+</body></html>

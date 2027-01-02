@@ -1,8 +1,12 @@
 # Proof decisions and daily paper digest
 
+[Match a result to its paper and Lean statements](../../mathematics/README.md)
+
 This is a live index of [proof notes](../../mathematics/proofs/). A row records an editorial route. Related papers may cover only part of a note. The [paper catalog](../../mathematics/papers/README.md) defines the published scope. The [Lean inventory](../../mathematics/lean/README.md) includes additional material.
 
 ## Daily digest, 2 January 2027
+
+The [review of twelve remaining proof notes](proof_routes_2027-01-02.md) gives separate paper and Lean decisions for each. Pursue the cubic tile bounds and equilibrium fission individually. Combine five notes with related results, retain four as background and review the moving-links draft separately. No new proof credit. Check remaining blockers by 4 January. These decisions update the January 1 inventory below.
 
 The [moving-link review](../negative_results/adversarial_review_paper15.md) calls for revision before publication. [EXP-084](../daily/2027-01-02_exp084_technical.md) remains a numerical development study. Keep the elementary observation about lost square support with its data. Neither adds a paper or a certified theorem.
 

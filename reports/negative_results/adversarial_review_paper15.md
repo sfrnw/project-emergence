@@ -1,5 +1,14 @@
 # Moving Links and Fixed Cells | Independent mathematical review
 
+## 2 January 2027 · Second check of the rewritten draft
+
+**Ready after two local wording corrections.** Checked manuscript blob `f35b98968568c29afbcf5a2a46d1c6fa2176629f`. No new simulation or change to a theorem is needed.
+
+1. After Theorem 2 replace “and opens the strip again” with “and undoes the uniform shift of the partners”. The unqualified reopening still fails on the very 3 by 7 example in the next paragraph. After the third exchange the partner order is 0, 2, 1. Every consecutive pair is adjacent. Define an open square here by nonadjacency of consecutive partners.
+2. In Theorem 4 replace the sentence ending “only at the column X_(j+1), behind the builder”. The passenger exchanges a port at that column, but the other end of the altered link may be the west port at the builder's current departure vertex one column farther east. Its eastward flight and vertical ports are unaffected. Say “The passenger may change the link behind the builder, even at its trailing port, but never its forward link or a vertical port.” The two-step description concerns the crossing and departure. The preceding arrival in the top row also touches the strip, without affecting the builder.
+
+The recommendations below apply to earlier versions.
+
 **Decision. Revise before publication.** The obstruction using builders and a passenger works. The bounded-link simulation and the obstruction for a local state representation also work under explicit uniform quantifiers. The port permutation in Theorem 2 is correct. The proposed test for square surfaces and the unqualified geometric conclusions following Theorem 2 are false. The simultaneous sign rule needs an unambiguous definition before Lemma 1 can be certified. No priority claim or stage credit is warranted.
 
 ## Recheck of the 2 January revision
