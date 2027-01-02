@@ -171,7 +171,7 @@ theorem simultaneous_fluidity_and_shallow_suppression
     `T_L1 = 140/100` (`beta1 = 100/140`), cross-multiplying by `43 * 140`:
       - Deep-defect mobility advantage: `100 * 43 < 100 * 140` (`4300 < 14000`, `3.26x` softer exponent!),
       - Shallow-flaw suppression advantage: `100 * 140 < 4 * (100 * 43)` (`14000 < 17200`, `1.23x` stronger suppression!),
-      - Exact concrete gaps: `L2` gives `L3-del = 5/2`, `LS = 5`, while `L1` gives `L3-del = 10`, `LS = 20`. -/
+      - Exact concrete gaps: `L2` gives `4-edge quarter-integer patch = 5/2`, `LS = 5`, while `L1` gives `4-edge quarter-integer patch = 10`, `LS = 20` (and non-regular `L3-del = 5/2 -> 40/3`). -/
 theorem concrete_exp086_operating_point :
     let gamma : Nat := 10
     let beta1_num : Nat := 100 * 43

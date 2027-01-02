@@ -42,7 +42,7 @@ def test_exp086_frozen_constants_and_disjoint_seed() -> None:
 
 
 def test_l1_ricci_funnel_gap_matches_lean_theorem_on_c6xc6() -> None:
-    """Verify exact 4x shallow-defect amplification (L3-del: 2.5 -> 10.0; LS: 5.0 -> 20.0)
+    """Verify exact shallow-defect amplification (L3-del: 2.5 -> 40/3 [16/3x]; LS: 5.0 -> 20.0 [4x])
     and unit-curvature matching (|kappa| = 1 -> 10.0 == 10.0) from L1RicciFunnelGap.lean!
     """
     G = nx.convert_node_labels_to_integers(nx.grid_2d_graph(6, 6, periodic=True))

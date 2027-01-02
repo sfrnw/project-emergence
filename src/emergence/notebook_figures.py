@@ -5,6 +5,7 @@ import csv
 from html import escape as h
 import json
 from pathlib import Path
+import numpy as np
 
 from emergence.film_data import film
 from emergence.occupancy_panel import crossed_panel, marked_panel, occupancy_panel
@@ -271,6 +272,64 @@ def walkers(gh):
     return movie + turn + figure("Who can take three steps?", "".join(bar(100, *q) for q in rows),
                                  "Every starting place on 39 sheets and 57 networks with bent links, averaged over networks. With frozen links the three dots blink in place.",
                                  gh+"results/EXP-078/summary.json", "Every walker")
+
+
+def l1_funnel_256(gh):
+    """Flat-link cure, 256-dot trip comparison, and opposite L1 vs L2 spin Binder failures."""
+    rel = "results/EXP-086/summary.json"
+    summary = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+    size = summary["family_size_summary"]
+    flat_rows = []
+    for n in ("64", "100", "144", "256"):
+        flat_rows += [
+            bar(100, f"{n} dots, squared rule (L2)", f"{100*size['grown_L2'][n]['flat_frac']:.1f}%"),
+            bar(100, f"{n} dots, absolute rule (L1)", f"{100*size['grown_L1'][n]['flat_frac']:.1f}%", "accent"),
+        ]
+    flat_plate = figure(
+        "Share of flat (zero-curvature) links across 64 to 256 dots",
+        "".join(flat_rows),
+        "Matched 160k·N step budgets on the same random starts (8 pairs per size). At 256 dots the absolute rule won 8/8 pairs (94.5% vs 79.7%) and eliminated every degree-5 hub (0/32 networks).",
+        gh + rel,
+        "Every size",
+    )
+    trips = [
+        ("Flat square sheet", size["flat_torus"]["256"]["mean_dist"], ""),
+        ("Lean 4 flat-2D floor", 1925 / 255, ""),
+        ("Sheet with matched flaws", size["shortcut_torus_L1"]["256"]["mean_dist"], ""),
+        ("Grown L1 (absolute rule)", size["grown_L1"]["256"]["mean_dist"], "accent"),
+        ("Grown L2 (squared rule)", size["grown_L2"]["256"]["mean_dist"], ""),
+        ("3D diamond crystal", size["diamond_3d"]["256"]["mean_dist"], ""),
+        ("Shuffled links", size["shuffled_twin_L1"]["256"]["mean_dist"], ""),
+    ]
+    trip_plate = figure(
+        "Average trip length at 256 dots",
+        "".join(bar(8.5, name, f"{v:.2f}", style) for name, v, style in trips),
+        "Grown L1 beat grown L2 in 8/8 pairs (+0.82 links) and lifted the four-size slope from 0.33 to 0.43, though narrow two-to-fourteen-link necks inflated the longest trips.",
+        gh + rel,
+        "Every comparison",
+    )
+    sm = np.load(ROOT / "results/EXP-086/spin_moments.npz", allow_pickle=True)
+    def u106(fam, n):
+        a = sm[f"{fam}_N{n}"][:, 0, :, :, :]
+        m2 = a[..., 1].mean(axis=2)
+        m4 = a[..., 2].mean(axis=2)
+        return float((1.0 - m4 / (3.0 * m2 * m2)).mean(axis=0)[-1])
+    spin_rows = [
+        bar(0.70, "Flat torus · 144 dots", f"{u106('flat_torus', 144):.3f}"),
+        bar(0.70, "Flat torus · 256 dots (crosses at 0.99)", f"{u106('flat_torus', 256):.3f}"),
+        bar(0.70, "Grown L2 · 144 dots", f"{u106('grown_L2', 144):.3f}"),
+        bar(0.70, "Grown L2 · 256 dots (early cross at 0.90)", f"{u106('grown_L2', 256):.3f}"),
+        bar(0.70, "Grown L1 · 144 dots", f"{u106('grown_L1', 144):.3f}", "accent"),
+        bar(0.70, "Grown L1 · 256 dots (no cross by 1.06)", f"{u106('grown_L1', 256):.3f}", "accent"),
+    ]
+    spin_plate = figure(
+        "Ising order score U at the top of the test window (t = 1.06)",
+        "".join(spin_rows),
+        "Opposite spin failures at 256 dots: shortcuts make L2 order too early (t* = 0.90), while pinched two-to-fourteen-link necks decouple L1 lobes so U(256) stays 0.050 below U(144) through t = 1.06.",
+        gh + "results/EXP-086/spin_moments.npz",
+        "Spin moments",
+    )
+    return flat_plate + trip_plate + spin_plate
 
 
 def patience_256(gh):
@@ -957,6 +1016,8 @@ def illustration(note, gh, charts, movies):
         return film_plate + bars_plate
     if n == 106:
         return spectral_shape(gh)
+    if n == 111:
+        return l1_funnel_256(gh)
     if n == 110:
         return memory(gh)
     if n == 109:

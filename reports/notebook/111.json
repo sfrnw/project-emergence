@@ -1,0 +1,13 @@
+[
+  {
+    "n": 111,
+    "title": "A sharper flatness rule removes hubs, then pinches the sheet into necks",
+    "lead": "Replacing squared curvature with plain absolute curvature lifted 256-dot flatness from 80% to 94% and cleared every crowded dot. Yet the networks pinched into narrow necks that kept magnets from ordering together.",
+    "body": [
+      "Entry 109 left a clear suspect behind the failure at 256 dots. Our old rule squared each link's curvature, so gentle bends barely cost anything while sharp tangles froze solid. A new checked calculation shows that taking the plain size of the curvature instead leaves flat sheets and the sharpest tangles untouched, while making gentle four-link flaws four times as costly. At a warmer temperature, tangles should untie while gentle flaws stay out.",
+      "We ran 128 new networks of 64 to 256 dots on paired random starts with the same step budget for both rules. At 256 dots the sharper rule won every single pair: flat links jumped from 79.7% to 94.5%, every crowded five-link dot disappeared across all 32 grown networks, and average trips rose by 0.82 links to 7.20. The four-size trip slope climbed from 0.33 to 0.43, clear of a three-dimensional crystal.",
+      "Then the magnets exposed the catch. Under the old squared rule, leftover shortcuts made 256-dot networks order too early, like a tangle. Under the new rule, magnets failed from the exact opposite side: across all three spin rules, the 256-dot ordering score stayed below the 144-dot score through the whole test window. Looking at the cuts of the networks explained why. On a flat 16-by-16 sheet a clean split cuts 44 links; on our new 256-dot networks it cut between 2 and 14. One network split into two flat pieces of 86 and 170 dots joined by a two-link bridge, inflating its trip length to 7.99 while cutting its two halves apart for spins."
+    ],
+    "limit": "All three pre-registered gates failed, so SCALE stays at 2/4. Squared curvature fails on the over-connected side with shortcuts and hubs; plain absolute curvature overshoots to the under-connected side with pinched necks. A two-stage rule that clears hubs first and then lowers the seam barrier to fuse necks is the natural next test."
+  }
+]

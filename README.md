@@ -6,11 +6,11 @@
 
 <!-- recent:start -->
 
+- [**№ 111 · A sharper flatness rule removes hubs, then pinches the sheet into necks**](https://sfrnw.github.io/project-emergence/notebook/111.html) Replacing squared curvature with plain absolute curvature lifted 256-dot flatness from 80% to 94% and cleared every crowded dot. Yet the networks pinched into narrow necks that kept magnets from ordering together. [Review](reports/negative_results/adversarial_review_exp086.md)
 - [**№ 110 · A gentle bias keeps a flat sheet's memory**](https://sfrnw.github.io/project-emergence/notebook/110.html) A network that closes into a perfect sheet forgets its first links. A small discount for links that started strong lets it close and still remember. [Review](reports/negative_results/adversarial_review_exp066d.md)
 - [**№ 109 · Four times the patience does not remove the shortcuts**](https://sfrnw.github.io/project-emergence/notebook/109.html) We grew networks of up to 256 dots and gave half of them four times as long to cool. The largest still have trips far too short for a sheet. [Review](reports/negative_results/adversarial_review_exp085.md)
 - [**№ 108 · One swap can hide the shape**](https://sfrnw.github.io/project-emergence/notebook/108.html) We changed two links on a sheet of 100 dots. A search by travel distance picked the original shape in only 39 of 600 trials. [Review](reports/negative_results/adversarial_review_exp084.md)
 - [**№ 107 · Two walkers on slipping ground**](https://sfrnw.github.io/project-emergence/notebook/107.html) Two walkers on one sheet can push each other off their paths without ever coming near. But a simpler rule that never moves a link can do that too. [Review](reports/negative_results/adversarial_review_exp080.md)
-- [**№ 106 · A narrower sheet can sound like a shortcut**](https://sfrnw.github.io/project-emergence/notebook/106.html) Changing the shape of a sheet made our vibration score fall by 0.33. A drop alone cannot tell us whether a sheet has shortcuts or simply grew narrower. [Review](reports/negative_results/adversarial_review_exp083.md)
 
 <!-- recent:end -->
 
@@ -69,8 +69,8 @@
   <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf"><b>📘 Visual Guide (8 Plates PDF)</b></a> ·
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 13 Academic Papers</b></a> ·
-  <a href="mathematics/lean/"><b>⚡ 134 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 123 AI Skeptic Audits</b></a> ·
+  <a href="mathematics/lean/"><b>⚡ 142 Lean 4 Verified</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 124 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
@@ -174,7 +174,7 @@ Follow the project in eight self-contained plates: distance from bits (Plate 1),
 | **LOCALITY**<br><sub>Self-wiring space</sub> | **3/4** | In EXP-066d, adding a static initial-weight bias (mu = 6.5 < 12.5) closed 16/24 exact flat 2D sheets (48, 64 dots) strictly locally while keeping 34.3%/25.3% link retention (>2x chance), +0.160/+0.093 distance correlation, and 16/16 W0 preference (all p < 1e-8). Crossing the Lean 4 ceiling mu* = 12.5 to mu = 22 collapsed closure to 0/24. | [EXP-066d (synaptic inertia & mu* = 12.5)](reports/daily/2027-01-02_exp066d_summary.md) · [EXP-066d review](reports/negative_results/adversarial_review_exp066d.md) |
 | **TIME**<br><sub>Arrow of time</sub> | **3/4** | The gas rewound exactly on 40 eligible graphs. After one error the mean return was 50 to 53 percent. The inverse law also mixed from the special start. | [How much the gas varies](reports/daily/2027-01-01_exp071d_summary.md) · [Memory from two counts](reports/daily/2027-01-01_exp071c_summary.md) |
 | **OBJECTS**<br><sub>Lasting particles</sub> | **3/4** | A reversible rule that reads links only carries a two-dot traveler straight across all 39 self-grown perfect sheets. In 9 of 21 kinds of interacting encounter two travelers leave again. | [A traveler on grown sheets](reports/daily/2026-12-31_exp076_summary.md) · [Review of the traveler](reports/negative_results/adversarial_review_exp076.md) |
-| **SCALE**<br><sub>Universal laws</sub> | **2/4** | Unselected 64-to-256 growth kept distance slope near 0.315 (0.261 on 144->256), fell below the Lean 4 flat-2D floor on 12/12 256-dot runs, and saw 3-rule spin exponents drop to 0.76-0.79. | [Shortcut-torus scaling wall (EXP-085)](reports/daily/2027-01-02_exp085_summary.md) · [EXP-085 review & Lean floor](reports/negative_results/adversarial_review_exp085.md) |
+| **SCALE**<br><sub>Universal laws</sub> | **2/4** | EXP-086 showed L1 Ricci flatness beats matched L2 8/8 at 256 dots (94.5% vs 79.7% flat, 0 hubs, OLS 0.429 vs 0.328), yet overshoots into weak connected-sum necks (cut 2..14 vs 44) that hold U(256) < U(144) through t=1.06 (0/3 gates). | [L1 flatness vs weak-neck wall (EXP-086)](reports/daily/2027-01-02_exp086_summary.md) · [EXP-086 review & neck forensics](reports/negative_results/adversarial_review_exp086.md) |
 | **REALITY**<br><sub>One unified rule</sub> | **1/4** | The two particles stayed closer in all 18 comparisons against a site-only rule of equal weight. The weaker control remained competitive. | [Crossed 2x2 separation (EXP-062f)](reports/daily/2027-01-02_exp062f_summary.md) · [EXP-062f review & veto](reports/negative_results/adversarial_review_exp062f.md) |
 <!-- evidence:end -->
 

@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 110,
-    "experiments": 133,
-    "tests_passed": 650,
+    "sessions": 111,
+    "experiments": 134,
+    "tests_passed": 655,
     "verified_papers": 46,
-    "refuted_hypotheses": 116,
+    "refuted_hypotheses": 119,
     "proved_theorems": 29,
-    "role6_audits": 123,
-    "kg_nodes": 547
+    "role6_audits": 124,
+    "kg_nodes": 551
   },
   "checks": [
     {
@@ -39,7 +39,7 @@
       "name": "METRIC",
       "plain_title": "Distance from bits",
       "plain_question": "Can you measure who is close or far just from flipping bits?",
-      "goal": "Build a valid distance function purely from bit correlations\u2014no coordinates given.",
+      "goal": "Build a valid distance function purely from bit correlations—no coordinates given.",
       "level": 3,
       "verdict": "SCOPED LEMMA",
       "plain_note": "Fair-bit distance lemma proved; noisy-null false alarms fixed (0/30)",
@@ -388,10 +388,22 @@
       "goal": "Confirm cross-substrate critical universality & bounded-observer effective laws.",
       "level": 2,
       "verdict": "HELD",
-      "plain_note": "4x longer cooling still hit a shortcut wall through 256 dots.",
-      "note": "Unselected 64-to-256 growth kept distance slope near 0.315 (0.261 on 144->256), fell below the Lean 4 flat-2D floor on 12/12 256-dot runs, and saw 3-rule spin exponents drop to 0.76-0.79.",
-      "plain_caveat": "Held at 2/4. Fixed-temperature ramps mix equilibrium defect growth above T*(N) with kinetic freezing below it; size-scaled 1/ln N parallel tempering remains open.",
+      "plain_note": "L1 flatness cured 256-dot hubs (94.5% flat, slope 0.43), but pinched necks blocked spin crossing.",
+      "note": "EXP-086 showed L1 Ricci flatness beats matched L2 8/8 at 256 dots (94.5% vs 79.7% flat, 0 hubs, OLS 0.429 vs 0.328), yet overshoots into weak connected-sum necks (cut 2..14 vs 44) that hold U(256) < U(144) through t=1.06 (0/3 gates).",
+      "plain_caveat": "Held at 2/4. L2 fails on the over-connected shortcut side and L1 fails on the under-connected pinched-neck side; a two-stage L1-to-L2 neck-fusing schedule remains open.",
       "key_links": [
+        {
+          "label": "L1 flatness vs weak-neck wall (EXP-086)",
+          "path": "reports/daily/2027-01-02_exp086_summary.md"
+        },
+        {
+          "label": "EXP-086 review & neck forensics",
+          "path": "reports/negative_results/adversarial_review_exp086.md"
+        },
+        {
+          "label": "L1 curvature funnel lemmas (Lean 4)",
+          "path": "mathematics/proofs/l1_ricci_funnel_gap_theorem.md"
+        },
         {
           "label": "Shortcut-torus scaling wall (EXP-085)",
           "path": "reports/daily/2027-01-02_exp085_summary.md"

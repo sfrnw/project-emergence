@@ -3548,6 +3548,42 @@
       "linked_rqs": [
         "RQ03"
       ]
+    },
+    {
+      "id": "H122a",
+      "title": "L1 V-funnel Ricci flatness (gamma*sum|kappa|) cures N=256 flatness and hub collapse over matched-budget quadratic L2 (flat(256)=0.9446 vs 0.7966 8/8 p=0.00391, d5=0.00 on 32/32, dist(256)=7.197 vs 6.378 8/8) — composite gate REFUTED (1/3 subchecks: pooled L1>L2 flatness 28/32 < 30/32 due to 4/8 N=64 L2 closures, and N=256 bipartiteness 7/8 with seed 3 retaining 2 frustrated edges).",
+      "experiment": "EXP-086",
+      "status": "refuted",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ09",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H122b",
+      "title": "Unselected 2D distance scaling through N=256 under L1 Ricci flatness clears OLS>=0.40 (0.4290 [0.4053,0.4562], paired delta +0.1011 vs L2) and lifts 144->256 slope by +0.1951 (0.4228 vs 0.2277) — composite gate REFUTED (1/2 subchecks: N=144 mean distance 5.6430 missed Lean 4 floor 5.6503 by 0.0073, and post-hoc sensitivity shows weak necks inflate 144->256 by +0.028 to +0.043).",
+      "experiment": "EXP-086",
+      "status": "refuted",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ09",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H122c",
+      "title": "Three-rule 2D spin universality rescue through N=256 under L1 Ricci flatness — REFUTED (0/2 subchecks: all 6 Ising/Noisy Majority/Three-State crossings returned NaN because population-wide weak necks [min-conductance Fiedler cut 2..14, lam2=0.0464=0.305x torus, including 2-edge (86,170) dumbbell s5] decouple lobes and hold U_256(t) < U_144(t) throughout t in [0.70, 1.06]).",
+      "experiment": "EXP-086",
+      "status": "refuted",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ09",
+        "RQ15"
+      ]
     }
   ]
 }

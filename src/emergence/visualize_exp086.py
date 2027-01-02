@@ -1,7 +1,7 @@
 """Warm-paper editorial 3-panel figure for EXP-086 (L1 vs L2 Ricci Flatness Scaling N=64..256).
 
 Author: Aleksandr Safronov, in collaboration with AI.
-Follows Project Emergence print-magazine light-paper aesthetic (#FAF7F0, zero dark neon).
+Follows Project Emergence print-magazine light-paper aesthetic (#FAF7F0, zero dark backgrounds).
 """
 from __future__ import annotations
 
@@ -122,9 +122,9 @@ def build_figure(results_dir: Path = RESULTS_DIR, out_png: Path = OUT_PNG) -> Pa
 
     def _u_curve(fam: str, n: int) -> np.ndarray:
         a = sm[f"{fam}_N{n}"][:, 0, :, :, :]  # Ising rule index 0
-        m2 = a[..., 1].mean(axis=(0, 2))
-        m4 = a[..., 2].mean(axis=(0, 2))
-        return 1.0 - m4 / (3.0 * m2 * m2)
+        m2 = a[..., 1].mean(axis=2)
+        m4 = a[..., 2].mean(axis=2)
+        return (1.0 - m4 / (3.0 * m2 * m2)).mean(axis=0)
 
     ax3.axvline(1.00, color=RULE, ls=":", lw=1.1, zorder=1)
     ax3.plot(t_grid, _u_curve("flat_torus", 144), "--", color=INK, lw=1.2, alpha=0.65, label="Flat torus N=144")
