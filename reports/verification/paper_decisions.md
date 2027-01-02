@@ -41,6 +41,7 @@ This initial inventory records editorial decisions on 1 January, without assigni
 | [Capacity](../../mathematics/proofs/saturation_capacity_and_dimension_obstruction.md) | Defer | Verify which dimensions and local constraints are excluded. |
 | [Fission](../../mathematics/proofs/unconstrained_flat_surface_fission_theorem.md) | Defer | Compare connected and unrestricted cases. |
 | [Sheets or chains](../../mathematics/proofs/zero_action_sheets_or_chains.md) | Defer | Compare assumptions with the closed-surface note. |
+| [Links or cells](../../mathematics/proofs/links_or_cells.md) | Defer, 2 January | New with EXP-080. Await the separate review. Theorem B keeps its condition on distances, Theorem B′ excludes hidden memory. |
 
 ## Other proof candidates at handoff
 
