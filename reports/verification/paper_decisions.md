@@ -2,7 +2,11 @@
 
 This is a live index of [proof notes](../../mathematics/proofs/). A row records an editorial route. Related papers may cover only part of a note. The [paper catalog](../../mathematics/papers/README.md) defines the published scope. The [Lean inventory](../../mathematics/lean/README.md) includes additional material.
 
-## Daily digest, 1 January 2027
+## Daily digest, 2 January 2027
+
+The collection covers **108 statements in 15 published papers** following the addition of [Paper XV](../../mathematics/papers/paper_15_connected_q4_handle_and_crossed_stabilization.pdf) (`ConnectedQ4Handle.lean`, 10 statements certified after independent review [adversarial_review_exp062f.md](../negative_results/adversarial_review_exp062f.md) and required prose revisions). The Lean 4 library now covers **119 audited statements across 21 modules**, and the project advances to **29 credited theorems** (closing the connected-sector gap of Paper XIII). Earlier the same day `FlatSheetLocalBarrier.lean` (7 integer-arithmetic and list-quantization identities) entered the Lean inventory while remaining deferred as an elementary corollary of Theorems #19 and #20 ([`adversarial_review_exp066c.md`](../negative_results/adversarial_review_exp066c.md)). The 11 Lean statements outside the 15-paper collection are the 4 classical tied-shape statements in `ShapeCounting.lean` and the 7 arithmetic barrier identities in `FlatSheetLocalBarrier.lean`.
+
+### Previous digest (1 January 2027)
 
 At journal entry 101 the collection covers 80 statements in 13 papers. The library covers 102 in 19 modules. The project counts 28 certified results. These are three different units. The [review of four additional modules](../negative_results/adversarial_review_lean_travelers.md) adds two results, with the other two modules documenting classical arguments. Later the same day the draft on travelers became [paper XIV](../../mathematics/papers/paper_14_travelers_of_reversible_counting_rules.pdf). The collection now covers 98 statements in 14 papers. The remaining four statements belong to the classical note on tied shapes.
 
@@ -41,6 +45,8 @@ This initial inventory records editorial decisions on 1 January, without assigni
 | [Capacity](../../mathematics/proofs/saturation_capacity_and_dimension_obstruction.md) | Defer | Verify which dimensions and local constraints are excluded. |
 | [Fission](../../mathematics/proofs/unconstrained_flat_surface_fission_theorem.md) | Defer | Compare connected and unrestricted cases. |
 | [Sheets or chains](../../mathematics/proofs/zero_action_sheets_or_chains.md) | Defer | Compare assumptions with the closed-surface note. |
+| [Flat-sheet local barriers](../../mathematics/proofs/flat_sheet_local_barrier_theorem.md) | Defer (2 January) | Elementary arithmetic corollary of V/VI (`FlatSheetLocalBarrier.lean`, 7 statements); independent review declined standalone paper and kept credited theorems at 28. |
+| [Connected hypercube handles](../../mathematics/proofs/connected_q4_handle_obstruction_theorem.md) | XV (2 January) | Connected-sector $Q_4$-handle obstruction, tighter window $\gamma < Bt < \frac{2}{3}\gamma + 2\alpha_+$, and additive separation (`ConnectedQ4Handle.lean`, 10 statements; primal-dual graph checks separate). Certified after review revisions; raises credited theorems to 29. |
 
 ## Other proof candidates at handoff
 

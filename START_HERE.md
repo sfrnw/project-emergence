@@ -63,7 +63,7 @@ Each study starts with a prediction and a way to disprove it. The public record 
 
 ### Stage 3 · LOCALITY (`3/4`) — *If everyone talks to everyone, do neighborhoods form?*
 - **What worked:** Starting from noisy all-to-all links (`EXP-008v`), a network stays connected and keeps its links in `22/22` runs.
-- [Later runs](reports/negative_results/adversarial_review_exp066b.md) retained early links while growing sheets from dense weights. Reliable defect-free surfaces with that memory remain an open problem.
+- [Later runs](reports/negative_results/adversarial_review_exp066b.md) retained early links while growing sheets from dense weights, and [80-dot follow-up runs](reports/negative_results/adversarial_review_exp066c.md) kept 50.1% of stage-one links (`+0.436` distance match) and closed 9/16 perfect flat sheets locally at 48 and 64 dots—yet closing the flaws erased the early links and distances on all 16 paired runs, leaving simultaneous closure and memory open.
 - **Flat on average is not flat.** An earlier rule favored shortcuts. At half strength the average curvature was near zero, yet only 15% of the links were flat ([link counts](reports/verification/link_shares.json)).
 
 <p align="center">
@@ -72,6 +72,7 @@ Each study starts with a prediction and a way to disprove it. The public record 
 
 ### Stage 4 · TIME (`3/4`) — *How can a reversible rule still feel one-way?*
 - **What worked:** Every microscopic rule tested in [`EXP-020c`](reports/daily/2026-12-27_exp020c_technical.md) rewinds with `0/480` errors when untouched. Flip **one single bit** before rewinding: rules that break hidden diagonal line symmetries ([exact proof](mathematics/proofs/margolus_gas_line_invariants.md)) scramble **`12x–21x` harder** than integrable gas rules (`10/10` gates passed).
+- [How much the gas varies](reports/daily/2027-01-01_exp071d_summary.md) also fits the shuffle prediction in one test. A count can still miss a pattern in the positions.
 - [What the gas remembers](reports/daily/2027-01-01_exp071c_summary.md) depends on the colors in the crowded half. With equal numbers of both colors, almost none of the starting difference came back on average after two neighboring errors.
 - [Two mistakes on the same color](reports/daily/2027-01-01_exp071b_summary.md) left about half the contrast intact on average. Changing local directions at random preserved the effect on most sheets.
 - [The gas on grown surfaces](reports/daily/2026-12-30_exp071_summary.md) rewound exactly in all 2,560 main trials. Changing one bit before rewinding left about half the initial contrast on average. Only 40 of 84 graphs qualified and the links stayed fixed during motion. [Watch the comparison](https://sfrnw.github.io/project-emergence/notebook/083.html).

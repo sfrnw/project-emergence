@@ -1,0 +1,21 @@
+{
+  "challenge_module": "EmergenceProofs.ConnectedQ4HandleChallenge",
+  "solution_module": "EmergenceProofs.ConnectedQ4Handle",
+  "theorem_names": [
+    "EmergenceProofs.ConnectedQ4Handle.connected_q4_convex_identity_dimer",
+    "EmergenceProofs.ConnectedQ4Handle.connected_q4_no_go_dimer",
+    "EmergenceProofs.ConnectedQ4Handle.connected_q4_convex_identity_dimer_alt",
+    "EmergenceProofs.ConnectedQ4Handle.connected_q4_no_go_dimer_alt",
+    "EmergenceProofs.ConnectedQ4Handle.connected_handle_beats_disconnected_q4",
+    "EmergenceProofs.ConnectedQ4Handle.connected_handle_vs_dimer_gap",
+    "EmergenceProofs.ConnectedQ4Handle.connected_window_iff",
+    "EmergenceProofs.ConnectedQ4Handle.paper_xiii_witness_violates_connected_handle",
+    "EmergenceProofs.ConnectedQ4Handle.interior_connected_witness_exact",
+    "EmergenceProofs.ConnectedQ4Handle.factorial_energy_separation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

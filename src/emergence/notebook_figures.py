@@ -695,6 +695,39 @@ def spectral_shape(gh):
                   gh+rel, "Measured slopes")
 
 
+def rewind_spread(gh):
+    rel = "results/EXP-071d/summary.json"
+    report = json.loads((ROOT/rel).read_text(encoding="utf-8"))
+    counts = [0]*32
+    for value in report["reference"]:
+        i = int((value-.92)*200)
+        if not .92 <= value < 1.08:
+            raise ValueError(value)
+        counts[i] += 1
+    x = 32 + 3600*(report["ratio"]-.92)
+    bars = ['<svg viewBox="0 0 640 259" width="100%" role="img" '
+            'aria-label="Histogram of 1999 shuffle trials with observed variance at 98.18 percent">']
+    for i, count in enumerate(counts):
+        height = 152*count/max(counts)
+        bars.append(f'<rect x="{33+18*i}" y="{214-height:.2f}" width="16" height="{height:.2f}" '
+                    f'fill="#187c7b"><title>{92+i/2:g} to {92.5+i/2:g}% · {count} trials</title></rect>')
+    bars.append(f'<path d="M{x:.2f} 39V218" stroke="#bc3456" stroke-width="4"/>'
+                f'<text x="{x:.2f}" y="28" fill="currentColor" text-anchor="middle" font-size="21">'
+                f'Gas {100*report["ratio"]:.2f}%</text>')
+    for i in range(5):
+        bars.append(f'<text x="{32+i*144}" y="248" text-anchor="middle" fill="currentColor" '
+                    f'font-size="19">{92+4*i}%</text>')
+    bars.append("</svg>")
+    intro = ('<p id="spread-test">In a second test we ran 11,264 fresh trials on the same 22 sheets. '
+             'We compared runs with the same two counts and the same number of black dots in the crowded half. '
+             'How widely did the final counts in that half vary around their group average? '
+             'The bars show what happened when we scattered particles at random within each color.</p>')
+    return figure("Does the gas vary as much as the shuffle predicts?", intro + "".join(bars),
+                  "The line marks the variance of the gas as a percentage of the prediction. Of 1,999 shuffles, 224 gave smaller values. This test gives no reason to reject the shuffle. "
+                  "Each bar covers half a percentage point. A perfect match would be 100%.",
+                  gh + rel, "All 1,999 reference values")
+
+
 def illustration(note, gh, charts, movies):
     n = note["n"]
     review = next(url for label, url in note["links"] if label.startswith("Independent review"))
@@ -825,7 +858,42 @@ def illustration(note, gh, charts, movies):
         return figure("How much of the starting difference came back?", "".join(rows),
                       "Percent of the original contrast, averaged across 22 sheets. Each sheet had 512 starts "
                       "per preparation. Two sheets missed the one percentage point tolerance in one preparation.",
-                      gh + rel, "Every forecast and outcome")
+                      gh + rel, "Every forecast and outcome") + rewind_spread(gh)
+    if n == 104:
+        rel = "results/EXP-066c/summary.json"
+        aggs = json.loads((ROOT / rel).read_text(encoding="utf-8"))["aggregates"]
+        film_plate = figure(
+            "One 64-dot start: keep links or close the sheet",
+            '<div class="film" data-film="exp066c-closure-wall" data-src="data/exp066c-closure-wall.js"></div>',
+            "Recorded graphs from seed 0 at 64 dots. Stage one collapses all-to-all weights to 129 binary links; "
+            "the cool stage keeps 48.8% with flaws; holding one temperature closes an exact 8x8 Klein bottle "
+            "while link overlap drops to 13.3% (12.5% chance). Dot positions help display the links only.",
+            gh + "results/EXP-066c/final_graphs.npz",
+            "Recorded networks",
+        )
+        ret_rows = [
+            bar(100, "48 dots · cool (0/8 closed)", f"{100 * aggs['af_plaq_cool_N48']['edge_retention_mean']:.1f}%"),
+            bar(100, "48 dots · healed (4/8 closed)", f"{100 * aggs['af_plaq_heal_N48']['edge_retention_mean']:.1f}%", "accent"),
+            bar(100, "64 dots · cool (0/8 closed)", f"{100 * aggs['af_plaq_cool_N64']['edge_retention_mean']:.1f}%"),
+            bar(100, "64 dots · healed (5/8 closed)", f"{100 * aggs['af_plaq_heal_N64']['edge_retention_mean']:.1f}%", "accent"),
+            bar(100, "80 dots · cool (5.0x chance)", f"{100 * aggs['af_plaq_cool_N80']['edge_retention_mean']:.1f}%"),
+        ]
+        rho_rows = [
+            bar(1.0, "48 dots · cool distance match", f"{aggs['af_plaq_cool_N48']['rho_S_mean']:.3f}"),
+            bar(1.0, "48 dots · closed sheets (4)", f"{aggs['af_plaq_heal_N48']['closed_rho_S_mean']:.3f}", "accent"),
+            bar(1.0, "64 dots · cool distance match", f"{aggs['af_plaq_cool_N64']['rho_S_mean']:.3f}"),
+            bar(1.0, "64 dots · closed sheets (5)", f"{aggs['af_plaq_heal_N64']['closed_rho_S_mean']:.3f}", "accent"),
+            bar(1.0, "80 dots · cool distance match", f"{aggs['af_plaq_cool_N80']['rho_S_mean']:.3f}"),
+        ]
+        bars_plate = figure(
+            "Early links kept and distance match (80 fresh runs)",
+            "".join(ret_rows) + "".join(rho_rows),
+            "Top five bars: percent of final links already present after stage one (random floor is 16.7%, 12.5%, 10.0%). "
+            "Bottom five bars: Spearman correlation of all pairwise distances with stage one. Every one of 16 paired runs dropped under healing.",
+            gh + rel,
+            "All 80 runs",
+        )
+        return film_plate + bars_plate
     if n == 106:
         return spectral_shape(gh)
     if n == 103:

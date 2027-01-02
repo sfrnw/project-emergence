@@ -18,7 +18,7 @@ SOURCES = ROOT / "reports/notebook"
 OUT = ROOT / "docs/notebook"
 GH = "https://github.com/sfrnw/project-emergence/blob/main/"
 EXPERIMENTS = """020+020b+020c 022b 024 026 028 030 032 034 036 038
-040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94 076 session96 077 071b session99 078 079 071c 081 session105""".split()
+040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94 076 session96 077 071b session99 078 079 071c+071d 081 066c session105""".split()
 
 
 # Additional assignments can arrive before their predecessors.
@@ -128,8 +128,16 @@ def sources(n):
         add("Independent replay", "reports/verification/check_071b.py")
         add("All forty comparisons", "results/EXP-071b/summary.json")
         add("Rewind code", "experiments/EXP-071b/run.py")
+    if n == 104:
+        add("All 80 runs", "results/EXP-066c/summary.json")
+        add("Independent verifier", "reports/verification/check_066c.py")
+        add("Local barrier note", "mathematics/proofs/flat_sheet_local_barrier_theorem.md")
+        add("Lean arithmetic bounds", "mathematics/lean/EmergenceProofs/FlatSheetLocalBarrier.lean")
     if n == 102:
-        add("Independent replay", "reports/verification/check_071c.py")
+        add("Spread replay", "reports/verification/check_071d.py")
+        add("Every reference statistic", "results/EXP-071d/summary.json")
+        add("Spread test code", "experiments/EXP-071d/run.py")
+        add("Mean replay", "reports/verification/check_071c.py")
         add("All 22 comparisons", "results/EXP-071c/summary.json")
         add("Run code", "experiments/EXP-071c/run.py")
     if n == 106:

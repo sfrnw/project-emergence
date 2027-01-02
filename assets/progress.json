@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 105,
-    "experiments": 126,
-    "tests_passed": 600,
+    "sessions": 106,
+    "experiments": 129,
+    "tests_passed": 612,
     "verified_papers": 46,
-    "refuted_hypotheses": 112,
-    "proved_theorems": 28,
-    "role6_audits": 115,
-    "kg_nodes": 524
+    "refuted_hypotheses": 113,
+    "proved_theorems": 29,
+    "role6_audits": 118,
+    "kg_nodes": 533
   },
   "checks": [
     {
@@ -39,16 +39,25 @@
       "name": "METRIC",
       "plain_title": "Distance from bits",
       "plain_question": "Can you measure who is close or far just from flipping bits?",
-      "goal": "Build a valid distance function purely from bit correlations—no coordinates given.",
+      "goal": "Build a valid distance function purely from bit correlations\u2014no coordinates given.",
       "level": 3,
       "verdict": "SCOPED LEMMA",
       "plain_note": "Fair-bit distance lemma proved; noisy-null false alarms fixed (0/30)",
       "note": "Proved distance lemma for fair bits; multi-lag null fix cut noisy false alarms from 30/30 to 0/30.",
       "plain_caveat": "Still fails when bits stay stuck for long stretches (low effective sample size), so it holds 3/4.",
       "key_links": [
-        { "label": "Fair-bit lemma", "path": "mathematics/proofs/symmetric_binary_correlation_metric_theorem.md" },
-        { "label": "EXP-001f report", "path": "reports/daily/2026-12-24_session19_technical.md" },
-        { "label": "Role 6 audit", "path": "reports/negative_results/adversarial_review_session19.md" }
+        {
+          "label": "Fair-bit lemma",
+          "path": "mathematics/proofs/symmetric_binary_correlation_metric_theorem.md"
+        },
+        {
+          "label": "EXP-001f report",
+          "path": "reports/daily/2026-12-24_session19_technical.md"
+        },
+        {
+          "label": "Role 6 audit",
+          "path": "reports/negative_results/adversarial_review_session19.md"
+        }
       ],
       "status": "The fair-bit pseudometric lemma holds on a common law. EXP-001f resolved Session 13's noisy-HMM FWER collapse (H043a OBSERVED: Politis-White flat-top HAC 3/120=0.025, 0/30 noisy HMM; circular-shift 4/120=0.033, 1/30 vs legacy 30/30=1.000) with 30/30 exact disconnected Ising partitions and F1>=0.9995, while H043b REFUTED exposed the exact T_eff power barrier on sticky HMM 2D MRFs, shift-collision collapse in circular-shift, and sub-c_T sticky-tail FWER breaks; METRIC remains 3/4."
     },
@@ -63,54 +72,198 @@
       "note": "Held at one temperature, 23 of 36 networks of 100 dots closed into perfect flat sheets. With signs fixed for good 15 of 36 did. At 144 dots 1 of 24 closed.",
       "plain_caveat": "The rule still prefers four links per dot and forbids moves that disconnect the network. One sheet of 144 dots says nothing about how often larger ones form.",
       "key_links": [
-        { "label": "Waiting for the sheet", "path": "reports/daily/2026-12-31_exp075_summary.md" },
-        { "label": "Review of waiting", "path": "reports/negative_results/adversarial_review_exp075.md" },
-        { "label": "Cooling time", "path": "reports/daily/2026-12-31_exp074_summary.md" },
-        { "label": "Review of cooling time", "path": "reports/negative_results/adversarial_review_exp074.md" },
-        { "label": "EXP-070d summary", "path": "reports/daily/2026-12-30_exp070d_summary.md" },
-        { "label": "EXP-070d review", "path": "reports/negative_results/adversarial_review_exp070d.md" },
-        { "label": "EXP-070e summary", "path": "reports/daily/2026-12-30_exp070e_summary.md" },
-        { "label": "EXP-070e review", "path": "reports/negative_results/adversarial_review_exp070e.md" },
-        { "label": "How large a sheet can be", "path": "research/astra/valence/limit/REPORT.md" },
-        { "label": "Size review", "path": "reports/negative_results/adversarial_review_session105.md" },
-        { "label": "Flaws in open networks", "path": "research/astra/valence/handles/REPORT.md" },
-        { "label": "Flaws review", "path": "reports/negative_results/adversarial_review_session99.md" },
-        { "label": "One new core link", "path": "research/astra/valence/oneadd/REPORT.md" },
-        { "label": "Insertion review", "path": "reports/negative_results/adversarial_review_session96.md" },
-        { "label": "Any cut", "path": "research/astra/valence/anycut/PROOF.md" },
-        { "label": "Multiple deletions", "path": "research/astra/valence/balance/PROOF.md" },
-        { "label": "Deletion reviews", "path": "reports/negative_results/adversarial_review_session94.md" },
-        { "label": "All 56 starts", "path": "research/astra/valence/lift/PROOF.md" },
-        { "label": "Specified cut minimum", "path": "research/astra/valence/forced/PROOF.md" },
-        { "label": "All-start reviews", "path": "reports/negative_results/adversarial_review_session92.md" },
-        { "label": "Temporary cut", "path": "research/astra/valence/paired/REPORT.md" },
-        { "label": "Detour review", "path": "reports/negative_results/adversarial_review_session91.md" },
-        { "label": "Square counts", "path": "research/astra/valence/squares/PROOF.md" },
-        { "label": "Square count review", "path": "reports/negative_results/adversarial_review_session90.md" },
-        { "label": "Neighborhood bound", "path": "research/astra/valence/shell/PROOF.md" },
-        { "label": "Neighborhood review", "path": "reports/negative_results/adversarial_review_session88.md" },
-        { "label": "Reversal bound", "path": "research/astra/valence/curvature/PROOF.md" },
-        { "label": "Reversal review", "path": "reports/negative_results/adversarial_review_session87.md" },
-        { "label": "Replica spacing", "path": "reports/daily/2026-12-31_exp070j_summary.md" },
-        { "label": "Spacing review", "path": "reports/negative_results/adversarial_review_exp070j.md" },
-        { "label": "Exchange links", "path": "reports/daily/2026-12-30_exp070i_summary.md" },
-        { "label": "Exchange link review", "path": "reports/negative_results/adversarial_review_exp070i.md" },
-        { "label": "Offer order in networks", "path": "reports/daily/2026-12-30_exp070h_summary.md" },
-        { "label": "Offer order review", "path": "reports/negative_results/adversarial_review_exp070h.md" },
-        { "label": "Arrival probabilities", "path": "reports/daily/2026-12-30_exp070g_summary.md" },
-        { "label": "Schedule review", "path": "reports/negative_results/adversarial_review_exp070g.md" },
-        { "label": "EXP-070f summary", "path": "reports/daily/2026-12-30_exp070f_summary.md" },
-        { "label": "EXP-070f review", "path": "reports/negative_results/adversarial_review_exp070f.md" },
-        { "label": "Order and like-sign links", "path": "reports/daily/2026-12-30_exp070c_summary.md" },
-        { "label": "Order review", "path": "reports/negative_results/adversarial_review_exp070c.md" },
-        { "label": "Equal steps, exchanges on or off", "path": "reports/daily/2026-12-30_exp070b_summary.md" },
-        { "label": "Exchange review", "path": "reports/negative_results/adversarial_review_exp070b.md" },
-        { "label": "Replica exchange", "path": "reports/daily/2026-12-29_exp070_summary.md" },
-        { "label": "Independent review", "path": "reports/negative_results/adversarial_review_exp070.md" },
-        { "label": "EXP-068 & Theorem 25", "path": "reports/daily/2026-12-29_exp068_technical.md" },
-        { "label": "Lean 4 Proofs (102)", "path": "mathematics/lean/README.md" },
-        { "label": "EXP-064 & Theorem 24", "path": "reports/daily/2026-12-28_exp064_technical.md" },
-        { "label": "Flat surface census", "path": "research/astra/A01/REPORT.md" }
+        {
+          "label": "Waiting for the sheet",
+          "path": "reports/daily/2026-12-31_exp075_summary.md"
+        },
+        {
+          "label": "Review of waiting",
+          "path": "reports/negative_results/adversarial_review_exp075.md"
+        },
+        {
+          "label": "Cooling time",
+          "path": "reports/daily/2026-12-31_exp074_summary.md"
+        },
+        {
+          "label": "Review of cooling time",
+          "path": "reports/negative_results/adversarial_review_exp074.md"
+        },
+        {
+          "label": "EXP-070d summary",
+          "path": "reports/daily/2026-12-30_exp070d_summary.md"
+        },
+        {
+          "label": "EXP-070d review",
+          "path": "reports/negative_results/adversarial_review_exp070d.md"
+        },
+        {
+          "label": "EXP-070e summary",
+          "path": "reports/daily/2026-12-30_exp070e_summary.md"
+        },
+        {
+          "label": "EXP-070e review",
+          "path": "reports/negative_results/adversarial_review_exp070e.md"
+        },
+        {
+          "label": "How large a sheet can be",
+          "path": "research/astra/valence/limit/REPORT.md"
+        },
+        {
+          "label": "Size review",
+          "path": "reports/negative_results/adversarial_review_session105.md"
+        },
+        {
+          "label": "Flaws in open networks",
+          "path": "research/astra/valence/handles/REPORT.md"
+        },
+        {
+          "label": "Flaws review",
+          "path": "reports/negative_results/adversarial_review_session99.md"
+        },
+        {
+          "label": "One new core link",
+          "path": "research/astra/valence/oneadd/REPORT.md"
+        },
+        {
+          "label": "Insertion review",
+          "path": "reports/negative_results/adversarial_review_session96.md"
+        },
+        {
+          "label": "Any cut",
+          "path": "research/astra/valence/anycut/PROOF.md"
+        },
+        {
+          "label": "Multiple deletions",
+          "path": "research/astra/valence/balance/PROOF.md"
+        },
+        {
+          "label": "Deletion reviews",
+          "path": "reports/negative_results/adversarial_review_session94.md"
+        },
+        {
+          "label": "All 56 starts",
+          "path": "research/astra/valence/lift/PROOF.md"
+        },
+        {
+          "label": "Specified cut minimum",
+          "path": "research/astra/valence/forced/PROOF.md"
+        },
+        {
+          "label": "All-start reviews",
+          "path": "reports/negative_results/adversarial_review_session92.md"
+        },
+        {
+          "label": "Temporary cut",
+          "path": "research/astra/valence/paired/REPORT.md"
+        },
+        {
+          "label": "Detour review",
+          "path": "reports/negative_results/adversarial_review_session91.md"
+        },
+        {
+          "label": "Square counts",
+          "path": "research/astra/valence/squares/PROOF.md"
+        },
+        {
+          "label": "Square count review",
+          "path": "reports/negative_results/adversarial_review_session90.md"
+        },
+        {
+          "label": "Neighborhood bound",
+          "path": "research/astra/valence/shell/PROOF.md"
+        },
+        {
+          "label": "Neighborhood review",
+          "path": "reports/negative_results/adversarial_review_session88.md"
+        },
+        {
+          "label": "Reversal bound",
+          "path": "research/astra/valence/curvature/PROOF.md"
+        },
+        {
+          "label": "Reversal review",
+          "path": "reports/negative_results/adversarial_review_session87.md"
+        },
+        {
+          "label": "Replica spacing",
+          "path": "reports/daily/2026-12-31_exp070j_summary.md"
+        },
+        {
+          "label": "Spacing review",
+          "path": "reports/negative_results/adversarial_review_exp070j.md"
+        },
+        {
+          "label": "Exchange links",
+          "path": "reports/daily/2026-12-30_exp070i_summary.md"
+        },
+        {
+          "label": "Exchange link review",
+          "path": "reports/negative_results/adversarial_review_exp070i.md"
+        },
+        {
+          "label": "Offer order in networks",
+          "path": "reports/daily/2026-12-30_exp070h_summary.md"
+        },
+        {
+          "label": "Offer order review",
+          "path": "reports/negative_results/adversarial_review_exp070h.md"
+        },
+        {
+          "label": "Arrival probabilities",
+          "path": "reports/daily/2026-12-30_exp070g_summary.md"
+        },
+        {
+          "label": "Schedule review",
+          "path": "reports/negative_results/adversarial_review_exp070g.md"
+        },
+        {
+          "label": "EXP-070f summary",
+          "path": "reports/daily/2026-12-30_exp070f_summary.md"
+        },
+        {
+          "label": "EXP-070f review",
+          "path": "reports/negative_results/adversarial_review_exp070f.md"
+        },
+        {
+          "label": "Order and like-sign links",
+          "path": "reports/daily/2026-12-30_exp070c_summary.md"
+        },
+        {
+          "label": "Order review",
+          "path": "reports/negative_results/adversarial_review_exp070c.md"
+        },
+        {
+          "label": "Equal steps, exchanges on or off",
+          "path": "reports/daily/2026-12-30_exp070b_summary.md"
+        },
+        {
+          "label": "Exchange review",
+          "path": "reports/negative_results/adversarial_review_exp070b.md"
+        },
+        {
+          "label": "Replica exchange",
+          "path": "reports/daily/2026-12-29_exp070_summary.md"
+        },
+        {
+          "label": "Independent review",
+          "path": "reports/negative_results/adversarial_review_exp070.md"
+        },
+        {
+          "label": "EXP-068 & Theorem 25",
+          "path": "reports/daily/2026-12-29_exp068_technical.md"
+        },
+        {
+          "label": "Lean 4 Proofs (102)",
+          "path": "mathematics/lean/README.md"
+        },
+        {
+          "label": "EXP-064 & Theorem 24",
+          "path": "reports/daily/2026-12-28_exp064_technical.md"
+        },
+        {
+          "label": "Flat surface census",
+          "path": "research/astra/A01/REPORT.md"
+        }
       ],
       "status": "EXP-075 passed H116a-d. After a hot start and up to 120 million steps at one temperature 23 of 36 networks of 100 vertices closed, and 15 of 36 with fixed signs. One of 24 closed at 144 vertices. At equal steps the reviewer found 9 of 36 against 1 of 36 for the waves of EXP-074. EXP-074 passed H115a and H115b and failed H115c. Longer cooling from the same starts raised the yield at 64 vertices from 1 to 17 of 24. The control without signs closed 0 of 24. At 100 vertices 0 of 36 closed with sixteen times more steps. Later runs trace the effect to the cold stages and show that fixed signs suffice. Earlier runs produced a flat crystal with 48 vertices. Joint spin and wedge scaling in EXP-070 gave three flat crystals in 16 paired runs, the same count as ordinary cooling. The spinless comparison passed. SPACE stays at 3/4."
     },
@@ -121,15 +274,36 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 3,
       "verdict": "NON-CIRCULAR",
-      "plain_note": "About 53% to 57% of final links were present after the first stage.",
-      "note": "Of the final links, 56.8% at 48 dots and 52.8% at 64 dots were already present after the first stage. All 16 networks retained defects.",
-      "plain_caveat": "None of the 16 networks became perfectly flat. Keeping early links while growing a perfect sheet remains open.",
+      "plain_note": "80-dot runs kept 50% of early links; closing flat sheets erased memory.",
+      "note": "Early links persisted (56.8% at 48 dots and 52.8% at 64 dots in EXP-066b; 50.1% at 80 dots in EXP-066c). Steady-temperature local moves closed 9/16 flat sheets at 48 and 64 dots but erased stage-one memory.",
+      "plain_caveat": "Closing a perfect sheet erased both early links and original distances on 16/16 paired runs, so simultaneous closure and memory remains open.",
       "key_links": [
-        { "label": "EXP-066b (LOCALITY 3/4)", "path": "reports/daily/2026-12-29_exp066b_technical.md" },
-        { "label": "Role 6 promotion audit", "path": "reports/negative_results/adversarial_review_exp066b.md" },
-        { "label": "Theorem 26 (Lean 4)", "path": "mathematics/proofs/continuous_plaquette_locality_theorem.md" }
+        {
+          "label": "EXP-066c (80 dots & erasure wall)",
+          "path": "reports/daily/2027-01-02_exp066c_summary.md"
+        },
+        {
+          "label": "EXP-066c review",
+          "path": "reports/negative_results/adversarial_review_exp066c.md"
+        },
+        {
+          "label": "EXP-066b (LOCALITY 3/4)",
+          "path": "reports/daily/2026-12-29_exp066b_technical.md"
+        },
+        {
+          "label": "Role 6 promotion audit",
+          "path": "reports/negative_results/adversarial_review_exp066b.md"
+        },
+        {
+          "label": "Theorem 26 (Lean 4)",
+          "path": "mathematics/proofs/continuous_plaquette_locality_theorem.md"
+        },
+        {
+          "label": "Local barriers (Lean 4)",
+          "path": "mathematics/proofs/flat_sheet_local_barrier_theorem.md"
+        }
       ],
-      "status": "EXP-066b (H100a/b/c OBSERVED 3/3 PASS, 22/22 sub-checks zero threshold relaxation; 48/48 verified max_diff=3.63e-9, 48/48 opt=True symmetric 150s MILP, 2/2 replays, 10/10 tests, 824.6s <= 1500s) executed Role 6's interior-band prescription (J1=-108 strictly inside (84,112)) on fresh seeds with certified Theorem #26 (50 Lean 4.37.1 proofs): continuous P_3 plaquette Phase 1 ALONE beat bip-shuf 16/16 (dist_ratio 1.098->1.131, 8W/0L MILP 12.9 vs 16.0, p=0.00391), and 100% strictly-local radius-3 Phase 2 ended with 56.8%/52.8% of its links from Phase 1 (min 42.7%/43.8% >> 35% floor) + 16/16 W0 memory (Welch p<=2.84e-7) + 8W/0L bip (13.1 vs 16.3, p=0.00391) & 7W/0L gen (15.4, p=0.00781) MILP wins (min=12>=10), lambda2=0.443->0.321, d_s=1.73->1.85, Reeb=5.75->6.00. Binding hostile Role 6 audit promoted LOCALITY 2/4 -> 3/4 (15/28 total), explicitly reserving 4/4 for simultaneous exact rms_kappa=0 crystals + retention, N>64, and cross-model audit."
+      "status": "EXP-066c (H100d/e/f OBSERVED 3/3 PASS, 16/16 checks, 80 runs, 0 verifier mismatches, 21/21 HiGHS LP max_err=1.39e-17, 3/3 bit-exact replays) extended continuous P_3 plaquette self-wiring to N=80 (50.1% link retention = 5.0x chance, 24/24 within-bipartition W0 memory max_p=1.07e-5, rho_S=+0.436, drB=1.124->1.135->1.186, lam2=0.502->0.450->0.298, ds=2.014) and closed the first 9/16 exact rms_kappa=0 flat 2D manifolds from dense all-to-all starts under 100% strictly-local zero-target-4 dynamics (4/8 at N=48, 5/8 at N=64, 0 thin), while proving the memoryless Defect-Healing Erasure Wall (16/16 paired drops: retention 57.9%->17.2% / 51.5%->13.3%, closed rho_S=+0.015/+0.027). LOCALITY stays strictly at 3/4."
     },
     {
       "name": "TIME",
@@ -142,13 +316,38 @@
       "note": "The gas rewound exactly on 40 eligible graphs. After one error the mean return was 50 to 53 percent. The inverse law also mixed from the special start.",
       "plain_caveat": "The links stayed fixed during motion. Only 6 of 48 attempts at 64 sites qualified. Individual returns fell as low as 31 percent.",
       "key_links": [
-        { "label": "Memory from two counts", "path": "reports/daily/2027-01-01_exp071c_summary.md" },
-        { "label": "Two rewind errors", "path": "reports/daily/2027-01-01_exp071b_summary.md" },
-        { "label": "Time on grown surfaces", "path": "reports/daily/2026-12-30_exp071_summary.md" },
-        { "label": "Replay and limits", "path": "reports/negative_results/adversarial_review_exp071.md" },
-        { "label": "EXP-020c report", "path": "reports/daily/2026-12-27_exp020c_technical.md" },
-        { "label": "Line-invariant proof", "path": "mathematics/proofs/margolus_gas_line_invariants.md" },
-        { "label": "Role 6 audit", "path": "reports/negative_results/adversarial_review_exp020c.md" }
+        {
+          "label": "How much the gas varies",
+          "path": "reports/daily/2027-01-01_exp071d_summary.md"
+        },
+        {
+          "label": "Memory from two counts",
+          "path": "reports/daily/2027-01-01_exp071c_summary.md"
+        },
+        {
+          "label": "Two rewind errors",
+          "path": "reports/daily/2027-01-01_exp071b_summary.md"
+        },
+        {
+          "label": "Time on grown surfaces",
+          "path": "reports/daily/2026-12-30_exp071_summary.md"
+        },
+        {
+          "label": "Replay and limits",
+          "path": "reports/negative_results/adversarial_review_exp071.md"
+        },
+        {
+          "label": "EXP-020c report",
+          "path": "reports/daily/2026-12-27_exp020c_technical.md"
+        },
+        {
+          "label": "Line-invariant proof",
+          "path": "mathematics/proofs/margolus_gas_line_invariants.md"
+        },
+        {
+          "label": "Role 6 audit",
+          "path": "reports/negative_results/adversarial_review_exp020c.md"
+        }
       ],
       "status": "EXP-071 earned the third TIME check on 12 of 12, 22 of 24 and 6 of 48 grown networks. The gas used adjacency only. All 2,560 untouched main-rule rewinds were exact. The two colors separate errors, yet 977 individual returns fell below half. The special initial state supplies the apparent direction. The graph stays fixed while particles move."
     },
@@ -163,10 +362,22 @@
       "note": "A reversible rule that reads links only carries a two-dot traveler straight across all 39 self-grown perfect sheets. In 9 of 21 kinds of interacting encounter two travelers leave again.",
       "plain_caveat": "The rule was found by a search on a square grid. Many encounters end in runaway growth, and bent links throw the traveler off its path. It does not change the network.",
       "key_links": [
-        { "label": "A traveler on grown sheets", "path": "reports/daily/2026-12-31_exp076_summary.md" },
-        { "label": "Review of the traveler", "path": "reports/negative_results/adversarial_review_exp076.md" },
-        { "label": "EXP-007l report", "path": "reports/daily/2026-12-24_session23_technical.md" },
-        { "label": "Role 6 replay", "path": "reports/negative_results/adversarial_review_session23.md" }
+        {
+          "label": "A traveler on grown sheets",
+          "path": "reports/daily/2026-12-31_exp076_summary.md"
+        },
+        {
+          "label": "Review of the traveler",
+          "path": "reports/negative_results/adversarial_review_exp076.md"
+        },
+        {
+          "label": "EXP-007l report",
+          "path": "reports/daily/2026-12-24_session23_technical.md"
+        },
+        {
+          "label": "Role 6 replay",
+          "path": "reports/negative_results/adversarial_review_session23.md"
+        }
       ],
       "status": "EXP-076 passed H117a-c on the networks of EXP-075. All 15,776 dominoes keep a straight path for 200 ticks on 39 closed sheets, which can be proved. On 57 open networks 1.9 percent do for 40 ticks, and 51 percent of the others retrace their path within 20 ticks. The review credited the third check narrowly. Identity through a collision is undefined. EXP-007l passed independent replay on 161 collision classes. Both open rules emitted single cells in every tested class. A late Life glider appears when observation starts three ticks later. This measures persistence over 41 frames on supplied lattices. Identity through impact remains open."
     },
@@ -181,13 +392,34 @@
       "note": "On 72 self-grown networks order grew with size almost as on a flat grid, up to 144 dots. Distances grew nearly as slowly as in a solid.",
       "plain_caveat": "Held at 2/4. A flat grid with a few shortcuts gives similar numbers, and poorly cooled networks of 256 dots drifted away from the sheet.",
       "key_links": [
-        { "label": "A sheet with shortcuts", "path": "reports/daily/2026-12-30_exp073_summary.md" },
-        { "label": "Review of the larger networks", "path": "reports/negative_results/adversarial_review_exp073.md" },
-        { "label": "Three rules on grown networks", "path": "reports/daily/2026-12-30_exp072_summary.md" },
-        { "label": "Independent review", "path": "reports/negative_results/adversarial_review_exp072.md" },
-        { "label": "EXP-006d report", "path": "reports/daily/2026-12-24_session20_technical.md" },
-        { "label": "EXP-022b surfaces", "path": "reports/daily/2026-12-27_exp022b_technical.md" },
-        { "label": "Role 6 audit", "path": "reports/negative_results/adversarial_review_session20.md" }
+        {
+          "label": "A sheet with shortcuts",
+          "path": "reports/daily/2026-12-30_exp073_summary.md"
+        },
+        {
+          "label": "Review of the larger networks",
+          "path": "reports/negative_results/adversarial_review_exp073.md"
+        },
+        {
+          "label": "Three rules on grown networks",
+          "path": "reports/daily/2026-12-30_exp072_summary.md"
+        },
+        {
+          "label": "Independent review",
+          "path": "reports/negative_results/adversarial_review_exp072.md"
+        },
+        {
+          "label": "EXP-006d report",
+          "path": "reports/daily/2026-12-24_session20_technical.md"
+        },
+        {
+          "label": "EXP-022b surfaces",
+          "path": "reports/daily/2026-12-27_exp022b_technical.md"
+        },
+        {
+          "label": "Role 6 audit",
+          "path": "reports/negative_results/adversarial_review_session20.md"
+        }
       ],
       "status": "EXP-073 passed H114a-c between 64 and 144 vertices against twelve compact diamond pairs. Exponents were 0.857, 0.844 and 0.837. The slope of the mean distance was 0.361, against 0.489 on flat tori and 0.332 in a solid. The review withheld the third check because tori with a fixed density of shortcuts behave alike, and because ten poorly cooled networks of 256 vertices gave exponents of 0.73 to 0.77. EXP-072 had found the crossings of three spin rules within 3 percent of their square-lattice couplings on 84 networks. EXP-006d earlier passed all seven gates on supplied lattices up to 40 by 40."
     },
@@ -202,18 +434,60 @@
       "note": "The two particles stayed closer in all 18 comparisons against a site-only rule of equal weight. The weaker control remained competitive.",
       "plain_caveat": "The effect was measured on 36 and 48 vertices. A single rule for space, time and particles is still missing.",
       "key_links": [
-        { "label": "Follow-up comparison", "path": "reports/daily/2026-12-29_exp062e_summary.md" },
-        { "label": "Decision and limits", "path": "reports/negative_results/adversarial_review_exp062e.md" },
-        { "label": "Earlier failed test", "path": "reports/negative_results/adversarial_review_exp062d.md" },
-        { "label": "Curvature results", "path": "reports/daily/2026-12-29_exp062c_summary.md" },
-        { "label": "Independent review", "path": "reports/negative_results/adversarial_review_exp062c.md" },
-        { "label": "Contact controls", "path": "reports/verification/062d_screen/README.md" },
-        { "label": "EXP-062b report", "path": "reports/daily/2026-12-29_exp062b_technical.md" },
-        { "label": "Role 6 audit (EXP-062b)", "path": "reports/negative_results/adversarial_review_exp062b.md" },
-        { "label": "EXP-062 & Theorem 23", "path": "reports/daily/2026-12-28_exp062_technical.md" },
-        { "label": "Lean 4 Proofs (102)", "path": "mathematics/lean/README.md" }
+        {
+          "label": "Crossed 2x2 separation (EXP-062f)",
+          "path": "reports/daily/2027-01-02_exp062f_summary.md"
+        },
+        {
+          "label": "EXP-062f review & veto",
+          "path": "reports/negative_results/adversarial_review_exp062f.md"
+        },
+        {
+          "label": "Paper XV (Connected Q4 handle)",
+          "path": "mathematics/papers/paper_15_connected_q4_handle_and_crossed_stabilization.pdf"
+        },
+        {
+          "label": "Follow-up comparison",
+          "path": "reports/daily/2026-12-29_exp062e_summary.md"
+        },
+        {
+          "label": "Decision and limits",
+          "path": "reports/negative_results/adversarial_review_exp062e.md"
+        },
+        {
+          "label": "Earlier failed test",
+          "path": "reports/negative_results/adversarial_review_exp062d.md"
+        },
+        {
+          "label": "Curvature results",
+          "path": "reports/daily/2026-12-29_exp062c_summary.md"
+        },
+        {
+          "label": "Independent review",
+          "path": "reports/negative_results/adversarial_review_exp062c.md"
+        },
+        {
+          "label": "Contact controls",
+          "path": "reports/verification/062d_screen/README.md"
+        },
+        {
+          "label": "EXP-062b report",
+          "path": "reports/daily/2026-12-29_exp062b_technical.md"
+        },
+        {
+          "label": "Role 6 audit (EXP-062b)",
+          "path": "reports/negative_results/adversarial_review_exp062b.md"
+        },
+        {
+          "label": "EXP-062 & Theorem 23",
+          "path": "reports/daily/2026-12-28_exp062_technical.md"
+        },
+        {
+          "label": "Lean 4 Proofs (119)",
+          "path": "mathematics/lean/README.md"
+        }
       ],
-      "status": "The equal-weight result earns one check. The stronger two-control prediction failed."
+      "status": "EXP-062e earned 1/4 for equal-weight contrast. EXP-062f (H104a/b PASS, H104c FAIL 107/108) separated averaging (binding, 17/18) from positive-curvature stiffness (blocking 6/18 connected Q4-e handles down to 0/18, 18/18), and Paper XV proved the connected-sector window in Lean 4 (10 statements). REALITY stays at 1/4."
     }
   ]
 }

@@ -3364,6 +3364,79 @@
         "RQ04",
         "RQ06"
       ]
+    },
+    {
+      "id": "H112f",
+      "title": "The conditional variance test on 22 fixed sheets did not reject the shuffle within colors (p = .225). Uniformity remains unresolved.",
+      "experiment": "EXP-071d",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05"
+      ]
+    },
+    {
+      "id": "H100d",
+      "title": "Continuous all-to-all P_3 plaquette self-wiring plus cool strictly-local Phase 2 scales cleanly to N=80 with 50.1% edge retention (5.0x chance), 24/24 within-bipartition W0 memory, and +0.436 mesoscopic distance correlation.",
+      "experiment": "EXP-066c",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ03"
+      ]
+    },
+    {
+      "id": "H100e",
+      "title": "100% strictly-local radius-<=3 Phase 2 (zero global moves, Wolff, Tarjan, or target-4) held at steady temperature closes exact defect-free flat 2D manifolds from dense all-to-all starts (4/8 at N=48, 5/8 at N=64, 0 thin).",
+      "experiment": "EXP-066c",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03"
+      ]
+    },
+    {
+      "id": "H100f",
+      "title": "Waiting for exact flat-sheet closure under memoryless strictly-local thermal healing erases both microscopic edge retention and mesoscopic distance correlation relative to cool polish across 16/16 paired runs (p = 1.53e-5).",
+      "experiment": "EXP-066c",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H103d",
+      "title": "EXP-062f (protocol gate H104a): In a balanced 2x2 crossed design at matched B=16, neighbor averaging (t=2/3 vs 0) drives pair binding (-1.99 links, 17/18, p=1.53e-5) while positive-curvature stiffness (alpha_+=3 vs 0) suppresses positive-curvature bloat (18/18, p=7.63e-6; blocking 6/18 spontaneous connected Q4-e handles to 0/18), leaving cell_a3_t23 as the unique cell passing both binding and low-curvature thresholds.",
+      "experiment": "EXP-062f",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ08"
+      ]
+    },
+    {
+      "id": "H103e",
+      "title": "EXP-062f (protocol gate H104b): Joint stabilized coupling (alpha_+=3, t=2/3, B=16) strictly dominates both dynamic uncoupled null and exact Ricci-flat frozen control in 18/18 paired unseen seeds (p=7.63e-6) while frozen flat control matches exact uniform torus baselines within 0.017 links.",
+      "experiment": "EXP-062f",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ08"
+      ]
+    },
+    {
+      "id": "H103f",
+      "title": "EXP-062f (protocol gate H104c): All 108 dynamic EXP-062f runs maintain active equilibrium graph rewiring alongside literal same-walker round-trips, coarsening stationarity, and 18-fold LOSO robustness (failed at 107/108 due to exploratory interior_a3_t12_N36_s2 freezing in exact flat torus T(12,0;5,3)).",
+      "experiment": "EXP-062f",
+      "status": "refuted",
+      "epistemic_tag": "REFUTED",
+      "linked_rqs": [
+        "RQ08",
+        "RQ15"
+      ]
     }
   ]
 }
