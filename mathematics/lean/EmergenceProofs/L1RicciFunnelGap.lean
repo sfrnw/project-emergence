@@ -132,18 +132,18 @@ theorem l1_l2_ground_state_invariance (ks : List Int) :
           simp [sumL1_16]
           exact h0.mpr htl
 
-/-- Theorem 6 (Exact 4x Shallow-Flaw Barrier Amplification on Flat-Sheet Moves):
+/-- Theorem 6 (Exact 4x Shallow-Flaw Barrier Amplification on Quarter-Integer Patches & LS Moves):
     For any curvature coupling `gamma > 0`:
-      - L3 deletion (4 edges at |kappa| = 1/4): L2 gap = gamma/4 (16-scaled: 4*gamma),
-        L1 gap = gamma (16-scaled: 16*gamma = 4 * L2 gap).
-      - LS 8-edge twist (8 edges at |kappa| = 1/4): L2 gap = gamma/2 (16-scaled: 8*gamma),
-        L1 gap = 2*gamma (16-scaled: 32*gamma = 4 * L2 gap).
-      - Unit-curvature deep defect (1 edge at |kappa| = 1): L2 = L1 = gamma (16-scaled: 16*gamma). -/
+      - Any 4-edge quarter-integer patch (`|kappa| = 1/4` on 4 edges): L2 = gamma/4, L1 = gamma (exact 4x).
+      - Minimal 4-regular LS 8-edge twist (`|kappa| = 1/4` on 8 edges): L2 = gamma/2, L1 = 2*gamma (exact 4x).
+      - Unit-curvature deep defect (1 edge at `|kappa| = 1`): L2 = L1 = gamma (exact 1x match).
+    (Note: non-regular L3 deletion creates mixed degree-3/4 edges `[-1/4,-1/4,-1/6,-1/6,-1/6,-1/6,+1/12,+1/12]`,
+    whose L1/L2 amplification is even larger: `(4/3)/(1/4) = 16/3 = 5.33x`!) -/
 theorem l1_flat_move_4x_gap_amplification (gamma : Nat) :
-    let l3_edges : List Int := [1, 1, 1, 1]
+    let patch4_edges : List Int := [1, 1, 1, 1]
     let ls_edges : List Int := [1, 1, 1, 1, 1, 1, 1, 1]
     let deep_edge : List Int := [4]
-    gamma * sumL1_16 l3_edges = 4 * (gamma * sumL2_16 l3_edges)
+    gamma * sumL1_16 patch4_edges = 4 * (gamma * sumL2_16 patch4_edges)
     /\ gamma * sumL1_16 ls_edges = 4 * (gamma * sumL2_16 ls_edges)
     /\ gamma * sumL1_16 deep_edge = gamma * sumL2_16 deep_edge := by
   dsimp [sumL1_16, sumL2_16]
