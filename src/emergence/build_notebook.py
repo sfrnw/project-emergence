@@ -21,6 +21,11 @@ EXPERIMENTS = """020+020b+020c 022b 024 026 028 030 032 034 036 038
 040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94 076 session96 077 071b session99 078 079 071c 081""".split()
 
 
+# Additional assignments can arrive before their predecessors.
+ISSUES = dict(enumerate(EXPERIMENTS, start=42))
+ISSUES[105] = "083"
+
+
 def sources(n):
     links = []
     def add(label, rel):
@@ -30,7 +35,7 @@ def sources(n):
 
     if n <= 6:
         add("Research log", "RESEARCH_LOG.md")
-    record = f"session{n}" if n < 42 else EXPERIMENTS[n-42]
+    record = f"session{n}" if n < 42 else ISSUES[n]
     ids = [record] if record.startswith("session") else ["exp"+s for s in record.split("+")]
     day = date(2026, 12, 23)
     for key in ids:
@@ -122,6 +127,13 @@ def sources(n):
         add("Independent replay", "reports/verification/check_071c.py")
         add("All 22 comparisons", "results/EXP-071c/summary.json")
         add("Run code", "experiments/EXP-071c/run.py")
+    if n == 105:
+        add("First development plan", "research/geometry/spectrum/SPECIFICATION.md")
+        add("Measured slopes", "results/EXP-083/slopes.csv")
+        add("Grids and networks", "results/EXP-083/features.csv")
+        add("Short cooling check", "results/EXP-083/quarter.json")
+        add("Switch counts", "results/EXP-083/rounding.json")
+        add("Separate check", "reports/verification/check_083.py")
     if n == 103:
         add("Proof", "mathematics/proofs/head_on_lines_rewind.md")
         add("Separate check", "reports/verification/check_081.py")

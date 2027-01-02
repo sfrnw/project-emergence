@@ -97,3 +97,30 @@ def test_supplementary_results_stay_separate():
         a,b,c=np.log(record["means"])
         assert np.isclose((a-b)/np.log(144/64)-(b-c)/np.log(256/144),record["effect"])
     assert corrected["swap2"]["rejections"]<8000<corrected["parity2"]["rejections"]
+
+
+def test_notebook_105_replays_two_grid_choices():
+    from emergence import build_notebook as book
+
+    path = book.SOURCES / "105.json"
+    if not path.exists():
+        path = book.SOURCES / "pending/105.json"
+    note, = json.loads(path.read_bytes())
+    assert note["n"] == 105 and "0.33" in note["lead"]
+    assert "flat sheet of its own shape" in note["limit"]
+    day, links, ref = book.sources(105)
+    assert ref == "EXP-083"
+    note.update(day=day, links=links, ref=ref)
+    html = book.illustration(note,book.GH,{}, {})
+    assert html.count("<figure") == 1
+    assert html.count('type="radio"') == 2
+    slopes = {(r["group"],int(r["start"]),int(r["end"])):float(r["slope"])
+              for r in rows("slopes") if r["metric"]=="low8"}
+    for group, height in [("square",16),("narrow",8)]:
+        panel = html.split(f'mode-panel mode-{group}">',1)[1].split('</strong>',1)[0]
+        assert f"{height} rows of {256//height} dots" in panel
+        assert panel.count("<circle ") == 256
+        a = slopes[group,64,144]
+        b = slopes[group,144,256]
+        assert f"{a:.3f}" in panel and f"{b:.3f}" in panel
+        assert f"{abs(a-b):.2f}" in panel

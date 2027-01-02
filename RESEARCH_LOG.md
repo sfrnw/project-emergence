@@ -418,6 +418,6 @@ Four Lean modules are [reviewed](reports/negative_results/adversarial_review_lea
 
 [EXP-081](reports/daily/2027-01-01_exp081_technical.md) sent lines of unequal length head-on into each other under the rule of EXP-076. Whenever both pairs of ends fit a small table the run meets a silent state and retraces its history, [for lines of any length from three](mathematics/proofs/head_on_lines_rewind.md). All 43,136 different starts with room on the 39 closed sheets agree. [Review](reports/negative_results/adversarial_review_exp081.md): OBJECTS stays at 3/4. The theorem joins [paper XIV](mathematics/papers/paper_14_travelers_of_reversible_counting_rules.pdf). [Film](docs/notebook/103.html) · 18/28.
 
-## Development comparison, 1 January 2027
+## Notebook 105 · Development comparison, 1 January 2027
 
-[EXP-083](reports/daily/2027-01-01_exp083_technical.md) tested finite spectral diagnostics against short paths, shuffles, blocks and thin grids. A change of grid proportions lowered the eight-mode slope by 0.326 without shortcuts. No universal diagnostic cleared the planning gate. [Review](reports/negative_results/adversarial_review_exp083.md). No registered hypothesis, stage credit or assigned entry yet.
+[EXP-083](reports/daily/2027-01-01_exp083_technical.md) tested finite spectral diagnostics against short paths, shuffles, blocks and thin grids. A change of grid proportions lowered the eight-mode slope by 0.326 without shortcuts. No universal diagnostic cleared the planning gate. [Review](reports/negative_results/adversarial_review_exp083.md). No registered hypothesis or stage credit.
