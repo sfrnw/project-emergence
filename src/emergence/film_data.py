@@ -307,14 +307,16 @@ def record(stem):
         names = (("slip", "One walker, 100 dots"),) if stem == "exp080-slip" else (("alone", "The black walker alone"), ("together", "Both walkers together"))
         for key, title in names:
             frames = []
-            for f in run[key]:
+            # The lone run stops where the sheet is whole again, one tick before the next round begins.
+            whole_again = next((i for i, f in enumerate(run[key]) if i > 1 and f["corners"] == 4*run["n"]), len(run[key])-1) if key == "slip" else len(run[key])-1
+            for f in run[key][:whole_again+1]:
                 cut = {tuple(e) for e in f["cut"]}
                 shown = [(a, b) for a, b in f["added"] if near(a, b)]
                 links = [(*e, 1) for e in whole if e not in cut]+[(*e, 2) for e in shown]
                 words = "a perfect sheet" if f["corners"] == 4*run["n"] else f"{4*run['n']-f['corners']} of {4*run['n']} corners open"
                 frames.append(dict(x=x, l=[v for q in links for v in q], m=f["at"][:1], h=f["at"][1:], s=words))
             panels.append(dict(title=title, n=run["n"], f=frames, kind="none"))
-        return dict(panels=panels, labels=[f"tick {t}" for t in range(len(run[names[0][0]]))], source="reports/verification/slip_080.json")
+        return dict(panels=panels, labels=[f"tick {t}" for t in range(len(panels[0]["f"]))], source="reports/verification/slip_080.json")
     if stem == "exp078-walkers":
         run = json.loads((ROOT/"reports/verification/walkers_078.json").read_text(encoding="utf-8"))
         # The closed sheet is cut open and laid flat. Links across the cut are left out of the drawing.
