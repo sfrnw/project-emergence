@@ -176,6 +176,26 @@ def slip():
     return defects
 
 
+def endpoint_count():
+    """Audit the revised count, including the allowed triangular period."""
+    for length in [3,*range(5,25)]:
+        net=surface(length,7)
+        vertices=[(i,j) for i in range(length) for j in range(7)]
+        adj=adjacent(net,vertices)
+        for v,nbr in adj.items():
+            assert pair_counts(adj,v)==[1,1,2,2,2,2]
+            assert all(sum(len(adj[x]&adj[y])==2 for y in nbr-{x})==2 for x in nbr)
+        walkers=[(((0,0),0),1)]
+        for k in range(1,length):
+            walkers,free=net.step(walkers)
+            assert free=={0}
+            side=[net.read(((i,0),1))[0][0] for i in range(length)]
+            current=adjacent(net,vertices)
+            missing=sum(y not in current[x] for x,y in zip(side,side[1:]+side[:1]))
+            expected=0 if k==length-1 or length==3 else 2 if k in (1,length-2) else 3
+            assert missing==expected,(length,k,missing)
+
+
 def ring_counterexample():
     # Adjacent transpositions give the cubic truncated octahedron graph.
     graph={}
@@ -196,6 +216,7 @@ def ring_counterexample():
 
 if __name__=="__main__":
     signed_stress(1000)
+    endpoint_count()
     cases={}
     for k,m in [(6,1),(6,2),(6,6),(7,3),(12,4),(24,12),(36,12),(60,20)]:
         for hand in (-1,0,1):
