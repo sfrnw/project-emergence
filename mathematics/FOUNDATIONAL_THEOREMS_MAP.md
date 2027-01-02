@@ -2,11 +2,11 @@
 
 **A theorem about long-run counting survived a failed prediction about growth.** At equilibrium, equally weighted labeled graphs give more weight to shapes with fewer symmetries. [Notebook 101](../docs/notebook/101.html) asked a different question. Which shape appears first after a hot start? The [forecast](../reports/negative_results/adversarial_review_exp079.md) expected 24.50 twisted squares in 100 closures at 64 dots and observed 49.
 
-1 January 2027 · [Stage ledger](../assets/progress.json) · [Roadmap](../ROADMAP.md) · [Open questions](../OPEN_QUESTIONS.md)
+2 January 2027 · [Stage ledger](../assets/progress.json) · [Roadmap](../ROADMAP.md) · [Open questions](../OPEN_QUESTIONS.md)
 
 ## Reading the evidence
 
-The ledger counts **28 credited theorems**. The [Lean index](lean/README.md) lists **102 checked statements in 19 modules**. One result can use several statements, and a formal proof can check a classical result. The [review of the four latest modules](../reports/negative_results/adversarial_review_lean_travelers.md) credited two results, on travelers and dominoes. The 22 statements across those modules include two classical arguments as well.
+The ledger counts **28 credited theorems**. The [Lean index](lean/README.md) lists **109 checked statements in 20 modules**. One result can use several statements, and a formal proof can check a classical result or arithmetic corollary. The [review of EXP-066c](../reports/negative_results/adversarial_review_exp066c.md) recorded 7 arithmetic and list-quantization identities (`FlatSheetLocalBarrier.lean`) in the Lean index without adding a credited theorem, keeping the count at 28. The [review of four earlier modules](../reports/negative_results/adversarial_review_lean_travelers.md) credited two results, on travelers and dominoes.
 
 | Label | Scope here |
 | --- | --- |
@@ -73,7 +73,7 @@ The [original reference map](https://github.com/sfrnw/project-emergence/blob/db1
 
 ### Locality · 3/4
 
-[DERIVED] A finite Rényi entropy matching four equal neighbors can still allow one neighbor more than a quarter of the weight. A finite entropy constraint alone does not force pairs to form. [Sinkhorn scaling](https://doi.org/10.1214/aoms/1177703591) supplies a normalization method. [OBSERVED] The [early fragmentation](../docs/notebook/007.html) depends on time and cutoff. The later [plaquette bounds](proofs/continuous_plaquette_locality_theorem.md) constrain square counts and link retention. [EXP-066b](../reports/negative_results/adversarial_review_exp066b.md) retained early links but left defects in all 16 runs.
+[DERIVED] A finite Rényi entropy matching four equal neighbors can still allow one neighbor more than a quarter of the weight. A finite entropy constraint alone does not force pairs to form. [Sinkhorn scaling](https://doi.org/10.1214/aoms/1177703591) supplies a normalization method. [OBSERVED] The [early fragmentation](../docs/notebook/007.html) depends on time and cutoff. The later [plaquette bounds](proofs/continuous_plaquette_locality_theorem.md) constrain square counts and link retention. [EXP-066c](../reports/negative_results/adversarial_review_exp066c.md) extended cool retention to 80 dots (`50.1%`, `rho_S = +0.436`) and closed `9/16` exact flat sheets locally at 48 and 64 dots while proving that memoryless local healing erases early links and distances (`16/16` paired drops). [DERIVED] The [flat-sheet local barrier note](proofs/flat_sheet_local_barrier_theorem.md) (`7` arithmetic and list-quantization identities `[FORMALLY VERIFIED]` in [FlatSheetLocalBarrier.lean](lean/EmergenceProofs/FlatSheetLocalBarrier.lean); graph incidence and 34-move torus checks in prose and tests) quantifies the stability gaps (`L2 >= 60`, `L3-add >= 4`, `L3-del = 6.5`, `LS >= 5.0` at `r = 7`).
 
 ### Time · 3/4
 

@@ -3374,6 +3374,38 @@
       "linked_rqs": [
         "RQ05"
       ]
+    },
+    {
+      "id": "H100d",
+      "title": "Continuous all-to-all P_3 plaquette self-wiring plus cool strictly-local Phase 2 scales cleanly to N=80 with 50.1% edge retention (5.0x chance), 24/24 within-bipartition W0 memory, and +0.436 mesoscopic distance correlation.",
+      "experiment": "EXP-066c",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ03"
+      ]
+    },
+    {
+      "id": "H100e",
+      "title": "100% strictly-local radius-<=3 Phase 2 (zero global moves, Wolff, Tarjan, or target-4) held at steady temperature closes exact defect-free flat 2D manifolds from dense all-to-all starts (4/8 at N=48, 5/8 at N=64, 0 thin).",
+      "experiment": "EXP-066c",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03"
+      ]
+    },
+    {
+      "id": "H100f",
+      "title": "Waiting for exact flat-sheet closure under memoryless strictly-local thermal healing erases both microscopic edge retention and mesoscopic distance correlation relative to cool polish across 16/16 paired runs (p = 1.53e-5).",
+      "experiment": "EXP-066c",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ15"
+      ]
     }
   ]
 }

@@ -1,0 +1,13 @@
+[
+  {
+    "n": 104,
+    "title": "Sheets that close forget where they started",
+    "lead": "Self-wiring from all-to-all links scales cleanly to 80 dots and keeps half its early links, and strictly local moves now close perfect 64-dot sheets. Yet waiting for flaws to heal erases both the early links and the original distances.",
+    "body": [
+      "Entry 70 kept more than half of stage one's links on 48 and 64 dots, but every sheet still carried flaws. We tested the same all-to-all rule on 80 dots and then asked what happens when we hold the strictly local second stage at one steady temperature long enough for every flaw to vanish, with no global swaps, no cluster flips, no connectivity check and no hardcoded neighbor count.",
+      "Scaling worked cleanly. On 80 dots the short cool stage kept 50.1 percent of its stage-one links—five times random chance—kept a clear match to the starting weights even among opposite-color pairs, and preserved large-scale distances with a correlation of +0.436. Holding the local rule at a steady temperature also closed 4 of 8 networks on 48 dots and 5 of 8 on 64 dots into exact zero-curvature tori and Klein bottles, with zero thin tubes.",
+      "The price was memory. Across all 16 paired runs, closing the flaws took thousands of local two-link switches. Every switch lets flaws glide across the sheet and shuffles who is tied to whom. On the closed sheets, link overlap dropped from 57.9 to 20.6 percent at 48 dots and from 51.5 to 13.1 percent at 64 dots, right near the 12.5 percent random floor, while the distance correlation fell to +0.015 and +0.027. Seven arithmetic bounds checked in Lean explain why flat patches freeze at low temperature (the cheapest local switch costs 5 energy units), whereas warming enough to move flaws mixes the whole sheet."
+    ],
+    "limit": "LOCALITY stays at 3/4. Closing a perfect sheet while keeping stage-one neighborhoods remains open and cannot be achieved by running memoryless local healing longer at one temperature. One closed 64-dot sheet kept small residual memory (17.2 percent overlap, distance correlation +0.133), and the 9/16 versus 5/16 closure lead over the control without stage-one squares was not statistically significant (p = 0.109)."
+  }
+]
