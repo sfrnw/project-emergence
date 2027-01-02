@@ -625,6 +625,39 @@ def differences(n, rel, gh):
                   f"Pink means it lengthened it. The site-only rule used {weight} weight.", gh+rel, "Run data")
 
 
+def rewind_spread(gh):
+    rel = "results/EXP-071d/summary.json"
+    report = json.loads((ROOT/rel).read_text(encoding="utf-8"))
+    counts = [0]*32
+    for value in report["reference"]:
+        i = int((value-.92)*200)
+        if not .92 <= value < 1.08:
+            raise ValueError(value)
+        counts[i] += 1
+    x = 32 + 3600*(report["ratio"]-.92)
+    bars = ['<svg viewBox="0 0 640 259" width="100%" role="img" '
+            'aria-label="Histogram of 1999 shuffle trials with observed variance at 98.18 percent">']
+    for i, count in enumerate(counts):
+        height = 152*count/max(counts)
+        bars.append(f'<rect x="{33+18*i}" y="{214-height:.2f}" width="16" height="{height:.2f}" '
+                    f'fill="#187c7b"><title>{92+i/2:g} to {92.5+i/2:g}% · {count} trials</title></rect>')
+    bars.append(f'<path d="M{x:.2f} 39V218" stroke="#bc3456" stroke-width="4"/>'
+                f'<text x="{x:.2f}" y="28" fill="currentColor" text-anchor="middle" font-size="21">'
+                f'Gas {100*report["ratio"]:.2f}%</text>')
+    for i in range(5):
+        bars.append(f'<text x="{32+i*144}" y="248" text-anchor="middle" fill="currentColor" '
+                    f'font-size="19">{92+4*i}%</text>')
+    bars.append("</svg>")
+    intro = ('<p id="spread-test">In a second test we ran 11,264 fresh trials on the same 22 sheets. '
+             'We compared runs with the same two counts and the same number of black dots in the crowded half. '
+             'How widely did the final counts in that half vary around their group average? '
+             'The bars show what happened when we scattered particles at random within each color.</p>')
+    return figure("Does the gas vary as much as the shuffle predicts?", intro + "".join(bars),
+                  "The line marks the variance of the gas as a percentage of the prediction. Of 1,999 shuffles, 224 gave smaller values. This test gives no reason to reject the shuffle. "
+                  "Each bar covers half a percentage point. A perfect match would be 100%.",
+                  gh + rel, "All 1,999 reference values")
+
+
 def illustration(note, gh, charts, movies):
     n = note["n"]
     review = next(url for label, url in note["links"] if label.startswith("Independent review"))
@@ -753,7 +786,7 @@ def illustration(note, gh, charts, movies):
         return figure("How much of the starting difference came back?", "".join(rows),
                       "Percent of the original contrast, averaged across 22 sheets. Each sheet had 512 starts "
                       "per preparation. Two sheets missed the one percentage point tolerance in one preparation.",
-                      gh + rel, "Every forecast and outcome")
+                      gh + rel, "Every forecast and outcome") + rewind_spread(gh)
     if n == 103:
         return crash(gh)
     if n == 101:

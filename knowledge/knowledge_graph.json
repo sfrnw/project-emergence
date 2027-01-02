@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2027-01-01T19:32:44.022147+00:00",
-  "node_count": 523,
-  "edge_count": 340,
+  "generated_utc": "2027-01-01T20:19:07.568267+00:00",
+  "node_count": 525,
+  "edge_count": 341,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2615,6 +2615,12 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H112f",
+      "type": "Hypothesis",
+      "label": "H112f: The conditional variance test on 22 fixed sheets did not reject the shuffle within colors (p = .225). Uniformity remains unresolved.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -3321,6 +3327,12 @@
       "type": "Experiment",
       "label": "Head-on collisions of lines are rewinds",
       "epistemic_status": "DERIVED"
+    },
+    {
+      "id": "exp:EXP-071d",
+      "type": "Experiment",
+      "label": "Conditional dispersion after two neighboring errors",
+      "epistemic_status": "OBSERVED"
     }
   ],
   "edges": [
@@ -6733,6 +6745,16 @@
       "evidence": "The two color counts predict mean return within one percentage point across all three preparations on at least 18 of 22 selected draws and meet both margins against unrestricted shuffling.",
       "confidence": 1.0,
       "source_ref": "results/EXP-071c/summary.json",
+      "date": "2027-01-01",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-071d",
+      "target": "hyp:H112f",
+      "type": "Supports",
+      "evidence": "The conditional variance test on 22 fixed sheets did not reject the shuffle within colors (p = .225). Uniformity remains unresolved.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-071d/summary.json",
       "date": "2027-01-01",
       "epistemic_status": "OBSERVED"
     }

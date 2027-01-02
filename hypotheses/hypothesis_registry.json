@@ -3364,6 +3364,16 @@
         "RQ04",
         "RQ06"
       ]
+    },
+    {
+      "id": "H112f",
+      "title": "The conditional variance test on 22 fixed sheets did not reject the shuffle within colors (p = .225). Uniformity remains unresolved.",
+      "experiment": "EXP-071d",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05"
+      ]
     }
   ]
 }

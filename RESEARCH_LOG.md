@@ -417,3 +417,7 @@ Four Lean modules are [reviewed](reports/negative_results/adversarial_review_lea
 ## Session 103 — 2027-01-01
 
 [EXP-081](reports/daily/2027-01-01_exp081_technical.md) sent lines of unequal length head-on into each other under the rule of EXP-076. Whenever both pairs of ends fit a small table the run meets a silent state and retraces its history, [for lines of any length from three](mathematics/proofs/head_on_lines_rewind.md). All 43,136 different starts with room on the 39 closed sheets agree. [Review](reports/negative_results/adversarial_review_exp081.md): OBJECTS stays at 3/4. The theorem joins [paper XIV](mathematics/papers/paper_14_travelers_of_reversible_counting_rules.pdf). [Film](docs/notebook/103.html) · 18/28.
+
+## Follow-up to session 102 — 2027-01-01
+
+[EXP-071d](reports/daily/2027-01-01_exp071d_technical.md) tested conditional spread on 22 sheets. The protocol is at 1d44a3e and the verified archive at 9f678dc. The [review](reports/negative_results/adversarial_review_exp071d.md) records non-rejection at p = .225. [Figure](docs/notebook/102.html#spread-test) · TIME 3/4 · 18/28.
