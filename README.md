@@ -70,7 +70,7 @@
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 13 Academic Papers</b></a> ·
   <a href="mathematics/lean/"><b>⚡ 102 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 113 AI Skeptic Audits</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 114 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>

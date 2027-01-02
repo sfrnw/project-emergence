@@ -6,7 +6,7 @@ We have grown perfect flat sheets of 100 dots, and with a lot of waiting a few o
 
 ## Same temperature, opposite fates
 
-We held networks at one temperature. Small ones with 48 dots spent 92 percent of the time as perfect sheets, whether they started perfect or in disorder. We could predict that number by counting, 91.5 percent. Then we took twelve perfect sheets of 144 dots and held them at the same temperature. All twelve fell apart and none came back while we watched. [See it happen](../../docs/notebook/104.html).
+We held networks at one temperature. Small ones with 48 dots spent 92 percent of the second half of the runs as perfect sheets, whether they started perfect or in disorder. We could predict that number by counting, 91.5 percent. Then we took twelve perfect sheets of 144 dots and held them at the same temperature. All twelve fell apart and none came back while we watched. [See it happen](../../docs/notebook/104.html).
 
 ## Why
 
