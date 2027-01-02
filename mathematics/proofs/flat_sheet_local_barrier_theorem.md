@@ -1,7 +1,7 @@
 # Exact Strictly-Local Stability Barriers on Closed Flat 2D Square Surfaces and Unique Optimality of the Symmetric Wedge Midpoint
 
 **Authors:** Aleksandr Safronov, in collaboration with AI  
-**Status:** `[FORMALLY VERIFIED]` (7 core statements machine-checked in Lean 4.37.1, `mathematics/lean/EmergenceProofs/FlatSheetLocalBarrier.lean`, zero `sorry`, zero `native_decide`, standard axioms only)  
+**Status:** `[DERIVED]` (graph-theoretic derivation and exhaustive finite-torus verification in `tests/test_exp066c.py`; 7 underlying integer-arithmetic and list-quantization identities `[FORMALLY VERIFIED]` in Lean 4.37.1, `mathematics/lean/EmergenceProofs/FlatSheetLocalBarrier.lean`, zero `sorry`, zero `native_decide`, standard axioms only; recorded as an elementary corollary of Theorems #19 and #20 without incrementing the credited theorem ledger)  
 **Scope:** Finite simple bipartite 4-regular $(0, 2)$-graphs with alternating spin assignments under the zero-target-degree wedge-plus-curvature Hamiltonian and strictly local radius-$\le 3$ elementary transitions (`L2`, `L3`, `LS`).
 
 ---
@@ -69,17 +69,18 @@ $$
    16 \sum_{e \in E} \kappa(e)^2 \ge \bigl|\{e \in E : c_4(e) \neq 2\}\bigr|.
    $$
    Whenever a local switch leaves at least 8 curved edges, $\sum_{e \in E} \kappa(e)^2 \ge \frac{1}{2}$ and $\Delta H_{\mathrm{LS}} \ge \frac{1}{2}\gamma$.
-2. **(Exact minimal $\mathbb{Z}^2$ twist attainment)**: On any flat 2D square surface whose local 3-ball around $z$ is isomorphic to the flat $\mathbb{Z}^2$ 3-ball (verified exhaustively over all 34 valid `LS` moves on $C_6 \square C_6$, $C_6 \square C_8$, and $C_8 \square C_8$), choosing opposite neighbors $a = (0, 1)$, $b = (0, -1)$ of $z = (0, 0)$ and parallel neighbors $c = (1, 1)$, $d = (1, -1)$ breaks both outer squares (6 surviving edges drop $c_4: 2 \to 1$, $\kappa = -1/4$) while both newly inserted edges $ad, bc$ lie in exactly 1 square ($c_4 = 1$, $\kappa = -1/4$) with zero congestion excess ($\Delta E_{\mathrm{cong}} = 0$). Thus exactly 8 edges acquire $\kappa = -1/4$, yielding
+2. **(Exact minimal $\mathbb{Z}^2$ twist attainment)**: On any flat 2D square surface whose local 3-ball around $z$ is isomorphic to the flat $\mathbb{Z}^2$ 3-ball ($|B_3(z)| = 25$, e.g., $C_8 \square C_8$ and larger tori), choosing opposite neighbors $a = (0, 1)$, $b = (0, -1)$ of $z = (0, 0)$ and parallel neighbors $c = (1, 1)$, $d = (1, -1)$ breaks both outer squares (6 surviving edges drop $c_4: 2 \to 1$, $\kappa = -1/4$) while both newly inserted edges $ad, bc$ lie in exactly 1 square ($c_4 = 1$, $\kappa = -1/4$) with zero congestion excess ($\Delta E_{\mathrm{cong}} = 0$). Thus exactly 8 edges acquire $\kappa = -1/4$, yielding
    $$
    \Delta\!\left(\sum_{e \in E} \kappa(e)^2\right) = 8 \cdot \left(-\frac{1}{4}\right)^2 = \frac{1}{2}, \qquad \Delta H_{\mathrm{LS}}^{\min} = \frac{1}{2}\gamma.
    $$
+   Exhaustive computational enumeration over all 34 valid `LS` moves around a vertex confirms this exact minimum $\frac{1}{2}\gamma$ on $C_6 \square C_6$, $C_6 \square C_8$, $C_8 \square C_8$, and $C_{10} \square C_{10}$ (not an analytic case-exhaustion proof inside Lean).
 
 ### Concrete Evaluation at $(J_2, \alpha, \gamma, \eta) = (-28, 4, 10, 2)$
 At the canonical symmetric midpoint $r = |J_2|/\alpha = 7$:
 - $\Delta H_{\mathrm{L2\text{-}add}} \ge 60.0$,
 - $\Delta H_{\mathrm{L3\text{-}add}} \ge 4.0$,
 - $\Delta H_{\mathrm{L3\text{-}del}} = 6.5$ (on flat $\mathbb{Z}^2$ patches),
-- $\Delta H_{\mathrm{LS}}^{\min} = 5.0$ (on flat $\mathbb{Z}^2$ patches; all 34 `LS` moves on $C_6 \square C_6$ and $C_8 \square C_8$ take values in $\{5.0, 7.5, 10.75, 11.5, 12.0, 12.5\}$).
+- $\Delta H_{\mathrm{LS}}^{\min} = 5.0$ (exact 34-move spectra verified computationally: $\{5.0, 7.5, 11.5, 12.0, 12.5\}$ on $C_8 \square C_8$ and $C_{10} \square C_{10}$ where $|B_3| = 25$; $\{5.0, 7.5, 10.75, 11.5, 12.5\}$ on $C_6 \square C_6$ where $|B_3| = 23$ introduces a distance-3 wrap-around value $10.75$; and $\{5.0, 7.5, 10.75, 11.5, 12.0, 12.5\}$ on $C_6 \square C_8$ where $|B_3| = 24$).
 
 ---
 
@@ -96,7 +97,7 @@ All 7 core algebraic and combinatorial statements are formally verified in pure 
 
 **Scope & Prior-Art Boundaries**:
 - Propositions 1–2 rely on elementary degree-combinatorics and the mixed-degree bipartite Ollivier–Ricci formula (Ollivier, 2009; Jost & Liu, 2014). The local $\mathbb{Z}^2$ injectivity condition (local 2-ball / 3-ball isomorphism) is required for the exact curvature constants $\frac{1}{4}\gamma$ and $\frac{1}{2}\gamma$; thin non-flat graphs such as $C_4 \square C_M$ already have nonzero initial curvature ($c_4(e) = 3$) and are excluded by flatness.
-- The Lean 4 module verifies the exact energy inequalities, the unique $r = 7$ optimality, the exact rational curvature sums, and the quantized curved-edge count bound; the full 34-move exhaustive check on $C_6 \square C_6$ is verified independently in `tests/test_exp066c.py`.
+- The Lean 4 module verifies **only** the 7 underlying integer-arithmetic inequalities, the unique $r = 7$ optimality, the exact rational curvature sums, and the `List Nat` curved-edge count bound — it contains no graph types, curvature definitions, or `L2`/`L3`/`LS` move definitions. The graph-theoretic incidence counts (Propositions 1–2, Theorem 3) rest on the prose argument above, and the exhaustive 34-move minimum $\Delta H_{\mathrm{LS}}^{\min} = 5.0$ is verified computationally on $C_6 \square C_6$ and $C_8 \square C_8$ in `tests/test_exp066c.py`.
 
 ## References
 

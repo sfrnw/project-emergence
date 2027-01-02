@@ -84,24 +84,36 @@ def test_flat_sheet_local_barriers_match_lean_theorem() -> None:
     assert abs(k2_d - 0.25) < 1e-12
     assert abs((H_l3d - H0) - ((abs(exp.P2_J2) - 6.0 * exp.P2_ALPHA) + 0.25 * exp.P2_GAMMA)) < 1e-12
 
-    # 4. All LS moves around vertex 0: exact min Delta H = (1/2)*gamma = 5.0
-    ls_dHs = []
-    for ia in range(len(nbrs0)):
-        for ib in range(ia + 1, len(nbrs0)):
-            u0, u1 = nbrs0[ia], nbrs0[ib]
-            for c in [w for w in G.neighbors(u0) if w != 0]:
-                for d in [w for w in G.neighbors(u1) if w != 0]:
-                    if c == u1 or d == u0 or c == d or A[u0, d] != 0 or A[u1, c] != 0:
-                        continue
-                    A_ls = A.copy()
-                    A_ls[u0, c] = A_ls[c, u0] = 0
-                    A_ls[u1, d] = A_ls[d, u1] = 0
-                    A_ls[u0, d] = A_ls[d, u0] = 1
-                    A_ls[u1, c] = A_ls[c, u1] = 1
-                    H_ls, _, _, _ = base.total_discrete_energy(A_ls, S, exp.P2_J2, exp.P2_ALPHA, exp.P2_GAMMA, exp.P2_ETA)
-                    ls_dHs.append(H_ls - H0)
-    assert len(ls_dHs) == 34
-    assert abs(min(ls_dHs) - 0.5 * exp.P2_GAMMA) < 1e-12
+    # 4. All 34 LS moves around vertex 0 on C6xC6 (|B_3|=23) and C8xC8 (|B_3|=25): exact spectra & min = 5.0
+    expected_spectra = {
+        6: {5.0, 7.5, 10.75, 11.5, 12.5},
+        8: {5.0, 7.5, 11.5, 12.0, 12.5},
+    }
+    for side, exp_spec in expected_spectra.items():
+        Gt = nx.convert_node_labels_to_integers(nx.grid_2d_graph(side, side, periodic=True))
+        At = nx.to_numpy_array(Gt, dtype=np.int8)
+        ct = nx.bipartite.color(Gt)
+        St = np.array([[1 if ct[i] == 0 else -1 for i in range(side * side)]], dtype=np.int8)
+        Ht0, _, _, _ = base.total_discrete_energy(At, St, exp.P2_J2, exp.P2_ALPHA, exp.P2_GAMMA, exp.P2_ETA)
+        nt0 = list(Gt.neighbors(0))
+        ls_dHs = []
+        for ia in range(len(nt0)):
+            for ib in range(ia + 1, len(nt0)):
+                u0, u1 = nt0[ia], nt0[ib]
+                for c in [w for w in Gt.neighbors(u0) if w != 0]:
+                    for d in [w for w in Gt.neighbors(u1) if w != 0]:
+                        if c == u1 or d == u0 or c == d or At[u0, d] != 0 or At[u1, c] != 0:
+                            continue
+                        A_ls = At.copy()
+                        A_ls[u0, c] = A_ls[c, u0] = 0
+                        A_ls[u1, d] = A_ls[d, u1] = 0
+                        A_ls[u0, d] = A_ls[d, u0] = 1
+                        A_ls[u1, c] = A_ls[c, u1] = 1
+                        H_ls, _, _, _ = base.total_discrete_energy(A_ls, St, exp.P2_J2, exp.P2_ALPHA, exp.P2_GAMMA, exp.P2_ETA)
+                        ls_dHs.append(round(H_ls - Ht0, 6))
+        assert len(ls_dHs) == 34
+        assert set(ls_dHs) == exp_spec
+        assert abs(min(ls_dHs) - 0.5 * exp.P2_GAMMA) < 1e-12
 
 
 def test_early_abort_kernel_exact_boltzmann_n5_connected() -> None:
