@@ -7,7 +7,7 @@
   "stats": {
     "sessions": 111,
     "experiments": 134,
-    "tests_passed": 655,
+    "tests_passed": 659,
     "verified_papers": 46,
     "refuted_hypotheses": 119,
     "proved_theorems": 29,
@@ -274,20 +274,20 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 3,
       "verdict": "NON-CIRCULAR",
-      "plain_note": "Weight bias closed 16/24 flat sheets with >2x links; 0/24 past 12.5.",
-      "note": "In EXP-066d, adding a static initial-weight bias (mu = 6.5 < 12.5) closed 16/24 exact flat 2D sheets (48, 64 dots) strictly locally while keeping 34.3%/25.3% link retention (>2x chance), +0.160/+0.093 distance correlation, and 16/16 W0 preference (all p < 1e-8). Crossing the Lean 4 ceiling mu* = 12.5 to mu = 22 collapsed closure to 0/24.",
-      "plain_caveat": "Memory is driven mostly by the static quenched starting-weight field (99.5%/77.3%/54.9% field shares), tests stop at 64 dots (10/12 -> 6/12), and the stage-1 square bonus fades at 64 dots alone (p = 0.133).",
+      "plain_note": "16 of 24 networks closed and kept twice the early links of chance.",
+      "note": "Networks wired themselves from all-to-all links. Of the final links, 56.8% at 48 dots and 52.8% at 64 dots were there early, but flaws remained. With a small fixed discount for links that started strong, 16 of 24 networks closed into perfect sheets and kept twice as many early links as chance would.",
+      "plain_caveat": "The discount is fixed from outside at the start and does most of the work. At 64 dots only half the networks closed.",
       "key_links": [
         {
-          "label": "EXP-066d (synaptic inertia & mu* = 12.5)",
+          "label": "Memory on a perfect sheet",
           "path": "reports/daily/2027-01-02_exp066d_summary.md"
         },
         {
-          "label": "EXP-066d review",
+          "label": "Review of the discount",
           "path": "reports/negative_results/adversarial_review_exp066d.md"
         },
         {
-          "label": "Synaptic-inertia ceiling (Lean 4)",
+          "label": "Why too much memory breaks sheets",
           "path": "mathematics/proofs/synaptic_inertia_flat_barrier_theorem.md"
         },
         {
