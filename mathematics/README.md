@@ -2,11 +2,11 @@
 
 [Search the web edition](https://sfrnw.github.io/project-emergence/proofs/) · [By notebook entry](#by-notebook-entry) · [Paper decisions](../reports/verification/paper_decisions.md) · [Theorem map](FOUNDATIONAL_THEOREMS_MAP.md) · [Lean audit](lean/CheckAxioms.lean)
 
-The 15 published papers cover 108 of the 127 statements in the Lean library. The other 19 are in proof notes. 12 separate Lean files sit outside that count.
+The 15 published papers cover 108 of the 134 statements in the Lean library. The other 26 are in proof notes. 12 separate Lean files sit outside that count.
 
-Of 35 main proof notes, 19 link to both a published paper and library statements, 1 to a paper only, 3 to the library only and 12 to neither. A link can cover just part of a note. Drafts are counted as unpublished.
+Of 36 main proof notes, 19 link to both a published paper and library statements, 1 to a paper only, 4 to the library only and 12 to neither. A link can cover just part of a note. Drafts are counted as unpublished.
 
-The 56 indexed results include background arguments, parts of papers and research notes. The [credited theorem count](../assets/progress.json) uses a separate unit.
+The 57 indexed results include background arguments, parts of papers and research notes. The [credited theorem count](../assets/progress.json) uses a separate unit.
 
 Read the scope before using a proof. One theorem can need several Lean statements. A paper can include a calculation checked only by a finite test. Related mathematics does not certify an experimental outcome. A missing link means no matching source is indexed here.
 
@@ -83,6 +83,7 @@ Read the scope before using a proof. One theorem can need several Lean statement
 | [How many strong links fit?](../mathematics/proofs/saturation_capacity_and_dimension_obstruction.md) | No paper linked | No Lean linked | A bound on link weights leaves dimension open. |
 | [How much a local change costs](../mathematics/proofs/flat_sheet_local_barrier_theorem.md) | No paper linked | Lean library · 7 · [FlatSheetLocalBarrier.lean](../mathematics/lean/EmergenceProofs/FlatSheetLocalBarrier.lean) | Lean checks arithmetic and lists. The graph incidence argument and torus checks are separate. |
 | [Separating sheets from well connected graphs](../mathematics/proofs/all_to_all_emergent_locality_theorem.md) | [Paper VIII](../mathematics/papers/paper_08_all_to_all_locality_separation.pdf) | Lean library · 5 · [LocalityAndSquareBounds.lean](../mathematics/lean/EmergenceProofs/LocalityAndSquareBounds.lean) | Lean checks ball, diameter, cut and energy bounds. Formation is measured separately. |
+| [When remembering the first links hinders repair](../mathematics/proofs/synaptic_inertia_flat_barrier_theorem.md) | No paper linked | Lean library · 7 · [SynapticInertiaFlatBarrier.lean](../mathematics/lean/EmergenceProofs/SynapticInertiaFlatBarrier.lean) | Lean checks the stability bounds and a witness for excessive pinning. The graph reduction is in prose. |
 
 ## Time
 
@@ -231,6 +232,7 @@ Read the scope before using a proof. One theorem can need several Lean statement
 | [№ 107 · Two walkers on slipping ground](https://sfrnw.github.io/project-emergence/notebook/107.html) (EXP-080) | [Can fixed cells copy moving links?](../mathematics/proofs/links_or_cells.md) · Draft under revision · No Lean linked |
 | [№ 108 · One swap can hide the shape](https://sfrnw.github.io/project-emergence/notebook/108.html) (EXP-084) | [How short can trips on a flat sheet be?](../mathematics/proofs/flat_surface_universal_distance_bound.md) · No paper linked · Lean library · 8 |
 | [№ 109 · Four times the patience still hits the shortcut wall](https://sfrnw.github.io/project-emergence/notebook/109.html) (EXP-085) | [How short can trips on a flat sheet be?](../mathematics/proofs/flat_surface_universal_distance_bound.md) · No paper linked · Lean library · 8 |
+| [№ 110 · A gentle bias keeps a flat sheet's memory](https://sfrnw.github.io/project-emergence/notebook/110.html) (EXP-066d) | [When remembering the first links hinders repair](../mathematics/proofs/synaptic_inertia_flat_barrier_theorem.md) · No paper linked · Lean library · 7 |
 
 ## Exact statements by result
 
@@ -311,6 +313,16 @@ Read the scope before using a proof. One theorem can need several Lean statement
 - [Emergence.LocalityAndSquareBounds.flat_2d_diam_concrete_thresholds](../mathematics/lean/EmergenceProofs/LocalityAndSquareBounds.lean#L59)
 - [Emergence.LocalityAndSquareBounds.cycle_blowup_fiber_cut_bound](../mathematics/lean/EmergenceProofs/LocalityAndSquareBounds.lean#L79)
 - [Emergence.LocalityAndSquareBounds.expander_rayleigh_edge_indicator](../mathematics/lean/EmergenceProofs/LocalityAndSquareBounds.lean#L93)
+
+### When remembering the first links hinders repair
+
+- [Emergence.SynapticInertiaFlatBarrier.l2_add_inertia_barrier](../mathematics/lean/EmergenceProofs/SynapticInertiaFlatBarrier.lean#L30)
+- [Emergence.SynapticInertiaFlatBarrier.l3_add_inertia_barrier](../mathematics/lean/EmergenceProofs/SynapticInertiaFlatBarrier.lean#L43)
+- [Emergence.SynapticInertiaFlatBarrier.l3_del_inertia_barrier](../mathematics/lean/EmergenceProofs/SynapticInertiaFlatBarrier.lean#L57)
+- [Emergence.SynapticInertiaFlatBarrier.ls_twist_inertia_sharp_bound](../mathematics/lean/EmergenceProofs/SynapticInertiaFlatBarrier.lean#L76)
+- [Emergence.SynapticInertiaFlatBarrier.ls_twist_overpinning_instability_witness](../mathematics/lean/EmergenceProofs/SynapticInertiaFlatBarrier.lean#L97)
+- [Emergence.SynapticInertiaFlatBarrier.flat_orbit_degeneracy_breaking](../mathematics/lean/EmergenceProofs/SynapticInertiaFlatBarrier.lean#L116)
+- [Emergence.SynapticInertiaFlatBarrier.concrete_inertia_stability_window](../mathematics/lean/EmergenceProofs/SynapticInertiaFlatBarrier.lean#L134)
 
 ### Reversible motion without coordinates
 

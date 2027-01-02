@@ -3516,6 +3516,38 @@
         "RQ09",
         "RQ15"
       ]
+    },
+    {
+      "id": "H100g",
+      "title": "Coordinate-free initial-coupling synaptic inertia (mu=6.5 < 12.5) inside 100% strictly-local zero-target-4 Phase-2 dynamics simultaneously closes exact rms_kappa=0 flat 2D manifolds (10/12 at N=48, 6/12 at N=64, 16/24 pooled) while retaining strong within-bipartition W0 preference (+0.0443/+0.0440, 16/16 closed Welch p<1e-8, 24/24 vs mem0 p=5.96e-8), >2x random-chance link retention (34.3%/25.3%, 24/24 p=5.96e-8), and positive mesoscopic distance memory rho_S (+0.160/+0.093, 22/24 p=2.98e-7).",
+      "experiment": "EXP-066d",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ02",
+        "RQ03"
+      ]
+    },
+    {
+      "id": "H100h",
+      "title": "Crossing the Lean 4 sharp LS stability ceiling mu*=gamma/(8*delta)=12.5 to mu=22.0 destroys flat-sheet closure (0/24 vs 16/24, Fisher p=3.26e-7) and raises terminal rms_kappa (23/24 wins, Wilcoxon p=2.98e-7) while pinning W0 even stronger (24/24 wins, p=5.96e-8).",
+      "experiment": "EXP-066d",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ03",
+        "RQ15"
+      ]
+    },
+    {
+      "id": "H100i",
+      "title": "Mechanistic separation at mu=6.5: scrambled-start shuf_mem_int still closes 11/24 flat sheets and beats mem0 on within-bipartition W0 in 24/24 seeds (p=5.96e-8), showing the static quenched W0 external field drives 99.5%/77.3%/54.9% of W0/ret/rho_S lift, while unshuffled P_3 Phase 1 adds a modest pooled rho_S lift over ablate_b0_mem_int (17/24, Wilcoxon p=0.0212; non-significant at N=64 alone p=0.133) and a finite-time kinetic bonus over shuf_mem_int (rho_S p=0.00112, ret p=0.00558).",
+      "experiment": "EXP-066d",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ03"
+      ]
     }
   ]
 }

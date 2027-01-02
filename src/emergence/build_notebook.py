@@ -18,7 +18,7 @@ SOURCES = ROOT / "reports/notebook"
 OUT = ROOT / "docs/notebook"
 GH = "https://github.com/sfrnw/project-emergence/blob/main/"
 EXPERIMENTS = """020+020b+020c 022b 024 026 028 030 032 034 036 038
-040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94 076 session96 077 071b session99 078 079 071c+071d 081 066c session105 083 080 084 085""".split()
+040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94 076 session96 077 071b session99 078 079 071c+071d 081 066c session105 083 080 084 085 066d""".split()
 
 
 ISSUES = dict(enumerate(EXPERIMENTS, start=42))
@@ -152,6 +152,12 @@ def sources(n):
         add("Follow-up with matched sheets", "reports/daily/2027-01-02_exp084_summary.md")
         add("Matched measurements and power", "reports/daily/2027-01-02_exp084_technical.md")
         add("Review of the matched comparison", "reports/negative_results/adversarial_review_exp084.md")
+    if n == 110:
+        add("Separate verifier", "reports/verification/check_066d.py")
+        add("All 120 runs", "results/EXP-066d/runs.csv")
+        add("Aggregates, tests and gates", "results/EXP-066d/summary.json")
+        add("Synaptic-inertia barrier note", "mathematics/proofs/synaptic_inertia_flat_barrier_theorem.md")
+        add("Lean 4 ceiling bounds", "mathematics/lean/EmergenceProofs/SynapticInertiaFlatBarrier.lean")
     if n == 109:
         add("Separate verifier", "reports/verification/check_085.py")
         add("All 240 network metrics", "results/EXP-085/runs.csv")

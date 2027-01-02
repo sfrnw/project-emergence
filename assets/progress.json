@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 109,
-    "experiments": 132,
-    "tests_passed": 643,
+    "sessions": 110,
+    "experiments": 133,
+    "tests_passed": 648,
     "verified_papers": 46,
     "refuted_hypotheses": 116,
     "proved_theorems": 29,
-    "role6_audits": 122,
-    "kg_nodes": 543
+    "role6_audits": 123,
+    "kg_nodes": 547
   },
   "checks": [
     {
@@ -274,36 +274,36 @@
       "goal": "Self-organize sparse, connected space from symmetric all-to-all couplings.",
       "level": 3,
       "verdict": "NON-CIRCULAR",
-      "plain_note": "80-dot runs kept 50% of early links; closing flat sheets erased memory.",
-      "note": "Early links persisted (56.8% at 48 dots and 52.8% at 64 dots in EXP-066b; 50.1% at 80 dots in EXP-066c). Steady-temperature local moves closed 9/16 flat sheets at 48 and 64 dots but erased stage-one memory.",
-      "plain_caveat": "Closing a perfect sheet erased both early links and original distances on 16/16 paired runs, so simultaneous closure and memory remains open.",
+      "plain_note": "Weight bias closed 16/24 flat sheets with >2x links; 0/24 past 12.5.",
+      "note": "In EXP-066d, adding a static initial-weight bias (mu = 6.5 < 12.5) closed 16/24 exact flat 2D sheets (48, 64 dots) strictly locally while keeping 34.3%/25.3% link retention (>2x chance), +0.160/+0.093 distance correlation, and 16/16 W0 preference (all p < 1e-8). Crossing the Lean 4 ceiling mu* = 12.5 to mu = 22 collapsed closure to 0/24.",
+      "plain_caveat": "Memory is driven mostly by the static quenched starting-weight field (99.5%/77.3%/54.9% field shares), tests stop at 64 dots (10/12 -> 6/12), and the stage-1 square bonus fades at 64 dots alone (p = 0.133).",
       "key_links": [
+        {
+          "label": "EXP-066d (synaptic inertia & mu* = 12.5)",
+          "path": "reports/daily/2027-01-02_exp066d_summary.md"
+        },
+        {
+          "label": "EXP-066d review",
+          "path": "reports/negative_results/adversarial_review_exp066d.md"
+        },
+        {
+          "label": "Synaptic-inertia ceiling (Lean 4)",
+          "path": "mathematics/proofs/synaptic_inertia_flat_barrier_theorem.md"
+        },
         {
           "label": "EXP-066c (80 dots & erasure wall)",
           "path": "reports/daily/2027-01-02_exp066c_summary.md"
-        },
-        {
-          "label": "EXP-066c review",
-          "path": "reports/negative_results/adversarial_review_exp066c.md"
         },
         {
           "label": "EXP-066b (LOCALITY 3/4)",
           "path": "reports/daily/2026-12-29_exp066b_technical.md"
         },
         {
-          "label": "Role 6 promotion audit",
-          "path": "reports/negative_results/adversarial_review_exp066b.md"
-        },
-        {
           "label": "Theorem 26 (Lean 4)",
           "path": "mathematics/proofs/continuous_plaquette_locality_theorem.md"
-        },
-        {
-          "label": "Local barriers (Lean 4)",
-          "path": "mathematics/proofs/flat_sheet_local_barrier_theorem.md"
         }
       ],
-      "status": "EXP-066c (H100d/e/f OBSERVED 3/3 PASS, 16/16 checks, 80 runs, 0 verifier mismatches, 21/21 HiGHS LP max_err=1.39e-17, 3/3 bit-exact replays) extended continuous P_3 plaquette self-wiring to N=80 (50.1% link retention = 5.0x chance, 24/24 within-bipartition W0 memory max_p=1.07e-5, rho_S=+0.436, drB=1.124->1.135->1.186, lam2=0.502->0.450->0.298, ds=2.014) and closed the first 9/16 exact rms_kappa=0 flat 2D manifolds from dense all-to-all starts under 100% strictly-local zero-target-4 dynamics (4/8 at N=48, 5/8 at N=64, 0 thin), while proving the memoryless Defect-Healing Erasure Wall (16/16 paired drops: retention 57.9%->17.2% / 51.5%->13.3%, closed rho_S=+0.015/+0.027). LOCALITY stays strictly at 3/4."
+      "status": "EXP-066d (H100g/h/i OBSERVED 3/3 PASS, 7/7 checks, 120 strictly-local runs, 0 verifier mismatches, 64/64 HiGHS LP covering 100% of 59 closed sheets max_err=1.39e-17, 2/2+1/1 bit-exact replays) broke EXP-066c's memory-erasure wall at N=48, 64 via coordinate-free initial-coupling synaptic inertia (mu=6.5 < 12.5): 16/24 exact rms_kappa=0 flat 2D closures (10/12 at 48, 6/12 at 64, 0/16 thin) with 34.3%/25.3% link retention (>2x chance, 24/24 vs mem0 p=5.96e-8), +0.160/+0.093 rho_S (22/24 p=2.98e-7), and 16/16 closed W0 preference (max Welch p=7.31e-9), while mu=22 > mu*=12.5 (SynapticInertiaFlatBarrier.lean, 7 statements; 134 across 23 modules) collapsed closure to 0/24 (Fisher p=3.26e-7). Paired controls showed the static quenched W0 external field drives 99.5%/77.3%/54.9% of W0/ret/rho_S lift (with 24/24 W0 enrichment on new non-A1 edges), while unshuffled P_3 Phase 1 adds a finite-time kinetic bonus (rho_S p=0.00112) and modest pooled rho_S lift over ablate_b0 (p=0.0212; N=64 alone p=0.133). LOCALITY stays strictly at 3/4."
     },
     {
       "name": "TIME",

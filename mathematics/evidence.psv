@@ -55,3 +55,4 @@ v/grids|Space|A cold reversal on an even grid||||The calculation follows one sit
 v/pair|Space|Splitting mass between two pieces||||This calculation compares two components.
 v/penalty|Space|What a connectivity penalty changes||||The result assumes an imposed penalty.
 v/sectors|Space|Why energy alone cannot give a probability||||The number of configurations matters too.
+synaptic_inertia_flat_barrier_theorem|Locality|When remembering the first links hinders repair||SynapticInertiaFlatBarrier|110|Lean checks the stability bounds and a witness for excessive pinning. The graph reduction is in prose.
