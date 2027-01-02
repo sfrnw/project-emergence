@@ -914,6 +914,56 @@ def illustration(note, gh, charts, movies):
         return film_plate + bars_plate
     if n == 106:
         return spectral_shape(gh)
+    if n == 109:
+        rel = "results/EXP-085/summary.json"
+        s = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+        ds = s["distance_slopes"]
+        ls = s["lattice_distance_slopes"]
+        fs = s["family_size_summary"]
+        sp = s["spin_universality"]
+        slope_bars = [
+            bar(0.55, "Flat square tori (OLS)", f"{ls['flat_torus']['ols']:.3f}"),
+            bar(0.55, "2D diamond slabs (OLS)", f"{ls['slab_2d']['ols']:.3f}"),
+            bar(0.55, "3D diamond blocks (OLS)", f"{ls['diamond_3d']['ols']:.3f}"),
+            bar(0.55, "Shortcut tori (OLS)", f"{ds['shortcut_torus']['ols']['point']:.3f}"),
+            bar(0.55, "Grown 1x Short (OLS)", f"{ds['grown_short']['ols']['point']:.3f}"),
+            bar(0.55, "Grown 4x Long (OLS)", f"{ds['grown_long']['ols']['point']:.3f}", "accent"),
+            bar(0.55, "Grown 4x Long (144 to 256)", f"{ds['grown_long']['s_144_256']['point']:.3f}", "accent"),
+            bar(0.55, "Shuffled twins (OLS)", f"{ds['shuffled_twin']['ols']['point']:.3f}"),
+        ]
+        dist_bars = [
+            bar(8.5, "Flat 16x16 torus (256 dots)", f"{fs['flat_torus']['256']['mean_dist']:.2f}"),
+            bar(8.5, "Lean 4 floor for ANY flat 2D surface", f"{1925/255:.2f}"),
+            bar(8.5, "Shortcut tori (256 dots, 12 runs)", f"{fs['shortcut_torus']['256']['mean_dist']:.2f}"),
+            bar(8.5, "Grown 4x Long (256 dots, 12/12 below floor)", f"{fs['grown_long']['256']['mean_dist']:.2f}", "accent"),
+            bar(8.5, "Grown 1x Short (256 dots, 12/12 below floor)", f"{fs['grown_short']['256']['mean_dist']:.2f}", "accent"),
+        ]
+        spin_bars = [
+            bar(1.0, "Flat tori 144 to 256 (Ising)", f"{sp['flat_torus']['144_256']['ising']['y']:.3f}"),
+            bar(1.0, "Shortcut tori 144 to 256 · Ising",
+                f"{sp['shortcut_torus']['144_256']['ising']['y']:.3f}"),
+            bar(1.0, "Grown 4x Long 144 to 256 · Ising", f"{sp['grown_long']['144_256']['ising']['y']:.3f}", "accent"),
+            bar(1.0, "Grown 4x Long 144 to 256 · Noisy Majority", f"{sp['grown_long']['144_256']['majority']['y']:.3f}", "accent"),
+            bar(1.0, "Grown 4x Long 144 to 256 · Three-State", f"{sp['grown_long']['144_256']['three_state']['y']:.3f}", "accent"),
+        ]
+        p1 = figure(
+            "Distance scaling slopes across 64, 100, 144 and 256 dots",
+            "".join(slope_bars),
+            "OLS log-log slope of mean shortest-path distance across all 120 unselected grown networks and matched rivals. "
+            "Quadrupling the cooling budget changed the slope by -0.001 (95% CI -0.035 to +0.030) and left 144 to 256 at 0.261.",
+            gh + rel,
+            "Summary JSON",
+        )
+        p2 = figure(
+            "Mean distance at 256 dots versus the Lean 4 flat-2D floor, and 144 to 256 spin exponents",
+            "".join(dist_bars) + "".join(spin_bars),
+            "Top five bars: mean shortest-path distance at 256 dots. Every single grown network (12/12 Long, max 6.46) falls below "
+            "the Lean 4 lower bound 7.55 holding for every flat square torus or Klein bottle of any aspect ratio. "
+            "Bottom five bars: susceptibility exponent y on 144 to 256 (2D Ising target 0.875).",
+            gh + rel,
+            "All measurements",
+        )
+        return p1 + p2
     if n == 108:
         rel = "research/geometry/matched/data/recovery.csv"
         rows = [r for r in csv_rows(rel) if r["kind"] == "parity" and r["k"] == "1"]

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2027-01-02T06:44:32.179636+00:00",
-  "node_count": 539,
-  "edge_count": 348,
+  "generated_utc": "2027-01-02T07:13:24.319036+00:00",
+  "node_count": 543,
+  "edge_count": 351,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2681,6 +2681,24 @@
       "epistemic_status": "OBSERVED"
     },
     {
+      "id": "hyp:H121a",
+      "type": "Hypothesis",
+      "label": "H121a: Unselected 4x Long cooling (80k*N) achieves 2D distance scaling (OLS >= 0.42, 144->256 >= 0.40), beats 3D diamond (0.351) and defect-matched shortcut tori, and lifts slope >= +0.02 over 1x Short (20k*N). REFUTED (0/3): Long OLS = 0.3154 [0.2877, 0.3386], 144->256 = 0.2615 [0.2359, 0.2858], paired Long-Short = -0.0013 [-0.0347, +0.0296].",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H121b",
+      "type": "Hypothesis",
+      "label": "H121b: All three 2D Ising-class spin rules (Ising, Noisy Majority, Three-State spin-1) stay within |y - 0.875| <= 0.06 and |U* - 0.611| <= 0.05 on unselected grown networks through N=256 while beating 3D diamond and shuffled twins. REFUTED (0/2): 64->144 Majority/3-State U* = 0.5589/0.5568 (< 0.561); 144->256 y collapses to 0.7802 / 0.7604 / 0.7877 (U* = 0.5017 / 0.4986 / 0.5049).",
+      "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "hyp:H121c",
+      "type": "Hypothesis",
+      "label": "H121c: Unselected 4x Long networks cure flatness drift at N=256 (>= 0.90 flat links) and separate cleanly above defect-matched shortcut tori on 144->256 distance slope. REFUTED (0/2): flat_frac(256) = 0.7797 (0/12 closed; 12/12 below Lean 4 universal flat-2D floor 7.5490), and 144->256 slope 0.2615 [0.2359, 0.2858] falls below shortcut_torus 0.2922 [0.2712, 0.3146].",
+      "epistemic_status": "REFUTED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -3417,6 +3435,12 @@
       "type": "Experiment",
       "label": "Two walkers that change each other through rewritten links",
       "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-085",
+      "type": "Experiment",
+      "label": "Unselected multi-size scaling N=64..256 hits Shortcut-Torus Scaling Wall (0/3 gates)",
+      "epistemic_status": "REFUTED"
     }
   ],
   "edges": [
@@ -6909,6 +6933,36 @@
       "evidence": "On open networks at least 1 percent of pairs are mutual without contact, fewer than on closed sheets.",
       "confidence": 1.0,
       "source_ref": "results/EXP-080/summary.json",
+      "date": "2027-01-02",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-085",
+      "target": "hyp:H121a",
+      "type": "Contradicts",
+      "evidence": "Unselected 4x Long cooling (80k*N) achieves 2D distance scaling (OLS >= 0.42, 144->256 >= 0.40), beats 3D diamond (0.351) and defect-matched shortcut tori, and lifts slope >= +0.02 over 1x Short (20k*N). REFUTED (0/3): Long OLS = 0.3154 [0.2877, 0.3386], 144->256 = 0.2615 [0.2359, 0.2858], paired Long-Short = -0.0013 [-0.0347, +0.0296].",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-085/summary.json",
+      "date": "2027-01-02",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-085",
+      "target": "hyp:H121b",
+      "type": "Contradicts",
+      "evidence": "All three 2D Ising-class spin rules (Ising, Noisy Majority, Three-State spin-1) stay within |y - 0.875| <= 0.06 and |U* - 0.611| <= 0.05 on unselected grown networks through N=256 while beating 3D diamond and shuffled twins. REFUTED (0/2): 64->144 Majority/3-State U* = 0.5589/0.5568 (< 0.561); 144->256 y collapses to 0.7802 / 0.7604 / 0.7877 (U* = 0.5017 / 0.4986 / 0.5049).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-085/summary.json",
+      "date": "2027-01-02",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-085",
+      "target": "hyp:H121c",
+      "type": "Contradicts",
+      "evidence": "Unselected 4x Long networks cure flatness drift at N=256 (>= 0.90 flat links) and separate cleanly above defect-matched shortcut tori on 144->256 distance slope. REFUTED (0/2): flat_frac(256) = 0.7797 (0/12 closed; 12/12 below Lean 4 universal flat-2D floor 7.5490), and 144->256 slope 0.2615 [0.2359, 0.2858] falls below shortcut_torus 0.2922 [0.2712, 0.3146].",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-085/summary.json",
       "date": "2027-01-02",
       "epistemic_status": "OBSERVED"
     }

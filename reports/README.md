@@ -105,6 +105,7 @@ Read the summary for the finding and the technical report for the controls. Earl
 - EXP-079 | [summary](daily/2027-01-01_exp079_summary.md) | [technical](daily/2027-01-01_exp079_technical.md) | [review](negative_results/adversarial_review_exp079.md)
 - EXP-083 | [summary](daily/2027-01-01_exp083_summary.md) | [technical](daily/2027-01-01_exp083_technical.md) | [review](negative_results/adversarial_review_exp083.md)
 - EXP-084 | [summary](daily/2027-01-02_exp084_summary.md) | [technical](daily/2027-01-02_exp084_technical.md) | [review](negative_results/adversarial_review_exp084.md)
+- EXP-085 | [summary](daily/2027-01-02_exp085_summary.md) | [technical](daily/2027-01-02_exp085_technical.md) | [review](negative_results/adversarial_review_exp085.md)
 
 ## Exchange between copies
 

@@ -1,0 +1,13 @@
+[
+  {
+    "n": 109,
+    "title": "Four times the patience still hits the shortcut wall",
+    "lead": "Growing unselected networks up to 256 dots with four times longer cooling did not make distances grow like a sheet. Every single 256-dot network fell below a shape-independent lower bound proved for all flat sheets.",
+    "body": [
+      "Earlier checks stopped at 144 dots, where three spin rules still looked close to a flat grid even though travel distances grew too slowly. This time we grew 120 fresh networks from 64 to 256 dots without dropping a single failure, pairing a short cooling ramp against one four times as long, and measured matched shortcut tori, 3D diamond blocks, 2D slabs, and shuffled twins under the same code.",
+      "Quadrupling the cooling budget lifted flat links at every size by five to seven percentage points, yet left the distance scaling slope virtually unchanged at 0.315 versus 0.317 (below 3D diamond at 0.351 and shortcut tori at 0.329). Between 144 and 256 dots, the distance slope fell to 0.261, flatness dropped to 78.0 percent with zero closures in 12 runs, and the three spin rules dropped to exponents 0.76 to 0.79 — well outside the 2D band of 0.875.",
+      "Could narrow tube shapes explain the short distances without shortcuts? A companion Lean 4 proof closes that loophole in the downward direction: every flat square torus or Klein bottle of any aspect ratio or twist must have mean distance at least 5.650 at 144 dots and 7.549 at 256 dots. Fourteen of 16 long runs at 144 dots and all 12 of 12 at 256 dots (maximum 6.457) fell strictly below that floor, proving genuine non-flat shortcuts and degree-5 hubs drive the collapse."
+    ],
+    "limit": "All three pre-registered gates failed cleanly, so SCALE stays at 2/4. Our fixed ramp spends its first half at T = 0.43, where equilibrium already favors flawed networks at 144 and 256 dots, and its second half cooling rapidly through 0.37 to 0.25 where defects freeze. Testing a size-scaled logarithmic cooling schedule or parallel tempering across the balance temperature remains open."
+  }
+]

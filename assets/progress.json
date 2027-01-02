@@ -5,14 +5,14 @@
   "repo": "github.com/sfrnw/project-emergence",
   "dashboard_url": "https://sfrnw.github.io/project-emergence/",
   "stats": {
-    "sessions": 108,
-    "experiments": 131,
-    "tests_passed": 638,
+    "sessions": 109,
+    "experiments": 132,
+    "tests_passed": 643,
     "verified_papers": 46,
-    "refuted_hypotheses": 113,
+    "refuted_hypotheses": 116,
     "proved_theorems": 29,
-    "role6_audits": 121,
-    "kg_nodes": 539
+    "role6_audits": 122,
+    "kg_nodes": 543
   },
   "checks": [
     {
@@ -388,10 +388,22 @@
       "goal": "Confirm cross-substrate critical universality & bounded-observer effective laws.",
       "level": 2,
       "verdict": "HELD",
-      "plain_note": "Order grows as on a sheet up to 144 dots. Distances do not.",
-      "note": "On 72 self-grown networks order grew with size almost as on a flat grid, up to 144 dots. Distances grew nearly as slowly as in a solid.",
-      "plain_caveat": "Held at 2/4. A flat grid with a few shortcuts gives similar numbers, and poorly cooled networks of 256 dots drifted away from the sheet.",
+      "plain_note": "4x longer cooling still hit a shortcut wall through 256 dots.",
+      "note": "Unselected 64-to-256 growth kept distance slope near 0.315 (0.261 on 144->256), fell below the Lean 4 flat-2D floor on 12/12 256-dot runs, and saw 3-rule spin exponents drop to 0.76-0.79.",
+      "plain_caveat": "Held at 2/4. Fixed-temperature ramps mix equilibrium defect growth above T*(N) with kinetic freezing below it; size-scaled 1/ln N parallel tempering remains open.",
       "key_links": [
+        {
+          "label": "Shortcut-torus scaling wall (EXP-085)",
+          "path": "reports/daily/2027-01-02_exp085_summary.md"
+        },
+        {
+          "label": "EXP-085 review & Lean floor",
+          "path": "reports/negative_results/adversarial_review_exp085.md"
+        },
+        {
+          "label": "Universal flat-2D floor (Lean 4)",
+          "path": "mathematics/proofs/flat_surface_universal_distance_bound.md"
+        },
         {
           "label": "A sheet with shortcuts",
           "path": "reports/daily/2026-12-30_exp073_summary.md"
@@ -425,7 +437,7 @@
           "path": "reports/negative_results/adversarial_review_session20.md"
         }
       ],
-      "status": "EXP-073 passed H114a-c between 64 and 144 vertices against twelve compact diamond pairs. Exponents were 0.857, 0.844 and 0.837. The slope of the mean distance was 0.361, against 0.489 on flat tori and 0.332 in a solid. The review withheld the third check because tori with a fixed density of shortcuts behave alike, and because ten poorly cooled networks of 256 vertices gave exponents of 0.73 to 0.77. EXP-072 had found the crossings of three spin rules within 3 percent of their square-lattice couplings on 84 networks. EXP-006d earlier passed all seven gates on supplied lattices up to 40 by 40."
+      "status": "EXP-085 (0/3 gates, H121a/b/c REFUTED) tested 120 unselected fixed-deadline networks across N=64, 100, 144, 256 (1x Short 20k*N vs 4x Long 80k*N) against defect-matched shortcut tori, 3D diamond, 2D slabs, and shuffled twins: 4x cooling left OLS slope unchanged (0.3154 vs 0.3167, 144->256 = 0.2615), flatness drifted to 0.7797 at 256 (0/12 closed), 12/12 256-dot runs fell below the Lean 4 universal flat-2D floor (7.5490, ruling out aspect-ratio confounding), and 3-rule spin exponents dropped to 0.780/0.760/0.788 (U*~0.50). Earlier EXP-073 passed H114a-c between 64 and 144 dots, EXP-072 found 3-rule crossings within 3%, and EXP-006d passed on supplied lattices. SCALE stays strictly at 2/4."
     },
     {
       "name": "REALITY",
@@ -487,7 +499,7 @@
           "path": "reports/daily/2026-12-28_exp062_technical.md"
         },
         {
-          "label": "Lean 4 Proofs (119)",
+          "label": "Lean 4 Proofs (127)",
           "path": "mathematics/lean/README.md"
         }
       ],
