@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2027-01-02T07:13:24.319036+00:00",
-  "node_count": 543,
-  "edge_count": 351,
+  "generated_utc": "2027-01-02T10:10:28.133903+00:00",
+  "node_count": 547,
+  "edge_count": 354,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2699,6 +2699,24 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H100g",
+      "type": "Hypothesis",
+      "label": "H100g: Coordinate-free initial-coupling synaptic inertia (mu=6.5 < 12.5) inside 100% strictly-local zero-target-4 Phase-2 dynamics simultaneously closes exact rms_kappa=0 flat 2D manifolds (10/12 at N=48, 6/12 at N=64, 16/24 pooled) while retaining strong within-bipartition W0 preference (+0.0443/+0.0440, 16/16 closed Welch p<1e-8, 24/24 vs mem0 p=5.96e-8), >2x random-chance link retention (34.3%/25.3%, 24/24 p=5.96e-8), and positive mesoscopic distance memory rho_S (+0.160/+0.093, 22/24 p=2.98e-7).",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H100h",
+      "type": "Hypothesis",
+      "label": "H100h: Crossing the Lean 4 sharp LS stability ceiling mu*=gamma/(8*delta)=12.5 to mu=22.0 destroys flat-sheet closure (0/24 vs 16/24, Fisher p=3.26e-7) and raises terminal rms_kappa (23/24 wins, Wilcoxon p=2.98e-7) while pinning W0 even stronger (24/24 wins, p=5.96e-8).",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H100i",
+      "type": "Hypothesis",
+      "label": "H100i: Mechanistic separation at mu=6.5: scrambled-start shuf_mem_int still closes 11/24 flat sheets and beats mem0 on within-bipartition W0 in 24/24 seeds (p=5.96e-8), showing the static quenched W0 external field drives 99.5%/77.3%/54.9% of W0/ret/rho_S lift, while unshuffled P_3 Phase 1 adds a modest pooled rho_S lift over ablate_b0_mem_int (17/24, Wilcoxon p=0.0212; non-significant at N=64 alone p=0.133) and a finite-time kinetic bonus over shuf_mem_int (rho_S p=0.00112, ret p=0.00558).",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -3441,6 +3459,12 @@
       "type": "Experiment",
       "label": "Unselected multi-size scaling N=64..256 hits Shortcut-Torus Scaling Wall (0/3 gates)",
       "epistemic_status": "REFUTED"
+    },
+    {
+      "id": "exp:EXP-066d",
+      "type": "Experiment",
+      "label": "Initial-coupling synaptic inertia closes 16/24 flat sheets with memory intact and confirms Lean 4 ceiling mu*=12.5 (3/3 gates)",
+      "epistemic_status": "OBSERVED"
     }
   ],
   "edges": [
@@ -6963,6 +6987,36 @@
       "evidence": "Unselected 4x Long networks cure flatness drift at N=256 (>= 0.90 flat links) and separate cleanly above defect-matched shortcut tori on 144->256 distance slope. REFUTED (0/2): flat_frac(256) = 0.7797 (0/12 closed; 12/12 below Lean 4 universal flat-2D floor 7.5490), and 144->256 slope 0.2615 [0.2359, 0.2858] falls below shortcut_torus 0.2922 [0.2712, 0.3146].",
       "confidence": 1.0,
       "source_ref": "results/EXP-085/summary.json",
+      "date": "2027-01-02",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-066d",
+      "target": "hyp:H100g",
+      "type": "Supports",
+      "evidence": "Coordinate-free initial-coupling synaptic inertia (mu=6.5 < 12.5) inside 100% strictly-local zero-target-4 Phase-2 dynamics simultaneously closes exact rms_kappa=0 flat 2D manifolds (10/12 at N=48, 6/12 at N=64, 16/24 pooled) while retaining strong within-bipartition W0 preference (+0.0443/+0.0440, 16/16 closed Welch p<1e-8, 24/24 vs mem0 p=5.96e-8), >2x random-chance link retention (34.3%/25.3%, 24/24 p=5.96e-8), and positive mesoscopic distance memory rho_S (+0.160/+0.093, 22/24 p=2.98e-7).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-066d/summary.json",
+      "date": "2027-01-02",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-066d",
+      "target": "hyp:H100h",
+      "type": "Supports",
+      "evidence": "Crossing the Lean 4 sharp LS stability ceiling mu*=gamma/(8*delta)=12.5 to mu=22.0 destroys flat-sheet closure (0/24 vs 16/24, Fisher p=3.26e-7) and raises terminal rms_kappa (23/24 wins, Wilcoxon p=2.98e-7) while pinning W0 even stronger (24/24 wins, p=5.96e-8).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-066d/summary.json",
+      "date": "2027-01-02",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-066d",
+      "target": "hyp:H100i",
+      "type": "Supports",
+      "evidence": "Mechanistic separation at mu=6.5: scrambled-start shuf_mem_int still closes 11/24 flat sheets and beats mem0 on within-bipartition W0 in 24/24 seeds (p=5.96e-8), showing the static quenched W0 external field drives 99.5%/77.3%/54.9% of W0/ret/rho_S lift, while unshuffled P_3 Phase 1 adds a modest pooled rho_S lift over ablate_b0_mem_int (17/24, Wilcoxon p=0.0212; non-significant at N=64 alone p=0.133) and a finite-time kinetic bonus over shuf_mem_int (rho_S p=0.00112, ret p=0.00558).",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-066d/summary.json",
       "date": "2027-01-02",
       "epistemic_status": "OBSERVED"
     }

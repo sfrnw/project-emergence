@@ -35,7 +35,7 @@ Starting from any exact closed flat two-dimensional square surface (where the un
 
 $$8\mu\delta < \gamma \qquad \Longleftrightarrow \qquad \mu < \frac{\gamma}{8\delta}.$$
 
-At $(\gamma, \delta) = (10, 1/10)$, the sharp stability ceiling is **$\mu^* = 12.5$** (`LS` binds `3.2×` tighter than `L3-add` at `40`). At interior point $\mu = 8.0$, every strictly local move out of any flat 2D square surface raises energy by at least $+1.8 > 0$.
+At $(\gamma, \delta) = (10, 1/10)$, the sharp stability ceiling is **$\mu^* = 12.5$** (`LS` binds `3.2×` tighter than `L3-add` at `40`). In `SynapticInertiaFlatBarrier.lean` (Theorem 7, `concrete_inertia_stability_window`), the concrete interior witness is instantiated at $\mu = 8.0$ (where every strictly local move out of any flat 2D square surface raises energy by at least $+1.8 > 0$); `EXP-066d` operates at the safer interior point $\mu = 6.5 < 8.0 < 12.5$ (where the same Theorem 4 universal bound yields minimum `LS` barrier $5.0 - 4(6.5)(0.1) = +2.4 > 0$).
 
 *(Algebraic bounds formalized in Lean 4 as `l2_add_inertia_barrier`, `l3_add_inertia_barrier`, `l3_del_inertia_barrier`, `ls_twist_inertia_sharp_bound`, and `concrete_inertia_stability_window`.)*
 

@@ -6,11 +6,11 @@
 
 <!-- recent:start -->
 
+- [**№ 110 · A gentle bias keeps a flat sheet's memory**](https://sfrnw.github.io/project-emergence/notebook/110.html) Adding a small local discount for links that started strong closed 16 of 24 exact flat sheets while keeping twice-chance early links and clear distance memory. Turning that bias past a proved ceiling of 12.5 froze every single run with flaws. [Review](reports/negative_results/adversarial_review_exp066d.md)
 - [**№ 109 · Four times the patience still hits the shortcut wall**](https://sfrnw.github.io/project-emergence/notebook/109.html) Growing unselected networks up to 256 dots with four times longer cooling did not make distances grow like a sheet. Every single 256-dot network fell below a shape-independent lower bound proved for all flat sheets. [Review](reports/negative_results/adversarial_review_exp085.md)
 - [**№ 108 · One swap can hide the shape**](https://sfrnw.github.io/project-emergence/notebook/108.html) We changed two links on a sheet of 100 dots. A search by travel distance picked the original shape in only 39 of 600 trials. [Review](reports/negative_results/adversarial_review_exp084.md)
 - [**№ 107 · Two walkers on slipping ground**](https://sfrnw.github.io/project-emergence/notebook/107.html) Two walkers on one sheet can push each other off their paths without ever coming near. But a simpler rule that never moves a link can do that too. [Review](reports/negative_results/adversarial_review_exp080.md)
 - [**№ 106 · A narrower sheet can sound like a shortcut**](https://sfrnw.github.io/project-emergence/notebook/106.html) Changing the shape of a sheet made our vibration score fall by 0.33. A drop alone cannot tell us whether a sheet has shortcuts or simply grew narrower. [Review](reports/negative_results/adversarial_review_exp083.md)
-- [**№ 105 · Big sheets need more cold**](https://sfrnw.github.io/project-emergence/notebook/105.html) At one temperature our rule wires 48 dots into a perfect sheet again and again. Hold a perfect sheet of 144 dots at the same temperature, and it falls apart. [Review](reports/negative_results/adversarial_review_session105.md)
 
 <!-- recent:end -->
 
@@ -69,8 +69,8 @@
   <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf"><b>📘 Visual Guide (8 Plates PDF)</b></a> ·
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 13 Academic Papers</b></a> ·
-  <a href="mathematics/lean/"><b>⚡ 127 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 122 AI Skeptic Audits</b></a> ·
+  <a href="mathematics/lean/"><b>⚡ 134 Lean 4 Verified</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 123 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
@@ -171,7 +171,7 @@ Follow the project in eight self-contained plates: distance from bits (Plate 1),
 |---|:---:|---|---|
 | **METRIC**<br><sub>Distance from bits</sub> | **3/4** | Proved distance lemma for fair bits; multi-lag null fix cut noisy false alarms from 30/30 to 0/30. | [Fair-bit lemma](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md) · [EXP-001f report](reports/daily/2026-12-24_session19_technical.md) |
 | **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | Held at one temperature, 23 of 36 networks of 100 dots closed into perfect flat sheets. With signs fixed for good 15 of 36 did. At 144 dots 1 of 24 closed. | [Waiting for the sheet](reports/daily/2026-12-31_exp075_summary.md) · [Review of waiting](reports/negative_results/adversarial_review_exp075.md) |
-| **LOCALITY**<br><sub>Self-wiring space</sub> | **3/4** | Early links persisted (56.8% at 48 dots and 52.8% at 64 dots in EXP-066b; 50.1% at 80 dots in EXP-066c). Steady-temperature local moves closed 9/16 flat sheets at 48 and 64 dots but erased stage-one memory. | [EXP-066c (80 dots & erasure wall)](reports/daily/2027-01-02_exp066c_summary.md) · [EXP-066c review](reports/negative_results/adversarial_review_exp066c.md) |
+| **LOCALITY**<br><sub>Self-wiring space</sub> | **3/4** | In EXP-066d, adding a static initial-weight bias (mu = 6.5 < 12.5) closed 16/24 exact flat 2D sheets (48, 64 dots) strictly locally while keeping 34.3%/25.3% link retention (>2x chance), +0.160/+0.093 distance correlation, and 16/16 W0 preference (all p < 1e-8). Crossing the Lean 4 ceiling mu* = 12.5 to mu = 22 collapsed closure to 0/24. | [EXP-066d (synaptic inertia & mu* = 12.5)](reports/daily/2027-01-02_exp066d_summary.md) · [EXP-066d review](reports/negative_results/adversarial_review_exp066d.md) |
 | **TIME**<br><sub>Arrow of time</sub> | **3/4** | The gas rewound exactly on 40 eligible graphs. After one error the mean return was 50 to 53 percent. The inverse law also mixed from the special start. | [How much the gas varies](reports/daily/2027-01-01_exp071d_summary.md) · [Memory from two counts](reports/daily/2027-01-01_exp071c_summary.md) |
 | **OBJECTS**<br><sub>Lasting particles</sub> | **3/4** | A reversible rule that reads links only carries a two-dot traveler straight across all 39 self-grown perfect sheets. In 9 of 21 kinds of interacting encounter two travelers leave again. | [A traveler on grown sheets](reports/daily/2026-12-31_exp076_summary.md) · [Review of the traveler](reports/negative_results/adversarial_review_exp076.md) |
 | **SCALE**<br><sub>Universal laws</sub> | **2/4** | Unselected 64-to-256 growth kept distance slope near 0.315 (0.261 on 144->256), fell below the Lean 4 flat-2D floor on 12/12 256-dot runs, and saw 3-rule spin exponents drop to 0.76-0.79. | [Shortcut-torus scaling wall (EXP-085)](reports/daily/2027-01-02_exp085_summary.md) · [EXP-085 review & Lean floor](reports/negative_results/adversarial_review_exp085.md) |

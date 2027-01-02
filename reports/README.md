@@ -51,6 +51,8 @@ Read the summary for the finding and the technical report for the controls. Earl
 - EXP-060 | [technical](daily/2026-12-28_exp060_technical.md) | [review](negative_results/adversarial_review_exp060.md)
 - EXP-066 | [technical](daily/2026-12-29_exp066_technical.md) | [review](negative_results/adversarial_review_exp066.md)
 - EXP-066b | [technical](daily/2026-12-29_exp066b_technical.md) | [review](negative_results/adversarial_review_exp066b.md)
+- EXP-066c | [summary](daily/2027-01-02_exp066c_summary.md) | [technical](daily/2027-01-02_exp066c_technical.md) | [review](negative_results/adversarial_review_exp066c.md)
+- EXP-066d | [summary](daily/2027-01-02_exp066d_summary.md) | [technical](daily/2027-01-02_exp066d_technical.md) | [review](negative_results/adversarial_review_exp066d.md)
 
 ## Curvature and competing surfaces
 

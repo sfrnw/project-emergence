@@ -1692,8 +1692,13 @@ if __name__ == "__main__":
         "label": "Unselected multi-size scaling N=64..256 hits Shortcut-Torus Scaling Wall (0/3 gates)",
         "epistemic_status": "REFUTED",
     })
+    s1_nodes.append({
+        "id": "exp:EXP-066d", "type": "Experiment",
+        "label": "Initial-coupling synaptic inertia closes 16/24 flat sheets with memory intact and confirms Lean 4 ceiling mu*=12.5 (3/3 gates)",
+        "epistemic_status": "OBSERVED",
+    })
     for h in registry["hypotheses"]:
-        if h["experiment"] in {"EXP-085", "EXP-080", "EXP-066c", "EXP-071d", "EXP-071c", "EXP-078", "EXP-079", "EXP-071b", "EXP-077", "EXP-076", "EXP-075", "EXP-074", "EXP-070j", "EXP-073", "EXP-072", "EXP-070", "EXP-062c", "EXP-062d", "EXP-062e", "EXP-070b", "EXP-070c", "EXP-070d", "EXP-070e", "EXP-070f", "EXP-070g", "EXP-070h", "EXP-070i", "EXP-071"}:
+        if h["experiment"] in {"EXP-066d", "EXP-085", "EXP-080", "EXP-066c", "EXP-071d", "EXP-071c", "EXP-078", "EXP-079", "EXP-071b", "EXP-077", "EXP-076", "EXP-075", "EXP-074", "EXP-070j", "EXP-073", "EXP-072", "EXP-070", "EXP-062c", "EXP-062d", "EXP-062e", "EXP-070b", "EXP-070c", "EXP-070d", "EXP-070e", "EXP-070f", "EXP-070g", "EXP-070h", "EXP-070i", "EXP-071"}:
             exp = h["experiment"]
             s1_edges.append({
                 "source": "exp:" + exp, "target": "hyp:" + h["id"],
@@ -1701,7 +1706,7 @@ if __name__ == "__main__":
                 "evidence": h["title"], "confidence": 1.0,
                 "source_ref": ("reports/verification/070h_links/summary.json" if exp == "EXP-070i"
                                else f"results/{exp}/summary.json"),
-                "date": "2027-01-02" if exp in {"EXP-066c", "EXP-080", "EXP-085"} else "2027-01-01" if exp in {"EXP-071d", "EXP-071c", "EXP-071b", "EXP-078", "EXP-079"} else "2026-12-31" if exp in {"EXP-077", "EXP-076", "EXP-070j", "EXP-074", "EXP-075"} else "2026-12-30" if exp in {"EXP-070b", "EXP-070c", "EXP-070d", "EXP-070e", "EXP-070f", "EXP-070g", "EXP-070h", "EXP-070i", "EXP-071", "EXP-072", "EXP-073"} else "2026-12-29",
+                "date": "2027-01-02" if exp in {"EXP-066c", "EXP-066d", "EXP-080", "EXP-085"} else "2027-01-01" if exp in {"EXP-071d", "EXP-071c", "EXP-071b", "EXP-078", "EXP-079"} else "2026-12-31" if exp in {"EXP-077", "EXP-076", "EXP-070j", "EXP-074", "EXP-075"} else "2026-12-30" if exp in {"EXP-070b", "EXP-070c", "EXP-070d", "EXP-070e", "EXP-070f", "EXP-070g", "EXP-070h", "EXP-070i", "EXP-071", "EXP-072", "EXP-073"} else "2026-12-29",
                 "epistemic_status": "DERIVED" if exp == "EXP-070g" else "OBSERVED",
             })
     build_initial_knowledge_graph(Path(__file__).resolve().parents[2], extra_nodes=s1_nodes, extra_edges=s1_edges)

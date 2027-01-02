@@ -1,0 +1,13 @@
+[
+  {
+    "n": 110,
+    "title": "A gentle bias keeps a flat sheet's memory",
+    "lead": "Adding a small local discount for links that started strong closed 16 of 24 exact flat sheets while keeping twice-chance early links and clear distance memory. Turning that bias past a proved ceiling of 12.5 froze every single run with flaws.",
+    "body": [
+      "Entry 104 showed that strictly local moves can close exact flat sheets from random all-to-all starting weights, but waiting for the last flaws to vanish erased which dots had originally been linked. Because every relabeling of the same flat sheet had the exact same energy, local two-link switches mixed the dots until link overlap fell to random chance.",
+      "To break that tie without adding coordinates or global checks, we gave every link a small local energy discount proportional to its original starting weight from time zero, held fixed as a static bias during the local second stage. Seven arithmetic bounds checked in Lean 4 proved a sharp limit at 12.5: below it, every local move out of a flat sheet still costs energy; above it, strong starting weights can make creating a flaw run downhill.",
+      "Across 120 paired runs on 48 and 64 dots, an interior bias of 6.5 closed 10 of 12 sheets at 48 dots and 6 of 12 at 64 dots—matching the memoryless baseline of 17 of 24—while every single closed sheet kept strong initial-weight preference, more than twice-chance link overlap (34.3 and 25.3 percent), and positive distance correlation (+0.160 and +0.093 versus +0.010 and +0.008 without bias). Raising the bias to 22.0 past the Lean ceiling dropped closures to 0 of 24. Starting from a scrambled bipartite web under the same fixed bias still closed 11 of 24 sheets and supplied 99.5 percent of the initial-weight preference and 77.3 percent of the link-retention lift, showing that the static starting-weight field does most of the work while the unshuffled stage-one web adds a smaller finite-time geometric bonus."
+    ],
+    "limit": "LOCALITY stays at 3/4. The starting weights act as a fixed external field set at time zero rather than an evolved dynamical variable, tests stop at 64 dots where closure drops from 10 of 12 to 6 of 12, and the distance-correlation edge over the control without stage-one squares fades at 64 dots alone (p = 0.133)."
+  }
+]

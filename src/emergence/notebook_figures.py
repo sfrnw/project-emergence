@@ -914,6 +914,45 @@ def illustration(note, gh, charts, movies):
         return film_plate + bars_plate
     if n == 106:
         return spectral_shape(gh)
+    if n == 110:
+        rel = "results/EXP-066d/summary.json"
+        s = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+        ag = s["aggregates"]
+        cl = s["paired_tests"]["closures"]
+        close_bars = [
+            bar(1, "Memoryless baseline (mu = 0)", f"{cl['mem0_total']}/24"),
+            bar(1, "Interior inertia (mu = 6.5)", f"{cl['mem_int_total']}/24"),
+            bar(1, "Scrambled start (mu = 6.5)", f"{cl['shuf_mem_int_total']}/24"),
+            bar(1, "No stage-1 squares (mu = 6.5)", f"{cl['ablate_b0_mem_int_total']}/24"),
+            bar(1, "Over-pinned past ceiling 12.5 (mu = 22)", f"{cl['mem_over_total']}/24", "accent"),
+        ]
+        mem_bars = [
+            bar(45, "48 dots · closed link retention (mu = 0)", f"{100*ag['mem0_N48']['closed_ret_mean']:.1f}%"),
+            bar(45, "48 dots · closed link retention (mu = 6.5)", f"{100*ag['mem_int_N48']['closed_ret_mean']:.1f}%"),
+            bar(45, "64 dots · closed link retention (mu = 0)", f"{100*ag['mem0_N64']['closed_ret_mean']:.1f}%"),
+            bar(45, "64 dots · closed link retention (mu = 6.5)", f"{100*ag['mem_int_N64']['closed_ret_mean']:.1f}%"),
+            bar(45, "48 dots · closed distance memory rho_S (mu = 0)", f"{100*ag['mem0_N48']['closed_rho_S_mean']:.1f}%"),
+            bar(45, "48 dots · closed distance memory rho_S (mu = 6.5)", f"{100*ag['mem_int_N48']['closed_rho_S_mean']:.1f}%"),
+            bar(45, "64 dots · closed distance memory rho_S (mu = 0)", f"{100*ag['mem0_N64']['closed_rho_S_mean']:.1f}%"),
+            bar(45, "64 dots · closed distance memory rho_S (mu = 6.5)", f"{100*ag['mem_int_N64']['closed_rho_S_mean']:.1f}%"),
+        ]
+        p1 = figure(
+            "Exact flat 2D sheets closed out of 24 paired starts across five arms",
+            "".join(close_bars),
+            "Each mark is one run (12 at 48 dots and 12 at 64 dots). Every closed sheet was verified to zero curvature by HiGHS linear programming. "
+            "Crossing the Lean 4 ceiling mu* = 12.5 drops closures from 16/24 to 0/24 (Fisher p = 3.26e-7).",
+            gh + rel,
+            "Summary JSON",
+        )
+        p2 = figure(
+            "Early-link retention and distance correlation on closed flat sheets",
+            "".join(mem_bars),
+            "Mean link overlap with stage one (random bipartite floor: 16.7% at 48 dots, 12.5% at 64 dots) and Spearman distance correlation "
+            "(shown as percent of 1.0) across exact closed flat sheets only. All 16 closed mu = 6.5 sheets kept initial-weight preference (every Welch p < 1e-8).",
+            gh + rel,
+            "All measurements",
+        )
+        return p1 + p2
     if n == 109:
         rel = "results/EXP-085/summary.json"
         s = json.loads((ROOT / rel).read_text(encoding="utf-8"))
