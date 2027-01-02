@@ -161,11 +161,19 @@ PAPERS_SPEC: list[dict[str, str]] = [
         "lean": "ConnectedQ4Handle.lean",
         "lean_count": "10",
     },
+    {
+        "file": "paper_16_moving_links_and_fixed_cells.md",
+        "num": "XVI",
+        "date": "January 2027",
+        "topic": "Moving Links",
+        "lean": "",
+        "lean_count": "0",
+    },
 ]
 
 LEAN_COUNT = sum(int(spec["lean_count"]) for spec in PAPERS_SPEC)
 # These modules belong to the proof notes in mathematics/proofs, outside the collected papers.
-PROOF_NOTE_MODULES = {"ShapeCounting", "FlatSheetLocalBarrier"}
+PROOF_NOTE_MODULES = {"ShapeCounting", "FlatSheetLocalBarrier", "FlatSurfaceDistanceBound", "SynapticInertiaFlatBarrier", "L1RicciFunnelGap"}
 
 AMS_CSS = """
 @page {
@@ -662,13 +670,14 @@ def build_monograph() -> str:
     for spec in PAPERS_SPEC:
         src = MANUSCRIPTS_DIR / spec["file"]
         title, _, _ = split_manuscript(src.read_text(encoding="utf-8"))
+        lean_cell = f"<code>{html.escape(spec['lean'])}</code> ({spec['lean_count']})" if spec["lean"] else "Proofs in prose"
         title_h = md_to_html_with_math(title, math_store).replace("<p>", "").replace("</p>", "")
         pdf_link = f"{GH_BLOB}/mathematics/papers/{src.stem}.pdf"
         toc_rows.append(
             f"<tr><td><strong>{spec['num']}</strong></td>"
             f"<td><a href='{pdf_link}'>{title_h}</a></td>"
             f"<td>{html.escape(spec['topic'])}</td>"
-            f"<td><code>{html.escape(spec['lean'])}</code> ({spec['lean_count']})</td></tr>"
+            f"<td>{lean_cell}</td></tr>"
         )
     parts.append(
         "<h2>Contents and Formal Verification Index</h2>"
@@ -722,8 +731,9 @@ def write_papers_readme() -> None:
     for spec in PAPERS_SPEC:
         src = MANUSCRIPTS_DIR / spec["file"]
         title, _, _ = split_manuscript(src.read_text(encoding="utf-8"))
+        lean_cell = f"`{spec['lean']}` ({spec['lean_count']})" if spec["lean"] else "Proofs in prose"
         lines.append(
-            f"| **{spec['num']}** | {title} | [`PDF`]({src.stem}.pdf) | `{spec['lean']}` ({spec['lean_count']}) |"
+            f"| **{spec['num']}** | {title} | [`PDF`]({src.stem}.pdf) | {lean_cell} |"
         )
     lines.extend([
         "",

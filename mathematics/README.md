@@ -2,11 +2,11 @@
 
 [Search the web edition](https://sfrnw.github.io/project-emergence/proofs/) · [By notebook entry](#by-notebook-entry) · [Paper decisions](../reports/verification/paper_decisions.md) · [Theorem map](FOUNDATIONAL_THEOREMS_MAP.md) · [Lean audit](lean/CheckAxioms.lean)
 
-The 15 published papers cover 108 of the 134 statements in the Lean library. The other 26 are in proof notes. 12 separate Lean files sit outside that count.
+The 16 published papers cover 108 of the 142 statements in the Lean library. The other 34 are in proof notes. 12 separate Lean files sit outside that count.
 
-Of 36 main proof notes, 19 link to both a published paper and library statements, 1 to a paper only, 4 to the library only and 12 to neither. A link can cover just part of a note. Drafts are counted as unpublished.
+Of 37 main proof notes, 19 link to both a published paper and library statements, 2 to a paper only, 5 to the library only and 11 to neither. A link can cover just part of a note. Drafts are counted as unpublished.
 
-The 57 indexed results include background arguments, parts of papers and research notes. The [credited theorem count](../assets/progress.json) uses a separate unit.
+The 58 indexed results include background arguments, parts of papers and research notes. The [credited theorem count](../assets/progress.json) uses a separate unit.
 
 Read the scope before using a proof. One theorem can need several Lean statements. A paper can include a calculation checked only by a finite test. Related mathematics does not certify an experimental outcome. A missing link means no matching source is indexed here.
 
@@ -34,8 +34,6 @@ Read the scope before using a proof. One theorem can need several Lean statement
   - [Paper and Lean decisions](../reports/verification/proof_routes_2027-01-02.md#flat_sheets_need_growing_beta) · Combine the cube construction with the later fixed-temperature proof after checking the original counting sources. Certify the finite factorial comparison and energy normalization conditional on an admissible matching count. Leave the probability estimate open.
 - [How many strong links fit?](../mathematics/proofs/saturation_capacity_and_dimension_obstruction.md) · No paper linked
   - [Paper and Lean decisions](../reports/verification/proof_routes_2027-01-02.md#saturation_capacity_and_dimension_obstruction) · Keep as a teaching note on why a local cap gives little information about dimension. Defer the spectral argument. If needed, prove the strict positive-share bound with more than K candidates at every vertex.
-- [Can fixed cells copy moving links?](../mathematics/proofs/links_or_cells.md) · Draft under revision
-  - [Paper and Lean decisions](../reports/verification/proof_routes_2027-01-02.md#links_or_cells) · Keep the existing moving-links draft on its own review track. Use the latest dated manuscript review for readiness. Begin with the simultaneous signed matching update and inverse. Treat the passenger construction and bounded-range separation as independent later targets.
 
 </details>
 
@@ -118,13 +116,14 @@ Read the scope before using a proof. One theorem can need several Lean statement
 | Written argument | Paper | Lean | What it covers |
 | --- | --- | --- | --- |
 | [How short can trips on a flat sheet be?](../mathematics/proofs/flat_surface_universal_distance_bound.md) | No paper linked | Lean library · 8 · [FlatSurfaceDistanceBound.lean](../mathematics/lean/EmergenceProofs/FlatSurfaceDistanceBound.lean) | Lean checks eight packing and distance bounds. The covering map is proved in prose. Growth results are measurements. |
+| [When plain curvature beats squared curvature](../mathematics/proofs/l1_ricci_funnel_gap_theorem.md) | No paper linked | Lean library · 8 · [L1RicciFunnelGap.lean](../mathematics/lean/EmergenceProofs/L1RicciFunnelGap.lean) | Lean checks the arithmetic of a few local flaws. It does not predict how networks grow. |
 
 ## Reality
 
 | Written argument | Paper | Lean | What it covers |
 | --- | --- | --- | --- |
 | [Can curvature prevent a sheet from breaking?](../mathematics/proofs/q4_pinchoff_nogo_and_positive_curvature_stabilization.md) | [Paper XIII](../mathematics/papers/paper_13_positive_curvature_stabilization_emergent_gravity.pdf) | Lean library · 7 · [Q4PinchOffNoGo.lean](../mathematics/lean/EmergenceProofs/Q4PinchOffNoGo.lean) | Only three specified energy rows. Graph reconstruction is checked separately. |
-| [Can fixed cells copy moving links?](../mathematics/proofs/links_or_cells.md) | [Draft under revision](../mathematics/papers/drafts/moving_links_and_fixed_cells.pdf) | No Lean linked | Revision requested. Local rings, short periods and the simulation assumptions need care. |
+| [Can fixed cells copy moving links?](../mathematics/proofs/links_or_cells.md) | [Paper XVI](../mathematics/papers/paper_16_moving_links_and_fixed_cells.pdf) | No Lean linked | The paper states the conditions in full. Nothing here separates links from cells on a finite sheet. |
 | [How color imbalance forces degree defects](../mathematics/proofs/barrier_free_wedge_local_dynamics_theorem.md) | [Paper XI](../mathematics/papers/paper_11_magnetization_energy_gap.pdf) | Lean library · 2 · [BipartiteMagnetizationBound.lean](../mathematics/lean/EmergenceProofs/BipartiteMagnetizationBound.lean) | Only the two bipartite bounds appear in XI. The rest of the local dynamics note is deferred. |
 | [How particles change the cost of a link](../mathematics/proofs/discrete_einstein_hilbert_backreaction_theorem.md) | [Paper X](../mathematics/papers/paper_10_discrete_einstein_hilbert_backreaction.pdf) | Lean library · 10 · [DiscreteEinsteinHilbert.lean](../mathematics/lean/EmergenceProofs/DiscreteEinsteinHilbert.lean) · [GHremdCancellation.lean](../mathematics/lean/EmergenceProofs/GHremdCancellation.lean) | Lean checks energy identities and exchange cancellations. Particle binding is a separate test. |
 | [What changes when the handle stays connected](../mathematics/proofs/connected_q4_handle_obstruction_theorem.md) | [Paper XV](../mathematics/papers/paper_15_connected_q4_handle_and_crossed_stabilization.pdf) | Lean library · 10 · [ConnectedQ4Handle.lean](../mathematics/lean/EmergenceProofs/ConnectedQ4Handle.lean) | In the EXP-062f follow-up, Lean compares specified energy rows. The graph and transport certificates are separate. |
@@ -234,17 +233,18 @@ Read the scope before using a proof. One theorem can need several Lean statement
 | [№ 97 · Counting the ways to be flat](https://sfrnw.github.io/project-emergence/notebook/097.html) (EXP-077) | [How symmetry changes equilibrium counts](../mathematics/proofs/tied_shapes_weigh_inverse_symmetry.md) · No paper linked · Lean library · 4 |
 | [№ 98 · Two mistakes on the same color](https://sfrnw.github.io/project-emergence/notebook/098.html) (EXP-071b) | No separate paper or Lean proof linked |
 | [№ 99 · Flaws stick together](https://sfrnw.github.io/project-emergence/notebook/099.html) (Session 99) | [How a flaw changes the Euler number](../research/astra/valence/handles/PROOF.md) · No paper linked · Separate Lean file |
-| [№ 100 · A walker that writes on the sheet](https://sfrnw.github.io/project-emergence/notebook/100.html) (EXP-078) | [Can fixed cells copy moving links?](../mathematics/proofs/links_or_cells.md) · Draft under revision · No Lean linked |
+| [№ 100 · A walker that writes on the sheet](https://sfrnw.github.io/project-emergence/notebook/100.html) (EXP-078) | [Can fixed cells copy moving links?](../mathematics/proofs/links_or_cells.md) · Paper XVI · No Lean linked |
 | [№ 101 · The favorite we could not explain](https://sfrnw.github.io/project-emergence/notebook/101.html) (EXP-079) | [How symmetry changes equilibrium counts](../mathematics/proofs/tied_shapes_weigh_inverse_symmetry.md) · No paper linked · Lean library · 4 |
 | [№ 102 · What the gas remembers](https://sfrnw.github.io/project-emergence/notebook/102.html) (EXP-071c, EXP-071d) | No separate paper or Lean proof linked |
 | [№ 103 · A crash that undoes itself](https://sfrnw.github.io/project-emergence/notebook/103.html) (EXP-081) | [When a history runs in reverse](../mathematics/proofs/when_history_runs_backward.md) · Paper XIV · Lean library · 6<br>[Which collisions reverse both lines?](../mathematics/proofs/head_on_lines_rewind.md) · Paper XIV · No Lean linked |
 | [№ 104 · Sheets that close forget where they started](https://sfrnw.github.io/project-emergence/notebook/104.html) (EXP-066c) | [How much a local change costs](../mathematics/proofs/flat_sheet_local_barrier_theorem.md) · No paper linked · Lean library · 7 |
 | [№ 105 · Big sheets need more cold](https://sfrnw.github.io/project-emergence/notebook/105.html) (Session 105) | [No perfect sheet at fixed temperature](../research/astra/valence/limit/PROOF.md) · No paper linked · No Lean linked<br>[Why larger sheets need more cooling](../mathematics/proofs/flat_sheets_need_growing_beta.md) · No paper linked · No Lean linked |
 | [№ 106 · A narrower sheet can sound like a shortcut](https://sfrnw.github.io/project-emergence/notebook/106.html) (EXP-083) | [How short can trips on a flat sheet be?](../mathematics/proofs/flat_surface_universal_distance_bound.md) · No paper linked · Lean library · 8 |
-| [№ 107 · Two walkers on slipping ground](https://sfrnw.github.io/project-emergence/notebook/107.html) (EXP-080) | [Can fixed cells copy moving links?](../mathematics/proofs/links_or_cells.md) · Draft under revision · No Lean linked |
+| [№ 107 · Two walkers on slipping ground](https://sfrnw.github.io/project-emergence/notebook/107.html) (EXP-080) | [Can fixed cells copy moving links?](../mathematics/proofs/links_or_cells.md) · Paper XVI · No Lean linked |
 | [№ 108 · One swap can hide the shape](https://sfrnw.github.io/project-emergence/notebook/108.html) (EXP-084) | [How short can trips on a flat sheet be?](../mathematics/proofs/flat_surface_universal_distance_bound.md) · No paper linked · Lean library · 8 |
-| [№ 109 · Four times the patience still hits the shortcut wall](https://sfrnw.github.io/project-emergence/notebook/109.html) (EXP-085) | [How short can trips on a flat sheet be?](../mathematics/proofs/flat_surface_universal_distance_bound.md) · No paper linked · Lean library · 8 |
+| [№ 109 · Four times the patience does not remove the shortcuts](https://sfrnw.github.io/project-emergence/notebook/109.html) (EXP-085) | [How short can trips on a flat sheet be?](../mathematics/proofs/flat_surface_universal_distance_bound.md) · No paper linked · Lean library · 8 |
 | [№ 110 · A gentle bias keeps a flat sheet's memory](https://sfrnw.github.io/project-emergence/notebook/110.html) (EXP-066d) | [When remembering the first links hinders repair](../mathematics/proofs/synaptic_inertia_flat_barrier_theorem.md) · No paper linked · Lean library · 7 |
+| [№ 111 · Flatter sheets, joined by narrow necks](https://sfrnw.github.io/project-emergence/notebook/111.html) (EXP-086) | [When plain curvature beats squared curvature](../mathematics/proofs/l1_ricci_funnel_gap_theorem.md) · No paper linked · Lean library · 8 |
 
 ## Exact statements by result
 
@@ -389,6 +389,17 @@ Read the scope before using a proof. One theorem can need several Lean statement
 - [Emergence.FlatSurfaceDistanceBound.flat_2d_piecewise_cube_square_le](../mathematics/lean/EmergenceProofs/FlatSurfaceDistanceBound.lean#L203)
 - [Emergence.FlatSurfaceDistanceBound.flat_2d_universal_sqrt_bound](../mathematics/lean/EmergenceProofs/FlatSurfaceDistanceBound.lean#L267)
 - [Emergence.FlatSurfaceDistanceBound.flat_2d_concrete_size_bounds](../mathematics/lean/EmergenceProofs/FlatSurfaceDistanceBound.lean#L289)
+
+### When plain curvature beats squared curvature
+
+- [Emergence.L1RicciFunnelGap.unit_curvature_matching](../mathematics/lean/EmergenceProofs/L1RicciFunnelGap.lean#L39)
+- [Emergence.L1RicciFunnelGap.strict_fractional_dominance](../mathematics/lean/EmergenceProofs/L1RicciFunnelGap.lean#L47)
+- [Emergence.L1RicciFunnelGap.exact_shallow_amplification_4x](../mathematics/lean/EmergenceProofs/L1RicciFunnelGap.lean#L56)
+- [Emergence.L1RicciFunnelGap.list_l1_dominates_l2_and_4x_defect_floor](../mathematics/lean/EmergenceProofs/L1RicciFunnelGap.lean#L68)
+- [Emergence.L1RicciFunnelGap.l1_l2_ground_state_invariance](../mathematics/lean/EmergenceProofs/L1RicciFunnelGap.lean#L96)
+- [Emergence.L1RicciFunnelGap.l1_flat_move_4x_gap_amplification](../mathematics/lean/EmergenceProofs/L1RicciFunnelGap.lean#L142)
+- [Emergence.L1RicciFunnelGap.simultaneous_fluidity_and_shallow_suppression](../mathematics/lean/EmergenceProofs/L1RicciFunnelGap.lean#L160)
+- [Emergence.L1RicciFunnelGap.concrete_exp086_operating_point](../mathematics/lean/EmergenceProofs/L1RicciFunnelGap.lean#L175)
 
 ### Can curvature prevent a sheet from breaking?
 

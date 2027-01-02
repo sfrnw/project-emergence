@@ -275,61 +275,25 @@ def walkers(gh):
 
 
 def l1_funnel_256(gh):
-    """Flat-link cure, 256-dot trip comparison, and opposite L1 vs L2 spin Binder failures."""
+    """One start under both rules, the share of flat links, and the average trip beside known spaces."""
     rel = "results/EXP-086/summary.json"
-    summary = json.loads((ROOT / rel).read_text(encoding="utf-8"))
-    size = summary["family_size_summary"]
-    flat_rows = []
-    for n in ("64", "100", "144", "256"):
-        flat_rows += [
-            bar(100, f"{n} dots, squared rule (L2)", f"{100*size['grown_L2'][n]['flat_frac']:.1f}%"),
-            bar(100, f"{n} dots, absolute rule (L1)", f"{100*size['grown_L1'][n]['flat_frac']:.1f}%", "accent"),
-        ]
-    flat_plate = figure(
-        "Share of flat (zero-curvature) links across 64 to 256 dots",
-        "".join(flat_rows),
-        "Matched 160k·N step budgets on the same random starts (8 pairs per size). At 256 dots the absolute rule won 8/8 pairs (94.5% vs 79.7%) and eliminated every degree-5 hub (0/32 networks).",
-        gh + rel,
-        "Every size",
-    )
-    trips = [
-        ("Flat square sheet", size["flat_torus"]["256"]["mean_dist"], ""),
-        ("Lean 4 flat-2D floor", 1925 / 255, ""),
-        ("Sheet with matched flaws", size["shortcut_torus_L1"]["256"]["mean_dist"], ""),
-        ("Grown L1 (absolute rule)", size["grown_L1"]["256"]["mean_dist"], "accent"),
-        ("Grown L2 (squared rule)", size["grown_L2"]["256"]["mean_dist"], ""),
-        ("3D diamond crystal", size["diamond_3d"]["256"]["mean_dist"], ""),
-        ("Shuffled links", size["shuffled_twin_L1"]["256"]["mean_dist"], ""),
-    ]
-    trip_plate = figure(
-        "Average trip length at 256 dots",
-        "".join(bar(8.5, name, f"{v:.2f}", style) for name, v, style in trips),
-        "Grown L1 beat grown L2 in 8/8 pairs (+0.82 links) and lifted the four-size slope from 0.33 to 0.43, though narrow two-to-fourteen-link necks inflated the longest trips.",
-        gh + rel,
-        "Every comparison",
-    )
-    sm = np.load(ROOT / "results/EXP-086/spin_moments.npz", allow_pickle=True)
-    def u106(fam, n):
-        a = sm[f"{fam}_N{n}"][:, 0, :, :, :]
-        m2 = a[..., 1].mean(axis=2)
-        m4 = a[..., 2].mean(axis=2)
-        return float((1.0 - m4 / (3.0 * m2 * m2)).mean(axis=0)[-1])
-    spin_rows = [
-        bar(0.70, "Flat torus · 144 dots", f"{u106('flat_torus', 144):.3f}"),
-        bar(0.70, "Flat torus · 256 dots (crosses at 0.99)", f"{u106('flat_torus', 256):.3f}"),
-        bar(0.70, "Grown L2 · 144 dots", f"{u106('grown_L2', 144):.3f}"),
-        bar(0.70, "Grown L2 · 256 dots (early cross at 0.90)", f"{u106('grown_L2', 256):.3f}"),
-        bar(0.70, "Grown L1 · 144 dots", f"{u106('grown_L1', 144):.3f}", "accent"),
-        bar(0.70, "Grown L1 · 256 dots (no cross by 1.06)", f"{u106('grown_L1', 256):.3f}", "accent"),
-    ]
-    spin_plate = figure(
-        "Ising order score U at the top of the test window (t = 1.06)",
-        "".join(spin_rows),
-        "Opposite spin failures at 256 dots: shortcuts make L2 order too early (t* = 0.90), while pinched two-to-fourteen-link necks decouple L1 lobes so U(256) stays 0.050 below U(144) through t = 1.06.",
-        gh + "results/EXP-086/spin_moments.npz",
-        "Spin moments",
-    )
-    return flat_plate + trip_plate + spin_plate
+    rows = [r for r in csv_rows("results/EXP-086/runs.csv")]
+    def mean(family, n, field):
+        values = [float(r[field]) for r in rows if r["family"] == family and r["n"] == str(n)]
+        return sum(values)/len(values)
+    film = figure("One start, two rules", '<div class="film" data-film="exp086-rules" data-src="data/exp086-rules.js"></div>',
+                  "Both networks grew from the same random links. Red and blue are the two signs that steer the growth. On the right the two thick yellow links are all that joins two nearly "
+                  "perfect sheets. This is the narrowest neck of the eight. Turn the picture to see it. Positions help display the links.", gh+"results/EXP-086/final_graphs.npz", "All networks")
+    flat = []
+    for n in (64, 100, 144, 256):
+        flat += [bar(100, f"{n} dots, squared curvature", f"{100*mean('grown_L2', n, 'flat_frac'):.1f}%"),
+                 bar(100, f"{n} dots, plain curvature", f"{100*mean('grown_L1', n, 'flat_frac'):.1f}%", "accent")]
+    share = figure("How many links are flat?", "".join(flat), "Averages over eight networks of each kind and size, from the same random starts with the same number of steps.", gh+rel, "Every size")
+    trips = [("Flat square sheet", mean("flat_torus", 256, "mean_dist"), ""), ("Shortest possible on any flat sheet", 1925/255, ""),
+             ("Flat sheet with as many flaws", mean("shortcut_torus_L1", 256, "mean_dist"), ""), ("Grown, plain curvature", mean("grown_L1", 256, "mean_dist"), "accent"),
+             ("Grown, squared curvature", mean("grown_L2", 256, "mean_dist"), ""), ("Solid crystal", mean("diamond_3d", 256, "mean_dist"), ""), ("Shuffled links", mean("shuffled_twin_L1", 256, "mean_dist"), "")]
+    return film + share + figure("How many links is the average trip?", "".join(bar(8.5, name, f"{v:.2f}", style) for name, v, style in trips),
+                                 "All with 256 dots. The sharper rule comes close to a sheet. Its narrow necks make some of the trips longer, so length alone proves little here.", gh+rel, "Every comparison")
 
 
 def patience_256(gh):

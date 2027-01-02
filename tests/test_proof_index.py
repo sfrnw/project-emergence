@@ -43,7 +43,7 @@ def test_every_audited_statement_assigned_once():
     assert len(next(r for r in rows if r.key == "all_to_all_emergent_locality_theorem").statements) == 5
     collision = next(r for r in rows if r.key == "head_on_lines_rewind")
     assert collision.paper == "XIV" and collision.category == "none"
-    assert any(r.paper == "draft" for r in index.related(107))
+    assert any(r.paper == "XVI" for r in index.related(107))
     assert any(r.local.endswith("/Handles.lean") for r in index.related(99))
 
 

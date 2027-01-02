@@ -33,7 +33,7 @@ unconstrained_flat_surface_fission_theorem|Space|Why a surface can split|||60|Th
 zero_action_sheets_or_chains|Space|Sheets and chains with the same score|||38 40|A zero score can leave more than one type of geometry.
 flat_sheet_local_barrier_theorem|Locality|How much a local change costs||FlatSheetLocalBarrier|104|Lean checks arithmetic and lists. The graph incidence argument and torus checks are separate.
 connected_q4_handle_obstruction_theorem|Reality|What changes when the handle stays connected|XV|ConnectedQ4Handle|74|In the EXP-062f follow-up, Lean compares specified energy rows. The graph and transport certificates are separate.
-links_or_cells|Reality|Can fixed cells copy moving links?|draft||100 107|Revision requested. Local rings, short periods and the simulation assumptions need care.
+links_or_cells|Reality|Can fixed cells copy moving links?|XVI||100 107|The paper states the conditions in full. Nothing here separates links from cells on a finite sheet.
 flat_surface_universal_distance_bound|Scale|How short can trips on a flat sheet be?||FlatSurfaceDistanceBound|85 106 108 109|Lean checks eight packing and distance bounds. The covering map is proved in prose. Growth results are measurements.
 v/limit|Space|No perfect sheet at fixed temperature|||105|The equilibrium proof adapts an earlier argument. The finite size estimates are separate.
 v/handles|Space|How a flaw changes the Euler number|||99|The separate Lean file checks face arithmetic under assumptions. Choosing the faces needs a graph argument.
@@ -56,3 +56,4 @@ v/pair|Space|Splitting mass between two pieces||||This calculation compares two 
 v/penalty|Space|What a connectivity penalty changes||||The result assumes an imposed penalty.
 v/sectors|Space|Why energy alone cannot give a probability||||The number of configurations matters too.
 synaptic_inertia_flat_barrier_theorem|Locality|When remembering the first links hinders repair||SynapticInertiaFlatBarrier|110|Lean checks the stability bounds and a witness for excessive pinning. The graph reduction is in prose.
+l1_ricci_funnel_gap_theorem|Scale|When plain curvature beats squared curvature||L1RicciFunnelGap|111|Lean checks the arithmetic of a few local flaws. It does not predict how networks grow.

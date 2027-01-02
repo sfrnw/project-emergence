@@ -1,6 +1,6 @@
 # When can bits on a fixed network imitate a rule that moves links?
 
-1 January 2027, corrected 2 January · [DERIVED] · proofs by hand, the construction of Theorem B also checked by simulation · [independent review](../../reports/negative_results/adversarial_review_exp080.md)
+1 January 2027, corrected 2 January · [DERIVED] · proofs by hand, the construction of Theorem B also checked by simulation · [independent review](../../reports/negative_results/adversarial_review_exp080.md) · [Paper XVI](../papers/paper_16_moving_links_and_fixed_cells.pdf) states the hypotheses more carefully and replaces this note where they differ
 
 ## The rule
 

@@ -186,7 +186,7 @@ def bits(cells, side):
 
 def networks():
     return [*NETS, "closing-torus", "exp019-sphere-vs-sheet", "exp022-3d-causal-wave", "exp047-single-rule-causal-wave",
-            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "exp076-particles", "exp077-shapes", "exp079-first", "exp066c-closure-wall", "exp066d-memory", "exp085-growth", "handles-run", "sheet-dissolves", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
+            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "exp076-particles", "exp077-shapes", "exp079-first", "exp066c-closure-wall", "exp066d-memory", "exp085-growth", "exp086-rules", "handles-run", "sheet-dissolves", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
 
 
 def film(stem, raw=False):
@@ -336,6 +336,23 @@ def record(stem):
         else:
             labels = ["start", *(f"moment {i} of {len(parts[0]['frames'])-1}" for i in range(1, len(parts[0]["frames"])))]
         return dict(panels=panels, labels=labels, source=f"reports/verification/{name}.json")
+    if stem == "exp086-rules":
+        # One random start under both rules. The two links between the two halves of the right network are marked.
+        import networkx as nx
+        panels = []
+        with np.load(ROOT/"results/EXP-086/final_graphs.npz") as z:
+            for law, title in (("L2", "Squared curvature"), ("L1", "Plain curvature")):
+                A, signs = z[f"A_grown_{law}_N256_s5"], z[f"S_grown_{law}_N256_s5"].ravel()
+                edges = [tuple(map(int, e)) for e in np.argwhere(np.triu(A))]
+                bridge, words = set(), "many shortcuts"
+                if law == "L1":
+                    size, (one, two) = nx.stoer_wagner(nx.from_numpy_array(A.astype(int)))
+                    if size != 2 or sorted(map(len, (one, two))) != [86, 170]:
+                        raise ValueError("The two halves differ from the report")
+                    bridge, words = {e for e in edges if (e[0] in one) != (e[1] in one)}, "two sheets of 86 and 170 dots, two links between them"
+                item = dict(l=[v for e in edges for v in (*e, 2 if e in bridge else 1)], g=[int(v > 0) for v in signs], s=words)
+                panels.append(dict(title=title, n=256, f=[item, dict(item)], kind="sign"))
+        return dict(panels=panels, labels=["the same random start under both rules"]*2, source="results/EXP-086/final_graphs.npz")
     if stem == "exp078-walkers":
         run = json.loads((ROOT/"reports/verification/walkers_078.json").read_text(encoding="utf-8"))
         # The closed sheet is cut open and laid flat. Links across the cut are left out of the drawing.

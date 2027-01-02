@@ -85,7 +85,7 @@ Two candidates deserve individual manuscripts, five belong in three paired treat
 
 ## links_or_cells
 
-**Paper.** Keep the existing moving-links draft on its own review track. Use the latest dated manuscript review for readiness.
+**Paper.** Published as [Paper XVI](../../mathematics/papers/paper_16_moving_links_and_fixed_cells.pdf) on 2 January after two rounds of review.
 **Lean.** Begin with the simultaneous signed matching update and inverse. Treat the passenger construction and bounded-range separation as independent later targets.
 
 [Note](../../mathematics/proofs/links_or_cells.md) · [Manuscript review](../negative_results/adversarial_review_paper15.md). A finite simulator tests contact and reversal. It cannot certify the universal quantifiers in a simulation obstruction. Fix the representation of walker slots, insertion and readout before translating the infinite-family statement. A manuscript revision does not automatically repair the original proof note.
