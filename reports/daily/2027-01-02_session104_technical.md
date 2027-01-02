@@ -13,3 +13,17 @@
 **Not decided.** A forecast for 400 vertices. The mean of three runs lies in the band, but the runs are not in equilibrium and a replica exchange by the reviewer lies outside. The product T* ln N varies by about 2% between 64 and 256 vertices, more than its errors. The data do not show a limit.
 
 **Consequence.** Longer waiting at T = 0.43 cannot make perfect sheets of 256 vertices the preferred state. Lifetimes are a separate question. No stage credit.
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)

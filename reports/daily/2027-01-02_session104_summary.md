@@ -30,3 +30,17 @@ Balance says nothing about time. A sheet may last very long before it breaks. An
 We also tried to forecast 400 dots. The runs never settled, so that question stays open. The basic idea is not ours. Others found it for different networks. New are the numbers for our rule.
 
 [Full report](../../research/astra/valence/limit/REPORT.md) · [Proof](../../research/astra/valence/limit/PROOF.md) · [Independent review](../negative_results/adversarial_review_session104.md)
+
+---
+
+### Project replay | After the split (A04)
+
+A separate experiment follows three changed bits on a fixed 48-vertex graph.
+Bright dots mark differences between two copies as the gas rewinds.
+
+![A04 animation comparing intrinsic and balanced routes](../../research/astra/A04/preview.gif)
+
+[Play the split](https://sfrnw.github.io/project-emergence/transport/split.html) |
+[Transport report](../../research/astra/A04/REPORT.md) |
+[Time and reversibility](https://sfrnw.github.io/project-emergence/time/recovery.html) |
+[Browse by topic](../../research/README.md)
