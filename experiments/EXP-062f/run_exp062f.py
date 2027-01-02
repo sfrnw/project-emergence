@@ -130,6 +130,7 @@ def run_ghremd_round_062f(
     w_trips: list[int],
     gap_prop: np.ndarray,
     gap_acc: np.ndarray,
+    do_graph: int = 1,
 ) -> tuple[int, int, int, int]:
     K = len(reps)
     ga0 = 0
@@ -140,7 +141,7 @@ def run_ghremd_round_062f(
             rep["S"], rep["phi"], rep["A"], rep["A2"], rep["adj"], rep["deg"], rep["kmat"],
             rep["sk2"], rep["skp"], rep["sum_phiRbar"], rep["sc"],
             J, lam4, gamma, alpha_pos, eta,
-            float(B_ladder[r]), t_mix, T0, n_steps, spin_picks, matter_picks, 1, p2, p3,
+            float(B_ladder[r]), t_mix, T0, n_steps, spin_picks, matter_picks, do_graph, p2, p3,
             np.uint64(rep["rs"]),
         )
         rep["sk2"] = float(sk2)
@@ -348,16 +349,15 @@ def run_frozen_flat_062f(task: dict) -> dict:
     G = nx.from_numpy_array(A)
     dist_all = dict(nx.all_pairs_shortest_path_length(G))
 
-    _, adj0, deg0, kmat0, sk2_0, skp_0, sc_0, _ = core._compute_full_state_stabilized(A)
-    R_vec0 = np.array([core._eval_R_vertex(adj0, deg0, kmat0, v) for v in range(n)], dtype=np.float64)
-    Rbar_vec0 = np.array([core._eval_R_bar_vertex(adj0, deg0, kmat0, v, t_mix) for v in range(n)], dtype=np.float64)
+    A2, adj0, deg0, kmat0, sk2_0, skp_0, sc_0, _ = core._compute_full_state_stabilized(A)
+    sum_phiRbar0 = core._eval_phi_Rbar_exact(phi, adj0, deg0, kmat0, t_mix)
 
     reps: list[dict] = []
     for r in range(K):
-        ph_r = phi.copy()
         reps.append({
-            "phi": ph_r,
-            "sum_phiRbar": float(np.sum(Rbar_vec0[ph_r == 1])),
+            "A": A, "S": S, "phi": phi.copy(),
+            "A2": A2, "adj": adj0, "deg": deg0, "kmat": kmat0,
+            "sk2": float(sk2_0), "skp": float(skp_0), "sum_phiRbar": float(sum_phiRbar0), "sc": int(sc_0),
             "rs": derive_slot_seed_u64_062f(arm_id, n, seed_idx, r + 1),
             "wid": r,
         })
@@ -368,46 +368,34 @@ def run_frozen_flat_062f(task: dict) -> dict:
     w_trips = [0] * K
     gap_prop = np.zeros(K - 1, dtype=np.int64)
     gap_acc = np.zeros(K - 1, dtype=np.int64)
-    beta0 = 1.0 / core.T0
     total_matter_acc = 0
     pt_swap_prop = 0
     pt_swap_acc = 0
 
-    def frozen_round(ridx: int):
-        nonlocal total_matter_acc, pt_swap_prop, pt_swap_acc
-        for r in range(K):
-            rep = reps[r]
-            sphi, m_acc, rs_new = core._run_frozen_matter_stage_numba(
-                rep["phi"], adj0, deg0, Rbar_vec0,
-                float(B_ladder[r]), core.T0, core.FROZEN_REMD_STEPS_PER_ROUND,
-                np.uint64(rep["rs"]),
-            )
-            rep["sum_phiRbar"] = float(sphi)
-            rep["rs"] = np.uint64(rs_new)
-            total_matter_acc += int(m_acc)
-        parity = ridx & 1
-        for i in range(parity, K - 1, 2):
-            j = i + 1
-            pt_swap_prop += 1
-            gap_prop[i] += 1
-            arg = beta0 * (float(B_ladder[i]) - float(B_ladder[j])) * (
-                reps[j]["sum_phiRbar"] - reps[i]["sum_phiRbar"]
-            )
-            if arg >= 0.0 or rng_sw.random() < math.exp(arg):
-                reps[i], reps[j] = reps[j], reps[i]
-                pt_swap_acc += 1
-                gap_acc[i] += 1
-        update_literal_round_trips(reps, w_state, w_trips)
-
     for ridx in range(core.FROZEN_REMD_BURN_ROUNDS):
-        frozen_round(ridx)
+        _, ma_t, sp, sa = run_ghremd_round_062f(
+            reps, ridx, core.FROZEN_REMD_STEPS_PER_ROUND, B_ladder, t_mix, core.T0,
+            0.0, 0.0, 0.0, core.LAM4, core.GAMMA, alpha_pos, core.ETA,
+            0, core.MATTER_PICKS, rng_sw, w_state, w_trips, gap_prop, gap_acc, do_graph=0,
+        )
+        total_matter_acc += ma_t
+        pt_swap_prop += sp
+        pt_swap_acc += sa
 
     d12_list: list[float] = []
     p1_list: list[float] = []
     ple2_list: list[float] = []
     for sidx in range(FROZEN_FLAT_EQ_SAMPLES):
         for kidx in range(FROZEN_FLAT_ROUNDS_PER_SNAP):
-            frozen_round(core.FROZEN_REMD_BURN_ROUNDS + sidx * FROZEN_FLAT_ROUNDS_PER_SNAP + kidx)
+            _, ma_t, sp, sa = run_ghremd_round_062f(
+                reps, core.FROZEN_REMD_BURN_ROUNDS + sidx * FROZEN_FLAT_ROUNDS_PER_SNAP + kidx,
+                core.FROZEN_REMD_STEPS_PER_ROUND, B_ladder, t_mix, core.T0,
+                0.0, 0.0, 0.0, core.LAM4, core.GAMMA, alpha_pos, core.ETA,
+                0, core.MATTER_PICKS, rng_sw, w_state, w_trips, gap_prop, gap_acc, do_graph=0,
+            )
+            total_matter_acc += ma_t
+            pt_swap_prop += sp
+            pt_swap_acc += sa
         occ = np.where(reps[0]["phi"] == 1)[0]
         d = int(dist_all[int(occ[0])][int(occ[1])])
         d12_list.append(float(d))
@@ -456,9 +444,23 @@ def run_frozen_flat_062f(task: dict) -> dict:
 
 
 def _dispatch_task(task: dict) -> dict:
-    if task["arm"] == "frozen_flat_2p":
-        return run_frozen_flat_062f(task)
-    return run_dynamic_062f(task)
+    ckpt_dir = task.get("_ckpt_dir")
+    key = f"{task['arm']}_N{int(task['n'])}_s{int(task['seed_idx'])}"
+    if ckpt_dir:
+        cpath = Path(ckpt_dir) / f"{key}.json"
+        npath = Path(ckpt_dir) / f"{key}.npz"
+        if cpath.exists() and npath.exists():
+            row = json.loads(cpath.read_text(encoding="utf-8"))
+            with np.load(npath) as d:
+                return {"row": row, "key": key, "A": d["A"], "S": d["S"], "phi": d["phi"], "R": d["R"], "Rbar": d["Rbar"]}
+    res = run_frozen_flat_062f(task) if task["arm"] == "frozen_flat_2p" else run_dynamic_062f(task)
+    if ckpt_dir:
+        Path(ckpt_dir).mkdir(parents=True, exist_ok=True)
+        cpath = Path(ckpt_dir) / f"{key}.json"
+        npath = Path(ckpt_dir) / f"{key}.npz"
+        np.savez_compressed(npath, A=res["A"], S=res["S"], phi=res["phi"], R=res["R"], Rbar=res["Rbar"])
+        cpath.write_text(json.dumps(res["row"], sort_keys=True), encoding="utf-8")
+    return res
 
 
 def _paired_stats(a: np.ndarray, b: np.ndarray, direction: str) -> dict:
@@ -792,7 +794,11 @@ def main() -> None:
     )
 
     tasks = build_tasks()
-    print(f"Launching EXP-062f: {len(tasks)} trajectories across {args.workers} workers...")
+    ckpt_dir = out_dir / "_ckpt"
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+    for t in tasks:
+        t["_ckpt_dir"] = str(ckpt_dir)
+    print(f"Launching EXP-062f: {len(tasks)} trajectories across {args.workers} workers (checkpointed)...")
     with ProcessPoolExecutor(max_workers=args.workers) as ex:
         results = list(ex.map(_dispatch_task, tasks))
 

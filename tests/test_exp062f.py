@@ -159,3 +159,17 @@ def test_06_ast_strict_locality_lock() -> None:
     unparsed = ast.unparse(tree)
     for forbidden in ("tarjan", "bridges", "wolff", "articulation_points"):
         assert forbidden not in unparsed.lower(), f"Forbidden symbol {forbidden!r} in run_exp062f.py"
+
+
+def test_07_frozen_flat_smoke_disjoint_seed() -> None:
+    """Smoke-test run_frozen_flat_062f using synthetic seed_idx=999 (never an evaluation seed 0..9)."""
+    res = expf.run_frozen_flat_062f({
+        "arm": "frozen_flat_2p", "arm_id": 6, "n": 36, "seed_idx": 999,
+        "B0": 16.0, "t_mix": 2.0 / 3.0, "alpha_pos": 3.0,
+    })
+    row = res["row"]
+    assert row["n_comp"] == 1 and row["n_part_final"] == 2
+    assert row["is_bipartite_final"] == 1 and row["sum_kappa_pos"] == 0.0
+    assert row["literal_round_trips"] >= 1
+    assert abs(row["mean_d12"] - core.TORUS_BASELINES[36]["d_unif"]) < 0.60
+
