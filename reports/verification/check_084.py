@@ -212,6 +212,38 @@ def controls(path, n, refs, all_controls):
     print(f"N={n} verified control moves and {count} control measurements", flush=True)
 
 
+def stress_checks(path, refs):
+    parents = {key: (g, g.distances()) for bank in refs.values()
+               for key, (g, _, _) in bank.items() if g.is_bipartite()}
+    todo = set(product(parents, ("any", "odd", "two", "three"), range(24)))
+    size = len(todo)
+    for row in rows(path):
+        key, kind = row["parent"], row["kind"]
+        todo.remove((key, kind, int(row["rep"])))
+        original, distances = parents[key]
+        n = original.vcount()
+        (a, b, c, e), = json.loads(row["moves"])
+        require(len({a,b,c,e}) == 4 and min(a,b,c,e) >= 0 and max(a,b,c,e) < n, row)
+        require(distances[a][b] == distances[c][e] == 1, row)
+        lengths = distances[a][e], distances[b][c]
+        require(min(lengths) >= 2, row)
+        if kind in ("two", "three"):
+            require(lengths == ({"two":2, "three":3}[kind],)*2, row)
+        if kind == "odd":
+            require(all(length % 2 for length in lengths), row)
+        g = original.copy()
+        g.delete_edges([(a,b),(c,e)])
+        g.add_edges([(a,e),(c,b)])
+        require(g.is_simple() and g.is_connected() and g.degree() == [4]*n, row)
+        core = ig.Graph(n, list(bypasses(g)))
+        after = pairs(core)
+        check(row, n=n, d1=lengths[0], d2=lengths[1],
+              saved=1-(pairs(g)/after).mean(), lost=np.isinf(after).mean(),
+              removed=g.ecount()-core.ecount())
+    require(not todo, "missing stress rows", len(todo))
+    print(f"Verified {size} stress measurements", flush=True)
+
+
 def main(data, all_controls=False):
     entries = list(rows(data / "catalog.csv"))
     table = {r["key"]: r for r in entries}
@@ -227,6 +259,7 @@ def main(data, all_controls=False):
     print("All three solids verified", flush=True)
     for n in refs:
         controls(data / f"controls{n}.csv", n, refs[n], all_controls)
+    stress_checks(data / "stress.csv", refs)
 
 
 if __name__ == "__main__":

@@ -16,7 +16,7 @@
 
 [EXP-071c](reports/daily/2027-01-01_exp071c_summary.md) predicted the mean return after two neighboring errors under three preparations on 20 of 22 selected sheets. The [review](reports/negative_results/adversarial_review_exp071c.md) rejects a claim of full uniformity. TIME stays at 3/4 and the total at 18/28.
 
-In [EXP-083](reports/daily/2027-01-01_exp083_technical.md), changing grid proportions alone lowered the eight-mode slope by 0.33. The eight modes separate the four-swap control from the grown sample but miss the planning target for two swaps. Compare each grown sheet with a flat sheet of the same shape. SCALE stays at 2/4.
+In [EXP-083](reports/daily/2027-01-01_exp083_technical.md), changing grid proportions alone lowered the eight-mode slope by 0.33. [EXP-084](reports/daily/2027-01-02_exp084_summary.md) matched finished sheets exactly. For unfinished networks a nearby grid can be a poor guide. The travel comparison reached 78.5% projected power at 100 dots against an 80% target. No new growth run. SCALE stays at 2/4.
 
 [EXP-078](reports/daily/2027-01-01_exp078_summary.md) gives a reversible rule whose three-dot walkers move only by changing links, and whose leftover links turn later walkers. All gates pass on the 96 networks of EXP-075. The [review](reports/negative_results/adversarial_review_exp078.md) withholds a second REALITY check, because the influence runs one way.
 

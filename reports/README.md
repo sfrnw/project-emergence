@@ -142,6 +142,9 @@ Read the summary for the finding and the technical report for the controls. Earl
 
 ## Recent reports
 
+- EXP-084 | [summary](daily/2027-01-02_exp084_summary.md) | [technical](daily/2027-01-02_exp084_technical.md) | [review](negative_results/adversarial_review_exp084.md)
+- Moving Links and Fixed Cells | [draft review](negative_results/adversarial_review_paper15.md) | [simulator](verification/paper15_check.py)
+
 - exp083 | [summary](daily/2027-01-01_exp083_summary.md) | [technical](daily/2027-01-01_exp083_technical.md) | [review](negative_results/adversarial_review_exp083.md)
 - exp062f | [summary](daily/2027-01-02_exp062f_summary.md) | [technical](daily/2027-01-02_exp062f_technical.md) | [review](negative_results/adversarial_review_exp062f.md)
 - exp066c | [summary](daily/2027-01-02_exp066c_summary.md) | [technical](daily/2027-01-02_exp066c_technical.md) | [review](negative_results/adversarial_review_exp066c.md)
