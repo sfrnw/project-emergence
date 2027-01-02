@@ -1,6 +1,8 @@
 # Project Emergence after weighing sheets against flaws
 
-2 January 2027 · 129 suites · 29 certified theorems · 119 Lean statements · 118 reviews · [Latest figure](docs/notebook/106.html)
+2 January 2027 · 130 suites · 29 certified theorems · 119 Lean statements · 119 reviews · [Latest figure](docs/notebook/107.html)
+
+[EXP-080](reports/daily/2027-01-02_exp080_summary.md) let two walkers rewrite links on closed grown sheets. In 18.9% of random pairs both change course without coming close. The [review](reports/negative_results/adversarial_review_exp080.md) built a rival on a fixed sheet with one bit per link that reaches 26.4% and keeps the sheet perfect. REALITY stays at 1/4.
 
 [Perfect sheets lose in equilibrium](research/astra/valence/limit/REPORT.md) once they are large enough for the temperature. At T = 0.43 they outweigh flawed networks at 100 dots, hold about 20% of the weight at 144 and about e⁻²² at 256. The [review](reports/negative_results/adversarial_review_session105.md) accepted the proof and the values up to 256 dots and rejected the value at 400. Lifetimes are a separate question. SPACE stays at 3/4 and the total at 18/28.
 

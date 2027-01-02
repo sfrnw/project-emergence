@@ -3437,6 +3437,50 @@
         "RQ08",
         "RQ15"
       ]
+    },
+    {
+      "id": "H120a",
+      "title": "A lone walker that exchanges link ends leaves a two-sided grown sheet perfect at ticks L-1 and 2(L-1), with another shape.",
+      "experiment": "EXP-080",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H120b",
+      "title": "At least 5 percent of random walker pairs on closed sheets change each other's path through links without coming closer than three links.",
+      "experiment": "EXP-080",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H120c",
+      "title": "The free rule keeps more corners than a rival whose links must stay near. A stronger rival with one bit per link was built in review and does better.",
+      "experiment": "EXP-080",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
+    },
+    {
+      "id": "H120d",
+      "title": "On open networks at least 1 percent of pairs are mutual without contact, fewer than on closed sheets.",
+      "experiment": "EXP-080",
+      "status": "supported",
+      "epistemic_tag": "OBSERVED",
+      "linked_rqs": [
+        "RQ05",
+        "RQ11"
+      ]
     }
   ]
 }

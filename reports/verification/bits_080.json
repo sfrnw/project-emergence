@@ -1,0 +1,52 @@
+{
+ "pairs": 15600,
+ "undone": "every run",
+ "bits_apart": 0.26435897435897443,
+ "bits_apart_least": 0.0525,
+ "bits_mutual_of_changed": 0.99260873685208,
+ "bits_longest_step": 2,
+ "two-sided crossing": {
+  "pairs": 3931,
+  "links_mutual": 3931,
+  "bits_mutual": 3931,
+  "worn_pairs": 309,
+  "corners_left": [
+   0.8662223570658033,
+   0.41411969615246325,
+   0.07544071377202442
+  ]
+ },
+ "two-sided parallel": {
+  "pairs": 4069,
+  "links_mutual": 0,
+  "bits_mutual": 0,
+  "worn_pairs": 291,
+  "corners_left": [
+   0.9401808896525383,
+   0.9304247804505521,
+   0.9495709240167991
+  ]
+ },
+ "one-sided crossing": {
+  "pairs": 6622,
+  "links_mutual": 6615,
+  "bits_mutual": 6544,
+  "worn_pairs": 495,
+  "corners_left": [
+   0.8817727272727273,
+   0.5845757575757575,
+   0.28286868686868666
+  ]
+ },
+ "one-sided parallel": {
+  "pairs": 978,
+  "links_mutual": 0,
+  "bits_mutual": 0,
+  "worn_pairs": 75,
+  "corners_left": [
+   0.9506666666666661,
+   0.953466666666666,
+   0.9539999999999994
+  ]
+ }
+}

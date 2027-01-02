@@ -6,11 +6,11 @@
 
 <!-- recent:start -->
 
+- [**№ 107 · Two walkers on slipping ground**](https://sfrnw.github.io/project-emergence/notebook/107.html) Two walkers on one sheet can push each other off their paths without ever coming near. But a simpler rule that never moves a link can do that too. [Review](reports/negative_results/adversarial_review_exp080.md)
 - [**№ 106 · A narrower sheet can sound like a shortcut**](https://sfrnw.github.io/project-emergence/notebook/106.html) Changing the shape of a sheet made our vibration score fall by 0.33. A drop alone cannot tell us whether a sheet has shortcuts or simply grew narrower. [Review](reports/negative_results/adversarial_review_exp083.md)
 - [**№ 105 · Big sheets need more cold**](https://sfrnw.github.io/project-emergence/notebook/105.html) At one temperature our rule wires 48 dots into a perfect sheet again and again. Hold a perfect sheet of 144 dots at the same temperature, and it falls apart. [Review](reports/negative_results/adversarial_review_session105.md)
 - [**№ 104 · Sheets that close forget where they started**](https://sfrnw.github.io/project-emergence/notebook/104.html) Self-wiring from all-to-all links scales cleanly to 80 dots and keeps half its early links, and strictly local moves now close perfect 64-dot sheets. Yet waiting for flaws to heal erases both the early links and the original distances. [Review](reports/negative_results/adversarial_review_exp066c.md)
 - [**№ 103 · A crash that undoes itself**](https://sfrnw.github.io/project-emergence/notebook/103.html) A line of three runs head-on into a line of five. If their ends fit, each goes back exactly the way it came. [Review](reports/negative_results/adversarial_review_exp081.md)
-- [**№ 102 · What the gas remembers**](https://sfrnw.github.io/project-emergence/notebook/102.html) After two mistakes the gas on 48 dots kept about five percent of the difference between its crowded and empty halves. Two counts let us predict how much would come back. [Review](reports/negative_results/adversarial_review_exp071c.md)
 
 <!-- recent:end -->
 
@@ -70,7 +70,7 @@
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 13 Academic Papers</b></a> ·
   <a href="mathematics/lean/"><b>⚡ 119 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 118 AI Skeptic Audits</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 119 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>

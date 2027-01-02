@@ -45,8 +45,12 @@ This initial inventory records editorial decisions on 1 January, without assigni
 | [Capacity](../../mathematics/proofs/saturation_capacity_and_dimension_obstruction.md) | Defer | Verify which dimensions and local constraints are excluded. |
 | [Fission](../../mathematics/proofs/unconstrained_flat_surface_fission_theorem.md) | Defer | Compare connected and unrestricted cases. |
 | [Sheets or chains](../../mathematics/proofs/zero_action_sheets_or_chains.md) | Defer | Compare assumptions with the closed-surface note. |
+<<<<<<< HEAD
 | [Flat-sheet local barriers](../../mathematics/proofs/flat_sheet_local_barrier_theorem.md) | Defer (2 January) | Elementary arithmetic corollary of V/VI (`FlatSheetLocalBarrier.lean`, 7 statements); independent review declined standalone paper and kept credited theorems at 28. |
 | [Connected hypercube handles](../../mathematics/proofs/connected_q4_handle_obstruction_theorem.md) | XV (2 January) | Connected-sector $Q_4$-handle obstruction, tighter window $\gamma < Bt < \frac{2}{3}\gamma + 2\alpha_+$, and additive separation (`ConnectedQ4Handle.lean`, 10 statements; primal-dual graph checks separate). Certified after review revisions; raises credited theorems to 29. |
+=======
+| [Links or cells](../../mathematics/proofs/links_or_cells.md) | Defer, 2 January | [Reviewed](../negative_results/adversarial_review_exp080.md) with EXP-080 and corrected. Theorem 1 is a known kind of shear. Before a paper, write out Theorem B in full and search for earlier versions. [Draft](../../mathematics/papers/drafts/moving_links_and_fixed_cells.md) in review since 2 January. |
+>>>>>>> relay/matter-geometry
 
 ## Other proof candidates at handoff
 

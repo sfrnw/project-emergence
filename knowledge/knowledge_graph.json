@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_utc": "2027-01-02T05:33:36.907484+00:00",
-  "node_count": 533,
-  "edge_count": 344,
+  "generated_utc": "2027-01-02T05:39:37.327747+00:00",
+  "node_count": 538,
+  "edge_count": 348,
   "nodes": [
     {
       "id": "concept:metric_space",
@@ -2657,6 +2657,30 @@
       "epistemic_status": "REFUTED"
     },
     {
+      "id": "hyp:H120a",
+      "type": "Hypothesis",
+      "label": "H120a: A lone walker that exchanges link ends leaves a two-sided grown sheet perfect at ticks L-1 and 2(L-1), with another shape.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H120b",
+      "type": "Hypothesis",
+      "label": "H120b: At least 5 percent of random walker pairs on closed sheets change each other's path through links without coming closer than three links.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H120c",
+      "type": "Hypothesis",
+      "label": "H120c: The free rule keeps more corners than a rival whose links must stay near. A stronger rival with one bit per link was built in review and does better.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "hyp:H120d",
+      "type": "Hypothesis",
+      "label": "H120d: On open networks at least 1 percent of pairs are mutual without contact, fewer than on closed sheets.",
+      "epistemic_status": "OBSERVED"
+    },
+    {
       "id": "exp:EXP-008h",
       "type": "Experiment",
       "label": "EXP-008h: All learned modes miss joint sparse coverage at 90% retained weight.",
@@ -3380,6 +3404,12 @@
       "id": "exp:EXP-066c",
       "type": "Experiment",
       "label": "Beyond-N=64 self-wiring scaling (N=80), strictly-local exact flat closure (9/16), and the memory-erasure wall",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "id": "exp:EXP-080",
+      "type": "Experiment",
+      "label": "Two walkers that change each other through rewritten links",
       "epistemic_status": "OBSERVED"
     }
   ],
@@ -6833,6 +6863,46 @@
       "evidence": "Waiting for exact flat-sheet closure under memoryless strictly-local thermal healing erases both microscopic edge retention and mesoscopic distance correlation relative to cool polish across 16/16 paired runs (p = 1.53e-5).",
       "confidence": 1.0,
       "source_ref": "results/EXP-066c/summary.json",
+      "date": "2027-01-02",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-080",
+      "target": "hyp:H120a",
+      "type": "Supports",
+      "evidence": "A lone walker that exchanges link ends leaves a two-sided grown sheet perfect at ticks L-1 and 2(L-1), with another shape.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-080/summary.json",
+      "date": "2027-01-02",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-080",
+      "target": "hyp:H120b",
+      "type": "Supports",
+      "evidence": "At least 5 percent of random walker pairs on closed sheets change each other's path through links without coming closer than three links.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-080/summary.json",
+      "date": "2027-01-02",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-080",
+      "target": "hyp:H120c",
+      "type": "Supports",
+      "evidence": "The free rule keeps more corners than a rival whose links must stay near. A stronger rival with one bit per link was built in review and does better.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-080/summary.json",
+      "date": "2027-01-02",
+      "epistemic_status": "OBSERVED"
+    },
+    {
+      "source": "exp:EXP-080",
+      "target": "hyp:H120d",
+      "type": "Supports",
+      "evidence": "On open networks at least 1 percent of pairs are mutual without contact, fewer than on closed sheets.",
+      "confidence": 1.0,
+      "source_ref": "results/EXP-080/summary.json",
       "date": "2027-01-02",
       "epistemic_status": "OBSERVED"
     }

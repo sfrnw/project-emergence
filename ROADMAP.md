@@ -2,7 +2,7 @@
 
 Can the same rule grow a space, move an object through it and let each change the other? **That joint test remains open.** We can grow small sheets and, under a different rule, send a walker across them. A second walker can read its trail after we remove the first.
 
-2 January 2027 · Through [Notebook 106](docs/notebook/106.html) · [18 of 28 evidence checks](assets/progress.json) across seven stages. The score counts checks met under stated conditions. It gives no probability that a physical theory is true.
+2 January 2027 · Through [Notebook 107](docs/notebook/107.html) · [18 of 28 evidence checks](assets/progress.json) across seven stages. The score counts checks met under stated conditions. It gives no probability that a physical theory is true.
 
 ## What has held up
 

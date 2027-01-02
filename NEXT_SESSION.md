@@ -8,6 +8,10 @@ The [EXP-083 development panel](reports/daily/2027-01-01_exp083_technical.md) is
 
 Review the [daily proof decisions](reports/verification/paper_decisions.md) and the traveler manuscript. Record progress daily and review any 48-hour delay. Check the [research completion rules](.agents/skills/autoresearch/SKILL.md) after integrating new entries.
 
+## Space that takes part
+
+[EXP-080](reports/daily/2027-01-02_exp080_technical.md) answers the next paragraph. Two walkers change each other through links, but [a fixed sheet with one bit per link](reports/verification/bits_080.py) does so too. A new attempt needs directions read from the current links at every tick, a sheet that survives crossing pairs for 10,000 ticks, and a measurement named in advance at which the one-bit rival fails.
+
 ## Two walkers that change each other
 
 [EXP-078](reports/daily/2027-01-01_exp078_technical.md) has walkers that move by changing links and leave links that turn others. For a second REALITY check keep both walkers present and register a change of the first by the second through links alone. Run the rival with the same bits stored in cells of a fixed grid. Prefer a rule that keeps the number of links at every dot, so that the sheet stays a sheet.

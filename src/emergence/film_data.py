@@ -297,6 +297,24 @@ def record(stem):
             items = [dict(m=f["now"], h=[v for v in f["before"] if v not in f["now"]], s=f"{len(f['now'])} live dots") for f in p["frames"]]
             panels.append(still_panel(title, np.column_stack([place, 0*place[:, 0]]), whole, items))
         return dict(panels=panels, labels=[f"tick {t}" for t in range(len(run["panels"][0]["frames"]))], source="reports/verification/crash_081.json")
+    if stem in ("exp080-slip", "exp080-pair"):
+        run = json.loads((ROOT/"reports/verification/slip_080.json").read_text(encoding="utf-8"))
+        # The closed sheet is cut open and laid flat. Links across the cut and links longer than one square are left out and counted below.
+        place = np.array(run["flat"])
+        near = lambda a, b: abs(place[a]-place[b]).max() == 1
+        whole = [tuple(e) for e in run["edges"] if abs(place[e[0]]-place[e[1]]).sum() == 1]
+        x, panels = pack(settle(np.column_stack([place, 0*place[:, 0]]))), []
+        names = (("slip", "One walker, 100 dots"),) if stem == "exp080-slip" else (("alone", "The black walker alone"), ("together", "Both walkers together"))
+        for key, title in names:
+            frames = []
+            for f in run[key]:
+                cut = {tuple(e) for e in f["cut"]}
+                shown = [(a, b) for a, b in f["added"] if near(a, b)]
+                links = [(*e, 1) for e in whole if e not in cut]+[(*e, 2) for e in shown]
+                words = "a perfect sheet" if f["corners"] == 4*run["n"] else f"{4*run['n']-f['corners']} of {4*run['n']} corners open"
+                frames.append(dict(x=x, l=[v for q in links for v in q], m=f["at"][:1], h=f["at"][1:], s=words))
+            panels.append(dict(title=title, n=run["n"], f=frames, kind="none"))
+        return dict(panels=panels, labels=[f"tick {t}" for t in range(len(run[names[0][0]]))], source="reports/verification/slip_080.json")
     if stem == "exp078-walkers":
         run = json.loads((ROOT/"reports/verification/walkers_078.json").read_text(encoding="utf-8"))
         # The closed sheet is cut open and laid flat. Links across the cut are left out of the drawing.

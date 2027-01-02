@@ -273,6 +273,24 @@ def walkers(gh):
                                  gh+"results/EXP-078/summary.json", "Every walker")
 
 
+def slip(gh):
+    """A lone walker that slips the sheet, a pair beside one of the two alone, and the same score on a fixed sheet with marks."""
+    report = json.loads((ROOT/"results/EXP-080/summary.json").read_text(encoding="utf-8"))
+    bits = json.loads((ROOT/"reports/verification/bits_080.json").read_text(encoding="utf-8"))
+    data = gh+"reports/verification/slip_080.json"
+    film = lambda stem: f'<div class="film" data-pitch="1.2" data-film="{stem}" data-src="data/{stem}.js"></div>'
+    first = figure("The ground slips behind it", film("exp080-slip"),
+                   "The black dot is the walker. Yellow links are new, and the old ones they replace have gone. At the end every square is closed again. "
+                   "The closed sheet is cut open here and laid flat. Links across the cut are not drawn.", data, "Recorded run")
+    second = figure("Alone and together", film("exp080-pair"),
+                    "Both pictures start from the same sheet and the same black walker. On the right a second walker, in yellow, shifts the ground first.", data, "Recorded runs")
+    rows = [("Walkers move links", f"{100*report['apart']:.0f}%", "accent"), ("Walkers only leave marks", f"{100*bits['bits_apart']:.0f}%"),
+            ("Shuffled links", f"{100*report['twin_change']:.0f}%")]
+    return first + second + figure("How often do both lose their way?", "".join(bar(100, *q) for q in rows),
+                                   "Random pairs that changed each other's path and never came closer than three links, averaged over 39 sheets. "
+                                   "In the second row the sheet stays fixed. That test was added by the reviewer.", gh+"results/EXP-080/summary.json", "Every pair")
+
+
 def crash(gh):
     """Two recorded crashes, the table of ends that fit, and the counts on the plane and on the sheets."""
     report = json.loads((ROOT/"results/EXP-081/summary.json").read_text(encoding="utf-8"))
@@ -896,6 +914,8 @@ def illustration(note, gh, charts, movies):
         return film_plate + bars_plate
     if n == 106:
         return spectral_shape(gh)
+    if n == 107:
+        return slip(gh)
     if n == 103:
         return crash(gh)
     if n == 101:

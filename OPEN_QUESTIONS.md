@@ -1,6 +1,6 @@
 # Open research questions
 
-Through [Notebook 106](docs/notebook/106.html) · 2 January 2027 · [18/28 evidence checks](assets/progress.json)
+Through [Notebook 107](docs/notebook/107.html) · 2 January 2027 · [18/28 evidence checks](assets/progress.json)
 
 Can a single rule produce a space and moving objects that change each other's paths? **[UNKNOWN]**. In [EXP-078](reports/negative_results/adversarial_review_exp078.md), a walker wrote a trail of links that turned a later walker. We removed the first walker before launching the second. Keeping both present is the next test.
 

@@ -18,12 +18,10 @@ SOURCES = ROOT / "reports/notebook"
 OUT = ROOT / "docs/notebook"
 GH = "https://github.com/sfrnw/project-emergence/blob/main/"
 EXPERIMENTS = """020+020b+020c 022b 024 026 028 030 032 034 036 038
-040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94 076 session96 077 071b session99 078 079 071c+071d 081 066c session105""".split()
+040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94 076 session96 077 071b session99 078 079 071c+071d 081 066c session105 083 080""".split()
 
 
-# Additional assignments can arrive before their predecessors.
 ISSUES = dict(enumerate(EXPERIMENTS, start=42))
-ISSUES[106] = "083"
 
 
 def sources(n):
@@ -147,6 +145,11 @@ def sources(n):
         add("Short cooling check", "results/EXP-083/quarter.json")
         add("Switch counts", "results/EXP-083/rounding.json")
         add("Separate check", "reports/verification/check_083.py")
+    if n == 107:
+        add("Proofs", "mathematics/proofs/links_or_cells.md")
+        add("Separate check", "reports/verification/check_080.py")
+        add("The fixed sheet with marks", "reports/verification/bits_080.py")
+        add("Every pair", "results/EXP-080/summary.json")
     if n == 103:
         add("Proof", "mathematics/proofs/head_on_lines_rewind.md")
         add("Separate check", "reports/verification/check_081.py")

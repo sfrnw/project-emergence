@@ -33,7 +33,7 @@ Let the line of a walker, which continues through opposite ports, close after $L
 
 **Proof.** Step $t$ exchanges $a_{t-1}$ and $a_t$. After $k$ steps the links are $\mu_k = \pi \mu \pi^{-1}$ with $\pi = \tau_k \cdots \tau_1$ and $\tau_t = (a_{t-1}\ a_t)$. Since $\pi$ fixes every $x_i$, we have $\mu_k(a_i) = \mu(\pi^{-1} a_i)$, where $\pi^{-1} = \tau_1 \cdots \tau_k$ acts with $\tau_k$ first. For $i < k$ the first transposition that moves $a_i$ is $\tau_{i+1}$. It gives $a_{i+1}$, which the later ones $\tau_i, \dots, \tau_1$ fix. For $i = k$ the transpositions carry $a_k$ to $a_0$. $\square$
 
-Consider a square surface in which the squares along this side of the line have corners $u_i, u_{i+1}$ and the vertices of $x_{i+1}, x_i$. After $L - 1$ steps the corners are $u_i, u_{i+1}$ and the vertices of $x_{i+2}, x_{i+1}$, which are linked. So every square of the strip is replaced by a square, and the surface is flat again. It has been cut along the line and glued one step further. In between exactly three squares of the strip are open, namely where the partners read $(x_k, x_0)$, $(x_0, x_{k+1})$ and $(x_{L-1}, x_1)$.
+Consider a square surface in which the squares along this side of the line have corners $u_i, u_{i+1}$ and the vertices of $x_{i+1}, x_i$. After $L - 1$ steps the corners are $u_i, u_{i+1}$ and the vertices of $x_{i+2}, x_{i+1}$, which are linked. So every square of the strip is replaced by a square, and the surface is flat again. It has been cut along the line and glued one step further. For $2 \le k \le L - 3$ exactly three squares of the strip are open, namely where the partners read $(x_k, x_0)$, $(x_0, x_{k+1})$ and $(x_{L-1}, x_1)$. For $k = 1$ and for $k = L - 2$ one of the first two pairs consists of neighbors in reversed order, and only two squares are open.
 
 ## 4. What fixed cells can do
 
@@ -43,7 +43,7 @@ Let $S$ be a fixed graph on $V$. A *cell rule* of range $r$ on $S$ gives every v
 
 **Proof.** The graph that joins vertices at distance at most $2R$ in $S$ has bounded degree, so finitely many colors separate such vertices. Let the state of $v$ consist of its color, its walkers and, for each of its ports, the color and the port number of the partner and the sign. Two vertices within distance $R$ of $v$ have different colors, so a color names the partner. One step at $v$ depends on vertices that are reached by at most four links. They lie within distance $4R$ in $S$. $\square$
 
-The argument uses nothing special about the rule. It applies to every local rule whose links stay within a fixed distance on a fixed graph.
+The argument applies to every rule that is local in the current links, has finitely many states at each vertex and keeps its links within a fixed distance on a fixed graph. Walkers in different states stay in different states by Lemma 1, so at most eight are at one vertex if no two start in the same state.
 
 **Theorem 4.** *Let $V = \mathbb{Z}^2$ with the usual ports at the start, and let $S$ be a graph on $V$ in which linked vertices have bounded distance in the grid. Let a cell rule on $S$ of any range, with any number of states, be given together with initial states for all finite sets of walkers. Suppose that an additional walker changes the initial states only within a bounded distance of its place, and that the presence of a walker at $v$ can be read from the states within a bounded distance of $v$. Then the cell rule does not reproduce the places of the walkers for all finite sets of walkers.*
 
@@ -61,7 +61,7 @@ The next statement allows an arbitrary fixed graph but no hidden memory.
 
 We do not know whether a cell rule with hidden memory can succeed on a suitable graph of bounded degree. Its cells might send messages ahead of the passenger.
 
-**Remark (finite graphs).** On a finite connected graph every rule can be written as a cell rule whose range is the diameter. For finite systems the statements above therefore bound the range that a cell rule needs. They do not separate links from bits in principle.
+**Remark (finite graphs).** On a finite connected graph every rule can be written as a cell rule whose range is the diameter. For finite systems the statements above therefore bound the range that a cell rule needs. They do not separate links from bits in principle. The theorems also concern exact imitation only. A rule on a fixed graph can show similar effects in its own way.
 
 ## 5. Verification
 

@@ -440,3 +440,7 @@ Four Lean modules are [reviewed](reports/negative_results/adversarial_review_lea
 ## Session 106 — 2027-01-02
 
 [EXP-083](reports/daily/2027-01-01_exp083_technical.md) tested finite spectral diagnostics against short paths, shuffles, blocks and thin grids. A change of grid proportions lowered the eight-mode slope by 0.326 without shortcuts. No universal diagnostic cleared the planning gate. [Review](reports/negative_results/adversarial_review_exp083.md). No registered hypothesis or stage credit.
+
+## Session 107 — 2027-01-02
+
+[EXP-080](reports/daily/2027-01-02_exp080_technical.md) put two walkers that exchange link ends on the networks of EXP-075. All four gates pass. Lone walkers slip a sheet and leave it perfect. In 18.9% of random pairs each changes the other's path through links alone. The [review](reports/negative_results/adversarial_review_exp080.md) shows the same mutual action on a fixed sheet with one bit per link, and crossing pairs wear the sheet out. No second REALITY check. [Proofs](mathematics/proofs/links_or_cells.md) say when cells on a fixed network can copy moving links. [Film](docs/notebook/107.html) · 18/28.

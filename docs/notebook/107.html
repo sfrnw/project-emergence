@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebook № 107 · Two walkers on slipping ground · Project Emergence</title>
+<meta name="author" content="Aleksandr Safronov">
+<meta name="description" content="Two walkers on one sheet can push each other off their paths without ever coming near. But a simpler rule that never moves a link can do that too.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Zilla+Slab:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="notebook.css">
+</head><body>
+<header class="mast-wrap"><div class="mast">
+<a class="brand" href="../index.html">emergence</a><a class="folio-no" href="index.html#n107">107</a>
+<nav class="nav-links" aria-label="Primary">
+<a href="index.html">Notebook</a><a href="../index.html#scoreboard">Scoreboard</a>
+<a href="../papers/project_emergence_theorems.pdf">Monograph</a></nav>
+</div></header>
+<main class="page"><div class="spread">
+<article>
+<div class="rubric"><a href="index.html#n107">Notebook № 107</a> &nbsp;·&nbsp; 2 January 2027</div>
+<h1>Two walkers on slipping ground</h1>
+<p class="deck">Two walkers on one sheet can push each other off their paths without ever coming near. But a simpler rule that never moves a link can do that too.</p>
+<p class="credit"><b>Aleksandr Safronov</b> <em>in collaboration with AI</em></p>
+<figure class="plate">
+<h3>The ground slips behind it</h3>
+<div class="film" data-pitch="1.2" data-film="exp080-slip" data-src="data/exp080-slip.js"></div>
+<figcaption>The black dot is the walker. Yellow links are new, and the old ones they replace have gone. At the end every square is closed again. The closed sheet is cut open here and laid flat. Links across the cut are not drawn. <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/verification/slip_080.json">Recorded run ↗</a></figcaption>
+</figure><figure class="plate">
+<h3>Alone and together</h3>
+<div class="film" data-pitch="1.2" data-film="exp080-pair" data-src="data/exp080-pair.js"></div>
+<figcaption>Both pictures start from the same sheet and the same black walker. On the right a second walker, in yellow, shifts the ground first. <a href="https://github.com/sfrnw/project-emergence/blob/main/reports/verification/slip_080.json">Recorded runs ↗</a></figcaption>
+</figure><figure class="plate">
+<h3>How often do both lose their way?</h3>
+<div class="measure accent"><span>Walkers move links</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:19.0000%"></i></span><b>19%</b></div><div class="measure "><span>Walkers only leave marks</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:26.0000%"></i></span><b>26%</b></div><div class="measure "><span>Shuffled links</span><span aria-hidden="true" class="track"><i style="margin-left:0.0000%;width:0.0000%"></i></span><b>0%</b></div>
+<figcaption>Random pairs that changed each other&#x27;s path and never came closer than three links, averaged over 39 sheets. In the second row the sheet stays fixed. That test was added by the reviewer. <a href="https://github.com/sfrnw/project-emergence/blob/main/results/EXP-080/summary.json">Every pair ↗</a></figcaption>
+</figure>
+<div class="columns"><p class="opening">In entry 100 one walker wrote links and another turned at them, but the first was already gone. This time both stay, and no dot ever gains or loses a link. A walker goes straight on, and at each step the two dots it has just joined swap their neighbors on one side. Look at the yellow links in the first picture. Behind the walker the squares close up again, only shifted by one dot. Once it has gone nearly all the way around, no fault is left and the sheet has a new shape. Crystals slip in the same way when a fault glides through them.</p><p class="text">Now put two on one sheet. In the second picture the black walker alone runs straight along its row. With the yellow one around it ends up one row further down, because the other has shifted that ground before. A little later the yellow one leaves its old path as well. We drew 400 random pairs on each of 39 sheets. In 19 of 100 pairs both walkers left their paths although they had never been closer than three links.</p><p class="text">Then our reviewer tried it on a sheet that stays fixed. A walker only marks the links it crosses, and the other steps aside at a mark. That worked in 26 of 100 pairs, and the sheet stayed perfect. So pushing each other around is no sign that space itself takes part.</p></div>
+<h2>Where the evidence ends</h2>
+<p>Walkers whose paths cross wear the sheet out. After 10,000 ticks about 8 of 100 corners are still square. Every dot also has to remember which of its links lay opposite each other at the start, and this rule did not grow the sheets. We still lack a rule in which space and its travelers need each other.</p>
+</article>
+<aside>
+<div class="rubric">Field notes &nbsp; / &nbsp; 107</div>
+<h3>EXP-080</h3>
+<ul><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2027-01-02_exp080_summary.md">Original summary</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/daily/2027-01-02_exp080_technical.md">Technical report</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/negative_results/adversarial_review_exp080.md">Independent review</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/experiments/EXP-080/SPECIFICATION.md">Protocol</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/mathematics/proofs/links_or_cells.md">Proofs</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/verification/check_080.py">Separate check</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/reports/verification/bits_080.py">The fixed sheet with marks</a></li><li><a href="https://github.com/sfrnw/project-emergence/blob/main/results/EXP-080/summary.json">Every pair</a></li></ul>
+<p>Retrospective account based on the original records. The date belongs to the research session.</p>
+<a href="https://github.com/sfrnw/project-emergence/blob/main/reports/notebook/README.md">How entries are numbered ↗</a>
+</aside></div>
+<script src="notebook.js"></script><script src="figures.js"></script><script>openFilms();</script>
+<nav class="turn" aria-label="Read in order"><a rel="prev" href="106.html">← № 106 <span>A narrower sheet can sound like a shortcut</span></a><a href="index.html#n107">All entries</a><span></span></nav>
+<footer>Research by <b>Aleksandr Safronov</b> <em>in collaboration with AI</em> · <a href="../index.html">Project home</a></footer>
+</main></body></html>
