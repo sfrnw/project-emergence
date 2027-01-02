@@ -273,6 +273,49 @@ def walkers(gh):
                                  gh+"results/EXP-078/summary.json", "Every walker")
 
 
+def patience_256(gh):
+    """The first long run at 256 dots, average trips by size, and the same number beside known spaces."""
+    rel = "results/EXP-085/summary.json"
+    size = json.loads((ROOT/rel).read_text(encoding="utf-8"))["family_size_summary"]
+    film = figure("256 dots, twenty million steps", '<div class="film" data-film="exp085-growth" data-src="data/exp085-growth.js"></div>',
+                  "The first of the twelve long runs. Red and blue are the two signs that steer the growth. Solid tiles would mean a closed sheet. "
+                  "Positions help display the links.", gh+"reports/verification/growth_085.json", "Recorded run")
+    rows = []
+    for n in ("64", "100", "144", "256"):
+        rows += [bar(8.5, f"{n} dots, flat square sheet", f"{size['flat_torus'][n]['mean_dist']:.2f}"),
+                 bar(8.5, f"{n} dots, grown slowly", f"{size['grown_long'][n]['mean_dist']:.2f}", "accent")]
+    trips = figure("How many links is the average trip?", "".join(rows),
+                   "Small grown networks keep up with a flat sheet. Large ones fall behind, because shortcuts make trips short. Averages over 16 networks each, 12 at 256 dots.",
+                   gh+rel, "Every size")
+    known = [("Flat square sheet", size["flat_torus"]["256"]["mean_dist"], ""), ("Shortest possible on any flat sheet", 1925/255, ""),
+             ("Flat sheet with a few shortcuts", size["shortcut_torus"]["256"]["mean_dist"], ""), ("Grown slowly", size["grown_long"]["256"]["mean_dist"], "accent"),
+             ("Solid crystal", size["diamond_3d"]["256"]["mean_dist"], ""), ("Shuffled links", size["shuffled_twin"]["256"]["mean_dist"], "")]
+    return film + trips + figure("What else has trips like that?", "".join(bar(8.5, name, f"{v:.2f}", style) for name, v, style in known),
+                                 "All with 256 dots. The second bar is a proved limit for every flat sheet, wide or narrow. All twelve slowly grown networks lie below it.",
+                                 gh+rel, "Every comparison")
+
+
+def memory(gh):
+    """One start without and with the discount for strong starters, how many runs closed, and how many early links survive."""
+    rel = "results/EXP-066d/summary.json"
+    report = json.loads((ROOT/rel).read_text(encoding="utf-8"))
+    closed, mean = report["paired_tests"]["closures"], report["aggregates"]
+    film = figure("Same start, with and without memory", '<div class="film" data-film="exp066d-memory" data-src="data/exp066d-memory.js"></div>',
+                  "Thick yellow links were there at the start. Both networks end as perfect sheets of 64 dots. We show the start with 64 dots where both closed and memory kept the most. "
+                  "The pictures come faster at the beginning, when most links change. Positions help display the links.",
+                  gh+"reports/verification/memory_066d.json", "Recorded runs")
+    rows = [("No memory", "mem0_total", ""), ("Small discount", "mem_int_total", "accent"), ("Small discount, scrambled start", "shuf_mem_int_total", ""),
+            ("Small discount, start without squares", "ablate_b0_mem_int_total", ""), ("Large discount", "mem_over_total", "")]
+    sheets = figure("How many closed into a perfect sheet?", "".join(bar(1, name, f"{closed[key]}/24", style) for name, key, style in rows),
+                    "Each mark is one run, half of them with 48 dots and half with 64. The small discount is 6.5 and the large one 22. A proof puts the limit at 12.5.",
+                    gh+rel, "Every run")
+    kept = []
+    for n, chance in (("48", "16.7%"), ("64", "12.5%")):
+        kept += [bar(45, f"{n} dots, pure chance", chance), bar(45, f"{n} dots, no memory", f"{100*mean[f'mem0_N{n}']['closed_ret_mean']:.1f}%"),
+                 bar(45, f"{n} dots, small discount", f"{100*mean[f'mem_int_N{n}']['closed_ret_mean']:.1f}%", "accent")]
+    return film + sheets + figure("How many early links are still there?", "".join(kept), "Average over the runs that ended as perfect sheets.", gh+rel, "All measurements")
+
+
 def slip(gh):
     """A lone walker that slips the sheet, a pair beside one of the two alone, and the same score on a fixed sheet with marks."""
     report = json.loads((ROOT/"results/EXP-080/summary.json").read_text(encoding="utf-8"))
@@ -915,94 +958,9 @@ def illustration(note, gh, charts, movies):
     if n == 106:
         return spectral_shape(gh)
     if n == 110:
-        rel = "results/EXP-066d/summary.json"
-        s = json.loads((ROOT / rel).read_text(encoding="utf-8"))
-        ag = s["aggregates"]
-        cl = s["paired_tests"]["closures"]
-        close_bars = [
-            bar(1, "Memoryless baseline (mu = 0)", f"{cl['mem0_total']}/24"),
-            bar(1, "Interior inertia (mu = 6.5)", f"{cl['mem_int_total']}/24"),
-            bar(1, "Scrambled start (mu = 6.5)", f"{cl['shuf_mem_int_total']}/24"),
-            bar(1, "No stage-1 squares (mu = 6.5)", f"{cl['ablate_b0_mem_int_total']}/24"),
-            bar(1, "Over-pinned past ceiling 12.5 (mu = 22)", f"{cl['mem_over_total']}/24", "accent"),
-        ]
-        mem_bars = [
-            bar(45, "48 dots · closed link retention (mu = 0)", f"{100*ag['mem0_N48']['closed_ret_mean']:.1f}%"),
-            bar(45, "48 dots · closed link retention (mu = 6.5)", f"{100*ag['mem_int_N48']['closed_ret_mean']:.1f}%"),
-            bar(45, "64 dots · closed link retention (mu = 0)", f"{100*ag['mem0_N64']['closed_ret_mean']:.1f}%"),
-            bar(45, "64 dots · closed link retention (mu = 6.5)", f"{100*ag['mem_int_N64']['closed_ret_mean']:.1f}%"),
-            bar(45, "48 dots · closed distance memory rho_S (mu = 0)", f"{100*ag['mem0_N48']['closed_rho_S_mean']:.1f}%"),
-            bar(45, "48 dots · closed distance memory rho_S (mu = 6.5)", f"{100*ag['mem_int_N48']['closed_rho_S_mean']:.1f}%"),
-            bar(45, "64 dots · closed distance memory rho_S (mu = 0)", f"{100*ag['mem0_N64']['closed_rho_S_mean']:.1f}%"),
-            bar(45, "64 dots · closed distance memory rho_S (mu = 6.5)", f"{100*ag['mem_int_N64']['closed_rho_S_mean']:.1f}%"),
-        ]
-        p1 = figure(
-            "Exact flat 2D sheets closed out of 24 paired starts across five arms",
-            "".join(close_bars),
-            "Each mark is one run (12 at 48 dots and 12 at 64 dots). Every closed sheet was verified to zero curvature by HiGHS linear programming. "
-            "Crossing the Lean 4 ceiling mu* = 12.5 drops closures from 16/24 to 0/24 (Fisher p = 3.26e-7).",
-            gh + rel,
-            "Summary JSON",
-        )
-        p2 = figure(
-            "Early-link retention and distance correlation on closed flat sheets",
-            "".join(mem_bars),
-            "Mean link overlap with stage one (random bipartite floor: 16.7% at 48 dots, 12.5% at 64 dots) and Spearman distance correlation "
-            "(shown as percent of 1.0) across exact closed flat sheets only. All 16 closed mu = 6.5 sheets kept initial-weight preference (every Welch p < 1e-8).",
-            gh + rel,
-            "All measurements",
-        )
-        return p1 + p2
+        return memory(gh)
     if n == 109:
-        rel = "results/EXP-085/summary.json"
-        s = json.loads((ROOT / rel).read_text(encoding="utf-8"))
-        ds = s["distance_slopes"]
-        ls = s["lattice_distance_slopes"]
-        fs = s["family_size_summary"]
-        sp = s["spin_universality"]
-        slope_bars = [
-            bar(0.55, "Flat square tori (OLS)", f"{ls['flat_torus']['ols']:.3f}"),
-            bar(0.55, "2D diamond slabs (OLS)", f"{ls['slab_2d']['ols']:.3f}"),
-            bar(0.55, "3D diamond blocks (OLS)", f"{ls['diamond_3d']['ols']:.3f}"),
-            bar(0.55, "Shortcut tori (OLS)", f"{ds['shortcut_torus']['ols']['point']:.3f}"),
-            bar(0.55, "Grown 1x Short (OLS)", f"{ds['grown_short']['ols']['point']:.3f}"),
-            bar(0.55, "Grown 4x Long (OLS)", f"{ds['grown_long']['ols']['point']:.3f}", "accent"),
-            bar(0.55, "Grown 4x Long (144 to 256)", f"{ds['grown_long']['s_144_256']['point']:.3f}", "accent"),
-            bar(0.55, "Shuffled twins (OLS)", f"{ds['shuffled_twin']['ols']['point']:.3f}"),
-        ]
-        dist_bars = [
-            bar(8.5, "Flat 16x16 torus (256 dots)", f"{fs['flat_torus']['256']['mean_dist']:.2f}"),
-            bar(8.5, "Lean 4 floor for ANY flat 2D surface", f"{1925/255:.2f}"),
-            bar(8.5, "Shortcut tori (256 dots, 12 runs)", f"{fs['shortcut_torus']['256']['mean_dist']:.2f}"),
-            bar(8.5, "Grown 4x Long (256 dots, 12/12 below floor)", f"{fs['grown_long']['256']['mean_dist']:.2f}", "accent"),
-            bar(8.5, "Grown 1x Short (256 dots, 12/12 below floor)", f"{fs['grown_short']['256']['mean_dist']:.2f}", "accent"),
-        ]
-        spin_bars = [
-            bar(1.0, "Flat tori 144 to 256 (Ising)", f"{sp['flat_torus']['144_256']['ising']['y']:.3f}"),
-            bar(1.0, "Shortcut tori 144 to 256 · Ising",
-                f"{sp['shortcut_torus']['144_256']['ising']['y']:.3f}"),
-            bar(1.0, "Grown 4x Long 144 to 256 · Ising", f"{sp['grown_long']['144_256']['ising']['y']:.3f}", "accent"),
-            bar(1.0, "Grown 4x Long 144 to 256 · Noisy Majority", f"{sp['grown_long']['144_256']['majority']['y']:.3f}", "accent"),
-            bar(1.0, "Grown 4x Long 144 to 256 · Three-State", f"{sp['grown_long']['144_256']['three_state']['y']:.3f}", "accent"),
-        ]
-        p1 = figure(
-            "Distance scaling slopes across 64, 100, 144 and 256 dots",
-            "".join(slope_bars),
-            "OLS log-log slope of mean shortest-path distance across all 120 unselected grown networks and matched rivals. "
-            "Quadrupling the cooling budget changed the slope by -0.001 (95% CI -0.035 to +0.030) and left 144 to 256 at 0.261.",
-            gh + rel,
-            "Summary JSON",
-        )
-        p2 = figure(
-            "Mean distance at 256 dots versus the Lean 4 flat-2D floor, and 144 to 256 spin exponents",
-            "".join(dist_bars) + "".join(spin_bars),
-            "Top five bars: mean shortest-path distance at 256 dots. Every single grown network (12/12 Long, max 6.46) falls below "
-            "the Lean 4 lower bound 7.55 holding for every flat square torus or Klein bottle of any aspect ratio. "
-            "Bottom five bars: susceptibility exponent y on 144 to 256 (2D Ising target 0.875).",
-            gh + rel,
-            "All measurements",
-        )
-        return p1 + p2
+        return patience_256(gh)
     if n == 108:
         rel = "research/geometry/matched/data/recovery.csv"
         rows = [r for r in csv_rows(rel) if r["kind"] == "parity" and r["k"] == "1"]

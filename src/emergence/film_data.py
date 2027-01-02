@@ -186,7 +186,7 @@ def bits(cells, side):
 
 def networks():
     return [*NETS, "closing-torus", "exp019-sphere-vs-sheet", "exp022-3d-causal-wave", "exp047-single-rule-causal-wave",
-            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "exp076-particles", "exp077-shapes", "exp079-first", "exp066c-closure-wall", "handles-run", "sheet-dissolves", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
+            "exp058-unified-reality-wave", "exp072-spins", "exp073-growth", "exp074-patience", "exp075-waiting", "exp076-particles", "exp077-shapes", "exp079-first", "exp066c-closure-wall", "exp066d-memory", "exp085-growth", "handles-run", "sheet-dissolves", "reversal-detour", "reversal-starts", "a04-split", "a05-recovery"]
 
 
 def film(stem, raw=False):
@@ -317,6 +317,25 @@ def record(stem):
                 frames.append(dict(x=x, l=[v for q in links for v in q], m=f["at"][:1], h=f["at"][1:], s=words))
             panels.append(dict(title=title, n=run["n"], f=frames, kind="none"))
         return dict(panels=panels, labels=[f"tick {t}" for t in range(len(panels[0]["f"]))], source="reports/verification/slip_080.json")
+    if stem in ("exp066d-memory", "exp085-growth"):
+        name = "memory_066d" if stem == "exp066d-memory" else "growth_085"
+        run = json.loads((ROOT/f"reports/verification/{name}.json").read_text(encoding="utf-8"))
+        parts = run["panels"] if stem == "exp066d-memory" else [run]
+        titles = dict(mem0="No memory", mem_int="A small discount for strong starters")
+        panels = []
+        for p in parts:
+            items = []
+            for f in p["frames"]:
+                flat = f"{100*sum(f['edge_flat'])/len(f['edges']):.0f}% flat"
+                kept = f.get("edge_retained") or [False]*len(f["edges"])
+                words = f"{sum(kept)} of {p['early']} early links left · {flat}" if "early" in p else f"{len(f['edges'])} links · {flat}"
+                items.append(dict(l=[v for (a, b), k, q in zip(f["edges"], kept, f["edge_flat"]) for v in (a, b, 2 if k else int(q))], g=[int(v > 0) for v in f["spin0"]], s=words))
+            panels.append(dict(title=titles.get(p.get("arm"), f"{run['n']} dots"), n=run["n"], f=items, kind="sign"))
+        if stem == "exp085-growth":
+            labels = ["start" if f["stage"] == "start" else "after the hot stage" if f["stage"] == "hot" else f"{f['step']/1e6:.1f} million steps" for f in run["frames"]]
+        else:
+            labels = ["start", *(f"moment {i} of {len(parts[0]['frames'])-1}" for i in range(1, len(parts[0]["frames"])))]
+        return dict(panels=panels, labels=labels, source=f"reports/verification/{name}.json")
     if stem == "exp078-walkers":
         run = json.loads((ROOT/"reports/verification/walkers_078.json").read_text(encoding="utf-8"))
         # The closed sheet is cut open and laid flat. Links across the cut are left out of the drawing.

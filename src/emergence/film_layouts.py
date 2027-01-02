@@ -53,6 +53,8 @@ def layout(n, links, before):
 
 
 def build(name):
+    from emergence.compute import full_speed
+    full_speed()
     data = film_data.film(name, raw=True)
     out = []
     for panel in data["panels"]:
