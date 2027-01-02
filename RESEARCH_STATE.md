@@ -1,6 +1,8 @@
-# Project Emergence after predicting residual contrast
+# Project Emergence after weighing sheets against flaws
 
-1 January 2027 · 125 suites · 28 certified theorems · 102 Lean statements · 113 reviews · [Latest figure](docs/notebook/103.html)
+2 January 2027 · 125 suites · 28 certified theorems · 102 Lean statements · 114 reviews · [Latest figure](docs/notebook/104.html)
+
+[Perfect sheets lose in equilibrium](research/astra/valence/limit/REPORT.md) once they are large enough for the temperature. At T = 0.43 they outweigh flawed networks at 100 dots, hold about 20% of the weight at 144 and about e⁻²² at 256. The [review](reports/negative_results/adversarial_review_session104.md) accepted the proof and the values up to 256 dots and rejected the value at 400. Lifetimes are a separate question. SPACE stays at 3/4 and the total at 18/28.
 
 [EXP-081](reports/daily/2027-01-01_exp081_summary.md) settles who is who after a head-on crash. Under the rule of EXP-076 two lines retrace their paths whenever both pairs of ends fit a small table, for lines of any length from three. The [review](reports/negative_results/adversarial_review_exp081.md) keeps OBJECTS at 3/4, because the rule was chosen by us, the links do not change, and every proved outcome only reverses direction.
 

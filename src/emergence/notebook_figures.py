@@ -360,6 +360,36 @@ def handles(gh):
                         "The comparison was made after the review.", gh+base+"swapped.json", "All pairs")
 
 
+def sheet_limit(gh):
+    """A sheet that dissolves, the fate of two sizes at one temperature and the switch temperature of four sizes."""
+    import numpy as np
+    base = "research/astra/valence/limit/"
+    movie = figure("A perfect sheet falls apart", '<div class="film" data-film="sheet-dissolves" data-src="data/sheet-dissolves.js" data-speed="1.6"></div>',
+                   "One recorded run of our growth rule, started from a perfect sheet of 144 dots and held at temperature 0.50. It was the first of twelve to dissolve. "
+                   "Positions help display the links.", gh+base+"film.json", "Recorded run")
+    plots = []
+    for n, limit, runs in ((48, 100, (("sheet_1", "fix", "Started perfect", 215), ("hot_0", "alt", "Started in disorder", 325))),
+                           (144, 400, (("sheet_6", "fix", "Started perfect", 215), ("hot_0", "alt", "Started in disorder", 325)))):
+        svg = [f'<text x="40" y="16">{n} dots</text>']
+        svg += [f'<path class="rule" d="M40 {150-250*v:g}h384"/><text x="33" y="{154-250*v:g}" text-anchor="end">{100*v:.0f}%</text>' for v in (0, .2, .4)]
+        svg += [f'<text x="{40+96*k}" y="172" text-anchor="middle">{limit*k//4}</text>' for k in range(5)]
+        for name, css, label, at in runs:
+            with np.load(ROOT/base/"fates"/f"{n}_{name}.npz") as z:
+                bent = z["bent"].reshape(-1, len(z["bent"])//200).mean(1)
+            line = " ".join(f"{40+384*(k+.5)/200:.1f},{150-250*min(b, .5):.1f}" for k, b in enumerate(bent))
+            svg.append(f'<g class="{css}"><text x="{at}" y="16">{label}</text><polyline points="{line}"/></g>')
+        plots.append(f'<svg class="lines" data-reveal="40 424 {limit}" data-values="0 {limit}" data-unit="million steps" viewBox="0 0 448 182" role="img" '
+                     f'aria-label="{n} dots. Share of bent links over {limit} million steps from two starts.">{"".join(svg)}</svg>')
+    fate = figure("Same temperature, opposite fates", "".join(plots),
+                  "Share of bent links in four runs at temperature 0.50, averaged over short stretches. All sixteen small networks were perfect sheets for most of the second half. "
+                  "All twelve large sheets dissolved and none came back within 400 million steps.", gh+base+"fates.json", "All forty runs")
+    kept = json.loads((ROOT/base/"judged.json").read_text(encoding="utf-8"))
+    rows = [(f"{n} dots", t) for n, (t, _) in kept["switch"].items()]
+    return movie+fate+figure("How cold must it be?", "".join(bar(.55, name, f"{t:.2f}") for name, t in rows),
+                             "Below this temperature a perfect sheet is the more likely state, above it a network with flaws. We grew our sheets at 0.43. "
+                             "This compares states in balance and does not say how long a sheet lasts.", gh+base+"judged.json", "All runs")
+
+
 def waiting(gh):
     """The recorded growth of a closed sheet of 144 dots and the share closed by every moment."""
     report = json.loads((ROOT/"results/EXP-075/summary.json").read_text(encoding="utf-8"))
@@ -646,6 +676,8 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
+    if n == 104:
+        return sheet_limit(gh)
     if n == 99:
         return handles(gh)
     if n == 96:

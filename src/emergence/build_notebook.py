@@ -18,7 +18,7 @@ SOURCES = ROOT / "reports/notebook"
 OUT = ROOT / "docs/notebook"
 GH = "https://github.com/sfrnw/project-emergence/blob/main/"
 EXPERIMENTS = """020+020b+020c 022b 024 026 028 030 032 034 036 038
-040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94 076 session96 077 071b session99 078 079 071c 081""".split()
+040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94 076 session96 077 071b session99 078 079 071c 081 session104""".split()
 
 
 def sources(n):
@@ -105,6 +105,11 @@ def sources(n):
         add("Pre-run clarification", "experiments/EXP-071/ADDENDUM.md")
         add("Independent replay", "reports/verification/check_071.py")
         add("All draws and exclusions", "results/EXP-071/summary.json")
+    if n == 104:
+        base = "research/astra/valence/limit/"
+        for label, file in (("Frozen test", "SPECIFICATION.md"), ("Amendment", "AMENDMENT.md"), ("Forecast", "FORECAST.md"), ("Full report", "REPORT.md"), ("Proof", "PROOF.md"),
+                            ("Separate check", "check.py"), ("All numbers", "judged.json")):
+            add(label, base + file)
     if n == 99:
         base = "research/astra/valence/handles/"
         for label, file in (("Frozen test", "SPECIFICATION.md"), ("Full report", "REPORT.md"), ("Proof", "PROOF.md"), ("Reading a surface", "read.py"),

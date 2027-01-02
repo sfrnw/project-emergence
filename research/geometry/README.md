@@ -26,6 +26,7 @@ These studies are exact calculations and proofs. They describe counts and energi
 - [Any cut location](../astra/valence/anycut/REPORT.md) and [arbitrarily many deletions](../astra/valence/balance/REPORT.md) leave the peak unchanged without new links in the core at reversal.
 - [One new core link](../astra/valence/oneadd/REPORT.md) cannot lower the side-eight minimum.
 - [The flaws of unfinished sheets](../astra/valence/handles/REPORT.md) gather in few large faces. [Every flaw changes the kind of surface](../astra/valence/handles/PROOF.md).
+- [How large a perfect sheet can be](../astra/valence/limit/REPORT.md) at one temperature, by exact counts and integration. [Why no fixed temperature is cold enough](../astra/valence/limit/PROOF.md).
 
 Next, [follow an error on the resulting surfaces](../transport/).
 

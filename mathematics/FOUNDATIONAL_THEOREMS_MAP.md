@@ -2,7 +2,7 @@
 
 **A theorem about long-run counting survived a failed prediction about growth.** At equilibrium, equally weighted labeled graphs give more weight to shapes with fewer symmetries. [Notebook 101](../docs/notebook/101.html) asked a different question. Which shape appears first after a hot start? The [forecast](../reports/negative_results/adversarial_review_exp079.md) expected 24.50 twisted squares in 100 closures at 64 dots and observed 49.
 
-1 January 2027 · [Stage ledger](../assets/progress.json) · [Roadmap](../ROADMAP.md) · [Open questions](../OPEN_QUESTIONS.md)
+2 January 2027 · [Stage ledger](../assets/progress.json) · [Roadmap](../ROADMAP.md) · [Open questions](../OPEN_QUESTIONS.md)
 
 ## Reading the evidence
 
@@ -49,6 +49,10 @@ Here a symmetry is a relabeling that leaves the graph unchanged. The proof credi
 * **Exact count.** In the [480-dot bipartite census](../research/astra/A01/REPORT.md), Klein bottles account for 30 of 225 shape classes. They contribute 438 + 568 = 1,006 of the 1,258 units of **thin labeled weight**, about 80%. That denominator excludes compact and intermediate shapes. It counts weight, not a fraction of growth runs.
 * **First closures.** [REFUTED] [EXP-077](../reports/negative_results/adversarial_review_exp077.md) tested 433 grown sheets. The shortest loops came close, yet the exact shape test rejected pure counting. The registered checks were too weak to catch this discrepancy.
 * **Exits and returns.** [REFUTED] The [locked EXP-079 forecast](../experiments/EXP-079/GROWTH_LOCK.md) combined counting with measured exits. It failed at 64 dots. At 100 dots, 19 of 32 runs closed before the deadline. The [independent review](../reports/negative_results/adversarial_review_exp079.md) leaves that comparison with counting unresolved and retains the stationary path-reversal identity.
+
+### How cold must a large sheet be?
+
+[DERIVED] At fixed temperature the equilibrium share of perfect sheets is at most exp(−N(ln N − 1 − ln 3 − 5/T) + O(ln N)). The share of networks on surfaces with boundedly many handles [goes to zero too](../research/astra/valence/limit/PROOF.md). The mechanism is known. [Chen and Plotkin](https://doi.org/10.1103/PhysRevD.87.084011) derived a transition temperature proportional to 1/ln N in another model, and [Conrady](https://arxiv.org/abs/1009.3195) saw it fall. The proof uses [O'Neil's count](https://doi.org/10.1090/s0002-9904-1969-12393-1) of matrices and the theorem of [Norine, Seymour, Thomas and Wollan](https://doi.org/10.1016/j.jctb.2006.01.006) on minor-closed families. It extends the project's [earlier bound](proofs/flat_sheets_need_growing_beta.md). [OBSERVED] [Exact counts with integration](../research/astra/valence/limit/REPORT.md) place the balance at T = 0.5065, 0.4506, 0.4215 and 0.377 for 64, 100, 144 and 256 dots. The [review](../reports/negative_results/adversarial_review_session104.md) rejected a value for 400 dots. No Lean proof.
 
 ### How do flaws change the surface?
 
