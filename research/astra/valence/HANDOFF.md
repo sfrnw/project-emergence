@@ -114,7 +114,7 @@ EXP-071c locked at 3dad03a and archived at 7fd321f passed on 20 of 22 selected s
 
 ## 2 January · How large a perfect sheet can be
 
-[Notebook 104](limit/REPORT.md), protocol 33da0ad, amendment 7400f26. Exact counts of random networks and of sheets plus integration over temperature give the balance temperature without waiting for closures: 0.5065, 0.4506, 0.4215 and 0.377 at 64, 100, 144 and 256 dots. At T = 0.43 flawed networks win from 144 dots on. Twelve of twelve sheets of 144 dots dissolved at T = 0.50 while 48 dots stayed closed 92% of the time. The sampler in limit/foam.py is checked against the growth law at 100 dots over 2 billion steps. Do not repeat the cooled runs at 400 dots. They freeze. Use replica exchange over at least ten times the length of the reviewer's ladder. Open: lifetimes of finished sheets near T = 0.43, closing rates below the balance temperature, and the distance between the ends of handles.
+[Notebook 105](limit/REPORT.md), protocol 33da0ad, amendment 7400f26. Exact counts of random networks and of sheets plus integration over temperature give the balance temperature without waiting for closures: 0.5065, 0.4506, 0.4215 and 0.377 at 64, 100, 144 and 256 dots. At T = 0.43 flawed networks win from 144 dots on. Twelve of twelve sheets of 144 dots dissolved at T = 0.50 while 48 dots stayed closed 92% of the time. The sampler in limit/foam.py is checked against the growth law at 100 dots over 2 billion steps. Do not repeat the cooled runs at 400 dots. They freeze. Use replica exchange over at least ten times the length of the reviewer's ladder. Open: lifetimes of finished sheets near T = 0.43, closing rates below the balance temperature, and the distance between the ends of handles.
 
 ## Next bounded cycle
 

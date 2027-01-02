@@ -1,6 +1,6 @@
 # How large a perfect sheet can be at one temperature
 
-2 January 2027 · [Protocol](SPECIFICATION.md) 33da0ad · [Amendment](AMENDMENT.md) 7400f26 · [Forecast](FORECAST.md) · [Proof](PROOF.md) · [Numbers](judged.json) · [Independent review](../../../../reports/negative_results/adversarial_review_session104.md)
+2 January 2027 · [Protocol](SPECIFICATION.md) 33da0ad · [Amendment](AMENDMENT.md) 7400f26 · [Forecast](FORECAST.md) · [Proof](PROOF.md) · [Numbers](judged.json) · [Independent review](../../../../reports/negative_results/adversarial_review_session105.md)
 
 **Result.** In equilibrium the growth law prefers perfect sheets only up to a certain size. Above it, networks with flaws outweigh them. The temperature T\* at which both weigh the same falls with size.
 

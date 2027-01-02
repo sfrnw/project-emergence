@@ -72,7 +72,7 @@
         { "label": "EXP-070e summary", "path": "reports/daily/2026-12-30_exp070e_summary.md" },
         { "label": "EXP-070e review", "path": "reports/negative_results/adversarial_review_exp070e.md" },
         { "label": "How large a sheet can be", "path": "research/astra/valence/limit/REPORT.md" },
-        { "label": "Size review", "path": "reports/negative_results/adversarial_review_session104.md" },
+        { "label": "Size review", "path": "reports/negative_results/adversarial_review_session105.md" },
         { "label": "Flaws in open networks", "path": "research/astra/valence/handles/REPORT.md" },
         { "label": "Flaws review", "path": "reports/negative_results/adversarial_review_session99.md" },
         { "label": "One new core link", "path": "research/astra/valence/oneadd/REPORT.md" },

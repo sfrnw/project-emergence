@@ -716,7 +716,7 @@ def illustration(note, gh, charts, movies):
     if str(n) in charts:
         return chart(charts[str(n)], review)
     data = gh + "results/" + note["ref"] + "/"
-    if n == 104:
+    if n == 105:
         return sheet_limit(gh)
     if n == 99:
         return handles(gh)
@@ -826,7 +826,7 @@ def illustration(note, gh, charts, movies):
                       "Percent of the original contrast, averaged across 22 sheets. Each sheet had 512 starts "
                       "per preparation. Two sheets missed the one percentage point tolerance in one preparation.",
                       gh + rel, "Every forecast and outcome")
-    if n == 105:
+    if n == 106:
         return spectral_shape(gh)
     if n == 103:
         return crash(gh)

@@ -1,6 +1,6 @@
 # Equilibrium between perfect sheets and flawed networks
 
-2 January 2027 · [Protocol](../../research/astra/valence/limit/SPECIFICATION.md) 33da0ad · [Amendment](../../research/astra/valence/limit/AMENDMENT.md) 7400f26 · [Report and data](../../research/astra/valence/limit/REPORT.md) · [Review](../negative_results/adversarial_review_session104.md)
+2 January 2027 · [Protocol](../../research/astra/valence/limit/SPECIFICATION.md) 33da0ad · [Amendment](../../research/astra/valence/limit/AMENDMENT.md) 7400f26 · [Report and data](../../research/astra/valence/limit/REPORT.md) · [Review](../negative_results/adversarial_review_session105.md)
 
 **[OBSERVED]** The temperature T* at which all flawed networks together weigh as much as all perfect sheets is 0.5065 ± 0.0007 at 64 vertices, 0.4506 ± 0.0004 at 100, 0.4215 ± 0.0009 at 144 and 0.377 ± 0.003 at 256. The method combines exact counts of labelled random networks and labelled sheets with thermodynamic integration. It has no fitted constant. At T = 0.43 the logarithm of the ratio flawed to perfect is −1.6 at 100 vertices, +1.4 at 144 and +21.6 at 256.
 

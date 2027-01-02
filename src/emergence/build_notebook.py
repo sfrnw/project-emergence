@@ -18,12 +18,12 @@ SOURCES = ROOT / "reports/notebook"
 OUT = ROOT / "docs/notebook"
 GH = "https://github.com/sfrnw/project-emergence/blob/main/"
 EXPERIMENTS = """020+020b+020c 022b 024 026 028 030 032 034 036 038
-040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94 076 session96 077 071b session99 078 079 071c 081 session104""".split()
+040 042 044 046 019 047 048 050 052 054 056 058 060 062 064 062b 068 066 066b 070 062c 062d 062e 070b 070c 070d 070e 070f 070g 070h 070i 071 072 073 070j session87 session88 074 session90 session91 session92 075 session94 076 session96 077 071b session99 078 079 071c 081 session105""".split()
 
 
 # Additional assignments can arrive before their predecessors.
 ISSUES = dict(enumerate(EXPERIMENTS, start=42))
-ISSUES[105] = "083"
+ISSUES[106] = "083"
 
 
 def sources(n):
@@ -114,7 +114,7 @@ def sources(n):
         add("Pre-run clarification", "experiments/EXP-071/ADDENDUM.md")
         add("Independent replay", "reports/verification/check_071.py")
         add("All draws and exclusions", "results/EXP-071/summary.json")
-    if n == 104:
+    if n == 105:
         base = "research/astra/valence/limit/"
         for label, file in (("Frozen test", "SPECIFICATION.md"), ("Amendment", "AMENDMENT.md"), ("Forecast", "FORECAST.md"), ("Full report", "REPORT.md"), ("Proof", "PROOF.md"),
                             ("Separate check", "check.py"), ("All numbers", "judged.json")):
@@ -132,7 +132,7 @@ def sources(n):
         add("Independent replay", "reports/verification/check_071c.py")
         add("All 22 comparisons", "results/EXP-071c/summary.json")
         add("Run code", "experiments/EXP-071c/run.py")
-    if n == 105:
+    if n == 106:
         add("First development plan", "research/geometry/spectrum/SPECIFICATION.md")
         add("Measured slopes", "results/EXP-083/slopes.csv")
         add("Grids and networks", "results/EXP-083/features.csv")

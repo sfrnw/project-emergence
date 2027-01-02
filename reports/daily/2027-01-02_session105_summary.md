@@ -6,7 +6,7 @@ We have grown perfect flat sheets of 100 dots, and with a lot of waiting a few o
 
 ## Same temperature, opposite fates
 
-We held networks at one temperature. Small ones with 48 dots spent 92 percent of the second half of the runs as perfect sheets, whether they started perfect or in disorder. We could predict that number by counting, 91.5 percent. Then we took twelve perfect sheets of 144 dots and held them at the same temperature. All twelve fell apart and none came back while we watched. [See it happen](../../docs/notebook/104.html).
+We held networks at one temperature. Small ones with 48 dots spent 92 percent of the second half of the runs as perfect sheets, whether they started perfect or in disorder. We could predict that number by counting, 91.5 percent. Then we took twelve perfect sheets of 144 dots and held them at the same temperature. All twelve fell apart and none came back while we watched. [See it happen](../../docs/notebook/105.html).
 
 ## Why
 
@@ -29,7 +29,7 @@ Balance says nothing about time. A sheet may last very long before it breaks. An
 
 We also tried to forecast 400 dots. The runs never settled, so that question stays open. The basic idea is not ours. Others found it for different networks. New are the numbers for our rule.
 
-[Full report](../../research/astra/valence/limit/REPORT.md) · [Proof](../../research/astra/valence/limit/PROOF.md) · [Independent review](../negative_results/adversarial_review_session104.md)
+[Full report](../../research/astra/valence/limit/REPORT.md) · [Proof](../../research/astra/valence/limit/PROOF.md) · [Independent review](../negative_results/adversarial_review_session105.md)
 
 ---
 

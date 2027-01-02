@@ -1,13 +1,12 @@
 [
   {
     "n": 105,
-    "title": "A narrower sheet can sound like a shortcut",
-    "lead": "Changing the shape of a sheet made our vibration score fall by 0.33. A drop alone cannot tell us whether a sheet has shortcuts or simply grew narrower.",
+    "title": "Big sheets need more cold",
+    "lead": "At one temperature our rule wires 48 dots into a perfect sheet again and again. Hold a perfect sheet of 144 dots at the same temperature, and it falls apart.",
     "body": [
-      "Imagine the links between dots are springs. Give the sheet a shake. A big sheet usually vibrates more slowly than a small one. We took its eight slowest vibrations, squared their frequencies and averaged them. Our score measures how fast that average falls as we add dots. A higher score means a faster fall.",
-      "We started with a square of 64 dots and grew the square to 144. Our score was 0.965. We then had 256 dots to arrange. With 16 rows of 16 the new score was 0.983. With 8 rows of 32 it was only 0.638. Both sheets wrap around at the edges. Neither has a single shortcut.",
-      "We also tried square sheets with shortcuts. With four pairs of links swapped per 64 dots, average trips grew almost as fast as on networks that grew their own links. The vibration scores told them apart. With two swaps the scores came too close. This time the trip lengths worked better."
+      "We started 40 runs at the same temperature, some from perfect sheets and some from disorder. The small networks spent 92 percent of the second half as perfect sheets, whatever the start. If a small sheet broke, it closed again. All twelve sheets of 144 dots broke, and none came back while we watched.",
+      "The reason is counting. A flaw costs the same energy in a small sheet and in a large one, but in a large one there are far more places for it. At some size the many ways to be flawed beat the few ways to be perfect. We know exactly how many sheets there are and how many networks. From that and from long runs we worked out the temperature at which the two sides balance. It falls from 0.51 at 64 dots to 0.38 at 256. We have been growing our sheets at 0.43. That is cold enough for 100 dots. At 144 dots flawed networks already win four to one, and at 256 a perfect sheet is hopelessly outnumbered."
     ],
-    "limit": "For a fair test we need to compare each grown sheet with a flat sheet of its own shape. We also need to give the networks the same chance to cool at each size. The only ten grown networks we had at 256 dots got a quarter of the usual cooling time. The score fell, but we cannot say why."
+    "limit": "This tells us which state wins in the long run. It does not tell us how long a sheet survives once it has formed. We changed our method after the first version failed at the two small sizes, and some values were known by then. A forecast for 400 dots stayed undecided because those runs never settled. The idea that large sheets need more cold was known for other network models."
   }
 ]

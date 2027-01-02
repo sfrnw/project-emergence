@@ -4,7 +4,7 @@
 
 ## Publication handoff
 
-The [EXP-083 development panel](reports/daily/2027-01-01_exp083_technical.md) is assigned notebook 105. Keep both distance and low modes. Before considering a registered SCALE claim, match each grown sheet to a flat sheet of its own shape, compare cooling and defect density across sizes and include both shortcut densities. A falling slope alone also occurs on undamaged grids.
+The [EXP-083 development panel](reports/daily/2027-01-01_exp083_technical.md) is assigned notebook 106. Keep both distance and low modes. Before considering a registered SCALE claim, match each grown sheet to a flat sheet of its own shape, compare cooling and defect density across sizes and include both shortcut densities. A falling slope alone also occurs on undamaged grids.
 
 Review the [daily proof decisions](reports/verification/paper_decisions.md) and the traveler manuscript. Record progress daily and review any 48-hour delay. Check the [research completion rules](.agents/skills/autoresearch/SKILL.md) after integrating new entries.
 
@@ -22,7 +22,7 @@ Review the [daily proof decisions](reports/verification/paper_decisions.md) and 
 
 ## Large sheets fast enough for a test of SCALE
 
-[Notebook 104](docs/notebook/104.html) changes this plan. At T = 0.43 flawed networks outweigh perfect sheets from about 130 dots on, and by e²² at 256. Do not wait for 256 dots at that temperature. Hold 144 dots below 0.42 and 256 below 0.37, and measure lifetimes of finished sheets separately. Colder networks move more slowly, so measure the closing rate first. A value for 400 dots needs replica exchange that reaches equilibrium.
+[Notebook 105](docs/notebook/105.html) changes this plan. At T = 0.43 flawed networks outweigh perfect sheets from about 130 dots on, and by e²² at 256. Do not wait for 256 dots at that temperature. Hold 144 dots below 0.42 and 256 below 0.37, and measure lifetimes of finished sheets separately. Colder networks move more slowly, so measure the closing rate first. A value for 400 dots needs replica exchange that reaches equilibrium.
 
 [EXP-075](reports/daily/2026-12-31_exp075_technical.md) closes sheets of 100 vertices by waiting at T = 0.43, and one of 24 at 144. The [review](reports/negative_results/adversarial_review_exp075.md) sets the terms for SCALE. Keep every network at a fixed time, use 64, 100, 144 and preferably 256 vertices, gate the distance slope together with the exponent, and run slabs, blocks and tori with the observed defects under the same estimator. Closed sheets alone would be circular. At 144 vertices this needs long runs. `src/emergence/fast_growth.py` follows the law with fixed signs along the identical random path, three to five times faster. In a pilot with fixed signs 6 of 14 networks of 144 vertices closed within 2,500 million steps. Temperatures between 0.38 and 0.53 did not shorten the wait at 100 vertices. Commands in the background stop after two hours, so save every finished network.
 

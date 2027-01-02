@@ -1,0 +1,13 @@
+[
+  {
+    "n": 106,
+    "title": "A narrower sheet can sound like a shortcut",
+    "lead": "Changing the shape of a sheet made our vibration score fall by 0.33. A drop alone cannot tell us whether a sheet has shortcuts or simply grew narrower.",
+    "body": [
+      "Imagine the links between dots are springs. Give the sheet a shake. A big sheet usually vibrates more slowly than a small one. We took its eight slowest vibrations, squared their frequencies and averaged them. Our score measures how fast that average falls as we add dots. A higher score means a faster fall.",
+      "We started with a square of 64 dots and grew the square to 144. Our score was 0.965. We then had 256 dots to arrange. With 16 rows of 16 the new score was 0.983. With 8 rows of 32 it was only 0.638. Both sheets wrap around at the edges. Neither has a single shortcut.",
+      "We also tried square sheets with shortcuts. With four pairs of links swapped per 64 dots, average trips grew almost as fast as on networks that grew their own links. The vibration scores told them apart. With two swaps the scores came too close. This time the trip lengths worked better."
+    ],
+    "limit": "For a fair test we need to compare each grown sheet with a flat sheet of its own shape. We also need to give the networks the same chance to cool at each size. The only ten grown networks we had at 256 dots got a quarter of the usual cooling time. The score fell, but we cannot say why."
+  }
+]

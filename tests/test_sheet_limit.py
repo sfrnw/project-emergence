@@ -1,4 +1,4 @@
-"""Equilibrium between perfect sheets and flawed networks, notebook 104."""
+"""Equilibrium between perfect sheets and flawed networks, notebook 105."""
 import json
 from pathlib import Path
 import sys
@@ -46,6 +46,6 @@ def test_archived_switch():
 
 
 def test_page_repeats_the_records():
-    page = (ROOT/"docs/notebook/104.html").read_text(encoding="utf-8")
+    page = (ROOT/"docs/notebook/105.html").read_text(encoding="utf-8")
     kept = json.loads((FOLDER/"judged.json").read_text(encoding="utf-8"))
     assert all(f"<b>{t:.2f}</b>" in page for t, _ in kept["switch"].values()) and "400 dots</b>" not in page
