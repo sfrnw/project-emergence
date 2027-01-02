@@ -27,6 +27,34 @@ def latest_month():
     return f"{date.fromisoformat(newest):%B %Y}"
 
 
+def recent_issues(count):
+    """Render the five newest notebook records in both publication formats."""
+    from emergence import build_notebook as notebook
+
+    # Read the text without rendering all the interactive figures a second time.
+    records = [r for path in sorted(notebook.SOURCES.glob("[0-9]*.json"))
+               for r in json.loads(path.read_text(encoding="utf-8"))]
+    if [r["n"] for r in records] != list(range(1, count + 1)):
+        raise ValueError("Check notebook numbering against the session count")
+    home, readme = [], []
+    for r in reversed(records[-5:]):
+        n = r["n"]
+        path = "notebook/" + notebook.link(n)
+        _, links, _ = notebook.sources(n)
+        review = next(url for label, url in links if label.startswith("Independent review"))
+        home.append(
+            f'<li><a href="{path}"><span>№ {n}</span>{escape(r["title"])}</a>'
+            f'<div>{escape(r["lead"])} <a href="{escape(review)}" '
+            f'aria-label="Independent review of entry {n}">Review ↗</a></div></li>'
+        )
+        title = r["title"].replace("[", "\\[").replace("]", "\\]")
+        readme.append(
+            f'- [**№ {n} · {title}**](https://sfrnw.github.io/project-emergence/{path}) '
+            f'{r["lead"]} [Review]({review.removeprefix(notebook.GH)})'
+        )
+    return "\n".join(home), "\n".join(readme)
+
+
 def _load(rel: str) -> dict:
     p = ROOT / rel
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
@@ -393,6 +421,10 @@ def build_dashboard() -> Path:
     # Sync the plain-English clickable evidence table in README.md
     readme = ROOT / "README.md"
     readme_text = readme.read_text(encoding="utf-8")
+    latest_html, latest_md = recent_issues(stats["sessions"])
+    before, remainder = readme_text.split("<!-- recent:start -->")
+    _, after = remainder.split("<!-- recent:end -->")
+    readme_text = before + "<!-- recent:start -->\n\n" + latest_md + "\n\n<!-- recent:end -->" + after
     if "<!-- evidence:start -->" in readme_text and "<!-- evidence:end -->" in readme_text:
         before, remainder = readme_text.split("<!-- evidence:start -->")
         _, after = remainder.split("<!-- evidence:end -->")
@@ -409,10 +441,8 @@ def build_dashboard() -> Path:
             link_cell = " · ".join(f"[{lk['label']}]({lk['path']})" for lk in links[:2]) if links else "[State](RESEARCH_STATE.md)"
             safe_note = s["note"].replace("|", "\\|")
             table.append(f"| {stage_cell} | **{s['level']}/4** | {safe_note} | {link_cell} |")
-        readme.write_text(
-            before + "<!-- evidence:start -->\n" + "\n".join(table) + "\n<!-- evidence:end -->" + after,
-            encoding="utf-8",
-        )
+        readme_text = before + "<!-- evidence:start -->\n" + "\n".join(table) + "\n<!-- evidence:end -->" + after
+    readme.write_text(readme_text, encoding="utf-8")
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -609,6 +639,24 @@ def build_dashboard() -> Path:
     .kinds {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; font: 0.81rem/1.42 var(--sans); color: var(--ink-soft); }}
     .kinds svg {{ display: block; width: 100%; height: auto; margin-bottom: 6px; }}
     @media (max-width: 860px) {{ .cover {{ grid-template-columns: 1fr; gap: 20px; }} }}
+
+    .recent ol {{ margin: 0; padding: 0; list-style: none; }}
+    .recent li {{
+      display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: baseline; gap: 24px; padding: 13px 0; border-bottom: 1px solid #CFC8B8;
+      font: 400 1rem/1.45 var(--sans);
+    }}
+    .recent li > a {{
+      display: grid; grid-template-columns: max-content 1fr; column-gap: .7rem; align-items: baseline;
+      border: 0; color: var(--ink); font: 600 1.35rem/1.16 var(--serif);
+    }}
+    .recent li > a:hover {{ color: var(--blue); text-decoration: underline; }}
+    .recent li span {{ font: 700 1.4rem/1 var(--slab); color: var(--red); }}
+    .recent li div a {{ white-space: nowrap; font-size: .88rem; }}
+    .recent nav {{ margin-top: 12px; font: 600 .95rem/1.5 var(--sans); }}
+    @media (max-width: 700px) {{
+      .recent li {{ grid-template-columns: 1fr; gap: 6px; }}
+    }}
 
     /* Interactive figures shared with the notebook */
 {FILM_CSS}
@@ -873,6 +921,16 @@ def build_dashboard() -> Path:
     </div>
   </section>
 
+  <section class="recent" aria-labelledby="latest">
+    <h2 id="latest">Latest five notebook entries</h2>
+    <ol reversed start="{stats['sessions']}">
+      {latest_html}
+    </ol>
+    <nav aria-label="More reading">
+      <a href="#topics">Explore by topic</a> · <a href="notebook/index.html">Read the complete notebook from № 1</a>
+    </nav>
+  </section>
+
   <h2 id="so-far">What we know so far</h2>
   <div class="chapters" id="segBar"></div>
   <div class="spread">
@@ -906,7 +964,7 @@ def build_dashboard() -> Path:
         <span class="mnum">1.</span> <strong>Why only {count}?</strong> Independent cross-model audits actively downgrade overclaimed results. In <a href="{GH}/blob/main/reports/negative_results/cross_model_audit_astra_week1.md" target="_blank">Week 1 Audit #1</a>, a rival model cut our score from 19 to 10 after catching hidden shortcuts.
       </div>
       <div class="mnote" id="mn2">
-        <span class="mnum">2.</span> <strong>Latest milestone (EXP-046 → EXP-048 · SPACE 3/4):</strong> Our single local rule earned <strong>Space 3/4</strong> in EXP-046 (8/12 N=36 &amp; 7/12 N=48 vs 0/24 null) and scaled in <strong>EXP-048</strong> to <strong>11/12 (91.7%) at N = 48</strong> and our <strong>first prospective 3/12 compact L = 8 surfaces at N = 64</strong> vs <strong>0/24</strong> matched <code>−3|E|</code> edge-reward controls (p = 6.10×10⁻⁵; <a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp048.md" target="_blank">audit</a>).
+        <span class="mnum">2.</span> <strong>How sheets earned Space 3/4.</strong> In <a href="notebook/055.html">the eight-cycle test</a>, 8 of 12 networks at 36 dots and 7 of 12 at 48 dots closed into perfect sheets. A <a href="notebook/058.html">larger test</a> found 11 of 12 at 48 dots and 3 of 12 at 64. No comparison network closed in either test. A <a href="{GH}/blob/main/reports/negative_results/adversarial_review_exp048.md">width measurement failed</a> in the larger test.
       </div>
     </aside>
   </div>
@@ -1080,21 +1138,22 @@ def build_dashboard() -> Path:
   <noscript>{fallback}</noscript>
 
   <!-- § 3 · THREE VISUAL STORIES & SIMULATION FILMSTRIP -->
-  <h2 id="visual-stories"><span class="sec-num">§ 3</span> Three Big Surprises — Explained Visually</h2>
+  <h2 id="visual-stories"><span class="sec-num">§ 3</span> Three Surprises in Pictures</h2>
   <p class="sec-lead">
-    Each 10-second editorial diagram summarizes a sharp counterexample or independent audit. Click any plate to open full size, or read the complete <a href="visual_guide/emergence_visual_guide.pdf" target="_blank"><b>Visual Guide in Eight Plates (PDF) ↗</b></a>.
+    Each card shows one finding with its numbers. Click a card to enlarge it, or read the earlier <a href="visual_guide/emergence_visual_guide.pdf" target="_blank"><b>Visual Guide in Eight Plates (PDF) ↗</b></a>.
   </p>
 
   <div class="plates-3">
     <article class="plate-item">
       <a href="cards/ollivier-ricci-dilemma.png" target="_blank" style="border:none">
-        <img src="cards/ollivier-ricci-dilemma.png" alt="Why local curvature won't build flat 2D space" loading="lazy" />
+        <img src="cards/ollivier-ricci-dilemma.png" alt="Shares of clumped, flat and shortcut links behind each average curvature" loading="lazy" />
       </a>
-      <h4>Why local curvature traps networks between islands and shortcuts</h4>
-      <p>When a network looks "flat on average" (κ ≈ −0.01), only 16% of links are actually flat—clumps and bridges cancel out. Penalize both and every bridge snaps (0/18 runs).</p>
+      <h4>Flat on average is not flat</h4>
+      <p>One rule favors shortcuts. At half strength the average curvature of networks with 100 dots is near zero, yet only 15% of their links are flat. Clumps and shortcuts cancel. In the 23 sheets that a later rule closed, every link is flat.</p>
       <div class="source-links">
-        <a href="{GH}/blob/main/reports/verification/README.md" target="_blank">Corrected Data ↗</a>
-        <a href="{GH}/blob/main/experiments/EXP-008l/SPECIFICATION.md" target="_blank">EXP-008l Spec ↗</a>
+        <a href="{GH}/blob/main/reports/verification/link_shares.json" target="_blank">Link counts ↗</a>
+        <a href="notebook/015.html">The rule</a>
+        <a href="notebook/093.html">The closed sheets</a>
       </div>
     </article>
 
@@ -1112,13 +1171,13 @@ def build_dashboard() -> Path:
 
     <article class="plate-item">
       <a href="cards/ai-vs-ai-audit.png" target="_blank" style="border:none">
-        <img src="cards/ai-vs-ai-audit.png" alt="How a rival AI verified 4 crystals and froze EXP-040 before data" loading="lazy" />
+        <img src="cards/ai-vs-ai-audit.png" alt="A network of 36 dots that six cuts split in half, where our program found eight" loading="lazy" />
       </a>
-      <h4>AI vs. AI: how a rival referee froze our own run before launch</h4>
-      <p>Self-review checks syntax; a hostile rival AI hunts counterexamples. It verified all 4 flat crystals from scratch—and caught a 36-node cut bug plus K₁₈,₁₈ before data ran.</p>
+      <h4>A second AI found a hole in our test</h4>
+      <p>We wanted networks that are hard to split in two. Our program missed the easiest split of this one and would have let it pass. We repaired the test before the experiment produced any data. The same referee rebuilt the 4 flat surfaces of two earlier studies.</p>
       <div class="source-links">
         <a href="{GH}/blob/main/reports/negative_results/cross_model_audit_astra_exp020_038.md" target="_blank">Referee Report ↗</a>
-        <a href="{GH}/blob/main/research/astra/A01/proof_reaudit_ff09fd3.md" target="_blank">Proof Re-Audit ↗</a>
+        <a href="{GH}/blob/main/experiments/EXP-040/AMENDMENT_1.md" target="_blank">Repair ↗</a>
       </div>
     </article>
   </div>
@@ -1145,7 +1204,7 @@ def build_dashboard() -> Path:
     </article>
     <article class="plate-item">
       <div class="film" data-film="exp026-highq-fragmentation" data-src="notebook/data/exp026-highq-fragmentation.js"></div>
-      <h4>Why too many spin copies shatter space into tiny gems (EXP-026)</h4>
+      <h4>Too many spin copies break a network into islands (EXP-026)</h4>
       <p>Couple 384 spin copies to a graph: ferromagnetic spins break it into 5-dot K₅ islands; antiferromagnetic spins build 100% exact K₄,₄ bicliques (32/32)—confirming our fragmentation theorem.</p>
       <div class="source-links">
         <a href="{GH}/blob/main/reports/daily/2026-12-27_exp026_technical.md" target="_blank">EXP-026 Report ↗</a>
@@ -1184,7 +1243,7 @@ def build_dashboard() -> Path:
   <div class="plates-2">
     <article class="plate-item">
       <div class="film" data-film="exp020b-disk-echo" data-src="notebook/data/exp020b-disk-echo.js"></div>
-      <h4>Flip 1 bit, rewind time, watch chaos erupt (EXP-020c)</h4>
+      <h4>Flip one bit, then rewind (EXP-020c)</h4>
       <p>Every rule here is 100% bit-reversible (0/480 rewind errors untouched). Flip one bit before rewinding: rules that break hidden diagonal line symmetries scramble <strong>12×–21×</strong> harder.</p>
       <div class="source-links">
         <a href="{GH}/blob/main/reports/daily/2026-12-27_exp020c_technical.md" target="_blank">EXP-020c Report ↗</a>
@@ -2151,4 +2210,6 @@ if (window.Plotly) renderPlots();
 
 
 if __name__ == "__main__":
+    from emergence.compute import full_speed
+    full_speed()
     build_dashboard()

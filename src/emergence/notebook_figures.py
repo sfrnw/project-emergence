@@ -202,7 +202,7 @@ def mixing(url):
             plots.append(f'<svg class="lines" data-reveal="40 424 96" viewBox="0 0 448 178" role="img" '
                          f'aria-label="{name}. The initial contrast repeatedly returns under free motion. '
                          f'With collisions it stays near zero after mixing.">{"".join(svg)}</svg>')
-    return figure("Does the original contrast come back?", "".join(plots),
+    return figure("How do collisions change the contrast going forward?", "".join(plots),
                   "The curves show the average filling difference between the two halves over 96 rounds. "
                   "Pink shows free motion. Blue shows collisions. Each surface contributes 64 starts. "
                   "These are forward runs, before any deliberate reversal.", url, "Recorded curves")
@@ -258,10 +258,12 @@ def walkers(gh):
                    gh+"reports/verification/walkers_078.json", "Recorded runs")
     written, share = report["written"], lambda a, b: f"{100*a/b:.0f}%"
     cross, free = written["cross"], written["free"]
-    rows = [("Old link across the path", share(cross["back"], sum(cross.values())), "accent"), ("No old link in the way", "0%")]
-    turn = figure("Who turned back?", "".join(bar(100, *q) for q in rows),
-                  f"{sum(cross.values()):,} walkers met an old link and {sum(free.values()):,} had a clear path. We named the moment of every turn in advance. "
-                  "The second group is compared only along the stretch we had checked beforehand.", gh+"results/EXP-078/summary.json", "Every walker")
+    rows = [("Old link across the path", share(report["cross_right"], 1), "accent"),
+            ("No old link in the way", share(1 - report["free_right"], 1))]
+    turn = figure("Who left the expected path on the tested stretch?", "".join(bar(100, *q) for q in rows),
+                  f"All {sum(cross.values()):,} walkers meeting a mark turned at one of two predicted ticks. "
+                  f"All {sum(free.values()):,} with a clear path stayed on course for the tested stretch. "
+                  f"Later {free['back']:,} of those turned back.", gh+"results/EXP-078/summary.json", "Every walker")
     rows = [("Perfect sheets", "100%", "accent"), ("Networks with bent links", f"{100*report['open_three']:.0f}%"), ("Shuffled links", f"{100*report['twin_three']:.0f}%"),
             ("Perfect sheets, links frozen", "0%")]
     if not (report["shortest"] >= 3 and report["frozen_most"] == 3 and free["melt"] == 0 == cross["kept"]):
@@ -269,6 +271,23 @@ def walkers(gh):
     return movie + turn + figure("Who can take three steps?", "".join(bar(100, *q) for q in rows),
                                  "Every starting place on 39 sheets and 57 networks with bent links, averaged over networks. With frozen links the three dots blink in place.",
                                  gh+"results/EXP-078/summary.json", "Every walker")
+
+
+def crash(gh):
+    """Two recorded crashes, the table of ends that fit, and the counts on the plane and on the sheets."""
+    report = json.loads((ROOT/"results/EXP-081/summary.json").read_text(encoding="utf-8"))
+    sheets = report["sheets"]
+    placed, back = sum(s["placements"] for s in sheets), sum(s["rewound"] for s in sheets)
+    movie = figure("A crash that undoes itself", '<div class="film" data-pitch="1.2" data-film="exp081-crash" data-src="data/exp081-crash.js"></div>',
+                   "A line of three and a line of five run into each other. Black dots are live now, yellow dots were live one tick ago. "
+                   "The closed sheet is cut open here and laid flat. Links across the cut are not drawn.",
+                   gh+"reports/verification/crash_081.json", "Recorded runs")
+    good, bad = sum(report["good"].values()), sum(report["bad"].values())
+    rows = [("Both ends fit", "100%", "accent"), ("An end does not fit", "0%"), ("Both fit, on our grown sheets", f"{100*back/placed:.0f}%", "accent")]
+    parts = "".join(bar(100, *q) for q in rows)
+    return movie + figure("How many crashes ran backward?", parts,
+                          f"The first two rows count {good} and {bad:,} kinds of head-on crash on an endless grid, with lines of 3 to 24 and of 3 to 12 dots. "
+                          f"The third row counts {placed//4:,} different starts on 39 sheets.", gh+"results/EXP-081/summary.json", "Every crash")
 
 
 def first_shapes(gh):
@@ -380,7 +399,7 @@ def patience(gh):
     rows += [(name, "{closed}/{of}".format(**extra[key]), "") for name, key in (
         ("Later test · signs fixed for good", "frozen_signs"), ("Later test · longer in the cold only", "coldonly"), ("Later test · longer in the heat only", "hotonly"))]
     return pair + figure("How many networks closed into a perfect sheet?", "".join(bar(1, *q) for q in rows),
-                         "Every network counts. A perfect sheet has four squares around every dot and no edge or hole. The later tests used 64 dots and 8 times more steps after we knew the main result.",
+                         "Every network counts. A perfect sheet has four squares in a ring around every dot and no open edge. The later tests used 64 dots and 8 times more steps after we knew the main result.",
                          gh+"results/EXP-074/summary.json", "Every run")
 
 
@@ -404,7 +423,7 @@ def growth(gh):
                                                                     ("Solid crystal, same sizes", "solid", ""), ("Shuffled links", "shuffled", ""))))
     return film_box + figure("Order grows as on a sheet, distance does not", "".join(parts),
                              "The numbers are growth exponents between 64 and 144 dots. For the magnets a higher number means that order spreads faster with size. "
-                             "In the last group a lower number means more shortcuts.", gh+"results/EXP-073/summary.json", "Every estimate")
+                             "In the last group a lower number means trips lengthen more slowly as the network grows.", gh+"results/EXP-073/summary.json", "Every estimate")
 
 
 def cut_map(gh):
@@ -620,7 +639,7 @@ def illustration(note, gh, charts, movies):
         rows = [(names[r["family"]], f'{float(r["spearman_geo_mean"]):.3f}')
                 for r in csv_rows(rel) if r["metric"] == "d_NVI"]
         return chart(("How well did the distance rankings agree?", 1,
-                      "Each score averages 30 starts using normalized variation of information. A score of 1 means perfect agreement.",
+                      "We compare the order of distances from switch histories with the order from paths. Each bar averages 30 starts. A score of 1 means perfect agreement.",
                       sorted(rows, key=lambda x: x[1], reverse=True)), gh+rel)
     if n in (14, 28, 29):
         return diagram(n, review)
@@ -723,6 +742,20 @@ def illustration(note, gh, charts, movies):
                       "Each dot is one test of 64 rewinds per rule. The shaded band allows a change of five "
                       "percentage points either way. The red dot at right moved by 6.67 points.",
                       gh + rel, "All 40 tests")
+    if n == 102:
+        rel = "results/EXP-071c/summary.json"
+        records = json.loads((ROOT/rel).read_text(encoding="utf-8"))["rows"]
+        rows = []
+        for arm, label in (("balanced", "12 and 12"), ("natural", "Nearest half"), ("enriched", "16 and 8")):
+            for field, name in (("forecast", "forecast"), ("return", "measured")):
+                mean = sum(r[arm][field] for r in records.values()) / len(records)
+                rows.append(bar(12, label + " · " + name, round(100*mean, 2)))
+        return figure("How much of the starting difference came back?", "".join(rows),
+                      "Percent of the original contrast, averaged across 22 sheets. Each sheet had 512 starts "
+                      "per preparation. Two sheets missed the one percentage point tolerance in one preparation.",
+                      gh + rel, "Every forecast and outcome")
+    if n == 103:
+        return crash(gh)
     if n == 101:
         return first_shapes(gh)
     if n == 100:
@@ -775,7 +808,7 @@ def illustration(note, gh, charts, movies):
             values = [float(r["edge_retention"])*100 for r in rows if r["n"] == size]
             groups.extend([(size+" dots · mean", f"{sum(values)/len(values):.1f}%"),
                            (size+" dots · lowest", f"{min(values):.1f}%", "accent")])
-        return chart(("Which early links survived?", 100, "Each size had eight runs. Even the lowest share exceeded 42%.", groups), gh+rel)
+        return chart(("How many final links came from the first stage?", 100, "Each size had eight runs. Even the lowest share exceeded 42%.", groups), gh+rel)
     if str(n) in movies:
         return films(note, movies[str(n)], gh)
     raise ValueError(f"Choose a figure for notebook entry {n}")

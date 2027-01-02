@@ -38,7 +38,7 @@ The [independent review](../negative_results/adversarial_review_exp075.md) ran f
 * EXP-074 had tested only the final networks. One of its long runs had closed after 14.23 million steps, and the next hot stage destroyed the sheet. The report of 0 closed networks in EXP-074 remains correct for final states.
 * At equal steps moving signs beat the waves with p = .014 (Fisher, post hoc). Fourteen of the 23 closures came after 50.4 million steps. The gain has three sources: the schedule, the longer wait and the end of the run at closure.
 * All 38 sheets of 100 vertices were held for 30 million more steps. Thirty-six stayed flat, one formed again and one ended open.
-* Closure times do not fit a constant rate from the first step (p = .009). After 10 million steps they do (p = .12). This is compatible with a rare event after a settling phase and does not prove nucleation.
+* Closure times do not fit a constant rate from the first step (p = .009). After 10 million steps they do (p = .12). This is compatible with a rare event after a settling phase and does not prove nucleation. [Chen and Plotkin 2012](https://arxiv.org/abs/1210.3372) describe a nucleation barrier in a related graph model, and that order forms best at a moderate temperature is [known from self-assembly](https://arxiv.org/abs/1407.2505).
 
 ## Deviations
 

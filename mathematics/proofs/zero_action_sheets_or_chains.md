@@ -55,7 +55,7 @@ The weight 1/S treats every labelling of the vertices as a separate state. This 
 
 ## Earlier work
 
-Graphs that look locally like the square grid have been classified before ([Marquez, de Mier, Noy and Revuelta 2003](https://doi.org/10.1016/S0012-365X(02)00818-X)). Case 1 is close to that classification. Bipartite graphs in which every path of two edges lies in exactly one square are known as (0,2)-graphs. We found no earlier source for the chain case in a short search.
+Graphs that look locally like the square grid have been classified before ([Marquez, de Mier, Noy and Revuelta 2003](https://doi.org/10.1016/S0012-365X(02)00818-X)). C. Thomassen (Trans. AMS, 1991) classified the square tilings of the torus and the Klein bottle, as described in [Wang, Cong and Xu](https://arxiv.org/abs/2610.03770). Case 1 is close to these classifications. Bipartite graphs in which every path of two edges lies in exactly one square are known as (0,2)-graphs. We found no earlier source for the chain case in a short search.
 
 ## Scope
 

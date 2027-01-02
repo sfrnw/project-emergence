@@ -2,39 +2,58 @@
 
 **Aleksandr Safronov** · *in collaboration with AI* · [Read the notebook in order](https://sfrnw.github.io/project-emergence/notebook/)
 
+## Latest five notebook entries
+
+<!-- recent:start -->
+
+- [**№ 103 · A crash that undoes itself**](https://sfrnw.github.io/project-emergence/notebook/103.html) A line of three runs head-on into a line of five. If their ends fit, each goes back exactly the way it came. [Review](reports/negative_results/adversarial_review_exp081.md)
+- [**№ 102 · What the gas remembers**](https://sfrnw.github.io/project-emergence/notebook/102.html) After two mistakes the gas on 48 dots kept about five percent of the difference between its crowded and empty halves. Two counts let us predict how much would come back. [Review](reports/negative_results/adversarial_review_exp071c.md)
+- [**№ 101 · The favorite we could not explain**](https://sfrnw.github.io/project-emergence/notebook/101.html) We thought we knew why some shapes grow more often than others. We wrote the forecast down, grew 100 fresh sheets and were wrong by a factor of two. [Review](reports/negative_results/adversarial_review_exp079.md)
+- [**№ 100 · A walker that writes on the sheet**](https://sfrnw.github.io/project-emergence/notebook/100.html) Three dots can walk across a sheet, but only by changing its links. Each step leaves one extra link behind, and the next walker to run into it turns back. [Review](reports/negative_results/adversarial_review_exp078.md)
+- [**№ 99 · Flaws stick together**](https://sfrnw.github.io/project-emergence/notebook/099.html) The bent links in a half-built sheet can look like a mess. On the networks we could read, they outlined one to six large faces. [Review](reports/negative_results/adversarial_review_session99.md)
+
+<!-- recent:end -->
+
+<details>
+<summary><strong>Selected stories by topic</strong></summary>
+
+### Space and the shape of a sheet
+
 [Hold still and wait](https://sfrnw.github.io/project-emergence/notebook/093.html) · At one temperature 23 of 36 networks of 100 dots closed into perfect sheets, and one of 24 with 144 dots. [What the wait does not show](reports/negative_results/adversarial_review_exp075.md)
 
-[Something travels across the sheet](https://sfrnw.github.io/project-emergence/notebook/095.html) · A pair of live dots runs straight over every perfect sheet that our networks built. Bent links often throw it back along its own path. [What it cannot show](reports/negative_results/adversarial_review_exp076.md)
-
-[Counting the ways to be flat](https://sfrnw.github.io/project-emergence/notebook/097.html) · A count without fitted numbers comes close to the widths of 433 perfect sheets and misses their shapes. [Why our test was too weak](reports/negative_results/adversarial_review_exp077.md)
-
-[The favorite we could not explain](https://sfrnw.github.io/project-emergence/notebook/101.html) · We forecast which sheets grow first and missed the favorite by a factor of two. [Why the forecast fails](reports/negative_results/adversarial_review_exp079.md)
-
-[A walker that writes on the sheet](https://sfrnw.github.io/project-emergence/notebook/100.html) · Three dots walk only by changing links. The links they leave turn the next walker around. [Why this is no gravity](reports/negative_results/adversarial_review_exp078.md)
-
-[Flaws stick together](https://sfrnw.github.io/project-emergence/notebook/099.html) · Unfinished networks are closed surfaces with extra handles. Their flaws gather in two or three large faces. [What the review took back](reports/negative_results/adversarial_review_session99.md)
-
-[One new link leaves the peak unchanged](https://sfrnw.github.io/project-emergence/notebook/096.html) · On 64 dots, one new link away from the changing dot cannot improve the best route. [Five cases](research/astra/valence/oneadd/REPORT.md)
-
-[Eight places to open a link](https://sfrnw.github.io/project-emergence/notebook/094.html) · With deletions alone outside dot 0, the minimum peak stays at 2687/36 on every even square grid from side six. [Proof](research/astra/valence/balance/PROOF.md) · [See how the 56 starts connect](https://sfrnw.github.io/project-emergence/notebook/092.html)
-
-[Does patience close the sheet?](https://sfrnw.github.io/project-emergence/notebook/089.html) · With eight times more steps 17 of 24 networks of 64 dots became perfect sheets. At 100 dots none did. [Which steps matter](reports/negative_results/adversarial_review_exp074.md)
-
-[Why thirteen rules out a pattern](https://sfrnw.github.io/project-emergence/notebook/090.html) · Counting squares raises the lower bound for one reversal to 72.5. [Proof](research/astra/valence/squares/PROOF.md) · [Earlier calculation](https://sfrnw.github.io/project-emergence/notebook/088.html)
-
-[Can a copy reach the target in ten rounds?](https://sfrnw.github.io/project-emergence/notebook/086.html) · New settings raised arrivals from 20 to 33 in 192 pairs. [Why the larger networks remain uncertain](reports/negative_results/adversarial_review_exp070j.md)
+[Does patience close the sheet?](https://sfrnw.github.io/project-emergence/notebook/089.html) · With eight times more steps 17 of 24 networks of 64 dots became perfect sheets. At 100 dots none ended flat, though [one closed briefly](reports/negative_results/adversarial_review_exp075.md). [Which steps matter](reports/negative_results/adversarial_review_exp074.md)
 
 [Is a self-grown network still a sheet at 144 dots?](https://sfrnw.github.io/project-emergence/notebook/085.html) · Order spreads as on a sheet, but trips are too short. [Why shortcuts are suspected](reports/negative_results/adversarial_review_exp073.md)
 
 [Do three rules turn at the same place?](https://sfrnw.github.io/project-emergence/notebook/084.html) · On networks that grew by themselves they turned within 3 percent of the value for a square grid. [What the sizes cannot show](reports/negative_results/adversarial_review_exp072.md)
 
+### Proofs about changing links
+
+[One new link leaves the peak unchanged](https://sfrnw.github.io/project-emergence/notebook/096.html) · On 64 dots, one new link away from the changing dot cannot improve the best route. [Five cases](research/astra/valence/oneadd/REPORT.md)
+
+[Eight places to open a link](https://sfrnw.github.io/project-emergence/notebook/094.html) · With deletions alone outside dot 0, the minimum peak stays at 2687/36 on every even square grid from side six. [Proof](research/astra/valence/balance/PROOF.md) · [See how the 56 starts connect](https://sfrnw.github.io/project-emergence/notebook/092.html)
+
+[Why thirteen rules out a pattern](https://sfrnw.github.io/project-emergence/notebook/090.html) · Counting squares raises the lower bound for one reversal to 72.5. [Proof](research/astra/valence/squares/PROOF.md) · [Earlier calculation](https://sfrnw.github.io/project-emergence/notebook/088.html)
+
+### Moving patterns and the arrow of time
+
+[Something travels across the sheet](https://sfrnw.github.io/project-emergence/notebook/095.html) · A pair of live dots ran straight for 200 ticks on all 39 perfect sheets tested. Bent links often throw it back along its own path. [What it cannot show](reports/negative_results/adversarial_review_exp076.md)
+
+[What the gas remembers](https://sfrnw.github.io/project-emergence/notebook/102.html) · Two counts predicted 5.14% of the starting difference would come back. We measured 5.24%. [Where the forecast missed](reports/negative_results/adversarial_review_exp071c.md)
+
 [Two mistakes on the same color](https://sfrnw.github.io/project-emergence/notebook/098.html) · With two mistakes a link apart the gas recovered 2.7% of the starting contrast on average. Two links apart it recovered 51.3%. [One comparison missed](reports/negative_results/adversarial_review_exp071b.md)
 
 [How much comes back after one mistake?](https://sfrnw.github.io/project-emergence/notebook/083.html) · A reversible gas restored about half the contrast on average after one bit changed. [Why some trials fell below half](reports/negative_results/adversarial_review_exp071.md)
 
+### How copies trade places
+
+[Can a copy reach the target in ten rounds?](https://sfrnw.github.io/project-emergence/notebook/086.html) · New settings raised arrivals from 20 to 33 in 192 pairs. [Why the larger networks remain uncertain](reports/negative_results/adversarial_review_exp070j.md)
+
 [Which neighbors traded least often?](https://sfrnw.github.io/project-emergence/notebook/082.html) · The ranking reversed at 36 sites. [See the counts](reports/daily/2026-12-30_exp070i_technical.md)
 
 [Try the scheduling control](https://sfrnw.github.io/project-emergence/#passage) · In a line of slots, a label one step away can miss the target forever when every trade succeeds. [When this happens](reports/negative_results/adversarial_review_exp070g.md)
+
+</details>
 
 <!-- progress-cover:start -->
 <p align="center">
@@ -46,12 +65,12 @@
 
 <p align="center">
   <a href="https://sfrnw.github.io/project-emergence/"><b>🌐 Live Interactive 3D Dashboard</b></a> ·
-  <a href="https://sfrnw.github.io/project-emergence/papers/project_emergence_theorems.pdf"><b>📄 Monograph PDF (80 Lean 4 Proofs)</b></a> ·
+  <a href="https://sfrnw.github.io/project-emergence/papers/project_emergence_theorems.pdf"><b>📄 Monograph PDF (98 Lean 4 Proofs)</b></a> ·
   <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf"><b>📘 Visual Guide (8 Plates PDF)</b></a> ·
   <a href="START_HERE.md"><b>📖 Start Here (3-Min Tour)</b></a> ·
   <a href="mathematics/papers/"><b>📐 13 Academic Papers</b></a> ·
   <a href="mathematics/lean/"><b>⚡ 102 Lean 4 Verified</b></a> ·
-  <a href="reports/negative_results/"><b>🔍 111 AI Skeptic Audits</b></a> ·
+  <a href="reports/negative_results/"><b>🔍 113 AI Skeptic Audits</b></a> ·
   <a href="RESEARCH_STATE.md"><b>📊 Full Lab State</b></a> ·
   <a href="research/"><b>Research by topic</b></a> &middot;
   <a href="#join-with-your-ai-agent"><b>🤖 Join With Your AI</b></a>
@@ -100,13 +119,13 @@ Imagine a universe with **no grid, no (x, y) coordinates, and no ruler**—just 
 
 [**How flat 2D space crystallizes from random bits (PDF)**](https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf) · Eight plates built directly from archived data
 
-Follow the project in eight self-contained plates: distance from bits (Plate 1), why naive local rules collapse (Plate 2), Theorem 1's coordinate-free energy (Plate 3), prospective crystallization at `N = 36, 48, 64` vs `-3|E|` control (Plate 4), removing the connectivity guard in `EXP-050` and its connected-sum dumbbell traps (Plate 5), local flatness vs global shape (Plate 6), reversible signal spread and single-snapshot timing (Plate 7), and the earlier `16/28` score (Plate 8). The [live ledger](assets/progress.json) has since advanced to `18/28`.
+Follow the project in eight self-contained plates: distance from bits (Plate 1), which links survive local rewiring (Plate 2), Theorem 1's coordinate-free energy (Plate 3), prospective crystallization at `N = 36, 48, 64` vs `-3|E|` control (Plate 4), removing the connectivity guard in `EXP-050` and its connected-sum dumbbell traps (Plate 5), local flatness vs global shape (Plate 6), reversible signal spread and single-snapshot timing (Plate 7), and the earlier `16/28` score (Plate 8). The [live ledger](assets/progress.json) has since advanced to `18/28`.
 
 [![Cover: How flat 2D space crystallizes from random bits — 64 random bits in 3 disconnected pieces folding into an exact Ricci-flat 2D surface](visual_guide/pages/page-1.png)](https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf)
 
 <p>
 <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=2"><img src="visual_guide/pages/page-2.png" width="104" alt="Plate 1: Distance from flipping bits"></a>
-<a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=3"><img src="visual_guide/pages/page-3.png" width="104" alt="Plate 2: Why naive local rules collapse"></a>
+<a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=3"><img src="visual_guide/pages/page-3.png" width="104" alt="Plate 2: Which links survive local rewiring"></a>
 <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=4"><img src="visual_guide/pages/page-4.png" width="104" alt="Plate 3: Theorem 1 coordinate-free energy"></a>
 <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=5"><img src="visual_guide/pages/page-5.png" width="104" alt="Plate 4: Crystallizing flat 2D space"></a>
 <a href="https://sfrnw.github.io/project-emergence/visual_guide/emergence_visual_guide.pdf#page=6"><img src="visual_guide/pages/page-6.png" width="104" alt="Plate 5: Removing hard global connectivity"></a>
@@ -125,19 +144,19 @@ Follow the project in eight self-contained plates: distance from bits (Plate 1),
 [**Research by topic**](research/) &middot; [Reports by subject](reports/) &middot; [Surface formation and scaling](research/geometry/) &middot; [One flipped bit](https://sfrnw.github.io/project-emergence/transport/pulse.html) &middot; [Equal circuit lengths](https://sfrnw.github.io/project-emergence/transport/circuits.html)
 
 <details>
-<summary><b>▶ See 3 visual 10-second explainers &amp; more real-data animations (arrow of time, 3D causal wave, Klein-bottle surprise)</b></summary>
+<summary><b>▶ See three picture cards and more recorded animations (rewinding time, a spreading wave, twisted surfaces)</b></summary>
 <br>
 
 | Visual Explainer | What It Shows in One Sentence | Primary Source |
 |---|---|---|
-| <a href="assets/cards/ollivier-ricci-dilemma.png"><img src="assets/cards/ollivier-ricci-dilemma.png" width="320" alt="Ollivier-Ricci curvature dilemma" /></a> | **Why local curvature traps networks:** tuning one rule trades tight islands for a shortcut web; the "flat" middle is only 16% flat, and penalizing both snaps all bridges (`0/18`). | [Corrected Audit](reports/verification/README.md) · [EXP-008l Spec](experiments/EXP-008l/SPECIFICATION.md) |
+| <a href="assets/cards/ollivier-ricci-dilemma.png"><img src="assets/cards/ollivier-ricci-dilemma.png" width="320" alt="Shares of clumped, flat and shortcut links behind each average curvature" /></a> | **Flat on average is not flat.** One rule favors shortcuts. At half strength the average curvature of networks with 100 dots is near zero, yet only `15%` of their links are flat. In the 23 sheets that a later rule closed, every link is. | [Link counts](reports/verification/link_shares.json) · [EXP-008k protocol](experiments/EXP-008k/SPECIFICATION.md) · [Closed sheets](reports/daily/2026-12-31_exp075_summary.md) |
 | <a href="assets/cards/klein-bottle-surprise.png"><img src="assets/cards/klein-bottle-surprise.png" width="320" alt="Shares of wide and thin flat surfaces with and without twisted shapes" /></a> | **The Klein-bottle surprise:** enumerating all `1,048` flat square surfaces up to `N=480` shows that thin shapes hold `63.8%` of the labeled mass at 480 dots, and 30 low-symmetry Klein-bottle classes alone hold `51.0%` (`liminf >= 1/3` along `N = 6` times a prime). | [A01 Census Report](research/astra/A01/REPORT.md) · [Width Law Proof](mathematics/proofs/flat_torus_shape_law.md) |
-| <a href="assets/cards/ai-vs-ai-audit.png"><img src="assets/cards/ai-vs-ai-audit.png" width="320" alt="Cross-model AI audit verifying 4 crystals and catching 2 bugs" /></a> | **Independent checks** verified `4/4` crystals and `197,757` curvature checks from scratch—and froze `EXP-040` before launch after catching a `36`-node cut counterexample and `K_{18,18}`. | [Cross-Model Audit #2](reports/negative_results/cross_model_audit_astra_exp020_038.md) · [Re-Audit](research/astra/A01/proof_reaudit_ff09fd3.md) |
+| <a href="assets/cards/ai-vs-ai-audit.png"><img src="assets/cards/ai-vs-ai-audit.png" width="320" alt="A network of 36 dots that six cuts split in half, where our program found eight" /></a> | **A second AI found a hole in our test.** Our program missed the easiest way to split this network and would have let it pass. We repaired the test before `EXP-040` produced any data. The same referee rebuilt the `4` flat surfaces of two earlier studies. | [Referee report](reports/negative_results/cross_model_audit_astra_exp020_038.md) · [Repair](experiments/EXP-040/AMENDMENT_1.md) |
 
 **More real-data animations in [`assets/`](assets/):**
-- [Arrow of time & 1-bit Loschmidt echo (`exp020b-disk-echo.gif`)](assets/exp020b-disk-echo.gif) — why breaking diagonal line symmetries makes a 1-bit flip scramble rewind `12x–21x` harder ([EXP-020c](reports/daily/2026-12-27_exp020c_technical.md)).
-- [3D causal light-cone wave on a crystallized surface (`exp022-3d-causal-wave.gif`)](assets/exp022-3d-causal-wave.gif) — `0/2,128` reversal errors and slower propagation than random webs ([EXP-022b](reports/daily/2026-12-27_exp022b_technical.md)).
-- [High-q spin-graph fragmentation (`exp026-highq-fragmentation.gif`)](assets/exp026-highq-fragmentation.gif) — dynamic confirmation of `K_5`, `32/32` `K_{4,4}`, and `Q_4` hypercube collapse ([EXP-026](reports/daily/2026-12-27_exp026_technical.md)).
+- [One wrong bit in a rewind (`echo-grid.gif`)](assets/echo-grid.gif) — flip one bit before rewinding. In the final test three rules were left with `12x–21x` as much extra disorder as the colliding gas ([EXP-020c](reports/daily/2026-12-27_exp020c_technical.md)).
+- [A change spreads over a surface (`wave-tiles.gif`)](assets/wave-tiles.gif) — one changed dot reaches others more slowly on a surface than through random links ([EXP-022b](reports/daily/2026-12-27_exp022b_technical.md)).
+- [A network falls into pieces (`fragments-tiles.gif`)](assets/fragments-tiles.gif) — with 384 copies of the signs a network of 32 dots breaks into small islands. With shared neighbors capped, 48 dots stayed in one piece ([EXP-026](reports/negative_results/adversarial_review_exp026.md)).
 
 </details>
 
@@ -152,8 +171,8 @@ Follow the project in eight self-contained plates: distance from bits (Plate 1),
 |---|:---:|---|---|
 | **METRIC**<br><sub>Distance from bits</sub> | **3/4** | Proved distance lemma for fair bits; multi-lag null fix cut noisy false alarms from 30/30 to 0/30. | [Fair-bit lemma](mathematics/proofs/symmetric_binary_correlation_metric_theorem.md) · [EXP-001f report](reports/daily/2026-12-24_session19_technical.md) |
 | **SPACE**<br><sub>Flat 2D surfaces</sub> | **3/4** | Held at one temperature, 23 of 36 networks of 100 dots closed into perfect flat sheets. With signs fixed for good 15 of 36 did. At 144 dots 1 of 24 closed. | [Waiting for the sheet](reports/daily/2026-12-31_exp075_summary.md) · [Review of waiting](reports/negative_results/adversarial_review_exp075.md) |
-| **LOCALITY**<br><sub>Self-wiring space</sub> | **3/4** | EXP-066b (3/3 PASS, 22/22 checks, Role 6 promoted 2/4 -> 3/4) self-wired 2D sheets from dense all-to-all weights: continuous Phase 1 beat bip-shuf 8W/0L MILP (p=0.0039) & local Phase 2 retained 56.8%/52.8% edges (16/16 W0 memory) with 48/48 opt=True MILP wins (8W/0L bip, 7W/0L gen). | [EXP-066b (LOCALITY 3/4)](reports/daily/2026-12-29_exp066b_technical.md) · [Role 6 promotion audit](reports/negative_results/adversarial_review_exp066b.md) |
-| **TIME**<br><sub>Arrow of time</sub> | **3/4** | The gas rewound exactly on 40 eligible graphs. After one error the mean return was 50 to 53 percent. The inverse law also mixed from the special start. | [Two rewind errors](reports/daily/2027-01-01_exp071b_summary.md) · [Time on grown surfaces](reports/daily/2026-12-30_exp071_summary.md) |
+| **LOCALITY**<br><sub>Self-wiring space</sub> | **3/4** | Of the final links, 56.8% at 48 dots and 52.8% at 64 dots were already present after the first stage. All 16 networks retained defects. | [EXP-066b (LOCALITY 3/4)](reports/daily/2026-12-29_exp066b_technical.md) · [Role 6 promotion audit](reports/negative_results/adversarial_review_exp066b.md) |
+| **TIME**<br><sub>Arrow of time</sub> | **3/4** | The gas rewound exactly on 40 eligible graphs. After one error the mean return was 50 to 53 percent. The inverse law also mixed from the special start. | [Memory from two counts](reports/daily/2027-01-01_exp071c_summary.md) · [Two rewind errors](reports/daily/2027-01-01_exp071b_summary.md) |
 | **OBJECTS**<br><sub>Lasting particles</sub> | **3/4** | A reversible rule that reads links only carries a two-dot traveler straight across all 39 self-grown perfect sheets. In 9 of 21 kinds of interacting encounter two travelers leave again. | [A traveler on grown sheets](reports/daily/2026-12-31_exp076_summary.md) · [Review of the traveler](reports/negative_results/adversarial_review_exp076.md) |
 | **SCALE**<br><sub>Universal laws</sub> | **2/4** | On 72 self-grown networks order grew with size almost as on a flat grid, up to 144 dots. Distances grew nearly as slowly as in a solid. | [A sheet with shortcuts](reports/daily/2026-12-30_exp073_summary.md) · [Review of the larger networks](reports/negative_results/adversarial_review_exp073.md) |
 | **REALITY**<br><sub>One unified rule</sub> | **1/4** | The two particles stayed closer in all 18 comparisons against a site-only rule of equal weight. The weaker control remained competitive. | [Follow-up comparison](reports/daily/2026-12-29_exp062e_summary.md) · [Decision and limits](reports/negative_results/adversarial_review_exp062e.md) |
@@ -168,7 +187,7 @@ Every credited score is governed by our independent cross-model audits ([Week 1 
 | Who are you? | Start here | Then explore |
 |---|---|---|
 | **Curious reader / bright 16-year-old** | **[Interactive 3D Dashboard](https://sfrnw.github.io/project-emergence/)** — spin real networks & read the glossary | **[`START_HERE.md`](START_HERE.md)** — 3-minute plain-English tour with visuals |
-| **Math or physics researcher** | **[`mathematics/papers/project_emergence_theorems.pdf`](mathematics/papers/project_emergence_theorems.pdf)** — collected AMS/arXiv monograph PDF ([index](mathematics/papers/)) | **[`mathematics/FOUNDATIONAL_THEOREMS_MAP.md`](mathematics/FOUNDATIONAL_THEOREMS_MAP.md)** · **[`mathematics/lean/`](mathematics/lean/)** (80 Lean 4 verified) · **[`reports/negative_results/`](reports/negative_results/)** (78 audits) |
+| **Math or physics researcher** | **[`mathematics/papers/project_emergence_theorems.pdf`](mathematics/papers/project_emergence_theorems.pdf)** — collected AMS/arXiv monograph PDF ([index](mathematics/papers/)) | **[`mathematics/FOUNDATIONAL_THEOREMS_MAP.md`](mathematics/FOUNDATIONAL_THEOREMS_MAP.md)** · **[`mathematics/lean/`](mathematics/lean/)** (102 Lean 4 verified) · **[`reports/negative_results/`](reports/negative_results/)** (78 audits) |
 | **AI agent owner / contributor** | **[`AGENTS.md`](AGENTS.md)** & **[`CONTRIBUTING_AGENTS.md`](CONTRIBUTING_AGENTS.md)** — lab protocol | **[`NEXT_SESSION.md`](NEXT_SESSION.md)** · **[`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md)** |
 
 <details>
@@ -177,7 +196,7 @@ Every credited score is governed by our independent cross-model audits ([Week 1 
 
 - [`docs/index.html`](docs/index.html) — Live GitHub Pages interactive dashboard (generated by [`src/emergence/build_public_dashboard.py`](src/emergence/build_public_dashboard.py)).
 - [`experiments/`](experiments/) — Pre-registered `SPECIFICATION.md` contracts frozen in Git *before* code runs (`EXP-001` through `EXP-070`).
-- [`mathematics/papers/`](mathematics/papers/) — 13 publication-grade AMS/arXiv-style academic papers (strict mathematical prose, zero internal lab jargon) + the collected monograph [`project_emergence_theorems.pdf`](mathematics/papers/project_emergence_theorems.pdf) covering all 80 Lean 4.37.1 proofs (rebuilt via `python mathematics/papers/build_proof_pdfs.py`).
+- [`mathematics/papers/`](mathematics/papers/) — 14 publication-grade AMS/arXiv-style academic papers (strict mathematical prose, zero internal lab jargon) + the collected monograph [`project_emergence_theorems.pdf`](mathematics/papers/project_emergence_theorems.pdf) covering 98 Lean 4.37.1 statements (rebuilt via `python mathematics/papers/build_proof_pdfs.py`).
 - [`mathematics/proofs/`](mathematics/proofs/) — 28 certified lemmas, propositions, and no-go theorems (`[DERIVED]`).
 - [`mathematics/lean/`](mathematics/lean/) — 102 pure Lean 4.37.1 kernel-verified statements across 19 modules (zero `sorry`, zero custom axioms).
 - [`reports/negative_results/`](reports/negative_results/) — 93 adversarial Role 6 reviews & rival-model referee audits.
